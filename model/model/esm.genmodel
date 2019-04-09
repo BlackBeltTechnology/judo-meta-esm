@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+    xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel" modelDirectory="/model/src-genmodel" modelPluginID="judo-meta-esm-model"
+    modelName="Esm" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
+    importerID="org.eclipse.emf.importer.ecore" complianceLevel="8.0" copyrightFields="false"
+    runtimeVersion="2.16" operationReflection="true" importOrganizing="true">
+  <foreignModel>esm.ecore</foreignModel>
+  <genPackages prefix="Esm" basePackage="hu.blackbelt.judo.meta" resource="XMI" disposableProviderFactory="true"
+      dataTypeConverters="true" extensibleProviderFactory="true" childCreationExtenders="true"
+      ecorePackage="esm.ecore#/">
+    <nestedGenPackages prefix="Namespace" resource="XMI" disposableProviderFactory="true"
+        dataTypeConverters="true" extensibleProviderFactory="true" childCreationExtenders="true"
+        fileExtensions="judo-meta-esm-namespace" ecorePackage="esm.ecore#//namespace">
+      <genClasses image="false" ecoreClass="esm.ecore#//namespace/NamedElement">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//namespace/NamedElement/name"/>
+      </genClasses>
+      <genClasses image="false" ecoreClass="esm.ecore#//namespace/Namespace">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//namespace/Namespace/elements"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//namespace/Namespace/packages"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//namespace/Model"/>
+      <genClasses ecoreClass="esm.ecore#//namespace/Package"/>
+      <genClasses image="false" ecoreClass="esm.ecore#//namespace/NamespaceElement"/>
+    </nestedGenPackages>
+  </genPackages>
+</genmodel:GenModel>
