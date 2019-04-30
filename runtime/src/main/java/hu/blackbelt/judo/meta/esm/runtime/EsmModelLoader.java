@@ -1,7 +1,17 @@
 package hu.blackbelt.judo.meta.esm.runtime;
 
+import hu.blackbelt.judo.meta.esm.accesspoint.AccesspointPackage;
+import hu.blackbelt.judo.meta.esm.authentication.AuthenticationPackage;
+import hu.blackbelt.judo.meta.esm.authorization.AuthorizationPackage;
+import hu.blackbelt.judo.meta.esm.data.DataPackage;
+import hu.blackbelt.judo.meta.esm.expression.ExpressionPackage;
+import hu.blackbelt.judo.meta.esm.facade.FacadePackage;
+import hu.blackbelt.judo.meta.esm.measure.MeasurePackage;
 import hu.blackbelt.judo.meta.esm.namespace.NamespacePackage;
+import hu.blackbelt.judo.meta.esm.script.ScriptPackage;
+import hu.blackbelt.judo.meta.esm.type.TypePackage;
 import hu.blackbelt.judo.meta.esm.util.EsmResourceFactoryImpl;
+import hu.blackbelt.judo.meta.esm.view.ViewPackage;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.resource.ResourceSet;
@@ -19,6 +29,16 @@ public class EsmModelLoader {
 
     public static void registerEsmMetamodel(ResourceSet resourceSet) {
         resourceSet.getPackageRegistry().put(NamespacePackage.eINSTANCE.getNsURI(), NamespacePackage.eINSTANCE);
+        resourceSet.getPackageRegistry().put(TypePackage.eINSTANCE.getNsURI(), TypePackage.eINSTANCE);
+        resourceSet.getPackageRegistry().put(DataPackage.eINSTANCE.getNsURI(), DataPackage.eINSTANCE);
+        resourceSet.getPackageRegistry().put(ScriptPackage.eINSTANCE.getNsURI(), ScriptPackage.eINSTANCE);
+        resourceSet.getPackageRegistry().put(ExpressionPackage.eINSTANCE.getNsURI(), ExpressionPackage.eINSTANCE);
+        resourceSet.getPackageRegistry().put(AccesspointPackage.eINSTANCE.getNsURI(), AccesspointPackage.eINSTANCE);
+        resourceSet.getPackageRegistry().put(ViewPackage.eINSTANCE.getNsURI(), ViewPackage.eINSTANCE);
+        resourceSet.getPackageRegistry().put(AuthenticationPackage.eINSTANCE.getNsURI(), AuthenticationPackage.eINSTANCE);
+        resourceSet.getPackageRegistry().put(AuthorizationPackage.eINSTANCE.getNsURI(), AuthorizationPackage.eINSTANCE);
+        resourceSet.getPackageRegistry().put(MeasurePackage.eINSTANCE.getNsURI(), MeasurePackage.eINSTANCE);
+        resourceSet.getPackageRegistry().put(FacadePackage.eINSTANCE.getNsURI(), FacadePackage.eINSTANCE);
     }
 
 
