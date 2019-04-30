@@ -22,4 +22,144 @@
             type="judo-meta-esm-namespace"
             class="hu.blackbelt.judo.meta.esm.namespace.util.NamespaceResourceFactoryImpl"/>
    </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated esm -->
+      <package
+            uri="http://blackbelt.hu/judo/meta/esm/type"
+            class="hu.blackbelt.judo.meta.esm.type.TypePackage"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.extension_parser">
+      <!-- @generated esm -->
+      <parser
+            type="type"
+            class="hu.blackbelt.judo.meta.esm.type.util.TypeResourceFactoryImpl"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated esm -->
+      <package
+            uri="http://blackbelt.hu/judo/meta/esm/data"
+            class="hu.blackbelt.judo.meta.esm.data.DataPackage"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.extension_parser">
+      <!-- @generated esm -->
+      <parser
+            type="data"
+            class="hu.blackbelt.judo.meta.esm.data.util.DataResourceFactoryImpl"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated esm -->
+      <package
+            uri="http://blackbelt.hu/judo/meta/esm/script"
+            class="hu.blackbelt.judo.meta.esm.script.ScriptPackage"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.extension_parser">
+      <!-- @generated esm -->
+      <parser
+            type="script"
+            class="hu.blackbelt.judo.meta.esm.script.util.ScriptResourceFactoryImpl"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated esm -->
+      <package
+            uri="http://blackbelt.hu/judo/meta/esm/expression"
+            class="hu.blackbelt.judo.meta.esm.expression.ExpressionPackage"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.extension_parser">
+      <!-- @generated esm -->
+      <parser
+            type="expression"
+            class="hu.blackbelt.judo.meta.esm.expression.util.ExpressionResourceFactoryImpl"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated esm -->
+      <package
+            uri="http://blackbelt.hu/judo/meta/esm/accesspoint"
+            class="hu.blackbelt.judo.meta.esm.accesspoint.AccesspointPackage"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.extension_parser">
+      <!-- @generated esm -->
+      <parser
+            type="accesspoint"
+            class="hu.blackbelt.judo.meta.esm.accesspoint.util.AccesspointResourceFactoryImpl"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated esm -->
+      <package
+            uri="http://blackbelt.hu/judo/meta/esm/view"
+            class="hu.blackbelt.judo.meta.esm.view.ViewPackage"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.extension_parser">
+      <!-- @generated esm -->
+      <parser
+            type="view"
+            class="hu.blackbelt.judo.meta.esm.view.util.ViewResourceFactoryImpl"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated esm -->
+      <package
+            uri="http://blackbelt.hu/judo/meta/esm/authentication"
+            class="hu.blackbelt.judo.meta.esm.authentication.AuthenticationPackage"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.extension_parser">
+      <!-- @generated esm -->
+      <parser
+            type="authentication"
+            class="hu.blackbelt.judo.meta.esm.authentication.util.AuthenticationResourceFactoryImpl"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated esm -->
+      <package
+            uri="http://blackbelt.hu/judo/meta/esm/authorization"
+            class="hu.blackbelt.judo.meta.esm.authorization.AuthorizationPackage"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.extension_parser">
+      <!-- @generated esm -->
+      <parser
+            type="authorization"
+            class="hu.blackbelt.judo.meta.esm.authorization.util.AuthorizationResourceFactoryImpl"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated esm -->
+      <package
+            uri="http://blackbelt.hu/judo/meta/esm/measure"
+            class="hu.blackbelt.judo.meta.esm.measure.MeasurePackage"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.extension_parser">
+      <!-- @generated esm -->
+      <parser
+            type="measure"
+            class="hu.blackbelt.judo.meta.esm.measure.util.MeasureResourceFactoryImpl"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated esm -->
+      <package
+            uri="http://blackbelt.hu/judo/meta/esm/facade"
+            class="hu.blackbelt.judo.meta.esm.facade.FacadePackage"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.extension_parser">
+      <!-- @generated esm -->
+      <parser
+            type="facade"
+            class="hu.blackbelt.judo.meta.esm.facade.util.FacadeResourceFactoryImpl"/>
+   </extension>
 </plugin>

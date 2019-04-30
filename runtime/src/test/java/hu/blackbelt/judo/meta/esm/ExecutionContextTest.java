@@ -29,8 +29,7 @@ class ExecutionContextTest {
 
         esmResource.getContents().add(newModelBuilder()
                 .withName("Model")
-                .withPackages(ImmutableList.of(
-                        newPackageBuilder().withName("Package1").build(),
+                .withElements(ImmutableList.of(newPackageBuilder().withName("Package1").build(),
                         newPackageBuilder().withName("Package2").build()))
                 .build());
 

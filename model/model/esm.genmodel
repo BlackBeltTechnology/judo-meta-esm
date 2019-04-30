@@ -8,19 +8,393 @@
   <genPackages prefix="Esm" basePackage="hu.blackbelt.judo.meta" resource="XMI" disposableProviderFactory="true"
       dataTypeConverters="true" extensibleProviderFactory="true" childCreationExtenders="true"
       ecorePackage="esm.ecore#/">
-    <nestedGenPackages prefix="Namespace" resource="XMI" disposableProviderFactory="true"
-        dataTypeConverters="true" extensibleProviderFactory="true" childCreationExtenders="true"
-        fileExtensions="judo-meta-esm-namespace" ecorePackage="esm.ecore#//namespace">
+    <nestedGenPackages prefix="Namespace" basePackage="hu.blackbelt.judo.meta.esm"
+        resource="XMI" disposableProviderFactory="true" dataTypeConverters="true"
+        extensibleProviderFactory="true" childCreationExtenders="true" fileExtensions="judo-meta-esm-namespace"
+        ecorePackage="esm.ecore#//namespace">
       <genClasses image="false" ecoreClass="esm.ecore#//namespace/NamedElement">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//namespace/NamedElement/name"/>
       </genClasses>
       <genClasses image="false" ecoreClass="esm.ecore#//namespace/Namespace">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//namespace/Namespace/elements"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//namespace/Namespace/packages"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//namespace/Namespace/packageDefaultTransferObjects"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//namespace/Namespace/generated"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//namespace/Model"/>
+      <genClasses ecoreClass="esm.ecore#//namespace/Model">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//namespace/Model/packageGenerated"/>
+      </genClasses>
       <genClasses ecoreClass="esm.ecore#//namespace/Package"/>
       <genClasses image="false" ecoreClass="esm.ecore#//namespace/NamespaceElement"/>
+      <genClasses image="false" ecoreClass="esm.ecore#//namespace/Element"/>
+    </nestedGenPackages>
+    <nestedGenPackages prefix="Type" basePackage="hu.blackbelt.judo.meta.esm" resource="XMI"
+        disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
+        childCreationExtenders="true" ecorePackage="esm.ecore#//type">
+      <genDataTypes ecoreDataType="esm.ecore#//type/RegExp"/>
+      <genDataTypes ecoreDataType="esm.ecore#//type/XmlNamespace"/>
+      <genDataTypes ecoreDataType="esm.ecore#//type/XmlElement"/>
+      <genClasses image="false" ecoreClass="esm.ecore#//type/Primitive"/>
+      <genClasses ecoreClass="esm.ecore#//type/CustomType"/>
+      <genClasses ecoreClass="esm.ecore#//type/StringType">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//type/StringType/maxLength"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//type/StringType/regExp"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//type/NumericType">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//type/NumericType/precision"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//type/NumericType/scale"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//type/BooleanType"/>
+      <genClasses ecoreClass="esm.ecore#//type/EnumerationType">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//type/EnumerationType/members"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//type/EnumerationMember">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//type/EnumerationMember/ordinal"/>
+      </genClasses>
+      <genClasses image="false" ecoreClass="esm.ecore#//type/Type"/>
+      <genClasses image="false" ecoreClass="esm.ecore#//type/DataType"/>
+      <genClasses ecoreClass="esm.ecore#//type/XMLType">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//type/XMLType/xmlNamespace"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//type/XMLType/xmlElement"/>
+      </genClasses>
+      <genClasses image="false" ecoreClass="esm.ecore#//type/Cardinality">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//type/Cardinality/lower"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//type/Cardinality/upper"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//type/PasswordType"/>
+      <genClasses ecoreClass="esm.ecore#//type/DateType"/>
+      <genClasses ecoreClass="esm.ecore#//type/TimestampType"/>
+      <genClasses image="false" ecoreClass="esm.ecore#//type/FlatPrimitiveType"/>
+    </nestedGenPackages>
+    <nestedGenPackages prefix="Data" basePackage="hu.blackbelt.judo.meta.esm" resource="XMI"
+        disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
+        childCreationExtenders="true" ecorePackage="esm.ecore#//data">
+      <genClasses ecoreClass="esm.ecore#//data/EntityType">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//data/EntityType/superEntityTypes"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//data/EntityType/abstract"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//data/EntityType/attributes"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//data/EntityType/relations"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//data/EntityType/defaultTransferObjectType"/>
+      </genClasses>
+      <genClasses image="false" ecoreClass="esm.ecore#//data/RelationFeature"/>
+      <genClasses image="false" ecoreClass="esm.ecore#//data/AttributeFeature">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//data/AttributeFeature/required"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//data/TwoWayEndpoint">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//data/TwoWayEndpoint/partner"/>
+      </genClasses>
+      <genClasses image="false" ecoreClass="esm.ecore#//data/PrimitiveTypedElement">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//data/PrimitiveTypedElement/dataType"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//data/OneWayEndpoint">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//data/OneWayEndpoint/containment"/>
+      </genClasses>
+      <genClasses image="false" ecoreClass="esm.ecore#//data/TargetedRelation"/>
+      <genClasses ecoreClass="esm.ecore#//data/Attribute">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//data/Attribute/identifier"/>
+      </genClasses>
+      <genClasses image="false" ecoreClass="esm.ecore#//data/ReferenceTypedElement">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//data/ReferenceTypedElement/target"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//data/DataProperty"/>
+      <genClasses ecoreClass="esm.ecore#//data/NavigationProperty">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//data/NavigationProperty/selfNavigation"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//data/StaticNavigation"/>
+      <genClasses image="false" ecoreClass="esm.ecore#//data/PrimitiveAccessor">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//data/PrimitiveAccessor/getterExpression"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//data/PrimitiveAccessor/setterExpression"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//data/StaticData"/>
+      <genClasses image="false" ecoreClass="esm.ecore#//data/ReferenceAccessor">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//data/ReferenceAccessor/getterExpression"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//data/ReferenceAccessor/setterExpression"/>
+      </genClasses>
+    </nestedGenPackages>
+    <nestedGenPackages prefix="Script" basePackage="hu.blackbelt.judo.meta.esm" resource="XMI"
+        disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
+        childCreationExtenders="true" ecorePackage="esm.ecore#//script">
+      <genDataTypes ecoreDataType="esm.ecore#//script/Script"/>
+    </nestedGenPackages>
+    <nestedGenPackages prefix="Expression" basePackage="hu.blackbelt.judo.meta.esm"
+        resource="XMI" disposableProviderFactory="true" dataTypeConverters="true"
+        extensibleProviderFactory="true" childCreationExtenders="true" ecorePackage="esm.ecore#//expression">
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//expression/ExpressionDialect">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//expression/ExpressionDialect/JQL"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//expression/ExpressionDialect/XML"/>
+      </genEnums>
+      <genClasses image="false" ecoreClass="esm.ecore#//expression/ExpressionType">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//expression/ExpressionType/expression"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//expression/ExpressionType/dialect"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//expression/ReferenceExpressionType"/>
+      <genClasses ecoreClass="esm.ecore#//expression/ReferenceSelectorType"/>
+      <genClasses ecoreClass="esm.ecore#//expression/DataExpressionType"/>
+      <genClasses ecoreClass="esm.ecore#//expression/AttributeSelectorType"/>
+      <genClasses ecoreClass="esm.ecore#//expression/LogicalExpressionType"/>
+    </nestedGenPackages>
+    <nestedGenPackages prefix="Accesspoint" basePackage="hu.blackbelt.judo.meta.esm"
+        resource="XMI" disposableProviderFactory="true" dataTypeConverters="true"
+        extensibleProviderFactory="true" childCreationExtenders="true" ecorePackage="esm.ecore#//accesspoint">
+      <genClasses ecoreClass="esm.ecore#//accesspoint/AccessPoint">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//accesspoint/AccessPoint/exposedServices"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//accesspoint/AccessPoint/exposedGraphs"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//accesspoint/ExposedGraph">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//accesspoint/ExposedGraph/entryTransferObjectType"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//accesspoint/ExposedGraph/staticNavigation"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//accesspoint/ExposedService">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//accesspoint/ExposedService/operation"/>
+      </genClasses>
+    </nestedGenPackages>
+    <nestedGenPackages prefix="View" basePackage="hu.blackbelt.judo.meta.esm" resource="XMI"
+        disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
+        childCreationExtenders="true" ecorePackage="esm.ecore#//view">
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//view/EventType">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/EventType/SYSTEM_CHANGED"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/EventType/USER_CHANGED"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/EventType/ENABLED"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/EventType/DISABLED"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/EventType/SHOWN"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/EventType/HIDE"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/EventType/LOADED"/>
+      </genEnums>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//view/ViewType">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/ViewType/LIST"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/ViewType/GRID"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/ViewType/TILE"/>
+      </genEnums>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//view/LayoutType">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/LayoutType/HORIZONTAL"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/LayoutType/VERTICAL"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/LayoutType/TAB"/>
+      </genEnums>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//view/AlignmentType">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/AlignmentType/TOP"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/AlignmentType/BOTTOM"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/AlignmentType/LEFT"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/AlignmentType/RIGHT"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/AlignmentType/CENTER"/>
+      </genEnums>
+      <genClasses ecoreClass="esm.ecore#//view/Container">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//view/Container/components"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//view/Container/layout"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//view/Container/title"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//view/Container/alignment"/>
+      </genClasses>
+      <genClasses image="false" ecoreClass="esm.ecore#//view/Component">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//view/Component/label"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//view/Component/parentView"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//view/Widget">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//view/Widget/transferAttribute"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//view/Widget/emittedEvents"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//view/ObjectView">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//view/ObjectView/transferObject"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//view/ObjectView/viewType"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//view/ObjectView/controls"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//view/Groupbox"/>
+      <genClasses ecoreClass="esm.ecore#//view/Placeholder">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//view/Placeholder/popup"/>
+      </genClasses>
+      <genClasses image="false" ecoreClass="esm.ecore#//view/Navigation">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//view/Navigation/navigationView"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//view/Navigation/rangeView"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//view/Navigation/transferRelation"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//view/Link">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//view/Link/target"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//view/Link/text"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//view/Embedded"/>
+      <genClasses ecoreClass="esm.ecore#//view/Action">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//view/Action/target"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//view/Action/operation"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//view/Action/resultView"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//view/Action/faultViews"/>
+      </genClasses>
+      <genClasses image="false" ecoreClass="esm.ecore#//view/Control">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//view/Control/controller"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//view/Control/components"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//view/VisibleControl"/>
+      <genClasses ecoreClass="esm.ecore#//view/EnabledControl"/>
+      <genClasses image="false" ecoreClass="esm.ecore#//view/ViewControl"/>
+      <genClasses ecoreClass="esm.ecore#//view/Event">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//view/Event/eventType"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//view/Event/triggered"/>
+      </genClasses>
+      <genClasses image="false" ecoreClass="esm.ecore#//view/MenuComponent">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//view/MenuComponent/subMenus"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//view/MenuComponent/menuItems"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//view/MenuBar"/>
+      <genClasses ecoreClass="esm.ecore#//view/Menu"/>
+      <genClasses image="false" ecoreClass="esm.ecore#//view/MenuItem">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//view/MenuItem/view"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//view/MenuItem/target"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//view/EntryMenuItem">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//view/EntryMenuItem/selector"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//view/ActionMenuItem">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//view/ActionMenuItem/exposedService"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//view/UserInterface">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//view/UserInterface/mainView"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//view/UserInterface/selector"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//view/Renderer"/>
+      <genClasses ecoreClass="esm.ecore#//view/Back"/>
+      <genClasses ecoreClass="esm.ecore#//view/UnboundActionLink">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//view/UnboundActionLink/actionView"/>
+      </genClasses>
+    </nestedGenPackages>
+    <nestedGenPackages prefix="Authentication" basePackage="hu.blackbelt.judo.meta.esm"
+        resource="XMI" disposableProviderFactory="true" dataTypeConverters="true"
+        extensibleProviderFactory="true" childCreationExtenders="true" ecorePackage="esm.ecore#//authentication">
+      <genClasses ecoreClass="esm.ecore#//authentication/PasswordAuthenticatedUser">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//authentication/PasswordAuthenticatedUser/password"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//authentication/PasswordAuthenticatedUser/login"/>
+      </genClasses>
+      <genClasses image="false" ecoreClass="esm.ecore#//authentication/AuthenticatedUser">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//authentication/AuthenticatedUser/user"/>
+      </genClasses>
+    </nestedGenPackages>
+    <nestedGenPackages prefix="Authorization" basePackage="hu.blackbelt.judo.meta.esm"
+        resource="XMI" disposableProviderFactory="true" dataTypeConverters="true"
+        extensibleProviderFactory="true" childCreationExtenders="true" ecorePackage="esm.ecore#//authorization">
+      <genClasses ecoreClass="esm.ecore#//authorization/AuthorizationResource">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//authorization/AuthorizationResource/operations"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//authorization/AuthorizationResource/includedAuthorizationResources"/>
+      </genClasses>
+    </nestedGenPackages>
+    <nestedGenPackages prefix="Measure" basePackage="hu.blackbelt.judo.meta.esm" resource="XMI"
+        disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
+        childCreationExtenders="true" ecorePackage="esm.ecore#//measure">
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//measure/DurationType">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//measure/DurationType/millisecond"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//measure/DurationType/second"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//measure/DurationType/minute"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//measure/DurationType/hour"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//measure/DurationType/day"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//measure/DurationType/week"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//measure/DurationType/month"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//measure/DurationType/year"/>
+      </genEnums>
+      <genClasses ecoreClass="esm.ecore#//measure/Measure">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//measure/Measure/units"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//measure/Measure/symbol"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//measure/Measure/terms"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//measure/MeasuredType">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//measure/MeasuredType/storeUnit"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//measure/Unit">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//measure/Unit/rateDividend"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//measure/Unit/rateDivisor"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//measure/Unit/symbol"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//measure/MeasureDefinitionTerm">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//measure/MeasureDefinitionTerm/exponent"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//measure/MeasureDefinitionTerm/unit"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//measure/DurationUnit">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//measure/DurationUnit/unitType"/>
+      </genClasses>
+    </nestedGenPackages>
+    <nestedGenPackages prefix="Facade" basePackage="hu.blackbelt.judo.meta.esm" resource="XMI"
+        disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
+        childCreationExtenders="true" ecorePackage="esm.ecore#//facade">
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//facade/EntityReferenceType">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//facade/EntityReferenceType/REQUIRED"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//facade/EntityReferenceType/OPTIONAL"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//facade/EntityReferenceType/NOT_SUPPORTED"/>
+      </genEnums>
+      <genClasses ecoreClass="esm.ecore#//facade/TransferObjectType">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//facade/TransferObjectType/representation"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//facade/TransferObjectType/relations"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//facade/TransferObjectType/attributes"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//facade/TransferObjectType/entityType"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//facade/TransferObjectType/operations"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//facade/TransferObjectType/entityReferencePresence"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//facade/TransferObjectType/mixins"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//facade/TransferRelation">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//facade/TransferRelation/defaultValue"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//facade/TransferRelation/range"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//facade/TransferRelation/referenceTypedElement"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//facade/TransferRelation/target"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//facade/TransferRelation/embedded"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//facade/TransferAttribute">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//facade/TransferAttribute/required"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//facade/TransferAttribute/defaultValue"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//facade/TransferAttribute/primitiveTypedElement"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//facade/TransferAttribute/dataType"/>
+      </genClasses>
+      <genClasses image="false" ecoreClass="esm.ecore#//facade/Operation">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//facade/Operation/body"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//facade/Operation/output"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//facade/Operation/faults"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//facade/Operation/undefined"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//facade/Operation/input"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//facade/UnboundOperation"/>
+      <genClasses ecoreClass="esm.ecore#//facade/BoundOperation"/>
+      <genClasses ecoreClass="esm.ecore#//facade/Parameter">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//facade/Parameter/type"/>
+      </genClasses>
     </nestedGenPackages>
   </genPackages>
 </genmodel:GenModel>
