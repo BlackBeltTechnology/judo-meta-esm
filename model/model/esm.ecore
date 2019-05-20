@@ -12,9 +12,6 @@
           eType="#//namespace/NamespaceElement" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="packageDefaultTransferObjects"
           eType="#//namespace/Package"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="generated" lowerBound="1"
-          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
-          defaultValueLiteral="false"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Model" eSuperTypes="#//namespace/Namespace #//namespace/NamedElement">
       <eStructuralFeatures xsi:type="ecore:EReference" name="packageGenerated" lowerBound="1"
@@ -81,15 +78,10 @@
           eType="#//data/AttributeFeature" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="relations" upperBound="-1"
           eType="#//data/RelationFeature" containment="true"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="defaultTransferObjectType"
-          lowerBound="1" eType="#//facade/TransferObjectType"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="RelationFeature" abstract="true" eSuperTypes="#//data/ReferenceTypedElement"/>
     <eClassifiers xsi:type="ecore:EClass" name="AttributeFeature" abstract="true"
-        eSuperTypes="#//data/PrimitiveTypedElement">
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="required" lowerBound="1"
-          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
-    </eClassifiers>
+        eSuperTypes="#//data/PrimitiveTypedElement"/>
     <eClassifiers xsi:type="ecore:EClass" name="TwoWayEndpoint" eSuperTypes="#//data/RelationFeature">
       <eStructuralFeatures xsi:type="ecore:EReference" name="partner" lowerBound="1"
           eType="#//data/TwoWayEndpoint"/>
@@ -98,6 +90,8 @@
         eSuperTypes="#//namespace/NamedElement">
       <eStructuralFeatures xsi:type="ecore:EReference" name="dataType" lowerBound="1"
           eType="#//type/Primitive"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="required" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="OneWayEndpoint" eSuperTypes="#//data/TargetedRelation">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="containment" lowerBound="1"
@@ -116,11 +110,7 @@
           eType="#//data/EntityType"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="DataProperty" eSuperTypes="#//data/PrimitiveAccessor #//data/AttributeFeature"/>
-    <eClassifiers xsi:type="ecore:EClass" name="NavigationProperty" eSuperTypes="#//data/ReferenceAccessor #//data/TargetedRelation">
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="selfNavigation" lowerBound="1"
-          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBooleanObject"
-          defaultValueLiteral="false"/>
-    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="NavigationProperty" eSuperTypes="#//data/ReferenceAccessor #//data/TargetedRelation"/>
     <eClassifiers xsi:type="ecore:EClass" name="StaticNavigation" eSuperTypes="#//data/ReferenceAccessor #//namespace/NamespaceElement #//data/ReferenceTypedElement"/>
     <eClassifiers xsi:type="ecore:EClass" name="PrimitiveAccessor" abstract="true">
       <eStructuralFeatures xsi:type="ecore:EReference" name="getterExpression" lowerBound="1"
@@ -165,8 +155,8 @@
           eType="#//accesspoint/ExposedGraph" containment="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="ExposedGraph" eSuperTypes="#//namespace/NamedElement #//type/Cardinality">
-      <eStructuralFeatures xsi:type="ecore:EReference" name="entryTransferObjectType"
-          lowerBound="1" eType="#//facade/TransferObjectType"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
+          eType="#//facade/TransferObjectType"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="staticNavigation" lowerBound="1"
           eType="#//data/StaticNavigation"/>
     </eClassifiers>
