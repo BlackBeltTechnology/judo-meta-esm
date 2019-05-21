@@ -5,7 +5,6 @@ import hu.blackbelt.osgi.utils.osgi.api.BundleTrackerManager;
 import hu.blackbelt.osgi.utils.osgi.api.BundleUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.eclipse.emf.common.util.URI;
-import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
 import org.osgi.framework.*;
 import org.osgi.service.component.ComponentContext;
 import org.osgi.service.component.annotations.Activate;
@@ -21,6 +20,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
 
+import static hu.blackbelt.judo.meta.esm.runtime.EsmModelLoader.createEsmResourceSet;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmModelLoader.loadEsmModel;
 
 @Component(immediate = true)
@@ -52,6 +52,9 @@ public class EsmModelBundleTracker {
     private static class EsmBundlePredicate implements Predicate<Bundle> {
         @Override
         public boolean test(Bundle trackedBundle) {
+            if (log.isDebugEnabled()) {
+                log.debug("Checking bundle form Esm-Models header: " + trackedBundle.getSymbolicName());
+            }
             return BundleUtil.hasHeader(trackedBundle, ESM_MODELS);
         }
     }
@@ -68,6 +71,9 @@ public class EsmModelBundleTracker {
         public void accept(Bundle trackedBundle) {
             List<Map<String, String>> entries = BundleUtil.getHeaderEntries(trackedBundle, ESM_MODELS);
 
+            if (log.isDebugEnabled()) {
+                log.debug("Esm-Models header found: " + trackedBundle.getSymbolicName());
+            }
 
             for (Map<String, String> params : entries) {
                 String key = params.get(EsmModel.NAME);
@@ -80,12 +86,11 @@ public class EsmModelBundleTracker {
                             // Unpack model
                             try {
                                 File file = BundleUtil.copyBundleFileToPersistentStorage(trackedBundle, key + ".judo-meta-esm", params.get("file"));
-                                Version version = bundleContext.getBundle().getVersion();
-
-                                // TODO: JNG-55 Copy mapping XLSX
+                                log.info("Loading ESM Model file: " + file.getAbsoluteFile());
+                                Version version = trackedBundle.getVersion();
 
                                 EsmModel esmModel = loadEsmModel(
-                                        new ResourceSetImpl(),
+                                        createEsmResourceSet(),
                                         URI.createURI(file.getAbsolutePath()),
                                         params.get(EsmModel.NAME),
                                         version.toString(),
