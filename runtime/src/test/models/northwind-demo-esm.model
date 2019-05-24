@@ -253,7 +253,11 @@
       <relations xsi:type="data:OneWayEndpoint" xmi:id="_6QtRsLwNEeiOuYiCo6IbXQ" lower="1" name="product" target="_6XH80INkEeiLE-B2bbL0fg"/>
     </elements>
     <elements xsi:type="facade:UnboundOperation" name="getAllOrders">
-      <input upper="-1" name="input" type="//@elements.3/@elements.1"/>
+      <output upper="-1" name="output" type="//@elements.3/@elements.2"/>
+    </elements>
+    <elements xsi:type="facade:UnboundOperation" name="insertOrder">
+      <output lower="1" name="output" type="//@elements.3/@elements.2"/>
+      <input lower="1" name="input" type="//@elements.3/@elements.2"/>
     </elements>
   </elements>
   <elements xsi:type="namespace:Package" xmi:id="_bBDnQHsJEemvFMSslCncdA" name="service">
@@ -277,6 +281,7 @@
     </elements>
     <elements xsi:type="accesspoint:AccessPoint" name="internalAP">
       <exposedServices operation="//@elements.2/@elements.4"/>
+      <exposedServices operation="//@elements.2/@elements.5"/>
     </elements>
   </elements>
 </namespace:Model>
