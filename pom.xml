@@ -48,6 +48,7 @@
     <modules>
         <module>generator</module>
         <module>model</module>
+        <module>designer</module>
         <module>runtime</module>
         <module>feature</module>
         <module>site</module>
@@ -78,6 +79,12 @@
             <id>eclipse</id>
             <layout>p2</layout>
             <url>${eclipse-p2-base}</url>
+        </repository>
+    
+        <repository>
+            <id>sirius</id>
+            <layout>p2</layout>
+            <url>http://download.eclipse.org/sirius/updates/releases/6.1.2/photon</url>
         </repository>
     </repositories>
     
