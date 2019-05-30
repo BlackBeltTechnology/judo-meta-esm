@@ -147,9 +147,7 @@
             ecoreFeature="ecore:EReference esm.ecore#//accesspoint/ExposedService/operation"/>
       </genClasses>
     </nestedGenPackages>
-    <nestedGenPackages prefix="Gui" basePackage="hu.blackbelt.judo.meta.esm" resource="XMI"
-        disposableProviderFactory="true" extensibleProviderFactory="true" childCreationExtenders="true"
-        ecorePackage="esm.ecore#//gui">
+    <nestedGenPackages prefix="Gui" disposableProviderFactory="true" ecorePackage="esm.ecore#//gui">
       <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//gui/EventType">
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//gui/EventType/SYSTEM_CHANGED"/>
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//gui/EventType/USER_CHANGED"/>
