@@ -163,68 +163,68 @@
           eType="#//facade/UnboundOperation"/>
     </eClassifiers>
   </eSubpackages>
-  <eSubpackages name="view" nsURI="http://blackbelt.hu/judo/meta/esm/view" nsPrefix="view">
+  <eSubpackages name="gui" nsURI="http://blackbelt.hu/judo/meta/esm/gui" nsPrefix="gui">
     <eClassifiers xsi:type="ecore:EClass" name="Container" eSuperTypes="#//namespace/NamedElement">
       <eStructuralFeatures xsi:type="ecore:EReference" name="components" upperBound="-1"
-          eType="#//view/Component" containment="true"/>
+          eType="#//gui/Component" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="layout" lowerBound="1"
-          eType="#//view/LayoutType"/>
+          eType="#//gui/LayoutType"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="title" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="alignment" lowerBound="1"
-          eType="#//view/AlignmentType"/>
+          eType="#//gui/AlignmentType"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Component" abstract="true" eSuperTypes="#//namespace/NamedElement">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="parentView" lowerBound="1"
-          eType="#//view/ObjectView" transient="true" derived="true"/>
+          eType="#//gui/ObjectView" transient="true" derived="true"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="Widget" eSuperTypes="#//view/Component">
+    <eClassifiers xsi:type="ecore:EClass" name="Widget" eSuperTypes="#//gui/Component">
       <eStructuralFeatures xsi:type="ecore:EReference" name="transferAttribute" lowerBound="1"
           eType="#//facade/TransferAttribute"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="emittedEvents" upperBound="-1"
-          eType="#//view/Event" containment="true"/>
+          eType="#//gui/Event" containment="true"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="ObjectView" eSuperTypes="#//view/Container #//namespace/NamespaceElement">
+    <eClassifiers xsi:type="ecore:EClass" name="ObjectView" eSuperTypes="#//gui/Container #//namespace/NamespaceElement">
       <eStructuralFeatures xsi:type="ecore:EReference" name="transferObject" lowerBound="1"
           eType="#//facade/TransferObjectType"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="viewType" lowerBound="1"
-          eType="#//view/ViewType"/>
+          eType="#//gui/ViewType"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="controls" upperBound="-1"
-          eType="#//view/Control" containment="true"/>
+          eType="#//gui/Control" containment="true"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="Groupbox" eSuperTypes="#//view/Container #//view/Component"/>
-    <eClassifiers xsi:type="ecore:EClass" name="Placeholder" eSuperTypes="#//view/Component">
+    <eClassifiers xsi:type="ecore:EClass" name="Groupbox" eSuperTypes="#//gui/Container #//gui/Component"/>
+    <eClassifiers xsi:type="ecore:EClass" name="Placeholder" eSuperTypes="#//gui/Component">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="popup" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="Navigation" abstract="true" eSuperTypes="#//view/Component">
+    <eClassifiers xsi:type="ecore:EClass" name="Navigation" abstract="true" eSuperTypes="#//gui/Component">
       <eStructuralFeatures xsi:type="ecore:EReference" name="navigationView" lowerBound="1"
-          eType="#//view/ObjectView"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="rangeView" eType="#//view/ObjectView"/>
+          eType="#//gui/ObjectView"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="rangeView" eType="#//gui/ObjectView"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="transferRelation" lowerBound="1"
           eType="#//facade/TransferRelation"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="Link" eSuperTypes="#//view/Navigation">
-      <eStructuralFeatures xsi:type="ecore:EReference" name="target" eType="#//view/Placeholder"/>
+    <eClassifiers xsi:type="ecore:EClass" name="Link" eSuperTypes="#//gui/Navigation">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="target" eType="#//gui/Placeholder"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="text" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="Embedded" eSuperTypes="#//view/Navigation"/>
-    <eClassifiers xsi:type="ecore:EClass" name="Action" eSuperTypes="#//view/Component">
-      <eStructuralFeatures xsi:type="ecore:EReference" name="target" eType="#//view/Placeholder"/>
+    <eClassifiers xsi:type="ecore:EClass" name="Embedded" eSuperTypes="#//gui/Navigation"/>
+    <eClassifiers xsi:type="ecore:EClass" name="Action" eSuperTypes="#//gui/Component">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="target" eType="#//gui/Placeholder"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="operation" lowerBound="1"
           eType="#//facade/Operation"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="resultView" eType="#//view/ObjectView"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="resultView" eType="#//gui/ObjectView"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="faultViews" upperBound="-1"
-          eType="#//view/ObjectView"/>
+          eType="#//gui/ObjectView"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Control" abstract="true">
       <eStructuralFeatures xsi:type="ecore:EReference" name="controller" lowerBound="1"
           eType="#//facade/TransferAttribute"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="components" upperBound="-1"
-          eType="#//view/Component"/>
+          eType="#//gui/Component"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="VisibleControl" eSuperTypes="#//view/Control"/>
-    <eClassifiers xsi:type="ecore:EClass" name="EnabledControl" eSuperTypes="#//view/Control"/>
+    <eClassifiers xsi:type="ecore:EClass" name="VisibleControl" eSuperTypes="#//gui/Control"/>
+    <eClassifiers xsi:type="ecore:EClass" name="EnabledControl" eSuperTypes="#//gui/Control"/>
     <eClassifiers xsi:type="ecore:EEnum" name="EventType">
       <eLiterals name="SYSTEM_CHANGED"/>
       <eLiterals name="USER_CHANGED" value="1"/>
@@ -244,46 +244,46 @@
       <eLiterals name="VERTICAL" value="1"/>
       <eLiterals name="TAB" value="2"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="ViewControl" abstract="true" eSuperTypes="#//view/Component"/>
+    <eClassifiers xsi:type="ecore:EClass" name="ViewControl" abstract="true" eSuperTypes="#//gui/Component"/>
     <eClassifiers xsi:type="ecore:EClass" name="Event">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="eventType" lowerBound="1"
-          eType="#//view/EventType"/>
+          eType="#//gui/EventType"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="triggered" lowerBound="1"
-          eType="#//view/Action"/>
+          eType="#//gui/Action"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="MenuComponent" abstract="true" eSuperTypes="#//view/Component">
+    <eClassifiers xsi:type="ecore:EClass" name="MenuComponent" abstract="true" eSuperTypes="#//gui/Component">
       <eStructuralFeatures xsi:type="ecore:EReference" name="subMenus" upperBound="-1"
-          eType="#//view/Menu" containment="true"/>
+          eType="#//gui/Menu" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="menuItems" upperBound="-1"
-          eType="#//view/MenuItem" containment="true"/>
+          eType="#//gui/MenuItem" containment="true"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="MenuBar" eSuperTypes="#//view/MenuComponent"/>
-    <eClassifiers xsi:type="ecore:EClass" name="Menu" eSuperTypes="#//view/MenuComponent"/>
+    <eClassifiers xsi:type="ecore:EClass" name="MenuBar" eSuperTypes="#//gui/MenuComponent"/>
+    <eClassifiers xsi:type="ecore:EClass" name="Menu" eSuperTypes="#//gui/MenuComponent"/>
     <eClassifiers xsi:type="ecore:EClass" name="MenuItem" abstract="true">
       <eStructuralFeatures xsi:type="ecore:EReference" name="view" lowerBound="1"
-          eType="#//view/ObjectView"/>
+          eType="#//gui/ObjectView"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
-          eType="#//view/Placeholder"/>
+          eType="#//gui/Placeholder"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="EntryMenuItem" eSuperTypes="#//view/MenuItem">
+    <eClassifiers xsi:type="ecore:EClass" name="EntryMenuItem" eSuperTypes="#//gui/MenuItem">
       <eStructuralFeatures xsi:type="ecore:EReference" name="selector" lowerBound="1"
           eType="#//data/StaticNavigation"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="ActionMenuItem" eSuperTypes="#//view/MenuItem">
+    <eClassifiers xsi:type="ecore:EClass" name="ActionMenuItem" eSuperTypes="#//gui/MenuItem">
       <eStructuralFeatures xsi:type="ecore:EReference" name="exposedService" lowerBound="1"
           eType="#//facade/Operation"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="UserInterface" eSuperTypes="#//namespace/NamespaceElement">
       <eStructuralFeatures xsi:type="ecore:EReference" name="mainView" lowerBound="1"
-          eType="#//view/ObjectView"/>
+          eType="#//gui/ObjectView"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="selector" eType="#//data/StaticNavigation"
           containment="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Renderer"/>
-    <eClassifiers xsi:type="ecore:EClass" name="Back" eSuperTypes="#//view/ViewControl"/>
-    <eClassifiers xsi:type="ecore:EClass" name="UnboundActionLink" eSuperTypes="#//view/Component">
+    <eClassifiers xsi:type="ecore:EClass" name="Back" eSuperTypes="#//gui/ViewControl"/>
+    <eClassifiers xsi:type="ecore:EClass" name="UnboundActionLink" eSuperTypes="#//gui/Component">
       <eStructuralFeatures xsi:type="ecore:EReference" name="actionView" lowerBound="1"
-          eType="#//view/ObjectView"/>
+          eType="#//gui/ObjectView"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="AlignmentType">
       <eLiterals name="TOP"/>

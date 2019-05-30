@@ -147,129 +147,129 @@
             ecoreFeature="ecore:EReference esm.ecore#//accesspoint/ExposedService/operation"/>
       </genClasses>
     </nestedGenPackages>
-    <nestedGenPackages prefix="View" basePackage="hu.blackbelt.judo.meta.esm" resource="XMI"
-        disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
-        childCreationExtenders="true" ecorePackage="esm.ecore#//view">
-      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//view/EventType">
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/EventType/SYSTEM_CHANGED"/>
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/EventType/USER_CHANGED"/>
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/EventType/ENABLED"/>
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/EventType/DISABLED"/>
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/EventType/SHOWN"/>
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/EventType/HIDE"/>
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/EventType/LOADED"/>
+    <nestedGenPackages prefix="Gui" basePackage="hu.blackbelt.judo.meta.esm" resource="XMI"
+        disposableProviderFactory="true" extensibleProviderFactory="true" childCreationExtenders="true"
+        ecorePackage="esm.ecore#//gui">
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//gui/EventType">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//gui/EventType/SYSTEM_CHANGED"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//gui/EventType/USER_CHANGED"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//gui/EventType/ENABLED"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//gui/EventType/DISABLED"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//gui/EventType/SHOWN"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//gui/EventType/HIDE"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//gui/EventType/LOADED"/>
       </genEnums>
-      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//view/ViewType">
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/ViewType/LIST"/>
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/ViewType/GRID"/>
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/ViewType/TILE"/>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//gui/ViewType">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//gui/ViewType/LIST"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//gui/ViewType/GRID"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//gui/ViewType/TILE"/>
       </genEnums>
-      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//view/LayoutType">
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/LayoutType/HORIZONTAL"/>
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/LayoutType/VERTICAL"/>
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/LayoutType/TAB"/>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//gui/LayoutType">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//gui/LayoutType/HORIZONTAL"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//gui/LayoutType/VERTICAL"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//gui/LayoutType/TAB"/>
       </genEnums>
-      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//view/AlignmentType">
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/AlignmentType/TOP"/>
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/AlignmentType/BOTTOM"/>
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/AlignmentType/LEFT"/>
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/AlignmentType/RIGHT"/>
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//view/AlignmentType/CENTER"/>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//gui/AlignmentType">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//gui/AlignmentType/TOP"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//gui/AlignmentType/BOTTOM"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//gui/AlignmentType/LEFT"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//gui/AlignmentType/RIGHT"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//gui/AlignmentType/CENTER"/>
       </genEnums>
-      <genClasses ecoreClass="esm.ecore#//view/Container">
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//view/Container/components"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//view/Container/layout"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//view/Container/title"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//view/Container/alignment"/>
+      <genClasses ecoreClass="esm.ecore#//gui/Container">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//gui/Container/components"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//gui/Container/layout"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//gui/Container/title"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//gui/Container/alignment"/>
       </genClasses>
-      <genClasses image="false" ecoreClass="esm.ecore#//view/Component">
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//view/Component/label"/>
+      <genClasses image="false" ecoreClass="esm.ecore#//gui/Component">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//gui/Component/label"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//view/Component/parentView"/>
+            ecoreFeature="ecore:EReference esm.ecore#//gui/Component/parentView"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//view/Widget">
+      <genClasses ecoreClass="esm.ecore#//gui/Widget">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//view/Widget/transferAttribute"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//view/Widget/emittedEvents"/>
+            ecoreFeature="ecore:EReference esm.ecore#//gui/Widget/transferAttribute"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//gui/Widget/emittedEvents"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//view/ObjectView">
+      <genClasses ecoreClass="esm.ecore#//gui/ObjectView">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//view/ObjectView/transferObject"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//view/ObjectView/viewType"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//view/ObjectView/controls"/>
+            ecoreFeature="ecore:EReference esm.ecore#//gui/ObjectView/transferObject"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//gui/ObjectView/viewType"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//gui/ObjectView/controls"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//view/Groupbox"/>
-      <genClasses ecoreClass="esm.ecore#//view/Placeholder">
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//view/Placeholder/popup"/>
+      <genClasses ecoreClass="esm.ecore#//gui/Groupbox"/>
+      <genClasses ecoreClass="esm.ecore#//gui/Placeholder">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//gui/Placeholder/popup"/>
       </genClasses>
-      <genClasses image="false" ecoreClass="esm.ecore#//view/Navigation">
+      <genClasses image="false" ecoreClass="esm.ecore#//gui/Navigation">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//view/Navigation/navigationView"/>
+            ecoreFeature="ecore:EReference esm.ecore#//gui/Navigation/navigationView"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//view/Navigation/rangeView"/>
+            ecoreFeature="ecore:EReference esm.ecore#//gui/Navigation/rangeView"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//view/Navigation/transferRelation"/>
+            ecoreFeature="ecore:EReference esm.ecore#//gui/Navigation/transferRelation"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//view/Link">
+      <genClasses ecoreClass="esm.ecore#//gui/Link">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//view/Link/target"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//view/Link/text"/>
+            ecoreFeature="ecore:EReference esm.ecore#//gui/Link/target"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//gui/Link/text"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//view/Embedded"/>
-      <genClasses ecoreClass="esm.ecore#//view/Action">
+      <genClasses ecoreClass="esm.ecore#//gui/Embedded"/>
+      <genClasses ecoreClass="esm.ecore#//gui/Action">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//view/Action/target"/>
+            ecoreFeature="ecore:EReference esm.ecore#//gui/Action/target"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//view/Action/operation"/>
+            ecoreFeature="ecore:EReference esm.ecore#//gui/Action/operation"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//view/Action/resultView"/>
+            ecoreFeature="ecore:EReference esm.ecore#//gui/Action/resultView"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//view/Action/faultViews"/>
+            ecoreFeature="ecore:EReference esm.ecore#//gui/Action/faultViews"/>
       </genClasses>
-      <genClasses image="false" ecoreClass="esm.ecore#//view/Control">
+      <genClasses image="false" ecoreClass="esm.ecore#//gui/Control">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//view/Control/controller"/>
+            ecoreFeature="ecore:EReference esm.ecore#//gui/Control/controller"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//view/Control/components"/>
+            ecoreFeature="ecore:EReference esm.ecore#//gui/Control/components"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//view/VisibleControl"/>
-      <genClasses ecoreClass="esm.ecore#//view/EnabledControl"/>
-      <genClasses image="false" ecoreClass="esm.ecore#//view/ViewControl"/>
-      <genClasses ecoreClass="esm.ecore#//view/Event">
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//view/Event/eventType"/>
+      <genClasses ecoreClass="esm.ecore#//gui/VisibleControl"/>
+      <genClasses ecoreClass="esm.ecore#//gui/EnabledControl"/>
+      <genClasses image="false" ecoreClass="esm.ecore#//gui/ViewControl"/>
+      <genClasses ecoreClass="esm.ecore#//gui/Event">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//gui/Event/eventType"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//view/Event/triggered"/>
+            ecoreFeature="ecore:EReference esm.ecore#//gui/Event/triggered"/>
       </genClasses>
-      <genClasses image="false" ecoreClass="esm.ecore#//view/MenuComponent">
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//view/MenuComponent/subMenus"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//view/MenuComponent/menuItems"/>
+      <genClasses image="false" ecoreClass="esm.ecore#//gui/MenuComponent">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//gui/MenuComponent/subMenus"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//gui/MenuComponent/menuItems"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//view/MenuBar"/>
-      <genClasses ecoreClass="esm.ecore#//view/Menu"/>
-      <genClasses image="false" ecoreClass="esm.ecore#//view/MenuItem">
+      <genClasses ecoreClass="esm.ecore#//gui/MenuBar"/>
+      <genClasses ecoreClass="esm.ecore#//gui/Menu"/>
+      <genClasses image="false" ecoreClass="esm.ecore#//gui/MenuItem">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//view/MenuItem/view"/>
+            ecoreFeature="ecore:EReference esm.ecore#//gui/MenuItem/view"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//view/MenuItem/target"/>
+            ecoreFeature="ecore:EReference esm.ecore#//gui/MenuItem/target"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//view/EntryMenuItem">
+      <genClasses ecoreClass="esm.ecore#//gui/EntryMenuItem">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//view/EntryMenuItem/selector"/>
+            ecoreFeature="ecore:EReference esm.ecore#//gui/EntryMenuItem/selector"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//view/ActionMenuItem">
+      <genClasses ecoreClass="esm.ecore#//gui/ActionMenuItem">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//view/ActionMenuItem/exposedService"/>
+            ecoreFeature="ecore:EReference esm.ecore#//gui/ActionMenuItem/exposedService"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//view/UserInterface">
+      <genClasses ecoreClass="esm.ecore#//gui/UserInterface">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//view/UserInterface/mainView"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//view/UserInterface/selector"/>
+            ecoreFeature="ecore:EReference esm.ecore#//gui/UserInterface/mainView"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//gui/UserInterface/selector"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//view/Renderer"/>
-      <genClasses ecoreClass="esm.ecore#//view/Back"/>
-      <genClasses ecoreClass="esm.ecore#//view/UnboundActionLink">
+      <genClasses ecoreClass="esm.ecore#//gui/Renderer"/>
+      <genClasses ecoreClass="esm.ecore#//gui/Back"/>
+      <genClasses ecoreClass="esm.ecore#//gui/UnboundActionLink">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//view/UnboundActionLink/actionView"/>
+            ecoreFeature="ecore:EReference esm.ecore#//gui/UnboundActionLink/actionView"/>
       </genClasses>
     </nestedGenPackages>
     <nestedGenPackages prefix="Authentication" basePackage="hu.blackbelt.judo.meta.esm"

@@ -11,7 +11,7 @@ import hu.blackbelt.judo.meta.esm.namespace.NamespacePackage;
 import hu.blackbelt.judo.meta.esm.script.ScriptPackage;
 import hu.blackbelt.judo.meta.esm.type.TypePackage;
 import hu.blackbelt.judo.meta.esm.util.EsmResourceFactoryImpl;
-import hu.blackbelt.judo.meta.esm.view.ViewPackage;
+import hu.blackbelt.judo.meta.esm.gui.GuiPackage;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.resource.ResourceSet;
@@ -34,7 +34,7 @@ public class EsmModelLoader {
         resourceSet.getPackageRegistry().put(ScriptPackage.eINSTANCE.getNsURI(), ScriptPackage.eINSTANCE);
         resourceSet.getPackageRegistry().put(ExpressionPackage.eINSTANCE.getNsURI(), ExpressionPackage.eINSTANCE);
         resourceSet.getPackageRegistry().put(AccesspointPackage.eINSTANCE.getNsURI(), AccesspointPackage.eINSTANCE);
-        resourceSet.getPackageRegistry().put(ViewPackage.eINSTANCE.getNsURI(), ViewPackage.eINSTANCE);
+        resourceSet.getPackageRegistry().put(GuiPackage.eINSTANCE.getNsURI(), GuiPackage.eINSTANCE);
         resourceSet.getPackageRegistry().put(AuthenticationPackage.eINSTANCE.getNsURI(), AuthenticationPackage.eINSTANCE);
         resourceSet.getPackageRegistry().put(AuthorizationPackage.eINSTANCE.getNsURI(), AuthorizationPackage.eINSTANCE);
         resourceSet.getPackageRegistry().put(MeasurePackage.eINSTANCE.getNsURI(), MeasurePackage.eINSTANCE);
