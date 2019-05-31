@@ -26,7 +26,7 @@ public class EsmUtils {
     /**
      * Mixins are transfer objects that container attributes, references and operations of another transfer object(s).
      */
-    private final EMap<TransferObjectType, hu.blackbelt.judo.meta.esm.runtime.tmp.Mixin> mixins;
+    private final EMap<TransferObjectType, hu.blackbelt.judo.meta.esm.runtime.temp.Mixin> mixins;
     private final EMap<TransferObjectType, Mixin> newMixins;
 
     private ResourceSet resourceSet;
@@ -39,7 +39,7 @@ public class EsmUtils {
                 URI.createURI("esmx:" + name));
 
         mixins = ECollections.asEMap(getEsmElement(TransferObjectType.class)
-                .collect(Collectors.toMap(transferObjectType -> transferObjectType, transferObjectType -> new hu.blackbelt.judo.meta.esm.runtime.tmp.Mixin(transferObjectType))));
+                .collect(Collectors.toMap(transferObjectType -> transferObjectType, transferObjectType -> new hu.blackbelt.judo.meta.esm.runtime.temp.Mixin(transferObjectType))));
 
         newMixins = ECollections.asEMap(getEsmElement(TransferObjectType.class)
                 .collect(Collectors.toMap(transferObjectType -> transferObjectType, transferObjectType -> newMixinBuilder()
@@ -57,8 +57,8 @@ public class EsmUtils {
             mixinTransferObjectType.getMixins().add(includedTransferObjectType);
         }
 
-        final hu.blackbelt.judo.meta.esm.runtime.tmp.Mixin mixin = mixins.get(mixinTransferObjectType);
-        final hu.blackbelt.judo.meta.esm.runtime.tmp.Mixin includedMixin = mixins.get(includedTransferObjectType);
+        final hu.blackbelt.judo.meta.esm.runtime.temp.Mixin mixin = mixins.get(mixinTransferObjectType);
+        final hu.blackbelt.judo.meta.esm.runtime.temp.Mixin includedMixin = mixins.get(includedTransferObjectType);
 
         if (mixin.getIncludes().contains(includedTransferObjectType)) {
             log.debug("Transfer object type {} is already included in {}", includedTransferObjectType.getName(), mixinTransferObjectType.getName());
@@ -79,8 +79,8 @@ public class EsmUtils {
     }
 
     public void removeFromMixin(final TransferObjectType mixinTransferObjectType, final TransferObjectType removedTransferObjectType) {
-        final hu.blackbelt.judo.meta.esm.runtime.tmp.Mixin mixin = mixins.get(mixinTransferObjectType);
-        final hu.blackbelt.judo.meta.esm.runtime.tmp.Mixin removedMixin = mixins.get(removedTransferObjectType);
+        final hu.blackbelt.judo.meta.esm.runtime.temp.Mixin mixin = mixins.get(mixinTransferObjectType);
+        final hu.blackbelt.judo.meta.esm.runtime.temp.Mixin removedMixin = mixins.get(removedTransferObjectType);
 
         if (mixin.getIncludes().contains(removedTransferObjectType)) {
             log.debug("Removing transfer object type {} from mixin {}", removedTransferObjectType.getName(), mixinTransferObjectType.getName());
@@ -115,7 +115,7 @@ public class EsmUtils {
         }
     }
 
-    public hu.blackbelt.judo.meta.esm.runtime.tmp.Mixin getMixin(final TransferObjectType transferObjectType) {
+    public hu.blackbelt.judo.meta.esm.runtime.temp.Mixin getMixin(final TransferObjectType transferObjectType) {
         return mixins.get(transferObjectType);
     }
 
