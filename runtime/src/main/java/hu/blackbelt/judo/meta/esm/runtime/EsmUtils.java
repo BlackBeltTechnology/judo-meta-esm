@@ -1,5 +1,6 @@
 package hu.blackbelt.judo.meta.esm.runtime;
 
+import hu.blackbelt.judo.meta.esm.extension.Mixin;
 import hu.blackbelt.judo.meta.esm.facade.TransferObjectType;
 import lombok.extern.slf4j.Slf4j;
 import org.eclipse.emf.common.notify.Notifier;
@@ -7,16 +8,9 @@ import org.eclipse.emf.common.util.ECollections;
 import org.eclipse.emf.common.util.EMap;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.common.util.UniqueEList;
-import org.eclipse.emf.ecore.EClass;
-import org.eclipse.emf.ecore.EPackage;
-import org.eclipse.emf.ecore.ETypedElement;
-import org.eclipse.emf.ecore.EcorePackage;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.resource.ResourceSet;
-import org.eclipse.emf.ecore.resource.URIHandler;
-import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
 import org.eclipse.emf.ecore.util.EcoreUtil;
-import org.eclipse.emf.ecore.xmi.impl.EcoreResourceFactoryImpl;
 
 import java.util.List;
 import java.util.Map;
@@ -24,28 +18,35 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
-import static org.eclipse.emf.ecore.util.builder.EcoreBuilders.*;
+import static hu.blackbelt.judo.meta.esm.extension.util.builder.ExtensionBuilders.*;
 
 @Slf4j
 public class EsmUtils {
 
-    public static final String HTTP_WWW_BLACKBELT_HU_META_ESM_EXTENSION = "http:///www.blackbelt.hu/meta/esm/extension";
-    public static final String ATTRIBUTE_CONTAINER = "AttributeContainer";
-    public static final String TRANSFER_ATTRIBUTE = "transferAttribute";
-    public static final String CONTAINERS = "containers";
-
     /**
      * Mixins are transfer objects that container attributes, references and operations of another transfer object(s).
      */
-    private final EMap<TransferObjectType, Mixin> mixins;
+    private final EMap<TransferObjectType, hu.blackbelt.judo.meta.esm.runtime.tmp.Mixin> mixins;
+    private final EMap<TransferObjectType, Mixin> newMixins;
 
     private ResourceSet resourceSet;
+    private final Resource extensionResource;
 
-    public EsmUtils(final ResourceSet resourceSet) {
+    public EsmUtils(final ResourceSet resourceSet, final String name) {
         this.resourceSet = resourceSet;
+        final ResourceSet extensionResourceSet = EsmExtensionModelLoader.createEsmExtensionResourceSet();
+        extensionResource = extensionResourceSet.createResource(
+                URI.createURI("esmx:" + name));
 
         mixins = ECollections.asEMap(getEsmElement(TransferObjectType.class)
-                .collect(Collectors.toMap(transferObjectType -> transferObjectType, transferObjectType -> new Mixin(transferObjectType))));
+                .collect(Collectors.toMap(transferObjectType -> transferObjectType, transferObjectType -> new hu.blackbelt.judo.meta.esm.runtime.tmp.Mixin(transferObjectType))));
+
+        newMixins = ECollections.asEMap(getEsmElement(TransferObjectType.class)
+                .collect(Collectors.toMap(transferObjectType -> transferObjectType, transferObjectType -> newMixinBuilder()
+                        .withTransferObjectType(EcoreUtil.getID(transferObjectType))
+                        .build()
+                )));
+        extensionResource.getContents().addAll(newMixins.values());
 
         getEsmElement(TransferObjectType.class).forEach(transferObjectType -> transferObjectType.getMixins()
                 .forEach(includedTransferObjectType -> addToMixin(transferObjectType, includedTransferObjectType)));
@@ -56,8 +57,8 @@ public class EsmUtils {
             mixinTransferObjectType.getMixins().add(includedTransferObjectType);
         }
 
-        final Mixin mixin = mixins.get(mixinTransferObjectType);
-        final Mixin includedMixin = mixins.get(includedTransferObjectType);
+        final hu.blackbelt.judo.meta.esm.runtime.tmp.Mixin mixin = mixins.get(mixinTransferObjectType);
+        final hu.blackbelt.judo.meta.esm.runtime.tmp.Mixin includedMixin = mixins.get(includedTransferObjectType);
 
         if (mixin.getIncludes().contains(includedTransferObjectType)) {
             log.debug("Transfer object type {} is already included in {}", includedTransferObjectType.getName(), mixinTransferObjectType.getName());
@@ -78,8 +79,8 @@ public class EsmUtils {
     }
 
     public void removeFromMixin(final TransferObjectType mixinTransferObjectType, final TransferObjectType removedTransferObjectType) {
-        final Mixin mixin = mixins.get(mixinTransferObjectType);
-        final Mixin removedMixin = mixins.get(removedTransferObjectType);
+        final hu.blackbelt.judo.meta.esm.runtime.tmp.Mixin mixin = mixins.get(mixinTransferObjectType);
+        final hu.blackbelt.judo.meta.esm.runtime.tmp.Mixin removedMixin = mixins.get(removedTransferObjectType);
 
         if (mixin.getIncludes().contains(removedTransferObjectType)) {
             log.debug("Removing transfer object type {} from mixin {}", removedTransferObjectType.getName(), mixinTransferObjectType.getName());
@@ -114,55 +115,12 @@ public class EsmUtils {
         }
     }
 
-    public Mixin getMixin(final TransferObjectType transferObjectType) {
+    public hu.blackbelt.judo.meta.esm.runtime.tmp.Mixin getMixin(final TransferObjectType transferObjectType) {
         return mixins.get(transferObjectType);
     }
 
-    public ResourceSet createEsmExtensionModel(final String name) {
-        final ResourceSet extensionResourceSet = createEsmExtensionResourceSet(name);
-
-        return extensionResourceSet;
-    }
-
-    public static ResourceSet createEsmExtensionResourceSet(final String name) {
-        return createEsmExtensionResourceSet(name, null);
-    }
-
-    public static ResourceSet createEsmExtensionResourceSet(final String name, URIHandler uriHandler) {
-        final EcorePackage ecore = EcorePackage.eINSTANCE;
-
-        final EClass attributeContainer = newEClassBuilder()
-                .withName(ATTRIBUTE_CONTAINER)
-                .withEStructuralFeatures(
-                        newEReferenceBuilder()
-                                .withName(TRANSFER_ATTRIBUTE)
-                                .withUpperBound(ETypedElement.UNBOUNDED_MULTIPLICITY)
-                                .withEType(ecore.getEString()))
-                .withEStructuralFeatures(
-                        newEAttributeBuilder()
-                                .withName(CONTAINERS)
-                                .withUpperBound(ETypedElement.UNBOUNDED_MULTIPLICITY)
-                                .withEType(ecore.getEString()))
-                .build();
-
-        final EPackage ePackage = newEPackageBuilder()
-                .withName("esmExtension")
-                .withNsPrefix("esmx")
-                .withNsURI(HTTP_WWW_BLACKBELT_HU_META_ESM_EXTENSION)
-                .withEClassifiers(attributeContainer)
-                .build();
-
-        final ResourceSet resourceSet = new ResourceSetImpl();
-        if (uriHandler != null) {
-            resourceSet.getURIConverter().getURIHandlers().add(0, uriHandler);
-        }
-        resourceSet.getResourceFactoryRegistry().getExtensionToFactoryMap().put("*", new EcoreResourceFactoryImpl());
-        final Resource resource = resourceSet.createResource(URI.createURI("esmx:" + name));
-        resource.getContents().add(ePackage);
-
-        // Register packages
-        resourceSet.getPackageRegistry().put(ePackage.getNsURI(), ePackage);
-        return resourceSet;
+    public ResourceSet getExtensionResourceSet() {
+        return extensionResource.getResourceSet();
     }
 
     <T> Stream<T> getEsmElement(final Class<T> clazz) {
