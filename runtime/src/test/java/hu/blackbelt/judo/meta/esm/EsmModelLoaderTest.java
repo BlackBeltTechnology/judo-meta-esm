@@ -22,7 +22,7 @@ class EsmModelLoaderTest {
                 "1.0.0");
 
         for (Iterator<EObject> i = esmModel.getResourceSet().getResource(esmModel.getUri(), false).getAllContents(); i.hasNext(); ) {
-            log.info(i.next().toString());
+            log.trace(i.next().toString());
         }
     }
 
