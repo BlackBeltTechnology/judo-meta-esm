@@ -59,7 +59,7 @@ public class MixinTests {
 
         esmResource.getContents().add(model);
 
-        esmUtils = new EsmUtils(esmResource.getResourceSet(), "test");
+        esmUtils = new EsmUtils(esmResource.getResourceSet(), URI.createURI("esmx:test"));
     }
 
     @AfterEach

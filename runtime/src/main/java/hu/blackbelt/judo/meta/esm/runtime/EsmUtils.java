@@ -32,11 +32,10 @@ public class EsmUtils {
     private ResourceSet resourceSet;
     private final Resource extensionResource;
 
-    public EsmUtils(final ResourceSet resourceSet, final String name) {
+    public EsmUtils(final ResourceSet resourceSet, final URI extensionUri) {
         this.resourceSet = resourceSet;
         final ResourceSet extensionResourceSet = EsmExtensionModelLoader.createEsmExtensionResourceSet();
-        extensionResource = extensionResourceSet.createResource(
-                URI.createURI("esmx:" + name));
+        extensionResource = extensionResourceSet.createResource(extensionUri);
 
         mixins = ECollections.asEMap(getEsmElement(TransferObjectType.class)
                 .collect(Collectors.toMap(transferObjectType -> transferObjectType, transferObjectType -> new hu.blackbelt.judo.meta.esm.runtime.temp.Mixin(transferObjectType))));
