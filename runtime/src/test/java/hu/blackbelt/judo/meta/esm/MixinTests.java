@@ -4,7 +4,7 @@ import com.google.common.collect.ImmutableList;
 import hu.blackbelt.judo.meta.esm.facade.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
-import hu.blackbelt.judo.meta.esm.runtime.temp.Mixin;
+import hu.blackbelt.judo.meta.esm.runtime.extension.Mixin;
 import lombok.extern.slf4j.Slf4j;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.resource.Resource;
@@ -59,7 +59,7 @@ public class MixinTests {
 
         esmResource.getContents().add(model);
 
-        esmUtils = new EsmUtils(esmResource.getResourceSet(), URI.createURI("esmx:test"), Optional.empty());
+        esmUtils = new EsmUtils(esmResource.getResourceSet());
     }
 
     @AfterEach
@@ -112,7 +112,7 @@ public class MixinTests {
         checkIncludesAndDependencies(gMixin, Arrays.asList(), Arrays.asList("A", "B", "D", "E", "F", "H"));
         checkIncludesAndDependencies(hMixin, Arrays.asList("A", "B", "C", "D", "F", "G"), Arrays.asList());
     }
-    
+
     private void checkIncludesAndDependencies(final Mixin mixin, final Collection<String> expectedIncludes, final Collection<String> expectedDependencies) {
         log.debug("  - checking includes and dependencies of mixin {}", mixin);
 

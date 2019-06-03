@@ -71,17 +71,6 @@
                             <appArgLine>-data target/workspace -application org.eclipse.emf.codegen.ecore.Generator -projects ${basedir}/.. -model ${basedir}/../model/model/esm.genmodel ../model</appArgLine>
                         </configuration>
                     </execution>
-                    <execution>
-                        <id>generate-esm-extension-model</id>
-                        <goals>
-                            <goal>eclipse-run</goal>
-                        </goals>
-                        <phase>generate-sources</phase>
-                        <configuration>
-                            <!-- linebreaks not permitted in this arg line -->
-                            <appArgLine>-data target/workspace -application org.eclipse.emf.codegen.ecore.Generator -projects ${basedir}/.. -model ${basedir}/../model/model/extension.genmodel ../model</appArgLine>
-                        </configuration>
-                    </execution>
                 </executions>
             </plugin>
             <plugin>
