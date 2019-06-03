@@ -1,9 +1,11 @@
 package hu.blackbelt.judo.meta.esm.runtime;
 
+import hu.blackbelt.judo.meta.esm.data.*;
 import hu.blackbelt.judo.meta.esm.facade.BoundOperation;
 import hu.blackbelt.judo.meta.esm.facade.TransferAttribute;
 import hu.blackbelt.judo.meta.esm.facade.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.facade.TransferRelation;
+import hu.blackbelt.judo.meta.esm.runtime.extension.Entity;
 import hu.blackbelt.judo.meta.esm.runtime.extension.Mixin;
 import lombok.extern.slf4j.Slf4j;
 import org.eclipse.emf.common.notify.Notifier;
@@ -22,9 +24,7 @@ import java.util.stream.StreamSupport;
 @Slf4j
 public class EsmUtils {
 
-    /**
-     * Mixins are transfer objects that container attributes, references and operations of another transfer object(s).
-     */
+    private final EMap<EntityType, Entity> entities = ECollections.asEMap(new ConcurrentHashMap<>());
     private final EMap<TransferObjectType, Mixin> mixins = ECollections.asEMap(new ConcurrentHashMap<>());
     private boolean failOnError;
 
@@ -38,6 +38,7 @@ public class EsmUtils {
         this.resourceSet = resourceSet;
         this.failOnError = failOnError;
 
+        processAllEntities();
         processAllMixins();
     }
 
@@ -45,13 +46,99 @@ public class EsmUtils {
         this.failOnError = failOnError;
     }
 
+    public void processAllEntities() {
+        entities.clear();
+        entities.putAll(getEsmElement(EntityType.class)
+                .collect(Collectors.toMap(entityType -> entityType, entityType -> new Entity(entityType))));
+
+        getEsmElement(EntityType.class).forEach(entityType -> entityType.getSuperEntityTypes()
+                .forEach(superType -> addToEntity(entityType, superType)));
+    }
+
     public void processAllMixins() {
         mixins.clear();
         mixins.putAll(getEsmElement(TransferObjectType.class)
-                .collect(Collectors.toMap(transferObjectType -> transferObjectType, transferObjectType -> new hu.blackbelt.judo.meta.esm.runtime.extension.Mixin(transferObjectType))));
+                .collect(Collectors.toMap(transferObjectType -> transferObjectType, transferObjectType -> new Mixin(transferObjectType))));
 
         getEsmElement(TransferObjectType.class).forEach(transferObjectType -> transferObjectType.getMixins()
                 .forEach(includedTransferObjectType -> addToMixin(transferObjectType, includedTransferObjectType)));
+    }
+
+    public void addToEntity(final EntityType entityType, final EntityType addedSuperType) {
+        if (!entityType.getSuperEntityTypes().contains(addedSuperType)) {
+            entityType.getSuperEntityTypes().add(addedSuperType);
+        }
+
+        final Entity entity = entities.get(entityType);
+        final Entity addedEntity = entities.get(addedSuperType);
+
+        if (entity.getSuperTypes().contains(addedSuperType)) {
+            log.debug("Entity type {} is super type of {}", addedSuperType.getName(), entityType.getName());
+        } else {
+            log.debug("Adding super type {} to entity type {}", addedSuperType.getName(), entityType.getName());
+
+            final List<EntityType> newSuperTypes = new UniqueEList<>(addedEntity.getSuperTypes());
+            newSuperTypes.add(addedSuperType);
+            final List<EntityType> newDependencies = new UniqueEList<>(entity.getDependencies());
+            newDependencies.add(entityType);
+
+            if (newSuperTypes.parallelStream().anyMatch(i -> newDependencies.contains(i))) {
+                if (failOnError) {
+                    throw new IllegalStateException("Circular depencency of mixins is not supported");
+                } else {
+                    log.error("Circular depencency found in entity type: {} (with super type {})", entityType.getName(), addedSuperType.getName());
+                }
+            }
+
+            entity.getSuperTypes().addAll(newSuperTypes);
+            entity.getDependencies().parallelStream().forEach(d -> entities.get(d).getSuperTypes().addAll(newSuperTypes));
+
+            addedEntity.getDependencies().addAll(newDependencies);
+            addedEntity.getSuperTypes().parallelStream().forEach(s -> entities.get(s).getDependencies().addAll(newDependencies));
+
+            refresh(entity.getEntityType());
+            entity.getDependencies().parallelStream().forEach(t -> refresh(t));
+        }
+    }
+
+    public void removeFromEntity(final EntityType entityType, final EntityType removedSuperType) {
+        final Entity entity = entities.get(entityType);
+        final Entity removedEntity = entities.get(removedSuperType);
+
+        if (entity.getSuperTypes().contains(removedSuperType)) {
+            log.debug("Removing super entity type {} from entity type {}", removedSuperType.getName(), entityType.getName());
+
+            final List<EntityType> superTypes = new UniqueEList<>(entity.getSuperTypes());
+            final List<EntityType> dependencies = new UniqueEList<>(removedEntity.getDependencies());
+
+            final Map<EntityType, List<EntityType>> reAddSuperTypes = dependencies.stream().collect(Collectors.toMap(d -> d, d -> new UniqueEList<>()));
+
+            entity.getSuperTypes().removeAll(superTypes);
+            reAddSuperTypes.get(entityType).addAll(entityType.getSuperEntityTypes().stream()
+                    .filter(s -> superTypes.contains(s) && !EcoreUtil.equals(s, removedSuperType))
+                    .collect(Collectors.toList()));
+            entity.getDependencies().stream().forEach(d -> {
+                reAddSuperTypes.get(d).addAll(d.getSuperEntityTypes().stream()
+                        .filter(i -> superTypes.contains(i))
+                        .collect(Collectors.toList()));
+                entities.get(d).getSuperTypes().removeAll(superTypes);
+            });
+
+            removedEntity.getDependencies().removeAll(dependencies);
+            removedEntity.getSuperTypes().parallelStream().forEach(s -> entities.get(s).getDependencies().removeAll(dependencies));
+
+            reAddSuperTypes.forEach((transferObjectType, includedTransferObjectTypes) -> includedTransferObjectTypes
+                    .forEach(includedTransferObjectType -> addToEntity(transferObjectType, includedTransferObjectType)));
+
+            refresh(entity.getEntityType());
+            entity.getDependencies().parallelStream().forEach(t -> refresh(t));
+        } else {
+            log.debug("Transfer super type {} is already excluded entity type {}", removedSuperType.getName(), entityType.getName());
+        }
+
+        if (entityType.getSuperEntityTypes().contains(removedSuperType)) {
+            entityType.getSuperEntityTypes().remove(removedSuperType);
+        }
     }
 
     public void addToMixin(final TransferObjectType mixinTransferObjectType, final TransferObjectType includedTransferObjectType) {
@@ -59,8 +146,8 @@ public class EsmUtils {
             mixinTransferObjectType.getMixins().add(includedTransferObjectType);
         }
 
-        final hu.blackbelt.judo.meta.esm.runtime.extension.Mixin mixin = mixins.get(mixinTransferObjectType);
-        final hu.blackbelt.judo.meta.esm.runtime.extension.Mixin includedMixin = mixins.get(includedTransferObjectType);
+        final Mixin mixin = mixins.get(mixinTransferObjectType);
+        final Mixin includedMixin = mixins.get(includedTransferObjectType);
 
         if (mixin.getIncludes().contains(includedTransferObjectType)) {
             log.debug("Transfer object type {} is already included in {}", includedTransferObjectType.getName(), mixinTransferObjectType.getName());
@@ -92,8 +179,8 @@ public class EsmUtils {
     }
 
     public void removeFromMixin(final TransferObjectType mixinTransferObjectType, final TransferObjectType removedTransferObjectType) {
-        final hu.blackbelt.judo.meta.esm.runtime.extension.Mixin mixin = mixins.get(mixinTransferObjectType);
-        final hu.blackbelt.judo.meta.esm.runtime.extension.Mixin removedMixin = mixins.get(removedTransferObjectType);
+        final Mixin mixin = mixins.get(mixinTransferObjectType);
+        final Mixin removedMixin = mixins.get(removedTransferObjectType);
 
         if (mixin.getIncludes().contains(removedTransferObjectType)) {
             log.debug("Removing transfer object type {} from mixin {}", removedTransferObjectType.getName(), mixinTransferObjectType.getName());
@@ -131,8 +218,50 @@ public class EsmUtils {
         }
     }
 
-    public hu.blackbelt.judo.meta.esm.runtime.extension.Mixin getMixin(final TransferObjectType transferObjectType) {
+    public Entity getEntity(final EntityType entityType) {
+        return entities.get(entityType);
+    }
+
+    public Mixin getMixin(final TransferObjectType transferObjectType) {
         return mixins.get(transferObjectType);
+    }
+
+    private void refresh(final EntityType entityType) {
+        final Entity entity = entities.get(entityType);
+
+        final Map<String, AttributeFeature> attributes = new ConcurrentHashMap<>();
+        final Map<String, RelationFeature> relations = new ConcurrentHashMap<>();
+
+        entity.getSuperTypes().parallelStream().forEach(s -> {
+            attributes.putAll(s.getAttributes().stream().collect(Collectors.toMap(a -> a.getName(), a -> a)));
+            relations.putAll(s.getRelations().stream().collect(Collectors.toMap(r -> r.getName(), r -> r)));
+        });
+
+        entity.getAllAttributes().entrySet().parallelStream()
+                .filter(e -> !attributes.containsKey(e.getKey()))
+                .forEach(e -> {
+                    log.debug("Removing attribute from entity type: {}: {}", entity, e.getKey());
+                    entity.getAllAttributes().remove(e.getKey());
+                });
+        entity.getAllRelations().entrySet().parallelStream()
+                .filter(e -> !relations.containsKey(e.getKey()))
+                .forEach(e -> {
+                    log.debug("Removing relation from entity type: {}: {}", entity, e.getKey());
+                    entity.getAllRelations().remove(e.getKey());
+                });
+
+        attributes.entrySet().parallelStream()
+                .filter(e -> !entity.getAllAttributes().containsKey(e.getKey()))
+                .forEach(e -> {
+                    log.debug("Adding attribute to entity type: {}: {}", entity, e.getKey());
+                    entity.getAllAttributes().putIfAbsent(e.getKey(), e.getValue());
+                });
+        relations.entrySet().parallelStream()
+                .filter(e -> !entity.getAllRelations().containsKey(e.getKey()))
+                .forEach(e -> {
+                    log.debug("Adding relation to entity type: {}: {}", entity, e.getKey());
+                    entity.getAllRelations().putIfAbsent(e.getKey(), e.getValue());
+                });
     }
 
     private void refresh(final TransferObjectType transferObjectType) {

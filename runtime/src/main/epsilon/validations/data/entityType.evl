@@ -1,0 +1,8 @@
+context ESM!EntityType {
+
+    // circular dependency of entity types is not supported
+    constraint NoCircularDependencyFoundInEntityType {
+    	check: esmUtils.getEntity(self).superTypes.forAll(i | not esmUtils.getEntity(self).dependencies.contains(i))
+    	message: "Circular dependency found in entity type: " + self.name
+    }
+}

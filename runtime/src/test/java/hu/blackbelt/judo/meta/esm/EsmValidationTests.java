@@ -5,6 +5,7 @@ import com.google.common.collect.ImmutableMap;
 import hu.blackbelt.epsilon.runtime.execution.ExecutionContext;
 import hu.blackbelt.epsilon.runtime.execution.api.Log;
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
+import hu.blackbelt.judo.meta.esm.data.EntityType;
 import hu.blackbelt.judo.meta.esm.facade.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModelLoader;
@@ -24,6 +25,7 @@ import java.util.Collection;
 import static hu.blackbelt.epsilon.runtime.execution.ExecutionContext.executionContextBuilder;
 import static hu.blackbelt.epsilon.runtime.execution.contexts.EvlExecutionContext.evlExecutionContextBuilder;
 import static hu.blackbelt.epsilon.runtime.execution.model.emf.WrappedEmfModelContext.wrappedEmfModelContextBuilder;
+import static hu.blackbelt.judo.meta.esm.data.util.builder.DataBuilders.newEntityTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.facade.util.builder.FacadeBuilders.newTransferObjectTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
 
@@ -91,9 +93,35 @@ public class EsmValidationTests {
         esmResource.getContents().add(model);
         esmUtils.processAllMixins();
 
-        runEpsilon(Arrays.asList("NoCircularDependencyFoundInMixins|Circular dependency found in mixin: A",
-                "NoCircularDependencyFoundInMixins|Circular dependency found in mixin: B",
-                "NoCircularDependencyFoundInMixins|Circular dependency found in mixin: D"), null);
+        runEpsilon(Arrays.asList("NoCircularDependencyFoundInMixin|Circular dependency found in mixin: A",
+                "NoCircularDependencyFoundInMixin|Circular dependency found in mixin: B",
+                "NoCircularDependencyFoundInMixin|Circular dependency found in mixin: D"), null);
+    }
+
+    @Test
+    public void testCircularDependencyOfEntityTypes() throws Exception {
+        final EntityType g = newEntityTypeBuilder().withName("G").build();
+        final EntityType c = newEntityTypeBuilder().withName("C").build();
+        final EntityType d = newEntityTypeBuilder().withName("D").withSuperEntityTypes(ImmutableList.of(g)).build();
+        final EntityType a = newEntityTypeBuilder().withName("A").withSuperEntityTypes(ImmutableList.of(c, d)).build();
+        final EntityType b = newEntityTypeBuilder().withName("B").withSuperEntityTypes(ImmutableList.of(a)).build();
+        final EntityType e = newEntityTypeBuilder().withName("E").withSuperEntityTypes(ImmutableList.of(b)).build();
+        final EntityType f = newEntityTypeBuilder().withName("F").withSuperEntityTypes(ImmutableList.of(b, d)).build();
+        final EntityType h = newEntityTypeBuilder().withName("H").withSuperEntityTypes(ImmutableList.of(f)).build();
+
+        d.getSuperEntityTypes().add(b); // add circular dependency
+
+        final Model model = newModelBuilder()
+                .withName("Model")
+                .withElements(ImmutableList.of(a, b, c, d, e, f, g, h))
+                .build();
+
+        esmResource.getContents().add(model);
+        esmUtils.processAllEntities();
+
+        runEpsilon(Arrays.asList("NoCircularDependencyFoundInEntityType|Circular dependency found in entity type: A",
+                "NoCircularDependencyFoundInEntityType|Circular dependency found in entity type: B",
+                "NoCircularDependencyFoundInEntityType|Circular dependency found in entity type: D"), null);
     }
 
     private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {

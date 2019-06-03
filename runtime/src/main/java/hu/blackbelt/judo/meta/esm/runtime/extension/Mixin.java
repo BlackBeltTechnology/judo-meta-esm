@@ -45,6 +45,6 @@ public class Mixin {
         return transferObjectType.getName() +
                 " including [" + transferObjectType.getMixins().stream().map(m -> m.getName()).collect(Collectors.joining(",")) + "]" +
                 " all of [" + includes.stream().map(i -> i.getName()).collect(Collectors.joining(",")) + "]" +
-                " dependency of [" + dependencies.stream().map(d -> d.getName()).collect(Collectors.joining(",")) + "]";
+                " with dependencies [" + dependencies.stream().map(d -> d.getName()).collect(Collectors.joining(",")) + "]";
     }
 }
