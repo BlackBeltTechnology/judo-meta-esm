@@ -59,7 +59,7 @@ public class MixinTests {
 
         esmResource.getContents().add(model);
 
-        esmUtils = new EsmUtils(esmResource.getResourceSet());
+        esmUtils = new EsmUtils(esmResource.getResourceSet(), true);
     }
 
     @AfterEach
@@ -68,7 +68,7 @@ public class MixinTests {
     }
 
     @Test
-    public void testCreateEsmExtensionModel() {
+    public void testAddAndRemoveIncludeOfMixin() {
         final Mixin aMixin = esmUtils.getMixin(a);
         final Mixin bMixin = esmUtils.getMixin(b);
         final Mixin cMixin = esmUtils.getMixin(c);
@@ -111,6 +111,12 @@ public class MixinTests {
         checkIncludesAndDependencies(fMixin, Arrays.asList("A", "B", "C", "D", "G"), Arrays.asList("H"));
         checkIncludesAndDependencies(gMixin, Arrays.asList(), Arrays.asList("A", "B", "D", "E", "F", "H"));
         checkIncludesAndDependencies(hMixin, Arrays.asList("A", "B", "C", "D", "F", "G"), Arrays.asList());
+    }
+
+    @Test
+    public void testCircularDependencyOfMixin() {
+        log.debug("Adding B to mixin D");
+        Assertions.assertThrows(IllegalStateException.class, () -> esmUtils.addToMixin(d, b));
     }
 
     private void checkIncludesAndDependencies(final Mixin mixin, final Collection<String> expectedIncludes, final Collection<String> expectedDependencies) {

@@ -25,14 +25,29 @@ public class EsmUtils {
     /**
      * Mixins are transfer objects that container attributes, references and operations of another transfer object(s).
      */
-    private final EMap<TransferObjectType, Mixin> mixins;
+    private final EMap<TransferObjectType, Mixin> mixins = ECollections.asEMap(new ConcurrentHashMap<>());
+    private boolean failOnError;
 
     private ResourceSet resourceSet;
 
     public EsmUtils(final ResourceSet resourceSet) {
-        this.resourceSet = resourceSet;
+        this(resourceSet, false);
+    }
 
-        mixins = ECollections.asEMap(getEsmElement(TransferObjectType.class)
+    public EsmUtils(final ResourceSet resourceSet, final boolean failOnError) {
+        this.resourceSet = resourceSet;
+        this.failOnError = failOnError;
+
+        processAllMixins();
+    }
+
+    public void setFailOnError(final boolean failOnError) {
+        this.failOnError = failOnError;
+    }
+
+    public void processAllMixins() {
+        mixins.clear();
+        mixins.putAll(getEsmElement(TransferObjectType.class)
                 .collect(Collectors.toMap(transferObjectType -> transferObjectType, transferObjectType -> new hu.blackbelt.judo.meta.esm.runtime.extension.Mixin(transferObjectType))));
 
         getEsmElement(TransferObjectType.class).forEach(transferObjectType -> transferObjectType.getMixins()
@@ -56,6 +71,14 @@ public class EsmUtils {
             newIncludes.add(includedTransferObjectType);
             final List<TransferObjectType> newDependencies = new UniqueEList<>(mixin.getDependencies());
             newDependencies.add(mixinTransferObjectType);
+
+            if (newIncludes.parallelStream().anyMatch(i -> newDependencies.contains(i))) {
+                if (failOnError) {
+                    throw new IllegalStateException("Circular depencency of mixins is not supported");
+                } else {
+                    log.error("Circular depencency found in mixin: {} (including {})", mixinTransferObjectType.getName(), includedTransferObjectType.getName());
+                }
+            }
 
             mixin.getIncludes().addAll(newIncludes);
             mixin.getDependencies().parallelStream().forEach(d -> mixins.get(d).getIncludes().addAll(newIncludes));

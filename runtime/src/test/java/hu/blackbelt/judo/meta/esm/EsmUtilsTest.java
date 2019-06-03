@@ -24,7 +24,7 @@ public class EsmUtilsTest {
                 "test",
                 "1.0.0");
         try {
-            esmUtils = new EsmUtils(esmModel.getResourceSet());
+            esmUtils = new EsmUtils(esmModel.getResourceSet(), true);
         } catch (RuntimeException ex) {
             log.error("Unable to prepare tests", ex);
             throw ex;

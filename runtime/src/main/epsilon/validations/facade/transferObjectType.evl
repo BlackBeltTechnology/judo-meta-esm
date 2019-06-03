@@ -1,0 +1,8 @@
+context ESM!TransferObjectType {
+
+    // circular dependency of mixins is not supported
+    constraint NoCircularDependencyFoundInMixins {
+    	check: esmUtils.getMixin(self).includes.forAll(i | not esmUtils.getMixin(self).dependencies.contains(i))
+    	message: "Circular dependency found in mixin: " + self.name
+    }
+}
