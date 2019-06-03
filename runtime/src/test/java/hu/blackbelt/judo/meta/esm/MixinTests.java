@@ -1,10 +1,10 @@
 package hu.blackbelt.judo.meta.esm;
 
 import com.google.common.collect.ImmutableList;
+import hu.blackbelt.judo.meta.esm.extension.Mixin;
 import hu.blackbelt.judo.meta.esm.facade.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
-import hu.blackbelt.judo.meta.esm.runtime.temp.Mixin;
 import lombok.extern.slf4j.Slf4j;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.resource.Resource;
@@ -59,7 +59,7 @@ public class MixinTests {
 
         esmResource.getContents().add(model);
 
-        esmUtils = new EsmUtils(esmResource.getResourceSet(), URI.createURI("esmx:test"), Optional.empty());
+        esmUtils = new EsmUtils(esmResource.getResourceSet(), URI.createURI("esmx:test"));
     }
 
     @AfterEach

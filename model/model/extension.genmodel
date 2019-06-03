@@ -3,13 +3,16 @@
     xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel" modelDirectory="/model/src-genmodel" modelPluginID="judo-meta-esm-model"
     modelName="Extension" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
     importerID="org.eclipse.emf.importer.ecore" complianceLevel="8.0" copyrightFields="false"
-    runtimeVersion="2.16" operationReflection="true" importOrganizing="true">
+    runtimeVersion="2.16" usedGenPackages="esm.genmodel#//esm" operationReflection="true"
+    importOrganizing="true">
   <foreignModel>extension.ecore</foreignModel>
   <genPackages prefix="Extension" basePackage="hu.blackbelt.judo.meta.esm" resource="XMI"
       disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
       childCreationExtenders="true" fileExtensions="esmx" ecorePackage="extension.ecore#/">
     <genClasses ecoreClass="extension.ecore#//Mixin">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute extension.ecore#//Mixin/transferObjectType"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EReference extension.ecore#//Mixin/transferObjectType"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference extension.ecore#//Mixin/includes"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference extension.ecore#//Mixin/dependencies"/>
     </genClasses>
   </genPackages>
 </genmodel:GenModel>

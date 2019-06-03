@@ -11,7 +11,6 @@ import org.junit.jupiter.api.Test;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.Optional;
 
 import static hu.blackbelt.judo.meta.esm.runtime.EsmExtensionModelLoader.saveEsmExtensionModel;
 
@@ -33,7 +32,7 @@ public class EsmUtilsTest {
                 "test",
                 "1.0.0");
         try {
-            esmUtils = new EsmUtils(esmModel.getResourceSet(), targetUri, Optional.of("ESM"));
+            esmUtils = new EsmUtils(esmModel.getResourceSet(), targetUri);
             extensionResourceSet = esmUtils.getExtensionResourceSet();
         } catch (RuntimeException ex) {
             log.error("Unable to prepare tests", ex);

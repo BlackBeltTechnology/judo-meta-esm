@@ -4,8 +4,6 @@ import hu.blackbelt.judo.meta.esm.extension.Mixin;
 import hu.blackbelt.judo.meta.esm.facade.TransferObjectType;
 import lombok.extern.slf4j.Slf4j;
 import org.eclipse.emf.common.notify.Notifier;
-import org.eclipse.emf.common.util.ECollections;
-import org.eclipse.emf.common.util.EMap;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.common.util.UniqueEList;
 import org.eclipse.emf.ecore.resource.Resource;
@@ -14,38 +12,26 @@ import org.eclipse.emf.ecore.util.EcoreUtil;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
-import static hu.blackbelt.judo.meta.esm.extension.util.builder.ExtensionBuilders.*;
-
 @Slf4j
 public class EsmUtils {
-
-    /**
-     * Mixins are transfer objects that container attributes, references and operations of another transfer object(s).
-     */
-    private final EMap<TransferObjectType, hu.blackbelt.judo.meta.esm.runtime.temp.Mixin> mixins;
-    private final EMap<TransferObjectType, Mixin> newMixins;
 
     private ResourceSet resourceSet;
     private final Resource extensionResource;
 
-    public EsmUtils(final ResourceSet resourceSet, final URI extensionUri, final Optional<String> esmModelAlias) {
+    public EsmUtils(final ResourceSet resourceSet, final URI extensionUri) {
         this.resourceSet = resourceSet;
         final ResourceSet extensionResourceSet = EsmExtensionModelLoader.createEsmExtensionResourceSet();
         extensionResource = extensionResourceSet.createResource(extensionUri);
 
-        mixins = ECollections.asEMap(getEsmElement(TransferObjectType.class)
-                .collect(Collectors.toMap(transferObjectType -> transferObjectType, transferObjectType -> new hu.blackbelt.judo.meta.esm.runtime.temp.Mixin(transferObjectType))));
-
-        newMixins = ECollections.asEMap(getEsmElement(TransferObjectType.class)
-                .collect(Collectors.toMap(transferObjectType -> transferObjectType, transferObjectType -> newMixinBuilder()
-                        .withTransferObjectType((esmModelAlias.isPresent() ? esmModelAlias.get() + "#" : "") + EcoreUtil.getURI(transferObjectType).fragment())
-                        .build())));
-        extensionResource.getContents().addAll(newMixins.values());
+        getEsmElement(TransferObjectType.class).forEach(transferObjectType -> {
+            final Mixin mixin = hu.blackbelt.judo.meta.esm.extension.ExtensionPackage.eINSTANCE.getExtensionFactory().createMixin();
+            mixin.setTransferObjectType(transferObjectType);
+            extensionResource.getContents().add(mixin);
+        });
 
         getEsmElement(TransferObjectType.class).forEach(transferObjectType -> transferObjectType.getMixins()
                 .forEach(includedTransferObjectType -> addToMixin(transferObjectType, includedTransferObjectType)));
@@ -56,8 +42,8 @@ public class EsmUtils {
             mixinTransferObjectType.getMixins().add(includedTransferObjectType);
         }
 
-        final hu.blackbelt.judo.meta.esm.runtime.temp.Mixin mixin = mixins.get(mixinTransferObjectType);
-        final hu.blackbelt.judo.meta.esm.runtime.temp.Mixin includedMixin = mixins.get(includedTransferObjectType);
+        final Mixin mixin = getMixin(mixinTransferObjectType);
+        final Mixin includedMixin = getMixin(includedTransferObjectType);
 
         if (mixin.getIncludes().contains(includedTransferObjectType)) {
             log.debug("Transfer object type {} is already included in {}", includedTransferObjectType.getName(), mixinTransferObjectType.getName());
@@ -70,16 +56,16 @@ public class EsmUtils {
             newDependencies.add(mixinTransferObjectType);
 
             mixin.getIncludes().addAll(newIncludes);
-            mixin.getDependencies().parallelStream().forEach(d -> mixins.get(d).getIncludes().addAll(newIncludes));
+            mixin.getDependencies().stream().forEach(d -> getMixin(d).getIncludes().addAll(newIncludes));
 
             includedMixin.getDependencies().addAll(newDependencies);
-            includedMixin.getIncludes().parallelStream().forEach(i -> mixins.get(i).getDependencies().addAll(newDependencies));
+            includedMixin.getIncludes().stream().forEach(i -> getMixin(i).getDependencies().addAll(newDependencies));
         }
     }
 
     public void removeFromMixin(final TransferObjectType mixinTransferObjectType, final TransferObjectType removedTransferObjectType) {
-        final hu.blackbelt.judo.meta.esm.runtime.temp.Mixin mixin = mixins.get(mixinTransferObjectType);
-        final hu.blackbelt.judo.meta.esm.runtime.temp.Mixin removedMixin = mixins.get(removedTransferObjectType);
+        final Mixin mixin = getMixin(mixinTransferObjectType);
+        final Mixin removedMixin = getMixin(removedTransferObjectType);
 
         if (mixin.getIncludes().contains(removedTransferObjectType)) {
             log.debug("Removing transfer object type {} from mixin {}", removedTransferObjectType.getName(), mixinTransferObjectType.getName());
@@ -97,11 +83,11 @@ public class EsmUtils {
                 reIncludes.get(d).addAll(d.getMixins().stream()
                         .filter(i -> includes.contains(i))
                         .collect(Collectors.toList()));
-                mixins.get(d).getIncludes().removeAll(includes);
+                getMixin(d).getIncludes().removeAll(includes);
             });
 
             removedMixin.getDependencies().removeAll(dependencies);
-            removedMixin.getIncludes().parallelStream().forEach(i -> mixins.get(i).getDependencies().removeAll(dependencies));
+            removedMixin.getIncludes().stream().forEach(i -> getMixin(i).getDependencies().removeAll(dependencies));
 
             reIncludes.forEach((transferObjectType, includedTransferObjectTypes) -> includedTransferObjectTypes
                     .forEach(includedTransferObjectType -> addToMixin(transferObjectType, includedTransferObjectType)));
@@ -114,8 +100,8 @@ public class EsmUtils {
         }
     }
 
-    public hu.blackbelt.judo.meta.esm.runtime.temp.Mixin getMixin(final TransferObjectType transferObjectType) {
-        return mixins.get(transferObjectType);
+    public Mixin getMixin(final TransferObjectType transferObjectType) {
+        return getEsmExtensionElement(Mixin.class).filter(m -> EcoreUtil.equals(m.getTransferObjectType(), transferObjectType)).findAny().get();
     }
 
     public ResourceSet getExtensionResourceSet() {
@@ -123,8 +109,13 @@ public class EsmUtils {
     }
 
     <T> Stream<T> getEsmElement(final Class<T> clazz) {
-        final Iterable<Notifier> asmContents = resourceSet::getAllContents;
-        return StreamSupport.stream(asmContents.spliterator(), false)
+        final Iterable<Notifier> esmContents = resourceSet::getAllContents;
+        return StreamSupport.stream(esmContents.spliterator(), false)
+                .filter(e -> clazz.isAssignableFrom(e.getClass())).map(e -> (T) e);
+    }
+
+    <T> Stream<T> getEsmExtensionElement(final Class<T> clazz) {
+        return extensionResource.getContents().stream()
                 .filter(e -> clazz.isAssignableFrom(e.getClass())).map(e -> (T) e);
     }
 }
