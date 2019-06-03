@@ -14,6 +14,7 @@ import org.eclipse.emf.ecore.util.EcoreUtil;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
@@ -32,7 +33,7 @@ public class EsmUtils {
     private ResourceSet resourceSet;
     private final Resource extensionResource;
 
-    public EsmUtils(final ResourceSet resourceSet, final URI extensionUri) {
+    public EsmUtils(final ResourceSet resourceSet, final URI extensionUri, final Optional<String> esmModelAlias) {
         this.resourceSet = resourceSet;
         final ResourceSet extensionResourceSet = EsmExtensionModelLoader.createEsmExtensionResourceSet();
         extensionResource = extensionResourceSet.createResource(extensionUri);
@@ -42,9 +43,8 @@ public class EsmUtils {
 
         newMixins = ECollections.asEMap(getEsmElement(TransferObjectType.class)
                 .collect(Collectors.toMap(transferObjectType -> transferObjectType, transferObjectType -> newMixinBuilder()
-                        .withTransferObjectType(EcoreUtil.getID(transferObjectType))
-                        .build()
-                )));
+                        .withTransferObjectType((esmModelAlias.isPresent() ? esmModelAlias.get() + "#" : "") + EcoreUtil.getURI(transferObjectType).fragment())
+                        .build())));
         extensionResource.getContents().addAll(newMixins.values());
 
         getEsmElement(TransferObjectType.class).forEach(transferObjectType -> transferObjectType.getMixins()
