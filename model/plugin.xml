@@ -8,7 +8,6 @@
  $Id$
 -->
 <plugin>
-
    <extension point="org.eclipse.emf.ecore.generated_package">
       <!-- @generated esm -->
       <package
@@ -154,31 +153,5 @@
       <parser
             type="facade"
             class="hu.blackbelt.judo.meta.esm.facade.util.FacadeResourceFactoryImpl"/>
-   </extension>
-   <extension point="org.eclipse.emf.ecore.generated_package">
-      <!-- @generated esmExtension -->
-      <package
-            uri="http://blackbelt.hu/judo/meta/esm/extension"
-            class="hu.blackbelt.judo.meta.extension.esmExtension.EsmExtensionPackage"/>
-   </extension>
-
-   <extension point="org.eclipse.emf.ecore.extension_parser">
-      <!-- @generated esmExtension -->
-      <parser
-            type="esmx"
-            class="hu.blackbelt.judo.meta.extension.esmExtension.util.EsmExtensionResourceFactoryImpl"/>
-   </extension>
-   <extension point="org.eclipse.emf.ecore.generated_package">
-      <!-- @generated extension -->
-      <package
-            uri="http://blackbelt.hu/judo/meta/esm/extension"
-            class="hu.blackbelt.judo.meta.esm.extension.ExtensionPackage"/>
-   </extension>
-
-   <extension point="org.eclipse.emf.ecore.extension_parser">
-      <!-- @generated extension -->
-      <parser
-            type="esmx"
-            class="hu.blackbelt.judo.meta.esm.extension.util.ExtensionResourceFactoryImpl"/>
    </extension>
 </plugin>
