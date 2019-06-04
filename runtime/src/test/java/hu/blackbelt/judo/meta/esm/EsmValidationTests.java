@@ -206,6 +206,83 @@ public class EsmValidationTests {
                 "NoOverridingRelationInEntityType|Overriding relation is not allowed: Ext.foo"), null);
     }
 
+    @Test
+    public void testMappedEntityType() throws Exception {
+        final EntityType foo = newEntityTypeBuilder().withName("Foo").build();
+        final EntityType base = newEntityTypeBuilder().withName("Base")
+                .build();
+        final EntityType ext = newEntityTypeBuilder().withName("Ext")
+                .withSuperEntityTypes(ImmutableList.of(base))
+                .build();
+
+        final TransferObjectType baseTransfer1 = newTransferObjectTypeBuilder().withName("BaseTransfer1")
+                .build();
+        final TransferObjectType baseTransfer2 = newTransferObjectTypeBuilder().withName("BaseTransfer2")
+                .withEntityType(base)
+                .build();
+        final TransferObjectType baseTransfer3 = newTransferObjectTypeBuilder().withName("BaseTransfer3")
+                .withEntityType(ext)
+                .build();
+
+        final TransferObjectType extTransfer1 = newTransferObjectTypeBuilder().withName("ExtTransfer1")
+                .build();
+        final TransferObjectType extTransfer2 = newTransferObjectTypeBuilder().withName("ExtTransfer2")
+                .withMixins(ImmutableList.of(baseTransfer1))
+                .build();
+        final TransferObjectType extTransfer3 = newTransferObjectTypeBuilder().withName("ExtTransfer3")
+                .withMixins(ImmutableList.of(baseTransfer2))
+                .build();
+        final TransferObjectType extTransfer4 = newTransferObjectTypeBuilder().withName("ExtTransfer4")
+                .withMixins(ImmutableList.of(baseTransfer3))
+                .build();
+        final TransferObjectType extTransfer5 = newTransferObjectTypeBuilder().withName("ExtTransfer5")
+                .withEntityType(base)
+                .build();
+        final TransferObjectType extTransfer6 = newTransferObjectTypeBuilder().withName("ExtTransfer6")
+                .withEntityType(base)
+                .withMixins(ImmutableList.of(baseTransfer1))
+                .build();
+        final TransferObjectType extTransfer7 = newTransferObjectTypeBuilder().withName("ExtTransfer7")
+                .withEntityType(base)
+                .withMixins(ImmutableList.of(baseTransfer2))
+                .build();
+        final TransferObjectType extTransfer8 = newTransferObjectTypeBuilder().withName("ExtTransfer8")
+                .withEntityType(base)
+                .withMixins(ImmutableList.of(baseTransfer3))
+                .build();
+        final TransferObjectType extTransfer9 = newTransferObjectTypeBuilder().withName("ExtTransfer9")
+                .withEntityType(ext)
+                .build();
+        final TransferObjectType extTransfer10 = newTransferObjectTypeBuilder().withName("ExtTransfer10")
+                .withEntityType(ext)
+                .withMixins(ImmutableList.of(baseTransfer1))
+                .build();
+        final TransferObjectType extTransfer11 = newTransferObjectTypeBuilder().withName("ExtTransfer11")
+                .withEntityType(ext)
+                .withMixins(ImmutableList.of(baseTransfer2))
+                .build();
+        final TransferObjectType extTransfer12 = newTransferObjectTypeBuilder().withName("ExtTransfer12")
+                .withEntityType(ext)
+                .withMixins(ImmutableList.of(baseTransfer3))
+                .build();
+
+        final Model model = newModelBuilder()
+                .withName("Model")
+                .withElements(Arrays.asList(foo, base, ext, baseTransfer1, baseTransfer2, baseTransfer3,
+                        extTransfer1, extTransfer2, extTransfer3, extTransfer4,
+                        extTransfer5, extTransfer6, extTransfer7, extTransfer8,
+                        extTransfer9, extTransfer10, extTransfer11, extTransfer12))
+                .build();
+
+        esmResource.getContents().add(model);
+        esmUtils.processAllEntities();
+        esmUtils.processAllMixins();
+
+        runEpsilon(Arrays.asList("MappedEntityTypeIsValid|Invalid mapped entity type of ExtTransfer8",
+                "NoMappedEntityTypeIsDefinedInIncludes|No mapped entity type is allowed in ExtTransfer3",
+                "NoMappedEntityTypeIsDefinedInIncludes|No mapped entity type is allowed in ExtTransfer4"), null);
+    }
+
     private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
         // run the model / metadata loading
         executionContext.load();
