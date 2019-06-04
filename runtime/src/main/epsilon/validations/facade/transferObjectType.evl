@@ -5,6 +5,12 @@ context ESM!TransferObjectType {
     	check: esmUtils.getMixin(self).includes.forAll(i | not esmUtils.getMixin(self).dependencies.contains(i))
     	message: "Circular dependency found in mixin: " + self.name
     }
-    
-    // validate mapped entity types
+
+    // TOOD - validate mapped entity types
+
+    // TODO - attributes with the same name from different sources is not allowed
+
+    // TODO - relations with the same name from different sources is not allowed
+
+    // TODO - operations with the same name from different sources is not allowed
 }

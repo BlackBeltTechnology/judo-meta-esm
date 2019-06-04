@@ -10,6 +10,7 @@ import hu.blackbelt.judo.meta.esm.facade.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModelLoader;
 import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
+import hu.blackbelt.judo.meta.esm.type.Primitive;
 import lombok.extern.slf4j.Slf4j;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.resource.Resource;
@@ -25,9 +26,10 @@ import java.util.Collection;
 import static hu.blackbelt.epsilon.runtime.execution.ExecutionContext.executionContextBuilder;
 import static hu.blackbelt.epsilon.runtime.execution.contexts.EvlExecutionContext.evlExecutionContextBuilder;
 import static hu.blackbelt.epsilon.runtime.execution.model.emf.WrappedEmfModelContext.wrappedEmfModelContextBuilder;
-import static hu.blackbelt.judo.meta.esm.data.util.builder.DataBuilders.newEntityTypeBuilder;
-import static hu.blackbelt.judo.meta.esm.facade.util.builder.FacadeBuilders.newTransferObjectTypeBuilder;
-import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
+import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.*;
+import static hu.blackbelt.judo.meta.esm.data.util.builder.DataBuilders.*;
+import static hu.blackbelt.judo.meta.esm.facade.util.builder.FacadeBuilders.*;
+import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.*;
 
 @Slf4j
 public class EsmValidationTests {
@@ -122,6 +124,86 @@ public class EsmValidationTests {
         runEpsilon(Arrays.asList("NoCircularDependencyFoundInEntityType|Circular dependency found in entity type: A",
                 "NoCircularDependencyFoundInEntityType|Circular dependency found in entity type: B",
                 "NoCircularDependencyFoundInEntityType|Circular dependency found in entity type: D"), null);
+    }
+
+    @Test
+    public void testOverridingAttributeOfEntityTypes() throws Exception {
+        final Primitive stringType = newStringTypeBuilder().withName("String").withMaxLength(255).build();
+        final EntityType foo = newEntityTypeBuilder().withName("Foo").build();
+        final EntityType base = newEntityTypeBuilder().withName("Base")
+                .withAttributes(ImmutableList.of(newAttributeBuilder()
+                        .withName("a")
+                        .withDataType(stringType)
+                        .build()))
+                .withRelations(ImmutableList.of(newOneWayEndpointBuilder()
+                        .withName("foo")
+                        .withTarget(foo)
+                        .withContainment(false).withLower(0).withUpper(1)
+                        .build()))
+                .build();
+        final EntityType extending = newEntityTypeBuilder().withName("Ext")
+                .withSuperEntityTypes(ImmutableList.of(base))
+                .withAttributes(ImmutableList.of(newAttributeBuilder()
+                        .withName("a")
+                        .withDataType(stringType)
+                        .build()))
+                .withAttributes(ImmutableList.of(newAttributeBuilder()
+                        .withName("foo")
+                        .withDataType(stringType)
+                        .build()))
+                .build();
+
+        final Model model = newModelBuilder()
+                .withName("Model")
+                .withElements(ImmutableList.of(stringType, base, extending))
+                .build();
+
+        esmResource.getContents().add(model);
+        esmUtils.processAllEntities();
+
+        runEpsilon(Arrays.asList("NoOverridingAttributeInEntityType|Overriding attribute is not allowed: Ext.a",
+                "NoOverridingAttributeInEntityType|Overriding attribute is not allowed: Ext.foo"), null);
+    }
+
+    @Test
+    public void testOverridingRelationOfEntityTypes() throws Exception {
+        final Primitive stringType = newStringTypeBuilder().withName("String").withMaxLength(255).build();
+        final EntityType foo = newEntityTypeBuilder().withName("Foo").build();
+        final EntityType base = newEntityTypeBuilder().withName("Base")
+                .withAttributes(ImmutableList.of(newAttributeBuilder()
+                        .withName("a")
+                        .withDataType(stringType)
+                        .build()))
+                .withRelations(ImmutableList.of(newOneWayEndpointBuilder()
+                        .withName("foo")
+                        .withTarget(foo)
+                        .withContainment(false).withLower(0).withUpper(1)
+                        .build()))
+                .build();
+        final EntityType extending = newEntityTypeBuilder().withName("Ext")
+                .withSuperEntityTypes(ImmutableList.of(base))
+                .withRelations(ImmutableList.of(newOneWayEndpointBuilder()
+                        .withName("foo")
+                        .withTarget(foo)
+                        .withContainment(true).withLower(1).withUpper(1)
+                        .build()))
+                .withRelations(ImmutableList.of(newOneWayEndpointBuilder()
+                        .withName("a")
+                        .withTarget(foo)
+                        .withContainment(true).withLower(1).withUpper(1)
+                        .build()))
+                .build();
+
+        final Model model = newModelBuilder()
+                .withName("Model")
+                .withElements(ImmutableList.of(stringType, foo, base, extending))
+                .build();
+
+        esmResource.getContents().add(model);
+        esmUtils.processAllEntities();
+
+        runEpsilon(Arrays.asList("NoOverridingRelationInEntityType|Overriding relation is not allowed: Ext.a",
+                "NoOverridingRelationInEntityType|Overriding relation is not allowed: Ext.foo"), null);
     }
 
     private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
