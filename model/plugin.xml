@@ -12,8 +12,42 @@
    <extension
          point="org.eclipse.epsilon.evl.emf.validation">
       <constraintsBinding
-            constraints="validations/esm.evl"
-            namespaceURI="http://blackbelt.hu/judo/meta/esm">
+            constraints="validations/esm-plugin-validation.evl"
+            modelName="ESM"
+            namespaceURI="http://blackbelt.hu/judo/meta/esm/namespace">
+            <additionalNamespaceURI
+                  namespaceURI="http://blackbelt.hu/judo/meta/esm/type">
+            </additionalNamespaceURI>    
+            <additionalNamespaceURI
+                  namespaceURI="http://blackbelt.hu/judo/meta/esm/data">
+            </additionalNamespaceURI>    
+            <additionalNamespaceURI
+                  namespaceURI="http://blackbelt.hu/judo/meta/esm/script">
+            </additionalNamespaceURI>    
+            <additionalNamespaceURI
+                  namespaceURI="http://blackbelt.hu/judo/meta/esm/expression">
+            </additionalNamespaceURI>    
+            <additionalNamespaceURI
+                  namespaceURI="http://blackbelt.hu/judo/meta/esm/accesspoint">
+            </additionalNamespaceURI>    
+            <additionalNamespaceURI
+                  namespaceURI="http://blackbelt.hu/judo/meta/esm/gui">
+            </additionalNamespaceURI>    
+            <additionalNamespaceURI
+                  namespaceURI="http://blackbelt.hu/judo/meta/esm/view">
+            </additionalNamespaceURI>    
+            <additionalNamespaceURI
+                  namespaceURI="http://blackbelt.hu/judo/meta/esm/authentication">
+            </additionalNamespaceURI>    
+            <additionalNamespaceURI
+                  namespaceURI="http://blackbelt.hu/judo/meta/esm/authorization">
+            </additionalNamespaceURI>    
+            <additionalNamespaceURI
+                  namespaceURI="http://blackbelt.hu/judo/meta/esm/measure">
+            </additionalNamespaceURI>    
+            <additionalNamespaceURI
+                  namespaceURI="http://blackbelt.hu/judo/meta/esm/facade">
+            </additionalNamespaceURI>    
       </constraintsBinding>
    </extension>
    <extension
@@ -26,6 +60,12 @@
             class="org.eclipse.epsilon.evl.emf.validation.EvlMarkerResolutionGenerator"
             markerType="org.eclipse.emf.ecoretools.diagram.diagnostic">
       </markerResolutionGenerator>
+   </extension>
+   <extension
+         point="org.eclipse.epsilon.common.dt.tool">
+         <tool
+			class="hu.blackbelt.judo.meta.esm.runtime.EsmUtils"
+			defaultName="esmUtils"/>
    </extension>
 
 

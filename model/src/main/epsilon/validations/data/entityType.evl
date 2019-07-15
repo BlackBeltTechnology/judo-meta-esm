@@ -1,4 +1,4 @@
-context EntityType {
+context ESM!EntityType {
 
     // circular dependency of entity types is not allowed
     constraint NoCircularDependencyFoundInEntityType {
@@ -7,7 +7,7 @@ context EntityType {
     }
 }
 
-context AttributeFeature {
+context ESM!AttributeFeature {
 
     // overriding entity type attributes is not allowed
     constraint NoOverridingAttributeInEntityType {
@@ -17,7 +17,7 @@ context AttributeFeature {
     }
 }
 
-context RelationFeature {
+context ESM!RelationFeature {
 
     // overriding entity type relations is not allowed
     constraint NoOverridingRelationInEntityType {

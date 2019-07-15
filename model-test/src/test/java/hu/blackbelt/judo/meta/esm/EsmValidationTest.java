@@ -299,14 +299,4 @@ public class EsmValidationTest {
         executionContext.commit();
         executionContext.close();
     }
-
-    /*
-    private File scriptDir() {
-        String relPath = getClass().getProtectionDomain().getCodeSource().getLocation().getFile();
-        File targetDir = new File(relPath + "../../src/main");
-        if (!targetDir.exists()) {
-            targetDir.mkdir();
-        }
-        return targetDir;
-    } */
 }
