@@ -8,11 +8,49 @@
  $Id$
 -->
 <plugin>
+
+   <extension
+         point="org.eclipse.epsilon.evl.emf.validation">
+      <constraintsBinding
+            constraints="validations/esm.evl"
+            namespaceURI="http://blackbelt.hu/judo/meta/esm">
+      </constraintsBinding>
+   </extension>
+   <extension
+         point="org.eclipse.ui.ide.markerResolution">
+      <markerResolutionGenerator
+            class="org.eclipse.epsilon.evl.emf.validation.EvlMarkerResolutionGenerator"
+            markerType="org.eclipse.emf.ecore.diagnostic">
+      </markerResolutionGenerator>
+      <markerResolutionGenerator
+            class="org.eclipse.epsilon.evl.emf.validation.EvlMarkerResolutionGenerator"
+            markerType="org.eclipse.emf.ecoretools.diagram.diagnostic">
+      </markerResolutionGenerator>
+   </extension>
+
+
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated esm -->
+      <package
+            uri="http://blackbelt.hu/judo/meta/esm"
+            class="hu.blackbelt.judo.meta.esm.EsmPackage"
+            genModel="model/esm.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.extension_parser">
+      <!-- @generated esm -->
+      <parser
+            type="esm"
+            class="hu.blackbelt.judo.meta.esm.util.EsmResourceFactoryImpl"/>
+   </extension>
+
    <extension point="org.eclipse.emf.ecore.generated_package">
       <!-- @generated esm -->
       <package
             uri="http://blackbelt.hu/judo/meta/esm/namespace"
-            class="hu.blackbelt.judo.meta.esm.namespace.NamespacePackage"/>
+            class="hu.blackbelt.judo.meta.esm.namespace.NamespacePackage"
+            genModel="model/esm.genmodel"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.extension_parser">
@@ -26,7 +64,8 @@
       <!-- @generated esm -->
       <package
             uri="http://blackbelt.hu/judo/meta/esm/type"
-            class="hu.blackbelt.judo.meta.esm.type.TypePackage"/>
+            class="hu.blackbelt.judo.meta.esm.type.TypePackage"
+            genModel="model/esm.genmodel"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.extension_parser">
@@ -40,7 +79,8 @@
       <!-- @generated esm -->
       <package
             uri="http://blackbelt.hu/judo/meta/esm/data"
-            class="hu.blackbelt.judo.meta.esm.data.DataPackage"/>
+            class="hu.blackbelt.judo.meta.esm.data.DataPackage"
+            genModel="model/esm.genmodel"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.extension_parser">
@@ -54,7 +94,8 @@
       <!-- @generated esm -->
       <package
             uri="http://blackbelt.hu/judo/meta/esm/script"
-            class="hu.blackbelt.judo.meta.esm.script.ScriptPackage"/>
+            class="hu.blackbelt.judo.meta.esm.script.ScriptPackage"
+            genModel="model/esm.genmodel"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.extension_parser">
@@ -68,7 +109,8 @@
       <!-- @generated esm -->
       <package
             uri="http://blackbelt.hu/judo/meta/esm/expression"
-            class="hu.blackbelt.judo.meta.esm.expression.ExpressionPackage"/>
+            class="hu.blackbelt.judo.meta.esm.expression.ExpressionPackage"
+            genModel="model/esm.genmodel"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.extension_parser">
@@ -82,7 +124,8 @@
       <!-- @generated esm -->
       <package
             uri="http://blackbelt.hu/judo/meta/esm/accesspoint"
-            class="hu.blackbelt.judo.meta.esm.accesspoint.AccesspointPackage"/>
+            class="hu.blackbelt.judo.meta.esm.accesspoint.AccesspointPackage"
+            genModel="model/esm.genmodel"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.extension_parser">
@@ -96,14 +139,16 @@
       <!-- @generated esm -->
       <package
             uri="http://blackbelt.hu/judo/meta/esm/gui"
-            class="hu.blackbelt.judo.meta.esm.gui.GuiPackage"/>
+            class="hu.blackbelt.judo.meta.esm.gui.GuiPackage"
+            genModel="model/esm.genmodel"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.generated_package">
       <!-- @generated esm -->
       <package
             uri="http://blackbelt.hu/judo/meta/esm/authentication"
-            class="hu.blackbelt.judo.meta.esm.authentication.AuthenticationPackage"/>
+            class="hu.blackbelt.judo.meta.esm.authentication.AuthenticationPackage"
+            genModel="model/esm.genmodel"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.extension_parser">
@@ -117,7 +162,8 @@
       <!-- @generated esm -->
       <package
             uri="http://blackbelt.hu/judo/meta/esm/authorization"
-            class="hu.blackbelt.judo.meta.esm.authorization.AuthorizationPackage"/>
+            class="hu.blackbelt.judo.meta.esm.authorization.AuthorizationPackage"
+            genModel="model/esm.genmodel"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.extension_parser">
@@ -131,7 +177,8 @@
       <!-- @generated esm -->
       <package
             uri="http://blackbelt.hu/judo/meta/esm/measure"
-            class="hu.blackbelt.judo.meta.esm.measure.MeasurePackage"/>
+            class="hu.blackbelt.judo.meta.esm.measure.MeasurePackage"
+            genModel="model/esm.genmodel"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.extension_parser">
@@ -145,7 +192,8 @@
       <!-- @generated esm -->
       <package
             uri="http://blackbelt.hu/judo/meta/esm/facade"
-            class="hu.blackbelt.judo.meta.esm.facade.FacadePackage"/>
+            class="hu.blackbelt.judo.meta.esm.facade.FacadePackage"
+            genModel="model/esm.genmodel"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.extension_parser">

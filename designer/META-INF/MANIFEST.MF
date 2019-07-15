@@ -1,7 +1,7 @@
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: %pluginName
-Bundle-SymbolicName: hu.blackbelt.judo.design.esm;singleton:=true
+Bundle-SymbolicName: hu.blackbelt.judo.meta.esm.designer;singleton:=true
 Bundle-Version: 1.0.0.qualifier
 Bundle-Activator: hu.blackbelt.judo.design.esm.Activator
 Bundle-Localization: plugin
@@ -11,7 +11,7 @@ Require-Bundle: org.eclipse.ui,
  org.eclipse.sirius,
  org.eclipse.sirius.common.acceleo.aql;bundle-version="6.1.2",
  org.eclipse.acceleo.engine;bundle-version="3.7.7",
- judo-meta-esm-model,
+ hu.blackbelt.judo.meta.esm.model,
  org.eclipse.sirius.diagram;bundle-version="6.1.2",
  org.eclipse.sirius.common.ui;bundle-version="6.1.2",
  org.eclipse.sirius.diagram.ui;bundle-version="6.1.2",
@@ -20,7 +20,7 @@ Require-Bundle: org.eclipse.ui,
 Bundle-ActivationPolicy: lazy
 Bundle-RequiredExecutionEnvironment: JavaSE-1.8
 Bundle-Vendor: %providerName
-Automatic-Module-Name: hu.blackbelt.judo.design.esm
+Automatic-Module-Name: hu.blackbelt.judo.meta.esm.designer
 Export-Package: hu.blackbelt.judo.design.esm;
   uses:="org.osgi.framework,
    org.eclipse.emf.ecore,
