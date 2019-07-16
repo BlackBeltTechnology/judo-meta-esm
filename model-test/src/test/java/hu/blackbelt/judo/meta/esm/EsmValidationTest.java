@@ -64,7 +64,6 @@ public class EsmValidationTest {
                                 .name("ESM")
                                 .resource(esmResource)
                                 .build()))
-                .sourceDirectory(new File("../model/src/main").getAbsoluteFile())
                 .injectContexts(ImmutableMap.of("esmUtils", esmUtils))
                 .build();
     }
@@ -291,7 +290,7 @@ public class EsmValidationTest {
         // Transformation script
         executionContext.executeProgram(
                 evlExecutionContextBuilder()
-                        .source("epsilon/validations/esm.evl")
+                        .source(new File("../model/src/main/epsilon/validations/esm.evl").toURI())
                         .expectedErrors(expectedErrors)
                         .expectedWarnings(expectedWarnings)
                         .build());
