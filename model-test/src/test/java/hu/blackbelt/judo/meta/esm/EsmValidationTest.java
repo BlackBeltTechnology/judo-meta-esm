@@ -63,6 +63,7 @@ public class EsmValidationTest {
                                 .log(log)
                                 .name("ESM")
                                 .resource(esmResource)
+                                .validateModel(false)
                                 .build()))
                 .injectContexts(ImmutableMap.of("esmUtils", esmUtils))
                 .build();
