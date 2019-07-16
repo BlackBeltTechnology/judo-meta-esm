@@ -9,6 +9,8 @@ import hu.blackbelt.judo.meta.esm.facade.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.facade.TransferRelation;
 import hu.blackbelt.judo.meta.esm.runtime.extension.Entity;
 import hu.blackbelt.judo.meta.esm.runtime.extension.Mixin;
+import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
+
 import org.eclipse.emf.common.notify.Notifier;
 import org.eclipse.emf.common.util.ECollections;
 import org.eclipse.emf.common.util.EMap;
@@ -33,15 +35,18 @@ public class EsmUtils {
     private final EMap<TransferObjectType, Mixin> mixins = ECollections.asEMap(new ConcurrentHashMap<>());
     private boolean failOnError;
 
-    private ResourceSet resourceSet;
+    private EsmModelResourceSupport esmModelResourceSupport;
 
     public EsmUtils(final ResourceSet resourceSet) {
         this(resourceSet, false);
     }
 
     public EsmUtils(final ResourceSet resourceSet, final boolean failOnError) {
-        this.resourceSet = resourceSet;
         this.failOnError = failOnError;
+
+        this.esmModelResourceSupport = EsmModelResourceSupport.esmModelResourceSupportBuilder()
+        		.resourceSet(resourceSet)
+        		.build();
 
         processAllEntities();
         processAllMixins();
@@ -53,19 +58,19 @@ public class EsmUtils {
 
     public void processAllEntities() {
         entities.clear();
-        entities.putAll(getEsmElement(EntityType.class)
+        entities.putAll(esmModelResourceSupport.getStreamOf(EntityType.class)
                 .collect(Collectors.toMap(entityType -> entityType, entityType -> new Entity(entityType))));
 
-        getEsmElement(EntityType.class).forEach(entityType -> entityType.getSuperEntityTypes()
+        esmModelResourceSupport.getStreamOf(EntityType.class).forEach(entityType -> entityType.getSuperEntityTypes()
                 .forEach(superType -> addToEntity(entityType, superType)));
     }
 
     public void processAllMixins() {
         mixins.clear();
-        mixins.putAll(getEsmElement(TransferObjectType.class)
+        mixins.putAll(esmModelResourceSupport.getStreamOf(TransferObjectType.class)
                 .collect(Collectors.toMap(transferObjectType -> transferObjectType, transferObjectType -> new Mixin(transferObjectType))));
 
-        getEsmElement(TransferObjectType.class).forEach(transferObjectType -> transferObjectType.getMixins()
+        esmModelResourceSupport.getStreamOf(TransferObjectType.class).forEach(transferObjectType -> transferObjectType.getMixins()
                 .forEach(includedTransferObjectType -> addToMixin(transferObjectType, includedTransferObjectType)));
     }
 
@@ -321,9 +326,4 @@ public class EsmUtils {
                 });
     }
 
-    <T> Stream<T> getEsmElement(final Class<T> clazz) {
-        final Iterable<Notifier> asmContents = resourceSet::getAllContents;
-        return StreamSupport.stream(asmContents.spliterator(), false)
-                .filter(e -> clazz.isAssignableFrom(e.getClass())).map(e -> (T) e);
-    }
 }
