@@ -21,45 +21,20 @@
       <import plugin="org.eclipse.core.runtime"/>
       <import plugin="org.eclipse.emf.ecore"/>
       <import plugin="org.eclipse.emf.ecore.xmi"/>
-      <import plugin="org.eclipse.emf.mwe2.launch"/>
-      <import plugin="org.apache.log4j"/>
-      <import plugin="org.eclipse.equinox.common"/>
-      <import plugin="org.apache.commons.logging"/>
-      <import plugin="org.eclipse.emf.codegen.ecore"/>
-      <import plugin="org.eclipse.emf.mwe.core"/>
-      <import plugin="org.eclipse.emf.mwe.utils"/>
-      <import plugin="org.eclipse.emf.mwe2.lib"/>
-      <import plugin="org.eclipse.xtend"/>
-      <import plugin="org.eclipse.xtend.lib"/>
-      <import plugin="org.eclipse.xtend.lib.macro"/>
-      <import plugin="org.eclipse.xtend.typesystem.emf"/>
-      <import plugin="org.eclipse.xtend.util.stdlib"/>
-      <import plugin="org.junit"/>
-      <import plugin="org.eclipse.xtext"/>
-      <import plugin="org.eclipse.jdt.core"/>
       <import plugin="org.eclipse.core.resources"/>
-      <import plugin="hu.blackbelt.judo.eclipse.emf.genmodel.generator.runtimemodel"/>
-      <import plugin="hu.blackbelt.eclipse.emf.genmodel.generator.builder"/>
-      <import plugin="hu.blackbelt.eclipse.emf.genmodel.generator.helper"/>
-      <import plugin="hu.blackbelt.epsilon.runtime.execution"/>
-
-
-      <import feature="org.eclipse.sirius.diagram.elk.feature"/>
-      <import feature="org.eclipse.sirius.interpreter.feature"/>
-      <import feature="org.eclipse.sirius.properties.feature"/>
-      <import feature="org.eclipse.sirius.runtime"/>
-      <import feature="org.eclipse.sirius.runtime.acceleo"/>
-      <import feature="org.eclipse.sirius.runtime.aql"/>
-      <import feature="org.eclipse.sirius.runtime.ide.eef"/>
-      <import feature="org.eclipse.sirius.runtime.ide.ui"/>
-      <import feature="org.eclipse.sirius.runtime.ide.ui.acceleo"/>
-      <import feature="org.eclipse.sirius.runtime.ide.xtext"/>
-      <import feature="org.eclipse.sirius.runtime.ocl"/>
-      <import feature="org.eclipse.sirius.specifier"/>
-      <import feature="org.eclipse.sirius.specifier.ide.ui"/>
-      <import feature="org.eclipse.sirius.specifier.ide.ui.acceleo"/>
-      <import feature="org.eclipse.sirius.specifier.ide.ui.aql"/>
-      <import feature="org.eclipse.sirius.specifier.properties.feature"/>
+      <import plugin="org.eclipse.ui"/>
+      <import plugin="org.eclipse.epsilon.evl.emf.validation"/>
+      <import plugin="org.eclipse.ui.ide"/>
+      <import plugin="hu.blackbelt.epsilon.runtime.execution" version="1.2.0" match="greaterOrEqual"/>
+      <import plugin="org.slf4j.api"/>
+      <import plugin="org.eclipse.sirius"/>
+      <import plugin="org.eclipse.sirius.common.acceleo.aql" version="6.1.2" match="greaterOrEqual"/>
+      <import plugin="org.eclipse.acceleo.engine" version="3.7.7" match="greaterOrEqual"/>
+      <import plugin="org.eclipse.sirius.diagram" version="6.1.2" match="greaterOrEqual"/>
+      <import plugin="org.eclipse.sirius.common.ui" version="6.1.2" match="greaterOrEqual"/>
+      <import plugin="org.eclipse.sirius.diagram.ui" version="6.1.2" match="greaterOrEqual"/>
+      <import plugin="org.eclipse.emf.transaction" version="1.9.1" match="greaterOrEqual"/>
+      <import plugin="org.eclipse.sirius.ecore.extender" version="6.1.2" match="greaterOrEqual"/>
    </requires>
 
    <plugin
@@ -74,4 +49,5 @@
          install-size="0"
          version="0.0.0"
          unpack="false"/>
+
 </feature>
