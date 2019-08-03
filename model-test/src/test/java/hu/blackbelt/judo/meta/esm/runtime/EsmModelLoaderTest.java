@@ -13,9 +13,8 @@ import org.slf4j.LoggerFactory;
 import java.io.File;
 import java.io.IOException;
 import java.util.Iterator;
-import java.util.Optional;
 
-import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.LoadArguments.loadArgumentsBuilder;
+import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.LoadArguments.esmLoadArgumentsBuilder;
 
 public class EsmModelLoaderTest {
 
@@ -26,11 +25,10 @@ public class EsmModelLoaderTest {
     void loadEsmModel() throws IOException {
         ResourceSet esmResourceSet = EsmModelResourceSupport.createEsmResourceSet();
 
-        EsmModel esmModel = EsmModel.loadEsmModel(loadArgumentsBuilder()
-                .resourceSet(Optional.of(esmResourceSet))
+        EsmModel esmModel = EsmModel.loadEsmModel(esmLoadArgumentsBuilder()
+                .resourceSet(esmResourceSet)
                 .uri(URI.createFileURI(new File("src/test/model/test.esm").getAbsolutePath()))
-                .name("test")
-                .build());
+                .name("test"));
 
         for (Iterator<EObject> i = esmModel.getResourceSet().getResource(esmModel.getUri(), false).getAllContents(); i.hasNext(); ) {
             log.info(i.next().toString());

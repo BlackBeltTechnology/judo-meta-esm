@@ -1,4 +1,4 @@
-package hu.blackbelt.judo.meta.esm.runtime;
+package hu.blackbelt.judo.eclipse.esm;
 
 import org.eclipse.ui.plugin.AbstractUIPlugin;
 import org.osgi.framework.BundleContext;

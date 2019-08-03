@@ -20,12 +20,11 @@ import org.slf4j.LoggerFactory;
 import java.io.File;
 import java.io.IOException;
 import java.util.Collection;
-import java.util.Optional;
 
 import static hu.blackbelt.epsilon.runtime.execution.ExecutionContext.executionContextBuilder;
 import static hu.blackbelt.epsilon.runtime.execution.contexts.EvlExecutionContext.evlExecutionContextBuilder;
 import static hu.blackbelt.epsilon.runtime.execution.model.emf.WrappedEmfModelContext.wrappedEmfModelContextBuilder;
-import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.LoadArguments.loadArgumentsBuilder;
+import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.LoadArguments.esmLoadArgumentsBuilder;
 import static hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport.esmModelResourceSupportBuilder;
 
 public class EsmNorthwindValidationTest {
@@ -40,11 +39,10 @@ public class EsmNorthwindValidationTest {
     void setUp() throws IOException {
         ResourceSet esmResourceSet = EsmModelResourceSupport.createEsmResourceSet();
 
-        EsmModel esmModel = EsmModel.loadEsmModel(loadArgumentsBuilder()
-                .resourceSet(Optional.of(esmResourceSet))
+        EsmModel esmModel = EsmModel.loadEsmModel(esmLoadArgumentsBuilder()
+                .resourceSet(esmResourceSet)
                 .uri(URI.createFileURI(new File("src/test/model/northwind-demo-esm.model").getAbsolutePath()))
-                .name("test")
-                .build());
+                .name("test"));
 
         try {
             esmUtils = new EsmUtils(esmModel.getResourceSet(), true);

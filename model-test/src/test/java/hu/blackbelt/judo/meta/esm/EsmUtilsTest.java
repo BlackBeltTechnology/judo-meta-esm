@@ -13,9 +13,8 @@ import org.slf4j.Logger;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.Optional;
 
-import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.LoadArguments.loadArgumentsBuilder;
+import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.LoadArguments.esmLoadArgumentsBuilder;
 
 public class EsmUtilsTest {
 
@@ -28,11 +27,10 @@ public class EsmUtilsTest {
 
         ResourceSet esmResourceSet = EsmModelResourceSupport.createEsmResourceSet();
 
-        esmModel = EsmModel.loadEsmModel(loadArgumentsBuilder()
-                .resourceSet(Optional.of(esmResourceSet))
+        esmModel = EsmModel.loadEsmModel(esmLoadArgumentsBuilder()
+                .resourceSet(esmResourceSet)
                 .uri(URI.createFileURI(new File("src/test/model/northwind-demo-esm.model").getAbsolutePath()))
-                .name("test")
-                .build());
+                .name("test"));
 
         try {
             esmUtils = new EsmUtils(esmModel.getResourceSet(), true);

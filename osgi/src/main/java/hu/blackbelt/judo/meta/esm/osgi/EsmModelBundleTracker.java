@@ -83,15 +83,13 @@ public class EsmModelBundleTracker {
                             // Unpack model
                             try {
                                         EsmModel esmModel = EsmModel.loadEsmModel(
-                                        EsmModel.LoadArguments.loadArgumentsBuilder()
-                                                .uriHandler(Optional.of(new BundleURIHandler("urn", "", trackedBundle)))
-                                                .uri(URI.createURI(params.get("file")))
+                                        EsmModel.LoadArguments.esmLoadArgumentsBuilder()
+                                                .uriHandler(new BundleURIHandler(trackedBundle.getSymbolicName(), "", trackedBundle))
+                                                .uri(URI.createURI(trackedBundle.getSymbolicName() + ":" + params.get("file")))
                                                 .name(params.get(EsmModel.NAME))
-                                                .version(Optional.of(trackedBundle.getVersion().toString()))
-                                                .checksum(Optional.ofNullable(params.get(EsmModel.CHECKSUM)))
-                                                .acceptedMetaVersionRange(Optional.of(versionRange.toString()))
-                                                .build()
-                                );
+                                                .version(trackedBundle.getVersion().toString())
+                                                .checksum(Optional.ofNullable(params.get(EsmModel.CHECKSUM)).orElse("notset"))
+                                                .acceptedMetaVersionRange(Optional.of(versionRange.toString()).orElse("[0,99)")));
 
                                 log.info("Registering Esm model: " + esmModel);
 
