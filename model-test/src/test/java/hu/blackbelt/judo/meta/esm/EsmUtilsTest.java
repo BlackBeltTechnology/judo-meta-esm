@@ -23,7 +23,7 @@ public class EsmUtilsTest {
     private EsmUtils esmUtils;
 
     @BeforeEach
-    public void setUp() throws IOException {
+    public void setUp() throws IOException, EsmModel.EsmValidationException {
 
         ResourceSet esmResourceSet = EsmModelResourceSupport.createEsmResourceSet();
 
@@ -32,12 +32,7 @@ public class EsmUtilsTest {
                 .uri(URI.createFileURI(new File("src/test/model/northwind-demo-esm.model").getAbsolutePath()))
                 .name("test"));
 
-        try {
-            esmUtils = new EsmUtils(esmModel.getResourceSet(), true);
-        } catch (RuntimeException ex) {
-            log.error("Unable to prepare tests", ex);
-            throw ex;
-        }
+        esmUtils = new EsmUtils(esmModel.getResourceSet(), true);
     }
 
     @AfterEach

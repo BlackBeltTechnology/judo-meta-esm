@@ -99,6 +99,8 @@ public class EsmModelBundleTracker {
 
                             } catch (IOException e) {
                                 log.error("Could not load Esm model: " + params.get(EsmModel.NAME) + " from bundle: " + trackedBundle.getBundleId());
+                            } catch (EsmModel.EsmValidationException e) {
+                                log.error("Could not load Esm model: " + params.get(EsmModel.NAME) + " from bundle: " + trackedBundle.getBundleId(), e);
                             }
                         }
                     }

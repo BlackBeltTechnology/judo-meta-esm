@@ -42,10 +42,11 @@ public class MixinTest {
     public void setUp() {
         final String createdSourceModelName = "urn:esm.judo-meta-esm";
 
-        EsmModelResourceSupport esmModelSupport = esmModelResourceSupportBuilder().build();
+        EsmModelResourceSupport esmModelSupport = esmModelResourceSupportBuilder()
+                .uri(URI.createURI(createdSourceModelName))
+                .build();
 
-        final Resource esmResource = esmModelSupport.getResourceSet().createResource(
-                URI.createURI(createdSourceModelName));
+        final Resource esmResource = esmModelSupport.getResource();
 
         g = newTransferObjectTypeBuilder().withName("G").build();
         c = newTransferObjectTypeBuilder().withName("C").build();
@@ -61,7 +62,7 @@ public class MixinTest {
                 .withElements(ImmutableList.of(a, b, c, d, e, f, g, h))
                 .build();
 
-        esmResource.getContents().add(model);
+        esmModelSupport.addContent(model);
 
         esmUtils = new EsmUtils(esmResource.getResourceSet(), true);
     }

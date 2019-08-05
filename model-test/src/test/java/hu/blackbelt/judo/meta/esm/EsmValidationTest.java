@@ -36,7 +36,6 @@ public class EsmValidationTest {
 
     private static final Logger log = LoggerFactory.getLogger(EsmValidationTest.class);
     private final String createdSourceModelName = "urn:esm.judo-meta-esm";
-    private Resource esmResource;
     private ExecutionContext executionContext;
     EsmModelResourceSupport esmModelSupport;
 
@@ -45,13 +44,13 @@ public class EsmValidationTest {
     @BeforeEach
     void setUp() {
 
-        esmModelSupport = esmModelResourceSupportBuilder().build();
-        esmResource = esmModelSupport.getResourceSet().createResource(
-                URI.createFileURI(createdSourceModelName));
+        esmModelSupport = esmModelResourceSupportBuilder()
+                .uri(URI.createURI(createdSourceModelName))
+                .build();
 
         Log log = new Slf4jLog();
 
-        esmUtils = new EsmUtils(esmResource.getResourceSet(), false);
+        esmUtils = new EsmUtils(esmModelSupport.getResourceSet(), false);
 
         // Execution context
         executionContext = executionContextBuilder()
@@ -62,17 +61,11 @@ public class EsmValidationTest {
                         wrappedEmfModelContextBuilder()
                                 .log(log)
                                 .name("ESM")
-                                .resource(esmResource)
+                                .resource(esmModelSupport.getResource())
                                 .validateModel(false)
                                 .build()))
                 .injectContexts(ImmutableMap.of("esmUtils", esmUtils))
                 .build();
-    }
-
-    @AfterEach
-    void tearDown() {
-        executionContext = null;
-        esmResource = null;
     }
 
     @Test
@@ -93,7 +86,7 @@ public class EsmValidationTest {
                 .withElements(ImmutableList.of(a, b, c, d, e, f, g, h))
                 .build();
 
-        esmResource.getContents().add(model);
+        esmModelSupport.addContent(model);
         esmUtils.processAllMixins();
 
         runEpsilon(Arrays.asList("NoCircularDependencyFoundInMixin|Circular dependency found in mixin: A",
@@ -119,7 +112,7 @@ public class EsmValidationTest {
                 .withElements(ImmutableList.of(a, b, c, d, e, f, g, h))
                 .build();
 
-        esmResource.getContents().add(model);
+        esmModelSupport.addContent(model);
         esmUtils.processAllEntities();
 
         runEpsilon(Arrays.asList("NoCircularDependencyFoundInEntityType|Circular dependency found in entity type: A",
@@ -159,7 +152,7 @@ public class EsmValidationTest {
                 .withElements(ImmutableList.of(stringType, base, extending))
                 .build();
 
-        esmResource.getContents().add(model);
+        esmModelSupport.addContent(model);
         esmUtils.processAllEntities();
 
         runEpsilon(Arrays.asList("NoOverridingAttributeInEntityType|Overriding attribute is not allowed: Ext.a",
@@ -200,7 +193,7 @@ public class EsmValidationTest {
                 .withElements(ImmutableList.of(stringType, foo, base, extending))
                 .build();
 
-        esmResource.getContents().add(model);
+        esmModelSupport.addContent(model);
         esmUtils.processAllEntities();
 
         runEpsilon(Arrays.asList("NoOverridingRelationInEntityType|Overriding relation is not allowed: Ext.a",
@@ -275,7 +268,7 @@ public class EsmValidationTest {
                         extTransfer9, extTransfer10, extTransfer11, extTransfer12))
                 .build();
 
-        esmResource.getContents().add(model);
+        esmModelSupport.addContent(model);
         esmUtils.processAllEntities();
         esmUtils.processAllMixins();
 

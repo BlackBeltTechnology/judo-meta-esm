@@ -42,10 +42,9 @@ public class EntityTest {
     public void setUp() {
         String createdSourceModelName = "urn:esm.judo-meta-esm";
 
-        EsmModelResourceSupport esmModelSupport = esmModelResourceSupportBuilder().build();
-        Resource esmResource = esmModelSupport.getResourceSet().createResource(
-                URI.createFileURI(createdSourceModelName));
-
+        EsmModelResourceSupport esmModelSupport = esmModelResourceSupportBuilder()
+                .uri(URI.createURI(createdSourceModelName))
+                .build();
 
         g = newEntityTypeBuilder().withName("G").build();
         c = newEntityTypeBuilder().withName("C").build();
@@ -61,9 +60,9 @@ public class EntityTest {
                 .withElements(ImmutableList.of(a, b, c, d, e, f, g, h))
                 .build();
 
-        esmResource.getContents().add(model);
+        esmModelSupport.addContent(model);
 
-        esmUtils = new EsmUtils(esmResource.getResourceSet(), true);
+        esmUtils = new EsmUtils(esmModelSupport.getResourceSet(), true);
     }
 
     @AfterEach
