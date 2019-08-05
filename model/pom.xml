@@ -6,100 +6,82 @@
     
     <parent>
         <groupId>hu.blackbelt.judo.meta</groupId>
-        <artifactId>judo-meta-esm-parent</artifactId>
+        <artifactId>hu.blackbelt.judo.meta.esm</artifactId>
         <version>1.0.0-SNAPSHOT</version>
-        <relativePath>..</relativePath>
+        <relativePath>../</relativePath>
     </parent>
-    <artifactId>judo-meta-esm-model</artifactId>
+    <artifactId>hu.blackbelt.judo.meta.esm.model</artifactId>
     <packaging>eclipse-plugin</packaging>
     
-    <name>JUDO ESM eclipse model plugin</name>
-    <description>Judo Editor Specific Metamodel Plugin</description>
-    
+    <name>Judo :: Esm :: Model :: Eclipse plugin</name>
+    <description>Judo Esm model eclipse plugin</description>
+
+
+    <properties>
+        <src.dir>src/main/java</src.dir>
+    </properties>
+
     <build>
+        <sourceDirectory>${src.dir}</sourceDirectory>
+
         <plugins>
+             <!-- Generates the Ecore model via MWE2 -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <executions>
+
+                    <execution>
+                        <id>mwe2Launcher-builder</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>java</goal>
+                        </goals>
+                        <configuration>
+                            <mainClass>org.eclipse.emf.mwe2.launch.runtime.Mwe2Launcher</mainClass>
+                            <arguments>
+                                <argument>${project.basedir}/src/workflow/generateModel.mwe2</argument>
+                                <argument>-p</argument>
+                                <argument>rootPath=${project.basedir}</argument>
+                            </arguments>
+                            <classpathScope>compile</classpathScope>
+                            <includePluginDependencies>true</includePluginDependencies>
+                            <cleanupDaemonThreads>false</cleanupDaemonThreads><!-- see https://bugs.eclipse.org/bugs/show_bug.cgi?id=475098#c3 -->
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>build-helper-maven-plugin</artifactId>
                 <version>3.0.0</version>
                 <executions>
+                    <!-- Adds the generated sources to the compiler input -->
                     <execution>
-                        <id>attach-artifacts</id>
-                        <phase>package</phase>
+                        <id>add-genmodel-source</id>
+                        <phase>generate-sources</phase>
                         <goals>
-                            <goal>attach-artifact</goal>
+                            <goal>add-source</goal>
                         </goals>
                         <configuration>
-                            <artifacts>
-                                <artifact>
-                                    <file>model/esm.ecore</file>
-                                    <type>ecore</type>
-                                    <classifier>esm</classifier>
-                                </artifact>
-                                <artifact>
-                                    <file>model/esm.genmodel</file>
-                                    <type>genmodel</type>
-                                    <classifier>esm</classifier>
-                                </artifact>
-                            </artifacts>
+                            <!-- This should be in sync with xtext-maven-plugin//source-roots,
+                             except for /model directory -->
+                            <sources>
+                                <source>${basedir}/src-gen</source>
+                            </sources>
                         </configuration>
                     </execution>
                 </executions>
             </plugin>
         </plugins>
     </build>
-    <!--
+
     <dependencies>
         <dependency>
-            <groupId>org.eclipse.elk</groupId>
-            <artifactId>org.eclipse.elk.alg.common</artifactId>
-            <version>0.4.1</version>
-        </dependency>
-        <dependency>
-            <groupId>org.eclipse.elk</groupId>
-            <artifactId>org.eclipse.elk.alg.disco</artifactId>
-            <version>0.4.1</version>
-        </dependency>
-        <dependency>
-            <groupId>org.eclipse.elk</groupId>
-            <artifactId>org.eclipse.elk.alg.force</artifactId>
-            <version>0.4.1</version>
-        </dependency>
-        <dependency>
-            <groupId>org.eclipse.elk</groupId>
-            <artifactId>org.eclipse.elk.alg.graphviz.dot</artifactId>
-            <version>0.4.1</version>
-        </dependency>
-        <dependency>
-            <groupId>org.eclipse.elk</groupId>
-            <artifactId>org.eclipse.elk.alg.graphviz.layouter</artifactId>
-            <version>0.4.1</version>
-        </dependency>
-        <dependency>
-            <groupId>org.eclipse.elk</groupId>
-            <artifactId>org.eclipse.elk.alg.layered</artifactId>
-            <version>0.4.1</version>
-        </dependency>
-        <dependency>
-            <groupId>org.eclipse.elk</groupId>
-            <artifactId>org.eclipse.elk.alg.mrtree</artifactId>
-            <version>0.4.1</version>
-        </dependency>
-        <dependency>
-            <groupId>org.eclipse.elk</groupId>
-            <artifactId>org.eclipse.elk.alg.radial</artifactId>
-            <version>0.4.1</version>
-        </dependency>
-        <dependency>
-            <groupId>org.eclipse.elk</groupId>
-            <artifactId>org.eclipse.elk.alg.spore</artifactId>
-            <version>0.4.1</version>
-        </dependency>
-        <dependency>
-            <groupId>org.eclipse.elk</groupId>
-            <artifactId>org.eclipse.elk.core.service</artifactId>
-            <version>0.4.1</version>
+            <groupId>org.eclipse.ui</groupId>
+            <artifactId>workbench</artifactId>
+            <version>3.3.0-I20070608-1100</version>
         </dependency>
     </dependencies>
-     -->
 </project>

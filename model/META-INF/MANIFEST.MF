@@ -1,31 +1,22 @@
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: %pluginName
-Bundle-SymbolicName: judo-meta-esm-model;singleton:=true
+Bundle-SymbolicName: hu.blackbelt.judo.meta.esm.model;singleton:=true
 Bundle-Version: 1.0.0.qualifier
 Bundle-ClassPath: .
 Bundle-Vendor: %providerName
 Bundle-Localization: plugin
 Bundle-RequiredExecutionEnvironment: JavaSE-1.8
-Require-Bundle: org.eclipse.emf.ecore;visibility:=reexport,
+Bundle-Activator: hu.blackbelt.judo.eclipse.esm.Activator
+Require-Bundle: org.eclipse.core.runtime,
+ org.eclipse.emf.ecore;visibility:=reexport,
  org.eclipse.emf.ecore.xmi;visibility:=reexport,
- org.eclipse.core.runtime,
- org.eclipse.elk.alg.common;bundle-version="0.4.1",
- org.eclipse.elk.alg.disco;bundle-version="0.4.1",
- org.eclipse.elk.alg.force;bundle-version="0.4.1",
- org.eclipse.elk.alg.graphviz.dot;bundle-version="0.4.1",
- org.eclipse.elk.alg.graphviz.layouter;bundle-version="0.4.1",
- org.eclipse.elk.alg.layered;bundle-version="0.4.1",
- org.eclipse.elk.alg.mrtree;bundle-version="0.4.1",
- org.eclipse.elk.alg.radial;bundle-version="0.4.1",
- org.eclipse.elk.alg.spore;bundle-version="0.4.1",
- org.eclipse.elk.core;bundle-version="0.4.1",
- org.eclipse.elk.core.service;bundle-version="0.4.1",
- org.eclipse.elk.graph;bundle-version="0.4.1",
- org.eclipse.sirius.diagram.elk;bundle-version="6.1.2"
-Bundle-ActivationPolicy: lazy
-Automatic-Module-Name: judo-meta-esm-model
-Export-Package: hu.blackbelt.judo.meta.esm.accesspoint,
+ org.eclipse.ui,
+ org.eclipse.epsilon.evl.emf.validation,
+ org.eclipse.ui.ide,
+ hu.blackbelt.epsilon.runtime.execution;bundle-version="1.2.0"
+Export-Package: hu.blackbelt.judo.meta.esm,
+ hu.blackbelt.judo.meta.esm.accesspoint,
  hu.blackbelt.judo.meta.esm.accesspoint.impl,
  hu.blackbelt.judo.meta.esm.accesspoint.util,
  hu.blackbelt.judo.meta.esm.accesspoint.util.builder,
@@ -53,6 +44,7 @@ Export-Package: hu.blackbelt.judo.meta.esm.accesspoint,
  hu.blackbelt.judo.meta.esm.gui.impl,
  hu.blackbelt.judo.meta.esm.gui.util,
  hu.blackbelt.judo.meta.esm.gui.util.builder,
+ hu.blackbelt.judo.meta.esm.impl,
  hu.blackbelt.judo.meta.esm.measure,
  hu.blackbelt.judo.meta.esm.measure.impl,
  hu.blackbelt.judo.meta.esm.measure.util,
@@ -61,13 +53,18 @@ Export-Package: hu.blackbelt.judo.meta.esm.accesspoint,
  hu.blackbelt.judo.meta.esm.namespace.impl,
  hu.blackbelt.judo.meta.esm.namespace.util,
  hu.blackbelt.judo.meta.esm.namespace.util.builder,
+ hu.blackbelt.judo.meta.esm.runtime,
+ hu.blackbelt.judo.meta.esm.runtime.extension,
  hu.blackbelt.judo.meta.esm.script,
  hu.blackbelt.judo.meta.esm.script.impl,
  hu.blackbelt.judo.meta.esm.script.util,
- hu.blackbelt.judo.meta.esm.script.util.builder,
+ hu.blackbelt.judo.meta.esm.support,
  hu.blackbelt.judo.meta.esm.type,
  hu.blackbelt.judo.meta.esm.type.impl,
  hu.blackbelt.judo.meta.esm.type.util,
  hu.blackbelt.judo.meta.esm.type.util.builder,
  hu.blackbelt.judo.meta.esm.util,
  hu.blackbelt.judo.meta.esm.util.builder
+Bundle-ActivationPolicy: lazy
+Automatic-Module-Name: hu.blackbelt.judo.meta.esm.model
+Import-Package: org.slf4j;version="1.7.2"
