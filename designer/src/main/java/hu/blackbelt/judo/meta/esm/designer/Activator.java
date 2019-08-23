@@ -1,4 +1,4 @@
-package hu.blackbelt.judo.design.esm;
+package hu.blackbelt.judo.meta.esm.designer;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -37,7 +37,7 @@ class MySessionListener extends SessionManagerListener.Stub {
  */
 public class Activator extends AbstractUIPlugin {
     // The plug-in ID
-    public static final String PLUGIN_ID = "hu.blackbelt.judo.design.esm";
+    public static final String PLUGIN_ID = "hu.blackbelt.judo.meta.esm.designer";
 
     // The shared instance
     private static Activator plugin;

@@ -1,4 +1,4 @@
-package hu.blackbelt.judo.design.esm;
+package hu.blackbelt.judo.meta.esm.designer;
 
 import java.util.*;
 import java.util.stream.*;
