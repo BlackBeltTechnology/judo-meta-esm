@@ -11,11 +11,13 @@ import org.eclipse.sirius.diagram.*;
 
 import hu.blackbelt.judo.meta.esm.type.*;
 import hu.blackbelt.judo.meta.esm.data.*;
+import hu.blackbelt.judo.meta.esm.data.Class;
 import hu.blackbelt.judo.meta.esm.measure.*;
 import hu.blackbelt.judo.meta.esm.namespace.*;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.facade.*;
 import hu.blackbelt.judo.meta.esm.accesspoint.*;
+import hu.blackbelt.judo.meta.esm.class_.*;
 
 import org.eclipse.sirius.common.ui.tools.api.util.EclipseUIUtil;
 import org.eclipse.sirius.diagram.ui.tools.api.editor.*;
@@ -91,12 +93,6 @@ public class Services {
     	return getUniqueName(self, namePrefix);
     }
 
-    public static String getUniqueName(TransferRelation self) {
-    	String namePrefix = self.getTarget().getName().substring(0, 1).toLowerCase() + self.getTarget().getName().substring(1);
-
-    	return getUniqueName(self, namePrefix);
-    }
-
     public static String getUniqueName(EntityType self) {
     	String namePrefix = self.eClass().getName();
 
@@ -119,10 +115,10 @@ public class Services {
 		String separator = "::";
 
 		if (self instanceof BoundOperation ||
-    		self instanceof AttributeFeature ||
-    		self instanceof RelationFeature ||
-    		self instanceof TransferAttribute ||
-    		self instanceof TransferRelation)
+	    	self instanceof DataProperty ||
+	    	self instanceof RelationProperty ||
+	    	self instanceof DataMember ||
+	    	self instanceof RelationMember)
     	{
     		separator = ".";
     	}
@@ -163,13 +159,13 @@ public class Services {
     		return isUniqueName(self);
     	}
     	
-    	if (self instanceof TransferAttribute) {
+    	if (self instanceof DataProperty) {
     		elements.addAll(getMixinAttributes(trObject));    		
     	} else {
     		elements.addAll(getAllAttributes(trObject));    		
     	}
 
-    	if (self instanceof TransferRelation) {
+    	if (self instanceof RelationProperty) {
         	elements.addAll(getMixinRelations(trObject));
     	} else {
         	elements.addAll(getAllRelations(trObject));
@@ -191,13 +187,13 @@ public class Services {
     		return false;
     	}
 
-    	if (self instanceof TransferAttribute) {
+    	if (self instanceof DataFeature) {
     		return trObject.getAttributes().stream()
     				.filter(eobj -> eobj instanceof NamedElement && self.getName().equals( ((NamedElement) eobj).getName() ))
     				.count() > 0;
     	}
 
-    	if (self instanceof TransferRelation) {
+    	if (self instanceof RelationFeature) {
     		return trObject.getRelations().stream()
     				.filter(eobj -> eobj instanceof NamedElement && self.getName().equals( ((NamedElement) eobj).getName() ))
     				.count() > 0;
@@ -212,7 +208,11 @@ public class Services {
     	return false;
     }
 
-    public static boolean isVisible(TwoWayEndpoint self) {
+    public static boolean isVisible(RelationMember self) {
+    	if (self.getPartner() == null) {
+    		return true;
+    	}
+    	
     	if (self.isPrimary() == self.getPartner().isPrimary()) {
     		self.setPrimary(true);
     		self.getPartner().setPrimary(false);
@@ -255,6 +255,7 @@ public class Services {
     	return self.getEntityType() != null;
     }
     
+    /*
     public static boolean isBound(TransferAttribute self) {
     	return isMapped((TransferObjectType)self.eContainer()) && self.getPrimitiveTypedElement() != null;
     }
@@ -262,11 +263,14 @@ public class Services {
     public static boolean isBound(TransferRelation self) {
     	return isMapped((TransferObjectType)self.eContainer()) && self.getReferenceTypedElement() != null && isMapped(self.getTarget());
     }
+    */
         
     public static boolean hasElement(AccessPoint self, UnboundOperation operation) {
 		return self.eContents().stream()
 				.anyMatch(eobj -> eobj instanceof ExposedService && getFQName(operation).equals( getFQName( ((ExposedService) eobj).getOperation()) ));
     }
+
+    /*
 
     public static TransferAttribute synchronize(TransferAttribute self) {
 		// self.setName(self.getPrimitiveTypedElement().getName());
@@ -290,14 +294,15 @@ public class Services {
 			self.setEmbedded(false);						
 		}
 
-		/*
-		if (self.getReferenceTypedElement().getTarget() != null) {
-			self.setTarget(self.getReferenceTypedElement().getTarget().getDefaultTransferObjectType());
-		}
-		*/
+		
+		//if (self.getReferenceTypedElement().getTarget() != null) {
+		//	self.setTarget(self.getReferenceTypedElement().getTarget().getDefaultTransferObjectType());
+		//}
 
 		return self;
     }
+
+	*/
 
     public static ExposedGraph synchronize(ExposedGraph self) {
     	self.setLower(self.getStaticNavigation().getLower());
@@ -306,6 +311,7 @@ public class Services {
 		return self;
     }
     
+    /*
     public static Namespace buildTransferObjectTypes(Namespace originPackage, Namespace targetPackage) {
     	UniqueEList<TransferObjectType> trObjectList = new UniqueEList<>();
     	
@@ -410,7 +416,6 @@ public class Services {
 
 		return originPackage;
 	}
-
 	
 	public static Boolean deleteEntityType(EntityType entity) {
 		EList<EObject> references = getAllInstancesOf(entity, DataPackage.eINSTANCE.getEClassifier("ReferenceTypedElement"));
@@ -480,6 +485,7 @@ public class Services {
 		return true;
 	}
     
+	*/
     
     public static String getLabel(EObject self) {
     	return self.toString();
@@ -501,7 +507,7 @@ public class Services {
     	return tmp;
      }
 
-    public static String getTooltip(Attribute self) {
+    public static String getTooltip(PrimitiveTypedElement self) {
     	return getFQName(self) + " : " + getLabel(self.getDataType());
     }
     
@@ -511,18 +517,7 @@ public class Services {
     			+ ((self.getSetterExpression() != null && self.getSetterExpression().getExpression() != null) ? "\nsetter:" + self.getSetterExpression().getExpression() : "");
     }
 
-    public static String getTooltip(PrimitiveTypedElement self) {
-    	if (self instanceof Attribute) {
-    		return getTooltip((Attribute)self);
-    	}
-
-    	if (self instanceof DataProperty) {
-    		return getTooltip((DataProperty)self);
-    	}
-    	
-    	return null;
-    }
-
+    /*
     public static String getTooltip(AttributeFeature self) {
     	return getTooltip((PrimitiveTypedElement)self);
     }
@@ -534,10 +529,11 @@ public class Services {
     		return "";
     	}
     }
+	*/
 
     public static String getLabel(PrimitiveTypedElement self) {
     	String tmp = self.getName() + " : ";
-    	
+    	    	
     	if (self.getDataType() !=  null) {
     		tmp += getLabel(self.getDataType());
     	}
@@ -545,9 +541,11 @@ public class Services {
     	return  tmp;
     }
 
+    /*
     public static String getLabel(TransferAttribute self) {
     	return self.getName() + " : " + getLabel(self.getDataType());
     }
+    */
 
     public static String getLabel(StaticNavigation self) {
     	String tmp = self.getName() + " " + getCardinalityLabel(self) + " : ";
@@ -610,75 +608,79 @@ public class Services {
     	return tmp;
     }
     
-    public static String getLabel(RelationFeature self) {
+    /*
+    public static String getLabel(ReferenceTypedElement self) {
+    	return self.getName() + " " + getCardinalityLabel(self);
+    }
+    */
+
+    public static String getLabel(ReferenceTypedElement self) {
     	return self.getName() + " " + getCardinalityLabel(self);
     }
 
-    public static String getLabel(TransferRelation self) {
-    	return self.getName() + " " + getCardinalityLabel(self)  + " : " + self.getTarget().getName();
-    }
-
+    /*
     public static String getRoleLabel(TransferRelation self) {
     	return self.getName() + " " + getCardinalityLabel(self);
     }
+    */
 
     public static String getLabel(ExposedGraph self) {
     	return self.getName() + " " + getCardinalityLabel(self);
     }
 
-    public static EList<TransferAttribute> getAllAttributes(TransferObjectType self) {
-    	UniqueEList<TransferAttribute> tmp = new UniqueEList<>();
-    	
-    	tmp.addAll(self.getAttributes());
-    	
-    	for (TransferObjectType trObject : self.getMixins()) {
-        	tmp.addAll(getAllAttributes(trObject));
-    	}
-    	
-    	return tmp;
-    }
-
-    public static EList<TransferObjectType> getAllMixins(TransferObjectType self) {
-    	UniqueEList<TransferObjectType> tmp = new UniqueEList<>();
+    public static EList<Class> getAllMixins(TransferObjectType self) {
+    	UniqueEList<Class> tmp = new UniqueEList<>();
 
     	tmp.addAll(self.getMixins());
 
-    	for (TransferObjectType trObject : self.getMixins()) {
-        	tmp.addAll(getAllMixins(trObject));
-    	}
-    	
-    	return tmp;
-    }
-    
-    public static EList<TransferAttribute> getMixinAttributes(TransferObjectType self) {
-    	UniqueEList<TransferAttribute> tmp = new UniqueEList<>();
-    	
-    	for (TransferObjectType trObject : self.getMixins()) {
-        	tmp.addAll(getAllAttributes(trObject));
-    	}
-    	
-    	return tmp;
-    }
-    
-    public static EList<TransferRelation> getAllRelations(TransferObjectType self) {
-    	UniqueEList<TransferRelation> tmp = new UniqueEList<>();
-    	
-    	tmp.addAll(self.getRelations());
-    	
-    	for (TransferObjectType trObject : self.getMixins()) {
-        	tmp.addAll(getAllRelations(trObject));
+    	for (Class cls : self.getMixins()) {
+     		if (cls instanceof TransferObjectType) {
+     			tmp.addAll(getAllMixins((TransferObjectType)cls));
+     		}
     	}
     	
     	return tmp;
     }
 
-    public static EList<TransferRelation> getMixinRelations(TransferObjectType self) {
-    	UniqueEList<TransferRelation> tmp = new UniqueEList<>();
+    public static EList<DataFeature> getAllAttributes(TransferObjectType self) {
+    	UniqueEList<DataFeature> tmp = new UniqueEList<>();
     	
-    	for (TransferObjectType trObject : self.getMixins()) {
-        	tmp.addAll(getAllRelations(trObject));
+    	tmp.addAll(self.getAttributes());
+    	tmp.addAll(getMixinAttributes(self));
+    	
+    	return tmp;
+    }
+    
+    public static EList<DataFeature> getMixinAttributes(TransferObjectType self) {
+    	UniqueEList<DataFeature> tmp = new UniqueEList<>();
+
+    	for (Class cls : self.getMixins()) {
+     		if (cls instanceof TransferObjectType) {
+     			tmp.addAll(getAllAttributes((TransferObjectType)cls));
+     		}
     	}
     	
+    	return tmp;
+    }
+    
+    public static EList<RelationFeature> getAllRelations(TransferObjectType self) {
+    	UniqueEList<RelationFeature> tmp = new UniqueEList<>();
+    	
+    	tmp.addAll(self.getRelations());
+    	tmp.addAll(getMixinRelations(self));
+
+    	return tmp;
+    }
+
+    public static EList<RelationFeature> getMixinRelations(TransferObjectType self) {
+    	UniqueEList<RelationFeature> tmp = new UniqueEList<>();
+    	
+    	for (Class cls : self.getMixins()) {
+     		if (cls instanceof TransferObjectType) {
+     			tmp.addAll(getAllRelations((TransferObjectType)cls));
+     		}
+    	}
+
     	return tmp;
     }
 
@@ -686,10 +688,7 @@ public class Services {
     	UniqueEList<BoundOperation> tmp = new UniqueEList<>();
     	
     	tmp.addAll(self.getOperations());
-    	
-    	for (TransferObjectType trObject : self.getMixins()) {
-        	tmp.addAll(getAllOperations(trObject));
-    	}
+    	tmp.addAll(getMixinOperations(self));
     	
     	return tmp;
     }
@@ -697,13 +696,16 @@ public class Services {
     public static EList<BoundOperation> getMixinOperations(TransferObjectType self) {
     	UniqueEList<BoundOperation> tmp = new UniqueEList<>();
     	
-    	for (TransferObjectType trObject : self.getMixins()) {
-        	tmp.addAll(getAllOperations(trObject));
+    	for (Class cls : self.getMixins()) {
+     		if (cls instanceof TransferObjectType) {
+     			tmp.addAll(getAllOperations((TransferObjectType)cls));
+     		}
     	}
-    	
+
     	return tmp;
     }
     
+    /*
     // aql:self.getAllInstancesOf(data::StaticNavigation)->concat(self.eContainer().entityType.getAllRelations())
     public static EList<ReferenceTypedElement> getCandidateReferenceTypedElements(TransferRelation self) {
     	TransferObjectType trObject = (TransferObjectType)self.eContainer();
@@ -729,23 +731,21 @@ public class Services {
     	
     	return result;
     }
+    */
 
     /***********/
     
-    public static EList<AttributeFeature> getAllAttributes(EntityType self) {
-    	UniqueEList<AttributeFeature> tmp = new UniqueEList<>();
-    	
+    public static EList<DataFeature> getAllAttributes(EntityType self) {
+    	UniqueEList<DataFeature> tmp = new UniqueEList<>();
+
     	tmp.addAll(self.getAttributes());
-    	
-    	for (EntityType entity : self.getSuperEntityTypes()) {
-        	tmp.addAll(getAllAttributes(entity));
-    	}
+    	tmp.addAll(getInheritedAttributes(self));
     	
     	return tmp;
     }
 
-    public static EList<AttributeFeature> getInheritedAttributes(EntityType self) {
-    	UniqueEList<AttributeFeature> tmp = new UniqueEList<>();
+    public static EList<DataFeature> getInheritedAttributes(EntityType self) {
+    	UniqueEList<DataFeature> tmp = new UniqueEList<>();
     	
     	for (EntityType entity : self.getSuperEntityTypes()) {
         	tmp.addAll(getAllAttributes(entity));
@@ -758,10 +758,7 @@ public class Services {
     	UniqueEList<RelationFeature> tmp = new UniqueEList<>();
     	
     	tmp.addAll(self.getRelations());
-    	
-    	for (EntityType entity : self.getSuperEntityTypes()) {
-        	tmp.addAll(getAllRelations(entity));
-    	}
+    	tmp.addAll(getInheritedRelations(self));
     	
     	return tmp;
     }
@@ -776,8 +773,8 @@ public class Services {
     	return tmp;
     }
 
-    public static EList<EntityType> getAllTargets(EntityType self) {
-    	UniqueEList<EntityType> tmp = new UniqueEList<>();
+    public static EList<Class> getAllTargets(EntityType self) {
+    	UniqueEList<Class> tmp = new UniqueEList<>();
     	
     	getAllRelations(self).stream().map(r -> r.getTarget()).forEach(tmp::add);
     	

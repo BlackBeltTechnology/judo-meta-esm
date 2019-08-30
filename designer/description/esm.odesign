@@ -7,17 +7,18 @@
       </ownedRules>
     </validationSet>
     <ownedRepresentations xsi:type="description_1:DiagramDescription" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.0/@ownedTools[name='dropEntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@toolSections.0/@ownedTools[name='dropPackage'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.0/@ownedTools[name='dropTransferObjectToDiagram'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='TypeLayer']/@toolSections.0/@ownedTools[name='dropFlatPrimitive'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='TypeLayer']/@toolSections.0/@ownedTools[name='dropEnumeration'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@toolSections.0/@ownedTools[name='dropAccessPoint']" name="diagramEntity" label="EntityType Diagram" domainClass="namespace::Namespace" enablePopupBars="true">
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/accesspoint#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/authentication#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/authorization#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/data#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/expression#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/facade#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/gui#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/measure#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/namespace#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/script#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/type#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//authorization"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//data"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//expression"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//facade"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//gui"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//measure"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//script"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//type"/>
       <defaultLayer name="Default">
         <containerMappings name="diagramTitle" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" semanticCandidatesExpression="aql:diagram.target" synchronizationLock="true" domainClass="namespace::NamedElement">
           <style xsi:type="style:WorkspaceImageDescription" labelSize="12" showIcon="false" labelExpression="aql:self.getFQName()">
@@ -67,35 +68,37 @@
             <strokeColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
           </style>
         </edgeMappings>
-        <edgeMappings name="OneWayRelation" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='editEntity']/@toolSections.2/@ownedTools[name='deleteOneWayRelation']" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" targetFinderExpression="feature:target" sourceFinderExpression="feature:eContainer" domainClass="data::TargetedRelation" useDomainElement="true" reconnections="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='editEntity']/@toolSections.1/@ownedTools[name='reconnectTargetOneWayRelation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='editEntity']/@toolSections.1/@ownedTools[name='reconnectSourceOneWayRelation']">
-          <style sizeComputationExpression="2" routingStyle="manhattan">
-            <strokeColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
-            <endLabelStyleDescription showIcon="false" labelExpression="aql:self.getLabel()">
-              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
-            </endLabelStyleDescription>
-          </style>
-        </edgeMappings>
-        <edgeMappings name="TwoWayRelation" preconditionExpression="aql:self.isVisible()" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='editEntity']/@toolSections.2/@ownedTools[name='deleteTwoWayRelation']" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" targetFinderExpression="feature:target" sourceFinderExpression="feature:eContainer" domainClass="data::TwoWayEndpoint" useDomainElement="true" reconnections="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='editEntity']/@toolSections.1/@ownedTools[name='reconnectTargetTwoWayRelation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='editEntity']/@toolSections.1/@ownedTools[name='reconnectSourceTwoWayRelation']">
-          <style sourceArrow="InputArrow" sizeComputationExpression="2" routingStyle="manhattan">
-            <strokeColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
-            <beginLabelStyleDescription showIcon="false" labelExpression="aql:self.partner.getLabel()">
-              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
-            </beginLabelStyleDescription>
-            <endLabelStyleDescription showIcon="false" labelExpression="aql:self.getLabel()">
-              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
-            </endLabelStyleDescription>
-          </style>
+        <edgeMappings name="Relation" preconditionExpression="aql:self.isVisible()" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='editEntity']/@toolSections.2/@ownedTools[name='deleteTwoWayRelation']" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetFinderExpression="feature:target" sourceFinderExpression="feature:eContainer" domainClass="data::RelationMember" useDomainElement="true" reconnections="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='editEntity']/@toolSections.1/@ownedTools[name='reconnectTargetTwoWayRelation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='editEntity']/@toolSections.1/@ownedTools[name='reconnectSourceTwoWayRelation']">
+          <conditionnalStyles predicateExpression="aql:self.partner &lt;> null">
+            <style sourceArrow="InputArrow" sizeComputationExpression="2" routingStyle="manhattan">
+              <strokeColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+              <beginLabelStyleDescription showIcon="false" labelExpression="aql:self.partner.getLabel()">
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              </beginLabelStyleDescription>
+              <endLabelStyleDescription showIcon="false" labelExpression="aql:self.getLabel()">
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              </endLabelStyleDescription>
+            </style>
+          </conditionnalStyles>
+          <conditionnalStyles predicateExpression="aql:self.partner = null">
+            <style sizeComputationExpression="2" routingStyle="manhattan">
+              <strokeColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+              <endLabelStyleDescription showIcon="false" labelExpression="aql:self.getLabel()">
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              </endLabelStyleDescription>
+            </style>
+          </conditionnalStyles>
         </edgeMappings>
         <containerMappings name="EntityType" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='editEntity']/@toolSections.2/@ownedTools[name='deleteEntityType']" createElements="false" domainClass="data::EntityType" childrenPresentation="VerticalStack">
           <subContainerMappings name="AttributeFeatureContainer" semanticCandidatesExpression="var:self" domainClass="data::EntityType" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='editEntity']/@toolSections.3/@ownedTools[name='dropAttribute']" childrenPresentation="List">
-            <subNodeMappings name="AttributeFeature" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='editEntity']/@toolSections.2/@ownedTools[name='deleteAtttribute']" semanticCandidatesExpression="aql:self.attributes" domainClass="namespace::NamedElement">
+            <subNodeMappings name="AttributeFeature" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='editEntity']/@toolSections.2/@ownedTools[name='deleteAtttribute']" semanticCandidatesExpression="aql:self.attributes" domainClass="data::DataFeature">
               <style xsi:type="style:SquareDescription" labelExpression="aql:self.getLabel()" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
                 <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
                 <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
                 <color xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
               </style>
             </subNodeMappings>
-            <subNodeMappings name="InheritedAttributeFeature" semanticCandidatesExpression="aql:self.getInheritedAttributes()" domainClass="data::AttributeFeature">
+            <subNodeMappings name="InheritedAttributeFeature" semanticCandidatesExpression="aql:self.getInheritedAttributes()" domainClass="data::DataFeature">
               <style xsi:type="style:SquareDescription" labelExpression="aql:self.getLabel() + ' from ' + self.eContainer().oclAsType(namespace::NamedElement).name" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
                 <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
                 <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
@@ -110,7 +113,7 @@
             </style>
           </subContainerMappings>
           <subContainerMappings name="RelationFeatureContainer" semanticCandidatesExpression="aql:self" domainClass="data::EntityType" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='editEntity']/@toolSections.3/@ownedTools[name='dropRelation']" childrenPresentation="List">
-            <subNodeMappings name="RelationFeature" semanticCandidatesExpression="aql:self.relations" domainClass="namespace::NamedElement">
+            <subNodeMappings name="RelationFeature" semanticCandidatesExpression="aql:self.relations" domainClass="data::RelationFeature">
               <style xsi:type="style:SquareDescription" labelExpression="aql:self.getLabel() + ' : ' + self.oclAsType(data::RelationFeature).target.name" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
                 <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
                 <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
@@ -201,7 +204,7 @@
             <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeFeatureContainer']/@subNodeMappings[name='AttributeFeature']/@style //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeFeatureContainer']/@subNodeMappings[name='InheritedAttributeFeature']/@style" attributeName="labelFormat" value="aql:Sequence{viewpoint::FontFormat::italic, viewpoint::FontFormat::bold}"/>
           </vsmElementCustomizations>
           <vsmElementCustomizations xsi:type="description:VSMElementCustomization" predicateExpression="aql:self.oclIsTypeOf(data::NavigationProperty)">
-            <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationFeatureContainer']/@subNodeMappings[name='RelationFeature']/@style //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationFeatureContainer']/@subNodeMappings[name='InheritedRelationFeature']/@style //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='OneWayRelation']/@style/@endLabelStyleDescription" attributeName="labelFormat" value="italic"/>
+            <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationFeatureContainer']/@subNodeMappings[name='RelationFeature']/@style //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationFeatureContainer']/@subNodeMappings[name='InheritedRelationFeature']/@style" attributeName="labelFormat" value="italic"/>
           </vsmElementCustomizations>
           <vsmElementCustomizations xsi:type="description:VSMElementCustomization" predicateExpression="aql:self.oclIsTypeOf(data::EntityType) and self.oclAsType(data::EntityType).abstract">
             <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@style" attributeName="labelFormat" value="italic"/>
@@ -210,7 +213,7 @@
             </featureCustomizations>
           </vsmElementCustomizations>
           <vsmElementCustomizations xsi:type="description:VSMElementCustomization" predicateExpression="aql:self.oclIsTypeOf(data::OneWayEndpoint) and self.containment">
-            <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='OneWayRelation']/@style" attributeName="sourceArrow" value="FillDiamond"/>
+            <featureCustomizations xsi:type="description:EAttributeCustomization" attributeName="sourceArrow" value="FillDiamond"/>
           </vsmElementCustomizations>
           <vsmElementCustomizations xsi:type="description:VSMElementCustomization" predicateExpression="aql:self.oclIsKindOf(data::AttributeFeature) and not self.oclAsType(namespace::NamedElement).isUniqueNameInEntity(view.eContainer().oclAsType(viewpoint::DSemanticDecorator).target.oclAsType(data::EntityType))">
             <featureCustomizations xsi:type="description:EReferenceCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeFeatureContainer']/@subNodeMappings[name='AttributeFeature']/@style //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeFeatureContainer']/@subNodeMappings[name='InheritedAttributeFeature']/@style" referenceName="labelColor">
@@ -387,14 +390,14 @@
         </edgeMappings>
         <containerMappings name="TransferObjectType" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='editService']/@toolSections.1/@ownedTools[name='deleteTransferObjectType']" createElements="false" domainClass="facade::TransferObjectType" childrenPresentation="VerticalStack">
           <subContainerMappings name="TransferAttributeCompartment" semanticCandidatesExpression="var:self" domainClass="facade::TransferObjectType" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='editService']/@toolSections.2/@ownedTools[name='dropPrimitiveTypedElement']" childrenPresentation="List">
-            <subNodeMappings name="TransferAttribute" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='editService']/@toolSections.1/@ownedTools[name='deleteTransferRelationOrTransferAttribute']" semanticCandidatesExpression="aql:self.attributes" domainClass="namespace::NamedElement">
+            <subNodeMappings name="TransferAttribute" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='editService']/@toolSections.1/@ownedTools[name='deleteTransferRelationOrTransferAttribute']" semanticCandidatesExpression="aql:self.attributes" domainClass="data::DataFeature">
               <style xsi:type="style:SquareDescription" labelExpression="aql:self.getLabel()" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
                 <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
                 <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
                 <color xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
               </style>
             </subNodeMappings>
-            <subNodeMappings name="MixinTransferAttribute" semanticCandidatesExpression="aql:self.getMixinAttributes()" domainClass="facade::TransferAttribute">
+            <subNodeMappings name="MixinTransferAttribute" semanticCandidatesExpression="aql:self.getMixinAttributes()" domainClass="data::DataFeature">
               <style xsi:type="style:SquareDescription" labelExpression="aql:self.getLabel() + ' from ' + self.eContainer().oclAsType(namespace::NamedElement).name" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
                 <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
                 <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
@@ -677,7 +680,7 @@
             <viewVariable name="containerView"/>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:containerEntityType">
-                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="data::Attribute" referenceName="attributes" variableName="instanceAttribute">
+                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="data::DataMember" referenceName="attributes" variableName="instanceAttribute">
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="dataType" valueExpression="var:selectedDataType"/>
                 </subModelOperations>
@@ -685,13 +688,15 @@
             </initialOperation>
           </ownedTools>
           <ownedTools xsi:type="tool:NodeCreationDescription" name="createDataProperty" label="Derived attribute" nodeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeFeatureContainer']/@subNodeMappings[name='AttributeFeature']">
-            <variable name="containerEntityType"/>
+            <variable name="containerEntityType">
+              <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedDataType" candidatesExpression="aql:self.getAllInstancesOf(type::Primitive)"/>
+            </variable>
             <viewVariable name="containerView"/>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:containerEntityType">
                 <subModelOperations xsi:type="tool_1:CreateInstance" typeName="data::DataProperty" referenceName="attributes" variableName="instanceDataProperty">
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="dataType" valueExpression="aql:containerEntityType.eContainer(namespace::Model).eContents(namespace::Package)->select(p | p.name = 'types').elements->select(e | e.name = 'String')->first()"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="dataType" valueExpression="var:selectedDataType"/>
                   <subModelOperations xsi:type="tool_1:CreateInstance" typeName="expression::DataExpressionType" referenceName="getterExpression" variableName="instanceGetterExpression">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="dialect" valueExpression="JQL"/>
                   </subModelOperations>
@@ -713,32 +718,32 @@
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
-          <ownedTools xsi:type="tool:EdgeCreationDescription" name="createOneWayRelation" label="Unidirectional relation" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='OneWayRelation']">
+          <ownedTools xsi:type="tool:EdgeCreationDescription" name="createOneWayRelation" label="Unidirectional relation" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='Relation']">
             <sourceVariable name="sourceEntityType"/>
             <targetVariable name="targetEntityType"/>
             <sourceViewVariable name="sourceView"/>
             <targetViewVariable name="targetView"/>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:sourceEntityType">
-                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="data::OneWayEndpoint" referenceName="relations" variableName="endpoint">
+                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="data::RelationMember" referenceName="relations" variableName="endpoint">
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="target" valueExpression="var:targetEntityType"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
                 </subModelOperations>
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
-          <ownedTools xsi:type="tool:EdgeCreationDescription" name="createTwoWayRelation" label="Bidirectional relation" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='TwoWayRelation']">
+          <ownedTools xsi:type="tool:EdgeCreationDescription" name="createTwoWayRelation" label="Bidirectional relation" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='Relation']">
             <sourceVariable name="sourceEntityType"/>
             <targetVariable name="targetEntityType"/>
             <sourceViewVariable name="sourceView"/>
             <targetViewVariable name="targetView"/>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:sourceEntityType">
-                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="data::TwoWayEndpoint" referenceName="relations" variableName="sourceEndpoint">
+                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="data::RelationMember" referenceName="relations" variableName="sourceEndpoint">
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="target" valueExpression="var:targetEntityType"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
                   <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:targetEntityType">
-                    <subModelOperations xsi:type="tool_1:CreateInstance" typeName="data::TwoWayEndpoint" referenceName="relations" variableName="targetEndpoint">
+                    <subModelOperations xsi:type="tool_1:CreateInstance" typeName="data::RelationMember" referenceName="relations" variableName="targetEndpoint">
                       <subModelOperations xsi:type="tool_1:SetValue" featureName="target" valueExpression="var:sourceEntityType"/>
                       <subModelOperations xsi:type="tool_1:SetValue" featureName="partner" valueExpression="var:sourceEndpoint"/>
                       <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
@@ -751,7 +756,7 @@
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
-          <ownedTools xsi:type="tool:EdgeCreationDescription" name="createNavigationRelation" label="Derived relation" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='OneWayRelation']">
+          <ownedTools xsi:type="tool:EdgeCreationDescription" name="createNavigationRelation" label="Derived relation">
             <sourceVariable name="sourceEntityType"/>
             <targetVariable name="targetEntityType"/>
             <sourceViewVariable name="sourceView"/>
@@ -1245,7 +1250,7 @@
             <viewVariable name="containerView"/>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:containerTransferObject">
-                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="facade::TransferAttribute" referenceName="attributes">
+                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="data::DataMember" referenceName="attributes">
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="dataType" valueExpression="var:selectedDataType"/>
                 </subModelOperations>
@@ -1684,17 +1689,17 @@
       </additionalLayers>
     </ownedRepresentations>
     <ownedRepresentations xsi:type="description_2:EditionTableDescription" name="Measure" titleExpression="aql:'Units table'" initialisation="true" preconditionExpression="aql:self.eInverse(table::DTable)->size() = 0" domainClass="measure::Measure">
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/accesspoint#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/authentication#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/authorization#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/data#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/expression#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/facade#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/gui#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/measure#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/namespace#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/script#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/type#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
       <ownedLineMappings name="Unit" domainClass="measure::Unit"/>
       <ownedCreateLine name="createUnit" label="New unit">
         <variables name="root" documentation="The semantic root element of the table."/>
@@ -1730,17 +1735,17 @@
       <ownedColumnMappings name="unitType" headerLabelExpression="Architecture type" initialWidth="100" canEdit="aql:false" featureName="name" labelExpression="aql:if lineSemantic.oclIsTypeOf(measure::DurationUnit) then lineSemantic.unitType else '' endif"/>
     </ownedRepresentations>
     <ownedRepresentations xsi:type="description_1:DiagramDescription" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='Measure%20Diagram']/@defaultLayer/@toolSections.0/@ownedTools[name='dropMeasureToDiagram']" name="Measure Diagram" domainClass="namespace::Namespace" enablePopupBars="true">
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/accesspoint#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/authentication#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/authorization#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/data#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/expression#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/facade#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/measure#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/namespace#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/script#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/type#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/gui#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
       <layout xsi:type="description_1:CustomLayoutConfiguration" id="org.eclipse.elk.graphviz.neato" label="Neato" description="Spring model layouts. Neato attempts to minimize a global energy function, which is equivalent to statistical multi-dimensional scaling. The solution is achieved using stress majorization, though the older Kamada-Kawai algorithm, using steepest descent, is also available.">
         <layoutOptions xsi:type="description_1:EnumLayoutOption" id="org.eclipse.elk.edgeRouting">
           <value name="ORTHOGONAL"/>
@@ -1825,17 +1830,17 @@
       </defaultLayer>
     </ownedRepresentations>
     <ownedRepresentations xsi:type="description_3:TreeDescription" name="modelTree" domainClass="namespace::Model" preconditionExpression="aql:self.oclIsTypeOf(namespace::Model)">
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/accesspoint#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/authentication#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/authorization#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/data#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/expression#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/facade#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/gui#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/measure#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/namespace#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/script#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm/type#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
       <subItemMappings name="model" domainClass="namespace::Model" preconditionExpression="aql:self.oclIsTypeOf(namespace::Model)" semanticCandidatesExpression="var:self">
         <defaultStyle labelSize="9" labelExpression="aql:self.eClass().name + ' ' + self.name">
           <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
@@ -1869,21 +1874,89 @@
         </dropTools>
       </subItemMappings>
     </ownedRepresentations>
+    <ownedRepresentations xsi:type="description_1:DiagramDescription" name="diagramClass" label="Class Diagram" domainClass="namespace::Namespace" enablePopupBars="true">
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <defaultLayer name="Default"/>
+      <additionalLayers name="EntityLayer" activeByDefault="true" optional="false">
+        <containerMappings name="NewEntityType" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='editEntity']/@toolSections.2/@ownedTools[name='deleteEntityType']" createElements="false" domainClass="class::EntityType" childrenPresentation="VerticalStack">
+          <subContainerMappings name="AttributeFeatureContainer" semanticCandidatesExpression="var:self" domainClass="class::EntityType" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='editEntity']/@toolSections.3/@ownedTools[name='dropAttribute']" childrenPresentation="List">
+            <subNodeMappings name="AttributeFeature" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='editEntity']/@toolSections.2/@ownedTools[name='deleteAtttribute']" semanticCandidatesExpression="aql:self.getAttributes" domainClass="namespace::NamedElement">
+              <style xsi:type="style:SquareDescription" labelExpression="aql:self.getLabel()" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
+                <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+                <color xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+              </style>
+            </subNodeMappings>
+            <subNodeMappings name="InheritedAttributeFeature" semanticCandidatesExpression="aql:self.getInheritedAttributes()" domainClass="namespace::NamedElement">
+              <style xsi:type="style:SquareDescription" labelExpression="aql:self.getLabel() + ' from ' + self.eContainer().oclAsType(namespace::NamedElement).name" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
+                <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+                <color xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+              </style>
+            </subNodeMappings>
+            <style xsi:type="style:FlatContainerStyleDescription" borderSizeComputationExpression="1" labelSize="10" showIcon="false" labelExpression="" hideLabelByDefault="true" widthComputationExpression="15">
+              <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+              <foregroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='light_gray']"/>
+            </style>
+          </subContainerMappings>
+          <style xsi:type="style:FlatContainerStyleDescription" borderSizeComputationExpression="2" labelSize="10" tooltipExpression="aql:self.getFQName()" roundedCorner="true">
+            <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            <foregroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='light_gray']"/>
+          </style>
+        </containerMappings>
+        <toolSections name="addElements">
+          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropEntityType" precondition="aql:true" forceRefresh="true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramClass']/@additionalLayers[name='EntityLayer']/@containerMappings[name='NewEntityType']" dragSource="BOTH">
+            <oldContainer name="oldSemanticContainer"/>
+            <newContainer name="newSemanticContainer"/>
+            <element name="element"/>
+            <newViewContainer name="newContainerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:element">
+                <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramClass']/@additionalLayers[name='EntityLayer']/@containerMappings[name='NewEntityType']" containerViewExpression="var:newContainerView"/>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+        </toolSections>
+      </additionalLayers>
+      <additionalLayers name="editEntity" label="Edit entities" activeByDefault="true">
+        <toolSections name="createEntityElements" label="Entity">
+          <ownedTools xsi:type="tool:ContainerCreationDescription" name="createEntityType" label="Entity" forceRefresh="true" elementsToSelect="aql:self" containerMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramClass']/@additionalLayers[name='EntityLayer']/@containerMappings[name='NewEntityType']">
+            <variable name="containerNamespace"/>
+            <viewVariable name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:containerNamespace">
+                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="class::EntityType" referenceName="elements" variableName="instanceEntityType">
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+        </toolSections>
+        <toolSections name="reconnectRelations"/>
+        <toolSections name="deleteElements"/>
+        <toolSections name="dropElements"/>
+        <toolSections name="moveElement"/>
+      </additionalLayers>
+    </ownedRepresentations>
     <ownedJavaExtensions qualifiedClassName="hu.blackbelt.judo.meta.esm.designer.Services"/>
     <ownedJavaExtensions qualifiedClassName="org.eclipse.sirius.common.tools.api.interpreter.StandardServices"/>
   </ownedViewpoints>
   <extensions xsi:type="properties:ViewExtensionDescription" name="Properties">
-    <metamodels href="http://blackbelt.hu/judo/meta/esm/accesspoint#/"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm/authentication#/"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm/authorization#/"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm/data#/"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm/expression#/"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm/facade#/"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm/measure#/"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm/namespace#/"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm/script#/"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm/type#/"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm/gui#/"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#/"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#/"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#/"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#/"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#/"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#/"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#/"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#/"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#/"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#/"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#/"/>
     <categories name="Default">
       <pages name="DiagramMain" labelExpression="Main" domainClass="diagram::DSemanticDiagram" semanticCandidateExpression="var:self">
         <extends href="platform:/plugin/org.eclipse.sirius.properties.defaultrules/model/properties.odesign#//@extensions.0/@categories.0/@pages.0"/>
