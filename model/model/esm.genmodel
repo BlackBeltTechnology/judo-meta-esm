@@ -344,7 +344,9 @@
             ecoreFeature="ecore:EReference esm.ecore#//facade/TransferObjectType/entityType"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//facade/TransferObjectType/entityReferencePresence"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//facade/TransferObjectType/mixins"/>
+            ecoreFeature="ecore:EReference esm.ecore#//facade/TransferObjectType/interfaces"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//facade/TransferObjectType/superTransferObject"/>
       </genClasses>
       <genClasses image="false" ecoreClass="esm.ecore#//facade/Operation">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//facade/Operation/body"/>

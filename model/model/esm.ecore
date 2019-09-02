@@ -359,7 +359,9 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="entityType" eType="#//data/EntityType"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="entityReferencePresence"
           lowerBound="1" eType="#//facade/EntityReferenceType" defaultValueLiteral="NOT_SUPPORTED"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="mixins" upperBound="-1"
+      <eStructuralFeatures xsi:type="ecore:EReference" name="interfaces" upperBound="-1"
+          eType="#//data/Class"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="superTransferObject"
           eType="#//data/Class"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Operation" abstract="true" eSuperTypes="#//namespace/NamedElement">

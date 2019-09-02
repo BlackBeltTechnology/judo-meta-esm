@@ -14,10 +14,8 @@ import hu.blackbelt.judo.meta.esm.data.*;
 import hu.blackbelt.judo.meta.esm.data.Class;
 import hu.blackbelt.judo.meta.esm.measure.*;
 import hu.blackbelt.judo.meta.esm.namespace.*;
-import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.facade.*;
 import hu.blackbelt.judo.meta.esm.accesspoint.*;
-import hu.blackbelt.judo.meta.esm.class_.*;
 
 import org.eclipse.sirius.common.ui.tools.api.util.EclipseUIUtil;
 import org.eclipse.sirius.diagram.ui.tools.api.editor.*;
