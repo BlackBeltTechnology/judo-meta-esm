@@ -113,10 +113,8 @@ public class Services {
 		String separator = "::";
 
 		if (self instanceof BoundOperation ||
-	    	self instanceof DataProperty ||
-	    	self instanceof RelationProperty ||
-	    	self instanceof DataMember ||
-	    	self instanceof RelationMember)
+	    	self instanceof DataFeature ||
+	    	self instanceof RelationFeature)
     	{
     		separator = ".";
     	}
@@ -157,13 +155,13 @@ public class Services {
     		return isUniqueName(self);
     	}
     	
-    	if (self instanceof DataProperty) {
+    	if (self instanceof DataFeature) {
     		elements.addAll(getMixinAttributes(trObject));    		
     	} else {
     		elements.addAll(getAllAttributes(trObject));    		
     	}
 
-    	if (self instanceof RelationProperty) {
+    	if (self instanceof RelationFeature) {
         	elements.addAll(getMixinRelations(trObject));
     	} else {
         	elements.addAll(getAllRelations(trObject));
@@ -206,11 +204,7 @@ public class Services {
     	return false;
     }
 
-    public static boolean isVisible(RelationMember self) {
-    	if (self.getPartner() == null) {
-    		return true;
-    	}
-    	
+    public static boolean isVisible(TwoWayRelationMember self) {
     	if (self.isPrimary() == self.getPartner().isPrimary()) {
     		self.setPrimary(true);
     		self.getPartner().setPrimary(false);
@@ -509,7 +503,7 @@ public class Services {
     	return getFQName(self) + " : " + getLabel(self.getDataType());
     }
     
-    public static String getTooltip(DataProperty self) {
+    public static String getTooltip(DataMember self) {
     	return getFQName(self) + " : " + getLabel(self.getDataType())
     			+ ((self.getGetterExpression() != null && self.getGetterExpression().getExpression() != null) ? "\ngetter:" + self.getGetterExpression().getExpression() : "")
     			+ ((self.getSetterExpression() != null && self.getSetterExpression().getExpression() != null) ? "\nsetter:" + self.getSetterExpression().getExpression() : "");
@@ -626,20 +620,6 @@ public class Services {
     	return self.getName() + " " + getCardinalityLabel(self);
     }
 
-    public static EList<Class> getAllMixins(TransferObjectType self) {
-    	UniqueEList<Class> tmp = new UniqueEList<>();
-
-    	tmp.addAll(self.getMixins());
-
-    	for (Class cls : self.getMixins()) {
-     		if (cls instanceof TransferObjectType) {
-     			tmp.addAll(getAllMixins((TransferObjectType)cls));
-     		}
-    	}
-    	
-    	return tmp;
-    }
-
     public static EList<DataFeature> getAllAttributes(TransferObjectType self) {
     	UniqueEList<DataFeature> tmp = new UniqueEList<>();
     	
@@ -652,7 +632,7 @@ public class Services {
     public static EList<DataFeature> getMixinAttributes(TransferObjectType self) {
     	UniqueEList<DataFeature> tmp = new UniqueEList<>();
 
-    	for (Class cls : self.getMixins()) {
+    	for (Class cls : self.getSuperClasses()) {
      		if (cls instanceof TransferObjectType) {
      			tmp.addAll(getAllAttributes((TransferObjectType)cls));
      		}
@@ -673,7 +653,7 @@ public class Services {
     public static EList<RelationFeature> getMixinRelations(TransferObjectType self) {
     	UniqueEList<RelationFeature> tmp = new UniqueEList<>();
     	
-    	for (Class cls : self.getMixins()) {
+    	for (Class cls : self.getSuperClasses()) {
      		if (cls instanceof TransferObjectType) {
      			tmp.addAll(getAllRelations((TransferObjectType)cls));
      		}
@@ -694,7 +674,7 @@ public class Services {
     public static EList<BoundOperation> getMixinOperations(TransferObjectType self) {
     	UniqueEList<BoundOperation> tmp = new UniqueEList<>();
     	
-    	for (Class cls : self.getMixins()) {
+    	for (Class cls : self.getSuperClasses()) {
      		if (cls instanceof TransferObjectType) {
      			tmp.addAll(getAllOperations((TransferObjectType)cls));
      		}
@@ -733,7 +713,7 @@ public class Services {
 
     /***********/
     
-    public static EList<DataFeature> getAllAttributes(EntityType self) {
+    public static EList<DataFeature> getAllAttributes(Class self) {
     	UniqueEList<DataFeature> tmp = new UniqueEList<>();
 
     	tmp.addAll(self.getAttributes());
@@ -742,17 +722,17 @@ public class Services {
     	return tmp;
     }
 
-    public static EList<DataFeature> getInheritedAttributes(EntityType self) {
+    public static EList<DataFeature> getInheritedAttributes(Class self) {
     	UniqueEList<DataFeature> tmp = new UniqueEList<>();
     	
-    	for (EntityType entity : self.getSuperEntityTypes()) {
-        	tmp.addAll(getAllAttributes(entity));
+    	for (Class cls : self.getSuperClasses()) {
+        	tmp.addAll(getAllAttributes(cls));
     	}
     	
     	return tmp;
     }
 
-    public static EList<RelationFeature> getAllRelations(EntityType self) {
+    public static EList<RelationFeature> getAllRelations(Class self) {
     	UniqueEList<RelationFeature> tmp = new UniqueEList<>();
     	
     	tmp.addAll(self.getRelations());
@@ -761,11 +741,11 @@ public class Services {
     	return tmp;
     }
 
-    public static EList<RelationFeature> getInheritedRelations(EntityType self) {
+    public static EList<RelationFeature> getInheritedRelations(Class self) {
     	UniqueEList<RelationFeature> tmp = new UniqueEList<>();
     	
-    	for (EntityType entity : self.getSuperEntityTypes()) {
-        	tmp.addAll(getAllRelations(entity));
+    	for (Class cls : self.getSuperClasses()) {
+        	tmp.addAll(getAllRelations(cls));
     	}
     	
     	return tmp;
@@ -779,20 +759,20 @@ public class Services {
     	return tmp;
     }
     
-    public static EList<EntityType> getAllSupertypes(EntityType self) {
-    	UniqueEList<EntityType> tmp = new UniqueEList<>();
+    public static EList<Class> getAllSupertypes(Class self) {
+    	UniqueEList<Class> tmp = new UniqueEList<>();
     	
-    	tmp.addAll(self.getSuperEntityTypes());
+    	tmp.addAll(self.getSuperClasses());
     	
-    	for (EntityType entity : self.getSuperEntityTypes()) {
-        	tmp.addAll(getAllSupertypes(entity));
+    	for (Class cls : self.getSuperClasses()) {
+        	tmp.addAll(getAllSupertypes(cls));
     	}
     	
     	return tmp;
     }
 
-    public static EList<EntityType> getTypeAndAllSupertypes(EntityType self) {
-    	UniqueEList<EntityType> tmp = new UniqueEList<>();
+    public static EList<Class> getTypeAndAllSupertypes(Class self) {
+    	UniqueEList<Class> tmp = new UniqueEList<>();
     	
     	tmp.add(self);
     	tmp.addAll(getAllSupertypes(self));
@@ -800,10 +780,39 @@ public class Services {
     	return tmp;
     }
     
+    public static EList<Class> getDependencies(Class self) {
+    	UniqueEList<Class> tmp = new UniqueEList<>();
+    	
+    	tmp.addAll(self.getSuperClasses());
+    	
+    	if (self instanceof TransferObjectType) {
+    		TransferObjectType trObject = (TransferObjectType)self;
+
+    		if (trObject.getEntityType() != null) {
+    			tmp.add(trObject.getEntityType());
+    		}
+    	}
+    	
+    	for (Class cls : tmp) {
+    		tmp.addAll(getDependencies(cls));
+    	}
+
+    	return tmp;
+    }
+        
+    public static EList<Class> getSelfAndDependencies(Class self) {
+    	UniqueEList<Class> tmp = new UniqueEList<>();
+
+    	tmp.add(self);
+    	tmp.addAll(getDependencies(self));
+    	
+    	return tmp;
+    }
+
     public static EList<EntityType> getSubtypes(EntityType self) {
     	return getAllInstancesOf(self, DataPackage.eINSTANCE.getEClassifier("EntityType")).stream()
 					.map(e -> (EntityType)e)
-					.filter(e -> e.getSuperEntityTypes().stream()
+					.filter(e -> e.getSuperClasses().stream()
 								.anyMatch(f -> getFQName(f).equals(getFQName(self))))
 					.collect(Collectors.toCollection(UniqueEList::new));
     }
