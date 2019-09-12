@@ -17,7 +17,6 @@ import hu.blackbelt.epsilon.runtime.execution.ExecutionContext;
 import hu.blackbelt.epsilon.runtime.execution.api.Log;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.ScriptExecutionException;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
-import static java.util.Collections.singletonMap;
 
 public class EsmEpsilonValidator {
 	
