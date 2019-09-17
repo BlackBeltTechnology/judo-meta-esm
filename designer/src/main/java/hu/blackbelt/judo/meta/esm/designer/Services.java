@@ -14,6 +14,7 @@ import hu.blackbelt.judo.meta.esm.data.*;
 import hu.blackbelt.judo.meta.esm.data.Class;
 import hu.blackbelt.judo.meta.esm.measure.*;
 import hu.blackbelt.judo.meta.esm.namespace.*;
+import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.facade.*;
 import hu.blackbelt.judo.meta.esm.accesspoint.*;
 
@@ -168,7 +169,7 @@ public class Services {
     	}
 
     	if (self instanceof BoundOperation) {
-    		elements.addAll(getMixinOperations(trObject));
+    		elements.addAll(getInheritedOperations(trObject));
     	} else {
     		elements.addAll(getAllOperations(trObject));
     	}
@@ -297,8 +298,8 @@ public class Services {
 	*/
 
     public static ExposedGraph synchronize(ExposedGraph self) {
-    	self.setLower(self.getStaticNavigation().getLower());
-    	self.setUpper(self.getStaticNavigation().getUpper());
+    	//self.setLower(self.getStaticNavigation().getLower());
+    	//self.setUpper(self.getStaticNavigation().getUpper());
 		
 		return self;
     }
@@ -325,7 +326,7 @@ public class Services {
         		RelationFeature relation = relIter.next();
         		TransferObjectType target = trObjectList.stream().filter(t -> getFQName(t.getEntityType()).equals(getFQName(relation.getTarget()))).findFirst().get();
         		
-        		TransferRelation trRelation = FacadeFactory.eINSTANCE.createTransferRelation();
+        		OneWayRelationMember trRelation = FacadeFactory.eINSTANCE.createTransferRelation();
         		trObject.getRelations().add(trRelation);
         		trRelation.setName(relation.getName());
         		trRelation.setTarget(target);
@@ -408,6 +409,7 @@ public class Services {
 
 		return originPackage;
 	}
+	*/
 	
 	public static Boolean deleteEntityType(EntityType entity) {
 		EList<EObject> references = getAllInstancesOf(entity, DataPackage.eINSTANCE.getEClassifier("ReferenceTypedElement"));
@@ -427,11 +429,11 @@ public class Services {
 	}
 
 	public static Boolean deleteTransferObjectType(TransferObjectType trObject) {
-		EList<EObject> references = getAllInstancesOf(trObject, FacadePackage.eINSTANCE.getEClassifier("TransferRelation"));
+		EList<EObject> references = getAllInstancesOf(trObject, FacadePackage.eINSTANCE.getEClassifier("ReferenceTypedElement"));
     	Iterator<EObject> iterTransferRelation = references.iterator();
 		
     	while (iterTransferRelation.hasNext()) {
-    		TransferRelation reference = (TransferRelation)iterTransferRelation.next();
+    		ReferenceTypedElement reference = (ReferenceTypedElement)iterTransferRelation.next();
     		
     		if (getFQName(reference.getTarget()).equals(getFQName(trObject))) {
     			EcoreUtil.delete(reference);
@@ -476,8 +478,6 @@ public class Services {
 
 		return true;
 	}
-    
-	*/
     
     public static String getLabel(EObject self) {
     	return self.toString();
@@ -524,8 +524,16 @@ public class Services {
 	*/
 
     public static String getLabel(PrimitiveTypedElement self) {
-    	String tmp = self.getName() + " : ";
+    	String tmp = self.getName();
     	    	
+    	if (self.isRequired()) {
+    		tmp += "[1]";
+    	} else {
+    		tmp += "[0..1]";    		
+    	}
+
+    	tmp += " : ";
+
     	if (self.getDataType() !=  null) {
     		tmp += getLabel(self.getDataType());
     	}
@@ -534,7 +542,7 @@ public class Services {
     }
 
     /*
-    public static String getLabel(TransferAttribute self) {
+    public static String getLabel( self) {
     	return self.getName() + " : " + getLabel(self.getDataType());
     }
     */
@@ -666,12 +674,12 @@ public class Services {
     	UniqueEList<BoundOperation> tmp = new UniqueEList<>();
     	
     	tmp.addAll(self.getOperations());
-    	tmp.addAll(getMixinOperations(self));
+    	tmp.addAll(getInheritedOperations(self));
     	
     	return tmp;
     }
 
-    public static EList<BoundOperation> getMixinOperations(TransferObjectType self) {
+    public static EList<BoundOperation> getInheritedOperations(TransferObjectType self) {
     	UniqueEList<BoundOperation> tmp = new UniqueEList<>();
     	
     	for (Class cls : self.getSuperClasses()) {
