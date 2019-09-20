@@ -1,0 +1,8 @@
+context ESM!NamespaceElement {
+
+	constraint ElementNameNotEmpty {
+        check: self.name.length() > 0
+        message: "NamespaceElement name must contain at least one character. Zero length name found in " + self
+    }
+
+}
