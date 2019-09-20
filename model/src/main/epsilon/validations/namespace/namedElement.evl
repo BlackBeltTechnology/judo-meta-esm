@@ -1,5 +1,11 @@
 context ESM!NamedElement {
 	
+	constraint NamedElementHasContainer {
+        guard: not self.isKindOf(ESM!Model)
+        check: self.eContainer.isDefined()
+        message: "Named element " + self.name + " has no container"
+    }
+	
 	constraint NamedElementIsUniqueInItsContainer {
 		guard : self.eContainer.isDefined()
 		check : not self.eContainer.eContents.select(c | c.isKindOf(ESM!NamedElement) and c <> self).exists(ne | ne.name.toLowerCase() == self.name.toLowerCase())
