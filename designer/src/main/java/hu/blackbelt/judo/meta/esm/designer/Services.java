@@ -538,8 +538,8 @@ public class Services {
     public static String getLabel(Parameter self) {
     	String tmp = self.getName();
 
-    	if (self.getType() != null) {
-    		tmp = tmp + " : " + self.getType().getName();
+    	if (self.getTarget() != null) {
+    		tmp = tmp + " : " + self.getTarget().getName();
     		tmp = tmp + getCardinalityLabel(self);
     	}
     	
@@ -549,15 +549,15 @@ public class Services {
     public static String getParametersLabel(Operation self) {
     	String tmp = "(";
 
-    	if (self.getInput() != null && self.getInput().getType() != null) {
-    		tmp = tmp + self.getInput().getType().getName();
+    	if (self.getInput() != null && self.getInput().getTarget() != null) {
+    		tmp = tmp + self.getInput().getTarget().getName();
     		tmp = tmp + getCardinalityLabel(self.getInput());
     	}
 
     	tmp = tmp + ")";
 
-    	if (self.getOutput() != null && self.getOutput().getType() != null) {
-    		tmp = tmp + " : " + self.getOutput().getType().getName();
+    	if (self.getOutput() != null && self.getOutput().getTarget() != null) {
+    		tmp = tmp + " : " + self.getOutput().getTarget().getName();
     		tmp = tmp + getCardinalityLabel(self.getOutput());
     	}
 
@@ -650,6 +650,10 @@ public class Services {
     }
     */
 
+    public static boolean isOperationCompatible(BoundOperation self, BoundOperation operation) {
+    	return self.getName().equals(operation.getName());
+    }
+    
     public static EList<BoundOperation> getInheritedOperations(Class self) {
     	UniqueEList<BoundOperation> result = new UniqueEList<>();
     	
@@ -662,7 +666,6 @@ public class Services {
 
     public static EList<BoundOperation> getAllOperations(Class self) {
     	UniqueEList<BoundOperation> result = new UniqueEList<>();
-    	UniqueEList<BoundOperation> tmp = new UniqueEList<>();
     	
     	result.addAll(getVisibleInheritedOperations(self));
     	result.addAll(self.getOperations());
@@ -675,7 +678,7 @@ public class Services {
     	
     	getInheritedOperations(self).stream()
     		.filter(inheritedOperation -> self.getOperations().stream()
-    				.noneMatch(localOperation -> inheritedOperation.getName().equals(localOperation.getName())))
+    				.noneMatch(localOperation -> isOperationCompatible(inheritedOperation, localOperation)))
     		.forEach(result::add);
     	
     	return result;
