@@ -4,5 +4,11 @@ context ESM!NamespaceElement {
         check: self.name.length() > 0
         message: "NamespaceElement name must contain at least one character. Zero length name found in " + self
     }
+    
+    constraint ElementNameContainsValidCharacters {
+        guard: self.satisfies("ElementNameNotEmpty")
+        check: self.name.matches("([a-z]|[A-Z]|[0-9]|_)+")
+        message: "NamespaceElement's name can only contain English letters (A-Z, a-z), digits (0-9) and underscore characters (_): " + self.name
+    }
 
 }
