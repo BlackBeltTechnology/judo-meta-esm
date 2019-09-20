@@ -1,0 +1,9 @@
+context ESM!NamedElement {
+	
+	constraint NamedElementIsUniqueInItsContainer {
+		guard : self.eContainer.isDefined()
+		check : not self.eContainer.eContents.select(c | c.isKindOf(ESM!NamedElement) and c <> self).exists(ne | ne.name.toLowerCase() == self.name.toLowerCase())
+		message : "Named element " + self.name + " is not unique in its container"
+	}
+	
+}
