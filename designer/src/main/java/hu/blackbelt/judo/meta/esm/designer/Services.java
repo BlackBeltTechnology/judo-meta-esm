@@ -810,28 +810,28 @@ public class Services {
     	return tmp;
     }
 
-    public static EList<EntityType> getSubtypes(EntityType self) {
-    	return getAllInstancesOf(self, DataPackage.eINSTANCE.getEClassifier("EntityType")).stream()
-					.map(e -> (EntityType)e)
+    public static EList<Class> getSubtypes(Class self) {
+    	return getAllInstancesOf(self, DataPackage.eINSTANCE.getEClassifier("Class")).stream()
+					.map(e -> (Class)e)
 					.filter(e -> e.getSuperClasses().stream()
 								.anyMatch(f -> getFQName(f).equals(getFQName(self))))
 					.collect(Collectors.toCollection(UniqueEList::new));
     }
     
-    public static EList<EntityType> getAllSubtypes(EntityType self) {
-    	UniqueEList<EntityType> tmp = new UniqueEList<>();
+    public static EList<Class> getAllSubtypes(Class self) {
+    	UniqueEList<Class> tmp = new UniqueEList<>();
 
     	tmp.addAll(getSubtypes(self));
     	
-    	for (EntityType entity : getSubtypes(self)) {
-        	tmp.addAll(getAllSubtypes(entity));
+    	for (Class cls : getSubtypes(self)) {
+        	tmp.addAll(getAllSubtypes(cls));
     	}
     	
     	return tmp;
     }
 
-    public static EList<EntityType> getTypeAndAllSubtypes(EntityType self) {
-    	UniqueEList<EntityType> tmp = new UniqueEList<>();
+    public static EList<Class> getTypeAndAllSubtypes(Class self) {
+    	UniqueEList<Class> tmp = new UniqueEList<>();
     	
     	tmp.add(self);
     	tmp.addAll(getAllSubtypes(self));
