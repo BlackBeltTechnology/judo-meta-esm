@@ -16,5 +16,11 @@ context ESM!NamespaceElement {
         check: not "__".isSubstringOf(self.name)
         message: "NamespaceElement's name cannot contain two subsequent underscore characters: " + self.name
     }
+    
+    constraint ElementNameFirstCharacterCannotBeDigit {
+    	guard: self.satisfies("ElementNameNotEmpty")
+		check: self.name.characterAt(0).matches("[a-z]|[A-Z]|_")
+    	message: "NamespaceElement's name must start with an english letter or an underscore: " + self.name
+    }
 
 }
