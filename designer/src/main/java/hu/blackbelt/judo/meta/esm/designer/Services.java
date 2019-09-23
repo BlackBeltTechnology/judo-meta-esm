@@ -29,6 +29,7 @@ import org.eclipse.sirius.diagram.ui.tools.api.editor.*;
 
 public class Services {
 	
+	// just for debugging purpose
 	public static Object print(EObject self, Object s) {
 		if (s != null) {
 			System.out.println(s.toString());
@@ -39,10 +40,13 @@ public class Services {
 		return s;
     }
 
+	// returns the root model element
     public static Model getModel(EObject self) {
     	return (Model)EcoreUtil.getRootContainer(self);
     }
     
+    // returns all model element of a given type
+    // parameter self is needed just for convention 
     public static EList<EObject> getAllInstancesOf(EObject self, EClassifier classifier) {
     	UniqueEList<EObject> elist = new UniqueEList<EObject>();
     	Model model = getModel(self);
@@ -63,6 +67,9 @@ public class Services {
     	return elist;
     }
     
+    // returns a unique name staring with the namePrefix
+    // in case of no collision it returns namePrefix
+    // in case of collision it returns namePrefix appended with an underscore and a number
     public static String getUniqueName(NamedElement self, String namePrefix) {
     	int number = 1;
     	Optional<EObject> collidingEObject;
@@ -82,36 +89,40 @@ public class Services {
     	return name;
     }
 
+    
+    // returns a unique name staring with the metaclass name
+    // in case of no collision it returns the metaclass name
+    // in case of collision it returns the metaclass name appended with an underscore and a number
+    // the first character is lower case
     public static String getUniqueName(NamedElement self) {
     	String namePrefix = self.eClass().getName().substring(0, 1).toLowerCase() + self.eClass().getName().substring(1);
 
     	return getUniqueName(self, namePrefix);
     }
     
+    // returns a unique name staring with the target name
+    // in case of no collision it returns the target name
+    // in case of collision it returns the target name appended with an underscore and a number
+    // the first character is lower case
     public static String getUniqueName(ReferenceTypedElement self) {
     	String namePrefix = self.getTarget().getName().substring(0, 1).toLowerCase() + self.getTarget().getName().substring(1);
 
     	return getUniqueName(self, namePrefix);
     }
 
-    public static String getUniqueName(EntityType self) {
+    // returns a unique name staring with the metaclass name
+    // in case of no collision it returns the metaclass name
+    // in case of collision it returns the metaclass name appended with an underscore and a number
+    public static String getUniqueName(Class self) {
     	String namePrefix = self.eClass().getName();
 
     	return getUniqueName(self, namePrefix);
     }
 
-    public static String getUniqueName(StaticNavigation self) {
-    	String namePrefix = self.eClass().getName();
-
-    	return getUniqueName(self, namePrefix);
-    }
-
-    public static String getUniqueName(ExposedGraph self) {
-    	String namePrefix = self.getTarget().getName().substring(0, 1).toLowerCase() + self.getTarget().getName().substring(1);
-
-    	return getUniqueName(self, namePrefix);
-    }
-
+    // returns the fully qualified name of the element
+    // the fully qualified name starts with the model name
+    // the separator character is '::'
+    // in case of bound operation, data feature and relation feature the last separator is '.'
     public static String getFQName(NamedElement self) {
 		String separator = "::";
 
@@ -129,77 +140,31 @@ public class Services {
 		}
     }
 
+    // returns true if the name is unique in its container in case insensitive manner
+    // otherwise returns false
     public static boolean isUniqueName(NamedElement self) {
     	if (self.eContainer() == null) {
     		return true;
-    				
     	}
     	
 		return self.eContainer().eContents().stream()
-				.filter(eobj -> eobj instanceof NamedElement && self.getName().equals( ((NamedElement) eobj).getName() ))
+				.filter(eobj -> eobj instanceof NamedElement && self.getName().equalsIgnoreCase( ((NamedElement) eobj).getName() ))
 				.count() == 1;
     }
 
+    // returns true if the name is unique in a class in case insensitive manner
+    // otherwise returns false
     public static boolean isUniqueNameInClass(NamedElement self, Class cls) {
     	UniqueEList<EObject> elements = new UniqueEList<>();
-    	
-    	/*
-    	if (getFQName((NamedElement)self.eContainer()).equals(getFQName(cls))) {
-    		return isUniqueName(self);
-    	}
-    	*/
 
 		elements.addAll(getAllAttributes(cls));
 		elements.addAll(getAllRelations(cls));
 		elements.addAll(getAllOperations(cls));
 		
 		return elements.stream()
-				.filter(eobj -> eobj instanceof NamedElement && self.getName().equals( ((NamedElement) eobj).getName() ))
+				.filter(eobj -> eobj instanceof NamedElement && self.getName().equalsIgnoreCase( ((NamedElement) eobj).getName() ))
 				.count() == 1;
     }
-
-    /*
-    public static boolean isUniqueNameInEntity(NamedElement self, EntityType entity) {
-    	UniqueEList<EObject> elements = new UniqueEList<>();
-
-		elements.addAll(getAllAttributes(entity));
-		elements.addAll(getAllRelations(entity));
-		
-		return elements.stream()
-				.filter(eobj -> eobj instanceof NamedElement && self.getName().equals( ((NamedElement) eobj).getName() ))
-				.count() == 1;
-    }
-    
-    public static boolean isUniqueNameInTransferObject(NamedElement self, TransferObjectType trObject) {
-    	UniqueEList<EObject> elements = new UniqueEList<>();
-    	
-    	if (getFQName((NamedElement)self.eContainer()).equals(getFQName(trObject))) {
-    		return isUniqueName(self);
-    	}
-    	
-    	if (self instanceof DataFeature) {
-    		elements.addAll(getInheritedAttributes(trObject));    		
-    	} else {
-    		elements.addAll(getAllAttributes(trObject));    		
-    	}
-
-    	if (self instanceof RelationFeature) {
-        	elements.addAll(getInheritedRelations(trObject));
-    	} else {
-        	elements.addAll(getAllRelations(trObject));
-    	}
-
-    	if (self instanceof BoundOperation) {
-    		elements.addAll(getInheritedOperations(trObject));
-    	} else {
-    		elements.addAll(getAllOperations(trObject));
-    	}
-		
-		return elements.stream()
-				.filter(eobj -> eobj instanceof NamedElement && self.getName().equals( ((NamedElement) eobj).getName() ))
-				.count() == 1;
-    }
-    */
 
     public static boolean isOverrideInClass(BoundOperation self, Class cls) {
 		return cls.getOperations().stream()
@@ -216,12 +181,12 @@ public class Services {
     	return self.isPrimary();
     }
     
+    // ******
     public static DDiagram getActiveDiagram() {
 		DDiagramEditor editor = (DDiagramEditor)(EclipseUIUtil.getActiveEditor());
 		return (DDiagram)(editor.getRepresentation());
 	}
 
-    // ******
     public static boolean isLayerActive(DDiagram self, String name) {
     	return self.getActivatedTransientLayers().stream().anyMatch(l -> l.getName().equals(name));    	
     }
@@ -253,170 +218,7 @@ public class Services {
     	
     	return ((TransferObjectType)self).getEntityType() != null;
     }
-    
-    /*
-    public static boolean isBound(TransferAttribute self) {
-    	return isMapped((TransferObjectType)self.eContainer()) && self.getPrimitiveTypedElement() != null;
-    }
-    
-    public static boolean isBound(TransferRelation self) {
-    	return isMapped((TransferObjectType)self.eContainer()) && self.getReferenceTypedElement() != null && isMapped(self.getTarget());
-    }
-    */
-        
-    public static boolean hasElement(AccessPoint self, UnboundOperation operation) {
-		return self.eContents().stream()
-				.anyMatch(eobj -> eobj instanceof ExposedService && getFQName(operation).equals( getFQName( ((ExposedService) eobj).getOperation()) ));
-    }
-
-    /*
-
-    public static TransferAttribute synchronize(TransferAttribute self) {
-		// self.setName(self.getPrimitiveTypedElement().getName());
-		self.setDataType(self.getPrimitiveTypedElement().getDataType());
-
-		if (self.getPrimitiveTypedElement() instanceof AttributeFeature) {
-			self.setRequired(((AttributeFeature)self.getPrimitiveTypedElement()).isRequired());
-		}
-
-		return self;
-    }
-
-    public static TransferRelation synchronize(TransferRelation self) {
-		//self.setName(self.getReferenceTypedElement().getName());
-    	self.setLower(self.getReferenceTypedElement().getLower());
-    	self.setUpper(self.getReferenceTypedElement().getUpper());
-		
-		if (self.getReferenceTypedElement() instanceof OneWayEndpoint) {
-			self.setEmbedded(((OneWayEndpoint) self.getReferenceTypedElement()).isContainment());
-		} else {
-			self.setEmbedded(false);						
-		}
-
-		
-		//if (self.getReferenceTypedElement().getTarget() != null) {
-		//	self.setTarget(self.getReferenceTypedElement().getTarget().getDefaultTransferObjectType());
-		//}
-
-		return self;
-    }
-
-	*/
-
-    public static ExposedGraph synchronize(ExposedGraph self) {
-    	//self.setLower(self.getStaticNavigation().getLower());
-    	//self.setUpper(self.getStaticNavigation().getUpper());
-		
-		return self;
-    }
-    
-    /*
-    public static Namespace buildTransferObjectTypes(Namespace originPackage, Namespace targetPackage) {
-    	UniqueEList<TransferObjectType> trObjectList = new UniqueEList<>();
     	
-    	copyPackageStructure(originPackage, targetPackage);
-    	createTransferObjectTypes(originPackage, targetPackage, trObjectList);
-    	linkTransferObjectTypes(trObjectList);
-    	
-    	return originPackage;
-    }
-
-    public static UniqueEList<TransferObjectType> linkTransferObjectTypes(UniqueEList<TransferObjectType> trObjectList) {
-    	Iterator<TransferObjectType> iter = trObjectList.iterator();
-    	
-    	while (iter.hasNext()) {
-    		TransferObjectType trObject = iter.next();
-    		
-    		Iterator<RelationFeature> relIter = getAllRelations(trObject.getEntityType()).iterator();
-        	while (relIter.hasNext()) {
-        		RelationFeature relation = relIter.next();
-        		TransferObjectType target = trObjectList.stream().filter(t -> getFQName(t.getEntityType()).equals(getFQName(relation.getTarget()))).findFirst().get();
-        		
-        		OneWayRelationMember trRelation = FacadeFactory.eINSTANCE.createTransferRelation();
-        		trObject.getRelations().add(trRelation);
-        		trRelation.setName(relation.getName());
-        		trRelation.setTarget(target);
-        		trRelation.setReferenceTypedElement(relation);
-        		synchronize(trRelation);
-        	}
-    	}
-    	
-    	return trObjectList;
-    }
-
-    public static Namespace createTransferObjectTypes(Namespace originPackage, Namespace targetPackage, UniqueEList<TransferObjectType> trObjectList) {
-    	Iterator<NamespaceElement> iter = originPackage.getElements().iterator();
-    	
-    	while (iter.hasNext()) {
-    		NamespaceElement element = iter.next();
-
-    		if (element instanceof EntityType) {
-    			EntityType entity = (EntityType)element;
-
-    			TransferObjectType trObject = FacadeFactory.eINSTANCE.createTransferObjectType();
-    			trObjectList.add(trObject);
-    			
-    			targetPackage.getElements().add(trObject);
-
-    			trObject.setName(getUniqueName(trObject, entity.getName() + "_TransferObject"));
-    			trObject.setEntityType(entity);
-    			
-    			Iterator<AttributeFeature> attrIter = getAllAttributes(entity).iterator();
-
-    	    	while (attrIter.hasNext()) {
-        			AttributeFeature attr = attrIter.next();
-        			
-        			TransferAttribute trAttr = FacadeFactory.eINSTANCE.createTransferAttribute();
-        			trObject.getAttributes().add(trAttr);
-        			
-        			trAttr.setName(attr.getName());
-        			trAttr.setPrimitiveTypedElement(attr);
-        			
-        			synchronize(trAttr);
-    	    	}
-    		}
-
-    		if (element instanceof Package) {
-    			Optional<NamespaceElement> targetSubPackage = targetPackage.getElements().stream()
-    					.filter(e -> e instanceof Package && e.getName().equals(element.getName()))
-    					.findFirst();
-    			
-    			if (targetSubPackage.isPresent()) {
-    				createTransferObjectTypes((Namespace)element, (Namespace)targetSubPackage.get(), trObjectList);
-    			}
-    		}
-    	}
-    		
-    	return originPackage;
-    }
-    
-	public static Namespace copyPackageStructure(Namespace originPackage, Namespace targetPackage) {
-    	Iterator<NamespaceElement> iter = originPackage.getElements().iterator();
-    	UniqueEList<NamespaceElement> newPackages = new UniqueEList<>();
-    	
-    	while (iter.hasNext()) {
-    		NamespaceElement element = iter.next();
-    		
-    		if (element instanceof Package) {
-    			Package currentPackage = (Package)element;
-    			Optional<NamespaceElement> newPackage = targetPackage.getElements().stream().filter(e -> e instanceof Package && e.getName().equals(currentPackage.getName())).findFirst();
-    			
-    			if (!newPackage.isPresent()) {
-    				newPackage = Optional.of(NamespaceFactory.eINSTANCE.createPackage());
-    				newPackage.get().setName(currentPackage.getName());
-    				newPackages.add(newPackage.get());
-    			}
-    			
-				copyPackageStructure(currentPackage, (Package)newPackage.get());
-    		}
-       	}
-    	
-		targetPackage.getElements().addAll(newPackages);
-
-		return originPackage;
-	}
-	*/
-	
 	public static Boolean deleteClass(Class self) {
 		EList<EObject> references = getAllInstancesOf(self, DataPackage.eINSTANCE.getEClassifier("ReferenceTypedElement"));
     	Iterator<EObject> iterTransferRelation = references.iterator();
@@ -429,7 +231,7 @@ public class Services {
     		}
     	}
 
-    	EcoreUtil.delete(self);
+		EcoreUtil.delete(self);
     	
 		return true;
 	}
@@ -445,9 +247,7 @@ public class Services {
     		
     		if (element instanceof Package) {
     			deletePackage((Package)element);
-    		} else if (element instanceof EntityType) {
-    			deleteClass((Class)element);
-    		} else if (element instanceof TransferObjectType) {
+    		} else if (element instanceof Class) {
     			deleteClass((Class)element);
     		}
     	}
@@ -487,30 +287,8 @@ public class Services {
     			+ ((self.getSetterExpression() != null && self.getSetterExpression().getExpression() != null) ? "\nsetter:" + self.getSetterExpression().getExpression() : "");
     }
 
-    /*
-    public static String getTooltip(AttributeFeature self) {
-    	return getTooltip((PrimitiveTypedElement)self);
-    }
-        
-    public static String getTooltip(TransferAttribute self) {
-    	if (self.getPrimitiveTypedElement() != null) {
-    		return getTooltip(self.getPrimitiveTypedElement());
-    	} else {
-    		return "";
-    	}
-    }
-	*/
-
     public static String getLabel(PrimitiveTypedElement self) {
-    	String tmp = self.getName();
-    	    	
-    	if (self.isRequired()) {
-    		tmp += "[1]";
-    	} else {
-    		tmp += "[0..1]";    		
-    	}
-
-    	tmp += " : ";
+    	String tmp = self.getName() + " : ";
 
     	if (self.getDataType() !=  null) {
     		tmp += getLabel(self.getDataType());
@@ -518,12 +296,6 @@ public class Services {
     	
     	return  tmp;
     }
-
-    /*
-    public static String getLabel( self) {
-    	return self.getName() + " : " + getLabel(self.getDataType());
-    }
-    */
 
     public static String getLabel(StaticNavigation self) {
     	String tmp = self.getName() + " " + getCardinalityLabel(self) + " : ";
@@ -585,24 +357,8 @@ public class Services {
     	
     	return tmp;
     }
-    
-    /*
-    public static String getLabel(ReferenceTypedElement self) {
-    	return self.getName() + " " + getCardinalityLabel(self);
-    }
-    */
 
     public static String getLabel(ReferenceTypedElement self) {
-    	return self.getName() + " " + getCardinalityLabel(self);
-    }
-
-    /*
-    public static String getRoleLabel(TransferRelation self) {
-    	return self.getName() + " " + getCardinalityLabel(self);
-    }
-    */
-
-    public static String getLabel(ExposedGraph self) {
     	return self.getName() + " " + getCardinalityLabel(self);
     }
 
@@ -684,33 +440,6 @@ public class Services {
     	return result;
     }
 
-    /*
-    // aql:self.getAllInstancesOf(data::StaticNavigation)->concat(self.eContainer().entityType.getAllRelations())
-    public static EList<ReferenceTypedElement> getCandidateReferenceTypedElements(TransferRelation self) {
-    	TransferObjectType trObject = (TransferObjectType)self.eContainer();
-    	UniqueEList<ReferenceTypedElement> result = new UniqueEList<>();
-    	
-    	result.addAll(getAllInstancesOf(self, DataPackage.eINSTANCE.getEClassifier("StaticNavigation")).stream().map(e -> (ReferenceTypedElement)e).collect(Collectors.toCollection(UniqueEList::new)));
-    	if (trObject.getEntityType() != null) {
-    		result.addAll(getAllRelations(trObject.getEntityType()));
-    	}
-    	
-    	return result;
-    }
-    
-    // aql:self.getAllInstancesOf(data::StaticData)->concat(self.eContainer().entityType.getAllAttributes())
-    public static EList<PrimitiveTypedElement> getCandidatePrimitiveTypedElements(TransferAttribute self) {
-    	TransferObjectType trObject = (TransferObjectType)self.eContainer();
-    	UniqueEList<PrimitiveTypedElement> result = new UniqueEList<>();
-    	
-    	result.addAll(getAllInstancesOf(self, DataPackage.eINSTANCE.getEClassifier("StaticData")).stream().map(e -> (PrimitiveTypedElement)e).collect(Collectors.toCollection(UniqueEList::new)));
-    	if (trObject.getEntityType() != null) {
-    		result.addAll(getAllAttributes(trObject.getEntityType()));
-    	}
-    	
-    	return result;
-    }
-    */
 
     /***********/
     
@@ -777,35 +506,6 @@ public class Services {
     	
     	tmp.add(self);
     	tmp.addAll(getAllSupertypes(self));
-    	
-    	return tmp;
-    }
-    
-    public static EList<Class> getDependencies(Class self) {
-    	UniqueEList<Class> tmp = new UniqueEList<>();
-    	
-    	tmp.addAll(self.getSuperClasses());
-    	
-    	if (self instanceof TransferObjectType) {
-    		TransferObjectType trObject = (TransferObjectType)self;
-
-    		if (trObject.getEntityType() != null) {
-    			tmp.add(trObject.getEntityType());
-    		}
-    	}
-    	
-    	for (Class cls : tmp) {
-    		tmp.addAll(getDependencies(cls));
-    	}
-
-    	return tmp;
-    }
-        
-    public static EList<Class> getSelfAndDependencies(Class self) {
-    	UniqueEList<Class> tmp = new UniqueEList<>();
-
-    	tmp.add(self);
-    	tmp.addAll(getDependencies(self));
     	
     	return tmp;
     }
