@@ -22,5 +22,11 @@ context ESM!NamespaceElement {
 		check: self.name.characterAt(0).matches("[a-z]|[A-Z]|_")
     	message: "NamespaceElement's name must start with an english letter or an underscore: " + self.name
     }
+    
+    constraint ElementNameLastCharacterCannotBeUnderscore {
+        guard: self.satisfies("ElementNameNotEmpty")
+        check: not self.name.endsWith("_")
+        message: "NamespaceElement's name must end with an english letter or a digit: " + self.name
+    }
 
 }
