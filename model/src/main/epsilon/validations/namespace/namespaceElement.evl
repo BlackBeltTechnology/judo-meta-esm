@@ -48,3 +48,12 @@ context ESM!StaticData {
         message: "Static data name is not unique: " + self.name
     }
 }
+
+context ESM!UnboundOperation {
+    
+    // unbound operation type names should be unique
+    critique UnboundOperationNamesAreUnique {
+        check: not ESM!UnboundOperation.all.excluding(self).selectOne(t | t.name.toLowerCase() == self.name.toLowerCase()).isDefined()
+        message: "Unbound operation name is not unique: " + self.name
+    }
+}

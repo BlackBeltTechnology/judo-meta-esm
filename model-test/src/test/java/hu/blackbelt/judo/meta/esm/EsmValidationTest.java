@@ -95,6 +95,7 @@ public class EsmValidationTest {
                 ));
     }
     
+    TODO
     @Test
     void testStaticDataNamesAreUnique() throws Exception {
         log.info("Testing critique: StaticDataNamesAreUnique");
@@ -123,6 +124,32 @@ public class EsmValidationTest {
                 ));
     }
     
+    TODO
+    @Test
+    void testUnboundOperationNamesAreUnique() throws Exception {
+        log.info("Testing critique: UnboundOperationNamesAreUnique");
+
+        UnboundOperation unboundOp1 = newUnboundOperationBuilder().withName("unboundoperation")
+        		.withImplementation(newOperationBodyBuilder().withBody("body").build())
+        		.build();
+        UnboundOperation unboundOp2 = newUnboundOperationBuilder().withName("UNBOUNDOPERATION")
+        		.withImplementation(newOperationBodyBuilder().withBody("body").build())
+        		.build();
+        
+        Package p1 = newPackageBuilder().withName("pkg1").withElements(unboundOp1).build();
+        Package p2 = newPackageBuilder().withName("pkg2").withElements(unboundOp2).build();
+        
+        Model m = newModelBuilder().withName("M")
+                .withPackages(ImmutableList.of(p1,p2))
+                .build();
+
+        esmModel.addContent(m);
+        runEpsilon(Collections.emptyList(),
+                ImmutableList.of(
+                        "UnboundOperationNamesAreUnique|Unbound operation name is not unique: unboundoperation",
+                        "UnboundOperationNamesAreUnique|Unbound operation name is not unique: UNBOUNDOPERATION"
+                ));
+    }
     
     */
 
