@@ -12,8 +12,6 @@ import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
 import hu.blackbelt.judo.meta.esm.type.Primitive;
 import org.eclipse.emf.common.util.URI;
-import org.eclipse.emf.ecore.resource.Resource;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.slf4j.LoggerFactory;
@@ -22,7 +20,6 @@ import org.slf4j.Logger;
 import java.io.File;
 import java.util.Arrays;
 import java.util.Collection;
-
 import static hu.blackbelt.epsilon.runtime.execution.ExecutionContext.executionContextBuilder;
 import static hu.blackbelt.epsilon.runtime.execution.contexts.EvlExecutionContext.evlExecutionContextBuilder;
 import static hu.blackbelt.epsilon.runtime.execution.model.emf.WrappedEmfModelContext.wrappedEmfModelContextBuilder;
@@ -67,6 +64,37 @@ public class EsmValidationTest {
                 .injectContexts(ImmutableMap.of("esmUtils", esmUtils))
                 .build();
     }
+    
+    /* TODO:
+    @Test
+    void testStaticNavigationNamesAreUnique() throws Exception {
+        log.info("Testing critique: StaticNavigationNamesAreUnique");
+
+        StaticNavigation staticNavigation1 = newStaticNavigationBuilder().withName("staticNavigation")
+        		.withTarget(newEntityTypeBuilder().withName("entity"))
+        		.withCardinality(newCardinalityBuilder().withLower(0).withUpper(-1))
+        		.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("entity").build())
+        		.build();
+        StaticNavigation staticNavigation2 = newStaticNavigationBuilder().withName("staticnavigation")
+        		.withTarget(newEntityTypeBuilder().withName("entity"))
+        		.withCardinality(newCardinalityBuilder().withLower(0).withUpper(-1))
+        		.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("entity").build())
+        		.build();
+
+        Package p1 = newPackageBuilder().withName("pkg1").withElements(staticNavigation1).build();
+        Package p2 = newPackageBuilder().withName("pkg2").withElements(staticNavigation2).build();
+        
+        Model m = newModelBuilder().withName("M")
+                .withPackages(ImmutableList.of(p1,p2))
+                .build();
+        esmModel.addContent(m);
+        runEpsilon(Collections.emptyList(),
+                ImmutableList.of(
+                        "StaticNavigationNamesAreUnique|Static navigation name is not unique: staticNavigation",
+                        "StaticNavigationNamesAreUnique|Static navigation name is not unique: staticnavigation"
+                ));
+    }
+    */
 
     @Test
     public void testCircularDependencyOfMixins() throws Exception {
