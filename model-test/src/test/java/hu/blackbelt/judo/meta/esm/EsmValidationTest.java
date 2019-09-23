@@ -13,7 +13,7 @@ import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStrin
 import java.io.File;
 import java.util.Arrays;
 import java.util.Collection;
-import java.util.Collections;
+//import java.util.Collections;
 
 import org.eclipse.emf.common.util.URI;
 import org.junit.jupiter.api.BeforeEach;
@@ -436,6 +436,116 @@ public class EsmValidationTest {
         		"TargetMatchesBindingTarget|EntityType of mapped transfer object type TargetTransferObject "
         		+ "(target of transfer object relation TransferRelation7) must match the target of the binding of transfer object relation TransferRelation7."),
         		Collections.emptyList());
+    }
+    
+    TODO
+    @Test
+    void testCardinalityMatchesBindingCardinality() throws Exception {
+        log.info("Testing constraint: CardinalityMatchesBindingCardinality");
+
+        AssociationEnd end0 = newAssociationEndBuilder().withName("end0")
+                .withCardinality(
+                		newCardinalityBuilder().withLower(0).withUpper(5).build()
+                )
+                .build();
+        TransferObjectRelation transferRelation0 = newTransferObjectRelationBuilder().withName("TransferRelation0")
+                .withBinding(end0).withCardinality(
+                		newCardinalityBuilder().withLower(0).withUpper(5).build()
+                )
+                .build();
+        
+        AssociationEnd end1 = newAssociationEndBuilder().withName("end1")
+                .withCardinality(
+                		newCardinalityBuilder().withLower(1).withUpper(1).build()
+                )
+                .build();
+        TransferObjectRelation transferRelation1 = newTransferObjectRelationBuilder().withName("TransferRelation1")
+                .withBinding(end1).withCardinality(
+                		newCardinalityBuilder().withLower(0).withUpper(5).build()
+                )
+                .build();
+        
+        Containment containment = newContainmentBuilder().withName("containment")
+                .withCardinality(
+                		newCardinalityBuilder().withLower(2).withUpper(3).build()
+                )
+                .build();
+        TransferObjectRelation transferRelation2 = newTransferObjectRelationBuilder().withName("TransferRelation2")
+                .withBinding(containment).withCardinality(
+                		newCardinalityBuilder().withLower(2).withUpper(3).build()
+                )
+                .build();
+        
+        NavigationProperty navigation = newNavigationPropertyBuilder().withName("navigation")
+                .withCardinality(
+                		newCardinalityBuilder().withLower(2).withUpper(3).build()
+                )
+                .withGetterExpression(
+                		newReferenceExpressionTypeBuilder().withExpression("self.containment").build()
+                )
+                .build();
+        TransferObjectRelation transferRelation3 = newTransferObjectRelationBuilder().withName("TransferRelation3")
+                .withBinding(navigation).withCardinality(
+                		newCardinalityBuilder().withLower(1).withUpper(1).build()
+                		)
+                .build();
+        
+        StaticNavigation staticNav0 = newStaticNavigationBuilder().withName("staticNav0")
+                .withCardinality(newCardinalityBuilder().withLower(2).withUpper(3).build())
+                .withGetterExpression(
+                        newReferenceExpressionTypeBuilder().withExpression("entity").build()
+                )
+                .build();
+        TransferObjectRelation transferRelation4 = newTransferObjectRelationBuilder().withName("TransferRelation4")
+                .withBinding(staticNav0).withCardinality(
+                		newCardinalityBuilder().withLower(2).withUpper(3).build()
+                )
+                .build();
+        
+        StaticNavigation staticNav1 = newStaticNavigationBuilder().withName("staticNav1")
+                .withCardinality(newCardinalityBuilder().withLower(1).withUpper(1).build())
+                .withGetterExpression(
+                        newReferenceExpressionTypeBuilder().withExpression("entity").build()
+                )
+                .build();
+        TransferObjectRelation transferRelation5 = newTransferObjectRelationBuilder().withName("TransferRelation5")
+                .withBinding(staticNav1).withCardinality(
+                		newCardinalityBuilder().withLower(3).withUpper(4).build()
+                )
+                .build();
+
+        EntityType entity = newEntityTypeBuilder().withName("entity")
+                .withRelations(ImmutableList.of(end0,end1,containment))
+                .withNavigationProperties(navigation)
+                .build();
+
+        MappedTransferObjectType transferObject = newMappedTransferObjectTypeBuilder()
+                            .withName("TransferObject").withRelations(ImmutableList.of(
+                                    transferRelation0,
+                                    transferRelation1,
+                                    transferRelation2,
+                                    transferRelation3,
+                                    transferRelation4,
+                                    transferRelation5
+                            ))
+                            .withEntityType(entity)
+                            .build();
+
+        Model model = newModelBuilder().withName("M").withElements(ImmutableList.of(
+                    entity,
+                    transferObject,
+                    staticNav0,
+                    staticNav1
+                ))
+        		.build();
+
+        psmModel.addContent(model);
+        
+        runEpsilon(ImmutableList.of(
+                "CardinalityMatchesBindingCardinality|Transfer object relation TransferRelation1 and its binding must have the same cardinality.",
+                "CardinalityMatchesBindingCardinality|Transfer object relation TransferRelation3 and its binding must have the same cardinality.",
+                "CardinalityMatchesBindingCardinality|Transfer object relation TransferRelation5 and its binding must have the same cardinality."),
+                Collections.emptyList());
     }
     
     */

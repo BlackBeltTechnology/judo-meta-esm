@@ -14,7 +14,7 @@ context ESM!NamedElement {
 	
 }
 
-// compared to psm: there's no TransferObjectRelation, TransferRelation instead
+// compared to psm: there's no TransferObjectRelation, instead: TransferRelation 
 context ESM!TransferRelation {
 
 	// compared to psm: there's no Mapped- or UnmappedTransferObjectType
@@ -30,6 +30,13 @@ context ESM!TransferRelation {
         check:  self.target.entityType.getAllSuperEntityTypes().including(self.target.entityType).contains(self.binding.target)
         message: "EntityType of mapped transfer object type " + self.target.name + " (target of transfer relation " + self.name
         			+ ") must match the target of the binding of transfer relation " + self.name + "."
+    }
+
+	constraint CardinalityMatchesBindingCardinality {
+        guard:  self.binding.isDefined()
+        check:  (self.cardinality.lower == self.binding.cardinality.lower) and
+                (self.cardinality.upper == self.binding.cardinality.upper)
+        message: "Transfer relation " + self.name + " and its binding must have the same cardinality."
     }
 
 }
