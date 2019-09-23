@@ -7,9 +7,19 @@ context ESM!NamedElement {
     }
 	
 	constraint NamedElementIsUniqueInItsContainer {
-		guard : self.eContainer.isDefined()
-		check : not self.eContainer.eContents.select(c | c.isKindOf(ESM!NamedElement) and c <> self).exists(ne | ne.name.toLowerCase() == self.name.toLowerCase())
-		message : "Named element " + self.name + " is not unique in its container"
+		guard: self.eContainer.isDefined()
+		check: not self.eContainer.eContents.select(c | c.isKindOf(ESM!NamedElement) and c <> self).exists(ne | ne.name.toLowerCase() == self.name.toLowerCase())
+		message: "Named element " + self.name + " is not unique in its container"
 	}
 	
+}
+
+context ESM!TransferRelation {
+
+	constraint UnmappedTransferObjectTypeHasNoRelationBinding {
+		guard: self.eContainer.isDefined() and self.eContainer.isKindOf(ESM!TransferObjectType) and (not self.eContainer.isMapped())
+		check: not self.binding.isDefined()
+		message: "Transfer object relation " + self.name + " of unmapped transfer object " + self.eContainer().name + " must not have binding."	
+	}
+
 }
