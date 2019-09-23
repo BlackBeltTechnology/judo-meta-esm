@@ -151,6 +151,29 @@ public class EsmValidationTest {
                 ));
     }
     
+    TODO
+    @Test
+    void testAccessPointNamesAreUnique() throws Exception {
+        log.info("Testing critique: AccessPointNamesAreUnique");
+
+        AccessPoint accessPoint1 = newAccessPointBuilder().withName("accessPoint").build();
+        AccessPoint accessPoint2 = newAccessPointBuilder().withName("AccessPoint").build();
+        
+        Package p1 = newPackageBuilder().withName("pkg1").withElements(accessPoint1).build();
+        Package p2 = newPackageBuilder().withName("pkg2").withElements(accessPoint2).build();
+        
+        Model m = newModelBuilder().withName("M")
+                .withPackages(ImmutableList.of(p1,p2))
+                .build();
+
+        psmModel.addContent(m);
+        runEpsilon(Collections.emptyList(),
+                ImmutableList.of(
+                        "AccessPointNamesAreUnique|Access point name is not unique: accessPoint",
+                        "AccessPointNamesAreUnique|Access point name is not unique: AccessPoint"
+                ));
+    }
+    
     */
 
     @Test
