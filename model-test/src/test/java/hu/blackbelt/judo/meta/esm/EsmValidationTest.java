@@ -94,6 +94,36 @@ public class EsmValidationTest {
                         "StaticNavigationNamesAreUnique|Static navigation name is not unique: staticnavigation"
                 ));
     }
+    
+    @Test
+    void testStaticDataNamesAreUnique() throws Exception {
+        log.info("Testing critique: StaticDataNamesAreUnique");
+
+        StaticData staticData1 = newStaticDataBuilder().withName("staticData")
+        		.withDataType(newCustomTypeBuilder().withName("custom").build())
+        		.withGetterExpression(newDataExpressionTypeBuilder().withExpression("5").build())
+        		.build();
+        StaticData staticData2 = newStaticDataBuilder().withName("StaticData")
+        		.withDataType(newCustomTypeBuilder().withName("custom").build())
+        		.withGetterExpression(newDataExpressionTypeBuilder().withExpression("5").build())
+        		.build();
+
+        Package p1 = newPackageBuilder().withName("pkg1").withElements(staticData1).build();
+        Package p2 = newPackageBuilder().withName("pkg2").withElements(staticData2).build();
+        
+        Model m = newModelBuilder().withName("M")
+                .withPackages(ImmutableList.of(p1,p2))
+                .build();
+
+        esmModel.addContent(m);
+        runEpsilon(Collections.emptyList(),
+                ImmutableList.of(
+                        "StaticDataNamesAreUnique|Static data name is not unique: staticData",
+                        "StaticDataNamesAreUnique|Static data name is not unique: StaticData"
+                ));
+    }
+    
+    
     */
 
     @Test

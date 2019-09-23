@@ -39,3 +39,12 @@ context ESM!StaticNavigation {
         message: "Static navigation name is not unique: " + self.name
     }
 }
+
+context ESM!StaticData {
+    
+    // static data type names should be unique
+    critique StaticDataNamesAreUnique {
+        check: not ESM!StaticData.all.excluding(self).selectOne(t | t.name.toLowerCase() == self.name.toLowerCase()).isDefined()
+        message: "Static data name is not unique: " + self.name
+    }
+}
