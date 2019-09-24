@@ -166,12 +166,16 @@ public class Services {
 				.count() == 1;
     }
 
+    // returns true if the operation is an override of a previous declaration
+    // otherwise returns false
     public static boolean isOverrideInClass(BoundOperation self, Class cls) {
 		return cls.getOperations().stream()
 				.filter(eobj -> eobj instanceof NamedElement && self.getName().equals( ((NamedElement) eobj).getName() ))
 				.count() > 0;
     }
 
+    // returns true if the relation member should be visible on diagrams, because only one side of the two way reference pair shall be visible
+    // otherwise returns false
     public static boolean isVisible(TwoWayRelationMember self) {
     	if (self.isPrimary() == self.getPartner().isPrimary()) {
     		self.setPrimary(true);
@@ -211,6 +215,9 @@ public class Services {
     	return isLayerActive(getActiveDiagram(), "editAccess");
     }
 
+    // returns true if the transfer object type is mapped
+    // otherwise returns false
+    // note that an entity is always a mapped transfer object type 
     public static boolean isMapped(Class self) {
     	if (self instanceof EntityType) {
     		return true;
@@ -218,7 +225,8 @@ public class Services {
     	
     	return ((TransferObjectType)self).getEntityType() != null;
     }
-    	
+    
+    // deletes the class and all of the references that designate the class
 	public static Boolean deleteClass(Class self) {
 		EList<EObject> references = getAllInstancesOf(self, DataPackage.eINSTANCE.getEClassifier("ReferenceTypedElement"));
     	Iterator<EObject> iterTransferRelation = references.iterator();
@@ -236,6 +244,7 @@ public class Services {
 		return true;
 	}
 
+	// deletes the package recursively with all classes within the package
 	public static Boolean deletePackage(Package self) {
 		UniqueEList<NamespaceElement> elements = new UniqueEList<>();
 		elements.addAll(self.getElements());
@@ -257,14 +266,18 @@ public class Services {
 		return true;
 	}
     
+	// returns the label of the element
+	// for debug purpose only
     public static String getLabel(EObject self) {
     	return self.toString();
     }
 
+	// returns the label of the named element
     public static String getLabel(NamedElement self) {
     	return self.getName();
     }
 
+	// returns the label of the datatype element
     public static String getLabel(DataType self) {
     	String tmp;
        
@@ -287,6 +300,7 @@ public class Services {
     			+ ((self.getSetterExpression() != null && self.getSetterExpression().getExpression() != null) ? "\nsetter:" + self.getSetterExpression().getExpression() : "");
     }
 
+	// returns the label of the primitive typed element
     public static String getLabel(PrimitiveTypedElement self) {
     	String tmp = self.getName() + " : ";
 
@@ -297,6 +311,7 @@ public class Services {
     	return  tmp;
     }
 
+	// returns the label of the static navigation element
     public static String getLabel(StaticNavigation self) {
     	String tmp = self.getName() + " " + getCardinalityLabel(self) + " : ";
     	
