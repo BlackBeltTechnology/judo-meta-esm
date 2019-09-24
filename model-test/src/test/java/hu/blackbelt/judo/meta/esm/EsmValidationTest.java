@@ -3,12 +3,12 @@ package hu.blackbelt.judo.meta.esm;
 import static hu.blackbelt.epsilon.runtime.execution.ExecutionContext.executionContextBuilder;
 import static hu.blackbelt.epsilon.runtime.execution.contexts.EvlExecutionContext.evlExecutionContextBuilder;
 import static hu.blackbelt.epsilon.runtime.execution.model.emf.WrappedEmfModelContext.wrappedEmfModelContextBuilder;
+import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newAccessPointBuilder;
 import static hu.blackbelt.judo.meta.esm.data.util.builder.DataBuilders.newAttributeBuilder;
 import static hu.blackbelt.judo.meta.esm.data.util.builder.DataBuilders.newEntityTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.data.util.builder.DataBuilders.newOneWayEndpointBuilder;
 import static hu.blackbelt.judo.meta.esm.facade.util.builder.FacadeBuilders.newTransferObjectTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
-import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.buildEsmModel;
 import static hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport.esmModelResourceSupportBuilder;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
 import static org.eclipse.emf.common.util.URI.createURI;
@@ -29,14 +29,25 @@ import com.google.common.collect.ImmutableMap;
 import hu.blackbelt.epsilon.runtime.execution.ExecutionContext;
 import hu.blackbelt.epsilon.runtime.execution.api.Log;
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
+import hu.blackbelt.judo.meta.esm.accesspoint.AccessPoint;
 import hu.blackbelt.judo.meta.esm.data.EntityType;
+import hu.blackbelt.judo.meta.esm.data.StaticData;
+import hu.blackbelt.judo.meta.esm.data.StaticNavigation;
+import hu.blackbelt.judo.meta.esm.data.util.builder.StaticDataBuilder;
+import hu.blackbelt.judo.meta.esm.data.util.builder.StaticNavigationBuilder;
+import hu.blackbelt.judo.meta.esm.expression.util.builder.DataExpressionTypeBuilder;
+import hu.blackbelt.judo.meta.esm.expression.util.builder.ReferenceExpressionTypeBuilder;
 import hu.blackbelt.judo.meta.esm.facade.TransferObjectType;
+import hu.blackbelt.judo.meta.esm.facade.UnboundOperation;
+import hu.blackbelt.judo.meta.esm.facade.util.builder.UnboundOperationBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
-import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
+import hu.blackbelt.judo.meta.esm.namespace.Package;
+import hu.blackbelt.judo.meta.esm.namespace.util.builder.PackageBuilder;
 import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
 import hu.blackbelt.judo.meta.esm.type.Primitive;
 import hu.blackbelt.judo.meta.esm.type.StringType;
+import hu.blackbelt.judo.meta.esm.type.util.builder.CustomTypeBuilder;
 
 public class EsmValidationTest {
 
@@ -174,30 +185,29 @@ public class EsmValidationTest {
         runEpsilon(ImmutableList.of("ElementNameLastCharacterCannotBeUnderscore|NamespaceElement's name must end with an English letter or a digit: string_"), Collections.emptyList());
     }
     
-    /*
-    TODO:
     @Test
+    // Q&A: no CardinalityBuilder
     void testStaticNavigationNamesAreUnique() throws Exception {
         log.info("Testing critique: StaticNavigationNamesAreUnique");
 
-        StaticNavigation staticNavigation1 = newStaticNavigationBuilder().withName("staticNavigation")
+        StaticNavigation staticNavigation1 = StaticNavigationBuilder.create().withName("staticNavigation")
         		.withTarget(newEntityTypeBuilder().withName("entity"))
-        		.withCardinality(newCardinalityBuilder().withLower(0).withUpper(-1))
-        		.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("entity").build())
+        		.withGetterExpression(ReferenceExpressionTypeBuilder.create().withExpression("entity").build())
         		.build();
-        StaticNavigation staticNavigation2 = newStaticNavigationBuilder().withName("staticnavigation")
+        StaticNavigation staticNavigation2 = StaticNavigationBuilder.create().withName("staticnavigation")
         		.withTarget(newEntityTypeBuilder().withName("entity"))
-        		.withCardinality(newCardinalityBuilder().withLower(0).withUpper(-1))
-        		.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("entity").build())
+        		.withGetterExpression(ReferenceExpressionTypeBuilder.create().withExpression("entity").build())
         		.build();
 
-        Package p1 = newPackageBuilder().withName("pkg1").withElements(staticNavigation1).build();
-        Package p2 = newPackageBuilder().withName("pkg2").withElements(staticNavigation2).build();
+        Package p1 = PackageBuilder.create().withName("pkg1").withElements(staticNavigation1).build();
+        Package p2 = PackageBuilder.create().withName("pkg2").withElements(staticNavigation2).build();
         
-        Model m = newModelBuilder().withName("M")
-                .withPackages(ImmutableList.of(p1,p2))
+        // withPackages -> withElements
+        Model m = newModelBuilder()
+        		.withName("M")
+                .withElements(ImmutableList.of(p1,p2))
                 .build();
-        esmModel.addContent(m);
+        esmModelSupport.addContent(m);
         runEpsilon(Collections.emptyList(),
                 ImmutableList.of(
                         "StaticNavigationNamesAreUnique|Static navigation name is not unique: staticNavigation",
@@ -205,28 +215,29 @@ public class EsmValidationTest {
                 ));
     }
     
-    TODO:
     @Test
     void testStaticDataNamesAreUnique() throws Exception {
         log.info("Testing critique: StaticDataNamesAreUnique");
 
-        StaticData staticData1 = newStaticDataBuilder().withName("staticData")
-        		.withDataType(newCustomTypeBuilder().withName("custom").build())
-        		.withGetterExpression(newDataExpressionTypeBuilder().withExpression("5").build())
+        StaticData staticData1 = StaticDataBuilder.create().withName("staticData")
+        		.withDataType(CustomTypeBuilder.create().withName("custom").build())
+        		.withGetterExpression(DataExpressionTypeBuilder.create().withExpression("5").build())
         		.build();
-        StaticData staticData2 = newStaticDataBuilder().withName("StaticData")
-        		.withDataType(newCustomTypeBuilder().withName("custom").build())
-        		.withGetterExpression(newDataExpressionTypeBuilder().withExpression("5").build())
+        StaticData staticData2 = StaticDataBuilder.create().withName("StaticData")
+        		.withDataType(CustomTypeBuilder.create().withName("custom").build())
+        		.withGetterExpression(DataExpressionTypeBuilder.create().withExpression("5").build())
         		.build();
 
-        Package p1 = newPackageBuilder().withName("pkg1").withElements(staticData1).build();
-        Package p2 = newPackageBuilder().withName("pkg2").withElements(staticData2).build();
+        Package p1 = PackageBuilder.create().withName("pkg1").withElements(staticData1).build();
+        Package p2 = PackageBuilder.create().withName("pkg2").withElements(staticData2).build();
         
-        Model m = newModelBuilder().withName("M")
-                .withPackages(ImmutableList.of(p1,p2))
+        // withPackages -> withElements        
+        Model m = newModelBuilder()
+        		.withName("M")
+                .withElements(ImmutableList.of(p1,p2))
                 .build();
 
-        esmModel.addContent(m);
+        esmModelSupport.addContent(m);
         runEpsilon(Collections.emptyList(),
                 ImmutableList.of(
                         "StaticDataNamesAreUnique|Static data name is not unique: staticData",
@@ -234,26 +245,23 @@ public class EsmValidationTest {
                 ));
     }
     
-    TODO:
     @Test
     void testUnboundOperationNamesAreUnique() throws Exception {
         log.info("Testing critique: UnboundOperationNamesAreUnique");
 
-        UnboundOperation unboundOp1 = newUnboundOperationBuilder().withName("unboundoperation")
-        		.withImplementation(newOperationBodyBuilder().withBody("body").build())
-        		.build();
-        UnboundOperation unboundOp2 = newUnboundOperationBuilder().withName("UNBOUNDOPERATION")
-        		.withImplementation(newOperationBodyBuilder().withBody("body").build())
-        		.build();
+        UnboundOperation unboundOp1 = UnboundOperationBuilder.create().withName("unboundoperation").build();
+        UnboundOperation unboundOp2 = UnboundOperationBuilder.create().withName("UNBOUNDOPERATION").build();
         
-        Package p1 = newPackageBuilder().withName("pkg1").withElements(unboundOp1).build();
-        Package p2 = newPackageBuilder().withName("pkg2").withElements(unboundOp2).build();
+        Package p1 = PackageBuilder.create().withName("pkg1").withElements(unboundOp1).build();
+        Package p2 = PackageBuilder.create().withName("pkg2").withElements(unboundOp2).build();
         
-        Model m = newModelBuilder().withName("M")
-                .withPackages(ImmutableList.of(p1,p2))
+        // withPackages -> withElements
+        Model m = newModelBuilder()
+        		.withName("M")
+                .withElements(ImmutableList.of(p1,p2))
                 .build();
 
-        esmModel.addContent(m);
+        esmModelSupport.addContent(m);
         runEpsilon(Collections.emptyList(),
                 ImmutableList.of(
                         "UnboundOperationNamesAreUnique|Unbound operation name is not unique: unboundoperation",
@@ -261,7 +269,6 @@ public class EsmValidationTest {
                 ));
     }
     
-    TODO:
     @Test
     void testAccessPointNamesAreUnique() throws Exception {
         log.info("Testing critique: AccessPointNamesAreUnique");
@@ -269,14 +276,16 @@ public class EsmValidationTest {
         AccessPoint accessPoint1 = newAccessPointBuilder().withName("accessPoint").build();
         AccessPoint accessPoint2 = newAccessPointBuilder().withName("AccessPoint").build();
         
-        Package p1 = newPackageBuilder().withName("pkg1").withElements(accessPoint1).build();
-        Package p2 = newPackageBuilder().withName("pkg2").withElements(accessPoint2).build();
+        Package p1 = PackageBuilder.create().withName("pkg1").withElements(accessPoint1).build();
+        Package p2 = PackageBuilder.create().withName("pkg2").withElements(accessPoint2).build();
         
-        Model m = newModelBuilder().withName("M")
-                .withPackages(ImmutableList.of(p1,p2))
+        // withPackages -> withElements
+        Model m = newModelBuilder()
+        		.withName("M")
+                .withElements(ImmutableList.of(p1,p2))
                 .build();
 
-        esmModel.addContent(m);
+        esmModelSupport.addContent(m);
         runEpsilon(Collections.emptyList(),
                 ImmutableList.of(
                         "AccessPointNamesAreUnique|Access point name is not unique: accessPoint",
@@ -287,7 +296,7 @@ public class EsmValidationTest {
     //-----------------------//
     // namedElement.evl test //
     //-----------------------//
-    
+    /*
     TODO:
     @Test
     void testNamedElementHasContainer() throws Exception {
