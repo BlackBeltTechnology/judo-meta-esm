@@ -87,9 +87,7 @@
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="ReferenceTypedElement" abstract="true"
-        eSuperTypes="#//type/Cardinality #//namespace/NamedElement">
-      <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
-          eType="#//data/Class"/>
+        eSuperTypes="#//type/Cardinality #//namespace/NamedElement #//data/ClassReference">
       <eStructuralFeatures xsi:type="ecore:EReference" name="representation" eType="#//facade/TransferObjectType"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="StaticNavigation" eSuperTypes="#//data/ReferenceAccessor #//namespace/NamespaceElement #//data/ReferenceTypedElement"/>
@@ -113,8 +111,8 @@
           eType="#//data/DataFeature" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="operations" upperBound="-1"
           eType="#//facade/BoundOperation" containment="true"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="superClasses" upperBound="-1"
-          eType="#//data/Class"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="generalizations" upperBound="-1"
+          eType="#//data/Generalization" containment="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="RelationFeature" abstract="true" eSuperTypes="#//data/ReferenceTypedElement"/>
     <eClassifiers xsi:type="ecore:EClass" name="DataFeature" abstract="true" eSuperTypes="#//data/PrimitiveTypedElement"/>
@@ -131,6 +129,12 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="property" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
     </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Generalization" eSuperTypes="#//data/ClassReference"/>
+    <eClassifiers xsi:type="ecore:EClass" name="ClassReference" abstract="true">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
+          eType="#//data/Class"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Mapping" eSuperTypes="#//data/ClassReference"/>
   </eSubpackages>
   <eSubpackages name="script" nsURI="http://blackbelt.hu/judo/meta/esm/script" nsPrefix="script">
     <eClassifiers xsi:type="ecore:EDataType" name="Script" instanceClassName="java.lang.String"/>
@@ -351,9 +355,10 @@
   </eSubpackages>
   <eSubpackages name="facade" nsURI="http://blackbelt.hu/judo/meta/esm/facade" nsPrefix="facade">
     <eClassifiers xsi:type="ecore:EClass" name="TransferObjectType" eSuperTypes="#//data/Class">
-      <eStructuralFeatures xsi:type="ecore:EReference" name="entityType" eType="#//data/EntityType"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="filter" lowerBound="1"
           eType="#//expression/LogicalExpressionType" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="mapping" eType="#//data/Mapping"
+          containment="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Operation" abstract="true" eSuperTypes="#//namespace/NamedElement">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="body" eType="#//script/Script"/>

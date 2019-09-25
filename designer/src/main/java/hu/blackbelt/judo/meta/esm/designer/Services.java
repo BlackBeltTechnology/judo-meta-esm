@@ -3,8 +3,6 @@ package hu.blackbelt.judo.meta.esm.designer;
 import java.util.*;
 import java.util.stream.*;
 
-import javax.swing.text.html.HTMLDocument.HTMLReader.IsindexAction;
-
 import org.eclipse.emf.ecore.*;
 import org.eclipse.emf.ecore.util.*;
 import org.eclipse.emf.common.util.*;
@@ -40,6 +38,107 @@ public class Services {
 		return s;
     }
 
+	///////////////////
+	//
+	// Label providers
+	//
+	//////////////////
+
+	// returns the label of the element
+	// for debug purpose only
+    public static String getLabel(EObject self) {
+    	return self.toString();
+    }
+
+    public static String getLabel(NamedElement self) {
+    	return self.getName();
+    }
+
+    public static String getLabel(DataType self) {
+    	String tmp;
+       
+    	if (self instanceof MeasuredType) {
+    		tmp = self.getName() + " [" + ((MeasuredType)self).getStoreUnit().getSymbol() + "]";
+    	} else {
+    		tmp = self.getName();
+    	}
+       
+    	return tmp;
+     }
+
+    public static String getLabel(PrimitiveTypedElement self) {
+    	String tmp = self.getName() + " : ";
+
+    	if (self.getDataType() !=  null) {
+    		tmp += getLabel(self.getDataType());
+    	}
+    	
+    	return  tmp;
+    }
+    
+    public static String getLabel(ReferenceTypedElement self) {
+    	return self.getName() + " " + getCardinalityLabel(self);
+    }
+
+    public static String getLabel(Parameter self) {
+    	String tmp = self.getName();
+
+    	if (self.getTarget() != null) {
+    		tmp = tmp + " : " + self.getTarget().getName();
+    		tmp = tmp + getCardinalityLabel(self);
+    	}
+    	
+    	return tmp;
+    }
+    
+    public static String getParametersLabel(Operation self) {
+    	String tmp = "(";
+
+    	if (self.getInput() != null && self.getInput().getTarget() != null) {
+    		tmp = tmp + self.getInput().getTarget().getName();
+    		tmp = tmp + getCardinalityLabel(self.getInput());
+    	}
+
+    	tmp = tmp + ")";
+
+    	if (self.getOutput() != null && self.getOutput().getTarget() != null) {
+    		tmp = tmp + " : " + self.getOutput().getTarget().getName();
+    		tmp = tmp + getCardinalityLabel(self.getOutput());
+    	}
+
+    	return tmp;    	
+    }
+    
+    public static String getLabel(Operation self) {
+    	return self.getName() + getParametersLabel(self);
+    }
+
+    public static String getLabel(ExposedService self) {
+    	return getFQName(self.getOperation()) + getParametersLabel(self.getOperation());
+    }
+
+    public static String getCardinalityLabel(Cardinality self) {
+    	String tmp = "[" + self.getLower() + "..";
+    	
+    	if (self.getUpper() == -1) {
+    		tmp += "*";
+    	} else {
+    		tmp += self.getUpper();
+    	}
+ 
+    	tmp += "] ";
+    	
+    	return tmp;
+    }
+    
+    
+	///////////////////
+	//
+	// Model queries
+	//
+	//////////////////
+
+    
 	// returns the root model element
     public static Model getModel(EObject self) {
     	return (Model)EcoreUtil.getRootContainer(self);
@@ -81,7 +180,7 @@ public class Services {
     		number = number + 1;
 
     		collidingEObject = self.eContainer().eContents().stream()
-    								.filter(eobj -> eobj instanceof NamedElement && candidate.equals( ((NamedElement) eobj).getName() ))
+    								.filter(eobj -> eobj instanceof NamedElement && candidate.equalsIgnoreCase( ((NamedElement) eobj).getName() ))
     								.findAny();
 
     	} while (collidingEObject.isPresent());
@@ -114,6 +213,15 @@ public class Services {
     // in case of no collision it returns the metaclass name
     // in case of collision it returns the metaclass name appended with an underscore and a number
     public static String getUniqueName(Class self) {
+    	String namePrefix = self.eClass().getName();
+
+    	return getUniqueName(self, namePrefix);
+    }
+
+    // returns a unique name staring with the metaclass name
+    // in case of no collision it returns the metaclass name
+    // in case of collision it returns the metaclass name appended with an underscore and a number
+    public static String getUniqueName(AccessPoint self) {
     	String namePrefix = self.eClass().getName();
 
     	return getUniqueName(self, namePrefix);
@@ -166,14 +274,6 @@ public class Services {
 				.count() == 1;
     }
 
-    // returns true if the operation is an override of a previous declaration
-    // otherwise returns false
-    public static boolean isOverrideInClass(BoundOperation self, Class cls) {
-		return cls.getOperations().stream()
-				.filter(eobj -> eobj instanceof NamedElement && self.getName().equals( ((NamedElement) eobj).getName() ))
-				.count() > 0;
-    }
-
     // returns true if the relation member should be visible on diagrams, because only one side of the two way reference pair shall be visible
     // otherwise returns false
     public static boolean isVisible(TwoWayRelationMember self) {
@@ -192,7 +292,7 @@ public class Services {
 	}
 
     public static boolean isLayerActive(DDiagram self, String name) {
-    	return self.getActivatedTransientLayers().stream().anyMatch(l -> l.getName().equals(name));    	
+    	return self.getActivatedTransientLayers().stream().anyMatch(l -> l.getName().equalsIgnoreCase(name));    	
     }
     
     public static boolean editEntityAllowed(EObject self) {
@@ -223,23 +323,23 @@ public class Services {
     		return true;
     	}
     	
-    	return ((TransferObjectType)self).getEntityType() != null;
+    	return ((TransferObjectType)self).getMapping() != null;
     }
     
     // deletes the class and all of the references that designate the class
 	public static Boolean deleteClass(Class self) {
-		EList<EObject> references = getAllInstancesOf(self, DataPackage.eINSTANCE.getEClassifier("ReferenceTypedElement"));
-    	Iterator<EObject> iterTransferRelation = references.iterator();
+		EList<EObject> references = getAllInstancesOf(self, DataPackage.eINSTANCE.getEClassifier("ClassReference"));
+    	Iterator<EObject> iter = references.iterator();
 		
-    	while (iterTransferRelation.hasNext()) {
-    		ReferenceTypedElement reference = (ReferenceTypedElement)iterTransferRelation.next();
+    	while (iter.hasNext()) {
+    		ClassReference reference = (ClassReference)iter.next();
     		
-    		if (getFQName(reference.getTarget()).equals(getFQName(self))) {
+    		if (getFQName(reference.getTarget()).equalsIgnoreCase(getFQName(self))) {
     			EcoreUtil.delete(reference);
     		}
     	}
 
-		EcoreUtil.delete(self);
+    	EcoreUtil.delete(self);
     	
 		return true;
 	}
@@ -266,29 +366,6 @@ public class Services {
 		return true;
 	}
     
-	// returns the label of the element
-	// for debug purpose only
-    public static String getLabel(EObject self) {
-    	return self.toString();
-    }
-
-	// returns the label of the named element
-    public static String getLabel(NamedElement self) {
-    	return self.getName();
-    }
-
-	// returns the label of the datatype element
-    public static String getLabel(DataType self) {
-    	String tmp;
-       
-    	if (self instanceof MeasuredType) {
-    		tmp = self.getName() + " [" + ((MeasuredType)self).getStoreUnit().getSymbol() + "]";
-    	} else {
-    		tmp = self.getName();
-    	}
-       
-    	return tmp;
-     }
 
     public static String getTooltip(PrimitiveTypedElement self) {
     	return getFQName(self) + " : " + getLabel(self.getDataType());
@@ -300,82 +377,6 @@ public class Services {
     			+ ((self.getSetterExpression() != null && self.getSetterExpression().getExpression() != null) ? "\nsetter:" + self.getSetterExpression().getExpression() : "");
     }
 
-	// returns the label of the primitive typed element
-    public static String getLabel(PrimitiveTypedElement self) {
-    	String tmp = self.getName() + " : ";
-
-    	if (self.getDataType() !=  null) {
-    		tmp += getLabel(self.getDataType());
-    	}
-    	
-    	return  tmp;
-    }
-
-	// returns the label of the static navigation element
-    public static String getLabel(StaticNavigation self) {
-    	String tmp = self.getName() + " " + getCardinalityLabel(self) + " : ";
-    	
-    	if (self.getTarget() != null) {
-    		tmp += self.getTarget().getName();
-    	}
-    	
-    	return tmp;
-    }
-    
-    public static String getLabel(Parameter self) {
-    	String tmp = self.getName();
-
-    	if (self.getTarget() != null) {
-    		tmp = tmp + " : " + self.getTarget().getName();
-    		tmp = tmp + getCardinalityLabel(self);
-    	}
-    	
-    	return tmp;
-    }
-    
-    public static String getParametersLabel(Operation self) {
-    	String tmp = "(";
-
-    	if (self.getInput() != null && self.getInput().getTarget() != null) {
-    		tmp = tmp + self.getInput().getTarget().getName();
-    		tmp = tmp + getCardinalityLabel(self.getInput());
-    	}
-
-    	tmp = tmp + ")";
-
-    	if (self.getOutput() != null && self.getOutput().getTarget() != null) {
-    		tmp = tmp + " : " + self.getOutput().getTarget().getName();
-    		tmp = tmp + getCardinalityLabel(self.getOutput());
-    	}
-
-    	return tmp;    	
-    }
-    
-    public static String getLabel(Operation self) {
-    	return self.getName() + getParametersLabel(self);
-    }
-
-    public static String getLabel(ExposedService self) {
-    	return getFQName(self.getOperation()) + getParametersLabel(self.getOperation());
-    }
-
-    public static String getCardinalityLabel(Cardinality self) {
-    	String tmp = "[" + self.getLower() + "..";
-    	
-    	if (self.getUpper() == -1) {
-    		tmp += "*";
-    	} else {
-    		tmp += self.getUpper();
-    	}
- 
-    	tmp += "] ";
-    	
-    	return tmp;
-    }
-
-    public static String getLabel(ReferenceTypedElement self) {
-    	return self.getName() + " " + getCardinalityLabel(self);
-    }
 
     /*
     public static EList<DataFeature> getAllAttributes(TransferObjectType self) {
@@ -421,14 +422,27 @@ public class Services {
     }
     */
 
+    public static EList<Class> getSuperClasses(Class self) {
+    	UniqueEList<Class> result = new UniqueEList<>();
+    	
+    	for (Generalization gen : self.getGeneralizations()) {
+    		result.add(gen.getTarget());
+    	}
+
+    	return result;
+    }
+        
+    // returns true if two operations are compatible from inheritance point of view
+    // TODO: parameter checking is missing
     public static boolean isOperationCompatible(BoundOperation self, BoundOperation operation) {
-    	return self.getName().equals(operation.getName());
+    	return self.getName().equalsIgnoreCase(operation.getName());
     }
     
+    // returns 
     public static EList<BoundOperation> getInheritedOperations(Class self) {
     	UniqueEList<BoundOperation> result = new UniqueEList<>();
     	
-    	for (Class cls : self.getSuperClasses()) {
+    	for (Class cls : getSuperClasses(self)) {
     		result.addAll(getAllOperations(cls));
     	}
 
@@ -454,9 +468,6 @@ public class Services {
     	
     	return result;
     }
-
-
-    /***********/
     
     public static EList<DataFeature> getAllAttributes(Class self) {
     	UniqueEList<DataFeature> tmp = new UniqueEList<>();
@@ -470,7 +481,7 @@ public class Services {
     public static EList<DataFeature> getInheritedAttributes(Class self) {
     	UniqueEList<DataFeature> tmp = new UniqueEList<>();
     	
-    	for (Class cls : self.getSuperClasses()) {
+    	for (Class cls : getSuperClasses(self)) {
         	tmp.addAll(getAllAttributes(cls));
     	}
     	
@@ -489,34 +500,28 @@ public class Services {
     public static EList<RelationFeature> getInheritedRelations(Class self) {
     	UniqueEList<RelationFeature> tmp = new UniqueEList<>();
     	
-    	for (Class cls : self.getSuperClasses()) {
+    	for (Class cls : getSuperClasses(self)) {
         	tmp.addAll(getAllRelations(cls));
     	}
     	
     	return tmp;
     }
-
-    public static EList<Class> getAllTargets(EntityType self) {
-    	UniqueEList<Class> tmp = new UniqueEList<>();
-    	
-    	getAllRelations(self).stream().map(r -> r.getTarget()).forEach(tmp::add);
-    	
-    	return tmp;
-    }
     
+    // returns all supertypes of a class recursively
     public static EList<Class> getAllSupertypes(Class self) {
     	UniqueEList<Class> tmp = new UniqueEList<>();
     	
-    	tmp.addAll(self.getSuperClasses());
+    	tmp.addAll(getSuperClasses(self));
     	
-    	for (Class cls : self.getSuperClasses()) {
+    	for (Class cls : getSuperClasses(self)) {
         	tmp.addAll(getAllSupertypes(cls));
     	}
     	
     	return tmp;
     }
 
-    public static EList<Class> getTypeAndAllSupertypes(Class self) {
+    // returns self and all supertypes of a class recursively
+    public static EList<Class> getSelfAndAllSupertypes(Class self) {
     	UniqueEList<Class> tmp = new UniqueEList<>();
     	
     	tmp.add(self);
@@ -525,14 +530,16 @@ public class Services {
     	return tmp;
     }
 
+    // returns all direct subtypes of a class
     public static EList<Class> getSubtypes(Class self) {
     	return getAllInstancesOf(self, DataPackage.eINSTANCE.getEClassifier("Class")).stream()
 					.map(e -> (Class)e)
-					.filter(e -> e.getSuperClasses().stream()
-								.anyMatch(f -> getFQName(f).equals(getFQName(self))))
+					.filter(e -> getSuperClasses(e).stream()
+								.anyMatch(f -> getFQName(f).equalsIgnoreCase(getFQName(self))))
 					.collect(Collectors.toCollection(UniqueEList::new));
     }
     
+    // returns all subtypes of a class recursively
     public static EList<Class> getAllSubtypes(Class self) {
     	UniqueEList<Class> tmp = new UniqueEList<>();
 
@@ -545,7 +552,8 @@ public class Services {
     	return tmp;
     }
 
-    public static EList<Class> getTypeAndAllSubtypes(Class self) {
+    // returns self and all subtypes of a class recursively
+    public static EList<Class> getSelfAndAllSubtypes(Class self) {
     	UniqueEList<Class> tmp = new UniqueEList<>();
     	
     	tmp.add(self);
