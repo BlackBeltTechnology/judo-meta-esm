@@ -26,6 +26,9 @@
       <ownedRules xsi:type="validation:SemanticValidationRule" name="MustHaveType" level="ERROR" message="The element must have a type." targetClass="data::PrimitiveTypedElement">
         <audits auditExpression="aql:self.dataType &lt;> null"/>
       </ownedRules>
+      <ownedRules xsi:type="validation:SemanticValidationRule" name="MappedToMappedInheritance" level="ERROR" message="Unmapped transfer object can not have mapped supertype." targetClass="data::Generalization">
+        <audits auditExpression="aql:self.target.isMapped() implies self.eContainer().isMapped()"/>
+      </ownedRules>
     </validationSet>
     <ownedRepresentations xsi:type="description_1:DiagramDescription" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.0/@ownedTools[name='dropEntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@toolSections.0/@ownedTools[name='dropPackage'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.0/@ownedTools[name='dropTransferObjectToDiagram'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='TypeLayer']/@toolSections.0/@ownedTools[name='dropFlatPrimitive'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='TypeLayer']/@toolSections.0/@ownedTools[name='dropEnumeration'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@toolSections.0/@ownedTools[name='dropAccessPoint']" name="diagramEntity" label="EntityType Diagram" domainClass="namespace::Namespace" enablePopupBars="true">
       <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
@@ -634,7 +637,7 @@
           </ownedTools>
         </toolSections>
         <toolSections name="createRelations" label="Relation">
-          <ownedTools xsi:type="tool:EdgeCreationDescription" name="createInheritance" label="Inheritance" precondition="aql:(preSource.oclIsTypeOf(data::EntityType) implies preTarget.oclIsTypeOf(data::EntityType)) and preSource.getSelfAndAllSubtypes()->excludes(preTarget) and preSource.getSuperClasses()->excludes(preTarget)" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='Inheritance']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/inheritance.gif">
+          <ownedTools xsi:type="tool:EdgeCreationDescription" name="createInheritance" label="Inheritance" precondition="aql:(preSource.oclIsTypeOf(data::EntityType) implies preTarget.oclIsTypeOf(data::EntityType)) and preSource.getSelfAndAllSubtypes()->excludes(preTarget) and preSource.getSuperClasses()->excludes(preTarget) and (preTarget.isMapped() implies preSource.isMapped())" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='Inheritance']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/inheritance.gif">
             <sourceVariable name="sourceEntityType"/>
             <targetVariable name="targetEntityType"/>
             <sourceViewVariable name="sourceView"/>
@@ -781,7 +784,7 @@
             </initialOperation>
             <edgeView name="edgeView"/>
           </ownedTools>
-          <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectTargetInheritance" precondition="aql:self.editEntityAllowed() and self.eContainer().getSelfAndAllSubtypes()->excludes(target) and self.eContainer().getSuperClasses()->excludes(target)">
+          <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectTargetInheritance" precondition="aql:self.editEntityAllowed() and self.eContainer().getSelfAndAllSubtypes()->excludes(target) and self.eContainer().getSuperClasses()->excludes(target) and (target.isMapped() implies self.eContainer().isMapped())">
             <source name="source"/>
             <target name="target"/>
             <sourceView name="sourceView"/>
