@@ -1,0 +1,24 @@
+context ESM!StringType {
+ // maxLength > 0
+	constraint ValidMaxLength {
+		check: self.maxLength > 0
+		message: "MaxLength must be greater than 0: " + self.name
+	}
+
+    // maxLength <= 4000
+	/*constraint MaxLengthIsNotTooLarge {
+		check: self.maxLength <= 4000
+		message: "MaxLength must be less than/equals to 4000: " + self.name
+	}
+	
+	constraint ValidRegex {
+	    check {
+            var esmUtils = new Native("hu.blackbelt.judo.meta.esm.runtime.EsmUtils")(ESM.resource.resourceSet, false);
+            if (self.regExp.isDefined()) {
+                return esmUtils.isRegex(self.regExp);
+            }
+            return true;
+	    }
+	    message: "Invalid regular expression of " + self.name
+	}*/
+}
