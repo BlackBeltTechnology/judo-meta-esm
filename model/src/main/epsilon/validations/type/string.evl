@@ -11,7 +11,7 @@ context ESM!StringType {
 		message: "MaxLength must be less than/equals to 4000: " + self.name
 	}
 	
-	/*constraint ValidRegex {
+	constraint ValidRegex {
 	    check {
             var esmUtils = new Native("hu.blackbelt.judo.meta.esm.runtime.EsmUtils")(ESM.resource.resourceSet, false);
             if (self.regExp.isDefined()) {
@@ -20,5 +20,5 @@ context ESM!StringType {
             return true;
 	    }
 	    message: "Invalid regular expression of " + self.name
-	}*/
+	}
 }

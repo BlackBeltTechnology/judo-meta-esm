@@ -23,6 +23,8 @@ import org.slf4j.Logger;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.regex.Pattern;
+import java.util.regex.PatternSyntaxException;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
@@ -324,6 +326,17 @@ public class EsmUtils {
                     log.debug("Adding transfer operation to mixin: {}: {}", mixin, e.getKey());
                     mixin.getAllTransferOperations().putIfAbsent(e.getKey(), e.getValue());
                 });
+    }
+    
+    //Regex Check
+    public static Boolean isRegex(String regex) throws PatternSyntaxException {
+        Boolean isValid = true;
+        try {
+            Pattern.compile(regex);
+        } catch (PatternSyntaxException e) {
+            isValid = false;
+        }
+        return isValid;
     }
 
 }

@@ -236,7 +236,7 @@ public class DataTypeTest {
       
 	}
 	
-	/*@Test
+	@Test
 	public void testValidRegex() throws Exception
 	{
 		final StringType invalidStringType = TypeBuilders.newStringTypeBuilder()
@@ -258,8 +258,8 @@ public class DataTypeTest {
 		
 		esmResourceSupport.addContent(model);
         
-        runEpsilon(Arrays.asList("ValidRegex|Invalid regular expression of invalidRegexpString"), null);
-	}*/
+        runEpsilon(Arrays.asList("ValidRegex|Invalid regular expression of " + invalidStringType.getName()), null);
+	}
 
     
     private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
