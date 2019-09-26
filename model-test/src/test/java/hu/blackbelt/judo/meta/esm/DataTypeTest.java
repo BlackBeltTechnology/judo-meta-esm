@@ -201,8 +201,8 @@ public class DataTypeTest {
         runEpsilon(Arrays.asList("EnumerationMemberValueIsUnique|Enum member numbers are not unique: " + enumeration.getName()),null);        
 	}
 	
-	/*@Test
-	public void testEnumerationContainsTwoMembers() throws Exception
+	@Test
+	public void testEnumerationContainsOneOrTwoMembers() throws Exception
 	{
 		//constructing an enumeration without members
 		final EnumerationType enumeration = TypeBuilders.newEnumerationTypeBuilder()
@@ -221,7 +221,7 @@ public class DataTypeTest {
         
 	}
 	
-	@Test
+	/*@Test
 	public void testEnumerationMemberHasEnumerationType() throws Exception
 	{
 		//creating enumeration member without model or enumeration
