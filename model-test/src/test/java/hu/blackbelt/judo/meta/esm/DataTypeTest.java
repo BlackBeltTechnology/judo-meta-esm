@@ -221,7 +221,7 @@ public class DataTypeTest {
         
 	}
 	
-	/*@Test
+	@Test
 	public void testEnumerationMemberHasEnumerationType() throws Exception
 	{
 		//creating enumeration member without model or enumeration
@@ -232,11 +232,11 @@ public class DataTypeTest {
 		
 		esmResourceSupport.addContent(enumMemberBad);
         
-        runEpsilon(Arrays.asList("EnumerationMemberHasEnumerationType|Enumeration member enumMemberBad must have exactly 1 enumeration"),null);
+        runEpsilon(Arrays.asList("EnumerationMemberHasEnumerationType|Enumeration member " + enumMemberBad.getName() + " must have exactly 1 enumeration"),null);
       
 	}
 	
-	@Test
+	/*@Test
 	public void testValidRegex() throws Exception
 	{
 		final StringType invalidStringType = TypeBuilders.newStringTypeBuilder()
