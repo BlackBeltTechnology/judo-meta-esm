@@ -121,7 +121,7 @@ public class DataTypeTest {
         		),null);
 	}
 	
-	/*@Test
+	@Test
 	public void testValidScale() throws Exception
 	{
 		//setting invalid negative Scale
@@ -141,7 +141,7 @@ public class DataTypeTest {
 	}
 	
 	
-	@Test
+	/*@Test
 	public void testEnumerationMemberNameIsUnique() throws Exception
 	{
 		//constructing enumeration members with equal names
