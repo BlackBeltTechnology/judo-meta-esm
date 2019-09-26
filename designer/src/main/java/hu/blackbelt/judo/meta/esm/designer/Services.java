@@ -366,7 +366,23 @@ public class Services {
 		return true;
 	}
     
-
+	// returns true if there is at least one PrimitiveTypedElement referring to the Primitive
+	// returns false otherwise
+	public static Boolean isReferred(Primitive self) {
+		EList<EObject> references = getAllInstancesOf(self, DataPackage.eINSTANCE.getEClassifier("PrimitiveTypedElement"));
+    	Iterator<EObject> iter = references.iterator();
+		
+    	while (iter.hasNext()) {
+    		PrimitiveTypedElement reference = (PrimitiveTypedElement)iter.next();
+    		
+    		if (getFQName(reference.getDataType()).equalsIgnoreCase(getFQName(self))) {
+    			return true;
+    		}
+    	}
+    	
+		return false;
+	}
+		
     public static String getTooltip(PrimitiveTypedElement self) {
     	return getFQName(self) + " : " + getLabel(self.getDataType());
     }
