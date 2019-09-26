@@ -81,7 +81,7 @@ public class DataTypeTest {
         runEpsilon(Arrays.asList("ValidMaxLength|MaxLength must be greater than 0: " + str.getName()), null);
 	}
 	
-	/*@Test
+	@Test
 	public void testMaxLengthIsNotTooLarge() throws Exception
 	{
 		//setting maxLength 4001
@@ -100,7 +100,7 @@ public class DataTypeTest {
         runEpsilon(Arrays.asList("MaxLengthIsNotTooLarge|MaxLength must be less than/equals to 4000: " + str.getName()), null);
 	}
 	
-	@Test
+	/*@Test
 	public void testScaleIsLowerThanPrecision() throws Exception
 	{
 		//setting precision 2 and scale 3 (precision < scale)
