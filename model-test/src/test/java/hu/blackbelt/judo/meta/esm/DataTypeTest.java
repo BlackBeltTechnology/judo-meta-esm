@@ -141,7 +141,7 @@ public class DataTypeTest {
 	}
 	
 	
-	/*@Test
+	@Test
 	public void testEnumerationMemberNameIsUnique() throws Exception
 	{
 		//constructing enumeration members with equal names
@@ -172,7 +172,7 @@ public class DataTypeTest {
         
 	}
 	
-	@Test
+	/*@Test
 	public void testEnumerationMemberValueIsUnique() throws Exception
 	{
 		//constructing enumeration members with equal ordinal values
