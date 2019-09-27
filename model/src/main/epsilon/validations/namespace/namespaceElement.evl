@@ -8,7 +8,7 @@ context ESM!NamespaceElement {
     
     constraint ElementNameContainsValidCharacters {
         guard: self.satisfies("ElementNameNotEmpty")
-        check: self.name.matches("([a-z]|[A-Z]|[0-9]|_)+")
+        check: self.name.matches("[a-zA-Z0-9_]+")
         message: "NamespaceElement's name can only contain English letters (A-Z, a-z), digits (0-9) and underscore characters (_): " + self.name
     }
 
