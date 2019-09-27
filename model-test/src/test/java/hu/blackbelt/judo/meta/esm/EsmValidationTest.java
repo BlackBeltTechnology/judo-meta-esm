@@ -75,7 +75,7 @@ public class EsmValidationTest {
     // namespaceElement.evl test //
     //---------------------------//
     @Test
-    public void testNamespaceElementNameNotEmpty () throws Exception {
+    public void testNamespaceElementNameNotEmpty() throws Exception {
         logger.info("Testing constraint: ElementNameNotEmpty");
         StringType stringType = newStringTypeBuilder()
         		.withName("")
@@ -93,7 +93,7 @@ public class EsmValidationTest {
     }
 
     @Test
-    public void testNamespaceElementNameContainsValidCharacters () throws Exception {
+    public void testNamespaceElementNameContainsValidCharacters() throws Exception {
         logger.info("Testing constraint: ElementNameContainsValidCharacters");
         StringType stringType = newStringTypeBuilder()
         		.withName("string$string")
@@ -110,7 +110,7 @@ public class EsmValidationTest {
     }
     
     @Test
-    public void testElementNameCannotContainSubsequentUnderscores () throws Exception {
+    public void testNamespaceElementNameCannotContainSubsequentUnderscoress() throws Exception {
         logger.info("Testing constraint: ElementNameCannotContainSubsequentUnderscores");
         StringType stringType = newStringTypeBuilder()
         		.withName("__string")
@@ -127,7 +127,7 @@ public class EsmValidationTest {
     }
 
     @Test
-    public void testNamespaceElementNameFirstCharacterCannotBeDigit () throws Exception {
+    public void testNamespaceElementNameFirstCharacterCannotBeDigit() throws Exception {
         logger.info("Testing constraint: ElementNameFirstCharacterCannotBeDigit");
         StringType stringType = newStringTypeBuilder()
         		.withName("0string")
@@ -144,7 +144,7 @@ public class EsmValidationTest {
     }
 
     @Test
-    public void testNamespaceElementNameLastCharacterCannotBeUnderscore () throws Exception {
+    public void testNamespaceElementNameLastCharacterCannotBeUnderscore() throws Exception {
         logger.info("Testing constraint: ElementNameLastCharacterCannotBeUnderscore");
         StringType stringType = newStringTypeBuilder()
         		.withName("string_")
