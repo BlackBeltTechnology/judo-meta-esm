@@ -12,9 +12,10 @@ Require-Bundle: org.eclipse.core.runtime,
  org.eclipse.emf.ecore;visibility:=reexport,
  org.eclipse.emf.ecore.xmi;visibility:=reexport,
  org.eclipse.ui,
- org.eclipse.epsilon.evl.emf.validation,
  org.eclipse.ui.ide,
- hu.blackbelt.epsilon.runtime.execution;bundle-version="1.2.0"
+ org.eclipse.epsilon.evl.emf.validation,
+ org.eclipse.epsilon.common,
+ hu.blackbelt.epsilon.runtime.execution
 Export-Package: hu.blackbelt.judo.meta.esm,
  hu.blackbelt.judo.meta.esm.accesspoint,
  hu.blackbelt.judo.meta.esm.accesspoint.impl,

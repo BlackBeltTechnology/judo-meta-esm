@@ -1,31 +1,26 @@
 package hu.blackbelt.judo.meta.esm;
 
-import static hu.blackbelt.epsilon.runtime.execution.ExecutionContext.executionContextBuilder;
-import static hu.blackbelt.epsilon.runtime.execution.contexts.EvlExecutionContext.evlExecutionContextBuilder;
-import static hu.blackbelt.epsilon.runtime.execution.model.emf.WrappedEmfModelContext.wrappedEmfModelContextBuilder;
 import static hu.blackbelt.judo.meta.esm.data.util.builder.DataBuilders.newAttributeBuilder;
 import static hu.blackbelt.judo.meta.esm.data.util.builder.DataBuilders.newEntityTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.data.util.builder.DataBuilders.newOneWayEndpointBuilder;
 import static hu.blackbelt.judo.meta.esm.facade.util.builder.FacadeBuilders.newTransferObjectTypeBuilder;
-import static hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport.esmModelResourceSupportBuilder;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
-import static org.eclipse.emf.common.util.URI.createURI;
 
 import java.io.File;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 
+import org.eclipse.emf.common.util.URI;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.google.common.collect.ImmutableList;
-import com.google.common.collect.ImmutableMap;
 
-import hu.blackbelt.epsilon.runtime.execution.ExecutionContext;
 import hu.blackbelt.epsilon.runtime.execution.api.Log;
+import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
 import hu.blackbelt.judo.meta.esm.data.EntityType;
 import hu.blackbelt.judo.meta.esm.facade.TransferObjectType;
@@ -33,71 +28,55 @@ import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.namespace.util.builder.ModelBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.util.builder.PackageBuilder;
-import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
-import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
+import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
+import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.type.Primitive;
 import hu.blackbelt.judo.meta.esm.type.StringType;
 import hu.blackbelt.judo.meta.esm.type.util.builder.StringTypeBuilder;
 
 public class EsmValidationTest {
 
-    private static final Logger log = LoggerFactory.getLogger(EsmValidationTest.class);
+    private static final Logger logger = LoggerFactory.getLogger(EsmValidationTest.class);
     private final String createdSourceModelName = "urn:esm.judo-meta-esm";
-    private ExecutionContext executionContext;
-    EsmModelResourceSupport esmModelSupport;
-
-    private EsmUtils esmUtils;
+    //private ExecutionContext executionContext;
+    //EsmModelResourceSupport esmModelSupport;
+    private EsmModel esmModel;
+    private Log log = new Slf4jLog();
+    //private EsmUtils esmUtils;
 
     @BeforeEach
     void setUp() {
-    	
-        esmModelSupport = esmModelResourceSupportBuilder()
-                .uri(createURI(createdSourceModelName))
-                .build();
-
-        Log log = new Slf4jLog();
-
-        esmUtils = new EsmUtils(esmModelSupport.getResourceSet(), false);
-
-        // Execution context
-        executionContext = executionContextBuilder()
-                .log(log)
-                .resourceSet(esmModelSupport.getResourceSet())
-                .metaModels(ImmutableList.of())
-                .modelContexts(ImmutableList.of(
-                        wrappedEmfModelContextBuilder()
-                                .log(log)
-                                .name("ESM")
-                                .resource(esmModelSupport.getResource())
-                                .validateModel(false)
-                                .build()))
-                .injectContexts(ImmutableMap.of("esmUtils", esmUtils))
+    	esmModel = EsmModel.buildEsmModel()
+                .uri(URI.createURI(createdSourceModelName))
+                .name("test")
                 .build();
     }
     
     private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
-        // run the model / metadata loading
-        executionContext.load();
-
-        // Transformation script
-        executionContext.executeProgram(
-                evlExecutionContextBuilder()
-                        .source(new File("../model/src/main/epsilon/validations/esm.evl").toURI())
-                        .expectedErrors(expectedErrors)
-                        .expectedWarnings(expectedWarnings)
-                        .build());
-
-        executionContext.commit();
-        executionContext.close();
+    	try {
+            EsmEpsilonValidator.validateEsm(log,
+                    						esmModel,
+                    						new File("../model/src/main/epsilon/validations/esm.evl").toURI().resolve("."),
+                    						expectedErrors,
+                    						expectedWarnings);
+        } catch (EvlScriptExecutionException ex) {
+            logger.error("EVL failed", ex);
+            logger.error("\u001B[31m - expected errors: {}\u001B[0m", expectedErrors);
+            logger.error("\u001B[31m - unexpected errors: {}\u001B[0m", ex.getUnexpectedErrors());
+            logger.error("\u001B[31m - errors not found: {}\u001B[0m", ex.getErrorsNotFound());
+            logger.error("\u001B[33m - expected warnings: {}\u001B[0m", expectedWarnings);
+            logger.error("\u001B[33m - unexpected warnings: {}\u001B[0m", ex.getUnexpectedWarnings());
+            logger.error("\u001B[33m - warnings not found: {}\u001B[0m", ex.getWarningsNotFound());
+            throw ex;
+        }
     }
     
-
     //---------------------------//
     // namespaceElement.evl test //
     //---------------------------//
     @Test
     public void testNamespaceElementNameNotEmpty () throws Exception {
-        log.info("Testing constraint: ElementNameNotEmpty");
+        logger.info("Testing constraint: ElementNameNotEmpty");
         StringType stringType = newStringTypeBuilder()
         		.withName("")
         		.withMaxLength(255)
@@ -107,7 +86,7 @@ public class EsmValidationTest {
                 .withElements(ImmutableList.of(stringType))
                 .build();
         
-        esmModelSupport.addContent(m);
+        esmModel.addContent(m);
         runEpsilon(ImmutableList.of("ElementNameNotEmpty|NamespaceElement name must contain "
         							    + "at least one character. Zero length name found in M"),
         		   Collections.emptyList());
@@ -115,7 +94,7 @@ public class EsmValidationTest {
 
     @Test
     public void testNamespaceElementNameContainsValidCharacters () throws Exception {
-        log.info("Testing constraint: ElementNameContainsValidCharacters");
+        logger.info("Testing constraint: ElementNameContainsValidCharacters");
         StringType stringType = newStringTypeBuilder()
         		.withName("string$string")
         		.withMaxLength(255)
@@ -124,7 +103,7 @@ public class EsmValidationTest {
         		.withName("M")
                 .withElements(ImmutableList.of(stringType))
                 .build();
-        esmModelSupport.addContent(m);
+        esmModel.addContent(m);
         runEpsilon(ImmutableList.of("ElementNameContainsValidCharacters|NamespaceElement's name can only contain "
         							    + "English letters (A-Z, a-z), digits (0-9) and underscore characters (_): string$string"), 
         		   Collections.emptyList());
@@ -132,7 +111,7 @@ public class EsmValidationTest {
     
     @Test
     public void testElementNameCannotContainSubsequentUnderscores () throws Exception {
-        log.info("Testing constraint: ElementNameCannotContainSubsequentUnderscores");
+        logger.info("Testing constraint: ElementNameCannotContainSubsequentUnderscores");
         StringType stringType = newStringTypeBuilder()
         		.withName("__string")
         		.withMaxLength(255)
@@ -141,7 +120,7 @@ public class EsmValidationTest {
         		.withName("M")
                 .withElements(ImmutableList.of(stringType))
                 .build();
-        esmModelSupport.addContent(m);
+        esmModel.addContent(m);
         runEpsilon(ImmutableList.of("ElementNameCannotContainSubsequentUnderscores|NamespaceElement's name cannot contain "
         							    + "two subsequent underscore characters: __string"),
         		   Collections.emptyList());
@@ -149,7 +128,7 @@ public class EsmValidationTest {
 
     @Test
     public void testNamespaceElementNameFirstCharacterCannotBeDigit () throws Exception {
-        log.info("Testing constraint: ElementNameFirstCharacterCannotBeDigit");
+        logger.info("Testing constraint: ElementNameFirstCharacterCannotBeDigit");
         StringType stringType = newStringTypeBuilder()
         		.withName("0string")
         		.withMaxLength(255)
@@ -158,7 +137,7 @@ public class EsmValidationTest {
         		.withName("M")
                 .withElements(ImmutableList.of(stringType))
                 .build();
-        esmModelSupport.addContent(m);
+        esmModel.addContent(m);
         runEpsilon(ImmutableList.of("ElementNameFirstCharacterCannotBeDigit|NamespaceElement's name must start "
         							    + "with an English letter or an underscore: 0string"),
         		   Collections.emptyList());
@@ -166,7 +145,7 @@ public class EsmValidationTest {
 
     @Test
     public void testNamespaceElementNameLastCharacterCannotBeUnderscore () throws Exception {
-        log.info("Testing constraint: ElementNameLastCharacterCannotBeUnderscore");
+        logger.info("Testing constraint: ElementNameLastCharacterCannotBeUnderscore");
         StringType stringType = newStringTypeBuilder()
         		.withName("string_")
         		.withMaxLength(255)
@@ -175,7 +154,7 @@ public class EsmValidationTest {
         		.withName("M")
                 .withElements(ImmutableList.of(stringType))
                 .build();
-        esmModelSupport.addContent(m);
+        esmModel.addContent(m);
         runEpsilon(ImmutableList.of("ElementNameLastCharacterCannotBeUnderscore|NamespaceElement's name must end "
         								+ "with an English letter or a digit: string_"),
         		   Collections.emptyList());
@@ -187,15 +166,15 @@ public class EsmValidationTest {
     //-----------------------//
     @Test
     public void testNamedElementHasContainer() throws Exception {
-        log.info("Testing constraint: NamedElementHasContainer");
+        logger.info("Testing constraint: NamedElementHasContainer");
         Package p = PackageBuilder.create().withName("p").build();
-        esmModelSupport.addContent(p);
+        esmModel.addContent(p);
         runEpsilon(ImmutableList.of("NamedElementHasContainer|Named element p has no container"), Collections.emptyList());
     }
     
     @Test
     public void testNamedElementIsUniqueInItsContainer() throws Exception {
-        log.info("Testing constraint: NamedElementIsUniqueInItsContainer");
+        logger.info("Testing constraint: NamedElementIsUniqueInItsContainer");
         
         Model m = ModelBuilder.create().withName("M")
         		.withElements(ImmutableList.of(PackageBuilder.create().withName("p").build(),
@@ -208,7 +187,7 @@ public class EsmValidationTest {
         									   StringTypeBuilder.create().withName("PS").withMaxLength(255).build()))
         		.build();
 
-        esmModelSupport.addContent(m);
+        esmModel.addContent(m);
         runEpsilon(ImmutableList.of("NamedElementIsUniqueInItsContainer|Named element P is not unique in its container",
         							"NamedElementIsUniqueInItsContainer|Named element p is not unique in its container",
         							"NamedElementIsUniqueInItsContainer|Named element S is not unique in its container",
@@ -237,8 +216,8 @@ public class EsmValidationTest {
                 .withElements(ImmutableList.of(a, b, c, d, e, f, g, h))
                 .build();
 
-        esmModelSupport.addContent(model);
-        esmUtils.processAllMixins();
+        esmModel.addContent(model);
+        //esmUtils.processAllMixins();
 
         runEpsilon(Arrays.asList("NoCircularDependencyFoundInMixin|Circular dependency found in mixin: A",
                 "NoCircularDependencyFoundInMixin|Circular dependency found in mixin: B",
@@ -263,8 +242,8 @@ public class EsmValidationTest {
                 .withElements(ImmutableList.of(a, b, c, d, e, f, g, h))
                 .build();
 
-        esmModelSupport.addContent(model);
-        esmUtils.processAllEntities();
+        esmModel.addContent(model);
+        //esmUtils.processAllEntities();
 
         runEpsilon(Arrays.asList("NoCircularDependencyFoundInEntityType|Circular dependency found in entity type: A",
                 "NoCircularDependencyFoundInEntityType|Circular dependency found in entity type: B",
@@ -303,8 +282,8 @@ public class EsmValidationTest {
                 .withElements(ImmutableList.of(stringType, base, extending))
                 .build();
 
-        esmModelSupport.addContent(model);
-        esmUtils.processAllEntities();
+        esmModel.addContent(model);
+        //esmUtils.processAllEntities();
 
         runEpsilon(Arrays.asList("NoOverridingAttributeInEntityType|Overriding attribute is not allowed: Ext.a",
                 "NoOverridingAttributeInEntityType|Overriding attribute is not allowed: Ext.foo"), null);
@@ -344,8 +323,8 @@ public class EsmValidationTest {
                 .withElements(ImmutableList.of(stringType, foo, base, extending))
                 .build();
 
-        esmModelSupport.addContent(model);
-        esmUtils.processAllEntities();
+        esmModel.addContent(model);
+        //esmUtils.processAllEntities();
 
         runEpsilon(Arrays.asList("NoOverridingRelationInEntityType|Overriding relation is not allowed: Ext.a",
                 "NoOverridingRelationInEntityType|Overriding relation is not allowed: Ext.foo"), null);
@@ -419,9 +398,9 @@ public class EsmValidationTest {
                         extTransfer9, extTransfer10, extTransfer11, extTransfer12))
                 .build();
 
-        esmModelSupport.addContent(model);
-        esmUtils.processAllEntities();
-        esmUtils.processAllMixins();
+        esmModel.addContent(model);
+        //esmUtils.processAllEntities();
+        //esmUtils.processAllMixins();
 
         runEpsilon(Arrays.asList("MappedEntityTypeIsValid|Invalid mapped entity type of ExtTransfer8",
                 "NoMappedEntityTypeIsDefinedInIncludes|No mapped entity type is allowed in ExtTransfer3",
