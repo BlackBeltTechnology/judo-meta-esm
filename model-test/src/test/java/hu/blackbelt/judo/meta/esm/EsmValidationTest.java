@@ -95,7 +95,7 @@ public class EsmValidationTest {
     // namespaceElement.evl test //
     //---------------------------//
     @Test
-    void testNamespaceElementNameNotEmpty () throws Exception {
+    public void testNamespaceElementNameNotEmpty () throws Exception {
         log.info("Testing constraint: ElementNameNotEmpty");
         StringType stringType = newStringTypeBuilder()
         		.withName("")
@@ -113,7 +113,7 @@ public class EsmValidationTest {
     }
 
     @Test
-    void testNamespaceElementNameContainsValidCharacters () throws Exception {
+    public void testNamespaceElementNameContainsValidCharacters () throws Exception {
         log.info("Testing constraint: ElementNameContainsValidCharacters");
         StringType stringType = newStringTypeBuilder()
         		.withName("string$string")
@@ -130,7 +130,7 @@ public class EsmValidationTest {
     }
     
     @Test
-    void testElementNameCannotContainSubsequentUnderscores () throws Exception {
+    public void testElementNameCannotContainSubsequentUnderscores () throws Exception {
         log.info("Testing constraint: ElementNameCannotContainSubsequentUnderscores");
         StringType stringType = newStringTypeBuilder()
         		.withName("__string")
@@ -147,7 +147,7 @@ public class EsmValidationTest {
     }
 
     @Test
-    void testNamespaceElementNameFirstCharacterCannotBeDigit () throws Exception {
+    public void testNamespaceElementNameFirstCharacterCannotBeDigit () throws Exception {
         log.info("Testing constraint: ElementNameFirstCharacterCannotBeDigit");
         StringType stringType = newStringTypeBuilder()
         		.withName("0string")
@@ -164,7 +164,7 @@ public class EsmValidationTest {
     }
 
     @Test
-    void testNamespaceElementNameLastCharacterCannotBeUnderscore () throws Exception {
+    public void testNamespaceElementNameLastCharacterCannotBeUnderscore () throws Exception {
         log.info("Testing constraint: ElementNameLastCharacterCannotBeUnderscore");
         StringType stringType = newStringTypeBuilder()
         		.withName("string_")
@@ -185,19 +185,15 @@ public class EsmValidationTest {
     // namedElement.evl test //
     //-----------------------//
     @Test
-    void testNamedElementHasContainer() throws Exception {
+    public void testNamedElementHasContainer() throws Exception {
         log.info("Testing constraint: NamedElementHasContainer");
-        
-        Model m = ModelBuilder.create().withName("M").build();
         Package p = PackageBuilder.create().withName("p").build();
-        
-        esmModelSupport.addContent(m);
         esmModelSupport.addContent(p);
         runEpsilon(ImmutableList.of("NamedElementHasContainer|Named element p has no container"), Collections.emptyList());
     }
     
     @Test
-    void testNamedElementIsUniqueInItsContainer() throws Exception {
+    public void testNamedElementIsUniqueInItsContainer() throws Exception {
         log.info("Testing constraint: NamedElementIsUniqueInItsContainer");
         
         Model m = ModelBuilder.create().withName("M")
