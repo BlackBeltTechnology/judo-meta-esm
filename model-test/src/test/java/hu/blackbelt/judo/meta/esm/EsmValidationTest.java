@@ -8,7 +8,6 @@ import static hu.blackbelt.judo.meta.esm.data.util.builder.DataBuilders.newAttri
 import static hu.blackbelt.judo.meta.esm.data.util.builder.DataBuilders.newEntityTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.data.util.builder.DataBuilders.newOneWayEndpointBuilder;
 import static hu.blackbelt.judo.meta.esm.facade.util.builder.FacadeBuilders.newTransferObjectTypeBuilder;
-import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
 import static hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport.esmModelResourceSupportBuilder;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
 import static org.eclipse.emf.common.util.URI.createURI;
@@ -31,17 +30,26 @@ import hu.blackbelt.epsilon.runtime.execution.api.Log;
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
 import hu.blackbelt.judo.meta.esm.accesspoint.AccessPoint;
 import hu.blackbelt.judo.meta.esm.data.EntityType;
+import hu.blackbelt.judo.meta.esm.data.NavigationProperty;
+import hu.blackbelt.judo.meta.esm.data.OneWayEndpoint;
 import hu.blackbelt.judo.meta.esm.data.StaticData;
 import hu.blackbelt.judo.meta.esm.data.StaticNavigation;
+import hu.blackbelt.judo.meta.esm.data.util.builder.EntityTypeBuilder;
+import hu.blackbelt.judo.meta.esm.data.util.builder.NavigationPropertyBuilder;
+import hu.blackbelt.judo.meta.esm.data.util.builder.OneWayEndpointBuilder;
 import hu.blackbelt.judo.meta.esm.data.util.builder.StaticDataBuilder;
 import hu.blackbelt.judo.meta.esm.data.util.builder.StaticNavigationBuilder;
 import hu.blackbelt.judo.meta.esm.expression.util.builder.DataExpressionTypeBuilder;
 import hu.blackbelt.judo.meta.esm.expression.util.builder.ReferenceExpressionTypeBuilder;
 import hu.blackbelt.judo.meta.esm.facade.TransferObjectType;
+import hu.blackbelt.judo.meta.esm.facade.TransferRelation;
 import hu.blackbelt.judo.meta.esm.facade.UnboundOperation;
+import hu.blackbelt.judo.meta.esm.facade.util.builder.TransferObjectTypeBuilder;
+import hu.blackbelt.judo.meta.esm.facade.util.builder.TransferRelationBuilder;
 import hu.blackbelt.judo.meta.esm.facade.util.builder.UnboundOperationBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
+import hu.blackbelt.judo.meta.esm.namespace.util.builder.ModelBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.util.builder.PackageBuilder;
 import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
@@ -102,8 +110,6 @@ public class EsmValidationTest {
     }
     
 
-    
-
     //---------------------------//
     // namespaceElement.evl test //
     //---------------------------//
@@ -115,16 +121,17 @@ public class EsmValidationTest {
         		.withName("")
         		.withMaxLength(255)
         		.build();
-        Model m = newModelBuilder()
+        Model m = ModelBuilder.create()
         		.withName("M")
                 .withElements(ImmutableList.of(stringType))
                 .build();
         
         esmModelSupport.addContent(m);
-        runEpsilon(ImmutableList.of("ElementNameNotEmpty|NamespaceElement name must contain at least one character. Zero length name found in M"), Collections.emptyList());
+        runEpsilon(ImmutableList.of("ElementNameNotEmpty|NamespaceElement name must contain "
+        							    + "at least one character. Zero length name found in M"),
+        		   Collections.emptyList());
     }
 
-   
     @Test
     void testNamespaceElementNameContainsValidCharacters () throws Exception {
         log.info("Testing constraint: ElementNameContainsValidCharacters");
@@ -132,12 +139,14 @@ public class EsmValidationTest {
         		.withName("string$string")
         		.withMaxLength(255)
         		.build();
-        Model m = newModelBuilder()
+        Model m = ModelBuilder.create()
         		.withName("M")
                 .withElements(ImmutableList.of(stringType))
                 .build();
         esmModelSupport.addContent(m);
-        runEpsilon(ImmutableList.of("ElementNameContainsValidCharacters|NamespaceElement's name can only contain English letters (A-Z, a-z), digits (0-9) and underscore characters (_): string$string"), Collections.emptyList());
+        runEpsilon(ImmutableList.of("ElementNameContainsValidCharacters|NamespaceElement's name can only contain "
+        							    + "English letters (A-Z, a-z), digits (0-9) and underscore characters (_): string$string"), 
+        		   Collections.emptyList());
     }
     
     @Test
@@ -147,12 +156,14 @@ public class EsmValidationTest {
         		.withName("__string")
         		.withMaxLength(255)
         		.build();
-        Model m = newModelBuilder()
+        Model m = ModelBuilder.create()
         		.withName("M")
                 .withElements(ImmutableList.of(stringType))
                 .build();
         esmModelSupport.addContent(m);
-        runEpsilon(ImmutableList.of("ElementNameCannotContainSubsequentUnderscores|NamespaceElement's name cannot contain two subsequent underscore characters: __string"), Collections.emptyList());
+        runEpsilon(ImmutableList.of("ElementNameCannotContainSubsequentUnderscores|NamespaceElement's name cannot contain "
+        							    + "two subsequent underscore characters: __string"),
+        		   Collections.emptyList());
     }
 
     @Test
@@ -162,12 +173,14 @@ public class EsmValidationTest {
         		.withName("0string")
         		.withMaxLength(255)
         		.build();
-        Model m = newModelBuilder()
+        Model m = ModelBuilder.create()
         		.withName("M")
                 .withElements(ImmutableList.of(stringType))
                 .build();
         esmModelSupport.addContent(m);
-        runEpsilon(ImmutableList.of("ElementNameFirstCharacterCannotBeDigit|NamespaceElement's name must start with an English letter or an underscore: 0string"), Collections.emptyList());
+        runEpsilon(ImmutableList.of("ElementNameFirstCharacterCannotBeDigit|NamespaceElement's name must start "
+        							    + "with an English letter or an underscore: 0string"),
+        		   Collections.emptyList());
     }
 
     @Test
@@ -177,25 +190,30 @@ public class EsmValidationTest {
         		.withName("string_")
         		.withMaxLength(255)
         		.build();
-        Model m = newModelBuilder()
+        Model m = ModelBuilder.create()
         		.withName("M")
                 .withElements(ImmutableList.of(stringType))
                 .build();
         esmModelSupport.addContent(m);
-        runEpsilon(ImmutableList.of("ElementNameLastCharacterCannotBeUnderscore|NamespaceElement's name must end with an English letter or a digit: string_"), Collections.emptyList());
+        runEpsilon(ImmutableList.of("ElementNameLastCharacterCannotBeUnderscore|NamespaceElement's name must end "
+        								+ "with an English letter or a digit: string_"),
+        		   Collections.emptyList());
     }
     
     @Test
-    // Q&A: no CardinalityBuilder
     void testStaticNavigationNamesAreUnique() throws Exception {
         log.info("Testing critique: StaticNavigationNamesAreUnique");
 
         StaticNavigation staticNavigation1 = StaticNavigationBuilder.create().withName("staticNavigation")
         		.withTarget(newEntityTypeBuilder().withName("entity"))
+        		.withLower(0)
+        		.withUpper(-1)
         		.withGetterExpression(ReferenceExpressionTypeBuilder.create().withExpression("entity").build())
         		.build();
         StaticNavigation staticNavigation2 = StaticNavigationBuilder.create().withName("staticnavigation")
         		.withTarget(newEntityTypeBuilder().withName("entity"))
+        		.withLower(0)
+        		.withUpper(-1)
         		.withGetterExpression(ReferenceExpressionTypeBuilder.create().withExpression("entity").build())
         		.build();
 
@@ -203,27 +221,27 @@ public class EsmValidationTest {
         Package p2 = PackageBuilder.create().withName("pkg2").withElements(staticNavigation2).build();
         
         // withPackages -> withElements
-        Model m = newModelBuilder()
+        Model m = ModelBuilder.create()
         		.withName("M")
                 .withElements(ImmutableList.of(p1,p2))
                 .build();
         esmModelSupport.addContent(m);
         runEpsilon(Collections.emptyList(),
-                ImmutableList.of(
-                        "StaticNavigationNamesAreUnique|Static navigation name is not unique: staticNavigation",
-                        "StaticNavigationNamesAreUnique|Static navigation name is not unique: staticnavigation"
-                ));
+                   ImmutableList.of("StaticNavigationNamesAreUnique|Static navigation name is not unique: staticNavigation",
+                        		    "StaticNavigationNamesAreUnique|Static navigation name is not unique: staticnavigation"));
     }
     
     @Test
     void testStaticDataNamesAreUnique() throws Exception {
         log.info("Testing critique: StaticDataNamesAreUnique");
 
-        StaticData staticData1 = StaticDataBuilder.create().withName("staticData")
+        StaticData staticData1 = StaticDataBuilder.create()
+        		.withName("staticData")
         		.withDataType(CustomTypeBuilder.create().withName("custom").build())
         		.withGetterExpression(DataExpressionTypeBuilder.create().withExpression("5").build())
         		.build();
-        StaticData staticData2 = StaticDataBuilder.create().withName("StaticData")
+        StaticData staticData2 = StaticDataBuilder.create()
+        		.withName("StaticData")
         		.withDataType(CustomTypeBuilder.create().withName("custom").build())
         		.withGetterExpression(DataExpressionTypeBuilder.create().withExpression("5").build())
         		.build();
@@ -232,41 +250,43 @@ public class EsmValidationTest {
         Package p2 = PackageBuilder.create().withName("pkg2").withElements(staticData2).build();
         
         // withPackages -> withElements        
-        Model m = newModelBuilder()
+        Model m = ModelBuilder.create()
         		.withName("M")
                 .withElements(ImmutableList.of(p1,p2))
                 .build();
 
         esmModelSupport.addContent(m);
         runEpsilon(Collections.emptyList(),
-                ImmutableList.of(
-                        "StaticDataNamesAreUnique|Static data name is not unique: staticData",
-                        "StaticDataNamesAreUnique|Static data name is not unique: StaticData"
-                ));
+                   ImmutableList.of("StaticDataNamesAreUnique|Static data name is not unique: staticData",
+                		   			"StaticDataNamesAreUnique|Static data name is not unique: StaticData"));
     }
     
     @Test
     void testUnboundOperationNamesAreUnique() throws Exception {
         log.info("Testing critique: UnboundOperationNamesAreUnique");
 
-        UnboundOperation unboundOp1 = UnboundOperationBuilder.create().withName("unboundoperation").build();
-        UnboundOperation unboundOp2 = UnboundOperationBuilder.create().withName("UNBOUNDOPERATION").build();
+        UnboundOperation unboundOp1 = UnboundOperationBuilder.create()
+        		.withName("unboundoperation")
+        		.withBody("body")
+        		.build();
+        UnboundOperation unboundOp2 = UnboundOperationBuilder.create()
+        		.withName("UNBOUNDOPERATION")
+        		.withBody("body")
+        		.build();
         
         Package p1 = PackageBuilder.create().withName("pkg1").withElements(unboundOp1).build();
         Package p2 = PackageBuilder.create().withName("pkg2").withElements(unboundOp2).build();
         
         // withPackages -> withElements
-        Model m = newModelBuilder()
+        Model m = ModelBuilder.create()
         		.withName("M")
                 .withElements(ImmutableList.of(p1,p2))
                 .build();
 
         esmModelSupport.addContent(m);
         runEpsilon(Collections.emptyList(),
-                ImmutableList.of(
-                        "UnboundOperationNamesAreUnique|Unbound operation name is not unique: unboundoperation",
-                        "UnboundOperationNamesAreUnique|Unbound operation name is not unique: UNBOUNDOPERATION"
-                ));
+                   ImmutableList.of("UnboundOperationNamesAreUnique|Unbound operation name is not unique: unboundoperation",
+                		   			"UnboundOperationNamesAreUnique|Unbound operation name is not unique: UNBOUNDOPERATION"));
     }
     
     @Test
@@ -280,121 +300,145 @@ public class EsmValidationTest {
         Package p2 = PackageBuilder.create().withName("pkg2").withElements(accessPoint2).build();
         
         // withPackages -> withElements
-        Model m = newModelBuilder()
+        Model m = ModelBuilder.create()
         		.withName("M")
                 .withElements(ImmutableList.of(p1,p2))
                 .build();
 
         esmModelSupport.addContent(m);
         runEpsilon(Collections.emptyList(),
-                ImmutableList.of(
-                        "AccessPointNamesAreUnique|Access point name is not unique: accessPoint",
-                        "AccessPointNamesAreUnique|Access point name is not unique: AccessPoint"
-                ));
+                   ImmutableList.of("AccessPointNamesAreUnique|Access point name is not unique: accessPoint",
+                		   			"AccessPointNamesAreUnique|Access point name is not unique: AccessPoint"));
     }
     
     //-----------------------//
     // namedElement.evl test //
     //-----------------------//
-    /*
-    TODO:
     @Test
     void testNamedElementHasContainer() throws Exception {
         log.info("Testing constraint: NamedElementHasContainer");
         
-        Model m = newModelBuilder().withName("M").build();
-        Package p = newPackageBuilder().withName("p").build();
-
-        esmModel.addContent(m);
-        esmModel.addContent(p);
+        Model m = ModelBuilder.create().withName("M").build();
+        Package p = PackageBuilder.create().withName("p").build();
+        
+        esmModelSupport.addContent(m);
+        esmModelSupport.addContent(p);
         runEpsilon(ImmutableList.of("NamedElementHasContainer|Named element p has no container"), Collections.emptyList());
     }
     
-    TODO:
     @Test
     void testNamedElementIsUniqueInItsContainer() throws Exception {
         log.info("Testing constraint: NamedElementIsUniqueInItsContainer");
         
-        Model m = newModelBuilder().withName("M")
-        		.withPackages(ImmutableList.of(
-        				newPackageBuilder().withName("p").build(),
-        				newPackageBuilder().withName("P").build()))
+        // withPackages -> withElements
+        Model m = ModelBuilder.create().withName("M")
+        		.withElements(ImmutableList.of(PackageBuilder.create().withName("p").build(),
+        									   PackageBuilder.create().withName("P").build()))
         		.build();
 
-        esmModel.addContent(m);
+        esmModelSupport.addContent(m);
         runEpsilon(ImmutableList.of("NamedElementIsUniqueInItsContainer|Named element P is not unique in its container",
-        		"NamedElementIsUniqueInItsContainer|Named element p is not unique in its container"), Collections.emptyList());
+        							"NamedElementIsUniqueInItsContainer|Named element p is not unique in its container"),
+        		   Collections.emptyList());
     }
-    
-    TODO:
-    @Test
+
+    //@Test TODO: withBinding
     void testUnmappedTransferObjectTypeHasNoRelationBinding() throws Exception {
         log.info("Testing constraint: UnmappedTransferObjectTypeHasNoRelationBinding");
         
-        StaticNavigation n = newStaticNavigationBuilder().withName("N").withCardinality(newCardinalityBuilder().build()).build();
-        TransferObjectRelation r = newTransferObjectRelationBuilder().withName("R").withBinding(n).withCardinality(newCardinalityBuilder().build()).build();
-        
-        UnmappedTransferObjectType t = newUnmappedTransferObjectTypeBuilder().withName("T").withRelations(r).build();
+        StaticNavigation n = StaticNavigationBuilder.create()
+        		.withName("N")
+        		.withLower(0)
+        		.withUpper(-1)
+        		.build();
+        TransferRelation r = TransferRelationBuilder.create()
+        		.withName("R")
+        		.withLower(0)
+        		.withUpper(-1)
+        		//.withBinding(n)
+        		.build();
+        TransferObjectType t = newTransferObjectTypeBuilder()
+        		.withName("T")
+        		.withRelations(r)
+        		.build();
 
-        Model m = newModelBuilder().withName("M").withElements(t).build();
+        Model m = ModelBuilder.create()
+        		.withName("M")
+        		.withElements(t)
+        		.build();
+        esmModelSupport.addContent(m);
         
-        esmModel.addContent(m);
-        
-        runEpsilon(ImmutableList.of(
-        		"UnmappedTransferObjectTypeHasNoRelationBinding|Transfer object relation R of unmapped transfer object T must not have binding."),
-        		Collections.emptyList());
+        runEpsilon(ImmutableList.of("UnmappedTransferObjectTypeHasNoRelationBinding|Transfer relation R of "
+        								+ "unmapped transfer object T must not have binding."),
+        		   Collections.emptyList());
     }
     
-    TODO:
-    @Test
+    //@Test TODO: withBinding, withCardinality, withNavigationProperties
     void testTargetMatchesBindingTarget() throws Exception {
         log.info("Testing constraint: TargetMatchesBindingTarget");
-        
-        AssociationEnd e0 = newAssociationEndBuilder().withName("e1").withCardinality(newCardinalityBuilder().build()).build();
-        AssociationEnd e1 = newAssociationEndBuilder().withName("e2").withCardinality(newCardinalityBuilder().build()).build();
-        AssociationEnd e2 = newAssociationEndBuilder().withName("e3").withCardinality(newCardinalityBuilder().build()).build();
-        
-        NavigationProperty n0 = newNavigationPropertyBuilder().withName("n0").withCardinality(newCardinalityBuilder().build()).withGetterExpression(
-                newReferenceExpressionTypeBuilder().withExpression("self.e0").build()
-        )
-        .build();
-        NavigationProperty n1 = newNavigationPropertyBuilder().withName("n1").withCardinality(newCardinalityBuilder().build()).withGetterExpression(
-                newReferenceExpressionTypeBuilder().withExpression("self.e1").build()
-        )
-        .build();
-        NavigationProperty n2 = newNavigationPropertyBuilder().withName("n2").withCardinality(newCardinalityBuilder().build()).withGetterExpression(
-                newReferenceExpressionTypeBuilder().withExpression("self.e2").build()
-        )
-        .build();
-        
-        StaticNavigation staticNav1 = newStaticNavigationBuilder().withName("staticNav1")
-        		.withCardinality(newCardinalityBuilder().build())
-        		.withGetterExpression(
-                        newReferenceExpressionTypeBuilder().withExpression("targetChild").build()
-        		)
+
+        OneWayEndpoint e0 = OneWayEndpointBuilder.create()
+        		.withName("e1")
+        		//.withCardinality(newCardinalityBuilder().build())
         		.build();
-        StaticNavigation staticNav2 = newStaticNavigationBuilder().withName("staticNav2")
-        		.withCardinality(newCardinalityBuilder().build())
-        		.withGetterExpression(
-                        newReferenceExpressionTypeBuilder().withExpression("friend").build()
-        		)
+        OneWayEndpoint e1 = OneWayEndpointBuilder.create()
+        		.withName("e2")
+        		//.withCardinality(newCardinalityBuilder().build())
+        		.build();
+        OneWayEndpoint e2 = OneWayEndpointBuilder.create()
+        		.withName("e3")
+        		//.withCardinality(newCardinalityBuilder().build())
         		.build();
         
-        EntityType parent = newEntityTypeBuilder().withName("parent")
+        NavigationProperty n0 = NavigationPropertyBuilder.create()
+        		.withName("n0")
+        		//.withCardinality(newCardinalityBuilder().build())
+        		.withGetterExpression(ReferenceExpressionTypeBuilder.create().withExpression("self.e0").build())
+        		.build();
+        NavigationProperty n1 = NavigationPropertyBuilder.create()
+        		.withName("n1")
+        		//.withCardinality(newCardinalityBuilder().build())
+        		.withGetterExpression(ReferenceExpressionTypeBuilder.create().withExpression("self.e1").build())
+        		.build();
+        NavigationProperty n2 = NavigationPropertyBuilder.create()
+        		.withName("n2")
+        		//.withCardinality(newCardinalityBuilder().build())
+        		.withGetterExpression(ReferenceExpressionTypeBuilder.create().withExpression("self.e2").build())
+        		.build();
+        
+        StaticNavigation staticNav1 = StaticNavigationBuilder.create()
+        		.withName("staticNav1")
+        		//.withCardinality(newCardinalityBuilder().build())
+        		.withGetterExpression(ReferenceExpressionTypeBuilder.create().withExpression("targetChild").build())
+        		.build();
+        StaticNavigation staticNav2 = StaticNavigationBuilder.create()
+        		.withName("staticNav2")
+        		//.withCardinality(newCardinalityBuilder().build())
+        		.withGetterExpression(ReferenceExpressionTypeBuilder.create().withExpression("friend").build())
+        		.build();
+        
+        EntityType parent = EntityTypeBuilder.create()
+        		.withName("parent")
 				.withRelations(e0)
-				.withNavigationProperties(n0)
+				//.withNavigationProperties(n0)
 				.build();
-        EntityType child = newEntityTypeBuilder().withName("child")
+        EntityType child = EntityTypeBuilder.create()
+        		.withName("child")
 				.withSuperEntityTypes(parent)
 				.withRelations(ImmutableList.of(e1,e2))
-				.withNavigationProperties(ImmutableList.of(n1,n2))
+				//.withNavigationProperties(ImmutableList.of(n1,n2))
 				.build();
         
-        EntityType targetParent = newEntityTypeBuilder().withName("targetParent").build();
-        EntityType targetChild = newEntityTypeBuilder().withName("targetChild")
-        		.withSuperEntityTypes(targetParent).build();
-        
-        EntityType friend = newEntityTypeBuilder().withName("friend").build();
+        EntityType targetParent = EntityTypeBuilder.create()
+        		.withName("targetParent")
+        		.build();
+        EntityType targetChild = EntityTypeBuilder.create()
+        		.withName("targetChild")
+        		.withSuperEntityTypes(targetParent)
+        		.build();
+        EntityType friend = EntityTypeBuilder.create()
+        		.withName("friend")
+        		.build();
         
         e0.setTarget(targetParent);
         e1.setTarget(targetChild);
@@ -405,159 +449,199 @@ public class EsmValidationTest {
         staticNav1.setTarget(targetChild);
         staticNav2.setTarget(friend);
         
-        MappedTransferObjectType targetTransferObject = newMappedTransferObjectTypeBuilder().withName("TargetTransferObject")
+        TransferObjectType targetTransferObject = newTransferObjectTypeBuilder() 
+        		.withName("TargetTransferObject")
         		.withEntityType(targetChild).build();
         
-        TransferObjectRelation transferRelation0 = newTransferObjectRelationBuilder().withName("TransferRelation0")
-        		.withBinding(e0).withTarget(targetTransferObject).withCardinality(newCardinalityBuilder().build()).build();
-        TransferObjectRelation transferRelation1 = newTransferObjectRelationBuilder().withName("TransferRelation1")
-        		.withBinding(e1).withTarget(targetTransferObject).withCardinality(newCardinalityBuilder().build()).build();
-        TransferObjectRelation transferRelation2 = newTransferObjectRelationBuilder().withName("TransferRelation2")
-        		.withBinding(e2).withTarget(targetTransferObject).withCardinality(newCardinalityBuilder().build()).build();
-        TransferObjectRelation transferRelation3 = newTransferObjectRelationBuilder().withName("TransferRelation3")
-        		.withBinding(n0).withTarget(targetTransferObject).withCardinality(newCardinalityBuilder().build()).build();
-        TransferObjectRelation transferRelation4 = newTransferObjectRelationBuilder().withName("TransferRelation4")
-        		.withBinding(n1).withTarget(targetTransferObject).withCardinality(newCardinalityBuilder().build()).build();
-        TransferObjectRelation transferRelation5 = newTransferObjectRelationBuilder().withName("TransferRelation5")
-        		.withBinding(n2).withTarget(targetTransferObject).withCardinality(newCardinalityBuilder().build()).build();
-        TransferObjectRelation transferRelation6 = newTransferObjectRelationBuilder().withName("TransferRelation6")
-        		.withBinding(staticNav1).withTarget(targetTransferObject).withCardinality(newCardinalityBuilder().build()).build();
-        TransferObjectRelation transferRelation7 = newTransferObjectRelationBuilder().withName("TransferRelation7")
-        		.withBinding(staticNav2).withTarget(targetTransferObject).withCardinality(newCardinalityBuilder().build()).build();
+        TransferRelation transferRelation0 = TransferRelationBuilder.create()
+        		.withName("TransferRelation0")
+        		//.withBinding(e0)
+        		.withTarget(targetTransferObject)
+        		//.withCardinality(newCardinalityBuilder().build())
+        		.build();
+        
+        TransferRelation transferRelation1 = TransferRelationBuilder.create()
+        		.withName("TransferRelation1")
+        		//.withBinding(e1)
+        		.withTarget(targetTransferObject)
+        		//.withCardinality(newCardinalityBuilder().build())
+        		.build();
+        TransferRelation transferRelation2 = TransferRelationBuilder.create()
+        		.withName("TransferRelation2")
+        		//.withBinding(e2)
+        		.withTarget(targetTransferObject)
+        		//.withCardinality(newCardinalityBuilder().build())
+        		.build();
+        TransferRelation transferRelation3 = TransferRelationBuilder.create()
+        		.withName("TransferRelation3")
+        		//.withBinding(n0)
+        		.withTarget(targetTransferObject)
+        		//.withCardinality(newCardinalityBuilder().build())
+        		.build();
+        TransferRelation transferRelation4 = TransferRelationBuilder.create()
+        		.withName("TransferRelation4")
+        		//.withBinding(n1)
+        		.withTarget(targetTransferObject)
+        		//.withCardinality(newCardinalityBuilder().build())
+        		.build();
+        TransferRelation transferRelation5 = TransferRelationBuilder.create()
+        		.withName("TransferRelation5")
+        		//.withBinding(n2)
+        		.withTarget(targetTransferObject)
+        		//.withCardinality(newCardinalityBuilder().build())
+        		.build();
+        TransferRelation transferRelation6 = TransferRelationBuilder.create()
+        		.withName("TransferRelation6")
+        		//.withBinding(staticNav1)
+        		.withTarget(targetTransferObject)
+        		//.withCardinality(newCardinalityBuilder().build())
+        		.build();
+        TransferRelation transferRelation7 = TransferRelationBuilder.create()
+        		.withName("TransferRelation7")
+        		//.withBinding(staticNav2)
+        		.withTarget(targetTransferObject)
+        		//.withCardinality(newCardinalityBuilder().build())
+        		.build();
 
-        MappedTransferObjectType transferObject = newMappedTransferObjectTypeBuilder()
-							.withName("TransferObject").withRelations(ImmutableList.of(
-									transferRelation0,
-									transferRelation1,
-									transferRelation2,
-									transferRelation3,
-									transferRelation4,
-									transferRelation5,
-									transferRelation6,
-									transferRelation7
-							))
+        TransferObjectType transferObject = newTransferObjectTypeBuilder()
+							.withName("TransferObject")
+							.withRelations(ImmutableList.of(transferRelation0,
+															transferRelation1,
+															transferRelation2,
+															transferRelation3,
+															transferRelation4,
+															transferRelation5,
+															transferRelation6,
+															transferRelation7))
 							.withEntityType(child)
 							.build();
         
-        Model model = newModelBuilder().withName("M").withElements(ImmutableList.of(
-        			parent,
-        			child,
-        			targetParent,
-        			targetChild,
-        			friend,
-        			transferObject,
-        			targetTransferObject,
-        			staticNav1,
-        			staticNav2
-        		))
+        Model model = ModelBuilder.create()
+        		.withName("M")
+        		.withElements(ImmutableList.of(parent,
+        									   child,
+        									   targetParent,
+        									   targetChild,
+        									   friend,
+        									   transferObject,
+        									   targetTransferObject,
+        									   staticNav1,
+        									   staticNav2))
         		.build();
 
-        esmModel.addContent(model);
+        esmModelSupport.addContent(model);
         
-        runEpsilon(ImmutableList.of(
-        		"TargetMatchesBindingTarget|EntityType of mapped transfer object type TargetTransferObject "
-        		+ "(target of transfer object relation TransferRelation2) must match the target of the binding of transfer object relation TransferRelation2.",
-        		"TargetMatchesBindingTarget|EntityType of mapped transfer object type TargetTransferObject "
-        		+ "(target of transfer object relation TransferRelation5) must match the target of the binding of transfer object relation TransferRelation5.",
-        		"TargetMatchesBindingTarget|EntityType of mapped transfer object type TargetTransferObject "
-        		+ "(target of transfer object relation TransferRelation7) must match the target of the binding of transfer object relation TransferRelation7."),
-        		Collections.emptyList());
+        runEpsilon(ImmutableList.of("TargetMatchesBindingTarget|EntityType of mapped transfer object type TargetTransferObject "
+        							   + "(target of transfer object relation TransferRelation2) must match "
+        							   + "the target of the binding of transfer object relation TransferRelation2.",
+        							"TargetMatchesBindingTarget|EntityType of mapped transfer object type TargetTransferObject "
+        							   + "(target of transfer object relation TransferRelation5) must match "
+        							   + "the target of the binding of transfer object relation TransferRelation5.",
+        							"TargetMatchesBindingTarget|EntityType of mapped transfer object type TargetTransferObject "
+        							   + "(target of transfer object relation TransferRelation7) must match "
+        							   + "the target of the binding of transfer object relation TransferRelation7."),
+        		   Collections.emptyList());
     }
     
-    TODO:
-    @Test
+    //@Test TODO: withBinding, withNavigationProperties
     void testCardinalityMatchesBindingCardinality() throws Exception {
         log.info("Testing constraint: CardinalityMatchesBindingCardinality");
 
-        AssociationEnd end0 = newAssociationEndBuilder().withName("end0")
-                .withCardinality(
-                		newCardinalityBuilder().withLower(0).withUpper(5).build()
-                )
+        OneWayEndpoint end0 = OneWayEndpointBuilder.create()
+        		.withName("end0")
+        		.withLower(0)
+        		.withUpper(5)
                 .build();
-        TransferObjectRelation transferRelation0 = newTransferObjectRelationBuilder().withName("TransferRelation0")
-                .withBinding(end0).withCardinality(
-                		newCardinalityBuilder().withLower(0).withUpper(5).build()
-                )
-                .build();
-        
-        AssociationEnd end1 = newAssociationEndBuilder().withName("end1")
-                .withCardinality(
-                		newCardinalityBuilder().withLower(1).withUpper(1).build()
-                )
-                .build();
-        TransferObjectRelation transferRelation1 = newTransferObjectRelationBuilder().withName("TransferRelation1")
-                .withBinding(end1).withCardinality(
-                		newCardinalityBuilder().withLower(0).withUpper(5).build()
-                )
+        TransferRelation transferRelation0 = TransferRelationBuilder.create()
+        		.withName("TransferRelation0")
+                //.withBinding(end0)
+        		.withLower(0)
+        		.withUpper(5)
                 .build();
         
-        Containment containment = newContainmentBuilder().withName("containment")
-                .withCardinality(
-                		newCardinalityBuilder().withLower(2).withUpper(3).build()
-                )
+        OneWayEndpoint end1 = OneWayEndpointBuilder.create()
+        		.withName("end1")
+        		.withLower(1)
+        		.withUpper(1)
                 .build();
-        TransferObjectRelation transferRelation2 = newTransferObjectRelationBuilder().withName("TransferRelation2")
-                .withBinding(containment).withCardinality(
-                		newCardinalityBuilder().withLower(2).withUpper(3).build()
-                )
-                .build();
-        
-        NavigationProperty navigation = newNavigationPropertyBuilder().withName("navigation")
-                .withCardinality(
-                		newCardinalityBuilder().withLower(2).withUpper(3).build()
-                )
-                .withGetterExpression(
-                		newReferenceExpressionTypeBuilder().withExpression("self.containment").build()
-                )
-                .build();
-        TransferObjectRelation transferRelation3 = newTransferObjectRelationBuilder().withName("TransferRelation3")
-                .withBinding(navigation).withCardinality(
-                		newCardinalityBuilder().withLower(1).withUpper(1).build()
-                		)
+        TransferRelation transferRelation1 = TransferRelationBuilder.create()
+        		.withName("TransferRelation1")
+                //.withBinding(end1)
+        		.withLower(0)
+        		.withUpper(5)
                 .build();
         
-        StaticNavigation staticNav0 = newStaticNavigationBuilder().withName("staticNav0")
-                .withCardinality(newCardinalityBuilder().withLower(2).withUpper(3).build())
-                .withGetterExpression(
-                        newReferenceExpressionTypeBuilder().withExpression("entity").build()
-                )
-                .build();
-        TransferObjectRelation transferRelation4 = newTransferObjectRelationBuilder().withName("TransferRelation4")
-                .withBinding(staticNav0).withCardinality(
-                		newCardinalityBuilder().withLower(2).withUpper(3).build()
-                )
+        // in psm: Containment
+        OneWayEndpoint oneWayEndpoint = OneWayEndpointBuilder.create()
+        		.withName("onewayendpoint")
+        		.withLower(2)
+        		.withUpper(3)
                 .build();
         
-        StaticNavigation staticNav1 = newStaticNavigationBuilder().withName("staticNav1")
-                .withCardinality(newCardinalityBuilder().withLower(1).withUpper(1).build())
-                .withGetterExpression(
-                        newReferenceExpressionTypeBuilder().withExpression("entity").build()
-                )
+        TransferRelation transferRelation2 = TransferRelationBuilder.create()
+        		.withName("TransferRelation2")
+        		.withLower(2)
+        		.withUpper(3)
                 .build();
-        TransferObjectRelation transferRelation5 = newTransferObjectRelationBuilder().withName("TransferRelation5")
-                .withBinding(staticNav1).withCardinality(
-                		newCardinalityBuilder().withLower(3).withUpper(4).build()
-                )
+        
+        NavigationProperty navigation = NavigationPropertyBuilder.create()
+        		.withName("navigation")
+        		.withLower(2)
+        		.withUpper(3)
+                .withGetterExpression(ReferenceExpressionTypeBuilder.create().withExpression("self.containment").build())
+                .build();
+        
+        TransferRelation transferRelation3 = TransferRelationBuilder.create()
+        		.withName("TransferRelation3")
+                //.withBinding(navigation)
+        		.withLower(1)
+        		.withUpper(1)
+                .build();
+        
+        StaticNavigation staticNav0 = StaticNavigationBuilder.create()
+        		.withName("staticNav0")
+        		.withLower(2)
+        		.withUpper(3)
+                .withGetterExpression(ReferenceExpressionTypeBuilder.create().withExpression("entity").build())
+                .build();
+        TransferRelation transferRelation4 = TransferRelationBuilder.create()
+        		.withName("TransferRelation4")
+                //.withBinding(staticNav0)
+        		.withLower(2)
+        		.withUpper(3)
+                .build();
+        
+        StaticNavigation staticNav1 = StaticNavigationBuilder.create()
+        		.withName("staticNav1")
+        		.withLower(1)
+        		.withUpper(1)
+                .withGetterExpression(ReferenceExpressionTypeBuilder.create().withExpression("entity").build())
+                .build();
+        
+        TransferRelation transferRelation5 = TransferRelationBuilder.create()
+        		.withName("TransferRelation5")
+                //.withBinding(staticNav1)
+        		.withLower(3)
+        		.withUpper(4)
                 .build();
 
         EntityType entity = newEntityTypeBuilder().withName("entity")
-                .withRelations(ImmutableList.of(end0,end1,containment))
-                .withNavigationProperties(navigation)
+                .withRelations(ImmutableList.of(end0,end1,oneWayEndpoint))
+                //.withNavigationProperties(navigation)
                 .build();
 
-        MappedTransferObjectType transferObject = newMappedTransferObjectTypeBuilder()
-                            .withName("TransferObject").withRelations(ImmutableList.of(
-                                    transferRelation0,
-                                    transferRelation1,
-                                    transferRelation2,
-                                    transferRelation3,
-                                    transferRelation4,
-                                    transferRelation5
-                            ))
+        TransferObjectType transferObject = TransferObjectTypeBuilder.create()
+                            .withName("TransferObject")
+                            .withRelations(ImmutableList.of(transferRelation0,
+                                    						transferRelation1,
+                                    						transferRelation2,
+                                    						transferRelation3,
+                                    						transferRelation4,
+                                    						transferRelation5))
                             .withEntityType(entity)
                             .build();
 
-        Model model = newModelBuilder().withName("M").withElements(ImmutableList.of(
+        Model model = ModelBuilder.create().withName("M").withElements(ImmutableList.of(
                     entity,
                     transferObject,
                     staticNav0,
@@ -565,17 +649,17 @@ public class EsmValidationTest {
                 ))
         		.build();
 
-        esmModel.addContent(model);
+        esmModelSupport.addContent(model);
         
-        runEpsilon(ImmutableList.of(
-                "CardinalityMatchesBindingCardinality|Transfer object relation TransferRelation1 and its binding must have the same cardinality.",
-                "CardinalityMatchesBindingCardinality|Transfer object relation TransferRelation3 and its binding must have the same cardinality.",
-                "CardinalityMatchesBindingCardinality|Transfer object relation TransferRelation5 and its binding must have the same cardinality."),
-                Collections.emptyList());
+        runEpsilon(ImmutableList.of("CardinalityMatchesBindingCardinality|Transfer object relation TransferRelation1 and its binding must have the same cardinality.",
+                					"CardinalityMatchesBindingCardinality|Transfer object relation TransferRelation3 and its binding must have the same cardinality.",
+                					"CardinalityMatchesBindingCardinality|Transfer object relation TransferRelation5 and its binding must have the same cardinality."),
+                   Collections.emptyList());
     }
     
-    */
-
+    /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     @Test
     public void testCircularDependencyOfMixins() throws Exception {
         final TransferObjectType g = newTransferObjectTypeBuilder().withName("G").build();
@@ -589,7 +673,7 @@ public class EsmValidationTest {
 
         d.getMixins().add(b); // add circular dependency
 
-        final Model model = newModelBuilder()
+        final Model model = ModelBuilder.create()
                 .withName("Model")
                 .withElements(ImmutableList.of(a, b, c, d, e, f, g, h))
                 .build();
@@ -615,7 +699,7 @@ public class EsmValidationTest {
 
         d.getSuperEntityTypes().add(b); // add circular dependency
 
-        final Model model = newModelBuilder()
+        final Model model = ModelBuilder.create()
                 .withName("Model")
                 .withElements(ImmutableList.of(a, b, c, d, e, f, g, h))
                 .build();
@@ -655,7 +739,7 @@ public class EsmValidationTest {
                         .build()))
                 .build();
 
-        final Model model = newModelBuilder()
+        final Model model = ModelBuilder.create()
                 .withName("Model")
                 .withElements(ImmutableList.of(stringType, base, extending))
                 .build();
@@ -696,7 +780,7 @@ public class EsmValidationTest {
                         .build()))
                 .build();
 
-        final Model model = newModelBuilder()
+        final Model model = ModelBuilder.create()
                 .withName("Model")
                 .withElements(ImmutableList.of(stringType, foo, base, extending))
                 .build();
@@ -768,7 +852,7 @@ public class EsmValidationTest {
                 .withMixins(ImmutableList.of(baseTransfer3))
                 .build();
 
-        final Model model = newModelBuilder()
+        final Model model = ModelBuilder.create()
                 .withName("Model")
                 .withElements(Arrays.asList(foo, base, ext, baseTransfer1, baseTransfer2, baseTransfer3,
                         extTransfer1, extTransfer2, extTransfer3, extTransfer4,
