@@ -40,3 +40,13 @@ context ESM!TransferRelation {
     }
 
 }
+
+context ESM!TransferAttribute {
+
+	constraint UnmappedTransferObjectTypeHasNoAttributeBinding {
+		guard: self.eContainer.isDefined() and self.eContainer.isKindOf(ESM!TransferObjectType) and not (self.eContainer.isMapped()) 
+		check: not self.binding.isDefined()
+		message: "Transfer object attribute " + self.name + " of unmapped transfer object " + self.eContainer().name + " must not have binding."
+	}
+
+}

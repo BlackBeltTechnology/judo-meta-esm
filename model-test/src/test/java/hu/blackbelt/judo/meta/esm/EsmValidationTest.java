@@ -10,6 +10,9 @@ import static hu.blackbelt.judo.meta.esm.data.util.builder.DataBuilders.newOneWa
 import static hu.blackbelt.judo.meta.esm.facade.util.builder.FacadeBuilders.newTransferObjectTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport.esmModelResourceSupportBuilder;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
+import static hu.blackbelt.judo.meta.psm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
+import static hu.blackbelt.judo.meta.psm.service.util.builder.ServiceBuilders.newTransferAttributeBuilder;
+import static hu.blackbelt.judo.meta.psm.service.util.builder.ServiceBuilders.newUnmappedTransferObjectTypeBuilder;
 import static org.eclipse.emf.common.util.URI.createURI;
 
 import java.io.File;
@@ -41,9 +44,11 @@ import hu.blackbelt.judo.meta.esm.data.util.builder.StaticDataBuilder;
 import hu.blackbelt.judo.meta.esm.data.util.builder.StaticNavigationBuilder;
 import hu.blackbelt.judo.meta.esm.expression.util.builder.DataExpressionTypeBuilder;
 import hu.blackbelt.judo.meta.esm.expression.util.builder.ReferenceExpressionTypeBuilder;
+import hu.blackbelt.judo.meta.esm.facade.TransferAttribute;
 import hu.blackbelt.judo.meta.esm.facade.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.facade.TransferRelation;
 import hu.blackbelt.judo.meta.esm.facade.UnboundOperation;
+import hu.blackbelt.judo.meta.esm.facade.util.builder.TransferAttributeBuilder;
 import hu.blackbelt.judo.meta.esm.facade.util.builder.TransferObjectTypeBuilder;
 import hu.blackbelt.judo.meta.esm.facade.util.builder.TransferRelationBuilder;
 import hu.blackbelt.judo.meta.esm.facade.util.builder.UnboundOperationBuilder;
@@ -56,6 +61,7 @@ import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
 import hu.blackbelt.judo.meta.esm.type.Primitive;
 import hu.blackbelt.judo.meta.esm.type.StringType;
 import hu.blackbelt.judo.meta.esm.type.util.builder.CustomTypeBuilder;
+import hu.blackbelt.judo.meta.psm.service.UnmappedTransferObjectType;
 
 public class EsmValidationTest {
 
@@ -655,6 +661,42 @@ public class EsmValidationTest {
                 					"CardinalityMatchesBindingCardinality|Transfer object relation TransferRelation3 and its binding must have the same cardinality.",
                 					"CardinalityMatchesBindingCardinality|Transfer object relation TransferRelation5 and its binding must have the same cardinality."),
                    Collections.emptyList());
+    }
+    
+    //@Test TODO: withBinding
+    void testUnmappedTransferObjectTypeHasNoAttributeBinding() throws Exception {
+        log.info("Testing constraint: UnmappedTransferObjectTypeHasNoAttributeBinding");
+        
+        StringType string = newStringTypeBuilder()
+        		.withName("Str")
+        		.withMaxLength(255)
+        		.build();
+        StaticData d = StaticDataBuilder.create()
+        		.withName("D")
+        		.withDataType(string)
+        		.withGetterExpression(DataExpressionTypeBuilder.create().withExpression("exp").build()).build();
+
+        TransferAttribute a = TransferAttributeBuilder.create()
+        		.withName("A")
+        		.withDataType(string)
+        		//.withBinding(d)
+        		.build();
+        
+        TransferObjectType t = TransferObjectTypeBuilder.create()
+        		.withName("T")
+        		.withAttributes(a)
+        		.build();
+        
+        Model m = ModelBuilder.create()
+        		.withName("M")
+        		.withElements(t)
+        		.build();
+
+        esmModelSupport.addContent(m);
+        
+        runEpsilon(ImmutableList.of("UnmappedTransferObjectTypeHasNoAttributeBinding|Transfer object attribute A of "
+        								+ "unmapped transfer object T must not have binding."),
+        		   Collections.emptyList());
     }
     
     /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
