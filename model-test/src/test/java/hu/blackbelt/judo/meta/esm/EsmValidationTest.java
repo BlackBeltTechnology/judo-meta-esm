@@ -37,6 +37,7 @@ import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
 import hu.blackbelt.judo.meta.esm.type.Primitive;
 import hu.blackbelt.judo.meta.esm.type.StringType;
+import hu.blackbelt.judo.meta.esm.type.util.builder.StringTypeBuilder;
 
 public class EsmValidationTest {
 
@@ -198,12 +199,22 @@ public class EsmValidationTest {
         
         Model m = ModelBuilder.create().withName("M")
         		.withElements(ImmutableList.of(PackageBuilder.create().withName("p").build(),
-        									   PackageBuilder.create().withName("P").build()))
+        									   PackageBuilder.create().withName("P").build(),
+        									   
+        									   StringTypeBuilder.create().withName("S").withMaxLength(255).build(),
+        									   StringTypeBuilder.create().withName("s").withMaxLength(255).build(),
+        									   
+        									   PackageBuilder.create().withName("ps").build(),
+        									   StringTypeBuilder.create().withName("PS").withMaxLength(255).build()))
         		.build();
 
         esmModelSupport.addContent(m);
         runEpsilon(ImmutableList.of("NamedElementIsUniqueInItsContainer|Named element P is not unique in its container",
-        							"NamedElementIsUniqueInItsContainer|Named element p is not unique in its container"),
+        							"NamedElementIsUniqueInItsContainer|Named element p is not unique in its container",
+        							"NamedElementIsUniqueInItsContainer|Named element S is not unique in its container",
+        							"NamedElementIsUniqueInItsContainer|Named element s is not unique in its container",
+        							"NamedElementIsUniqueInItsContainer|Named element ps is not unique in its container",
+        							"NamedElementIsUniqueInItsContainer|Named element PS is not unique in its container"),
         		   Collections.emptyList());
     }
     //-----------------------//
