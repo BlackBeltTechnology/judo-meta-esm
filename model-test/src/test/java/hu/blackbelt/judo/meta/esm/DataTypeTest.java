@@ -103,7 +103,7 @@ public class DataTypeTest {
 	@Test
 	public void testScaleIsLowerThanPrecision() throws Exception
 	{
-		//setting precision 2 and scale 3 (precision < scale)
+		//setting precision 2 and scale 3 (in this case : precision < scale)
 		final NumericType n = TypeBuilders.newNumericTypeBuilder()
 				.withName("number")
 				.withPrecision(2)
@@ -128,6 +128,7 @@ public class DataTypeTest {
 		final NumericType n = TypeBuilders.newNumericTypeBuilder()
 				.withName("number")
 				.withScale(-1)
+				.withPrecision(2)
 				.build();
 		
 		final Model model = newModelBuilder()
