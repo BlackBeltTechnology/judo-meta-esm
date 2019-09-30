@@ -172,7 +172,7 @@ public class DataTypeTest {
         
 	}*/
 	
-	/*@Test
+	@Test
 	public void testEnumerationMemberValueIsUnique() throws Exception
 	{
 		//constructing enumeration members with equal ordinal values
@@ -200,7 +200,7 @@ public class DataTypeTest {
         
         runEpsilon(Arrays.asList("EnumerationMemberValueIsUnique|Enum member numbers are not unique, conflicting ordinal number: " + enumMember1.getOrdinal(),
         		"EnumerationMemberValueIsUnique|Enum member numbers are not unique, conflicting ordinal number: " + enumMember2.getOrdinal()),null);        
-	}*/
+	}
 	
 	@Test
 	public void testEnumerationContainsOneOrTwoMembers() throws Exception
