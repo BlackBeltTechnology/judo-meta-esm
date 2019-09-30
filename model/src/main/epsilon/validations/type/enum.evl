@@ -15,13 +15,8 @@ context ESM!EnumerationType {
 context ESM!EnumerationMember {
 
     constraint EnumerationMemberValueIsUnique {
-        check
-        {
-           if(self.eContainer <> null) {
-              return not self.eContainer.members.select(m | m <> self).exists(m | m.ordinal == self.ordinal);
-           }
-           else { return true; }
-        }
+        guard: self.satisfiesAll("NamedElementHasContainer")
+        check: not self.eContainer.members.select(m | m <> self).exists(m | m.ordinal == self.ordinal)
         message: "Enum member numbers are not unique, conflicting ordinal number: " + self.ordinal
     }
 }
