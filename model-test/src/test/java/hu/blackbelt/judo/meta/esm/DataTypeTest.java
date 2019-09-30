@@ -142,7 +142,7 @@ public class DataTypeTest {
 	}
 	
 	
-	/*@Test
+	@Test
 	public void testEnumerationMemberNameIsUnique() throws Exception
 	{
 		//constructing enumeration members with equal names
@@ -168,10 +168,11 @@ public class DataTypeTest {
 		
 		esmResourceSupport.addContent(model);
         
-        runEpsilon(Arrays.asList("EnumerationMemberNameIsUnique|Enum member names are not unique: " + enumeration.getName()),null);
+        runEpsilon(Arrays.asList("NamedElementIsUniqueInItsContainer|Named element " + enumMember1.getName() + " is not unique in its container",
+        		"NamedElementIsUniqueInItsContainer|Named element " + enumMember2.getName() + " is not unique in its container"),null);
         
         
-	}*/
+	}
 	
 	@Test
 	public void testEnumerationMemberValueIsUnique() throws Exception
