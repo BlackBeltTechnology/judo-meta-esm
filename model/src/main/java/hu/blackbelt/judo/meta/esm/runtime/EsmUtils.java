@@ -329,7 +329,7 @@ public class EsmUtils {
     }
     
     //Regex Check
-    public static Boolean isRegex(String regex) throws PatternSyntaxException {
+    public static boolean isRegex(String regex) throws PatternSyntaxException {
         Boolean isValid = true;
         try {
             Pattern.compile(regex);
