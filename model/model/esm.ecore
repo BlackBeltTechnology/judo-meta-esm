@@ -65,7 +65,7 @@
         eSuperTypes="#//type/Primitive"/>
   </eSubpackages>
   <eSubpackages name="data" nsURI="http://blackbelt.hu/judo/meta/esm/data" nsPrefix="data">
-    <eClassifiers xsi:type="ecore:EClass" name="EntityType" eSuperTypes="#//data/Class">
+    <eClassifiers xsi:type="ecore:EClass" name="EntityType" eSuperTypes="#//facade/TransferObjectType">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="abstract" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="defaultAccesspoint" lowerBound="1"
@@ -114,8 +114,14 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="generalizations" upperBound="-1"
           eType="#//data/Generalization" containment="true"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="RelationFeature" abstract="true" eSuperTypes="#//data/ReferenceTypedElement"/>
-    <eClassifiers xsi:type="ecore:EClass" name="DataFeature" abstract="true" eSuperTypes="#//data/PrimitiveTypedElement"/>
+    <eClassifiers xsi:type="ecore:EClass" name="RelationFeature" abstract="true" eSuperTypes="#//data/ReferenceTypedElement">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="indirectRelationFeature"
+          lowerBound="1" eType="#//data/IndirectRelationFeature" containment="true"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="DataFeature" abstract="true" eSuperTypes="#//data/PrimitiveTypedElement">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="indirectDataFeature"
+          lowerBound="1" eType="#//data/IndirectDataFeature" containment="true"/>
+    </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="DataMember" eSuperTypes="#//data/DataFeature #//data/PrimitiveAccessor">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="identifier" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
@@ -135,6 +141,8 @@
           eType="#//data/Class"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Mapping" eSuperTypes="#//data/ClassReference"/>
+    <eClassifiers xsi:type="ecore:EClass" name="IndirectDataFeature"/>
+    <eClassifiers xsi:type="ecore:EClass" name="IndirectRelationFeature"/>
   </eSubpackages>
   <eSubpackages name="script" nsURI="http://blackbelt.hu/judo/meta/esm/script" nsPrefix="script">
     <eClassifiers xsi:type="ecore:EDataType" name="Script" instanceClassName="java.lang.String"/>

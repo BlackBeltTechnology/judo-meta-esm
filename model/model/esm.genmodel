@@ -102,8 +102,12 @@
         <genFeatures children="true" createChild="true" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//data/Class/generalizations"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//data/RelationFeature"/>
-      <genClasses ecoreClass="esm.ecore#//data/DataFeature"/>
+      <genClasses ecoreClass="esm.ecore#//data/RelationFeature">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//data/RelationFeature/indirectRelationFeature"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//data/DataFeature">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//data/DataFeature/indirectDataFeature"/>
+      </genClasses>
       <genClasses ecoreClass="esm.ecore#//data/DataMember">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//data/DataMember/identifier"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//data/DataMember/property"/>
@@ -118,6 +122,8 @@
             ecoreFeature="ecore:EReference esm.ecore#//data/ClassReference/target"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//data/Mapping"/>
+      <genClasses ecoreClass="esm.ecore#//data/IndirectDataFeature"/>
+      <genClasses ecoreClass="esm.ecore#//data/IndirectRelationFeature"/>
     </nestedGenPackages>
     <nestedGenPackages prefix="Script" basePackage="hu.blackbelt.judo.meta.esm" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"

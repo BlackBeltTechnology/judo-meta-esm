@@ -21,11 +21,33 @@ import hu.blackbelt.judo.meta.esm.accesspoint.*;
 import org.eclipse.sirius.common.ui.tools.api.util.EclipseUIUtil;
 import org.eclipse.sirius.diagram.ui.tools.api.editor.*;
 
+import org.eclipse.core.runtime.NullProgressMonitor;
+import org.eclipse.emf.common.command.Command;
+import org.eclipse.emf.common.command.CompoundCommand;
+import org.eclipse.emf.transaction.RecordingCommand;
+import org.eclipse.emf.transaction.TransactionalEditingDomain;
+import org.eclipse.sirius.business.api.dialect.DialectManager;
+import org.eclipse.sirius.business.api.session.Session;
+import org.eclipse.sirius.diagram.DDiagram;
+import org.eclipse.sirius.diagram.description.AdditionalLayer;
+import org.eclipse.sirius.diagram.description.Layer;
+import org.eclipse.sirius.diagram.description.filter.FilterDescription;
+import org.eclipse.sirius.diagram.tools.api.command.ChangeLayerActivationCommand;
+import org.eclipse.sirius.diagram.ui.internal.refresh.listeners.GMFDiagramUpdater;
+import org.eclipse.sirius.viewpoint.DRepresentation;
+
 /**
  * The services class used by VSM.
  */
 
 public class Services {
+	private static final NullProgressMonitor MONITOR = new NullProgressMonitor();
+	
+	public static Object setServiceLayers(Namespace self) {
+		
+		
+		return self;
+	}
 	
 	// just for debugging purpose
 	public static Object print(EObject self, Object s) {
@@ -285,12 +307,32 @@ public class Services {
     	return self.isPrimary();
     }
     
+    
+    
     // ******
     public static DDiagram getActiveDiagram() {
 		DDiagramEditor editor = (DDiagramEditor)(EclipseUIUtil.getActiveEditor());
 		return (DDiagram)(editor.getRepresentation());
 	}
+    
+    public static boolean setLayerActive(EObject self, String name) {
+    	DDiagram activeDiagram = getActiveDiagram();
+    	Iterator<AdditionalLayer> iter = activeDiagram.getDescription().getAdditionalLayers().iterator();
 
+    	while (iter.hasNext()) {
+    		AdditionalLayer layer = (AdditionalLayer)iter.next();
+    		System.out.println(layer.getName());
+    		
+    		if (layer.getName().equals(name)) {
+    			activeDiagram.getActivatedTransientLayers().add(layer);
+    		}
+    	}
+
+    	return true;
+    }
+    
+    
+    /*
     public static boolean isLayerActive(DDiagram self, String name) {
     	return self.getActivatedTransientLayers().stream().anyMatch(l -> l.getName().equalsIgnoreCase(name));    	
     }
@@ -314,6 +356,7 @@ public class Services {
     public static boolean editAccessAllowed(EObject self) {
     	return isLayerActive(getActiveDiagram(), "editAccess");
     }
+	*/
 
     // returns true if the transfer object type is mapped
     // otherwise returns false
