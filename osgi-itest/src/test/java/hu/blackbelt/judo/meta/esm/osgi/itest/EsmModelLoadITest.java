@@ -1,5 +1,7 @@
 package hu.blackbelt.judo.meta.esm.osgi.itest;
 
+import hu.blackbelt.epsilon.runtime.execution.impl.StringBuilderLogger;
+import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.osgi.utils.osgi.api.BundleTrackerManager;
 import org.junit.Test;
@@ -17,6 +19,7 @@ import javax.inject.Inject;
 import java.io.*;
 
 import static hu.blackbelt.judo.meta.esm.osgi.itest.EsmKarafFeatureProvider.*;
+import static org.junit.Assert.assertFalse;
 import static org.ops4j.pax.exam.CoreOptions.*;
 import static org.ops4j.pax.exam.OptionUtils.combine;
 import static org.ops4j.pax.tinybundles.core.TinyBundles.bundle;
@@ -69,6 +72,16 @@ public class EsmModelLoadITest {
     }
 
     @Test
-    public void testModelLoaded() {
+    public void testModelValidation() {
+        StringBuilderLogger logger = new StringBuilderLogger(StringBuilderLogger.LogLevel.DEBUG);
+        try {
+            EsmEpsilonValidator.validateEsm(logger,
+                    esmModel,
+                    EsmEpsilonValidator.calculateEsmValidationScriptURI());
+
+        } catch (Exception e) {
+            log.log(LogService.LOG_ERROR, logger.getBuffer());
+            assertFalse(true);
+        }
     }
 }

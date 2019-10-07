@@ -66,4 +66,19 @@ public class EsmEpsilonValidator {
 		
 	}
 	
+	public static URI calculateEsmValidationScriptURI() throws URISyntaxException {
+        URI esmRoot = EsmModel.class.getProtectionDomain().getCodeSource().getLocation().toURI();
+        if (esmRoot.toString().endsWith(".jar")) {
+            esmRoot = new URI("jar:" + esmRoot.toString() + "!/validations/");
+        } else if (esmRoot.toString().startsWith("jar:bundle:")) {
+            // bundle://37.0:0/validations/
+            // jar:bundle://37.0:0/!/validations/esm.evl
+            esmRoot = new URI(esmRoot.toString().substring(4, esmRoot.toString().indexOf("!")) + "validations/");
+        } else {
+            esmRoot = new URI(esmRoot.toString() + "/validations/");
+        }
+        return esmRoot;
+
+    }
+	
 }
