@@ -48,7 +48,7 @@ public class EsmValidationTest {
     	try {
             EsmEpsilonValidator.validateEsm(log,
                     						esmModel,
-                    						new File("../model/src/main/epsilon/validations/esm.evl").toURI().resolve("."),
+                    						EsmEpsilonValidator.calculateEsmValidationScriptURI(),
                     						expectedErrors,
                     						expectedWarnings);
         } catch (EvlScriptExecutionException ex) {
