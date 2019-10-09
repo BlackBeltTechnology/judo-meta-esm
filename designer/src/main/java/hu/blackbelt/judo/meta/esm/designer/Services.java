@@ -10,23 +10,26 @@ import org.eclipse.emf.common.util.*;
 import org.eclipse.sirius.diagram.*;
 
 import hu.blackbelt.judo.meta.esm.type.*;
-import hu.blackbelt.judo.meta.esm.data.*;
-import hu.blackbelt.judo.meta.esm.data.Class;
+import hu.blackbelt.judo.meta.esm.structure.*;
+import hu.blackbelt.judo.meta.esm.structure.Class;
 import hu.blackbelt.judo.meta.esm.measure.*;
 import hu.blackbelt.judo.meta.esm.namespace.*;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
-import hu.blackbelt.judo.meta.esm.facade.*;
 import hu.blackbelt.judo.meta.esm.accesspoint.*;
+import hu.blackbelt.judo.meta.esm.operation.*;
 
 import org.eclipse.sirius.common.ui.tools.api.util.EclipseUIUtil;
 import org.eclipse.sirius.diagram.ui.tools.api.editor.*;
+
+import org.eclipse.sirius.diagram.DDiagram;
+import org.eclipse.sirius.diagram.description.AdditionalLayer;
 
 /**
  * The services class used by VSM.
  */
 
 public class Services {
-	
+
 	// just for debugging purpose
 	public static Object print(EObject self, Object s) {
 		if (s != null) {
@@ -37,6 +40,15 @@ public class Services {
 		
 		return s;
     }
+
+	// returns the name of the current diagram element
+	public static String getDiagramElementName(EObject self, Object obj) {
+		if (obj == null || !(obj instanceof DDiagramElement)) {
+			return null;
+		}
+		
+		return ((DDiagramElement)obj).getDiagramElementMapping().getName();
+	}
 
 	///////////////////
 	//
@@ -241,6 +253,12 @@ public class Services {
     		separator = ".";
     	}
     	
+		if (self instanceof Unit ||
+		    self instanceof EnumerationMember)
+    	{
+    		separator = "#";
+    	}
+
 		if (self.eContainer() != null) {
 			return getFQName((NamedElement)self.eContainer()) + separator + self.getName();
 		} else {
@@ -285,12 +303,32 @@ public class Services {
     	return self.isPrimary();
     }
     
+    
+    
     // ******
     public static DDiagram getActiveDiagram() {
 		DDiagramEditor editor = (DDiagramEditor)(EclipseUIUtil.getActiveEditor());
 		return (DDiagram)(editor.getRepresentation());
 	}
+    
+    public static boolean setLayerActive(EObject self, String name) {
+    	DDiagram activeDiagram = getActiveDiagram();
+    	Iterator<AdditionalLayer> iter = activeDiagram.getDescription().getAdditionalLayers().iterator();
 
+    	while (iter.hasNext()) {
+    		AdditionalLayer layer = (AdditionalLayer)iter.next();
+    		System.out.println(layer.getName());
+    		
+    		if (layer.getName().equals(name)) {
+    			activeDiagram.getActivatedTransientLayers().add(layer);
+    		}
+    	}
+
+    	return true;
+    }
+    
+    
+    /*
     public static boolean isLayerActive(DDiagram self, String name) {
     	return self.getActivatedTransientLayers().stream().anyMatch(l -> l.getName().equalsIgnoreCase(name));    	
     }
@@ -314,6 +352,7 @@ public class Services {
     public static boolean editAccessAllowed(EObject self) {
     	return isLayerActive(getActiveDiagram(), "editAccess");
     }
+	*/
 
     // returns true if the transfer object type is mapped
     // otherwise returns false
@@ -328,7 +367,7 @@ public class Services {
     
     // deletes the class and all of the references that designate the class
 	public static Boolean deleteClass(Class self) {
-		EList<EObject> references = getAllInstancesOf(self, DataPackage.eINSTANCE.getEClassifier("ClassReference"));
+		EList<EObject> references = getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("ClassReference"));
     	Iterator<EObject> iter = references.iterator();
 		
     	while (iter.hasNext()) {
@@ -358,6 +397,8 @@ public class Services {
     			deletePackage((Package)element);
     		} else if (element instanceof Class) {
     			deleteClass((Class)element);
+    		} else if (element instanceof Measure) {
+    			deleteMeasure((Measure)element);
     		}
     	}
 
@@ -365,11 +406,56 @@ public class Services {
 
 		return true;
 	}
-    
+
+    // deletes the relation and its partner if it exists
+	public static Boolean deleteRelation(RelationFeature self) {
+		if (self instanceof TwoWayRelationMember) {
+	    	EcoreUtil.delete(((TwoWayRelationMember)self).getPartner());
+		}
+
+    	EcoreUtil.delete(self);
+    	
+		return true;
+	}
+
+    // deletes the unit and all of the definition terms that designate the unit
+	public static Boolean deleteUnit(Unit self) {
+		System.out.println("deleteUnit");
+		EList<EObject> terms = getAllInstancesOf(self, MeasurePackage.eINSTANCE.getEClassifier("MeasureDefinitionTerm"));
+    	Iterator<EObject> iter = terms.iterator();
+		
+    	while (iter.hasNext()) {
+    		MeasureDefinitionTerm term = (MeasureDefinitionTerm)iter.next();
+    		
+    		if (term.getUnit() != null && getFQName(term.getUnit()).equalsIgnoreCase(getFQName(self))) {
+    			EcoreUtil.delete(term);
+    		}
+    	}
+
+    	EcoreUtil.delete(self);
+    	
+		return true;
+	}
+	
+	// deletes the measure with all units within the measure
+	public static Boolean deleteMeasure(Measure self) {
+		UniqueEList<Unit> units = new UniqueEList<>();
+		units.addAll(self.getUnits());
+		Iterator<Unit> iter = units.iterator();
+
+    	while (iter.hasNext()) {
+    		deleteUnit(iter.next());
+       	}
+
+    	EcoreUtil.delete(self);
+
+		return true;
+	}
+	
 	// returns true if there is at least one PrimitiveTypedElement referring to the Primitive
 	// returns false otherwise
 	public static Boolean isReferred(Primitive self) {
-		EList<EObject> references = getAllInstancesOf(self, DataPackage.eINSTANCE.getEClassifier("PrimitiveTypedElement"));
+		EList<EObject> references = getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("PrimitiveTypedElement"));
     	Iterator<EObject> iter = references.iterator();
 		
     	while (iter.hasNext()) {
@@ -383,7 +469,38 @@ public class Services {
 		return false;
 	}
 		
-    public static String getTooltip(PrimitiveTypedElement self) {
+	// returns true if there is at least one MeasuredType referring to the Unit
+	// returns false otherwise
+	public static Boolean isReferred(Unit self) {
+		EList<EObject> references = getAllInstancesOf(self, MeasurePackage.eINSTANCE.getEClassifier("MeasuredType"));
+    	Iterator<EObject> iter = references.iterator();
+		
+    	while (iter.hasNext()) {
+    		MeasuredType reference = (MeasuredType)iter.next();
+    		
+    		if (getFQName(reference.getStoreUnit()).equalsIgnoreCase(getFQName(self))) {
+    			return true;
+    		}
+    	}
+    	
+		return false;
+	}
+
+	// returns true if there is at least one MeasuredType referring to one of the Units of the Measure
+	// returns false otherwise
+	public static Boolean isReferred(Measure self) {
+    	Iterator<Unit> iter = self.getUnits().iterator();
+		
+    	while (iter.hasNext()) {
+    		if (isReferred(iter.next())) {
+    			return true;
+    		}
+    	}
+    	
+		return false;
+	}
+
+	public static String getTooltip(PrimitiveTypedElement self) {
     	return getFQName(self) + " : " + getLabel(self.getDataType());
     }
     
@@ -548,7 +665,7 @@ public class Services {
 
     // returns all direct subtypes of a class
     public static EList<Class> getSubtypes(Class self) {
-    	return getAllInstancesOf(self, DataPackage.eINSTANCE.getEClassifier("Class")).stream()
+    	return getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("Class")).stream()
 					.map(e -> (Class)e)
 					.filter(e -> getSuperClasses(e).stream()
 								.anyMatch(f -> getFQName(f).equalsIgnoreCase(getFQName(self))))
