@@ -1,5 +1,8 @@
 package hu.blackbelt.judo.meta.esm.runtime;
 
+import java.util.regex.Pattern;
+import java.util.regex.PatternSyntaxException;
+
 import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -29,6 +32,17 @@ public class EsmUtils {
 
     public void setFailOnError(final boolean failOnError) {
         this.failOnError = failOnError;
+    }
+    
+  //Regex Check
+    public static boolean isRegex(String regex) throws PatternSyntaxException {
+        Boolean isValid = true;
+        try {
+            Pattern.compile(regex);
+        } catch (PatternSyntaxException e) {
+            isValid = false;
+        }
+        return isValid;
     }
 
 }
