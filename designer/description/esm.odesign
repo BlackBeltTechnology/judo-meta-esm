@@ -1015,7 +1015,7 @@
             </endLabelStyleDescription>
           </style>
         </edgeMappings>
-        <edgeMappings name="TransferRelation" preconditionExpression="aql:source.oclIsTypeOf(structure::TransferObjectType)" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetFinderExpression="aql:self.target" sourceFinderExpression="aql:self.eContainer()" domainClass="structure::OneWayRelationMember" useDomainElement="true" reconnections="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.5/@ownedTools[name='reconnectTargetRelation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.5/@ownedTools[name='reconnectSourceRelation']">
+        <edgeMappings name="TransferRelation" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetFinderExpression="aql:self.target" sourceFinderExpression="aql:self.eContainer()" domainClass="structure::RelationFeature" useDomainElement="true" reconnections="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.5/@ownedTools[name='reconnectTargetRelation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.5/@ownedTools[name='reconnectSourceRelation']">
           <style sizeComputationExpression="2" routingStyle="manhattan">
             <strokeColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
             <endLabelStyleDescription showIcon="false" labelExpression="aql:self.getLabel()">
@@ -1027,22 +1027,6 @@
           <style targetArrow="InputClosedArrow" sizeComputationExpression="2" routingStyle="manhattan">
             <strokeColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
           </style>
-        </edgeMappings>
-        <edgeMappings name="IndirectTransferRelation" preconditionExpression="aql:source.oclIsTypeOf(structure::EntityType)" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetFinderExpression="aql:self.target" sourceFinderExpression="aql:self.eContainer()" domainClass="structure::RelationFeature" useDomainElement="true">
-          <style lineStyle="dash" sizeComputationExpression="2" routingStyle="manhattan">
-            <strokeColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
-            <endLabelStyleDescription showIcon="false" labelExpression="aql:self.getLabel()">
-              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
-            </endLabelStyleDescription>
-          </style>
-          <conditionnalStyles predicateExpression="aql:self.oclIsTypeOf(structure::OneWayRelationMember) and self.containment">
-            <style lineStyle="dash" sourceArrow="FillDiamond" sizeComputationExpression="2" routingStyle="manhattan">
-              <strokeColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
-              <endLabelStyleDescription showIcon="false" labelExpression="aql:self.getLabel()">
-                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
-              </endLabelStyleDescription>
-            </style>
-          </conditionnalStyles>
         </edgeMappings>
         <containerMappings name="TransferObjectType" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.4/@ownedTools[name='deleteTransferObjectType']" createElements="false" domainClass="structure::TransferObjectType" childrenPresentation="VerticalStack">
           <subContainerMappings name="TransferAttributeCompartment" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" semanticCandidatesExpression="var:self" domainClass="structure::TransferObjectType" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.0/@ownedTools[name='dropAttribute']" childrenPresentation="List">
@@ -1444,7 +1428,7 @@
             </initialOperation>
             <edgeView name="edgeView"/>
           </ownedTools>
-          <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectTargetRelation" precondition="aql:(self.property or not self.containment) implies target.isMapped()">
+          <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectTargetRelation" precondition="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and ((self.property or not self.containment) implies target.isMapped())">
             <source name="source"/>
             <target name="target"/>
             <sourceView name="sourceView"/>
@@ -1455,7 +1439,7 @@
             </initialOperation>
             <edgeView name="edgeView"/>
           </ownedTools>
-          <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectSourceRelation" precondition="aql:target.oclIsTypeOf(structure::TransferObjectType) and (self.property implies target.isMapped())" reconnectionKind="RECONNECT_SOURCE">
+          <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectSourceRelation" precondition="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and (target.oclIsTypeOf(structure::TransferObjectType) and (self.property implies target.isMapped()))" reconnectionKind="RECONNECT_SOURCE">
             <source name="source"/>
             <target name="target"/>
             <sourceView name="sourceView"/>
@@ -1489,6 +1473,7 @@
             <featureCustomizations xsi:type="description:EReferenceCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='TransferRelation']/@style //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='InheritedTransferRelation']/@style" referenceName="labelColor">
               <value href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
             </featureCustomizations>
+            <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']/@style" attributeName="lineStyle" value="dash"/>
           </vsmElementCustomizations>
           <vsmElementCustomizations xsi:type="description:VSMElementCustomization" predicateExpression="aql:self.oclIsTypeOf(structure::DataMember) and not self.property and self.required">
             <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment']/@subNodeMappings[name='TransferAttribute']/@style //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment']/@subNodeMappings[name='InheritedTransferAttribute']/@style" attributeName="labelFormat" value="bold"/>
@@ -1876,7 +1861,7 @@
                         </controls>
                         <layout xsi:type="properties:FillLayoutDescription" orientation="HORIZONTAL"/>
                       </controls>
-                      <controls xsi:type="properties:ListDescription" name="targets" valueExpression="aql:self.getAllInstancesOf(targetType)->excluding(self)->select(t | t.getFQName().matches('.*' + filter + '.*'))->reject(e | e.getAllSupertypes()->includes(self))" displayExpression="aql:value.getFQName()">
+                      <controls xsi:type="properties:ListDescription" name="targets" valueExpression="aql:self.getAllInstancesOf(targetType)->excluding(self)->select(t | t.getFQName().matches('.*' + filter + '.*'))->reject(e | e.getAllSupertypes()->includes(self))" displayExpression="aql:value.oclAsType(structure::Class).getFQName()">
                         <onClickOperation>
                           <firstModelOperations xsi:type="tool_1:Let" variableName="newSuperTypes" valueExpression="var:selection"/>
                         </onClickOperation>
@@ -2522,8 +2507,8 @@
     </categories>
     <categories name="OneWayRelation">
       <pages name="OneWayRelationMain" labelExpression="Main" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) = 'Relation' or self.getDiagramElementName(input.context().semanticDecorator()) = 'OneWayRelation'" groups="//@extensions.4/@categories.3/@groups.0 //@extensions.4/@categories.3/@groups.1 //@extensions.4/@categories.3/@groups.2"/>
-      <groups name="OneWayRelation::SourceGroup" labelExpression="Properties" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.2">
-        <controls xsi:type="properties:CheckboxDescription" name="containment" labelExpression="Containment" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('containment'))" isEnabledExpression="aql:self.oclAsType(structure::OneWayRelationMember).target.isMapped()" valueExpression="aql:self.oclAsType(structure::OneWayRelationMember).containment">
+      <groups name="OneWayRelation::SourceGroup" labelExpression="Properties" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.2">
+        <controls xsi:type="properties:CheckboxDescription" name="containment" labelExpression="Containment" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('containment'))" isEnabledExpression="aql:self.target.isMapped()" valueExpression="aql:self.containment">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="containment" valueExpression="var:newValue"/>
           </initialOperation>
@@ -2533,7 +2518,7 @@
             </style>
           </conditionalStyles>
         </controls>
-        <controls xsi:type="properties:CheckboxDescription" name="property" labelExpression="Derived" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('property'))" isEnabledExpression="aql:self.eContainer().oclAsType(structure::Class).isMapped() and self.oclAsType(structure::OneWayRelationMember).target.isMapped()" valueExpression="aql:self.oclAsType(structure::OneWayRelationMember).property">
+        <controls xsi:type="properties:CheckboxDescription" name="property" labelExpression="Derived" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('property'))" isEnabledExpression="aql:self.eContainer().oclAsType(structure::Class).isMapped() and self.target.isMapped()" valueExpression="aql:self.property">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="property" valueExpression="var:newValue"/>
           </initialOperation>
@@ -2549,13 +2534,13 @@
     </categories>
     <categories name="TwoWayRelation">
       <pages name="TwoWayRelationMain" labelExpression="Main" domainClass="structure::TwoWayRelationMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) = 'Relation' or self.getDiagramElementName(input.context().semanticDecorator()) = 'TwoWayRelation'" groups="//@extensions.4/@categories.4/@groups.0 //@extensions.4/@categories.4/@groups.1"/>
-      <groups name="TwoWayRelation::SourceGroup" labelExpression="Properties" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.2"/>
+      <groups name="TwoWayRelation::SourceGroup" labelExpression="Properties" domainClass="structure::TwoWayRelationMember" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.2"/>
       <groups name="TwoWayRelation::TargetGroup" labelExpression="Other end properties" domainClass="structure::TwoWayRelationMember" semanticCandidateExpression="aql:self.oclAsType(structure::TwoWayRelationMember).partner" extends="//@extensions.0/@categories.1/@groups.2"/>
     </categories>
     <categories name="InheritedOneWayRelation">
       <pages name="InheritedOneWayRelationMain" labelExpression="Main" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) = 'InheritedRelation'" groups="//@extensions.4/@categories.5/@groups.0 //@extensions.4/@categories.5/@groups.1 //@extensions.4/@categories.5/@groups.2"/>
-      <groups name="InheritedOneWayRelation::SourceGroup" labelExpression="Properties" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.2/@groups.4">
-        <controls xsi:type="properties:CheckboxDescription" name="containment" labelExpression="Containment" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('containment'))" isEnabledExpression="aql:false" valueExpression="aql:self.oclAsType(structure::OneWayRelationMember).containment">
+      <groups name="InheritedOneWayRelation::SourceGroup" labelExpression="Properties" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.2/@groups.4">
+        <controls xsi:type="properties:CheckboxDescription" name="containment" labelExpression="Containment" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('containment'))" isEnabledExpression="aql:false" valueExpression="aql:self.containment">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="containment" valueExpression="var:newValue"/>
           </initialOperation>
@@ -2565,7 +2550,7 @@
             </style>
           </conditionalStyles>
         </controls>
-        <controls xsi:type="properties:CheckboxDescription" name="property" labelExpression="Derived" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('property'))" isEnabledExpression="aql:false" valueExpression="aql:self.oclAsType(structure::OneWayRelationMember).property">
+        <controls xsi:type="properties:CheckboxDescription" name="property" labelExpression="Derived" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('property'))" isEnabledExpression="aql:false" valueExpression="aql:self.property">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="property" valueExpression="var:newValue"/>
           </initialOperation>
@@ -2637,10 +2622,10 @@
       <groups name="TransferObjectAttribute::getterExpressionGroup" labelExpression="Getter Expression" semanticCandidateExpression="aql:self.oclAsType(structure::DataMember).getterExpression" preconditionExpression="aql:self.oclAsType(structure::DataMember).property" extends="//@extensions.0/@categories.1/@groups.3"/>
       <groups name="TransferObjectAttribute::setterExpressionGroup" labelExpression="Setter Expression" semanticCandidateExpression="aql:self.oclAsType(structure::DataMember).setterExpression" preconditionExpression="aql:self.oclAsType(structure::DataMember).property" extends="//@extensions.0/@categories.1/@groups.3"/>
     </categories>
-    <categories name="TransferObjectInheritedAttribute">
-      <pages name="TransferObjectInheritedAttributeMain" labelExpression="Main" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getDiagramElementName(input.context().semanticDecorator()) = 'InheritedTransferAttribute'" groups="//@extensions.5/@categories.3/@groups.0 //@extensions.5/@categories.3/@groups.1 //@extensions.5/@categories.3/@groups.2"/>
-      <groups name="TransferObjectInheritedAttribute::propertiesGroup" labelExpression="Properties" domainClass="structure::DataMember" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.2/@groups.3">
-        <controls xsi:type="properties:CheckboxDescription" name="property" labelExpression="Derived" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('property'))" isEnabledExpression="aql:false" valueExpression="aql:self.property">
+    <categories name="TransferObjectReadOnlyAttribute">
+      <pages name="TransferObjectReadOnlyAttributeMain" labelExpression="Main" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) = 'InheritedTransferAttribute' or (self.eContainer().oclIsTypeOf(structure::EntityType) and self.getDiagramElementName(input.context().semanticDecorator()) = 'TransferAttribute')" groups="//@extensions.5/@categories.3/@groups.0 //@extensions.5/@categories.3/@groups.1 //@extensions.5/@categories.3/@groups.2 //@extensions.5/@categories.3/@groups.3 //@extensions.5/@categories.3/@groups.4"/>
+      <groups name="TransferObjectReadOnlyAttribute::propertiesGroup" labelExpression="Properties" domainClass="structure::DataMember" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.2/@groups.3">
+        <controls xsi:type="properties:CheckboxDescription" name="property" labelExpression="Derived" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('property'))" isEnabledExpression="aql:false" valueExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType) or self.property">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="property" valueExpression="var:newValue"/>
           </initialOperation>
@@ -2651,31 +2636,16 @@
           </conditionalStyles>
         </controls>
       </groups>
-      <groups name="TransferObjectInheritedAttribute::getterExpressionGroup" labelExpression="Getter Expression" domainClass="structure::DataMember" semanticCandidateExpression="aql:self.oclAsType(structure::DataMember).getterExpression" preconditionExpression="aql:self.oclAsType(structure::DataMember).property" extends="//@extensions.0/@categories.2/@groups.1"/>
-      <groups name="TransferObjectInheritedAttribute::setterExpressionGroup" labelExpression="Setter Expression" domainClass="structure::DataMember" semanticCandidateExpression="aql:self.oclAsType(structure::DataMember).setterExpression" preconditionExpression="aql:self.oclAsType(structure::DataMember).property" extends="//@extensions.0/@categories.2/@groups.1"/>
-    </categories>
-    <categories name="TransferObjectIndirectAttribute">
-      <pages name="TransferObjectIndirectAttributeMain" labelExpression="Main" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType) and (self.getDiagramElementName(input.context().semanticDecorator()) = 'TransferAttribute' or self.getDiagramElementName(input.context().semanticDecorator()) = 'InheritedTransferAttribute')" groups="//@extensions.5/@categories.4/@groups.0 //@extensions.5/@categories.4/@groups.1 //@extensions.5/@categories.4/@groups.2"/>
-      <groups name="TransferObjectIndirectAttribute::PropertiesGroup" labelExpression="Properties" domainClass="structure::DataMember" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.2/@groups.3">
-        <controls xsi:type="properties:CheckboxDescription" name="property" labelExpression="Derived" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('property'))" isEnabledExpression="aql:false" valueExpression="aql:true">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="property" valueExpression="var:newValue"/>
-          </initialOperation>
-          <conditionalStyles preconditionExpression="aql:self.eClass().getEStructuralFeature('property').lowerBound = 1">
-            <style>
-              <labelFontFormat>bold</labelFontFormat>
-            </style>
-          </conditionalStyles>
-        </controls>
-      </groups>
-      <groups name="TransferObjectIndirectAttribute::getterExpressionGroup" labelExpression="Getter Expression" domainClass="structure::DataFeature" semanticCandidateExpression="var:self">
+      <groups name="TransferObjectReadOnlyAttribute::getterExpressionGroup" labelExpression="Getter Expression" semanticCandidateExpression="aql:self.oclAsType(structure::DataMember).getterExpression" preconditionExpression="aql:self.oclAsType(structure::DataMember).property" extends="//@extensions.0/@categories.2/@groups.1"/>
+      <groups name="TransferObjectReadOnlyAttribute::setterExpressionGroup" labelExpression="Setter Expression" semanticCandidateExpression="aql:self.oclAsType(structure::DataMember).setterExpression" preconditionExpression="aql:self.oclAsType(structure::DataMember).property" extends="//@extensions.0/@categories.2/@groups.1"/>
+      <groups name="TransferObjectReadOnlyAttribute::indirectGetterExpressionGroup" labelExpression="Getter Expression" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType) and not self.property">
         <controls xsi:type="properties:ContainerDescription" name="expressionContainer">
           <controls xsi:type="properties:SelectDescription" name="dialect" isEnabledExpression="aql:false" valueExpression="aql:'JQL'" candidatesExpression="aql:Sequence{'JQL'}" candidateDisplayExpression="aql:candidate">
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
             </initialOperation>
           </controls>
-          <controls xsi:type="properties:TextDescription" name="expression" isEnabledExpression="aql:false" valueExpression="aql:'self.' + self.oclAsType(structure::DataFeature).name">
+          <controls xsi:type="properties:TextDescription" name="expression" isEnabledExpression="aql:false" valueExpression="aql:'self.' + self.name">
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
             </initialOperation>
@@ -2683,14 +2653,14 @@
           <layout xsi:type="properties:GridLayoutDescription" numberOfColumns="2"/>
         </controls>
       </groups>
-      <groups name="TransferObjectIndirectAttribute::setterExpressionGroup" labelExpression="Setter Expression" domainClass="structure::DataFeature" semanticCandidateExpression="var:self">
+      <groups name="TransferObjectReadOnlyAttribute::indirectSetterExpressionGroup" labelExpression="Setter Expression" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType) and not self.property">
         <controls xsi:type="properties:ContainerDescription" name="expressionContainer">
           <controls xsi:type="properties:SelectDescription" name="dialect" isEnabledExpression="aql:false" valueExpression="aql:'JQL'" candidatesExpression="aql:Sequence{'JQL'}" candidateDisplayExpression="aql:candidate">
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
             </initialOperation>
           </controls>
-          <controls xsi:type="properties:TextDescription" name="expression" isEnabledExpression="aql:false" valueExpression="aql:'self.' + self.oclAsType(structure::DataFeature).name">
+          <controls xsi:type="properties:TextDescription" name="expression" isEnabledExpression="aql:false" valueExpression="aql:'self.' + self.name">
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
             </initialOperation>
@@ -2700,9 +2670,9 @@
       </groups>
     </categories>
     <categories name="TransferObjectRelation">
-      <pages name="TransferObjectRelationMain" labelExpression="Main" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getDiagramElementName(input.context().semanticDecorator()) = 'TransferRelation'" groups="//@extensions.5/@categories.5/@groups.0 //@extensions.5/@categories.5/@groups.1 //@extensions.5/@categories.5/@groups.2"/>
-      <groups name="TransferObjectRelation::SourceGroup" labelExpression="Properties" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.2">
-        <controls xsi:type="properties:CheckboxDescription" name="containment" labelExpression="Containment" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('containment'))" isEnabledExpression="aql:self.oclAsType(structure::OneWayRelationMember).target.isMapped() and (self.eContainer().oclIsTypeOf(structure::EntityType) implies not self.oclAsType(structure::OneWayRelationMember).property)" valueExpression="aql:self.oclAsType(structure::OneWayRelationMember).containment">
+      <pages name="TransferObjectRelationMain" labelExpression="Main" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getDiagramElementName(input.context().semanticDecorator()) = 'TransferRelation'" groups="//@extensions.5/@categories.4/@groups.0 //@extensions.5/@categories.4/@groups.1 //@extensions.5/@categories.4/@groups.2"/>
+      <groups name="TransferObjectRelation::SourceGroup" labelExpression="Properties" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.2">
+        <controls xsi:type="properties:CheckboxDescription" name="containment" labelExpression="Containment" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('containment'))" isEnabledExpression="aql:self.target.isMapped() and (self.eContainer().oclIsTypeOf(structure::EntityType) implies not self.property)" valueExpression="aql:self.containment">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="containment" valueExpression="var:newValue"/>
           </initialOperation>
@@ -2712,7 +2682,7 @@
             </style>
           </conditionalStyles>
         </controls>
-        <controls xsi:type="properties:CheckboxDescription" name="property" labelExpression="Derived" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('property'))" isEnabledExpression="aql:self.eContainer().oclAsType(structure::Class).isMapped() and self.oclAsType(structure::OneWayRelationMember).target.isMapped() and (self.eContainer().oclIsTypeOf(structure::EntityType) implies not self.oclAsType(structure::OneWayRelationMember).containment)" valueExpression="aql:self.oclAsType(structure::OneWayRelationMember).property">
+        <controls xsi:type="properties:CheckboxDescription" name="property" labelExpression="Derived" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('property'))" isEnabledExpression="aql:self.eContainer().oclAsType(structure::Class).isMapped() and self.target.isMapped() and (self.eContainer().oclIsTypeOf(structure::EntityType) implies not self.containment)" valueExpression="aql:self.property">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="property" valueExpression="var:newValue"/>
           </initialOperation>
@@ -2726,10 +2696,10 @@
       <groups name="TransferObjectRelation::getterExpressionGroup" labelExpression="Getter Expression" semanticCandidateExpression="aql:self.oclAsType(structure::OneWayRelationMember).getterExpression" preconditionExpression="aql:self.oclAsType(structure::OneWayRelationMember).property" extends="//@extensions.0/@categories.1/@groups.3"/>
       <groups name="TransferObjectRelation::setterExpressionGroup" labelExpression="Setter Expression" semanticCandidateExpression="aql:self.oclAsType(structure::OneWayRelationMember).setterExpression" preconditionExpression="aql:self.oclAsType(structure::OneWayRelationMember).property" extends="//@extensions.0/@categories.1/@groups.3"/>
     </categories>
-    <categories name="TransferObjectInheritedRelation">
-      <pages name="TransferObjectInheritedRelationMain" labelExpression="Main" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getDiagramElementName(input.context().semanticDecorator()) = 'InheritedTransferRelation'" groups="//@extensions.5/@categories.6/@groups.0 //@extensions.5/@categories.6/@groups.1 //@extensions.5/@categories.6/@groups.2"/>
-      <groups name="TransferObjectInheritedRelation::SourceGroup" labelExpression="Properties" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.2/@groups.4">
-        <controls xsi:type="properties:CheckboxDescription" name="containment" labelExpression="Containment" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('containment'))" isEnabledExpression="aql:false" valueExpression="aql:self.oclAsType(structure::OneWayRelationMember).containment">
+    <categories name="TransferObjectReadOnlyRelation">
+      <pages name="TransferObjectReadOnlyRelationMain" labelExpression="Main" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) = 'InheritedTransferRelation' or (self.eContainer().oclIsTypeOf(structure::EntityType) and self.getDiagramElementName(input.context().semanticDecorator()) = 'TransferRelation')" groups="//@extensions.5/@categories.5/@groups.0 //@extensions.5/@categories.5/@groups.1 //@extensions.5/@categories.5/@groups.2 //@extensions.5/@categories.5/@groups.3 //@extensions.5/@categories.5/@groups.4"/>
+      <groups name="TransferObjectReadOnlyRelation::SourceGroup" labelExpression="Properties" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.2/@groups.4">
+        <controls xsi:type="properties:CheckboxDescription" name="containment" labelExpression="Containment" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('containment'))" isEnabledExpression="aql:false" valueExpression="aql:self.containment">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="containment" valueExpression="var:newValue"/>
           </initialOperation>
@@ -2739,7 +2709,7 @@
             </style>
           </conditionalStyles>
         </controls>
-        <controls xsi:type="properties:CheckboxDescription" name="property" labelExpression="Derived" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('property'))" isEnabledExpression="aql:false" valueExpression="aql:self.oclAsType(structure::OneWayRelationMember).property">
+        <controls xsi:type="properties:CheckboxDescription" name="property" labelExpression="Derived" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('property'))" isEnabledExpression="aql:false" valueExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType) or self.property">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="property" valueExpression="var:newValue"/>
           </initialOperation>
@@ -2750,13 +2720,43 @@
           </conditionalStyles>
         </controls>
       </groups>
-      <groups name="TransferObjectInheritedRelation::getterExpressionGroup" labelExpression="Getter Expression" semanticCandidateExpression="aql:self.oclAsType(structure::OneWayRelationMember).getterExpression" preconditionExpression="aql:self.oclAsType(structure::OneWayRelationMember).property" extends="//@extensions.0/@categories.2/@groups.1"/>
-      <groups name="TransferObjectInheritedRelation::setterExpressionGroup" labelExpression="Setter Expression" semanticCandidateExpression="aql:self.oclAsType(structure::OneWayRelationMember).setterExpression" preconditionExpression="aql:self.oclAsType(structure::OneWayRelationMember).property" extends="//@extensions.0/@categories.2/@groups.1"/>
+      <groups name="TransferObjectReadOnlyRelation::getterExpressionGroup" labelExpression="Getter Expression" semanticCandidateExpression="aql:self.oclAsType(structure::OneWayRelationMember).getterExpression" preconditionExpression="aql:self.oclAsType(structure::OneWayRelationMember).property" extends="//@extensions.0/@categories.2/@groups.1"/>
+      <groups name="TransferObjectReadOnlyRelation::setterExpressionGroup" labelExpression="Setter Expression" semanticCandidateExpression="aql:self.oclAsType(structure::OneWayRelationMember).setterExpression" preconditionExpression="aql:self.oclAsType(structure::OneWayRelationMember).property" extends="//@extensions.0/@categories.2/@groups.1"/>
+      <groups name="TransferObjectReadOnlyRelation::indirectGetterExpressionGroup" labelExpression="Getter Expression" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType) and not self.property">
+        <controls xsi:type="properties:ContainerDescription" name="expressionContainer">
+          <controls xsi:type="properties:SelectDescription" name="dialect" isEnabledExpression="aql:false" valueExpression="aql:'JQL'" candidatesExpression="aql:Sequence{'JQL'}" candidateDisplayExpression="aql:candidate">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
+            </initialOperation>
+          </controls>
+          <controls xsi:type="properties:TextDescription" name="expression" isEnabledExpression="aql:false" valueExpression="aql:'self.' + self.name">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
+            </initialOperation>
+          </controls>
+          <layout xsi:type="properties:GridLayoutDescription" numberOfColumns="2"/>
+        </controls>
+      </groups>
+      <groups name="TransferObjectReadOnlyRelation::indirectSetterExpressionGroup" labelExpression="Setter Expression" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType) and not self.property">
+        <controls xsi:type="properties:ContainerDescription" name="expressionContainer">
+          <controls xsi:type="properties:SelectDescription" name="dialect" isEnabledExpression="aql:false" valueExpression="aql:'JQL'" candidatesExpression="aql:Sequence{'JQL'}" candidateDisplayExpression="aql:candidate">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
+            </initialOperation>
+          </controls>
+          <controls xsi:type="properties:TextDescription" name="expression" isEnabledExpression="aql:false" valueExpression="aql:'self.' + self.name">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
+            </initialOperation>
+          </controls>
+          <layout xsi:type="properties:GridLayoutDescription" numberOfColumns="2"/>
+        </controls>
+      </groups>
     </categories>
-    <categories name="TransferObjectIndirectRelation">
-      <pages name="TransferObjectIndirectRelationMain" labelExpression="Main" domainClass="structure::RelationFeature" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType) and (self.getDiagramElementName(input.context().semanticDecorator()) = 'IndirectTransferRelation' or self.getDiagramElementName(input.context().semanticDecorator()) = 'TransferRelation' or self.getDiagramElementName(input.context().semanticDecorator()) = 'InheritedTransferRelation')" groups="//@extensions.5/@categories.7/@groups.0 //@extensions.5/@categories.7/@groups.1 //@extensions.5/@categories.7/@groups.2"/>
-      <groups name="TransferObjectIndirectRelation::SourceGroup" labelExpression="Properties" domainClass="structure::RelationFeature" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.2/@groups.4">
-        <controls xsi:type="properties:CheckboxDescription" name="containment" labelExpression="Containment" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('containment'))" isEnabledExpression="aql:false" valueExpression="aql:if (self.oclIsTypeOf(structure::OneWayRelationMember)) then self.containment else false endif">
+    <categories name="TransferObjectTwoWayRelation">
+      <pages name="TransferObjectTwoWayRelationMain" labelExpression="Main" domainClass="structure::TwoWayRelationMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) = 'TransferRelation' or self.getDiagramElementName(input.context().semanticDecorator()) = 'InheritedTransferRelation'" groups="//@extensions.5/@categories.6/@groups.0 //@extensions.5/@categories.6/@groups.1 //@extensions.5/@categories.6/@groups.2"/>
+      <groups name="TransferObjectTwoWayRelation::SourceGroup" labelExpression="Properties" domainClass="structure::TwoWayRelationMember" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.2/@groups.4">
+        <controls xsi:type="properties:CheckboxDescription" name="containment" labelExpression="Containment" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('containment'))" isEnabledExpression="aql:false" valueExpression="aql:false">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="containment" valueExpression="var:newValue"/>
           </initialOperation>
@@ -2777,7 +2777,7 @@
           </conditionalStyles>
         </controls>
       </groups>
-      <groups name="TransferObjectIndirectRelation::getterExpressionGroup" labelExpression="Getter Expression" domainClass="structure::RelationFeature" semanticCandidateExpression="var:self">
+      <groups name="TransferObjectTwoWayRelation::indirectGetterExpressionGroup" labelExpression="Getter Expression" domainClass="structure::TwoWayRelationMember" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:ContainerDescription" name="expressionContainer">
           <controls xsi:type="properties:SelectDescription" name="dialect" isEnabledExpression="aql:false" valueExpression="aql:'JQL'" candidatesExpression="aql:Sequence{'JQL'}" candidateDisplayExpression="aql:candidate">
             <initialOperation>
@@ -2792,7 +2792,7 @@
           <layout xsi:type="properties:GridLayoutDescription" numberOfColumns="2"/>
         </controls>
       </groups>
-      <groups name="TransferObjectIndirectRelation::setterExpressionGroup" labelExpression="Setter Expression" domainClass="structure::RelationFeature" semanticCandidateExpression="var:self">
+      <groups name="TransferObjectTwoWayRelation::indirectSetterExpressionGroup" labelExpression="Setter Expression" domainClass="structure::TwoWayRelationMember" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:ContainerDescription" name="expressionContainer">
           <controls xsi:type="properties:SelectDescription" name="dialect" isEnabledExpression="aql:false" valueExpression="aql:'JQL'" candidatesExpression="aql:Sequence{'JQL'}" candidateDisplayExpression="aql:candidate">
             <initialOperation>
