@@ -111,23 +111,23 @@
    <extension point="org.eclipse.emf.ecore.extension_parser">
       <!-- @generated esm -->
       <parser
-            type="type"
+            type="judo-meta-esm-type"
             class="hu.blackbelt.judo.meta.esm.type.util.TypeResourceFactoryImpl"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.generated_package">
       <!-- @generated esm -->
       <package
-            uri="http://blackbelt.hu/judo/meta/esm/data"
-            class="hu.blackbelt.judo.meta.esm.data.DataPackage"
+            uri="http://blackbelt.hu/judo/meta/esm/structure"
+            class="hu.blackbelt.judo.meta.esm.structure.StructurePackage"
             genModel="model/esm.genmodel"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.extension_parser">
       <!-- @generated esm -->
       <parser
-            type="data"
-            class="hu.blackbelt.judo.meta.esm.data.util.DataResourceFactoryImpl"/>
+            type="judo-meta-esm-structure"
+            class="hu.blackbelt.judo.meta.esm.structure.util.StructureResourceFactoryImpl"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.generated_package">
@@ -141,7 +141,7 @@
    <extension point="org.eclipse.emf.ecore.extension_parser">
       <!-- @generated esm -->
       <parser
-            type="script"
+            type="judo-meta-esm-script"
             class="hu.blackbelt.judo.meta.esm.script.util.ScriptResourceFactoryImpl"/>
    </extension>
 
@@ -156,7 +156,7 @@
    <extension point="org.eclipse.emf.ecore.extension_parser">
       <!-- @generated esm -->
       <parser
-            type="expression"
+            type="judo-meta-esm-expression"
             class="hu.blackbelt.judo.meta.esm.expression.util.ExpressionResourceFactoryImpl"/>
    </extension>
 
@@ -171,7 +171,7 @@
    <extension point="org.eclipse.emf.ecore.extension_parser">
       <!-- @generated esm -->
       <parser
-            type="accesspoint"
+            type="judo-meta-esm-accesspoint"
             class="hu.blackbelt.judo.meta.esm.accesspoint.util.AccesspointResourceFactoryImpl"/>
    </extension>
 
@@ -194,7 +194,7 @@
    <extension point="org.eclipse.emf.ecore.extension_parser">
       <!-- @generated esm -->
       <parser
-            type="authentication"
+            type="judo-meta-esm-authentication"
             class="hu.blackbelt.judo.meta.esm.authentication.util.AuthenticationResourceFactoryImpl"/>
    </extension>
 
@@ -209,7 +209,7 @@
    <extension point="org.eclipse.emf.ecore.extension_parser">
       <!-- @generated esm -->
       <parser
-            type="authorization"
+            type="judo-meta-esm-authorization"
             class="hu.blackbelt.judo.meta.esm.authorization.util.AuthorizationResourceFactoryImpl"/>
    </extension>
 
@@ -224,22 +224,23 @@
    <extension point="org.eclipse.emf.ecore.extension_parser">
       <!-- @generated esm -->
       <parser
-            type="measure"
+            type="judo-meta-esm-measure"
             class="hu.blackbelt.judo.meta.esm.measure.util.MeasureResourceFactoryImpl"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.generated_package">
       <!-- @generated esm -->
       <package
-            uri="http://blackbelt.hu/judo/meta/esm/facade"
-            class="hu.blackbelt.judo.meta.esm.facade.FacadePackage"
+            uri="http://blackbelt.hu/judo/meta/esm/operation"
+            class="hu.blackbelt.judo.meta.esm.operation.OperationPackage"
             genModel="model/esm.genmodel"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.extension_parser">
       <!-- @generated esm -->
       <parser
-            type="facade"
-            class="hu.blackbelt.judo.meta.esm.facade.util.FacadeResourceFactoryImpl"/>
+            type="judo-meta-esm-operation"
+            class="hu.blackbelt.judo.meta.esm.operation.util.OperationResourceFactoryImpl"/>
    </extension>
+
 </plugin>
