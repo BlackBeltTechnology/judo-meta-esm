@@ -1428,7 +1428,7 @@
             </initialOperation>
             <edgeView name="edgeView"/>
           </ownedTools>
-          <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectTargetRelation" precondition="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and ((self.property or not self.containment) implies target.isMapped())">
+          <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectTargetRelation" precondition="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and ((self.oclAsType(structure::OneWayRelationMember).property or not self.oclAsType(structure::OneWayRelationMember).containment) implies target.isMapped())">
             <source name="source"/>
             <target name="target"/>
             <sourceView name="sourceView"/>
@@ -1439,7 +1439,7 @@
             </initialOperation>
             <edgeView name="edgeView"/>
           </ownedTools>
-          <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectSourceRelation" precondition="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and (target.oclIsTypeOf(structure::TransferObjectType) and (self.property implies target.isMapped()))" reconnectionKind="RECONNECT_SOURCE">
+          <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectSourceRelation" precondition="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and (target.oclIsTypeOf(structure::TransferObjectType) and (self.oclAsType(structure::OneWayRelationMember).property implies target.isMapped()))" reconnectionKind="RECONNECT_SOURCE">
             <source name="source"/>
             <target name="target"/>
             <sourceView name="sourceView"/>
