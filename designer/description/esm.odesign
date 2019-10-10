@@ -39,7 +39,7 @@
         <audits auditExpression="aql:self.property implies self.eContainer().isMapped()"/>
       </ownedRules>
     </validationSet>
-    <ownedRepresentations xsi:type="description_1:DiagramDescription" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.5/@ownedTools[name='dropEntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@toolSections.0/@ownedTools[name='dropPackage'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='TypeLayer']/@toolSections.0/@ownedTools[name='dropFlatPrimitive'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='TypeLayer']/@toolSections.0/@ownedTools[name='dropEnumeration'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.0/@ownedTools[name='dropAccessPoint']" name="diagramEntity" label="EntityType Diagram" domainClass="namespace::Namespace" enablePopupBars="true">
+    <ownedRepresentations xsi:type="description_1:DiagramDescription" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@toolSections.0/@ownedTools[name='dropPackage'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='TypeLayer']/@toolSections.0/@ownedTools[name='dropFlatPrimitive'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='TypeLayer']/@toolSections.0/@ownedTools[name='dropEnumeration'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.0/@ownedTools[name='dropAccessPoint'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.0/@ownedTools[name='dropEntityType']" name="diagramEntity" label="EntityType Diagram" domainClass="namespace::Namespace" enablePopupBars="true">
       <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
@@ -251,31 +251,6 @@
             </initialOperation>
           </ownedTools>
         </toolSections>
-        <toolSections name="addElements">
-          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropEntityType" precondition="aql:true" forceRefresh="true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" dragSource="BOTH">
-            <oldContainer name="oldSemanticContainer"/>
-            <newContainer name="newSemanticContainer"/>
-            <element name="element"/>
-            <newViewContainer name="newContainerView"/>
-            <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.oclIsTypeOf(tree::DTreeItem)">
-                  <subModelOperations xsi:type="tool_1:Let" variableName="element" valueExpression="aql:element.eGet('target')"/>
-                </subModelOperations>
-                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newContainerView.oclAsType(diagram::DDiagram).activatedLayers->exists(layer | layer.name = 'EntityLayer')">
-                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:element">
-                    <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" containerViewExpression="var:newContainerView"/>
-                  </subModelOperations>
-                </subModelOperations>
-                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newContainerView.oclAsType(diagram::DDiagram).activatedLayers->exists(layer | layer.name = 'ServiceLayer')">
-                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:element">
-                    <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" containerViewExpression="var:newContainerView"/>
-                  </subModelOperations>
-                </subModelOperations>
-              </firstModelOperations>
-            </initialOperation>
-          </ownedTools>
-        </toolSections>
       </defaultLayer>
       <additionalLayers name="EntityLayer" activeByDefault="true">
         <edgeMappings name="OneWayRelation" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.2/@ownedTools[name='deleteRelation']" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" targetFinderExpression="feature:target" sourceFinderExpression="feature:eContainer" domainClass="structure::OneWayRelationMember" useDomainElement="true" reconnections="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.3/@ownedTools[name='reconnectTargetOneWayRelation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.3/@ownedTools[name='reconnectSourceOneWayRelation']">
@@ -355,21 +330,34 @@
           </style>
         </containerMappings>
         <toolSections name="addElements">
-          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropAttribute" precondition="aql:true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeCompartment']/@subNodeMappings[name='Attribute']" dragSource="BOTH">
+          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropEntityType" precondition="aql:true" forceRefresh="true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" dragSource="PROJECT_EXPLORER">
             <oldContainer name="oldSemanticContainer"/>
             <newContainer name="newSemanticContainer"/>
             <element name="element"/>
             <newViewContainer name="newContainerView"/>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.oclIsTypeOf(tree::DTreeItem)">
-                  <subModelOperations xsi:type="tool_1:Let" variableName="element" valueExpression="aql:element.eGet('target')"/>
-                </subModelOperations>
-                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.oclIsKindOf(structure::DataMember)">
-                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:newSemanticContainer">
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="attributes" valueExpression="var:element"/>
+                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newContainerView.oclAsType(diagram::DDiagram).activatedLayers->exists(layer | layer.name = 'EntityLayer')">
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:element">
+                    <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" containerViewExpression="var:newContainerView"/>
                   </subModelOperations>
                 </subModelOperations>
+                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newContainerView.oclAsType(diagram::DDiagram).activatedLayers->exists(layer | layer.name = 'ServiceLayer')">
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:element">
+                    <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" containerViewExpression="var:newContainerView"/>
+                  </subModelOperations>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropAttribute" precondition="aql:true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeCompartment']/@subNodeMappings[name='Attribute']">
+            <oldContainer name="oldSemanticContainer"/>
+            <newContainer name="newSemanticContainer"/>
+            <element name="element"/>
+            <newViewContainer name="newContainerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:newSemanticContainer">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="attributes" valueExpression="var:element"/>
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
@@ -412,21 +400,14 @@
               </initialOperation>
             </menuItemDescription>
           </ownedTools>
-          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropRelation" precondition="aql:true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationCompartment']/@subNodeMappings[name='Relation']" dragSource="BOTH">
+          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropRelation" precondition="aql:true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationCompartment']/@subNodeMappings[name='Relation']">
             <oldContainer name="oldSemanticContainer"/>
             <newContainer name="newSemanticContainer"/>
             <element name="element"/>
             <newViewContainer name="newContainerView"/>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.oclIsTypeOf(tree::DTreeItem)">
-                  <subModelOperations xsi:type="tool_1:Let" variableName="element" valueExpression="aql:element.eGet('target')"/>
-                </subModelOperations>
-                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.oclIsKindOf(structure::RelationFeature)">
-                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:newSemanticContainer">
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="relations" valueExpression="var:element"/>
-                  </subModelOperations>
-                </subModelOperations>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:newSemanticContainer">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="relations" valueExpression="var:element"/>
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
@@ -669,22 +650,30 @@
           </style>
         </containerMappings>
         <toolSections name="addElements">
-          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropFlatPrimitive" precondition="aql:true" forceRefresh="true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='TypeLayer']/@containerMappings[name='FlatPrimitive']" dragSource="BOTH">
+          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropFlatPrimitive" precondition="aql:true" forceRefresh="true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='TypeLayer']/@containerMappings[name='FlatPrimitive']" dragSource="PROJECT_EXPLORER">
             <oldContainer name="oldSemanticContainer"/>
             <newContainer name="newSemanticContainer"/>
             <element name="element"/>
             <newViewContainer name="newContainerView"/>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:newContainerView"/>
+              <firstModelOperations xsi:type="tool_1:If" conditionExpression="aql:newContainerView.oclAsType(diagram::DDiagram).activatedLayers->exists(layer | layer.name = 'TypeLayer')">
+                <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:element">
+                  <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='TypeLayer']/@containerMappings[name='FlatPrimitive']" containerViewExpression="var:newContainerView"/>
+                </subModelOperations>
+              </firstModelOperations>
             </initialOperation>
           </ownedTools>
-          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropEnumeration" precondition="aql:true" forceRefresh="true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='TypeLayer']/@containerMappings[name='Enumeration']" dragSource="BOTH">
+          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropEnumeration" precondition="aql:true" forceRefresh="true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='TypeLayer']/@containerMappings[name='Enumeration']" dragSource="PROJECT_EXPLORER">
             <oldContainer name="oldSemanticContainer"/>
             <newContainer name="newSemanticContainer"/>
             <element name="element"/>
             <newViewContainer name="newContainerView"/>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:newContainerView"/>
+              <firstModelOperations xsi:type="tool_1:If" conditionExpression="aql:newContainerView.oclAsType(diagram::DDiagram).activatedLayers->exists(layer | layer.name = 'TypeLayer')">
+                <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:element">
+                  <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='TypeLayer']/@containerMappings[name='Enumeration']" containerViewExpression="var:newContainerView"/>
+                </subModelOperations>
+              </firstModelOperations>
             </initialOperation>
           </ownedTools>
         </toolSections>
@@ -897,7 +886,7 @@
           </style>
         </containerMappings>
         <toolSections name="addElements">
-          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropPackage" precondition="aql:true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@containerMappings[name='Package']" dragSource="BOTH">
+          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropPackage" precondition="aql:true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@containerMappings[name='Package']" dragSource="PROJECT_EXPLORER">
             <oldContainer name="oldSemanticContainer"/>
             <newContainer name="newSemanticContainer"/>
             <element name="element"/>
@@ -919,39 +908,25 @@
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
-          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropStaticData" precondition="aql:true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@containerMappings[name='Package']/@subContainerMappings[name='StaticDataContainer']/@subNodeMappings[name='StaticData']" dragSource="BOTH">
+          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropStaticData" precondition="aql:true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@containerMappings[name='Package']/@subContainerMappings[name='StaticDataContainer']/@subNodeMappings[name='StaticData']">
             <oldContainer name="oldSemanticContainer"/>
             <newContainer name="newSemanticContainer"/>
             <element name="element"/>
             <newViewContainer name="newContainerView"/>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.oclIsTypeOf(tree::DTreeItem)">
-                  <subModelOperations xsi:type="tool_1:Let" variableName="element" valueExpression="aql:element.eGet('target')"/>
-                </subModelOperations>
-                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.oclIsKindOf(structure::StaticData)">
-                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:newSemanticContainer">
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="elements" valueExpression="var:element"/>
-                  </subModelOperations>
-                </subModelOperations>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:newSemanticContainer">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="elements" valueExpression="var:element"/>
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
-          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropStaticNavigation" precondition="aql:true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@containerMappings[name='Package']/@subContainerMappings[name='StaticNavigationContainer']/@subNodeMappings[name='StaticNavigation']" dragSource="BOTH">
+          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropStaticNavigation" precondition="aql:true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@containerMappings[name='Package']/@subContainerMappings[name='StaticNavigationContainer']/@subNodeMappings[name='StaticNavigation']">
             <oldContainer name="oldSemanticContainer"/>
             <newContainer name="newSemanticContainer"/>
             <element name="element"/>
             <newViewContainer name="newContainerView"/>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.oclIsTypeOf(tree::DTreeItem)">
-                  <subModelOperations xsi:type="tool_1:Let" variableName="element" valueExpression="aql:element.eGet('target')"/>
-                </subModelOperations>
-                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.oclIsKindOf(structure::StaticNavigation)">
-                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:newSemanticContainer">
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="elements" valueExpression="var:element"/>
-                  </subModelOperations>
-                </subModelOperations>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:newSemanticContainer">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="elements" valueExpression="var:element"/>
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
@@ -1161,18 +1136,20 @@
           </style>
         </containerMappings>
         <toolSections name="addElements">
-          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropAccessPoint" precondition="aql:true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='AccessPoint']" dragSource="BOTH">
+          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropAccessPoint" precondition="aql:true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='AccessPoint']" dragSource="PROJECT_EXPLORER">
             <oldContainer name="oldSemanticContainer"/>
             <newContainer name="newSemanticContainer"/>
             <element name="element"/>
             <newViewContainer name="newContainerView"/>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:element">
-                <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='AccessPoint']" containerViewExpression="var:newContainerView"/>
+              <firstModelOperations xsi:type="tool_1:If" conditionExpression="aql:newContainerView.oclAsType(diagram::DDiagram).activatedLayers->exists(layer | layer.name = 'ServiceLayer')">
+                <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:element">
+                  <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='AccessPoint']" containerViewExpression="var:newContainerView"/>
+                </subModelOperations>
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
-          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropUnboundOperationOrExposedService" precondition="aql:true" forceRefresh="true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@containerMappings[name='Package']/@subContainerMappings[name='UnoundOperationContainer']/@subNodeMappings[name='UnboundOperation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='AccessPoint']/@subContainerMappings[name='ExposedServiceCompartment']/@subNodeMappings[name='ExposedService']" dragSource="BOTH">
+          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropUnboundOperationOrExposedService" precondition="aql:true" forceRefresh="true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@containerMappings[name='Package']/@subContainerMappings[name='UnoundOperationContainer']/@subNodeMappings[name='UnboundOperation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='AccessPoint']/@subContainerMappings[name='ExposedServiceCompartment']/@subNodeMappings[name='ExposedService']">
             <oldContainer name="oldSemanticContainer"/>
             <newContainer name="newSemanticContainer"/>
             <element name="element"/>
@@ -1223,25 +1200,20 @@
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
-          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropBoundOperation" precondition="aql:true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='OperationCompartment']/@subNodeMappings[name='Operation']" dragSource="BOTH">
+          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropBoundOperation" precondition="aql:true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='OperationCompartment']/@subNodeMappings[name='Operation']">
             <oldContainer name="oldSemanticContainer"/>
             <newContainer name="newSemanticContainer"/>
             <element name="element"/>
             <newViewContainer name="newContainerView"/>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.oclIsTypeOf(tree::DTreeItem)">
-                  <subModelOperations xsi:type="tool_1:Let" variableName="element" valueExpression="aql:element.eGet('target')"/>
-                </subModelOperations>
-                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.oclIsKindOf(operation::BoundOperation) and newSemanticContainer.oclAsType(structure::Class).isMapped()">
-                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:newSemanticContainer">
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="operations" valueExpression="var:element"/>
-                  </subModelOperations>
+              <firstModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.oclIsKindOf(operation::BoundOperation) and newSemanticContainer.oclAsType(structure::Class).isMapped()">
+                <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:newSemanticContainer">
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="operations" valueExpression="var:element"/>
                 </subModelOperations>
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
-          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropExposedGraph" precondition="aql:true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='AccessPoint']/@subContainerMappings[name='ExposedGraphCompartment']/@subNodeMappings[name='ExposedGraph']" dragSource="BOTH">
+          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropExposedGraph" precondition="aql:true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='AccessPoint']/@subContainerMappings[name='ExposedGraphCompartment']/@subNodeMappings[name='ExposedGraph']">
             <oldContainer name="oldSemanticContainer"/>
             <newContainer name="newSemanticContainer"/>
             <element name="element"/>
