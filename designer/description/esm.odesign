@@ -330,7 +330,7 @@
           </style>
         </containerMappings>
         <toolSections name="addElements">
-          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropEntityType" precondition="aql:true" forceRefresh="true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" dragSource="PROJECT_EXPLORER">
+          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropEntityType" precondition="aql:true" forceRefresh="true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" dragSource="PROJECT_EXPLORER">
             <oldContainer name="oldSemanticContainer"/>
             <newContainer name="newSemanticContainer"/>
             <element name="element"/>
@@ -1670,29 +1670,30 @@
         </toolSections>
       </defaultLayer>
     </ownedRepresentations>
-    <ownedRepresentations xsi:type="description_3:TreeDescription" name="modelTree" domainClass="namespace::Model" preconditionExpression="aql:self.oclIsTypeOf(namespace::Model)">
+    <ownedRepresentations xsi:type="description_3:TreeDescription" name="modelTree" initialisation="true" showOnStartup="true" domainClass="namespace::Model">
       <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
-      <subItemMappings name="model" domainClass="namespace::Model" preconditionExpression="aql:self.oclIsTypeOf(namespace::Model)" semanticCandidatesExpression="var:self">
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//authorization"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//expression"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//gui"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//measure"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//operation"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//script"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//structure"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//type"/>
+      <subItemMappings name="model" domainClass="namespace::Model" semanticCandidatesExpression="var:self">
         <defaultStyle labelSize="9" labelExpression="aql:self.eClass().name + ' ' + self.name">
           <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
           <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
         </defaultStyle>
-        <subItemMappings name="namedElement" domainClass="namespace::NamedElement" semanticCandidatesExpression="aql:self.eContents()->select(e | e.oclIsKindOf(namespace::NamedElement))->sortedBy(f | f.eClass().name.concat(f.name))" reusedTreeItemMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='modelTree']/@subItemMappings[name='model']/@subItemMappings[name='namedElement']">
-          <defaultStyle labelSize="9" labelExpression="aql:self.eClass().name + ' ' + self.getLabel()">
+        <subItemMappings name="Package" domainClass="namespace::Package" semanticCandidatesExpression="aql:self.eContents()->select(e | e.oclIsTypeOf(namespace::Package))->sortedBy(f | f.name)" reusedTreeItemMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='modelTree']/@subItemMappings[name='model']/@subItemMappings[name='Package'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='modelTree']/@subItemMappings[name='model']/@subItemMappings[name='UnboundOperation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='modelTree']/@subItemMappings[name='model']/@subItemMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='modelTree']/@subItemMappings[name='model']/@subItemMappings[name='TransferObjectType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='modelTree']/@subItemMappings[name='model']/@subItemMappings[name='AccessPoint'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='modelTree']/@subItemMappings[name='model']/@subItemMappings[name='DataType']">
+          <defaultStyle labelSize="9" labelExpression="aql:self.getLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/package.gif">
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
           </defaultStyle>
-          <dropTools name="dropNamespaceElement" precondition="aql:self.oclIsKindOf(namespace::NamespaceElement)" forceRefresh="true">
+          <dropTools name="dropNamespaceElement" precondition="aql:self.oclIsKindOf(namespace::NamespaceElement)" forceRefresh="true" elementsToSelect="var:element">
             <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="var:newContainer">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="elements" valueExpression="var:element"/>
             </firstModelOperation>
@@ -1703,7 +1704,103 @@
             <precedingSiblings name="precedingSiblings" documentation="The list of all the preceding siblings in a Drag and Drop operation"/>
           </dropTools>
         </subItemMappings>
-        <dropTools name="dropNamespaceElement" precondition="aql:self.oclIsKindOf(namespace::NamespaceElement)" forceRefresh="true">
+        <subItemMappings name="UnboundOperation" domainClass="operation::UnboundOperation" semanticCandidatesExpression="aql:self.eContents()->sortedBy(f | f.name)">
+          <defaultStyle labelSize="9" labelExpression="aql:self.getLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/operation.gif">
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+          </defaultStyle>
+        </subItemMappings>
+        <subItemMappings name="EntityType" domainClass="structure::EntityType" semanticCandidatesExpression="aql:self.eContents()->select(e | e.oclIsTypeOf(structure::EntityType))->sortedBy(f | f.name)">
+          <defaultStyle labelSize="9" labelExpression="aql:self.getLabel() + if (self.getSuperClasses()->size() > 0) then '  ->  ' + self.getSuperClasses().getLabel()->sep(', ')->toString() else '' endif" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/table.gif">
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+          </defaultStyle>
+          <subItemMappings name="DataMember" domainClass="structure::DataMember" semanticCandidatesExpression="aql:self.attributes->sortedBy(f | f.name)">
+            <defaultStyle labelSize="9" labelExpression="aql:self.getLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.gif">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </defaultStyle>
+          </subItemMappings>
+          <subItemMappings name="RelationFeature" domainClass="structure::RelationFeature" semanticCandidatesExpression="aql:self.relations->sortedBy(f | f.name)">
+            <defaultStyle labelSize="9" labelExpression="aql:self.getLabel() + ' : ' + self.oclAsType(structure::RelationFeature).target.name" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.gif">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </defaultStyle>
+          </subItemMappings>
+        </subItemMappings>
+        <subItemMappings name="TransferObjectType" domainClass="structure::TransferObjectType" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType)" semanticCandidatesExpression="aql:self.eContents()->select(e | e.oclIsTypeOf(structure::TransferObjectType))->sortedBy(f | f.name)">
+          <defaultStyle labelSize="9" labelExpression="aql:self.getLabel() + if (self.getSuperClasses()->size() > 0) then '  ->  ' + self.getSuperClasses().getLabel()->sep(', ')->toString() else '' endif" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/table.gif">
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+          </defaultStyle>
+          <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(structure::TransferObjectType) and not self.isMapped()">
+            <style labelSize="9" labelExpression="aql:self.getLabel() + if (self.getSuperClasses()->size() > 0) then '  ->  ' + self.getSuperClasses().getLabel()->sep(', ')->toString() else '' endif" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/transferobjecttype.gif">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </style>
+          </conditionalStyles>
+          <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(structure::TransferObjectType) and self.isMapped()">
+            <style labelSize="9" labelExpression="aql:self.getLabel() + if (self.getSuperClasses()->size() > 0) then '  ->  ' + self.getSuperClasses().getLabel()->sep(', ')->toString() else '' endif" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/mapping.gif">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </style>
+          </conditionalStyles>
+          <subItemMappings name="DataMember" domainClass="structure::DataMember" semanticCandidatesExpression="aql:self.attributes->sortedBy(f | f.name)">
+            <defaultStyle labelSize="9" labelExpression="aql:self.getLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.gif">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </defaultStyle>
+          </subItemMappings>
+          <subItemMappings name="RelationFeature" domainClass="structure::RelationFeature" semanticCandidatesExpression="aql:self.relations->sortedBy(f | f.name)">
+            <defaultStyle labelSize="9" labelExpression="aql:self.getLabel() + ' : ' + self.oclAsType(structure::RelationFeature).target.name" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.gif">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </defaultStyle>
+          </subItemMappings>
+          <subItemMappings name="BoundOperation" domainClass="operation::BoundOperation" semanticCandidatesExpression="aql:self.operations->sortedBy(f | f.name)">
+            <defaultStyle labelSize="9" labelExpression="aql:self.getLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/operation.gif">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </defaultStyle>
+          </subItemMappings>
+        </subItemMappings>
+        <subItemMappings name="AccessPoint" domainClass="accesspoint::AccessPoint" semanticCandidatesExpression="aql:self.eContents()->select(e | e.oclIsTypeOf(accesspoint::AccessPoint))->sortedBy(f | f.name)">
+          <defaultStyle labelSize="9" labelExpression="aql:self.getLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/accesspoint.gif">
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+          </defaultStyle>
+          <subItemMappings name="ExposedGraph" domainClass="accesspoint::ExposedGraph" semanticCandidatesExpression="aql:self.exposedGraphs->sortedBy(f | f.name)">
+            <defaultStyle labelSize="9" labelExpression="aql:self.getLabel() + ' : ' + self.oclAsType(accesspoint::ExposedGraph).target.name" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/exposedgraph.gif">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </defaultStyle>
+          </subItemMappings>
+          <subItemMappings name="ExposedService" domainClass="operation::UnboundOperation" semanticCandidatesExpression="aql:self.exposedServices.operation->sortedBy(f | f.name)">
+            <defaultStyle labelSize="9" labelExpression="aql:self.getLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/exposedservice_4.gif">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </defaultStyle>
+          </subItemMappings>
+        </subItemMappings>
+        <subItemMappings name="DataType" domainClass="type::DataType" semanticCandidatesExpression="aql:self.eContents()->select(e | e.oclIsKindOf(type::DataType))->sortedBy(f | f.name)">
+          <defaultStyle labelSize="9" labelExpression="aql:self.getLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datatype.gif">
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+          </defaultStyle>
+          <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(type::EnumerationType)">
+            <style labelSize="9" labelExpression="aql:self.name" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/enum.gif">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </style>
+          </conditionalStyles>
+          <subItemMappings name="EnumerationMember" domainClass="type::EnumerationMember" semanticCandidatesExpression="aql:if (self.oclIsTypeOf(type::EnumerationType)) then self.oclAsType(type::EnumerationType).members->sortedBy(f | f.name) else null endif">
+            <defaultStyle labelSize="9" labelExpression="aql:self.getLabel() + ' = ' + self.ordinal" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.gif">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </defaultStyle>
+          </subItemMappings>
+        </subItemMappings>
+        <dropTools name="dropNamespaceElement" precondition="aql:self.oclIsKindOf(namespace::NamespaceElement)" forceRefresh="true" elementsToSelect="var:element">
           <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="var:newContainer">
             <subModelOperations xsi:type="tool_1:SetValue" featureName="elements" valueExpression="var:element"/>
           </firstModelOperation>
@@ -1719,6 +1816,18 @@
     <ownedJavaExtensions qualifiedClassName="org.eclipse.sirius.common.tools.api.interpreter.StandardServices"/>
   </ownedViewpoints>
   <extensions xsi:type="properties:ViewExtensionDescription" name="Generic Properties">
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#/"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//authorization"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//expression"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//gui"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//measure"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//operation"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//script"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//structure"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//type"/>
     <categories name="Default">
       <pages name="DiagramMain" labelExpression="Main" domainClass="diagram::DSemanticDiagram" semanticCandidateExpression="var:self">
         <extends href="platform:/plugin/org.eclipse.sirius.properties.defaultrules/model/properties.odesign#//@extensions.0/@categories.0/@pages.0"/>
@@ -2038,6 +2147,17 @@
   </extensions>
   <extensions xsi:type="properties:ViewExtensionDescription" name="Model Properties">
     <metamodels href="http://blackbelt.hu/judo/meta/esm#/"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//authorization"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//expression"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//gui"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//measure"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//operation"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//script"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//structure"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//type"/>
     <categories name="Package">
       <pages name="PackageMain" labelExpression="Main" domainClass="namespace::Package" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.0/@groups.0"/>
       <groups name="Package::PropertiesGroup" labelExpression="Properties" domainClass="namespace::Package" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.0"/>
