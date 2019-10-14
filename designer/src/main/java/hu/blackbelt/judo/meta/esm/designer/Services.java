@@ -50,6 +50,13 @@ public class Services {
 		return ((DDiagramElement)obj).getDiagramElementMapping().getName();
 	}
 
+	// deletes the diagram
+	public static boolean deleteDiagram(DSemanticDiagram self) {
+		EcoreUtil.delete(self);
+		
+		return true;
+	}
+	
 	///////////////////
 	//
 	// Label providers

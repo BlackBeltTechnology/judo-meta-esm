@@ -1683,12 +1683,31 @@
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//script"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//structure"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//type"/>
-      <subItemMappings name="model" domainClass="namespace::Model" semanticCandidatesExpression="var:self">
+      <metamodel href="http://www.eclipse.org/sirius/diagram/1.1.0#/"/>
+      <metamodel href="http://www.eclipse.org/sirius/diagram/1.1.0#//description"/>
+      <subItemMappings name="model" detailDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='modelTree']/@ownedRepresentationCreationDescriptions[name='createEntityDiagram']" domainClass="namespace::Model" semanticCandidatesExpression="var:self">
         <defaultStyle labelSize="9" labelExpression="aql:self.eClass().name + ' ' + self.name">
           <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
           <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
         </defaultStyle>
-        <subItemMappings name="Package" domainClass="namespace::Package" semanticCandidatesExpression="aql:self.eContents()->select(e | e.oclIsTypeOf(namespace::Package))->sortedBy(f | f.name)" reusedTreeItemMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='modelTree']/@subItemMappings[name='model']/@subItemMappings[name='Package'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='modelTree']/@subItemMappings[name='model']/@subItemMappings[name='UnboundOperation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='modelTree']/@subItemMappings[name='model']/@subItemMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='modelTree']/@subItemMappings[name='model']/@subItemMappings[name='TransferObjectType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='modelTree']/@subItemMappings[name='model']/@subItemMappings[name='AccessPoint'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='modelTree']/@subItemMappings[name='model']/@subItemMappings[name='DataType']">
+        <subItemMappings name="EntityDiagram" semanticElements="aql:view.getAllInstancesOf(diagram::DDiagram)" domainClass="diagram::DSemanticDiagram" semanticCandidatesExpression="aql:self.eInverse()->filter(diagram::DSemanticDiagram)">
+          <defaultStyle labelSize="9">
+            <labelFormat>italic</labelFormat>
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+          </defaultStyle>
+          <delete name="deleteEntityDiagram">
+            <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="self">
+              <subModelOperations xsi:type="tool_1:For" expression="aql:self.eInverse()->filter(description::DModelElement)">
+                <subModelOperations xsi:type="tool_1:RemoveElement"/>
+              </subModelOperations>
+              <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.deleteDiagram()"/>
+            </firstModelOperation>
+            <variables name="root" documentation="The semantic element of the tree."/>
+            <variables name="element" documentation="The currently edited element."/>
+          </delete>
+        </subItemMappings>
+        <subItemMappings name="Package" detailDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='modelTree']/@ownedRepresentationCreationDescriptions[name='createEntityDiagram']" semanticElements="aql:view.getAllInstancesOf(diagram::DDiagram)" domainClass="namespace::Package" semanticCandidatesExpression="aql:self.eContents()->select(e | e.oclIsTypeOf(namespace::Package))->sortedBy(f | f.name)" reusedTreeItemMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='modelTree']/@subItemMappings[name='model']/@subItemMappings[name='EntityDiagram'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='modelTree']/@subItemMappings[name='model']/@subItemMappings[name='Package'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='modelTree']/@subItemMappings[name='model']/@subItemMappings[name='UnboundOperation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='modelTree']/@subItemMappings[name='model']/@subItemMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='modelTree']/@subItemMappings[name='model']/@subItemMappings[name='TransferObjectType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='modelTree']/@subItemMappings[name='model']/@subItemMappings[name='AccessPoint'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='modelTree']/@subItemMappings[name='model']/@subItemMappings[name='DataType']">
           <defaultStyle labelSize="9" labelExpression="aql:self.getLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/package.gif">
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
@@ -1811,6 +1830,11 @@
           <precedingSiblings name="precedingSiblings" documentation="The list of all the preceding siblings in a Drag and Drop operation"/>
         </dropTools>
       </subItemMappings>
+      <ownedRepresentationCreationDescriptions xsi:type="tool:DiagramCreationDescription" name="createEntityDiagram" diagramDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']">
+        <initialOperation/>
+        <containerViewVariable name="containerView"/>
+        <representationNameVariable name="diagramName"/>
+      </ownedRepresentationCreationDescriptions>
     </ownedRepresentations>
     <ownedJavaExtensions qualifiedClassName="hu.blackbelt.judo.meta.esm.designer.Services"/>
     <ownedJavaExtensions qualifiedClassName="org.eclipse.sirius.common.tools.api.interpreter.StandardServices"/>
