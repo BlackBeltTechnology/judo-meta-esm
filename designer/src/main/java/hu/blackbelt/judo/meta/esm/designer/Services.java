@@ -399,6 +399,8 @@ public class Services {
     			deleteClass((Class)element);
     		} else if (element instanceof Measure) {
     			deleteMeasure((Measure)element);
+    		} else if (element instanceof UnboundOperation) {
+    			deleteUnboundOperation((UnboundOperation)element);
     		}
     	}
 
@@ -418,7 +420,25 @@ public class Services {
 		return true;
 	}
 
-    // deletes the unit and all of the definition terms that designate the unit
+    // deletes the operation and its exposed services if they exist
+	public static Boolean deleteUnboundOperation(UnboundOperation self) {
+		EList<EObject> references = getAllInstancesOf(self, AccesspointPackage.eINSTANCE.getEClassifier("ExposedService"));
+    	Iterator<EObject> iter = references.iterator();
+		
+    	while (iter.hasNext()) {
+    		ExposedService reference = (ExposedService)iter.next();
+    		
+    		if (getFQName(reference.getOperation()).equalsIgnoreCase(getFQName(self))) {
+    			EcoreUtil.delete(reference);
+    		}
+    	}
+
+    	EcoreUtil.delete(self);
+    	
+		return true;
+	}
+
+	// deletes the unit and all of the definition terms that designate the unit
 	public static Boolean deleteUnit(Unit self) {
 		System.out.println("deleteUnit");
 		EList<EObject> terms = getAllInstancesOf(self, MeasurePackage.eINSTANCE.getEClassifier("MeasureDefinitionTerm"));
