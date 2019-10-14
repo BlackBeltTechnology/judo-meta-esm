@@ -9,6 +9,7 @@ import static java.util.Collections.singletonMap;
 
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.Arrays;
 import java.util.Collection;
 
 import org.eclipse.epsilon.common.util.UriUtil;
@@ -42,7 +43,7 @@ public class EsmEpsilonValidator {
                                 .resource(esmModel.getResource())
                                 .validateModel(false)
                                 .build()))
-                .injectContexts(singletonMap("esmUtils", new EsmUtils(esmModel.getResourceSet(),false)))
+                .injectContexts(singletonMap("esmUtils", new EsmUtils(esmModel.getResourceSet(), false)))
                 .build();
 		
 		try {
@@ -80,5 +81,4 @@ public class EsmEpsilonValidator {
         return esmRoot;
 
     }
-	
 }
