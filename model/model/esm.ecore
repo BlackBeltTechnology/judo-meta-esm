@@ -74,6 +74,8 @@
           defaultValueLiteral="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="constraints" upperBound="-1"
           eType="#//structure/InvariantConstraint" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="sequences" upperBound="-1"
+          eType="#//structure/EntitySequence" containment="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="TwoWayRelationMember" eSuperTypes="#//structure/RelationFeature">
       <eStructuralFeatures xsi:type="ecore:EReference" name="partner" lowerBound="1"
@@ -148,6 +150,18 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="logicalexpressiontype"
           lowerBound="1" eType="#//expression/LogicalExpressionType" containment="true"/>
     </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Sequence" abstract="true">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="initialValue" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" defaultValueLiteral="0"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="increment" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" defaultValueLiteral="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="maximumValue" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="cyclic" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="false"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="EntitySequence" eSuperTypes="#//structure/Sequence #//namespace/NamedElement"/>
+    <eClassifiers xsi:type="ecore:EClass" name="NamespaceSequence" eSuperTypes="#//structure/Sequence #//namespace/NamespaceElement"/>
   </eSubpackages>
   <eSubpackages name="script" nsURI="http://blackbelt.hu/judo/meta/esm/script" nsPrefix="script">
     <eClassifiers xsi:type="ecore:EDataType" name="Script" instanceClassName="java.lang.String"/>

@@ -71,6 +71,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/EntityType/abstract"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/EntityType/defaultAccesspoint"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/EntityType/constraints"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/EntityType/sequences"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/TwoWayRelationMember">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
@@ -127,6 +128,14 @@
       <genClasses ecoreClass="esm.ecore#//structure/InvariantConstraint">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/InvariantConstraint/logicalexpressiontype"/>
       </genClasses>
+      <genClasses ecoreClass="esm.ecore#//structure/Sequence">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/Sequence/initialValue"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/Sequence/increment"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/Sequence/maximumValue"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/Sequence/cyclic"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//structure/EntitySequence"/>
+      <genClasses ecoreClass="esm.ecore#//structure/NamespaceSequence"/>
     </nestedGenPackages>
     <nestedGenPackages prefix="Script" basePackage="hu.blackbelt.judo.meta.esm" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
