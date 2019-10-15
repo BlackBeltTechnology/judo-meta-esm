@@ -183,7 +183,7 @@
     <eClassifiers xsi:type="ecore:EClass" name="ExpressionType" abstract="true">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="expression" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="dialect" lowerBound="1"
-          eType="#//expression/ExpressionDialect"/>
+          eType="#//expression/ExpressionDialect" defaultValueLiteral="JQL"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="ExpressionDialect">
       <eLiterals name="JQL"/>
