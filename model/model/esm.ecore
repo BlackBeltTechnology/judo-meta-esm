@@ -60,7 +60,10 @@
     <eClassifiers xsi:type="ecore:EDataType" name="XmlNamespace" instanceClassName="java.lang.String"/>
     <eClassifiers xsi:type="ecore:EDataType" name="XmlElement" instanceClassName="java.lang.String"/>
     <eClassifiers xsi:type="ecore:EClass" name="DateType" eSuperTypes="#//type/FlatPrimitiveType"/>
-    <eClassifiers xsi:type="ecore:EClass" name="TimestampType" eSuperTypes="#//type/FlatPrimitiveType"/>
+    <eClassifiers xsi:type="ecore:EClass" name="TimestampType" eSuperTypes="#//type/FlatPrimitiveType">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="baseUnit" lowerBound="1"
+          eType="#//measure/DurationType" defaultValueLiteral="second"/>
+    </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="FlatPrimitiveType" abstract="true"
         eSuperTypes="#//type/Primitive"/>
   </eSubpackages>

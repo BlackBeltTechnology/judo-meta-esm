@@ -60,7 +60,9 @@
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//type/PasswordType"/>
       <genClasses ecoreClass="esm.ecore#//type/DateType"/>
-      <genClasses ecoreClass="esm.ecore#//type/TimestampType"/>
+      <genClasses ecoreClass="esm.ecore#//type/TimestampType">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//type/TimestampType/baseUnit"/>
+      </genClasses>
       <genClasses image="false" ecoreClass="esm.ecore#//type/FlatPrimitiveType"/>
     </nestedGenPackages>
     <nestedGenPackages prefix="Structure" basePackage="hu.blackbelt.judo.meta.esm"
