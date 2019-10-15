@@ -72,9 +72,6 @@
     <eClassifiers xsi:type="ecore:EClass" name="EntityType" eSuperTypes="#//structure/TransferObjectType">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="abstract" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="defaultAccesspoint" lowerBound="1"
-          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
-          defaultValueLiteral="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="constraints" upperBound="-1"
           eType="#//structure/InvariantConstraint" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="sequences" upperBound="-1"
@@ -205,6 +202,9 @@
           eType="#//accesspoint/ExposedService" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="exposedGraphs" upperBound="-1"
           eType="#//accesspoint/ExposedGraph" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="defaultAccesspoint" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="ExposedGraph" eSuperTypes="#//structure/StaticNavigation"/>
     <eClassifiers xsi:type="ecore:EClass" name="ExposedService" eSuperTypes="#//namespace/Element">

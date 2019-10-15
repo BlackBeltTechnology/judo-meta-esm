@@ -71,7 +71,6 @@
         ecorePackage="esm.ecore#//structure">
       <genClasses ecoreClass="esm.ecore#//structure/EntityType">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/EntityType/abstract"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/EntityType/defaultAccesspoint"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/EntityType/constraints"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/EntityType/sequences"/>
       </genClasses>
@@ -175,6 +174,7 @@
       <genClasses ecoreClass="esm.ecore#//accesspoint/AccessPoint">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//accesspoint/AccessPoint/exposedServices"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//accesspoint/AccessPoint/exposedGraphs"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/AccessPoint/defaultAccesspoint"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//accesspoint/ExposedGraph"/>
       <genClasses ecoreClass="esm.ecore#//accesspoint/ExposedService">
