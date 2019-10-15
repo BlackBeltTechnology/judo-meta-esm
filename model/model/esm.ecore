@@ -117,8 +117,6 @@
           eType="#//structure/RelationFeature" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="attributes" upperBound="-1"
           eType="#//structure/DataFeature" containment="true"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="operations" upperBound="-1"
-          eType="#//operation/BoundOperation" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="generalizations" upperBound="-1"
           eType="#//structure/Generalization" containment="true"/>
     </eClassifiers>
@@ -149,6 +147,8 @@
     <eClassifiers xsi:type="ecore:EClass" name="TransferObjectType" eSuperTypes="#//structure/Class">
       <eStructuralFeatures xsi:type="ecore:EReference" name="mapping" eType="#//structure/Mapping"
           containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="operations" upperBound="-1"
+          eType="#//operation/BoundOperation" containment="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="InvariantConstraint">
       <eStructuralFeatures xsi:type="ecore:EReference" name="logicalexpressiontype"

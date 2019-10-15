@@ -103,8 +103,6 @@
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/Class/relations"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/Class/attributes"/>
         <genFeatures children="true" createChild="true" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//structure/Class/operations"/>
-        <genFeatures children="true" createChild="true" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//structure/Class/generalizations"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/RelationFeature"/>
@@ -127,6 +125,7 @@
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/TransferObjectType">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/TransferObjectType/mapping"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/TransferObjectType/operations"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/InvariantConstraint">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/InvariantConstraint/logicalexpressiontype"/>
