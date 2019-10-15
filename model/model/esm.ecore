@@ -139,10 +139,11 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
           eType="#//structure/Class"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="Mapping" eSuperTypes="#//structure/ClassReference"/>
-    <eClassifiers xsi:type="ecore:EClass" name="TransferObjectType" eSuperTypes="#//structure/Class">
+    <eClassifiers xsi:type="ecore:EClass" name="Mapping" eSuperTypes="#//structure/ClassReference">
       <eStructuralFeatures xsi:type="ecore:EReference" name="filter" lowerBound="1"
           eType="#//expression/LogicalExpressionType" containment="true"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="TransferObjectType" eSuperTypes="#//structure/Class">
       <eStructuralFeatures xsi:type="ecore:EReference" name="mapping" eType="#//structure/Mapping"
           containment="true"/>
     </eClassifiers>

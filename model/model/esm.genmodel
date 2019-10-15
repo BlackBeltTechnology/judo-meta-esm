@@ -120,9 +120,10 @@
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//structure/ClassReference/target"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//structure/Mapping"/>
+      <genClasses ecoreClass="esm.ecore#//structure/Mapping">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/Mapping/filter"/>
+      </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/TransferObjectType">
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/TransferObjectType/filter"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/TransferObjectType/mapping"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/InvariantConstraint">
