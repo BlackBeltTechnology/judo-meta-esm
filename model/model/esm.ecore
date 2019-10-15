@@ -125,6 +125,9 @@
           eType="#//expression/ReferenceExpressionType" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="rangeExpression" lowerBound="1"
           eType="#//expression/ReferenceExpressionType" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="reverseCascadeDelete"
+          lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="false"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="DataFeature" abstract="true" eSuperTypes="#//structure/PrimitiveTypedElement">
       <eStructuralFeatures xsi:type="ecore:EReference" name="defaultExpression" lowerBound="1"
