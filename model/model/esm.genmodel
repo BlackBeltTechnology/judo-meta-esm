@@ -105,8 +105,13 @@
         <genFeatures children="true" createChild="true" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//structure/Class/generalizations"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//structure/RelationFeature"/>
-      <genClasses ecoreClass="esm.ecore#//structure/DataFeature"/>
+      <genClasses ecoreClass="esm.ecore#//structure/RelationFeature">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/RelationFeature/defaultExpression"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/RelationFeature/rangeExpression"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//structure/DataFeature">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/DataFeature/defaultExpression"/>
+      </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/DataMember">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/DataMember/identifier"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/DataMember/property"/>
