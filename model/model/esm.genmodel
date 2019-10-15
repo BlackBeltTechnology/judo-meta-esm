@@ -70,6 +70,7 @@
       <genClasses ecoreClass="esm.ecore#//structure/EntityType">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/EntityType/abstract"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/EntityType/defaultAccesspoint"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/EntityType/constraints"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/TwoWayRelationMember">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
@@ -122,6 +123,9 @@
       <genClasses ecoreClass="esm.ecore#//structure/TransferObjectType">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/TransferObjectType/filter"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/TransferObjectType/mapping"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//structure/InvariantConstraint">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/InvariantConstraint/logicalexpressiontype"/>
       </genClasses>
     </nestedGenPackages>
     <nestedGenPackages prefix="Script" basePackage="hu.blackbelt.judo.meta.esm" resource="XMI"
