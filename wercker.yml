@@ -26,7 +26,7 @@ build:
       settings: .maven.xml
       cache_repo: true
 
-- wercker/maven:
+    - wercker/maven:
       goals: validate
       pom: ./targetdefinition/pom.xml
       profiles: update-target-versions
