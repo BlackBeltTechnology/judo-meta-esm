@@ -60,7 +60,10 @@
     <eClassifiers xsi:type="ecore:EDataType" name="XmlNamespace" instanceClassName="java.lang.String"/>
     <eClassifiers xsi:type="ecore:EDataType" name="XmlElement" instanceClassName="java.lang.String"/>
     <eClassifiers xsi:type="ecore:EClass" name="DateType" eSuperTypes="#//type/FlatPrimitiveType"/>
-    <eClassifiers xsi:type="ecore:EClass" name="TimestampType" eSuperTypes="#//type/FlatPrimitiveType"/>
+    <eClassifiers xsi:type="ecore:EClass" name="TimestampType" eSuperTypes="#//type/FlatPrimitiveType">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="baseUnit" lowerBound="1"
+          eType="#//measure/DurationType" defaultValueLiteral="second"/>
+    </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="FlatPrimitiveType" abstract="true"
         eSuperTypes="#//type/Primitive"/>
   </eSubpackages>
@@ -69,9 +72,10 @@
     <eClassifiers xsi:type="ecore:EClass" name="EntityType" eSuperTypes="#//structure/TransferObjectType">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="abstract" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="defaultAccesspoint" lowerBound="1"
-          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
-          defaultValueLiteral="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="constraints" upperBound="-1"
+          eType="#//structure/InvariantConstraint" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="sequences" upperBound="-1"
+          eType="#//structure/EntitySequence" containment="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="TwoWayRelationMember" eSuperTypes="#//structure/RelationFeature">
       <eStructuralFeatures xsi:type="ecore:EReference" name="partner" lowerBound="1"
@@ -110,13 +114,22 @@
           eType="#//structure/RelationFeature" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="attributes" upperBound="-1"
           eType="#//structure/DataFeature" containment="true"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="operations" upperBound="-1"
-          eType="#//operation/BoundOperation" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="generalizations" upperBound="-1"
           eType="#//structure/Generalization" containment="true"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="RelationFeature" abstract="true" eSuperTypes="#//structure/ReferenceTypedElement"/>
-    <eClassifiers xsi:type="ecore:EClass" name="DataFeature" abstract="true" eSuperTypes="#//structure/PrimitiveTypedElement"/>
+    <eClassifiers xsi:type="ecore:EClass" name="RelationFeature" abstract="true" eSuperTypes="#//structure/ReferenceTypedElement">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="defaultExpression" lowerBound="1"
+          eType="#//expression/ReferenceExpressionType" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="rangeExpression" lowerBound="1"
+          eType="#//expression/ReferenceExpressionType" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="reverseCascadeDelete"
+          lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="false"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="DataFeature" abstract="true" eSuperTypes="#//structure/PrimitiveTypedElement">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="defaultExpression" lowerBound="1"
+          eType="#//expression/DataExpressionType" containment="true"/>
+    </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="DataMember" eSuperTypes="#//structure/DataFeature #//structure/PrimitiveAccessor">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="identifier" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
@@ -135,13 +148,32 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
           eType="#//structure/Class"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="Mapping" eSuperTypes="#//structure/ClassReference"/>
-    <eClassifiers xsi:type="ecore:EClass" name="TransferObjectType" eSuperTypes="#//structure/Class">
+    <eClassifiers xsi:type="ecore:EClass" name="Mapping" eSuperTypes="#//structure/ClassReference">
       <eStructuralFeatures xsi:type="ecore:EReference" name="filter" lowerBound="1"
           eType="#//expression/LogicalExpressionType" containment="true"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="TransferObjectType" eSuperTypes="#//structure/Class">
       <eStructuralFeatures xsi:type="ecore:EReference" name="mapping" eType="#//structure/Mapping"
           containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="operations" upperBound="-1"
+          eType="#//operation/BoundOperation" containment="true"/>
     </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="InvariantConstraint">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="logicalexpressiontype"
+          lowerBound="1" eType="#//expression/LogicalExpressionType" containment="true"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Sequence" abstract="true">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="initialValue" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" defaultValueLiteral="0"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="increment" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" defaultValueLiteral="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="maximumValue" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="cyclic" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="false"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="EntitySequence" eSuperTypes="#//structure/Sequence #//namespace/NamedElement"/>
+    <eClassifiers xsi:type="ecore:EClass" name="NamespaceSequence" eSuperTypes="#//structure/Sequence #//namespace/NamespaceElement"/>
   </eSubpackages>
   <eSubpackages name="script" nsURI="http://blackbelt.hu/judo/meta/esm/script" nsPrefix="script">
     <eClassifiers xsi:type="ecore:EDataType" name="Script" instanceClassName="java.lang.String"/>
@@ -151,7 +183,7 @@
     <eClassifiers xsi:type="ecore:EClass" name="ExpressionType" abstract="true">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="expression" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="dialect" lowerBound="1"
-          eType="#//expression/ExpressionDialect"/>
+          eType="#//expression/ExpressionDialect" defaultValueLiteral="JQL"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="ExpressionDialect">
       <eLiterals name="JQL"/>
@@ -170,6 +202,9 @@
           eType="#//accesspoint/ExposedService" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="exposedGraphs" upperBound="-1"
           eType="#//accesspoint/ExposedGraph" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="defaultAccesspoint" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="ExposedGraph" eSuperTypes="#//structure/StaticNavigation"/>
     <eClassifiers xsi:type="ecore:EClass" name="ExposedService" eSuperTypes="#//namespace/Element">
@@ -330,7 +365,7 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="storeUnit" lowerBound="1"
           eType="#//measure/Unit"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="Unit" eSuperTypes="#//namespace/NamedElement">
+    <eClassifiers xsi:type="ecore:EClass" name="Unit" abstract="true" eSuperTypes="#//namespace/NamedElement">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="rateDividend" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"
           defaultValueLiteral="1"/>
@@ -354,6 +389,8 @@
       <eLiterals name="week" value="5"/>
       <eLiterals name="month" value="6" literal="month"/>
       <eLiterals name="year" value="7"/>
+      <eLiterals name="microsecond" value="8"/>
+      <eLiterals name="nanosecond" value="9"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="DurationUnit" eSuperTypes="#//measure/Unit">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="unitType" lowerBound="1"

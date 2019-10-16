@@ -110,6 +110,26 @@ public class Services {
     	return tmp;
     }
     
+    // aql:if self.oclIsTypeOf(measure::MeasuredType) then self.oclAsType(measure::MeasuredType).storeUnit.eContainer().oclAsType(measure::Measure).name + ' in ' + self.oclAsType(measure::MeasuredType).storeUnit.name + ' (' + self.oclAsType(measure::MeasuredType).storeUnit.symbol + ')' else self.eClass().name endif
+    public static String getFlatPrimitiveDetail(FlatPrimitiveType self) {
+    	String tmp = "";
+    	
+    	if (self instanceof MeasuredType) {
+    		MeasuredType measuredType = (MeasuredType)self;
+    		Measure measure = (Measure)measuredType.eContainer();
+
+    		tmp = tmp + measure.getName() + " in " + measuredType.getStoreUnit().getName() + " (" + measuredType.getStoreUnit().getSymbol() + ")";
+    	} else if (self instanceof TimestampType) {
+    		TimestampType timestampType = (TimestampType)self;
+    		
+    		tmp = tmp + timestampType.eClass().getName() + " (" + timestampType.getBaseUnit().getName() + ")";
+    	} else {
+    		tmp = tmp + self.eClass().getName();
+    	}
+    	
+    	return tmp;
+    }
+        
     public static String getParametersLabel(Operation self) {
     	String tmp = "(";
 
@@ -292,7 +312,10 @@ public class Services {
 
 		elements.addAll(getAllAttributes(cls));
 		elements.addAll(getAllRelations(cls));
-		elements.addAll(getAllOperations(cls));
+		
+		if (cls instanceof TransferObjectType) {
+			elements.addAll(getAllOperations((TransferObjectType)cls));
+		}
 		
 		return elements.stream()
 				.filter(eobj -> eobj instanceof NamedElement && self.getName().equalsIgnoreCase( ((NamedElement) eobj).getName() ))
@@ -599,17 +622,19 @@ public class Services {
     }
     
     // returns 
-    public static EList<BoundOperation> getInheritedOperations(Class self) {
+    public static EList<BoundOperation> getInheritedOperations(TransferObjectType self) {
     	UniqueEList<BoundOperation> result = new UniqueEList<>();
     	
     	for (Class cls : getSuperClasses(self)) {
-    		result.addAll(getAllOperations(cls));
+    		if (cls instanceof TransferObjectType) {
+    			result.addAll(getAllOperations((TransferObjectType)cls));
+    		}
     	}
 
     	return result;
     }
 
-    public static EList<BoundOperation> getAllOperations(Class self) {
+    public static EList<BoundOperation> getAllOperations(TransferObjectType self) {
     	UniqueEList<BoundOperation> result = new UniqueEList<>();
     	
     	result.addAll(getVisibleInheritedOperations(self));
@@ -618,7 +643,7 @@ public class Services {
     	return result;
     }
 
-    public static EList<BoundOperation> getVisibleInheritedOperations(Class self) {
+    public static EList<BoundOperation> getVisibleInheritedOperations(TransferObjectType self) {
     	UniqueEList<BoundOperation> result = new UniqueEList<>();
     	
     	getInheritedOperations(self).stream()
