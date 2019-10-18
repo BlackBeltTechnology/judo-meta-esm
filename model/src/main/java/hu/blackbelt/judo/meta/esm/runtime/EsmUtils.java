@@ -1,13 +1,13 @@
 package hu.blackbelt.judo.meta.esm.runtime;
 
-import java.util.regex.Pattern;
-import java.util.regex.PatternSyntaxException;
-
+import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
+import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
+import java.util.regex.Pattern;
+import java.util.regex.PatternSyntaxException;
 
 public class EsmUtils {
 
@@ -25,16 +25,16 @@ public class EsmUtils {
         this.failOnError = failOnError;
 
         this.esmModelResourceSupport = EsmModelResourceSupport.esmModelResourceSupportBuilder()
-        		.resourceSet(resourceSet)
-        		.build();
+                .resourceSet(resourceSet)
+                .build();
 
     }
 
     public void setFailOnError(final boolean failOnError) {
         this.failOnError = failOnError;
     }
-    
-  //Regex Check
+
+    //Regex Check
     public static boolean isRegex(String regex) throws PatternSyntaxException {
         Boolean isValid = true;
         try {
@@ -43,6 +43,15 @@ public class EsmUtils {
             isValid = false;
         }
         return isValid;
+    }
+
+    public static EObject getRoot(EObject element) {
+        EObject previousElement = element;
+        while (element != null) {
+            previousElement = element;
+            element = element.eContainer();
+        }
+        return previousElement;
     }
 
 }
