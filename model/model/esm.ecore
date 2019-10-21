@@ -158,9 +158,9 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="operations" upperBound="-1"
           eType="#//operation/BoundOperation" containment="true"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="InvariantConstraint">
-      <eStructuralFeatures xsi:type="ecore:EReference" name="logicalexpressiontype"
-          lowerBound="1" eType="#//expression/LogicalExpressionType" containment="true"/>
+    <eClassifiers xsi:type="ecore:EClass" name="InvariantConstraint" eSuperTypes="#//namespace/NamedElement">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="expression" lowerBound="1"
+          eType="#//expression/LogicalExpressionType" containment="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Sequence" abstract="true" eSuperTypes="#//namespace/NamedElement">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="initialValue" lowerBound="1"
