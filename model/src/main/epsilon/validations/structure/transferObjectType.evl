@@ -1,3 +1,20 @@
+context ESM!Mapping { 
+    constraint MappingNotTargetingItself {
+    	check: self.target <> self.eContainer
+    	message: "Mapping of TransferObjectType " + self.eContainer.name + " must not target itself"
+    }
+}
+
+/* something like this should be psmValidation, not esmValidation?
+context ESM!EntityType {
+	constraint NoEntityTypeExistsWithoutTransferObjectTypeMappingToItself {
+		//guard: self.abstract == false
+		check: ESM!TransferObjectType.all.selectOne(transferObjectType | transferObjectType.mapping.target == self).isDefined()
+		message: "EntityType " + self.name + " is without a TransferObjectType mapping to itself" 
+	}
+}
+*/
+
 /* TODO: Refactor
 context ESM!TransferObjectType {
 
