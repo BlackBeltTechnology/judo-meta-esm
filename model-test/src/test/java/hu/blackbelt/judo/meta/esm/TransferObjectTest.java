@@ -95,6 +95,24 @@ public class TransferObjectTest {
                 Collections.emptyList());
     }
 
+    @Test
+    void testTransferObjectTypeMappingCanOnlyTargetEntityType() throws Exception {
+        //TransferObjectTypeMappingCanOnlyTargetEntityType
+        TransferObjectType invalidTarget = newTransferObjectTypeBuilder()
+                .withName("transferObjectType")
+                .build();
+        TransferObjectType transferObjectTypeMappingInvalidTarget = newTransferObjectTypeBuilder()
+                .withName("transferObjectTypeMappingInvalidTargetType")
+                .withMapping(newMappingBuilder().withTarget(invalidTarget).withFilter(newLogicalExpressionTypeBuilder().withExpression("logicalExpr").withDialect(JQL).build()).build())
+                .build();
+
+        Model model = newModelBuilder().withName("Model").withElements(ImmutableList.of(invalidTarget, transferObjectTypeMappingInvalidTarget)).build();
+        esmModel.addContent(model);
+
+        runEpsilon(ImmutableList.of("TransferObjectTypeMappingCanOnlyTargetEntityType|Mapping of TransferObjectType " + transferObjectTypeMappingInvalidTarget.getName() + " must target an EntityType"),
+                Collections.emptyList());
+    }
+
     private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
         try {
             EsmEpsilonValidator.validateEsm(log,

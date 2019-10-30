@@ -5,6 +5,15 @@ context ESM!Mapping {
     }
 }
 
+context ESM!TransferObjectType {
+    constraint TransferObjectTypeMappingCanOnlyTargetEntityType {
+    	guard: self.mapping.isDefined()
+    	//guard: self.satisfies("TransferObjectTypeNotMappingToItself")
+    	check: self.mapping.target.isTypeOf(ESM!EntityType)
+    	message: "Mapping of TransferObjectType " + self.name + " must target an EntityType"
+    }
+}
+
 /* something like this should be psmValidation, not esmValidation?
 context ESM!EntityType {
 	constraint NoEntityTypeExistsWithoutTransferObjectTypeMappingToItself {
