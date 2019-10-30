@@ -14,6 +14,22 @@ context ESM!TransferObjectType {
     }
 }
 
+context ESM!DataMember {
+    constraint NoPropertyInDataMemberOfUnmappedTransferObjectOrEntityType {
+    	guard: self.property
+    	check: (self.eContainer.isTypeOf(ESM!TransferObjectType) and self.eContainer.mapping.isDefined())
+    	message: "Property field of DataMember " + self.name + " can only be true if it belongs to a Mapped TransferObjectType"
+    }
+}
+
+context ESM!OneWayRelationMember {
+    constraint NoPropertyInRelationOfUnmappedTransferObjectOrEntityType {
+    	guard: self.property
+    	check: (self.eContainer.isTypeOf(ESM!TransferObjectType) and self.eContainer.mapping.isDefined())
+    	message: "Property field of OneWayRelationMember " + self.name + " can only be true if it belongs to a Mapped TransferObjectType"
+    }
+}
+
 /* something like this should be psmValidation, not esmValidation?
 context ESM!EntityType {
 	constraint NoEntityTypeExistsWithoutTransferObjectTypeMappingToItself {

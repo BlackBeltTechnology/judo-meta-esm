@@ -49,7 +49,7 @@ public class TransferObjectTest {
     EsmModel esmModel;
     Logger logger = LoggerFactory.getLogger(TransferObjectTest.class);
 
-    private Log log = new Slf4jLog();
+    private Log log;
 
     @BeforeEach
     void setUp() {
@@ -61,7 +61,7 @@ public class TransferObjectTest {
                 .uri(URI.createURI(createdSourceModelName))
                 .build();*/
 
-        Log log = new Slf4jLog();
+        log = new Slf4jLog();
 
         EsmUtils esmUtils = new EsmUtils(esmModel.getResourceSet(), false);
 
@@ -91,7 +91,10 @@ public class TransferObjectTest {
         Model model = newModelBuilder().withName("Model").withElements(ImmutableList.of(transferObjectTypeWithMappingTargetingItself)).build();
         esmModel.addContent(model);
 
-        runEpsilon(ImmutableList.of("MappingNotTargetingItself|Mapping of TransferObjectType " + transferObjectTypeWithMappingTargetingItself.getName() + " must not target itself"),
+        runEpsilon(ImmutableList.of(
+                "MappingNotTargetingItself|Mapping of TransferObjectType " + transferObjectTypeWithMappingTargetingItself.getName() + " must not target itself",
+                "TransferObjectTypeMappingCanOnlyTargetEntityType|Mapping of TransferObjectType " + transferObjectTypeWithMappingTargetingItself.getName() + " must target an EntityType"
+                ),
                 Collections.emptyList());
     }
 
@@ -110,6 +113,48 @@ public class TransferObjectTest {
         esmModel.addContent(model);
 
         runEpsilon(ImmutableList.of("TransferObjectTypeMappingCanOnlyTargetEntityType|Mapping of TransferObjectType " + transferObjectTypeMappingInvalidTarget.getName() + " must target an EntityType"),
+                Collections.emptyList());
+    }
+
+    @Test
+    void testNoPropertyInDataMemberOrRelationOfUnmappedTransferObjectOrEntityType() throws Exception {
+        EntityType entityType = newEntityTypeBuilder().withName("entityType")
+                .withAbstract_(false)
+                .build();
+
+        StringType stringType = newStringTypeBuilder().withName("stringType").withMaxLength(255).build();
+        DataMember dataMember = newDataMemberBuilder().withName("transferAttribute")
+                .withProperty(true).withRequired(false).withIdentifier(false)
+                .withDataType(stringType)
+                .withGetterExpression(newDataExpressionTypeBuilder().withDialect(JQL).withExpression("").build())
+                .withSetterExpression(newAttributeSelectorTypeBuilder().withExpression("").withDialect(JQL).build())
+                .withDefaultExpression(newDataExpressionTypeBuilder().withExpression("").withDialect(JQL).build())
+                .build();
+
+        TransferObjectType targetMappedTransferObjectType = newTransferObjectTypeBuilder().withName("targetMappedTransferObjectType")
+                .withMapping(newMappingBuilder().withTarget(entityType).withFilter(newLogicalExpressionTypeBuilder().withExpression("expr").withDialect(JQL).build()).build())
+                .build();
+
+        OneWayRelationMember oneWayRelation = newOneWayRelationMemberBuilder().withName("oneWayRelation")
+                .withProperty(true).withContainment(false).withLower(1).withUpper(1)
+                .withTarget(targetMappedTransferObjectType)
+                .withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("expr").withDialect(JQL).build())
+                .withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("").withDialect(JQL).build())
+                .withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").withDialect(JQL).build())
+                .withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").withDialect(JQL).build())
+                .build();
+
+        TransferObjectType transferObjectTypeWithoutMapping = newTransferObjectTypeBuilder().withName("TransferObjectTypeWithoutMapping")
+                .withAttributes(dataMember)
+                .withRelations(oneWayRelation)
+                .build();
+
+        Model model = newModelBuilder().withName("Model").withElements(ImmutableList.of(transferObjectTypeWithoutMapping, stringType)).build();
+        esmModel.addContent(model);
+
+        runEpsilon(ImmutableList.of(
+                "NoPropertyInDataMemberOfUnmappedTransferObjectOrEntityType|Property field of DataMember " + dataMember.getName() + " can only be true if it belongs to a Mapped TransferObjectType",
+                "NoPropertyInRelationOfUnmappedTransferObjectOrEntityType|Property field of OneWayRelationMember " + oneWayRelation.getName() + " can only be true if it belongs to a Mapped TransferObjectType"),
                 Collections.emptyList());
     }
 
