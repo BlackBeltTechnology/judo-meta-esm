@@ -742,6 +742,7 @@
             <modules>
                 <module>targetdefinition</module>
                 <module>model</module>
+                <module>northwind-model</module>
                 <module>model-test</module>
                 <module>osgi</module>
 				<module>osgi-itest</module>
@@ -898,6 +899,13 @@
                                         <include>*.zip</include>
                                     </includes>
                                 </fileSet>
+                                <fileSet>
+                                    <directory>${basedir}/northwind-model/target</directory>
+                                    <includes>
+                                        <include>*.jar</include>
+                                    </includes>
+                                </fileSet>
+
                             </fileSets>
                         </configuration>
                         <executions>

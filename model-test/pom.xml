@@ -24,6 +24,20 @@
 		</dependency>
 
 		<dependency>
+			<groupId>hu.blackbelt.judo.meta</groupId>
+			<artifactId>hu.blackbelt.judo.meta.esm.model.northwind</artifactId>
+			<version>${project.version}</version>
+			<scope>test</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>hu.blackbelt.epsilon</groupId>
+			<artifactId>epsilon-runtime-execution</artifactId>
+			<version>${epsilon-runtime-version}</version>
+			<scope>test</scope>
+		</dependency>
+
+		<dependency>
 			<groupId>org.eclipse.epsilon</groupId>
 			<artifactId>epsilon-core</artifactId>
 			<version>${epsilon-version}</version>
