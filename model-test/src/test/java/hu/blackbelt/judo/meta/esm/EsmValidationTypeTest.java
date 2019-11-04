@@ -1,22 +1,12 @@
 package hu.blackbelt.judo.meta.esm;
 
-import hu.blackbelt.epsilon.runtime.execution.ExecutionContext;
-import hu.blackbelt.epsilon.runtime.execution.api.Log;
-import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
-import hu.blackbelt.judo.meta.esm.namespace.Model;
-import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
-import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
-import hu.blackbelt.judo.meta.esm.type.EnumerationMember;
-import hu.blackbelt.judo.meta.esm.type.EnumerationType;
-import hu.blackbelt.judo.meta.esm.type.NumericType;
-import hu.blackbelt.judo.meta.esm.type.StringType;
-import hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders;
-
 import static hu.blackbelt.epsilon.runtime.execution.ExecutionContext.executionContextBuilder;
 import static hu.blackbelt.epsilon.runtime.execution.contexts.EvlExecutionContext.evlExecutionContextBuilder;
 import static hu.blackbelt.epsilon.runtime.execution.model.emf.WrappedEmfModelContext.wrappedEmfModelContextBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
 import static hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport.esmModelResourceSupportBuilder;
+import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newEnumerationMemberBuilder;
+import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newTimestampTypeBuilder;
 
 import java.io.File;
 import java.util.Arrays;
@@ -26,10 +16,25 @@ import java.util.Collections;
 import org.eclipse.emf.common.util.URI;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 
-public class DataTypeTest {
+import hu.blackbelt.epsilon.runtime.execution.ExecutionContext;
+import hu.blackbelt.epsilon.runtime.execution.api.Log;
+import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
+import hu.blackbelt.judo.meta.esm.measure.DurationType;
+import hu.blackbelt.judo.meta.esm.namespace.Model;
+import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
+import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
+import hu.blackbelt.judo.meta.esm.type.EnumerationMember;
+import hu.blackbelt.judo.meta.esm.type.EnumerationType;
+import hu.blackbelt.judo.meta.esm.type.NumericType;
+import hu.blackbelt.judo.meta.esm.type.StringType;
+import hu.blackbelt.judo.meta.esm.type.TimestampType;
+import hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders;
+
+public class EsmValidationTypeTest {
 	
 	 private final String createdSourceModelName = "urn:esm.judo-meta-esm";
 	 private ExecutionContext executionContext;
@@ -78,7 +83,7 @@ public class DataTypeTest {
 		
 		esmResourceSupport.addContent(model);
         
-        runEpsilon(Arrays.asList("ValidMaxLength|MaxLength must be greater than 0: " + str.getName()), null);
+        runEpsilon(ImmutableList.of("ValidMaxLength|MaxLength must be greater than 0: " + str.getName()),Collections.emptyList());
 	}
 	
 	@Test
@@ -97,7 +102,32 @@ public class DataTypeTest {
 		
 		esmResourceSupport.addContent(model);
         
-        runEpsilon(Arrays.asList("MaxLengthIsNotTooLarge|MaxLength must be less than/equals to 4000: " + str.getName()), null);
+        runEpsilon(ImmutableList.of("MaxLengthIsNotTooLarge|MaxLength must be less than/equals to 4000: " + str.getName()),Collections.emptyList());
+	}
+	
+	@Test
+	public void testValidRegex() throws Exception
+	{
+		final StringType invalidStringType = TypeBuilders.newStringTypeBuilder()
+				.withName("invalidRegexpString")
+				.withRegExp("[árvíztűrőtükörfúrógép")
+				.withMaxLength(100)
+				.build();
+		
+        final StringType stringType = TypeBuilders.newStringTypeBuilder()
+        		.withName("regexpString")
+        		.withMaxLength(100)
+        		.withRegExp("árvíztűrőtükörfúrógép")
+        		.build();
+        
+		final Model model = newModelBuilder()
+                .withName("Model")
+                .withElements(ImmutableList.of(invalidStringType,stringType))
+                .build();
+		
+		esmResourceSupport.addContent(model);
+        
+        runEpsilon(ImmutableList.of("ValidRegex|Invalid regular expression of " + invalidStringType.getName()),Collections.emptyList());
 	}
 	
 	@Test
@@ -117,8 +147,8 @@ public class DataTypeTest {
 		
 		esmResourceSupport.addContent(model);
         
-        runEpsilon(Arrays.asList("ScaleIsLowerThanPrecision|Scale (" + n.getScale() + ") must be less than precision (" + n.getPrecision() + ")"
-        		),null);
+        runEpsilon(ImmutableList.of("ScaleIsLowerThanPrecision|Scale (" + n.getScale() + ") must be less than precision (" + n.getPrecision() + ")"
+        		),Collections.emptyList());
 	}
 	
 	@Test
@@ -138,9 +168,8 @@ public class DataTypeTest {
 		
 		esmResourceSupport.addContent(model);
         
-        runEpsilon(Arrays.asList("ValidScale|Scale (" + n.getScale() + ") must be at least 0"),null);
+        runEpsilon(ImmutableList.of("ValidScale|Scale (" + n.getScale() + ") must be at least 0"),Collections.emptyList());
 	}
-	
 	
 	@Test
 	public void testEnumerationMemberNameIsUnique() throws Exception
@@ -168,10 +197,8 @@ public class DataTypeTest {
 		
 		esmResourceSupport.addContent(model);
         
-        runEpsilon(Arrays.asList("NamedElementIsUniqueInItsContainer|Named element " + enumMember1.getName() + " is not unique in its container",
-        		"NamedElementIsUniqueInItsContainer|Named element " + enumMember2.getName() + " is not unique in its container"),null);
-        
-        
+        runEpsilon(ImmutableList.of("NamedElementIsUniqueInItsContainer|Named element " + enumMember1.getName() + " is not unique in its container",
+        		"NamedElementIsUniqueInItsContainer|Named element " + enumMember2.getName() + " is not unique in its container"),Collections.emptyList());
 	}
 	
 	@Test
@@ -200,16 +227,19 @@ public class DataTypeTest {
 		
 		esmResourceSupport.addContent(model);
         
-        runEpsilon(Arrays.asList("EnumerationMemberValueIsUnique|Enum member numbers are not unique, conflicting ordinal number: " + enumMember1.getOrdinal(),
-        		"EnumerationMemberValueIsUnique|Enum member numbers are not unique, conflicting ordinal number: " + enumMember2.getOrdinal()),null);        
+        runEpsilon(ImmutableList.of("EnumerationMemberValueIsUnique|Enum member numbers are not unique, conflicting ordinal number: " + enumMember1.getOrdinal(),
+        		"EnumerationMemberValueIsUnique|Enum member numbers are not unique, conflicting ordinal number: " + enumMember2.getOrdinal()),Collections.emptyList());        
 	}
 	
 	@Test
-	public void testEnumerationContainsOneOrTwoMembers() throws Exception
+	public void testEnumerationContainsAtLeastTwoMembers() throws Exception
 	{
-		//constructing an enumeration without members
+		//creating enumeration with one member
 		final EnumerationType enumeration = TypeBuilders.newEnumerationTypeBuilder()
 				.withName("enumeration")
+				.withMembers(
+                        newEnumerationMemberBuilder().withName("m").build()
+                )
 				.build();
 		
 		final Model model = newModelBuilder()
@@ -219,9 +249,8 @@ public class DataTypeTest {
 		
 		esmResourceSupport.addContent(model);
         
-        runEpsilon(Arrays.asList("EnumerationContainsAtLeastOneMember|Enum " + enumeration.getName() + " has no member"),
-        		Arrays.asList("EnumerationContainsAtLeastTwoMembers|Enum " + enumeration.getName() + " has no or only a single member"));
-        
+        runEpsilon(Collections.emptyList(),
+        		ImmutableList.of("EnumerationContainsAtLeastTwoMembers|Enum enumeration has only a single member"));
 	}
 	
 	@Test
@@ -235,35 +264,27 @@ public class DataTypeTest {
 		
 		esmResourceSupport.addContent(enumMemberBad);
         
-        runEpsilon(Arrays.asList("NamedElementHasContainer|Named element enumMemberBad has no container"),null);
+        runEpsilon(ImmutableList.of("NamedElementHasContainer|Named element enumMemberBad has no container"),Collections.emptyList());
       
 	}
 	
 	@Test
-	public void testValidRegex() throws Exception
+	public void testTimeStampBaseUnitIsValid() throws Exception
 	{
-		final StringType invalidStringType = TypeBuilders.newStringTypeBuilder()
-				.withName("invalidRegexpString")
-				.withRegExp("[árvíztűrőtükörfúrógép")
-				.withMaxLength(100)
-				.build();
-		
-        final StringType stringType = TypeBuilders.newStringTypeBuilder()
-        		.withName("regexpString")
-        		.withMaxLength(100)
-        		.withRegExp("árvíztűrőtükörfúrógép")
-        		.build();
-        
-		final Model model = newModelBuilder()
-                .withName("Model")
-                .withElements(ImmutableList.of(invalidStringType,stringType))
-                .build();
-		
-		esmResourceSupport.addContent(model);
-        
-        runEpsilon(Arrays.asList("ValidRegex|Invalid regular expression of " + invalidStringType.getName()), null);
-	}
+        TimestampType weekTimestamp = newTimestampTypeBuilder().withName("weekTimestamp").withBaseUnit(DurationType.WEEK).build();
+        TimestampType monthTimestamp = newTimestampTypeBuilder().withName("monthTimestamp").withBaseUnit(DurationType.MONTH).build();
+        TimestampType yearTimestamp = newTimestampTypeBuilder().withName("yearTimestamp").withBaseUnit(DurationType.YEAR).build();
+                
+        Model model = newModelBuilder().withName("M").withElements(ImmutableList.of(weekTimestamp,monthTimestamp,yearTimestamp)).build();
 
+        esmResourceSupport.addContent(model);
+        
+        runEpsilon(ImmutableList.of(
+        		"TimeStampBaseUnitIsValid|Base unit of timestamp type: weekTimestamp is invalid.",
+        		"TimeStampBaseUnitIsValid|Base unit of timestamp type: monthTimestamp is invalid.",
+        		"TimeStampBaseUnitIsValid|Base unit of timestamp type: yearTimestamp is invalid."),
+        		Collections.emptyList());
+	}
     
     private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
         // run the model / metadata loading

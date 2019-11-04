@@ -1,5 +1,5 @@
 context ESM!StringType {
- // maxLength > 0
+    // maxLength > 0
 	constraint ValidMaxLength {
 		check: self.maxLength > 0
 		message: "MaxLength must be greater than 0: " + self.name
@@ -12,13 +12,8 @@ context ESM!StringType {
 	}
 	
 	constraint ValidRegex {
-	    check {
-            var esmUtils = new Native("hu.blackbelt.judo.meta.esm.runtime.EsmUtils")(ESM.resource.resourceSet, false);
-            if (self.regExp.isDefined()) {
-                return esmUtils.isRegex(self.regExp);
-            }
-            return true;
-	    }
+	    guard: self.regExp.isDefined()
+	    check: esmUtils.isRegex(self.regExp)
 	    message: "Invalid regular expression of " + self.name
 	}
 }

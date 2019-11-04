@@ -1,0 +1,7 @@
+context ESM!EnumerationType {
+    // enumerations should have at least 2 members
+    critique EnumerationContainsAtLeastTwoMembers {
+        check: self.members.size() > 1
+        message: "Enum " + self.name + " has only a single member"
+    }
+}
