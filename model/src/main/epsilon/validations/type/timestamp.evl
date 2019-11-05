@@ -1,5 +1,6 @@
 context ESM!TimestampType {
     constraint TimeStampBaseUnitIsValid {
+        guard: self.satisfies("NamedElementHasContainer")
         check:  (self.baseUnit == ESM!DurationType#microsecond) or
                 (self.baseUnit == ESM!DurationType#nanosecond) or
                 (self.baseUnit == ESM!DurationType#millisecond) or
