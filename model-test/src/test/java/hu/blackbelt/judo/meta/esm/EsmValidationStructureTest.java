@@ -91,19 +91,23 @@ public class EsmValidationStructureTest {
 	}
 	
 	@Test
-	void testTargetOfTransferObjectTypeGeneralizationMustMatchGeneralizationContainer() throws Exception {
-		log.info("Testing constraint: TargetOfTransferObjectTypeGeneralizationMustMatchGeneralizationContainer");
-		
+	void testTargetOfEntityTypeGeneralizationMustMatchGeneralizationContainer() throws Exception {
+		log.info("Testing constraint: TargetOfEntityTypeGeneralizationMustMatchGeneralizationContainer");
+
 		EntityType E1 = newEntityTypeBuilder().withName("E1").build();
 		TransferObjectType T1 = newTransferObjectTypeBuilder().withName("T1").build();
+		
+		EntityType E2 = newEntityTypeBuilder().withName("E2").build();
+		TransferObjectType T2 = newTransferObjectTypeBuilder().withName("T2").build();
 
-		T1.getGeneralizations().add(newGeneralizationBuilder().withTarget(E1).build());
+		E1.getGeneralizations().add(newGeneralizationBuilder().withTarget(T1).build());
+		T2.getGeneralizations().add(newGeneralizationBuilder().withTarget(E2).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(E1, T1)).build();
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(E1, E2, T1, T2)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"TargetOfTransferObjectTypeGeneralizationMustMatchGeneralizationContainer|Type of generalization target: E1 doesn't match type of the container: T1"),
+				"TargetOfEntityTypeGeneralizationMustMatchGeneralizationContainer|Type of generalization target: T1 doesn't match type of the container: E1"),
 				Collections.emptyList());
 	}
 	
