@@ -1,0 +1,14 @@
+context ESM!EntityType {
+
+    // entity type names should be unique
+    critique EntityTypeNamesAreUnique {
+        check: not ESM!EntityType.all.excluding(self).exists(t | t.name.toLowerCase() == self.name.toLowerCase())
+        message: "Entity type name is not unique: " + self.name
+    }
+    
+    // recursive inheritance is not supported
+    constraint InheritanceIsNotRecursive {
+        check: not esmUtils.getAllSuperEntityTypes(self).contains(self)
+        message: "Entity type " + self.name + " is recursive"
+    }
+}

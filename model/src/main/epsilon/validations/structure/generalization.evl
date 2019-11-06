@@ -1,0 +1,14 @@
+context ESM!Generalization {
+
+    constraint TargetOfGeneralizationMustMatchGeneralizationContainer {
+        guard: self.eContainer.isDefined() and self.eContainer.isKindOf(ESM!EntityType)
+        check: self.target.isKindOf(ESM!EntityType)
+        message: "Type of generalization target: " + self.target.name + " doesn't match type of the container: " + self.eContainer.name
+    }
+    
+    constraint TargetOfGeneralizationMustMatchGeneralizationContainer {
+        guard: self.eContainer.isDefined() and self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
+        check: self.target.isKindOf(ESM!TransferObjectType) and not self.target.isKindOf(ESM!EntityType)
+        message: "Type of generalization target: " + self.target.name + " doesn't match type of the container: " + self.eContainer.name
+    }
+}
