@@ -8,7 +8,7 @@
    </feature>
    <category-def name="esm" label="Judo Esm Model">
       <description>
-         Judo Esm Model Update Site: contains all features in this build.
+         Judo Esm Model.
       </description>
    </category-def>
 
@@ -21,10 +21,32 @@
       </description>
    </category-def>
 
+   <description>
+      To install these features, point Eclipse at this site.
+   </description>
+   <feature id="hu.blackbelt.judo.meta.esm.designer.feature">
+      <category name="esm_desginer"/>
+   </feature>
+   <category-def name="esm_designer" label="Judo Esm Designer">
+      <description>
+         Judo Esm Designer.
+      </description>
+   </category-def>
+
+   <feature id="hu.blackbelt.judo.meta.esm.designer.feature.source">
+      <category name="esm_designer_source"/>
+   </feature>
+   <category-def name="esm_designer_source" label="Judo Esm Designer Source">
+      <description>
+         Judo Esm Designer source code.
+      </description>
+   </category-def>
+
+   
    <!-- This is currently ignored by Tycho, see https://bugs.eclipse.org/bugs/show_bug.cgi?id=453708 -->
    <!-- The tycho plugin 1.5.0 will fix it -->
    <repository-reference location="http://download.eclipse.org/epsilon/updates/" enabled="true" />
    <repository-reference location="https://download.eclipse.org/sirius/updates/releases/6.2.2/photon/" enabled="true" />
-   <repository-reference location="https://nexus.blackbelt.cloud/repository/p2-judo/epsilon-runtime-eclipse/1.2.0.20191105_183445_4b0b2da_develop" enabled="true" />
+   <repository-reference location="https://nexus.judo.technology/repository/p2/epsilon-runtime-eclipse/1.2.0.20191105_183445_4b0b2da_develop" enabled="true" />
 
 </site>
