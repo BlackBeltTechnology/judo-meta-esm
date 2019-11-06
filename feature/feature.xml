@@ -226,16 +226,6 @@
       <import plugin="hu.blackbelt.epsilon.runtime.execution" version="1.2.0" match="greaterOrEqual"/>
       <import plugin="org.slf4j.api"/>
       <import plugin="org.eclipse.core.resources"/>
-      <import plugin="org.eclipse.sirius"/>
-      <import plugin="org.eclipse.sirius.common.acceleo.aql" version="6.1.2" match="greaterOrEqual"/>
-      <import plugin="org.eclipse.acceleo.engine" version="3.7.7" match="greaterOrEqual"/>
-      <import plugin="org.eclipse.sirius.diagram" version="6.1.2" match="greaterOrEqual"/>
-      <import plugin="org.eclipse.sirius.common.ui" version="6.1.2" match="greaterOrEqual"/>
-      <import plugin="org.eclipse.sirius.diagram.ui" version="6.1.2" match="greaterOrEqual"/>
-      <import plugin="org.eclipse.emf.transaction" version="1.9.1" match="greaterOrEqual"/>
-      <import plugin="org.eclipse.sirius.ecore.extender" version="6.1.2" match="greaterOrEqual"/>
-      <import feature="org.eclipse.sirius.runtime" version="6.2.2.201907100713" match="compatible"/>
-      <import feature="org.eclipse.sirius.runtime.ide.ui" version="6.2.2.201907100713" match="compatible"/>
    </requires>
 
    <plugin
@@ -243,12 +233,5 @@
          download-size="0"
          install-size="0"
          version="0.0.0"/>
-
-   <plugin
-         id="hu.blackbelt.judo.meta.esm.designer"
-         download-size="0"
-         install-size="0"
-         version="0.0.0"
-         unpack="false"/>
 
 </feature>
