@@ -16,6 +16,7 @@ import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
 
 public class EsmUtils {
@@ -76,15 +77,15 @@ public class EsmUtils {
 	}
 
 	/**
-	 * Get list of all super types of a given entity type. The given entity type is
+	 * Get list of all super types of a given transfer object type. The given transfer object type is
 	 * included in case of circular references.
 	 *
-	 * @param entityType entity type
+	 * @param transferObjectType entity type
 	 * @return list of super types
 	 */
-	public static EList<EntityType> getAllSuperEntityTypes(final EntityType entityType) {
-		final EList<EntityType> foundSuperTypes = new UniqueEList<>();
-		addSuperTypes(entityType, foundSuperTypes);
+	public static EList<TransferObjectType> getAllSuperTypes(final TransferObjectType transferObjectType) {
+		final EList<TransferObjectType> foundSuperTypes = new UniqueEList<>();
+		addSuperTypes(transferObjectType, foundSuperTypes);
 		return foundSuperTypes;
 	}
 
@@ -94,9 +95,9 @@ public class EsmUtils {
 	 * @param entityType      entity type
 	 * @param foundSuperTypes list that super types added to
 	 */
-	private static void addSuperTypes(final EntityType entityType, final EList<EntityType> foundSuperTypes) {
-		final Set<EntityType> newSuperTypes = entityType.getGeneralizations().stream()
-				.map(g -> g.getTarget()).filter(t -> t instanceof EntityType).map(t -> (EntityType)t).filter(s -> !foundSuperTypes.contains(s))
+	private static void addSuperTypes(final TransferObjectType transferObjectType, final EList<TransferObjectType> foundSuperTypes) {
+		final Set<TransferObjectType> newSuperTypes = transferObjectType.getGeneralizations().stream()
+				.map(g -> (TransferObjectType) g.getTarget()).filter(s -> !foundSuperTypes.contains(s))
 				.collect(Collectors.toSet());
 		foundSuperTypes.addAll(newSuperTypes);
 		newSuperTypes.forEach(s -> addSuperTypes(s, foundSuperTypes));

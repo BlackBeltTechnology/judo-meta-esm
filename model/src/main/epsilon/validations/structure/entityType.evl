@@ -8,7 +8,7 @@ context ESM!EntityType {
     
     // recursive inheritance is not supported
     constraint InheritanceIsNotRecursive {
-        check: not esmUtils.getAllSuperEntityTypes(self).contains(self)
+        check: not esmUtils.getAllSuperTypes(self).contains(self)
         message: "Entity type " + self.name + " is recursive"
     }
 }

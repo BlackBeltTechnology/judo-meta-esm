@@ -2,9 +2,7 @@ package hu.blackbelt.judo.meta.esm;
 
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newPackageBuilder;
-import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newEntityTypeBuilder;
-import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newGeneralizationBuilder;
-import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newTransferObjectTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.*;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -93,24 +91,94 @@ public class EsmValidationStructureTest {
 	}
 	
 	@Test
-	void testTargetOfGeneralizationMustMatchGeneralizationContainer() throws Exception {
-		log.info("Testing constraint: TargetOfGeneralizationMustMatchGeneralizationContainer");
-
+	void testTargetOfTransferObjectTypeGeneralizationMustMatchGeneralizationContainer() throws Exception {
+		log.info("Testing constraint: TargetOfTransferObjectTypeGeneralizationMustMatchGeneralizationContainer");
+		
 		EntityType E1 = newEntityTypeBuilder().withName("E1").build();
 		TransferObjectType T1 = newTransferObjectTypeBuilder().withName("T1").build();
-		
-		EntityType E2 = newEntityTypeBuilder().withName("E2").build();
-		TransferObjectType T2 = newTransferObjectTypeBuilder().withName("T2").build();
 
-		E1.getGeneralizations().add(newGeneralizationBuilder().withTarget(T1).build());
-		T2.getGeneralizations().add(newGeneralizationBuilder().withTarget(E2).build());
+		T1.getGeneralizations().add(newGeneralizationBuilder().withTarget(E1).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(E1, E2, T1, T2)).build();
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(E1, T1)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"TargetOfGeneralizationMustMatchGeneralizationContainer|Type of generalization target: T1 doesn't match type of the container: E1",
-				"TargetOfGeneralizationMustMatchGeneralizationContainer|Type of generalization target: E2 doesn't match type of the container: T2"),
+				"TargetOfTransferObjectTypeGeneralizationMustMatchGeneralizationContainer|Type of generalization target: E1 doesn't match type of the container: T1"),
+				Collections.emptyList());
+	}
+	
+	@Test
+	void testGeneralizedTransferObjectTypeMustHaveMappingIfGeneralizationHasMapping() throws Exception {
+		log.info("Testing constraint: GeneralizedTransferObjectTypeMustHaveMappingIfGeneralizationHasMapping");
+		
+		EntityType E1 = newEntityTypeBuilder().withName("E1").build();
+		
+		TransferObjectType T1 = newTransferObjectTypeBuilder().withName("T1").withMapping(newMappingBuilder().withTarget(E1)).build();
+		TransferObjectType T2 = newTransferObjectTypeBuilder().withName("T2").build();
+
+		T2.getGeneralizations().add(newGeneralizationBuilder().withTarget(T1).build());
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(E1, T1, T2)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of(
+				"GeneralizedTransferObjectTypeMustHaveMappingIfGeneralizationHasMapping|"
+				+ "Transfer object type: T2 must have mapping, because its generalization: T1 has one"),
+				Collections.emptyList());
+	}
+	
+	@Test
+	void testMappingOfGeneralizationMatchesMappingOfGeneralizedTransferObject() throws Exception {
+		log.info("Testing constraint: MappingOfGeneralizationMatchesMappingOfGeneralizedTransferObject");
+		
+		EntityType correctEntityType1 = newEntityTypeBuilder().withName("correctEntityType1").build();
+		EntityType correctEntityType2 = newEntityTypeBuilder().withName("correctEntityType2").build();
+		
+		correctEntityType2.getGeneralizations().add(newGeneralizationBuilder().withTarget(correctEntityType1).build());
+		
+		TransferObjectType correctTransferObjectType1 = newTransferObjectTypeBuilder().withName("correctTransferObjectType1")
+				.withMapping(newMappingBuilder().withTarget(correctEntityType1)).build();
+		TransferObjectType correctTransferObjectType2 = newTransferObjectTypeBuilder().withName("correctTransferObjectType2")
+				.withMapping(newMappingBuilder().withTarget(correctEntityType2)).build();
+
+		correctTransferObjectType2.getGeneralizations().add(newGeneralizationBuilder().withTarget(correctTransferObjectType1).build());
+		
+		EntityType correctEntityType3 = newEntityTypeBuilder().withName("correctEntityType3").build();
+		
+		TransferObjectType correctTransferObjectType3 = newTransferObjectTypeBuilder().withName("correctTransferObjectType3")
+				.withMapping(newMappingBuilder().withTarget(correctEntityType3)).build();
+		TransferObjectType correctTransferObjectType4 = newTransferObjectTypeBuilder().withName("correctTransferObjectType4")
+				.withMapping(newMappingBuilder().withTarget(correctEntityType3)).build();
+
+		correctTransferObjectType4.getGeneralizations().add(newGeneralizationBuilder().withTarget(correctTransferObjectType3).build());
+		
+		EntityType wrongEntityType1 = newEntityTypeBuilder().withName("wrongEntityType1").build();
+		EntityType wrongEntityType2 = newEntityTypeBuilder().withName("wrongEntityType2").build();
+		
+		TransferObjectType wrongTransferObjectType1 = newTransferObjectTypeBuilder().withName("wrongTransferObjectType1")
+				.withMapping(newMappingBuilder().withTarget(wrongEntityType1)).build();
+		TransferObjectType wrongTransferObjectType2 = newTransferObjectTypeBuilder().withName("wrongTransferObjectType2")
+				.withMapping(newMappingBuilder().withTarget(wrongEntityType2)).build();
+
+		wrongTransferObjectType2.getGeneralizations().add(newGeneralizationBuilder().withTarget(wrongTransferObjectType1).build());
+
+		Model m = newModelBuilder().withName("M").withElements(
+				ImmutableList.of(correctEntityType1,
+								correctEntityType2,
+								correctTransferObjectType1,
+								correctTransferObjectType2,
+								correctEntityType3,
+								correctTransferObjectType3,
+								correctTransferObjectType4,
+								wrongEntityType1,
+								wrongEntityType2,
+								wrongTransferObjectType1,
+								wrongTransferObjectType2)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of(
+				"MappingOfGeneralizationMatchesMappingOfGeneralizedTransferObject|"
+				+ "Mapping of generalized transfer object type: wrongTransferObjectType2 must match the mapping of generalization: wrongTransferObjectType1"),
 				Collections.emptyList());
 	}
 }
