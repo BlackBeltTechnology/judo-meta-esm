@@ -1,0 +1,37 @@
+context ESM!DataMember {
+
+    constraint InheritedNamesAndOwnDataMemberNameAreUnique {
+        guard: self.satisfies("NamedElementHasContainer")
+                and not self.eContainer.generalizations.isEmpty()
+        check: not esmUtils.getAllSuperTypes(self.eContainer)
+                    .collect(c | c.eContents()).flatten()
+                    .select(c | c.isKindOf(ESM!NamedElement))
+                    .exists(ne | ne.name.toLowerCase() == self.name.toLowerCase())
+        message: "Data member: " + self.name + " has the same name as inherited content(s) of entity type: " + self.eContainer.name
+    }
+    
+    constraint GetterIsNotEmptyIfDataMemberIsProperty {
+        guard: self.property
+        check: self.getterExpression.expression.trim().length() > 0
+        message: "Getter of data member: " + self.name + " in " + self.eContainer.name + " cannot be empty, because property is true."
+    }
+    
+    constraint DataMemberIsNotPropertyIfContainerDoesNotHaveMapping {
+        guard: self.satisfies("NamedElementHasContainer")
+                and self.eContainer.isKindOf(ESM!TransferObjectType)
+                and not self.eContainer.isKindOf(ESM!EntityType)
+                and not self.eContainer.mapping.isDefined()
+        check: not self.property
+        message: "Property of data member: " + self.name +  " cannot be true, because the container: " + self.eContainer.name + " does not have mapping." 
+    }
+    
+    constraint SetterIsNotEmptyIfDefaultIsNotEmptyInDataMember {
+        guard: self.property and self.satisfies("GetterIsNotEmptyIfDataMemberIsProperty")
+                and self.satisfies("NamedElementHasContainer")
+                and self.eContainer.isKindOf(ESM!TransferObjectType)
+                and not self.eContainer.isKindOf(ESM!EntityType)
+                and self.eContainer.mapping.isDefined()
+        check: (self.defaultExpression.expression.trim().length() > 0) implies (self.setterExpression.expression.trim().length() > 0)
+        message: "Setter of data member: " + self.name + " cannot be empty, because the getter is not empty."
+    }
+}

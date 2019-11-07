@@ -1,0 +1,8 @@
+context ESM!StaticData {
+    
+    // static navigation type names should be unique
+    critique StaticDataNamesAreUnique {
+        check: not ESM!StaticData.all.excluding(self).exists(t | t.name.toLowerCase() == self.name.toLowerCase())
+        message: "Static data name is not unique: " + self.name
+    }
+}
