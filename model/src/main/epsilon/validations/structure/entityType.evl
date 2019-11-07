@@ -11,4 +11,9 @@ context ESM!EntityType {
         check: not esmUtils.getAllSuperTypes(self).contains(self)
         message: "Entity type " + self.name + " is recursive"
     }
+    
+    constraint EntityTypeHasMapping {
+        check: self.mapping.isDefined() and self.mapping.target = self
+        message: "Entity type: " + self.name + " must have mapping with a target pointing to the entity type"
+    }
 }
