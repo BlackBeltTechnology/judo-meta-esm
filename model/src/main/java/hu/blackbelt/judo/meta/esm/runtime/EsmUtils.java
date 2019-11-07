@@ -80,23 +80,23 @@ public class EsmUtils {
 	 * Get list of all super types of a given transfer object type. The given transfer object type is
 	 * included in case of circular references.
 	 *
-	 * @param transferObjectType entity type
+	 * @param type class
 	 * @return list of super types
 	 */
-	public static EList<TransferObjectType> getAllSuperTypes(final TransferObjectType transferObjectType) {
-		final EList<TransferObjectType> foundSuperTypes = new UniqueEList<>();
-		addSuperTypes(transferObjectType, foundSuperTypes);
+	public static EList<hu.blackbelt.judo.meta.esm.structure.Class> getAllSuperTypes(final hu.blackbelt.judo.meta.esm.structure.Class type) {
+		final EList<hu.blackbelt.judo.meta.esm.structure.Class> foundSuperTypes = new UniqueEList<>();
+		addSuperTypes(type, foundSuperTypes);
 		return foundSuperTypes;
 	}
 
 	/**
 	 * Add super types of a given entity type recursively to a list.
 	 *
-	 * @param entityType      entity type
+	 * @param type      class
 	 * @param foundSuperTypes list that super types added to
 	 */
-	private static void addSuperTypes(final TransferObjectType transferObjectType, final EList<TransferObjectType> foundSuperTypes) {
-		final Set<TransferObjectType> newSuperTypes = transferObjectType.getGeneralizations().stream()
+	private static void addSuperTypes(final hu.blackbelt.judo.meta.esm.structure.Class type, final EList<hu.blackbelt.judo.meta.esm.structure.Class> foundSuperTypes) {
+		final Set<hu.blackbelt.judo.meta.esm.structure.Class> newSuperTypes = type.getGeneralizations().stream()
 				.map(g -> (TransferObjectType) g.getTarget()).filter(s -> !foundSuperTypes.contains(s))
 				.collect(Collectors.toSet());
 		foundSuperTypes.addAll(newSuperTypes);

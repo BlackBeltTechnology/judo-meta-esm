@@ -7,7 +7,7 @@ context ESM!Generalization {
     }
     
     constraint TargetOfTransferObjectTypeGeneralizationMustMatchGeneralizationContainer {
-        guard: self.eContainer.isDefined() and self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
+        guard: self.eContainer.isDefined() and self.eContainer.isKindOf(ESM!TransferObjectType)
         check: self.target.isKindOf(ESM!TransferObjectType)
         message: "Type of generalization target: " + self.target.name + " doesn't match type of the container: " + self.eContainer.name
     }
