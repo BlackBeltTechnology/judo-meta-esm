@@ -68,7 +68,10 @@ public class EsmValidationStructureTest {
 		log.info("Testing critique: EntityTypeNamesAreUnique");
 
 		EntityType entity1 = newEntityTypeBuilder().withName("entity").build();
+		entity1.setMapping(newMappingBuilder().withTarget(entity1).build());
 		EntityType entity2 = newEntityTypeBuilder().withName("Entity").build();
+		entity2.setMapping(newMappingBuilder().withTarget(entity2).build());
+		
 		Package p1 = newPackageBuilder().withName("pkg1").withElements(entity1).build();
 		Package p2 = newPackageBuilder().withName("pkg2").withElements(entity2).build();
 
@@ -85,9 +88,12 @@ public class EsmValidationStructureTest {
 		log.info("Testing constraint: InheritanceIsNotRecursive");
 
 		EntityType E1 = newEntityTypeBuilder().withName("E1").build();
+		E1.setMapping(newMappingBuilder().withTarget(E1).build());
 		EntityType E2 = newEntityTypeBuilder().withName("E2").build();
+		E2.setMapping(newMappingBuilder().withTarget(E2).build());
 		EntityType E3 = newEntityTypeBuilder().withName("E3").build();
-
+		E3.setMapping(newMappingBuilder().withTarget(E3).build());
+		
 		E1.getGeneralizations().add(newGeneralizationBuilder().withTarget(E2).build());
 		E2.getGeneralizations().add(newGeneralizationBuilder().withTarget(E1).build());
 		E3.getGeneralizations().add(newGeneralizationBuilder().withTarget(E3).build());
@@ -105,9 +111,11 @@ public class EsmValidationStructureTest {
 		log.info("Testing constraint: TargetOfEntityTypeGeneralizationMustMatchGeneralizationContainer");
 
 		EntityType E1 = newEntityTypeBuilder().withName("E1").build();
+		E1.setMapping(newMappingBuilder().withTarget(E1).build());
 		TransferObjectType T1 = newTransferObjectTypeBuilder().withName("T1").build();
 
 		EntityType E2 = newEntityTypeBuilder().withName("E2").build();
+		E2.setMapping(newMappingBuilder().withTarget(E2).build());
 		TransferObjectType T2 = newTransferObjectTypeBuilder().withName("T2").build();
 
 		E1.getGeneralizations().add(newGeneralizationBuilder().withTarget(T1).build());
@@ -117,7 +125,8 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"TargetOfEntityTypeGeneralizationMustMatchGeneralizationContainer|Type of generalization target: T1 doesn't match type of the container: E1"),
+				"TargetOfEntityTypeGeneralizationMustMatchGeneralizationContainer|Type of generalization target: T1 doesn't match type of the container: E1",
+				"GeneralizedTransferObjectTypeMustHaveMappingIfGeneralizationHasMapping|Transfer object type: T2 must have mapping, because its generalization: E2 has one"),
 				Collections.emptyList());
 	}
 
@@ -126,6 +135,7 @@ public class EsmValidationStructureTest {
 		log.info("Testing constraint: GeneralizedTransferObjectTypeMustHaveMappingIfGeneralizationHasMapping");
 
 		EntityType E1 = newEntityTypeBuilder().withName("E1").build();
+		E1.setMapping(newMappingBuilder().withTarget(E1).build());
 
 		TransferObjectType T1 = newTransferObjectTypeBuilder().withName("T1")
 				.withMapping(newMappingBuilder().withTarget(E1)).build();
@@ -147,8 +157,10 @@ public class EsmValidationStructureTest {
 		log.info("Testing constraint: MappingOfGeneralizationMatchesMappingOfGeneralizedTransferObject");
 
 		EntityType correctEntityType1 = newEntityTypeBuilder().withName("correctEntityType1").build();
+		correctEntityType1.setMapping(newMappingBuilder().withTarget(correctEntityType1).build());
 		EntityType correctEntityType2 = newEntityTypeBuilder().withName("correctEntityType2").build();
-
+		correctEntityType2.setMapping(newMappingBuilder().withTarget(correctEntityType2).build());
+		
 		correctEntityType2.getGeneralizations().add(newGeneralizationBuilder().withTarget(correctEntityType1).build());
 
 		TransferObjectType correctTransferObjectType1 = newTransferObjectTypeBuilder()
@@ -162,7 +174,8 @@ public class EsmValidationStructureTest {
 				.add(newGeneralizationBuilder().withTarget(correctTransferObjectType1).build());
 
 		EntityType correctEntityType3 = newEntityTypeBuilder().withName("correctEntityType3").build();
-
+		correctEntityType3.setMapping(newMappingBuilder().withTarget(correctEntityType3).build());
+		
 		TransferObjectType correctTransferObjectType3 = newTransferObjectTypeBuilder()
 				.withName("correctTransferObjectType3").withMapping(newMappingBuilder().withTarget(correctEntityType3))
 				.build();
@@ -174,8 +187,11 @@ public class EsmValidationStructureTest {
 				.add(newGeneralizationBuilder().withTarget(correctTransferObjectType3).build());
 
 		EntityType wrongEntityType1 = newEntityTypeBuilder().withName("wrongEntityType1").build();
+		wrongEntityType1.setMapping(newMappingBuilder().withTarget(wrongEntityType1).build());
+		
 		EntityType wrongEntityType2 = newEntityTypeBuilder().withName("wrongEntityType2").build();
-
+		wrongEntityType2.setMapping(newMappingBuilder().withTarget(wrongEntityType2).build());
+		
 		TransferObjectType wrongTransferObjectType1 = newTransferObjectTypeBuilder()
 				.withName("wrongTransferObjectType1").withMapping(newMappingBuilder().withTarget(wrongEntityType1))
 				.build();
@@ -211,6 +227,7 @@ public class EsmValidationStructureTest {
 						.withGetterExpression(newDataExpressionTypeBuilder().withExpression("").build())
 						.withSetterExpression(newAttributeSelectorTypeBuilder().withExpression("").build()).build())
 				.build();
+		grandParent.setMapping(newMappingBuilder().withTarget(grandParent).build());
 
 		EntityType parent = newEntityTypeBuilder().withName("parent")
 				.withAttributes(newDataMemberBuilder().withName("member2").withDataType(str)
@@ -218,6 +235,7 @@ public class EsmValidationStructureTest {
 						.withGetterExpression(newDataExpressionTypeBuilder().withExpression("").build())
 						.withSetterExpression(newAttributeSelectorTypeBuilder().withExpression("").build()).build())
 				.build();
+		parent.setMapping(newMappingBuilder().withTarget(parent).build());
 
 		EntityType child = newEntityTypeBuilder().withName("child")
 				.withAttributes(
@@ -237,6 +255,7 @@ public class EsmValidationStructureTest {
 												newAttributeSelectorTypeBuilder().withExpression("").build())
 										.build()))
 				.build();
+		child.setMapping(newMappingBuilder().withTarget(child).build());
 
 		child.getGeneralizations().add(newGeneralizationBuilder().withTarget(parent).build());
 		parent.getGeneralizations().add(newGeneralizationBuilder().withTarget(grandParent).build());
@@ -264,6 +283,7 @@ public class EsmValidationStructureTest {
 						.withGetterExpression(newDataExpressionTypeBuilder().withExpression("").build())
 						.withSetterExpression(newAttributeSelectorTypeBuilder().withExpression("").build()).build())
 				.build();
+		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
 
@@ -302,7 +322,8 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		EntityType entityType = newEntityTypeBuilder().withName("entityType").build();
-
+		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+		
 		TransferObjectType transferObjectType = newTransferObjectTypeBuilder().withName("transferObjectType")
 				.withAttributes(
 						ImmutableList.of(
@@ -355,4 +376,21 @@ public class EsmValidationStructureTest {
 				ImmutableList.of("StaticDataNamesAreUnique|Static data name is not unique: data",
 						"StaticDataNamesAreUnique|Static data name is not unique: Data"));
 	}
+	
+	@Test
+	void testEntityTypeHasMapping() throws Exception {
+		log.info("Testing constraint: EntityTypeHasMapping");
+
+		EntityType entityType = newEntityTypeBuilder().withName("entityType").build();
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType))
+				.build();
+
+		esmModel.addContent(m);
+		runEpsilon(
+				ImmutableList.of("EntityTypeHasMapping|"
+						+ "Entity type: entityType must have mapping with a target pointing to the entity type"),
+				Collections.emptyList());
+	}
+	
 }
