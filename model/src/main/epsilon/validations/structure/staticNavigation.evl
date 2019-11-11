@@ -1,0 +1,7 @@
+context ESM!StaticNavigation {
+    // static navigation type names should be unique
+    critique StaticNavigationNamesAreUnique {
+        check: not ESM!StaticNavigation.all.excluding(self).exists(t | t.name.toLowerCase() == self.name.toLowerCase())
+        message: "Static navigation name is not unique: " + self.name
+    }
+}
