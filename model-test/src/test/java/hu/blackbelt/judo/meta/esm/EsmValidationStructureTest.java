@@ -929,4 +929,38 @@ public class EsmValidationStructureTest {
 				"AtLeastOneReferenceOfBidirectionalAssociationHasZeroLowerBound|"
 						+ "At least one reference of a bidirectional association should have lower bound with zero: thatRelation or thisRelation"));
 	}
+	
+	@Test
+	void testTwoWayRelationMemberContainerIsEntityType() throws Exception {
+		log.info("Testing critique: TwoWayRelationMemberContainerIsEntityType");
+
+		EntityType thisType = newEntityTypeBuilder().withName("this").build();
+		thisType.setMapping(newMappingBuilder().withTarget(thisType).build());
+
+		TransferObjectType thatType = newTransferObjectTypeBuilder().withName("that").build();
+
+		TwoWayRelationMember thisRelation = newTwoWayRelationMemberBuilder().withName("thisRelation")
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withTarget(thatType).build();
+
+		TwoWayRelationMember thatRelation = newTwoWayRelationMemberBuilder().withName("thatRelation")
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withTarget(thisType).build();
+
+		thisType.getRelations().add(thisRelation);
+		thatType.getRelations().add(thatRelation);
+
+		thisRelation.setPartner(thatRelation);
+		thatRelation.setPartner(thisRelation);
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(
+				ImmutableList.of("TwoWayRelationMemberContainerIsEntityType|Container of two way relation member: thatRelation must be entity type",
+						"RelationFeautureOfEntityTypeTargetsEntityType|Target of relation feature: thisRelation must be entity type"),
+				Collections.emptyList());
+	}
 }
