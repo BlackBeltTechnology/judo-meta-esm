@@ -29,16 +29,11 @@ context ESM!OneWayRelationMember {
                     + self.eContainer.name + " cannot be true if property is false"
     }
 
-    /*
-    Northwind esm model doesn't satisfy the below constraint.    
-
-    For example transfer object type "InternationalOrderInfoQuery" has a one way relation member "items", which is property and containment.
-
-    constraint NotContainmentAndNotReverseCascadeDeleteIfContainerIsTransferObjectType {
+    constraint ReverseCascadeDeleteIsFalseIfContainerIsTransferObjectType {
         guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
-        check: not self.containment and not self.reverseCascadeDelete
-        message: "One way relation member: " + self.name + " in: " + self.eContainer.name + " cannot be containment or reverse cascade delete"
-    }*/
+        check: not self.reverseCascadeDelete
+        message: "One way relation member: " + self.name + " in: " + self.eContainer.name + " cannot be reverse cascade delete"
+    }
     
     //default must be empty if setter is empty
     constraint DefaultIsEmptyIfSetterIsEmptyInOneWayRelationMember {

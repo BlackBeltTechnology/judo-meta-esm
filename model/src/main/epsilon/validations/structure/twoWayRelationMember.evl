@@ -1,16 +1,5 @@
 context ESM!TwoWayRelationMember {
     
-    //two way relation member doesn't have getter and setter expression. can a two way relation member have default expression and/or range expression?
-    /*constraint TwoWayRelationDefaultIsEmpty {
-        check: self.defaultExpression.expression.trim().length() == 0
-        message: "Default expression of two way relation member: " self.name + " must be empty" 
-    }
-    
-    constraint TwoWayRelationRangeIsEmpty {
-        check: self.rangeExpression.expression.trim().length() == 0
-        message: "Range expression of two way relation member: " self.name + " must be empty"
-    }*/
-    
     // partner of an endpoint must be a different one
     constraint PartnerIsNotSelf {
         check: self.partner <> self

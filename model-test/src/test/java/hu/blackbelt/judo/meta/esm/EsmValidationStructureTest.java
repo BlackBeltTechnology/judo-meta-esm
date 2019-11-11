@@ -713,6 +713,7 @@ public class EsmValidationStructureTest {
 		log.info("Testing constraint: NotContainmentAndNotReverseCascadeDeleteIfNotProperty");
 
 		EntityType target = newEntityTypeBuilder().withName("target").build();
+		target.setMapping(newMappingBuilder().withTarget(target).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation").withProperty(false)
 				.withReverseCascadeDelete(true).withContainment(true)
@@ -726,11 +727,36 @@ public class EsmValidationStructureTest {
 
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of("NotContainmentAndNotReverseCascadeDeleteIfNotProperty|"
 				+ "Both containment and reverse cascade delete of one way relation member: relation in entity type: entityType cannot be true if property is false"),
+				Collections.emptyList());
+	}
+	
+	@Test
+	void testReverseCascadeDeleteIsFalseIfContainerIsTransferObjectType() throws Exception {
+		log.info("Testing constraint: ReverseCascadeDeleteIsFalseIfContainerIsTransferObjectType");
+
+		EntityType target = newEntityTypeBuilder().withName("target").build();
+		target.setMapping(newMappingBuilder().withTarget(target).build());
+
+		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation").withProperty(false)
+				.withReverseCascadeDelete(true)
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("get").build())
+				.withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build()).withTarget(target)
+				.build();
+
+		TransferObjectType transferObjectType = newTransferObjectTypeBuilder().withName("transferObjectType").withRelations(relation).build();
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObjectType, target)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of("ReverseCascadeDeleteIsFalseIfContainerIsTransferObjectType|"
+				+ "One way relation member: relation in: transferObjectType cannot be reverse cascade delete"),
 				Collections.emptyList());
 	}
 
