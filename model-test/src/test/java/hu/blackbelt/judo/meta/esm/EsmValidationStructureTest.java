@@ -2,14 +2,19 @@ package hu.blackbelt.judo.meta.esm;
 
 import static hu.blackbelt.judo.meta.esm.expression.util.builder.ExpressionBuilders.newAttributeSelectorTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.expression.util.builder.ExpressionBuilders.newDataExpressionTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.expression.util.builder.ExpressionBuilders.newReferenceExpressionTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.expression.util.builder.ExpressionBuilders.newReferenceSelectorTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newPackageBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newDataMemberBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newEntityTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newGeneralizationBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newMappingBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newOneWayRelationMemberBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newStaticDataBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newStaticNavigationBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newTransferObjectTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newTwoWayRelationMemberBuilder;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
 
 import java.util.Collection;
@@ -31,8 +36,11 @@ import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.StaticData;
+import hu.blackbelt.judo.meta.esm.structure.StaticNavigation;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
+import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
 import hu.blackbelt.judo.meta.esm.type.StringType;
 
 public class EsmValidationStructureTest {
@@ -71,7 +79,7 @@ public class EsmValidationStructureTest {
 		entity1.setMapping(newMappingBuilder().withTarget(entity1).build());
 		EntityType entity2 = newEntityTypeBuilder().withName("Entity").build();
 		entity2.setMapping(newMappingBuilder().withTarget(entity2).build());
-		
+
 		Package p1 = newPackageBuilder().withName("pkg1").withElements(entity1).build();
 		Package p2 = newPackageBuilder().withName("pkg2").withElements(entity2).build();
 
@@ -93,7 +101,7 @@ public class EsmValidationStructureTest {
 		E2.setMapping(newMappingBuilder().withTarget(E2).build());
 		EntityType E3 = newEntityTypeBuilder().withName("E3").build();
 		E3.setMapping(newMappingBuilder().withTarget(E3).build());
-		
+
 		E1.getGeneralizations().add(newGeneralizationBuilder().withTarget(E2).build());
 		E2.getGeneralizations().add(newGeneralizationBuilder().withTarget(E1).build());
 		E3.getGeneralizations().add(newGeneralizationBuilder().withTarget(E3).build());
@@ -160,7 +168,7 @@ public class EsmValidationStructureTest {
 		correctEntityType1.setMapping(newMappingBuilder().withTarget(correctEntityType1).build());
 		EntityType correctEntityType2 = newEntityTypeBuilder().withName("correctEntityType2").build();
 		correctEntityType2.setMapping(newMappingBuilder().withTarget(correctEntityType2).build());
-		
+
 		correctEntityType2.getGeneralizations().add(newGeneralizationBuilder().withTarget(correctEntityType1).build());
 
 		TransferObjectType correctTransferObjectType1 = newTransferObjectTypeBuilder()
@@ -175,7 +183,7 @@ public class EsmValidationStructureTest {
 
 		EntityType correctEntityType3 = newEntityTypeBuilder().withName("correctEntityType3").build();
 		correctEntityType3.setMapping(newMappingBuilder().withTarget(correctEntityType3).build());
-		
+
 		TransferObjectType correctTransferObjectType3 = newTransferObjectTypeBuilder()
 				.withName("correctTransferObjectType3").withMapping(newMappingBuilder().withTarget(correctEntityType3))
 				.build();
@@ -188,10 +196,10 @@ public class EsmValidationStructureTest {
 
 		EntityType wrongEntityType1 = newEntityTypeBuilder().withName("wrongEntityType1").build();
 		wrongEntityType1.setMapping(newMappingBuilder().withTarget(wrongEntityType1).build());
-		
+
 		EntityType wrongEntityType2 = newEntityTypeBuilder().withName("wrongEntityType2").build();
 		wrongEntityType2.setMapping(newMappingBuilder().withTarget(wrongEntityType2).build());
-		
+
 		TransferObjectType wrongTransferObjectType1 = newTransferObjectTypeBuilder()
 				.withName("wrongTransferObjectType1").withMapping(newMappingBuilder().withTarget(wrongEntityType1))
 				.build();
@@ -263,11 +271,12 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(grandParent, parent, child)).build();
 
 		esmModel.addContent(m);
-		runEpsilon(ImmutableList.of(
-				"InheritedNamesAndOwnDataMemberNameAreUnique|"
-						+ "Data member: member1 has the same name as inherited content(s) of entity type: child",
-				"InheritedNamesAndOwnDataMemberNameAreUnique|"
-						+ "Data member: member2 has the same name as inherited content(s) of entity type: child"),
+		runEpsilon(
+				ImmutableList.of(
+						"InheritedNamesAndOwnDataMemberNameAreUnique|"
+								+ "Data member: member1 has the same name as inherited content(s) of type: child",
+						"InheritedNamesAndOwnDataMemberNameAreUnique|"
+								+ "Data member: member2 has the same name as inherited content(s) of type: child"),
 				Collections.emptyList());
 	}
 
@@ -323,7 +332,7 @@ public class EsmValidationStructureTest {
 
 		EntityType entityType = newEntityTypeBuilder().withName("entityType").build();
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
-		
+
 		TransferObjectType transferObjectType = newTransferObjectTypeBuilder().withName("transferObjectType")
 				.withAttributes(
 						ImmutableList.of(
@@ -356,7 +365,7 @@ public class EsmValidationStructureTest {
 
 	@Test
 	void testStaticDataNamesAreUnique() throws Exception {
-		log.info("Testing constraint: StaticDataNamesAreUnique");
+		log.info("Testing critique: StaticDataNamesAreUnique");
 
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 		StaticData staticData1 = newStaticDataBuilder().withName("data").withDataType(str)
@@ -376,15 +385,14 @@ public class EsmValidationStructureTest {
 				ImmutableList.of("StaticDataNamesAreUnique|Static data name is not unique: data",
 						"StaticDataNamesAreUnique|Static data name is not unique: Data"));
 	}
-	
+
 	@Test
 	void testEntityTypeHasMapping() throws Exception {
 		log.info("Testing constraint: EntityTypeHasMapping");
 
 		EntityType entityType = newEntityTypeBuilder().withName("entityType").build();
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType))
-				.build();
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(
@@ -392,5 +400,593 @@ public class EsmValidationStructureTest {
 						+ "Entity type: entityType must have mapping with a target pointing to the entity type"),
 				Collections.emptyList());
 	}
+
+	@Test
+	void testCardinalityLowerIsGreaterThanOrEqualToZero() throws Exception {
+		log.info("Testing constraint: CardinalityLowerIsGreaterThanOrEqualToZero");
+
+		StaticNavigation statNav = newStaticNavigationBuilder().withName("statNav")
+				.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("").build()).withLower(-2)
+				.withUpper(1).build();
+
+		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build()).withLower(-2)
+				.withUpper(1).withTarget(newEntityTypeBuilder().withName("target").build()).build();
+
+		EntityType entityType = newEntityTypeBuilder().withName("entityType").withRelations(relation).build();
+
+		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, statNav)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(
+				ImmutableList.of(
+						"CardinalityLowerIsGreaterThanOrEqualToZero|"
+								+ "Lower attribute of: statNav must be greater than or equal to zero",
+						"CardinalityLowerIsGreaterThanOrEqualToZero|"
+								+ "Lower attribute of: relation must be greater than or equal to zero"),
+				Collections.emptyList());
+	}
+
+	@Test
+	void testLowerMustBeLessOrEqualToUpper() throws Exception {
+		log.info("Testing constraint: LowerMustBeLessOrEqualToUpper");
+
+		StaticNavigation statNav = newStaticNavigationBuilder().withName("statNav")
+				.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("").build()).withLower(2)
+				.withUpper(1).build();
+
+		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build()).withLower(2)
+				.withUpper(1).withTarget(newEntityTypeBuilder().withName("target").build()).build();
+
+		EntityType entityType = newEntityTypeBuilder().withName("entityType").withRelations(relation).build();
+
+		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, statNav)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of(
+				"LowerMustBeLessOrEqualToUpper|" + "Lower (2) must be less or equal to upper (1) of attribute: statNav",
+				"LowerMustBeLessOrEqualToUpper|"
+						+ "Lower (2) must be less or equal to upper (1) of attribute: relation"),
+				Collections.emptyList());
+	}
+
+	@Test
+	void testCardinalityUpperIsAtLeastOne() throws Exception {
+		log.info("Testing constraint: CardinalityUpperIsAtLeastOne");
+
+		StaticNavigation statNav = newStaticNavigationBuilder().withName("statNav")
+				.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("").build()).withLower(0)
+				.withUpper(0).build();
+
+		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build()).withLower(0)
+				.withUpper(0).withTarget(newEntityTypeBuilder().withName("target").build()).build();
+
+		EntityType entityType = newEntityTypeBuilder().withName("entityType").withRelations(relation).build();
+
+		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, statNav)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(
+				ImmutableList.of("CardinalityUpperIsAtLeastOne|" + "Invalid upper attribute of statNav",
+						"CardinalityUpperIsAtLeastOne|" + "Invalid upper attribute of relation"),
+				Collections.emptyList());
+	}
+
+	@Test
+	void testStaticNavigationNamesAreUnique() throws Exception {
+		log.info("Testing critique: StaticNavigationNamesAreUnique");
+
+		StaticNavigation staticNavigation1 = newStaticNavigationBuilder().withName("navigation")
+				.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("").build()).build();
+		Package p1 = newPackageBuilder().withName("p1").withElements(staticNavigation1).build();
+
+		StaticNavigation staticNavigation2 = newStaticNavigationBuilder().withName("Navigation")
+				.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("").build()).build();
+		Package p2 = newPackageBuilder().withName("p2").withElements(staticNavigation2).build();
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(p1, p2)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(Collections.emptyList(),
+				ImmutableList.of("StaticNavigationNamesAreUnique|Static navigation name is not unique: navigation",
+						"StaticNavigationNamesAreUnique|Static navigation name is not unique: Navigation"));
+	}
+
+	@Test
+	void testInheritedNamesAndOwnRelationNameAreUnique() throws Exception {
+		log.info("Testing constraint: InheritedNamesAndOwnRelationNameAreUnique");
+
+		EntityType target1 = newEntityTypeBuilder().withName("target1").build();
+		target1.setMapping(newMappingBuilder().withTarget(target1).build());
+		EntityType target2 = newEntityTypeBuilder().withName("target2").build();
+		target2.setMapping(newMappingBuilder().withTarget(target2).build());
+		EntityType target3 = newEntityTypeBuilder().withName("target3").build();
+		target3.setMapping(newMappingBuilder().withTarget(target3).build());
+		EntityType target4 = newEntityTypeBuilder().withName("target4").build();
+		target4.setMapping(newMappingBuilder().withTarget(target4).build());
+
+		EntityType grandParent = newEntityTypeBuilder().withName("grandParent")
+				.withRelations(newOneWayRelationMemberBuilder().withName("relation1")
+						.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+						.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+						.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+						.withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("").build())
+						.withTarget(target1).build())
+				.build();
+		grandParent.setMapping(newMappingBuilder().withTarget(grandParent).build());
+
+		EntityType parent = newEntityTypeBuilder().withName("parent")
+				.withRelations(newOneWayRelationMemberBuilder().withName("Relation2")
+						.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+						.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+						.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+						.withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("").build())
+						.withTarget(target2).build())
+				.build();
+		parent.setMapping(newMappingBuilder().withTarget(parent).build());
+
+		EntityType child = newEntityTypeBuilder().withName("child")
+				.withRelations(ImmutableList.of(
+						newOneWayRelationMemberBuilder().withName("relation1")
+								.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+								.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+								.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+								.withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("").build())
+								.withTarget(target3).build(),
+						newOneWayRelationMemberBuilder().withName("Relation2")
+								.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+								.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+								.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+								.withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("").build())
+								.withTarget(target4).build()))
+				.build();
+		child.setMapping(newMappingBuilder().withTarget(child).build());
+
+		child.getGeneralizations().add(newGeneralizationBuilder().withTarget(parent).build());
+		parent.getGeneralizations().add(newGeneralizationBuilder().withTarget(grandParent).build());
+
+		Model m = newModelBuilder().withName("M")
+				.withElements(ImmutableList.of(grandParent, parent, child, target1, target2, target3, target4)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(
+				ImmutableList.of(
+						"InheritedNamesAndOwnRelationNameAreUnique|"
+								+ "Relation: relation1 has the same name as inherited content(s) of type: child",
+						"InheritedNamesAndOwnRelationNameAreUnique|"
+								+ "Relation: Relation2 has the same name as inherited content(s) of type: child"),
+				Collections.emptyList());
+	}
+
+	@Test
+	void testRelationFeautureOfEntityTypeTargetsEntityType() throws Exception {
+		log.info("Testing constraint: RelationFeautureOfEntityTypeTargetsEntityType");
+
+		TransferObjectType target = newTransferObjectTypeBuilder().withName("target").build();
+
+		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build()).withTarget(target)
+				.build();
+
+		EntityType entityType = newEntityTypeBuilder().withName("entityType").withRelations(relation).build();
+
+		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of("RelationFeautureOfEntityTypeTargetsEntityType|"
+				+ "Target of relation feature: relation must be entity type"), Collections.emptyList());
+	}
+
+	@Test
+	void testCascadeDeleteOnlyAllowedIfUpperCardinalityIsOne() throws Exception {
+		log.info("Testing constraint: CascadeDeleteOnlyAllowedIfUpperCardinalityIsOne");
+
+		EntityType target = newEntityTypeBuilder().withName("target").build();
+
+		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build()).withTarget(target)
+				.withReverseCascadeDelete(true).withUpper(2).build();
+
+		EntityType entityType = newEntityTypeBuilder().withName("entityType").withRelations(relation).build();
+
+		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of("CascadeDeleteOnlyAllowedIfUpperCardinalityIsOne|"
+				+ "Cascade delete behavior only allowed on endpoints if their upper cardinality is 1: relation"),
+				Collections.emptyList());
+	}
+
+	@Test
+	void testGetterIsNotEmptyIfOneWayRelationMemberIsProperty() throws Exception {
+		log.info("Testing constraint: GetterIsNotEmptyIfOneWayRelationMemberIsProperty");
+
+		EntityType target = newEntityTypeBuilder().withName("target").build();
+
+		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation").withProperty(true)
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build()).withTarget(target)
+				.build();
+
+		EntityType entityType = newEntityTypeBuilder().withName("entityType").withRelations(relation).build();
+
+		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of("GetterIsNotEmptyIfOneWayRelationMemberIsProperty|"
+				+ "Getter of one way relation: relation in entityType cannot be empty, because property is true"),
+				Collections.emptyList());
+	}
+
+	@Test
+	void testContainmentIsFalseIfPropertyIsTrue() throws Exception {
+		log.info("Testing constraint: ContainmentIsFalseIfPropertyIsTrue");
+
+		EntityType target = newEntityTypeBuilder().withName("target").build();
+
+		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation").withProperty(true)
+				.withContainment(true)
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("get").build())
+				.withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build()).withTarget(target)
+				.build();
+
+		EntityType entityType = newEntityTypeBuilder().withName("entityType").withRelations(relation).build();
+
+		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(
+				ImmutableList.of("ContainmentIsFalseIfPropertyIsTrue|"
+						+ "One way relation member: relation cannot be containment if property is true"),
+				Collections.emptyList());
+	}
+
+	@Test
+	void testReverseCascadeDeleteIsFalseIfPropertyIsTrue() throws Exception {
+		log.info("Testing constraint: ReverseCascadeDeleteIsFalseIfPropertyIsTrue");
+
+		EntityType target = newEntityTypeBuilder().withName("target").build();
+
+		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation").withProperty(true)
+				.withReverseCascadeDelete(true)
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("get").build())
+				.withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build()).withTarget(target)
+				.build();
+
+		EntityType entityType = newEntityTypeBuilder().withName("entityType").withRelations(relation).build();
+
+		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(
+				ImmutableList.of("ReverseCascadeDeleteIsFalseIfPropertyIsTrue|"
+						+ "One way relation member: relation cannot be reverse cascade delete if property is true"),
+				Collections.emptyList());
+	}
+
+	@Test
+	void testNotContainmentAndNotReverseCascadeDeleteIfNotProperty() throws Exception {
+		log.info("Testing constraint: NotContainmentAndNotReverseCascadeDeleteIfNotProperty");
+
+		EntityType target = newEntityTypeBuilder().withName("target").build();
+		target.setMapping(newMappingBuilder().withTarget(target).build());
+
+		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation").withProperty(false)
+				.withReverseCascadeDelete(true).withContainment(true)
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("get").build())
+				.withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build()).withTarget(target)
+				.build();
+
+		EntityType entityType = newEntityTypeBuilder().withName("entityType").withRelations(relation).build();
+
+		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of("NotContainmentAndNotReverseCascadeDeleteIfNotProperty|"
+				+ "Both containment and reverse cascade delete of one way relation member: relation in entity type: entityType cannot be true if property is false"),
+				Collections.emptyList());
+	}
 	
+	@Test
+	void testReverseCascadeDeleteIsFalseIfContainerIsTransferObjectType() throws Exception {
+		log.info("Testing constraint: ReverseCascadeDeleteIsFalseIfContainerIsTransferObjectType");
+
+		EntityType target = newEntityTypeBuilder().withName("target").build();
+		target.setMapping(newMappingBuilder().withTarget(target).build());
+
+		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation").withProperty(false)
+				.withReverseCascadeDelete(true)
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("get").build())
+				.withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build()).withTarget(target)
+				.build();
+
+		TransferObjectType transferObjectType = newTransferObjectTypeBuilder().withName("transferObjectType").withRelations(relation).build();
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObjectType, target)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of("ReverseCascadeDeleteIsFalseIfContainerIsTransferObjectType|"
+				+ "One way relation member: relation in: transferObjectType cannot be reverse cascade delete"),
+				Collections.emptyList());
+	}
+
+	@Test
+	void testDefaultIsEmptyIfSetterIsEmptyInOneWayRelationMember() throws Exception {
+		log.info("Testing constraint: DefaultIsEmptyIfSetterIsEmptyInOneWayRelationMember");
+
+		EntityType target = newEntityTypeBuilder().withName("target").build();
+
+		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("default").build())
+				.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build()).withTarget(target)
+				.build();
+
+		EntityType entityType = newEntityTypeBuilder().withName("entityType").withRelations(relation).build();
+
+		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of("DefaultIsEmptyIfSetterIsEmptyInOneWayRelationMember|"
+				+ "Default expression of one way relation member: relation in type: entityType must be empty if setter is empty"),
+				Collections.emptyList());
+	}
+
+	@Test
+	void testRangeIsEmptyIfSetterIsEmptyInOneWayRelationMember() throws Exception {
+		log.info("Testing constraint: RangeIsEmptyIfSetterIsEmptyInOneWayRelationMember");
+
+		EntityType target = newEntityTypeBuilder().withName("target").build();
+
+		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("range").build())
+				.withTarget(target).build();
+
+		EntityType entityType = newEntityTypeBuilder().withName("entityType").withRelations(relation).build();
+
+		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of("RangeIsEmptyIfSetterIsEmptyInOneWayRelationMember|"
+				+ "Range expression of one way relation member: relation in type: entityType must be empty if setter is empty"),
+				Collections.emptyList());
+	}
+
+	@Test
+	void testPartnerIsNotSelf() throws Exception {
+		log.info("Testing constraint: PartnerIsNotSelf");
+
+		EntityType thisType = newEntityTypeBuilder().withName("this").build();
+		thisType.setMapping(newMappingBuilder().withTarget(thisType).build());
+
+		EntityType thatType = newEntityTypeBuilder().withName("that").build();
+		thatType.setMapping(newMappingBuilder().withTarget(thatType).build());
+
+		TwoWayRelationMember thisRelation = newTwoWayRelationMemberBuilder().withName("thisRelation")
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withTarget(thatType).build();
+
+		thisType.getRelations().add(thisRelation);
+
+		thisRelation.setPartner(thisRelation);
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(
+				ImmutableList.of("PartnerIsNotSelf|Self partner relation found: thisRelation",
+						"ValidPartnerType|Invalid partner type: thisRelation for thisRelation"),
+				Collections.emptyList());
+	}
+
+	@Test
+	void testValidPartnerRelations() throws Exception {
+		log.info("Testing constraint: ValidPartnerRelations");
+
+		EntityType thisType = newEntityTypeBuilder().withName("this").build();
+		thisType.setMapping(newMappingBuilder().withTarget(thisType).build());
+
+		EntityType thatType = newEntityTypeBuilder().withName("that").build();
+		thatType.setMapping(newMappingBuilder().withTarget(thatType).build());
+
+		TwoWayRelationMember thisRelation = newTwoWayRelationMemberBuilder().withName("thisRelation")
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withTarget(thatType).build();
+
+		TwoWayRelationMember thatRelation = newTwoWayRelationMemberBuilder().withName("thatRelation")
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withTarget(thisType).build();
+
+		TwoWayRelationMember otherRelation = newTwoWayRelationMemberBuilder().withName("otherRelation")
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withTarget(thatType).build();
+
+		thisType.getRelations().add(thisRelation);
+		thisType.getRelations().add(otherRelation);
+		thatType.getRelations().add(thatRelation);
+
+		thisRelation.setPartner(thatRelation);
+		thatRelation.setPartner(otherRelation);
+		otherRelation.setPartner(thisRelation);
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(
+				ImmutableList.of("ValidPartnerRelations|Opposite partner relation of thatRelation must be thisRelation",
+						"ValidPartnerRelations|Opposite partner relation of thisRelation must be otherRelation",
+						"ValidPartnerType|Invalid partner type: thisRelation for otherRelation",
+						"ValidPartnerRelations|Opposite partner relation of otherRelation must be thatRelation"),
+				Collections.emptyList());
+	}
+
+	@Test
+	void testValidPartnerType() throws Exception {
+		log.info("Testing constraint: ValidPartnerType");
+
+		EntityType thisType = newEntityTypeBuilder().withName("this").build();
+		thisType.setMapping(newMappingBuilder().withTarget(thisType).build());
+
+		EntityType thatType = newEntityTypeBuilder().withName("that").build();
+		thatType.setMapping(newMappingBuilder().withTarget(thatType).build());
+
+		EntityType otherType = newEntityTypeBuilder().withName("other").build();
+		otherType.setMapping(newMappingBuilder().withTarget(otherType).build());
+
+		TwoWayRelationMember thisRelation = newTwoWayRelationMemberBuilder().withName("thisRelation")
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withTarget(otherType).build();
+
+		TwoWayRelationMember thatRelation = newTwoWayRelationMemberBuilder().withName("thatRelation")
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withTarget(thisType).build();
+
+		thisType.getRelations().add(thisRelation);
+		thatType.getRelations().add(thatRelation);
+
+		thisRelation.setPartner(thatRelation);
+		thatRelation.setPartner(thisRelation);
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(
+				ImmutableList.of("ValidPartnerType|Invalid partner type: thatRelation for thisRelation",
+						"ValidPartnerType|Invalid partner type: thisRelation for thatRelation"),
+				Collections.emptyList());
+	}
+
+	@Test
+	void testAtLeastOneReferenceOfBidirectionalAssociationHasZeroLowerBound() throws Exception {
+		log.info("Testing critique: AtLeastOneReferenceOfBidirectionalAssociationHasZeroLowerBound");
+
+		EntityType thisType = newEntityTypeBuilder().withName("this").build();
+		thisType.setMapping(newMappingBuilder().withTarget(thisType).build());
+
+		EntityType thatType = newEntityTypeBuilder().withName("that").build();
+		thatType.setMapping(newMappingBuilder().withTarget(thatType).build());
+
+		TwoWayRelationMember thisRelation = newTwoWayRelationMemberBuilder().withName("thisRelation")
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withTarget(thatType).withLower(2).withUpper(-1).build();
+
+		TwoWayRelationMember thatRelation = newTwoWayRelationMemberBuilder().withName("thatRelation")
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withTarget(thisType).withLower(2).withUpper(-1).build();
+
+		thisType.getRelations().add(thisRelation);
+		thatType.getRelations().add(thatRelation);
+
+		thisRelation.setPartner(thatRelation);
+		thatRelation.setPartner(thisRelation);
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(Collections.emptyList(), ImmutableList.of(
+				"AtLeastOneReferenceOfBidirectionalAssociationHasZeroLowerBound|"
+						+ "At least one reference of a bidirectional association should have lower bound with zero: thisRelation or thatRelation",
+				"AtLeastOneReferenceOfBidirectionalAssociationHasZeroLowerBound|"
+						+ "At least one reference of a bidirectional association should have lower bound with zero: thatRelation or thisRelation"));
+	}
+	
+	@Test
+	void testTwoWayRelationMemberContainerIsEntityType() throws Exception {
+		log.info("Testing critique: TwoWayRelationMemberContainerIsEntityType");
+
+		EntityType thisType = newEntityTypeBuilder().withName("this").build();
+		thisType.setMapping(newMappingBuilder().withTarget(thisType).build());
+
+		TransferObjectType thatType = newTransferObjectTypeBuilder().withName("that").build();
+
+		TwoWayRelationMember thisRelation = newTwoWayRelationMemberBuilder().withName("thisRelation")
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withTarget(thatType).build();
+
+		TwoWayRelationMember thatRelation = newTwoWayRelationMemberBuilder().withName("thatRelation")
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withTarget(thisType).build();
+
+		thisType.getRelations().add(thisRelation);
+		thatType.getRelations().add(thatRelation);
+
+		thisRelation.setPartner(thatRelation);
+		thatRelation.setPartner(thisRelation);
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(
+				ImmutableList.of("TwoWayRelationMemberContainerIsEntityType|Container of two way relation member: thatRelation must be entity type",
+						"RelationFeautureOfEntityTypeTargetsEntityType|Target of relation feature: thisRelation must be entity type"),
+				Collections.emptyList());
+	}
 }

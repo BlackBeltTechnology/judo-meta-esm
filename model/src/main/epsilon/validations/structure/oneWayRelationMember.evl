@@ -1,0 +1,51 @@
+context ESM!OneWayRelationMember {
+
+    //getter must be set if property is true    
+    constraint GetterIsNotEmptyIfOneWayRelationMemberIsProperty {
+        guard: self.property
+        check: self.getterExpression.expression.trim().length() > 0
+        message: "Getter of one way relation: " + self.name + " in " + self.eContainer.name + " cannot be empty, because property is true"
+    }
+    
+    //if container is entity type and property is true containment must be false
+    constraint ContainmentIsFalseIfPropertyIsTrue {
+        guard: self.eContainer.isKindOf(ESM!EntityType) and self.property
+        check: not self.containment
+        message: "One way relation member: " + self.name + " cannot be containment if property is true"
+    }
+    
+    //if container is entity type and property is true reverse cascade delete must be false
+    constraint ReverseCascadeDeleteIsFalseIfPropertyIsTrue {
+        guard: self.eContainer.isKindOf(ESM!EntityType) and self.property
+        check: not self.reverseCascadeDelete
+        message: "One way relation member: " + self.name + " cannot be reverse cascade delete if property is true"
+    }
+    
+    //if container is entity type and property is false containment and reverse cascade delete cannot be true at the same time
+    constraint NotContainmentAndNotReverseCascadeDeleteIfNotProperty {
+        guard: self.eContainer.isKindOf(ESM!EntityType) and not self.property
+        check: not (self.containment and self.reverseCascadeDelete)
+        message: "Both containment and reverse cascade delete of one way relation member: " + self.name + " in entity type: "
+                    + self.eContainer.name + " cannot be true if property is false"
+    }
+
+    constraint ReverseCascadeDeleteIsFalseIfContainerIsTransferObjectType {
+        guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
+        check: not self.reverseCascadeDelete
+        message: "One way relation member: " + self.name + " in: " + self.eContainer.name + " cannot be reverse cascade delete"
+    }
+    
+    //default must be empty if setter is empty
+    constraint DefaultIsEmptyIfSetterIsEmptyInOneWayRelationMember {
+        guard: self.setterExpression.expression.trim().length() == 0
+        check: self.defaultExpression.expression.trim().length() == 0
+        message: "Default expression of one way relation member: " + self.name + " in type: " + self.eContainer.name + " must be empty if setter is empty"
+    }
+    
+    //default must be empty if setter is empty
+    constraint RangeIsEmptyIfSetterIsEmptyInOneWayRelationMember {
+        guard: self.setterExpression.expression.trim().length() == 0
+        check: self.rangeExpression.expression.trim().length() == 0
+        message: "Range expression of one way relation member: " + self.name + " in type: " + self.eContainer.name + " must be empty if setter is empty"
+    }
+}
