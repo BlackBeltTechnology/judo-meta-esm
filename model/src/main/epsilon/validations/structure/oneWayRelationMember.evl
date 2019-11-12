@@ -3,7 +3,7 @@ context ESM!OneWayRelationMember {
     //getter must be set if property is true    
     constraint GetterIsNotEmptyIfOneWayRelationMemberIsProperty {
         guard: self.property
-        check: self.getterExpression.expression.trim().length() > 0
+        check: self.getterExpression.expression.isDefined() and self.getterExpression.expression.trim().length() > 0
         message: "Getter of one way relation: " + self.name + " in " + self.eContainer.name + " cannot be empty, because property is true"
     }
     
@@ -37,15 +37,15 @@ context ESM!OneWayRelationMember {
     
     //default must be empty if setter is empty
     constraint DefaultIsEmptyIfSetterIsEmptyInOneWayRelationMember {
-        guard: self.setterExpression.expression.trim().length() == 0
-        check: self.defaultExpression.expression.trim().length() == 0
+        guard: not self.setterExpression.expression.isDefined() or self.setterExpression.expression.trim().length() == 0
+        check: not self.defaultExpression.expression.isDefined() or self.defaultExpression.expression.trim().length() == 0
         message: "Default expression of one way relation member: " + self.name + " in type: " + self.eContainer.name + " must be empty if setter is empty"
     }
     
     //default must be empty if setter is empty
     constraint RangeIsEmptyIfSetterIsEmptyInOneWayRelationMember {
-        guard: self.setterExpression.expression.trim().length() == 0
-        check: self.rangeExpression.expression.trim().length() == 0
+        guard: not self.setterExpression.expression.isDefined() or self.setterExpression.expression.trim().length() == 0
+        check: not self.rangeExpression.expression.isDefined() or self.rangeExpression.expression.trim().length() == 0
         message: "Range expression of one way relation member: " + self.name + " in type: " + self.eContainer.name + " must be empty if setter is empty"
     }
 }
