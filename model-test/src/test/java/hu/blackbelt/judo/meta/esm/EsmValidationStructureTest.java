@@ -15,6 +15,7 @@ import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilder
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newStaticNavigationBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newTransferObjectTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newTwoWayRelationMemberBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newEntitySequenceBuilder;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
 
 import java.util.Collection;
@@ -35,6 +36,7 @@ import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
+import hu.blackbelt.judo.meta.esm.structure.EntitySequence;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.StaticData;
@@ -958,7 +960,7 @@ public class EsmValidationStructureTest {
 	
 	@Test
 	void testTwoWayRelationMemberContainerIsEntityType() throws Exception {
-		log.info("Testing critique: TwoWayRelationMemberContainerIsEntityType");
+		log.info("Testing constraint: TwoWayRelationMemberContainerIsEntityType");
 
 		EntityType thisType = newEntityTypeBuilder().withName("this").build();
 		thisType.setMapping(newMappingBuilder().withTarget(thisType).build());
@@ -987,6 +989,67 @@ public class EsmValidationStructureTest {
 		runEpsilon(
 				ImmutableList.of("TwoWayRelationMemberContainerIsEntityType|Container of two way relation member: thatRelation must be entity type",
 						"RelationFeautureOfEntityTypeTargetsEntityType|Target of relation feature: thisRelation must be entity type"),
+				Collections.emptyList());
+	}
+	
+	@Test
+	void testValidInitialValue() throws Exception {
+		log.info("Testing constraint: ValidInitialValue");
+		
+		EntityType entityType = newEntityTypeBuilder().withName("entityType").build();
+		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+		
+		EntitySequence sequence = newEntitySequenceBuilder().withName("sequence").withInitialValue(-5).build();
+		
+		entityType.getSequences().add(sequence);
+	
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(
+				ImmutableList.of("ValidInitialValue|Initial value of sequence: sequence must be greater than or equal to zero"),
+				Collections.emptyList());
+	}
+	
+	@Test
+	void testValidIncrement() throws Exception {
+		log.info("Testing constraint: ValidIncrement");
+		
+		EntityType entityType = newEntityTypeBuilder().withName("entityType").build();
+		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+		
+		EntitySequence sequence = newEntitySequenceBuilder().withName("sequence").withIncrement(0).build();
+		
+		entityType.getSequences().add(sequence);
+	
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(
+				ImmutableList.of("ValidIncrement|Increment of sequence: sequence must be greater than zero"),
+				Collections.emptyList());
+	}
+	
+	@Test
+	void testValidMaximumValue() throws Exception {
+		log.info("Testing constraint: ValidMaximumValue");
+		
+		EntityType entityType = newEntityTypeBuilder().withName("entityType").build();
+		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+		
+		EntitySequence sequence = newEntitySequenceBuilder().withName("sequence")
+				.withInitialValue(2)
+				.withIncrement(5)
+				.withMaximumValue(6)
+				.build();
+		
+		entityType.getSequences().add(sequence);
+	
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(
+				ImmutableList.of("ValidMaximumValue|Maximum value of sequence: sequence must be greater than or equal to the sum of initial value and increment"),
 				Collections.emptyList());
 	}
 }
