@@ -1,0 +1,17 @@
+context ESM!Unit {
+    
+    // unit name should be unique
+    critique UnitNameIsUnique {
+        check: not ESM!Unit.all.excluding(self)
+                    .exists(u | u.name == self.name or (u.symbol.isDefined() and u.symbol == self.name) )
+        message: "Unit name is not unique: " + self.name
+    }
+    
+    // unit symbol should be unique
+    critique UnitSymbolIsUnique {
+        guard: self.symbol.isDefined()
+        check: not ESM!Unit.all.excluding(self)
+                    .exists(u | u.name == self.symbol or (u.symbol.isDefined() and u.symbol == self.symbol) )
+        message: "Unit symbol is not unique: " + self.symbol + " in unit: " + self.name
+    }
+}

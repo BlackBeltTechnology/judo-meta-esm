@@ -1,10 +1,14 @@
 package hu.blackbelt.judo.meta.esm.runtime;
 
+import java.util.Optional;
 import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
+import java.util.stream.StreamSupport;
 
+import org.eclipse.emf.common.notify.Notifier;
 import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.common.util.UniqueEList;
 import org.eclipse.emf.ecore.EObject;
@@ -15,9 +19,12 @@ import org.slf4j.LoggerFactory;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
-import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
+import hu.blackbelt.judo.meta.esm.measure.DurationType;
+import hu.blackbelt.judo.meta.esm.measure.DurationUnit;
+import hu.blackbelt.judo.meta.esm.measure.Unit;
+import hu.blackbelt.judo.meta.esm.measure.Measure;
 
 public class EsmUtils {
 
@@ -45,7 +52,12 @@ public class EsmUtils {
 		this.failOnError = failOnError;
 	}
 
-	// Regex Check
+	/**
+	 * Checks whether a given string is a regular expression
+	 *
+	 * @param String regex
+	 * @return true if the given String is regex
+	 */
 	public static boolean isRegex(String regex) throws PatternSyntaxException {
 		Boolean isValid = true;
 		try {
@@ -77,29 +89,140 @@ public class EsmUtils {
 	}
 
 	/**
-	 * Get list of all super types of a given transfer object type. The given transfer object type is
-	 * included in case of circular references.
+	 * Get list of all super types of a given type. The given
+	 * type is included in case of circular references.
 	 *
 	 * @param type class
 	 * @return list of super types
 	 */
-	public static EList<hu.blackbelt.judo.meta.esm.structure.Class> getAllSuperTypes(final hu.blackbelt.judo.meta.esm.structure.Class type) {
+	public static EList<hu.blackbelt.judo.meta.esm.structure.Class> getAllSuperTypes(
+			final hu.blackbelt.judo.meta.esm.structure.Class type) {
 		final EList<hu.blackbelt.judo.meta.esm.structure.Class> foundSuperTypes = new UniqueEList<>();
 		addSuperTypes(type, foundSuperTypes);
 		return foundSuperTypes;
 	}
 
 	/**
-	 * Add super types of a given entity type recursively to a list.
+	 * Add super types of a given type recursively to a list.
 	 *
-	 * @param type      class
+	 * @param type            class
 	 * @param foundSuperTypes list that super types added to
 	 */
-	private static void addSuperTypes(final hu.blackbelt.judo.meta.esm.structure.Class type, final EList<hu.blackbelt.judo.meta.esm.structure.Class> foundSuperTypes) {
+	private static void addSuperTypes(final hu.blackbelt.judo.meta.esm.structure.Class type,
+			final EList<hu.blackbelt.judo.meta.esm.structure.Class> foundSuperTypes) {
 		final Set<hu.blackbelt.judo.meta.esm.structure.Class> newSuperTypes = type.getGeneralizations().stream()
 				.map(g -> (TransferObjectType) g.getTarget()).filter(s -> !foundSuperTypes.contains(s))
 				.collect(Collectors.toSet());
 		foundSuperTypes.addAll(newSuperTypes);
 		newSuperTypes.forEach(s -> addSuperTypes(s, foundSuperTypes));
+	}
+
+	/**
+	 * Add term measures of a given measure recursively to a list.
+	 *
+	 * @param measure measure
+	 * @param terms   list that term measures added to
+	 */
+	private static void addTermMeasures(final Measure measure, final EList<Measure> terms) {
+		if (!measure.getTerms().isEmpty()) {
+			terms.addAll(measure.getTerms().stream().filter(m -> getMeasure(m.getUnit()).isPresent())
+					.map(m -> getMeasure(m.getUnit()).get()).filter(m -> m.getTerms().isEmpty())
+					.collect(Collectors.toSet()));
+	
+			final Set<Measure> newDerivedTerms = measure.getTerms().stream()
+					.filter(m -> getMeasure(m.getUnit()).isPresent()).map(m -> getMeasure(m.getUnit()).get())
+					.filter(m -> !terms.contains(m)).filter(m -> !m.getTerms().isEmpty()).collect(Collectors.toSet());
+			terms.addAll(newDerivedTerms);
+			newDerivedTerms.forEach(s -> addTermMeasures(s, terms));
+		}
+	}
+
+	/**
+	 * Get all term measures of a given measure.
+	 *
+	 * @param measure measure
+	 * @return terms that define measure
+	 */
+	public static EList<Measure> getAllTermMeasures(final Measure measure) {
+		final EList<Measure> termMeasures = new UniqueEList<>();
+		if (!measure.getTerms().isEmpty()) {
+			addTermMeasures(measure, termMeasures);
+		}
+		return termMeasures;
+	}
+
+	/**
+	 * Get measure of a given unit.
+	 *
+	 * @param unit unit
+	 * @return measure of the unit
+	 */
+	public static Optional<Measure> getMeasure(final Unit unit) {
+		return getAllContents(unit, Measure.class).filter(m -> m.getUnits().contains(unit)).findAny();
+	}
+
+	/**
+	 * Get rate of duration unit to duration type.
+	 * <p>
+	 * Dividend and divisor returned separately so some problem related to rounding
+	 * is eliminated. In example: second = 1 / 3600 hour.
+	 *
+	 * @param durationUnit duration unit
+	 * @param durationType duration type
+	 * @return rate of duration unit to duration type
+	 */
+	public static Optional<Rate> getRate(final DurationUnit durationUnit, final DurationType durationType) {
+		return getAllContents(durationUnit, DurationUnit.class).filter(u -> u.getUnitType() == durationType)
+				.map(u -> new Rate(durationUnit.getRateDividend() * u.getRateDivisor(),
+						u.getRateDividend() * durationUnit.getRateDivisor()))
+				.findAny();
+	}
+
+	/**
+	 * Get all contents with a type from resource set of a given EObject.
+	 *
+	 * @param eObject EObject in the resource set
+	 * @param clazz   type class for filtering
+	 * @param <T>     type for filtering
+	 * @return stream of contents
+	 */
+	public static <T> Stream<T> getAllContents(final EObject eObject, final Class<T> clazz) {
+		if (eObject.eResource() == null) {
+			throw new IllegalStateException("No object added to resource - " + eObject.eClass().toString());
+		}
+		final ResourceSet resourceSet = eObject.eResource().getResourceSet();
+		if (resourceSet == null) {
+			throw new IllegalStateException("No resource in resourceset");
+		}
+		final Iterable<Notifier> esmContents = resourceSet::getAllContents;
+		return StreamSupport.stream(esmContents.spliterator(), true).filter(e -> clazz.isAssignableFrom(e.getClass()))
+				.map(e -> (T) e);
+	}
+
+	/**
+	 * Rate of two doubles. Used to check consistency of duration units.
+	 */
+	public static class Rate {
+
+		private final double dividend;
+		private final double divisor;
+
+		public Rate(final double dividend, final double divisor) {
+			this.dividend = dividend;
+			this.divisor = divisor;
+		}
+
+		public double getDividend() {
+			return dividend;
+		}
+
+		public double getDivisor() {
+			return divisor;
+		}
+
+		@Override
+		public String toString() {
+			return dividend + "/" + divisor;
+		}
 	}
 }
