@@ -296,7 +296,7 @@ public class EsmValidationStructureTest {
 				.build();
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType,str)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(
@@ -318,7 +318,7 @@ public class EsmValidationStructureTest {
 						.withSetterExpression(newAttributeSelectorTypeBuilder().withExpression("").build()).build())
 				.build();
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObjectType)).build();
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObjectType,str)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of("DataMemberIsNotPropertyIfContainerDoesNotHaveMapping|"
@@ -587,6 +587,7 @@ public class EsmValidationStructureTest {
 		log.info("Testing constraint: RelationFeautureOfEntityTypeTargetsEntityType");
 
 		TransferObjectType target = newTransferObjectTypeBuilder().withName("target").build();
+		target.setMapping(newMappingBuilder().withTarget(target).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
 				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
@@ -599,7 +600,7 @@ public class EsmValidationStructureTest {
 
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType,target)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of("RelationFeautureOfEntityTypeTargetsEntityType|"
@@ -611,6 +612,7 @@ public class EsmValidationStructureTest {
 		log.info("Testing constraint: CascadeDeleteOnlyAllowedIfUpperCardinalityIsOne");
 
 		EntityType target = newEntityTypeBuilder().withName("target").build();
+		target.setMapping(newMappingBuilder().withTarget(target).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
 				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
@@ -623,7 +625,7 @@ public class EsmValidationStructureTest {
 
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType,target)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of("CascadeDeleteOnlyAllowedIfUpperCardinalityIsOne|"
@@ -636,6 +638,7 @@ public class EsmValidationStructureTest {
 		log.info("Testing constraint: GetterIsNotEmptyIfOneWayRelationMemberIsProperty");
 
 		EntityType target = newEntityTypeBuilder().withName("target").build();
+		target.setMapping(newMappingBuilder().withTarget(target).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation").withProperty(true)
 				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
@@ -648,7 +651,7 @@ public class EsmValidationStructureTest {
 
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType,target)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of("GetterIsNotEmptyIfOneWayRelationMemberIsProperty|"
@@ -661,6 +664,7 @@ public class EsmValidationStructureTest {
 		log.info("Testing constraint: ContainmentIsFalseIfPropertyIsTrue");
 
 		EntityType target = newEntityTypeBuilder().withName("target").build();
+		target.setMapping(newMappingBuilder().withTarget(target).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation").withProperty(true)
 				.withContainment(true)
@@ -674,12 +678,45 @@ public class EsmValidationStructureTest {
 
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType,target)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(
 				ImmutableList.of("ContainmentIsFalseIfPropertyIsTrue|"
 						+ "One way relation member: relation cannot be containment if property is true"),
+				Collections.emptyList());
+	}
+	
+	@Test
+	void testDefaultAndSetterIsNotSetIfContainment() throws Exception {
+		log.info("Testing constraint: DefaultAndSetterIsNotSetIfContainment");
+
+		TransferObjectType target = newTransferObjectTypeBuilder().withName("target").build();
+
+		OneWayRelationMember relation1 = newOneWayRelationMemberBuilder().withName("relation1")
+				.withContainment(true)
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("exp").build())
+				.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("exp").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build()).withTarget(target)
+				.build();
+		
+		OneWayRelationMember relation2 = newOneWayRelationMemberBuilder().withName("relation2")
+				.withContainment(true)
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("exp").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("exp").build()).withTarget(target)
+				.build();
+
+		TransferObjectType transferObjectType = newTransferObjectTypeBuilder().withName("entityType").withRelations(ImmutableList.of(relation1,relation2)).build();
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObjectType, target)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(
+				ImmutableList.of("DefaultAndSetterIsNotSetIfContainment|Default and setter expression of one way relation member: relation1 must not be set if containment is true.",
+						"DefaultAndSetterIsNotSetIfContainment|Default and setter expression of one way relation member: relation2 must not be set if containment is true."),
 				Collections.emptyList());
 	}
 
@@ -688,6 +725,7 @@ public class EsmValidationStructureTest {
 		log.info("Testing constraint: ReverseCascadeDeleteIsFalseIfPropertyIsTrue");
 
 		EntityType target = newEntityTypeBuilder().withName("target").build();
+		target.setMapping(newMappingBuilder().withTarget(target).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation").withProperty(true)
 				.withReverseCascadeDelete(true)
@@ -701,7 +739,7 @@ public class EsmValidationStructureTest {
 
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType,target)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(
@@ -767,7 +805,8 @@ public class EsmValidationStructureTest {
 		log.info("Testing constraint: DefaultIsEmptyIfSetterIsEmptyInOneWayRelationMember");
 
 		EntityType target = newEntityTypeBuilder().withName("target").build();
-
+		target.setMapping(newMappingBuilder().withTarget(target).build());
+		
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
 				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("default").build())
 				.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
@@ -779,7 +818,7 @@ public class EsmValidationStructureTest {
 
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType,target)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of("DefaultIsEmptyIfSetterIsEmptyInOneWayRelationMember|"
