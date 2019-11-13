@@ -3,7 +3,7 @@ context ESM!Unit {
     // unit name should be unique
     critique UnitNameIsUnique {
         check: not ESM!Unit.all.excluding(self)
-                    .exists(u | u.name == self.name or (u.symbol.isDefined() and u.symbol == self.name) )
+                    .exists(u | u.name.toLowerCase() == self.name.toLowerCase() or (u.symbol.isDefined() and u.symbol.toLowerCase() == self.name.toLowerCase()) )
         message: "Unit name is not unique: " + self.name
     }
     

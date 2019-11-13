@@ -15,14 +15,14 @@ context ESM!Measure {
     
     // measure name should be unique
     critique MeasureNameIsUnique {
-        check: not ESM!Measure.all.excluding(self).exists(m | m.name == self.name)
+        check: not ESM!Measure.all.excluding(self).exists(m | m.name.toLowerCase() == self.name.toLowerCase())
         message: "Measure name is not unique: " + self.name
     }
     
     // symbol of measures must be unique
     constraint MeasureSymbolIsUnique {
         guard: self.symbol.isDefined()
-        check: not ESM!Measure.all.excluding(self).exists(m | m.symbol == self.symbol)
+        check: not ESM!Measure.all.excluding(self).exists(m | m.symbol.toLowerCase() == self.symbol.toLowerCase())
         message: "Measure symbol is not unique: " + self.symbol + " (measure: " + self.name + ")"
     }
 }
