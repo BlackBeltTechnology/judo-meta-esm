@@ -29,7 +29,7 @@ context ESM!DataMember {
         guard: self.property and self.satisfies("GetterIsNotEmptyIfDataMemberIsProperty")
                 and self.satisfies("NamedElementHasContainer")
                 and self.eContainer.isKindOf(ESM!TransferObjectType)
-        check: (self.defaultExpression.expression.trim().length() > 0) implies (self.setterExpression.expression.trim().length() > 0)
+        check: (self.defaultExpression.expression.isDefined() and self.defaultExpression.expression.trim().length() > 0) implies (self.setterExpression.expression.isDefined() and self.setterExpression.expression.trim().length() > 0)
         message: "Setter of data member: " + self.name + " cannot be empty, because the getter is not empty."
     }
 }
