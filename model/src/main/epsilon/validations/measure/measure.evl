@@ -1,0 +1,28 @@
+context ESM!Measure {
+
+    // circular references in measure with terms is invalid
+    constraint NoCircularReferencesOfMeasureWithTerms {
+        guard: not self.terms.isEmpty()
+        check: not esmUtils.getAllTermMeasures(self).contains(self)
+        message: "Derived measure definition " + self.name + " is recursive"
+    }
+    
+    // base unit of measure should be defined (recommended only, base unit is used for calculations)
+    critique BaseUnitShouldBeDefined {
+        check: self.units.exists(u | u.rateDividend == u.rateDivisor)
+        message: "No base unit is defined for measure: " + self.name
+    }
+    
+    // measure name should be unique
+    critique MeasureNameIsUnique {
+        check: not ESM!Measure.all.excluding(self).exists(m | m.name.toLowerCase() == self.name.toLowerCase())
+        message: "Measure name is not unique: " + self.name
+    }
+    
+    // symbol of measures must be unique
+    constraint MeasureSymbolIsUnique {
+        guard: self.symbol.isDefined()
+        check: not ESM!Measure.all.excluding(self).exists(m | m.symbol == self.symbol)
+        message: "Measure symbol is not unique: " + self.symbol + " (measure: " + self.name + ")"
+    }
+}
