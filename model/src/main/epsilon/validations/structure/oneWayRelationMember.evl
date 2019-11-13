@@ -14,6 +14,14 @@ context ESM!OneWayRelationMember {
         message: "One way relation member: " + self.name + " cannot be containment if property is true"
     }
     
+    //Default and range expression in transfer relation must not be set if the setter expression designates a containment relation.
+    constraint DefaultAndSetterIsNotSetIfContainment {
+        guard: self.eContainer.isKindOf(ESM!TransferObjectType) and self.containment
+        check: (not self.defaultExpression.expression.isDefined() or self.defaultExpression.expression.trim().length() == 0)
+            and (not self.rangeExpression.expression.isDefined() or self.rangeExpression.expression.trim().length() == 0)
+        message: "Default and setter expression of one way relation member: " + self.name + " must not be set if containment is true."
+    }
+    
     //if container is entity type and property is true reverse cascade delete must be false
     constraint ReverseCascadeDeleteIsFalseIfPropertyIsTrue {
         guard: self.eContainer.isKindOf(ESM!EntityType) and self.property
