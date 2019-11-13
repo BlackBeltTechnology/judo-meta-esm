@@ -9,9 +9,16 @@ context ESM!Unit {
     
     // unit symbol should be unique
     critique UnitSymbolIsUnique {
-        guard: self.symbol.isDefined()
+        guard: self.symbol.isDefined() and self.satisfies("UnitSymbolIsUniqueInMeasure")
         check: not ESM!Unit.all.excluding(self)
-                    .exists(u | u.name == self.symbol or (u.symbol.isDefined() and u.symbol == self.symbol) )
+                    .exists(u | u.name.toLowerCase() == self.symbol.toLowerCase() or (u.symbol.isDefined() and u.symbol == self.symbol) )
         message: "Unit symbol is not unique: " + self.symbol + " in unit: " + self.name
+    }
+    
+    //unit symbol must be unique in its measure
+    constraint UnitSymbolIsUniqueInMeasure {
+        guard: self.symbol.isDefined() and self.satisfies("NamedElementHasContainer")
+        check: not self.eContainer.units.excluding(self).exists(u | u.symbol.isDefined() and u.symbol == self.symbol)
+        message: "Unit symbol: " + self.symbol + " of unit: " + self.name + " of measure: " + self.eContainer.name + " is not unique"
     }
 }

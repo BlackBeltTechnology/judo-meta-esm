@@ -22,7 +22,7 @@ context ESM!Measure {
     // symbol of measures must be unique
     constraint MeasureSymbolIsUnique {
         guard: self.symbol.isDefined()
-        check: not ESM!Measure.all.excluding(self).exists(m | m.symbol.toLowerCase() == self.symbol.toLowerCase())
+        check: not ESM!Measure.all.excluding(self).exists(m | m.symbol == self.symbol)
         message: "Measure symbol is not unique: " + self.symbol + " (measure: " + self.name + ")"
     }
 }

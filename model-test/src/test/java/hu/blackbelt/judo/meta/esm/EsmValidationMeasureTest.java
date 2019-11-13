@@ -175,6 +175,22 @@ public class EsmValidationMeasureTest {
 	}
 	
 	@Test
+	public void testUnitSymbolIsUniqueInMeasure() throws Exception {
+
+		Unit unit1 = newUnitBuilder().withName("unit1").withSymbol("u").build();
+		Unit unit2 = newUnitBuilder().withName("unit2").withSymbol("u").build();
+		Measure measure = newMeasureBuilder().withName("m").withUnits(ImmutableList.of(unit1,unit2)).build();
+		
+		final Model model = newModelBuilder().withName("Model").withElements(ImmutableList.of(measure)).build();
+
+		esmResourceSupport.addContent(model);
+
+		runEpsilon(ImmutableList.of("UnitSymbolIsUniqueInMeasure|Unit symbol: u of unit: unit1 of measure: m is not unique",
+				"UnitSymbolIsUniqueInMeasure|Unit symbol: u of unit: unit2 of measure: m is not unique"),
+				Collections.emptyList());
+	}
+	
+	@Test
 	public void testMicrosecondRateIsValid() throws Exception {
 
 		DurationUnit micro = newDurationUnitBuilder().withName("micro").withRateDividend(1).withRateDivisor(1).withUnitType(DurationType.MICROSECOND).build();
