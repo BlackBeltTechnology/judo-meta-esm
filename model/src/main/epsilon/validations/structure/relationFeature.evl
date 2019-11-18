@@ -1,7 +1,7 @@
 context ESM!RelationFeature {
 
     constraint InheritedNamesAndOwnRelationNameAreUnique {
-        guard: self.satisfies("NamedElementHasContainer")
+        guard: self.satisfies("NamedElementHasContainer") and not self.eContainer.generalizations.isEmpty()
         check: not esmUtils.getAllSuperTypes(self.eContainer())
                     .collect(c | c.eContents()).flatten()
                     .select(c | c.isKindOf(ESM!NamedElement))

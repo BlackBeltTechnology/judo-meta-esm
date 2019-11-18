@@ -2,6 +2,7 @@ package hu.blackbelt.judo.meta.esm;
 
 import static hu.blackbelt.judo.meta.esm.expression.util.builder.ExpressionBuilders.newAttributeSelectorTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.expression.util.builder.ExpressionBuilders.newDataExpressionTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.expression.util.builder.ExpressionBuilders.newLogicalExpressionTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.expression.util.builder.ExpressionBuilders.newReferenceExpressionTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.expression.util.builder.ExpressionBuilders.newReferenceSelectorTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
@@ -16,6 +17,7 @@ import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilder
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newTransferObjectTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newTwoWayRelationMemberBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newEntitySequenceBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newInvariantConstraintBuilder;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
 
 import java.util.Collection;
@@ -36,8 +38,11 @@ import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
+import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntitySequence;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.Generalization;
+import hu.blackbelt.judo.meta.esm.structure.InvariantConstraint;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.StaticData;
 import hu.blackbelt.judo.meta.esm.structure.StaticNavigation;
@@ -159,6 +164,81 @@ public class EsmValidationStructureTest {
 		runEpsilon(
 				ImmutableList.of("GeneralizedTransferObjectTypeMustHaveMappingIfGeneralizationHasMapping|"
 						+ "Transfer object type: T2 must have mapping, because its generalization: T1 has one"),
+				Collections.emptyList());
+	}
+	
+	@Test
+	void testInheritingNamedElementsOfTheSameNameIsNotAllowedEntityType() throws Exception {
+		log.info("Testing constraint: InheritingNamedElementsOfTheSameNameIsNotAllowed");
+		
+		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
+		DataMember property1 = newDataMemberBuilder().withName("member").withDataType(str)
+				.withDefaultExpression(newDataExpressionTypeBuilder().withExpression("").build())
+				.withGetterExpression(newDataExpressionTypeBuilder().withExpression("").build())
+				.withSetterExpression(newAttributeSelectorTypeBuilder().withExpression("").build()).build();
+		EntityType parent1 = newEntityTypeBuilder().withName("parent1").withAttributes(property1).build();
+		parent1.setMapping(newMappingBuilder().withTarget(parent1).build());
+		
+		EntitySequence sequence1 = newEntitySequenceBuilder().withName("member").build();
+		EntityType parent2 = newEntityTypeBuilder().withName("parent2").withSequences(sequence1).build();
+		parent2.setMapping(newMappingBuilder().withTarget(parent2).build());
+		
+		Generalization gen1 = newGeneralizationBuilder().withTarget(parent1).build();
+		Generalization gen2 = newGeneralizationBuilder().withTarget(parent2).build();
+		
+		EntitySequence sequence2 = newEntitySequenceBuilder().withName("sequence2").build();
+		EntityType entityType = newEntityTypeBuilder().withName("entityType")
+				.withGeneralizations(ImmutableList.of(gen1,gen2))
+				.withSequences(sequence2)
+				.build();
+		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, parent1, parent2, str))
+				.build();
+
+		esmModel.addContent(m);
+		runEpsilon(
+				ImmutableList.of("InheritingNamedElementsOfTheSameNameIsNotAllowed|"
+						+ "Type: entityType has inherited named elements of the same name."),
+				Collections.emptyList());
+	}
+	
+	@Test
+	void testInheritingNamedElementsOfTheSameNameIsNotAllowedTransferObjectType() throws Exception {
+		log.info("Testing constraint: InheritingNamedElementsOfTheSameNameIsNotAllowed");
+		
+		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
+		DataMember property1 = newDataMemberBuilder().withName("member").withDataType(str)
+				.withDefaultExpression(newDataExpressionTypeBuilder().withExpression("").build())
+				.withGetterExpression(newDataExpressionTypeBuilder().withExpression("").build())
+				.withSetterExpression(newAttributeSelectorTypeBuilder().withExpression("").build()).build();
+		TransferObjectType parent1 = newTransferObjectTypeBuilder().withName("parent1").withAttributes(property1).build();
+		
+		TransferObjectType target = newTransferObjectTypeBuilder().withName("target").build();
+
+		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("member")
+				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withGetterExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
+				.withSetterExpression(newReferenceSelectorTypeBuilder().withExpression("").build())
+				.withRangeExpression(newReferenceExpressionTypeBuilder().withExpression("").build()).withTarget(target)
+				.build();
+		
+		TransferObjectType parent2 = newTransferObjectTypeBuilder().withName("parent2").withRelations(relation).build();
+		
+		Generalization gen1 = newGeneralizationBuilder().withTarget(parent1).build();
+		Generalization gen2 = newGeneralizationBuilder().withTarget(parent2).build();
+		
+		TransferObjectType type = newTransferObjectTypeBuilder().withName("type")
+				.withGeneralizations(ImmutableList.of(gen1,gen2))
+				.build();
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(type, parent1, parent2, str,target))
+				.build();
+
+		esmModel.addContent(m);
+		runEpsilon(
+				ImmutableList.of("InheritingNamedElementsOfTheSameNameIsNotAllowed|"
+						+ "Type: type has inherited named elements of the same name."),
 				Collections.emptyList());
 	}
 
@@ -831,6 +911,7 @@ public class EsmValidationStructureTest {
 		log.info("Testing constraint: RangeIsEmptyIfSetterIsEmptyInOneWayRelationMember");
 
 		EntityType target = newEntityTypeBuilder().withName("target").build();
+		target.setMapping(newMappingBuilder().withTarget(target).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
 				.withDefaultExpression(newReferenceExpressionTypeBuilder().withExpression("").build())
@@ -843,7 +924,7 @@ public class EsmValidationStructureTest {
 
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType,target)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of("RangeIsEmptyIfSetterIsEmptyInOneWayRelationMember|"
@@ -1032,6 +1113,42 @@ public class EsmValidationStructureTest {
 	}
 	
 	@Test
+	void testInheritedAndOwnSequenceNameIsUniqueInEntityType() throws Exception {
+		log.info("Testing constraint: InheritedAndOwnSequenceNameIsUniqueInEntityType");
+		
+		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
+		DataMember property1 = newDataMemberBuilder().withName("member1").withDataType(str)
+				.withDefaultExpression(newDataExpressionTypeBuilder().withExpression("").build())
+				.withGetterExpression(newDataExpressionTypeBuilder().withExpression("").build())
+				.withSetterExpression(newAttributeSelectorTypeBuilder().withExpression("").build()).build();
+		EntityType parent1 = newEntityTypeBuilder().withName("parent1").withAttributes(property1).build();
+		parent1.setMapping(newMappingBuilder().withTarget(parent1).build());
+		
+		EntitySequence sequence1 = newEntitySequenceBuilder().withName("sequence1").build();
+		EntityType parent2 = newEntityTypeBuilder().withName("parent2").withSequences(sequence1).build();
+		parent2.setMapping(newMappingBuilder().withTarget(parent2).build());
+		
+		Generalization gen1 = newGeneralizationBuilder().withTarget(parent1).build();
+		Generalization gen2 = newGeneralizationBuilder().withTarget(parent2).build();
+		
+		EntitySequence sequence2 = newEntitySequenceBuilder().withName("Member1").build();
+		EntityType entityType = newEntityTypeBuilder().withName("entityType")
+				.withGeneralizations(ImmutableList.of(gen1,gen2))
+				.withSequences(sequence2)
+				.build();
+		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, parent1, parent2, str))
+				.build();
+
+		esmModel.addContent(m);
+		runEpsilon(
+				ImmutableList.of("InheritedAndOwnSequenceNameIsUniqueInEntityType|"
+						+ "Entity sequence: Member1 has the same name as inherited content(s) of entity type: entityType"),
+				Collections.emptyList());
+	}
+	
+	@Test
 	void testValidInitialValue() throws Exception {
 		log.info("Testing constraint: ValidInitialValue");
 		
@@ -1082,13 +1199,57 @@ public class EsmValidationStructureTest {
 				.withMaximumValue(6)
 				.build();
 		
+		EntitySequence sequence2 = newEntitySequenceBuilder().withName("sequence2")
+				.withInitialValue(2)
+				.withIncrement(5)
+				.build();
+		
 		entityType.getSequences().add(sequence);
+		entityType.getSequences().add(sequence2);
 	
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(
 				ImmutableList.of("ValidMaximumValue|Maximum value of sequence: sequence must be greater than or equal to the sum of initial value and increment"),
+				Collections.emptyList());
+	}
+	
+	@Test
+	void testInheritedAndOwnConstraintNameIsUniqueInEntityType() throws Exception {
+		log.info("Testing constraint: InheritedAndOwnConstraintNameIsUniqueInEntityType");
+		
+		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
+		DataMember property1 = newDataMemberBuilder().withName("member").withDataType(str)
+				.withDefaultExpression(newDataExpressionTypeBuilder().withExpression("").build())
+				.withGetterExpression(newDataExpressionTypeBuilder().withExpression("").build())
+				.withSetterExpression(newAttributeSelectorTypeBuilder().withExpression("").build()).build();
+		EntityType parent1 = newEntityTypeBuilder().withName("parent1").withAttributes(property1).build();
+		parent1.setMapping(newMappingBuilder().withTarget(parent1).build());
+		
+		InvariantConstraint constraint1 = newInvariantConstraintBuilder().withName("constraint")
+				.withExpression(newLogicalExpressionTypeBuilder().withExpression("").build()).build();
+		EntityType parent2 = newEntityTypeBuilder().withName("parent2").withConstraints(constraint1).build();
+		parent2.setMapping(newMappingBuilder().withTarget(parent2).build());
+		
+		Generalization gen1 = newGeneralizationBuilder().withTarget(parent1).build();
+		Generalization gen2 = newGeneralizationBuilder().withTarget(parent2).build();
+		
+		InvariantConstraint constraint2 = newInvariantConstraintBuilder().withName("member")
+				.withExpression(newLogicalExpressionTypeBuilder().withExpression("").build()).build();
+		EntityType entityType = newEntityTypeBuilder().withName("entityType")
+				.withGeneralizations(ImmutableList.of(gen1,gen2))
+				.withConstraints(constraint2)
+				.build();
+		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, parent1, parent2, str))
+				.build();
+
+		esmModel.addContent(m);
+		runEpsilon(
+				ImmutableList.of("InheritedAndOwnConstraintNameIsUniqueInEntityType|"
+						+ "Constraint: member has the same name as inherited content(s) of entity type: entityType"),
 				Collections.emptyList());
 	}
 }
