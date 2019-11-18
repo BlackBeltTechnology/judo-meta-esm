@@ -19,8 +19,10 @@ import org.slf4j.LoggerFactory;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
+import hu.blackbelt.judo.meta.esm.structure.DataFeature;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
+import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.measure.DurationType;
 import hu.blackbelt.judo.meta.esm.measure.DurationUnit;
 import hu.blackbelt.judo.meta.esm.measure.Unit;
@@ -116,6 +118,82 @@ public class EsmUtils {
 		foundSuperTypes.addAll(newSuperTypes);
 		newSuperTypes.forEach(s -> addSuperTypes(s, foundSuperTypes));
 	}
+	
+    /**
+     * Get set of all inherited attribute names of a given type.
+     *
+     * @param type class
+     * @return set of the names of inherited attributes
+     */
+    public static Set<String> getInheritedAttributeNames(final hu.blackbelt.judo.meta.esm.structure.Class type) {
+    	return getAllSuperTypes(type).stream()
+                .flatMap(e -> e.getAttributes().stream())
+                .map(a -> a.getName())
+                .collect(Collectors.toSet());
+    }
+    
+    /**
+     * Get set of all inherited relation names of a given type.
+     *
+     * @param type class
+     * @return set of the names of inherited relations
+     */
+    public static Set<String> getInheritedRelationNames(final hu.blackbelt.judo.meta.esm.structure.Class type) {
+        return getAllSuperTypes(type).stream()
+                .flatMap(e -> e.getRelations().stream())
+                .map(r -> r.getName())
+                .collect(Collectors.toSet());
+    }
+    
+    /**
+     * Get set of all inherited entity sequence names of a given entity type.
+     *
+     * @param type entity type
+     * @return set of the names of inherited entity sequence
+     */
+    public static Set<String> getInheritedSequenceNames(final EntityType type) {
+        return getAllSuperTypes(type).stream()
+        	.filter(s -> s instanceof EntityType)
+            .flatMap(e -> ((EntityType)e).getSequences().stream())
+            .map(n -> n.getName())
+            .collect(Collectors.toSet());
+    }
+    
+    /**
+     * Get set of all inherited constraint names of a given entity type.
+     *
+     * @param type entity type
+     * @return set of the names of inherited constraint
+     */
+    public static Set<String> getInheritedConstraintNames(final EntityType type) {
+        return getAllSuperTypes(type).stream()
+        	.filter(s -> s instanceof EntityType)
+            .flatMap(e -> ((EntityType)e).getConstraints().stream())
+            .map(n -> n.getName())
+            .collect(Collectors.toSet());
+    }
+    
+    /**
+     * Get set of all inherited named element names of a given type.
+     *
+     * @param type entity type
+     * @return set of the names of inherited named elements
+     */
+    public static Set<String> getInheritedNamedElementNames(final hu.blackbelt.judo.meta.esm.structure.Class type) {
+    	if (type instanceof EntityType) {
+    		return Stream.of(getInheritedAttributeNames(type),
+        			getInheritedRelationNames(type),
+        			getInheritedConstraintNames((EntityType)type),
+        			getInheritedSequenceNames((EntityType)type))
+                .flatMap(s -> s.stream())
+        		.collect(Collectors.toSet());
+    	} else {
+    		return Stream.of(getInheritedAttributeNames(type),
+        			getInheritedRelationNames(type))
+                .flatMap(s -> s.stream())
+        		.collect(Collectors.toSet());
+    	}
+    }
 
 	/**
 	 * Add term measures of a given measure recursively to a list.
