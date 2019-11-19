@@ -69,6 +69,17 @@
         resource="XMI" disposableProviderFactory="true" dataTypeConverters="true"
         extensibleProviderFactory="true" childCreationExtenders="true" fileExtensions="judo-meta-esm-structure"
         ecorePackage="esm.ecore#//structure">
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//structure/DataMemberKind">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/DataMemberKind/ATTRIBUTE"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/DataMemberKind/IDENTIFIER"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/DataMemberKind/PROPERTY"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/DataMemberKind/BOUND"/>
+      </genEnums>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//structure/RelationMemberKind">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/RelationMemberKind/RELATION"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/RelationMemberKind/PROPERTY"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/RelationMemberKind/BOUND"/>
+      </genEnums>
       <genClasses ecoreClass="esm.ecore#//structure/EntityType">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/EntityType/abstract"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/EntityType/constraints"/>
@@ -88,15 +99,11 @@
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//structure/ReferenceTypedElement/representation"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//structure/StaticNavigation"/>
-      <genClasses image="false" ecoreClass="esm.ecore#//structure/PrimitiveAccessor">
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/PrimitiveAccessor/getterExpression"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/PrimitiveAccessor/setterExpression"/>
+      <genClasses ecoreClass="esm.ecore#//structure/StaticNavigation">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/StaticNavigation/getterExpression"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//structure/StaticData"/>
-      <genClasses image="false" ecoreClass="esm.ecore#//structure/ReferenceAccessor">
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/ReferenceAccessor/getterExpression"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/ReferenceAccessor/setterExpression"/>
+      <genClasses ecoreClass="esm.ecore#//structure/StaticData">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/StaticData/getterExpression"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/Class">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/Class/relations"/>
@@ -105,20 +112,28 @@
             ecoreFeature="ecore:EReference esm.ecore#//structure/Class/generalizations"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/RelationFeature">
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/RelationFeature/defaultExpression"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/RelationFeature/rangeExpression"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/reverseCascadeDelete"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/defaultExpression"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/rangeExpression"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/createable"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/updateable"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/deleteable"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/DataFeature">
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/DataFeature/defaultExpression"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/DataFeature/defaultExpression"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/DataMember">
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/DataMember/identifier"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/DataMember/property"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//structure/DataMember/binding"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/DataMember/kind"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/DataMember/getterExpression"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/OneWayRelationMember">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/OneWayRelationMember/containment"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/OneWayRelationMember/property"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//structure/OneWayRelationMember/binding"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/OneWayRelationMember/kind"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/OneWayRelationMember/getterExpression"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/Generalization"/>
       <genClasses ecoreClass="esm.ecore#//structure/ClassReference">
@@ -126,14 +141,14 @@
             ecoreFeature="ecore:EReference esm.ecore#//structure/ClassReference/target"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/Mapping">
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/Mapping/filter"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/Mapping/filter"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/TransferObjectType">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/TransferObjectType/mapping"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/TransferObjectType/operations"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/InvariantConstraint">
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/InvariantConstraint/expression"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/InvariantConstraint/expression"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/Sequence">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/Sequence/initialValue"/>
@@ -153,19 +168,9 @@
         resource="XMI" disposableProviderFactory="true" dataTypeConverters="true"
         extensibleProviderFactory="true" childCreationExtenders="true" fileExtensions="judo-meta-esm-expression"
         ecorePackage="esm.ecore#//expression">
-      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//expression/ExpressionDialect">
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//expression/ExpressionDialect/JQL"/>
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//expression/ExpressionDialect/XML"/>
-      </genEnums>
-      <genClasses image="false" ecoreClass="esm.ecore#//expression/ExpressionType">
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//expression/ExpressionType/expression"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//expression/ExpressionType/dialect"/>
-      </genClasses>
-      <genClasses ecoreClass="esm.ecore#//expression/ReferenceExpressionType"/>
-      <genClasses ecoreClass="esm.ecore#//expression/ReferenceSelectorType"/>
-      <genClasses ecoreClass="esm.ecore#//expression/DataExpressionType"/>
-      <genClasses ecoreClass="esm.ecore#//expression/AttributeSelectorType"/>
-      <genClasses ecoreClass="esm.ecore#//expression/LogicalExpressionType"/>
+      <genDataTypes ecoreDataType="esm.ecore#//expression/LogicalExpression"/>
+      <genDataTypes ecoreDataType="esm.ecore#//expression/DataExpression"/>
+      <genDataTypes ecoreDataType="esm.ecore#//expression/ReferenceExpression"/>
     </nestedGenPackages>
     <nestedGenPackages prefix="Accesspoint" basePackage="hu.blackbelt.judo.meta.esm"
         resource="XMI" disposableProviderFactory="true" dataTypeConverters="true"
@@ -176,7 +181,11 @@
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//accesspoint/AccessPoint/exposedGraphs"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/AccessPoint/defaultAccesspoint"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//accesspoint/ExposedGraph"/>
+      <genClasses ecoreClass="esm.ecore#//accesspoint/ExposedGraph">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ExposedGraph/deleteable"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ExposedGraph/createable"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ExposedGraph/updateable"/>
+      </genClasses>
       <genClasses ecoreClass="esm.ecore#//accesspoint/ExposedService">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//accesspoint/ExposedService/operation"/>

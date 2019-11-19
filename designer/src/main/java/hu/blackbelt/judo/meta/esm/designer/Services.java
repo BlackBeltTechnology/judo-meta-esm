@@ -395,6 +395,22 @@ public class Services {
     	return ((TransferObjectType)self).getMapping() != null;
     }
     
+    public static Boolean deleteReference(ClassReference self) {
+    	if (self instanceof Mapping) {
+    		Class owner = (Class)self.eContainer();
+    		Iterator<DataFeature> iter = owner.getAttributes().iterator();
+    		
+        	while (iter.hasNext()) {
+        		DataMember attr = (DataMember)iter.next();
+        		attr.setKind(MemberKind.ATTRIBUTE);
+        	}
+    	}
+    	
+		EcoreUtil.delete(self);
+    	    	
+    	return true;
+    }
+    
     // deletes the class and all of the references that designate the class
 	public static Boolean deleteClass(Class self) {
 		EList<EObject> references = getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("ClassReference"));
@@ -404,7 +420,7 @@ public class Services {
     		ClassReference reference = (ClassReference)iter.next();
     		
     		if (getFQName(reference.getTarget()).equalsIgnoreCase(getFQName(self))) {
-    			EcoreUtil.delete(reference);
+    			deleteReference(reference);
     		}
     	}
 
@@ -556,8 +572,7 @@ public class Services {
     
     public static String getTooltip(DataMember self) {
     	return getFQName(self) + " : " + getLabel(self.getDataType())
-    			+ ((self.getGetterExpression() != null && self.getGetterExpression().getExpression() != null) ? "\ngetter:" + self.getGetterExpression().getExpression() : "")
-    			+ ((self.getSetterExpression() != null && self.getSetterExpression().getExpression() != null) ? "\nsetter:" + self.getSetterExpression().getExpression() : "");
+    			+ ((self.getGetterExpression() != null) ? self.getGetterExpression() : "");
     }
 
 

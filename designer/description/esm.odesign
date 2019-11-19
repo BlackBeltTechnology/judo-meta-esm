@@ -98,11 +98,8 @@
                 <subModelOperations xsi:type="tool_1:CreateInstance" typeName="structure::DataMember" referenceName="attributes" variableName="instanceAttribute">
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="dataType" valueExpression="var:selectedDataType"/>
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="property" valueExpression="aql:false"/>
-                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:instanceAttribute">
-                    <subModelOperations xsi:type="tool_1:CreateInstance" typeName="expression::DataExpressionType" referenceName="getterExpression"/>
-                    <subModelOperations xsi:type="tool_1:CreateInstance" typeName="expression::AttributeSelectorType" referenceName="setterExpression"/>
-                    <subModelOperations xsi:type="tool_1:CreateInstance" typeName="expression::DataExpressionType" referenceName="defaultExpression"/>
+                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType)">
+                    <subModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="aql:self"/>
                   </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
@@ -167,12 +164,7 @@
                 <subModelOperations xsi:type="tool_1:CreateInstance" typeName="structure::OneWayRelationMember" referenceName="relations" variableName="endpoint">
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="target" valueExpression="var:targetEntityType"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="property" valueExpression="aql:false"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="containment" valueExpression="aql:false"/>
-                  <subModelOperations xsi:type="tool_1:CreateInstance" typeName="expression::ReferenceExpressionType" referenceName="getterExpression" variableName="instanceGetterExpression"/>
-                  <subModelOperations xsi:type="tool_1:CreateInstance" typeName="expression::ReferenceSelectorType" referenceName="setterExpression" variableName="instanceSetterExpression"/>
-                  <subModelOperations xsi:type="tool_1:CreateInstance" typeName="expression::ReferenceExpressionType" referenceName="defaultExpression" variableName="instanceDefaultExpression"/>
-                  <subModelOperations xsi:type="tool_1:CreateInstance" typeName="expression::ReferenceExpressionType" referenceName="rangeExpression" variableName="instanceRangeExpression"/>
                 </subModelOperations>
               </firstModelOperations>
             </initialOperation>
@@ -187,8 +179,6 @@
                 <subModelOperations xsi:type="tool_1:CreateInstance" typeName="structure::TwoWayRelationMember" referenceName="relations" variableName="sourceEndpoint">
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="target" valueExpression="var:targetEntityType"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
-                  <subModelOperations xsi:type="tool_1:CreateInstance" typeName="expression::ReferenceExpressionType" referenceName="defaultExpression" variableName="instanceDefaultExpression"/>
-                  <subModelOperations xsi:type="tool_1:CreateInstance" typeName="expression::ReferenceExpressionType" referenceName="rangeExpression" variableName="instanceRangeExpression"/>
                   <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:targetEntityType">
                     <subModelOperations xsi:type="tool_1:CreateInstance" typeName="structure::TwoWayRelationMember" referenceName="relations" variableName="targetEndpoint">
                       <subModelOperations xsi:type="tool_1:SetValue" featureName="target" valueExpression="var:sourceEntityType"/>
@@ -197,8 +187,6 @@
                       <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:sourceEndpoint">
                         <subModelOperations xsi:type="tool_1:SetValue" featureName="partner" valueExpression="var:targetEndpoint"/>
                       </subModelOperations>
-                      <subModelOperations xsi:type="tool_1:CreateInstance" typeName="expression::ReferenceExpressionType" referenceName="defaultExpression" variableName="instanceDefaultExpression"/>
-                      <subModelOperations xsi:type="tool_1:CreateInstance" typeName="expression::ReferenceExpressionType" referenceName="rangeExpression" variableName="instanceRangeExpression"/>
                     </subModelOperations>
                   </subModelOperations>
                 </subModelOperations>
@@ -578,14 +566,14 @@
             <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationCompartment']/@subNodeMappings[name='InheritedRelation']/@style //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationCompartment']/@subNodeMappings[name='Relation']/@style" attributeName="labelFormat" value="italic"/>
             <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='OneWayRelation']/@style" attributeName="lineStyle" value="dash"/>
           </vsmElementCustomizations>
-          <vsmElementCustomizations xsi:type="description:VSMElementCustomization" predicateExpression="aql:self.oclIsTypeOf(structure::DataMember) and not self.property and self.required">
+          <vsmElementCustomizations xsi:type="description:VSMElementCustomization" predicateExpression="aql:self.oclIsTypeOf(structure::DataMember) and self.kind &lt;> structure::DataMemberKind::PROPERTY and self.required">
             <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeCompartment']/@subNodeMappings[name='Attribute']/@style //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeCompartment']/@subNodeMappings[name='InheritedAttribute']/@style" attributeName="labelFormat" value="bold"/>
           </vsmElementCustomizations>
-          <vsmElementCustomizations xsi:type="description:VSMElementCustomization" predicateExpression="aql:self.oclIsTypeOf(structure::DataMember) and self.property and not self.required">
+          <vsmElementCustomizations xsi:type="description:VSMElementCustomization" predicateExpression="aql:self.oclIsTypeOf(structure::DataMember) and self.kind = structure::DataMemberKind::PROPERTY and not self.required">
             <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeCompartment']/@subNodeMappings[name='Attribute']/@style //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeCompartment']/@subNodeMappings[name='InheritedAttribute']/@style" attributeName="labelFormat" value="italic"/>
             <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeCompartment']/@subNodeMappings[name='Attribute']/@style //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeCompartment']/@subNodeMappings[name='InheritedAttribute']/@style" attributeName="iconPath" value="/hu.blackbelt.judo.meta.esm.designer/icons/derivedattribute.gif"/>
           </vsmElementCustomizations>
-          <vsmElementCustomizations xsi:type="description:VSMElementCustomization" predicateExpression="aql:self.oclIsTypeOf(structure::DataMember) and self.property and self.required">
+          <vsmElementCustomizations xsi:type="description:VSMElementCustomization" predicateExpression="aql:self.oclIsTypeOf(structure::DataMember) and self.kind = structure::DataMemberKind::PROPERTY and self.required">
             <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeCompartment']/@subNodeMappings[name='Attribute']/@style //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeCompartment']/@subNodeMappings[name='InheritedAttribute']/@style" attributeName="labelFormat" value="aql:Sequence{viewpoint::FontFormat::italic, viewpoint::FontFormat::bold}"/>
             <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeCompartment']/@subNodeMappings[name='Attribute']/@style //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeCompartment']/@subNodeMappings[name='InheritedAttribute']/@style" attributeName="iconPath" value="/hu.blackbelt.judo.meta.esm.designer/icons/derivedattribute.gif"/>
           </vsmElementCustomizations>
@@ -1167,15 +1155,8 @@
                       <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:element.oclAsType(structure::DataMember).name"/>
                       <subModelOperations xsi:type="tool_1:SetValue" featureName="dataType" valueExpression="aql:element.oclAsType(structure::DataMember).dataType"/>
                       <subModelOperations xsi:type="tool_1:SetValue" featureName="required" valueExpression="aql:element.oclAsType(structure::DataMember).required"/>
-                      <subModelOperations xsi:type="tool_1:SetValue" featureName="property" valueExpression="aql:true"/>
-                      <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:instanceAttribute">
-                        <subModelOperations xsi:type="tool_1:CreateInstance" typeName="expression::DataExpressionType" referenceName="getterExpression">
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="expression" valueExpression="aql:'self.' + element.oclAsType(structure::DataMember).name"/>
-                        </subModelOperations>
-                        <subModelOperations xsi:type="tool_1:CreateInstance" typeName="expression::AttributeSelectorType" referenceName="setterExpression">
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="expression" valueExpression="aql:'self.' + element.oclAsType(structure::DataMember).name"/>
-                        </subModelOperations>
-                      </subModelOperations>
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="kind" valueExpression="aql:structure::DataMemberKind::BOUND"/>
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="var:element"/>
                     </subModelOperations>
                   </subModelOperations>
                 </subModelOperations>
@@ -1327,7 +1308,7 @@
             <elementView name="elementView"/>
             <containerView name="containerView"/>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:RemoveElement"/>
+              <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.deleteReference()"/>
             </initialOperation>
           </ownedTools>
           <ownedTools xsi:type="tool:DeleteElementDescription" name="deleteAttribute" precondition="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType)">
@@ -1426,11 +1407,8 @@
           </ownedTools>
         </toolSections>
         <customization>
-          <vsmElementCustomizations xsi:type="description:VSMElementCustomization" predicateExpression="aql:self.oclIsTypeOf(structure::TransferObjectType) and self.isMapped()">
+          <vsmElementCustomizations xsi:type="description:VSMElementCustomization" predicateExpression="aql:self.oclIsKindOf(structure::TransferObjectType) and self.isMapped()">
             <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@style" attributeName="iconPath" value="/hu.blackbelt.judo.meta.esm.designer/icons/mapping.gif"/>
-          </vsmElementCustomizations>
-          <vsmElementCustomizations xsi:type="description:VSMElementCustomization" predicateExpression="aql:self.oclIsTypeOf(structure::EntityType)">
-            <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@style" attributeName="iconPath" value="/hu.blackbelt.judo.meta.esm.designer/icons/table.gif"/>
           </vsmElementCustomizations>
           <vsmElementCustomizations xsi:type="description:VSMElementCustomization" predicateExpression="aql:self.oclIsTypeOf(structure::OneWayRelationMember) and self.containment">
             <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='TransferRelation']/@style //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='InheritedTransferRelation']/@style" attributeName="iconPath" value="/hu.blackbelt.judo.meta.esm.designer/icons/containment.gif"/>
@@ -1447,14 +1425,14 @@
             </featureCustomizations>
             <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']/@style" attributeName="lineStyle" value="dash"/>
           </vsmElementCustomizations>
-          <vsmElementCustomizations xsi:type="description:VSMElementCustomization" predicateExpression="aql:self.oclIsTypeOf(structure::DataMember) and not self.property and self.required">
+          <vsmElementCustomizations xsi:type="description:VSMElementCustomization" predicateExpression="aql:self.oclIsTypeOf(structure::DataMember) and self.kind = structure::DataMemberKind::ATTRIBUTE and self.required">
             <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment']/@subNodeMappings[name='TransferAttribute']/@style //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment']/@subNodeMappings[name='InheritedTransferAttribute']/@style" attributeName="labelFormat" value="bold"/>
           </vsmElementCustomizations>
-          <vsmElementCustomizations xsi:type="description:VSMElementCustomization" predicateExpression="aql:self.oclIsTypeOf(structure::DataMember) and self.property and not self.required">
+          <vsmElementCustomizations xsi:type="description:VSMElementCustomization" predicateExpression="aql:self.oclIsTypeOf(structure::DataMember) and self.kind &lt;> structure::DataMemberKind::ATTRIBUTE and not self.required">
             <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment']/@subNodeMappings[name='TransferAttribute']/@style //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment']/@subNodeMappings[name='InheritedTransferAttribute']/@style" attributeName="labelFormat" value="italic"/>
             <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment']/@subNodeMappings[name='TransferAttribute']/@style //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment']/@subNodeMappings[name='InheritedTransferAttribute']/@style" attributeName="iconPath" value="/hu.blackbelt.judo.meta.esm.designer/icons/derivedattribute.gif"/>
           </vsmElementCustomizations>
-          <vsmElementCustomizations xsi:type="description:VSMElementCustomization" predicateExpression="aql:self.oclIsTypeOf(structure::DataMember) and self.property and self.required">
+          <vsmElementCustomizations xsi:type="description:VSMElementCustomization" predicateExpression="aql:self.oclIsTypeOf(structure::DataMember) and self.kind &lt;> structure::DataMemberKind::ATTRIBUTE and self.required">
             <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment']/@subNodeMappings[name='TransferAttribute']/@style //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment']/@subNodeMappings[name='InheritedTransferAttribute']/@style" attributeName="labelFormat" value="aql:Sequence{viewpoint::FontFormat::italic, viewpoint::FontFormat::bold}"/>
             <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment']/@subNodeMappings[name='TransferAttribute']/@style //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment']/@subNodeMappings[name='InheritedTransferAttribute']/@style" attributeName="iconPath" value="/hu.blackbelt.judo.meta.esm.designer/icons/derivedattribute.gif"/>
           </vsmElementCustomizations>
@@ -1872,12 +1850,7 @@
       </pages>
     </categories>
     <categories name="Generic">
-      <groups name="Generic::NamedElementGroup" labelExpression="Properties" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:LabelDescription" name="fqName" labelExpression="Full name:" displayExpression="aql:self.getFQName()">
-          <style>
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
+      <groups name="Generic::NamedElementGroup" labelExpression="aql:'Properties of ' + self.getFQName()" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:TextDescription" name="name" labelExpression="Name:" valueExpression="aql:self.name">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:newValue"/>
@@ -1889,21 +1862,35 @@
           </conditionalStyles>
         </controls>
       </groups>
-      <groups name="Generic::PrimitiveTypedElementGroup" domainClass="structure::PrimitiveTypedElement" extends="//@extensions.0/@categories.1/@groups.0">
-        <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="dataType" labelExpression="Datatype:" referenceNameExpression="dataType">
+      <groups name="Generic::DataMemberGroup" domainClass="structure::PrimitiveTypedElement" extends="//@extensions.0/@categories.1/@groups.0">
+        <controls xsi:type="properties:SelectDescription" name="dataType" labelExpression="Datatype:" valueExpression="aql:self.dataType" candidatesExpression="aql:self.getAllInstancesOf(type::Primitive)->sortedBy(t | t.oclAsType(namespace::NamedElement).getFQName())" candidateDisplayExpression="aql:candidate.oclAsType(namespace::NamedElement).getFQName()">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="dataType" valueExpression="var:newValue"/>
+          </initialOperation>
           <style>
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:CheckboxDescription" name="required" labelExpression="Required" valueExpression="aql:self.required">
+        <controls xsi:type="properties:TextDescription" name="defaultExpression" labelExpression="Default expression:" valueExpression="aql:self.defaultExpression">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="var:newValue"/>
+          </initialOperation>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="required" labelExpression="Required:" valueExpression="aql:self.required" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="required" valueExpression="var:newValue"/>
           </initialOperation>
-          <conditionalStyles preconditionExpression="aql:self.eClass().getEStructuralFeature('required').lowerBound = 1">
-            <style>
-              <labelFontFormat>bold</labelFontFormat>
-            </style>
-          </conditionalStyles>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="kind" labelExpression="Kind:" valueExpression="aql:structure::DataMemberKind.getEEnumLiteral(self.kind.toString())" candidatesExpression="aql:Sequence{structure::DataMemberKind.getEEnumLiteral('ATTRIBUTE'), structure::DataMemberKind.getEEnumLiteral('IDENTIFIER'), structure::DataMemberKind.getEEnumLiteral('PROPERTY')}" candidateDisplayExpression="aql:candidate.oclAsType(ecore::EEnumLiteral).name" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="kind" valueExpression="aql:newValue.oclAsType(ecore::EEnumLiteral).instance"/>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
         </controls>
       </groups>
       <groups name="Generic::ReferenceTypedElementGroup" domainClass="structure::ReferenceTypedElement" extends="//@extensions.0/@categories.1/@groups.0">
@@ -1926,7 +1913,7 @@
             </style>
           </conditionalStyles>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="upper" labelExpression="Upper:" isEnabledExpression="aql:if (self.oclIsKindOf(structure::RelationFeature)) then not self.oclAsType(structure::RelationFeature).reverseCascadeDelete else true endif" valueExpression="aql:self.upper">
+        <controls xsi:type="properties:TextDescription" name="upper" labelExpression="Upper:" isEnabledExpression="aql:if (self.oclIsKindOf(structure::RelationFeature)) then not (self.oclAsType(structure::RelationFeature).reverseCascadeDelete and self.oclAsType(structure::RelationFeature).kind = structure::RelationMemberKind::RELATION) else true endif" valueExpression="aql:self.upper">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="upper" valueExpression="var:newValue"/>
           </initialOperation>
@@ -1938,28 +1925,15 @@
         </controls>
       </groups>
       <groups name="Generic::ExpressionGroup" domainClass="expression::ExpressionType" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:ContainerDescription" name="expressionContainer">
-          <controls xsi:type="properties:SelectDescription" name="dialect" isEnabledExpression="aql:self.eClass().getEStructuralFeature('dialect').changeable" valueExpression="aql:self.eClass().getEStructuralFeature('dialect').oclAsType(ecore::EAttribute).eType.oclAsType(ecore::EEnum).getEEnumLiteralByLiteral(self.dialect.toString())" candidatesExpression="aql:self.eClass().getEStructuralFeature('dialect').oclAsType(ecore::EAttribute).eType.oclAsType(ecore::EEnum).eLiterals" candidateDisplayExpression="aql:candidate.oclAsType(ecore::EEnumLiteral).name">
-            <initialOperation>
-              <firstModelOperations xsi:type="tool_1:SetValue" featureName="dialect" valueExpression="aql:newValue.oclAsType(ecore::EEnumLiteral).instance"/>
-            </initialOperation>
-            <conditionalStyles preconditionExpression="aql:self.eClass().getEStructuralFeature('dialect').lowerBound = 1">
-              <style>
-                <labelFontFormat>bold</labelFontFormat>
-              </style>
-            </conditionalStyles>
-          </controls>
-          <controls xsi:type="properties:TextDescription" name="expression" isEnabledExpression="aql:self.eClass().getEStructuralFeature('expression').changeable" valueExpression="aql:self.expression">
-            <initialOperation>
-              <firstModelOperations xsi:type="tool_1:SetValue" featureName="expression" valueExpression="var:newValue"/>
-            </initialOperation>
-            <conditionalStyles preconditionExpression="aql:self.eClass().getEStructuralFeature('expression').lowerBound = 1">
-              <style>
-                <labelFontFormat>bold</labelFontFormat>
-              </style>
-            </conditionalStyles>
-          </controls>
-          <layout xsi:type="properties:GridLayoutDescription" numberOfColumns="2"/>
+        <controls xsi:type="properties:TextDescription" name="expression" isEnabledExpression="aql:self.eClass().getEStructuralFeature('expression').changeable" valueExpression="aql:self.expression">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="expression" valueExpression="var:newValue"/>
+          </initialOperation>
+          <conditionalStyles preconditionExpression="aql:self.eClass().getEStructuralFeature('expression').lowerBound = 1">
+            <style>
+              <labelFontFormat>bold</labelFontFormat>
+            </style>
+          </conditionalStyles>
         </controls>
       </groups>
       <groups name="Generic::ParameterGroup" domainClass="operation::Parameter" extends="//@extensions.0/@categories.1/@groups.2"/>
@@ -2028,14 +2002,20 @@
           </actions>
         </controls>
       </groups>
-    </categories>
-    <categories name="GenericReadOnly">
-      <groups name="GenericReadOnly::NamedElementGroup" labelExpression="Properties" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:LabelDescription" name="fqName" labelExpression="Full name:" displayExpression="aql:self.getFQName()">
+      <groups name="Generic::AttributeBindingGroup" labelExpression="Bound" domainClass="structure::DataMember" semanticCandidateExpression="var:self">
+        <controls xsi:type="properties:SelectDescription" name="binding" labelExpression="Member:" valueExpression="aql:self.binding" candidatesExpression="aql:self.eContainer().oclAsType(structure::Class).getAllAttributes()->select(e | e.oclAsType(structure::DataMember).dataType = self.dataType)->sortedBy(e | e.name)" candidateDisplayExpression="aql:candidate.getFQName()">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="var:newValue"/>
+          </initialOperation>
           <style>
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <style expandedByDefault="true"/>
+      </groups>
+    </categories>
+    <categories name="GenericReadOnly">
+      <groups name="GenericReadOnly::NamedElementGroup" labelExpression="aql:'Properties of ' + self.getFQName()" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:TextDescription" name="name" labelExpression="Name:" isEnabledExpression="aql:false" valueExpression="aql:self.name">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:newValue"/>
@@ -2080,20 +2060,34 @@
         </controls>
       </groups>
       <groups name="GenericReadOnly::PrimitiveTypedElementGroup" domainClass="structure::PrimitiveTypedElement" extends="//@extensions.0/@categories.2/@groups.0">
-        <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="dataType" labelExpression="Datatype:" isEnabledExpression="aql:false" referenceNameExpression="dataType">
+        <controls xsi:type="properties:SelectDescription" name="dataType" labelExpression="Datatype:" isEnabledExpression="aql:false" valueExpression="aql:self.dataType" candidatesExpression="aql:self.getAllInstancesOf(type::Primitive)->sortedBy(t | t.oclAsType(namespace::NamedElement).getFQName())" candidateDisplayExpression="aql:candidate.oclAsType(namespace::NamedElement).getFQName()">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="dataType" valueExpression="var:newValue"/>
+          </initialOperation>
           <style>
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:CheckboxDescription" name="required" labelExpression="Required" isEnabledExpression="aql:false" valueExpression="aql:self.required">
+        <controls xsi:type="properties:TextDescription" name="defaultExpression" labelExpression="Default expression:" isEnabledExpression="aql:false" valueExpression="aql:self.defaultExpression">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="var:newValue"/>
+          </initialOperation>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="required" labelExpression="Required:" isEnabledExpression="aql:false" valueExpression="aql:self.required" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="required" valueExpression="var:newValue"/>
           </initialOperation>
-          <conditionalStyles preconditionExpression="aql:self.eClass().getEStructuralFeature('required').lowerBound = 1">
-            <style>
-              <labelFontFormat>bold</labelFontFormat>
-            </style>
-          </conditionalStyles>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="kind" labelExpression="Kind:" isEnabledExpression="aql:false" valueExpression="aql:structure::DataMemberKind.getEEnumLiteral(self.kind.toString())" candidatesExpression="aql:Sequence{structure::DataMemberKind.getEEnumLiteral('ATTRIBUTE'), structure::DataMemberKind.getEEnumLiteral('IDENTIFIER'), structure::DataMemberKind.getEEnumLiteral('PROPERTY')}" candidateDisplayExpression="aql:candidate.oclAsType(ecore::EEnumLiteral).name" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="kind" valueExpression="aql:newValue.oclAsType(ecore::EEnumLiteral).instance"/>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
         </controls>
       </groups>
       <groups name="GenericReadOnly::ReferenceTypedElementGroup" domainClass="structure::ReferenceTypedElement" extends="//@extensions.0/@categories.2/@groups.0">
@@ -2595,95 +2589,192 @@
       </groups>
     </categories>
     <categories name="EntityAttribute">
-      <pages name="EntityAttributeMain" labelExpression="Main" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) = 'Attribute'" groups="//@extensions.4/@categories.1/@groups.0 //@extensions.4/@categories.1/@groups.1 //@extensions.4/@categories.1/@groups.2"/>
-      <groups name="EntityAttribute::PropertiesGroup" labelExpression="Properties" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType)" extends="//@extensions.0/@categories.1/@groups.1">
-        <controls xsi:type="properties:CheckboxDescription" name="property" labelExpression="Derived" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('property'))" isEnabledExpression="aql:self.eContainer().isMapped() and not self.identifier" valueExpression="aql:self.property">
+      <pages name="EntityAttributeMain" labelExpression="Main" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) = 'Attribute'" groups="//@extensions.4/@categories.1/@groups.0 //@extensions.4/@categories.1/@groups.1"/>
+      <groups name="EntityAttribute::PropertiesGroup" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType)" extends="//@extensions.0/@categories.1/@groups.0">
+        <controls xsi:type="properties:SelectDescription" name="dataType" labelExpression="Datatype:" valueExpression="aql:self.dataType" candidatesExpression="aql:self.getAllInstancesOf(type::Primitive)->sortedBy(t | t.oclAsType(namespace::NamedElement).getFQName())" candidateDisplayExpression="aql:candidate.oclAsType(namespace::NamedElement).getFQName()">
           <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="property" valueExpression="var:newValue"/>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="dataType" valueExpression="var:newValue"/>
           </initialOperation>
-          <conditionalStyles preconditionExpression="aql:self.eClass().getEStructuralFeature('property').lowerBound = 1">
-            <style>
-              <labelFontFormat>bold</labelFontFormat>
-            </style>
-          </conditionalStyles>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
         </controls>
-        <controls xsi:type="properties:CheckboxDescription" name="identifier" labelExpression="Identifier" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('identifier'))" isEnabledExpression="aql:not self.property" valueExpression="aql:self.identifier">
+        <controls xsi:type="properties:TextDescription" name="defaultExpression" labelExpression="Default expression:" isEnabledExpression="aql:self.kind = structure::DataMemberKind::ATTRIBUTE or self.kind = structure::DataMemberKind::IDENTIFIER" valueExpression="aql:if (self.kind = structure::DataMemberKind::PROPERTY) then '' else self.defaultExpression endif">
           <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="identifier" valueExpression="var:newValue"/>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="var:newValue"/>
           </initialOperation>
-          <conditionalStyles preconditionExpression="aql:self.eClass().getEStructuralFeature('identifier').lowerBound = 1">
-            <style>
-              <labelFontFormat>bold</labelFontFormat>
-            </style>
-          </conditionalStyles>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="required" labelExpression="Required:" valueExpression="aql:self.required" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="required" valueExpression="var:newValue"/>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="kind" labelExpression="Kind:" valueExpression="aql:structure::DataMemberKind.getEEnumLiteral(self.kind.toString())" candidatesExpression="aql:Sequence{structure::DataMemberKind.getEEnumLiteral('ATTRIBUTE'), structure::DataMemberKind.getEEnumLiteral('IDENTIFIER'), structure::DataMemberKind.getEEnumLiteral('PROPERTY')}" candidateDisplayExpression="aql:candidate.oclAsType(ecore::EEnumLiteral).name" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="kind" valueExpression="aql:newValue.oclAsType(ecore::EEnumLiteral).instance"/>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
         </controls>
       </groups>
-      <groups name="EntityAttribute::GetterExpressionGroup" labelExpression="Getter Expression" semanticCandidateExpression="aql:self.oclAsType(structure::DataMember).getterExpression" preconditionExpression="aql:self.oclAsType(structure::DataMember).property" extends="//@extensions.0/@categories.1/@groups.3"/>
-      <groups name="EntityAttribute::SetterExpressionGroup" labelExpression="Setter Expression" semanticCandidateExpression="aql:self.oclAsType(structure::DataMember).setterExpression" preconditionExpression="aql:self.oclAsType(structure::DataMember).property" extends="//@extensions.0/@categories.1/@groups.3"/>
+      <groups name="EntityAttribute::GetterExpressionGroup" labelExpression="Property Getter Expression" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.kind = structure::DataMemberKind::PROPERTY">
+        <controls xsi:type="properties:TextDescription" name="getterExpression" labelExpression="Getter expression:" valueExpression="aql:self.getterExpression">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="getterExpression" valueExpression="var:newValue"/>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+      </groups>
     </categories>
     <categories name="EntityInheritedAttribute">
-      <pages name="EntityInheritedAttributeMain" labelExpression="Main" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) = 'InheritedAttribute'" groups="//@extensions.4/@categories.2/@groups.0 //@extensions.4/@categories.2/@groups.1 //@extensions.4/@categories.2/@groups.2"/>
-      <groups name="EntityInheritedAttribute::PropertiesGroup" labelExpression="Properties" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType)" extends="//@extensions.0/@categories.2/@groups.3">
-        <controls xsi:type="properties:CheckboxDescription" name="property" labelExpression="Derived" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('property'))" isEnabledExpression="aql:false" valueExpression="aql:self.property">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="property" valueExpression="var:newValue"/>
-          </initialOperation>
-          <conditionalStyles preconditionExpression="aql:self.eClass().getEStructuralFeature('property').lowerBound = 1">
-            <style>
-              <labelFontFormat>bold</labelFontFormat>
-            </style>
-          </conditionalStyles>
+      <pages name="EntityInheritedAttributeMain" labelExpression="Main" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) = 'InheritedAttribute'" groups="//@extensions.4/@categories.2/@groups.0 //@extensions.4/@categories.2/@groups.1"/>
+      <groups name="EntityInheritedAttribute::PropertiesGroup" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType)" extends="//@extensions.0/@categories.2/@groups.0">
+        <controls xsi:type="properties:SelectDescription" name="dataType" labelExpression="Datatype:" isEnabledExpression="aql:false" valueExpression="aql:self.dataType" candidatesExpression="aql:self.getAllInstancesOf(type::Primitive)->sortedBy(t | t.oclAsType(namespace::NamedElement).getFQName())" candidateDisplayExpression="aql:candidate.oclAsType(namespace::NamedElement).getFQName()">
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
         </controls>
-        <controls xsi:type="properties:CheckboxDescription" name="identifier" labelExpression="Identifier" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('identifier'))" isEnabledExpression="aql:false" valueExpression="aql:self.identifier">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="identifier" valueExpression="var:newValue"/>
-          </initialOperation>
-          <conditionalStyles preconditionExpression="aql:self.eClass().getEStructuralFeature('identifier').lowerBound = 1">
-            <style>
-              <labelFontFormat>bold</labelFontFormat>
-            </style>
-          </conditionalStyles>
+        <controls xsi:type="properties:TextDescription" name="defaultExpression" labelExpression="Default expression:" isEnabledExpression="aql:false" valueExpression="aql:self.defaultExpression"/>
+        <controls xsi:type="properties:RadioDescription" name="required" labelExpression="Required:" isEnabledExpression="aql:false" valueExpression="aql:self.required" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="kind" labelExpression="Kind:" isEnabledExpression="aql:false" valueExpression="aql:structure::DataMemberKind.getEEnumLiteral(self.kind.toString())" candidatesExpression="aql:Sequence{structure::DataMemberKind.getEEnumLiteral('ATTRIBUTE'), structure::DataMemberKind.getEEnumLiteral('IDENTIFIER'), structure::DataMemberKind.getEEnumLiteral('PROPERTY')}" candidateDisplayExpression="aql:candidate.oclAsType(ecore::EEnumLiteral).name" numberOfColumns="0">
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
         </controls>
       </groups>
-      <groups name="EntityInheritedAttribute::GetterExpressionGroup" labelExpression="Getter Expression" semanticCandidateExpression="aql:self.oclAsType(structure::DataMember).getterExpression" preconditionExpression="aql:self.oclAsType(structure::DataMember).property" extends="//@extensions.0/@categories.2/@groups.1"/>
-      <groups name="EntityInheritedAttribute::SetterExpressionGroup" labelExpression="Setter Expression" semanticCandidateExpression="aql:self.oclAsType(structure::DataMember).setterExpression" preconditionExpression="aql:self.oclAsType(structure::DataMember).property" extends="//@extensions.0/@categories.2/@groups.1"/>
+      <groups name="EntityInheritedAttribute::GetterExpressionGroup" labelExpression="Property Getter Expression" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.kind = structure::DataMemberKind::PROPERTY">
+        <controls xsi:type="properties:TextDescription" name="getterExpression" labelExpression="Getter expression:" isEnabledExpression="aql:false" valueExpression="aql:self.getterExpression">
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+      </groups>
     </categories>
     <categories name="OneWayRelation">
       <pages name="OneWayRelationMain" labelExpression="Main" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) = 'Relation' or self.getDiagramElementName(input.context().semanticDecorator()) = 'OneWayRelation'" groups="//@extensions.4/@categories.3/@groups.0 //@extensions.4/@categories.3/@groups.1 //@extensions.4/@categories.3/@groups.2"/>
-      <groups name="OneWayRelation::SourceGroup" labelExpression="Properties" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.2">
-        <controls xsi:type="properties:CheckboxDescription" name="containment" labelExpression="Containment" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('containment'))" isEnabledExpression="aql:self.target.isMapped()" valueExpression="aql:self.containment">
+      <groups name="OneWayRelation::SourceGroup" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.0">
+        <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="target" labelExpression="Target:" referenceNameExpression="target">
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:TextDescription" name="lower" labelExpression="Lower:" valueExpression="aql:self.lower">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue.matches('^[0-9]+$')">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="var:newValue"/>
+              </subModelOperations>
+            </firstModelOperations>
+          </initialOperation>
+          <conditionalStyles preconditionExpression="aql:self.eClass().getEStructuralFeature('lower').lowerBound = 1">
+            <style>
+              <labelFontFormat>bold</labelFontFormat>
+            </style>
+          </conditionalStyles>
+        </controls>
+        <controls xsi:type="properties:TextDescription" name="upper" labelExpression="Upper:" isEnabledExpression="aql:not (self.reverseCascadeDelete and self.kind = structure::RelationMemberKind::RELATION)" valueExpression="aql:self.upper">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="upper" valueExpression="var:newValue"/>
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.oclAsType(structure::RelationFeature).upper > 1">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="reverseCascadeDelete" valueExpression="aql:false"/>
+              </subModelOperations>
+            </firstModelOperations>
+          </initialOperation>
+          <conditionalStyles preconditionExpression="aql:self.eClass().getEStructuralFeature('upper').lowerBound = 1">
+            <style>
+              <labelFontFormat>bold</labelFontFormat>
+            </style>
+          </conditionalStyles>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="kind" labelExpression="Kind:" valueExpression="aql:structure::RelationMemberKind.getEEnumLiteral(self.kind.toString())" candidatesExpression="aql:Sequence{structure::RelationMemberKind.getEEnumLiteral('RELATION'), structure::RelationMemberKind.getEEnumLiteral('PROPERTY')}" candidateDisplayExpression="aql:candidate.oclAsType(ecore::EEnumLiteral).name" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="kind" valueExpression="aql:newValue.oclAsType(ecore::EEnumLiteral).instance"/>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+      </groups>
+      <groups name="OneWayRelation::PropertyGroup" labelExpression="Property Getter Expression" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.kind = structure::RelationMemberKind::PROPERTY">
+        <controls xsi:type="properties:TextDescription" name="getterExpression" labelExpression="Getter expression:" valueExpression="aql:self.getterExpression">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="getterExpression" valueExpression="var:newValue"/>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+      </groups>
+      <groups name="OneWayRelation::RelationGroup" labelExpression="Default and Range Expression" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.kind = structure::RelationMemberKind::RELATION">
+        <controls xsi:type="properties:RadioDescription" name="containment" labelExpression="Containment:" valueExpression="aql:self.containment" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="containment" valueExpression="var:newValue"/>
           </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
         </controls>
-        <controls xsi:type="properties:CheckboxDescription" name="property" labelExpression="Derived" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('property'))" isEnabledExpression="aql:self.eContainer().oclAsType(structure::Class).isMapped() and self.target.isMapped()" valueExpression="aql:self.property">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="property" valueExpression="var:newValue"/>
-          </initialOperation>
-        </controls>
-        <controls xsi:type="properties:CheckboxDescription" name="reverseCascadeDelete" labelExpression="Reverse cascade delete" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('reverseCascadeDelete'))" isEnabledExpression="aql:self.upper = 1 and not self.property" valueExpression="aql:self.reverseCascadeDelete">
+        <controls xsi:type="properties:RadioDescription" name="reverseCascadeDelete" labelExpression="Reverse cascade delete:" isEnabledExpression="aql:self.upper = 1" valueExpression="aql:self.reverseCascadeDelete" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="reverseCascadeDelete" valueExpression="var:newValue"/>
           </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:TextDescription" name="defaultExpression" labelExpression="Default expression:" valueExpression="aql:self.defaultExpression">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="var:newValue"/>
+          </initialOperation>
+        </controls>
+        <controls xsi:type="properties:TextDescription" name="rangeExpression" labelExpression="Range expression:" valueExpression="aql:self.rangeExpression">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="rangeExpression" valueExpression="var:newValue"/>
+          </initialOperation>
         </controls>
       </groups>
-      <groups name="OneWayRelation::GetterExpressionGroup" labelExpression="Getter Expression" semanticCandidateExpression="aql:self.oclAsType(structure::OneWayRelationMember).getterExpression" preconditionExpression="aql:self.oclAsType(structure::OneWayRelationMember).property" extends="//@extensions.0/@categories.1/@groups.3"/>
-      <groups name="OneWayRelation::SetterExpressionGroup" labelExpression="Setter Expression" semanticCandidateExpression="aql:self.oclAsType(structure::OneWayRelationMember).setterExpression" preconditionExpression="aql:self.oclAsType(structure::OneWayRelationMember).property" extends="//@extensions.0/@categories.1/@groups.3"/>
     </categories>
     <categories name="TwoWayRelation">
       <pages name="TwoWayRelationMain" labelExpression="Main" domainClass="structure::TwoWayRelationMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) = 'Relation' or self.getDiagramElementName(input.context().semanticDecorator()) = 'TwoWayRelation'" groups="//@extensions.4/@categories.4/@groups.0 //@extensions.4/@categories.4/@groups.1"/>
       <groups name="TwoWayRelation::SourceGroup" labelExpression="Properties" domainClass="structure::TwoWayRelationMember" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.2">
-        <controls xsi:type="properties:CheckboxDescription" name="reverseCascadeDelete" labelExpression="Reverse cascade delete" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('reverseCascadeDelete'))" isEnabledExpression="aql:self.upper = 1" valueExpression="aql:self.reverseCascadeDelete">
+        <controls xsi:type="properties:TextDescription" name="defaultExpression" labelExpression="Default expression:" valueExpression="aql:self.defaultExpression">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="var:newValue"/>
+          </initialOperation>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="reverseCascadeDelete" labelExpression="Reverse cascade delete:" isEnabledExpression="aql:self.upper = 1 and not self.property" valueExpression="aql:self.reverseCascadeDelete" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="reverseCascadeDelete" valueExpression="var:newValue"/>
           </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
         </controls>
       </groups>
       <groups name="TwoWayRelation::TargetGroup" labelExpression="Other end properties" domainClass="structure::TwoWayRelationMember" semanticCandidateExpression="aql:self.oclAsType(structure::TwoWayRelationMember).partner" extends="//@extensions.0/@categories.1/@groups.2">
-        <controls xsi:type="properties:CheckboxDescription" name="reverseCascadeDelete" labelExpression="Reverse cascade delete" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('reverseCascadeDelete'))" isEnabledExpression="aql:self.upper = 1" valueExpression="aql:self.reverseCascadeDelete">
+        <controls xsi:type="properties:TextDescription" name="defaultExpression" labelExpression="Default expression:" valueExpression="aql:self.defaultExpression">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="var:newValue"/>
+          </initialOperation>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="reverseCascadeDelete" labelExpression="Reverse cascade delete:" isEnabledExpression="aql:self.upper = 1 and not self.property" valueExpression="aql:self.reverseCascadeDelete" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="reverseCascadeDelete" valueExpression="var:newValue"/>
           </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
         </controls>
       </groups>
     </categories>
@@ -2721,7 +2812,7 @@
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//script"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//type"/>
     <categories name="TransferObjectType">
-      <pages name="TransferObjectTypeMain" labelExpression="TransferObject" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType) and self.getDiagramElementName(input.context().semanticDecorator()) = 'TransferObjectType'" groups="//@extensions.5/@categories.0/@groups.0 //@extensions.5/@categories.0/@groups.1 //@extensions.0/@categories.1/@groups.5"/>
+      <pages name="TransferObjectType::Main" labelExpression="TransferObject" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType) and self.getDiagramElementName(input.context().semanticDecorator()) = 'TransferObjectType'" groups="//@extensions.5/@categories.0/@groups.0 //@extensions.5/@categories.0/@groups.1 //@extensions.0/@categories.1/@groups.5"/>
       <groups name="TransferObjectType::PropertiesGroup" labelExpression="Properties" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.0">
         <controls xsi:type="properties:HyperlinkDescription" name="entityType" labelExpression="Mapped EntityType:" valueExpression="aql:self.mapping" displayExpression="aql:if (self.isMapped()) then self.mapping.target.getFQName() else '&lt;no value>' endif ">
           <initialOperation>
@@ -2729,87 +2820,151 @@
           </initialOperation>
         </controls>
       </groups>
-      <groups name="TransferObjectType::FilterGroup" labelExpression="Filter expression" domainClass="expression::LogicalExpressionType" semanticCandidateExpression="aql:if (self.oclAsType(structure::TransferObjectType).mapping &lt;> null) then self.oclAsType(structure::TransferObjectType).mapping.filter else null endif" preconditionExpression="aql:self.oclAsType(structure::TransferObjectType).mapping &lt;> null" extends="//@extensions.0/@categories.1/@groups.3"/>
+      <groups name="TransferObjectType::FilterGroup" labelExpression="Filter expression" domainClass="structure::TransferObjectType" semanticCandidateExpression="aql:self" preconditionExpression="aql:self.mapping &lt;> null">
+        <controls xsi:type="properties:TextDescription" name="filterExpression" labelExpression="Filter expression:" valueExpression="aql:self.mapping.filter">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="filterExpression" valueExpression="var:newValue"/>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+      </groups>
     </categories>
     <categories name="TransferObjectTypeReadOnly">
       <pages name="TransferObjectTypeReadOnlyMain" labelExpression="TransferObject" domainClass="structure::EntityType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'EntityType'" groups="//@extensions.5/@categories.1/@groups.0 //@extensions.5/@categories.1/@groups.1 //@extensions.0/@categories.2/@groups.2"/>
       <groups name="TransferObjectTypeReadOnly::PropertiesGroup" labelExpression="Properties" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.2/@groups.0">
-        <controls xsi:type="properties:HyperlinkDescription" name="entityType" labelExpression="Mapped EntityType:" valueExpression="aql:self.mapping" displayExpression="aql:if (self.isMapped()) then self.mapping.target.getFQName() else '&lt;no value>' endif ">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
-          </initialOperation>
+        <controls xsi:type="properties:HyperlinkDescription" name="entityType" labelExpression="Mapped EntityType:" valueExpression="aql:self.mapping" displayExpression="aql:if (self.isMapped()) then self.mapping.target.getFQName() else '&lt;no value>' endif "/>
+      </groups>
+      <groups name="TransferObjectTypeReadOnly::FilterGroup" labelExpression="Filter expression" domainClass="structure::TransferObjectType" semanticCandidateExpression="aql:self" preconditionExpression="aql:self.mapping &lt;> null">
+        <controls xsi:type="properties:TextDescription" name="filterExpression" labelExpression="Filter expression:" isEnabledExpression="aql:false" valueExpression="aql:self.mapping.filter">
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
         </controls>
       </groups>
-      <groups name="TransferObjectTypeReadOnly::FilterGroup" labelExpression="Filter expression" domainClass="expression::LogicalExpressionType" semanticCandidateExpression="aql:if (self.oclAsType(structure::TransferObjectType).mapping &lt;> null) then self.oclAsType(structure::TransferObjectType).mapping.filter else null endif" preconditionExpression="aql:self.oclAsType(structure::TransferObjectType).mapping &lt;> null" extends="//@extensions.0/@categories.2/@groups.1"/>
     </categories>
     <categories name="TransferObjectAttribute">
-      <pages name="TransferObjectAttributeMain" labelExpression="Main" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getDiagramElementName(input.context().semanticDecorator()) = 'TransferAttribute'" groups="//@extensions.5/@categories.2/@groups.0 //@extensions.5/@categories.2/@groups.3 //@extensions.5/@categories.2/@groups.1 //@extensions.5/@categories.2/@groups.2"/>
-      <groups name="TransferObjectAttribute::PropertiesGroup" labelExpression="Properties" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType)" extends="//@extensions.0/@categories.1/@groups.1">
-        <controls xsi:type="properties:CheckboxDescription" name="property" labelExpression="Derived" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('property'))" isEnabledExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) implies self.eContainer().oclAsType(structure::TransferObjectType).mapping &lt;> null" valueExpression="aql:self.oclAsType(structure::DataMember).property">
+      <pages name="TransferObjectAttribute::Main" labelExpression="Main" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getDiagramElementName(input.context().semanticDecorator()) = 'TransferAttribute'" groups="//@extensions.5/@categories.2/@groups.0 //@extensions.5/@categories.2/@groups.1 //@extensions.5/@categories.2/@groups.2"/>
+      <groups name="TransferObjectAttribute::PropertiesGroup" domainClass="structure::DataMember" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.0">
+        <controls xsi:type="properties:SelectDescription" name="dataType" labelExpression="Datatype:" valueExpression="aql:self.dataType" candidatesExpression="aql:self.getAllInstancesOf(type::Primitive)->sortedBy(t | t.oclAsType(namespace::NamedElement).getFQName())" candidateDisplayExpression="aql:candidate.oclAsType(namespace::NamedElement).getFQName()">
           <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="property" valueExpression="var:newValue"/>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="dataType" valueExpression="var:newValue"/>
           </initialOperation>
-          <conditionalStyles preconditionExpression="aql:self.eClass().getEStructuralFeature('property').lowerBound = 1">
-            <style>
-              <labelFontFormat>bold</labelFontFormat>
-            </style>
-          </conditionalStyles>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:TextDescription" name="defaultExpression" labelExpression="Default expression:" valueExpression="aql:self.defaultExpression">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="var:newValue"/>
+          </initialOperation>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="required" labelExpression="Required:" valueExpression="aql:self.required" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="required" valueExpression="var:newValue"/>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="kind" labelExpression="Kind:" isEnabledExpression="aql:self.eContainer().oclAsType(structure::TransferObjectType).mapping &lt;> null" valueExpression="aql:structure::DataMemberKind.getEEnumLiteral(self.kind.toString())" candidatesExpression="aql:Sequence{structure::DataMemberKind.getEEnumLiteral('ATTRIBUTE'), structure::DataMemberKind.getEEnumLiteral('PROPERTY'), structure::DataMemberKind.getEEnumLiteral('BOUND')}" candidateDisplayExpression="aql:candidate.oclAsType(ecore::EEnumLiteral).name" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="kind" valueExpression="aql:newValue.oclAsType(ecore::EEnumLiteral).instance"/>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
         </controls>
       </groups>
-      <groups name="TransferObjectAttribute::GetterExpressionGroup" labelExpression="Getter Expression" semanticCandidateExpression="aql:self.oclAsType(structure::DataMember).getterExpression" preconditionExpression="aql:self.oclAsType(structure::DataMember).property" extends="//@extensions.0/@categories.1/@groups.3"/>
-      <groups name="TransferObjectAttribute::SetterExpressionGroup" labelExpression="Setter Expression" semanticCandidateExpression="aql:self.oclAsType(structure::DataMember).setterExpression" preconditionExpression="aql:self.oclAsType(structure::DataMember).property" extends="//@extensions.0/@categories.1/@groups.3"/>
-      <groups name="TransferObjectAttribute::DefaultExpressionGroup" labelExpression="Default Expression" semanticCandidateExpression="aql:self.oclAsType(structure::DataMember).defaultExpression" extends="//@extensions.0/@categories.1/@groups.3"/>
+      <groups name="TransferObjectAttribute::GetterExpressionGroup" labelExpression="Property Getter Expression" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.kind = structure::DataMemberKind::PROPERTY">
+        <controls xsi:type="properties:TextDescription" name="getterExpression" labelExpression="Getter expression:" valueExpression="aql:self.getterExpression">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="getterExpression" valueExpression="var:newValue"/>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+      </groups>
+      <groups name="TransferObjectAttribute::AttributeBinding" labelExpression="Attribute Binding" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.kind = structure::DataMemberKind::BOUND">
+        <controls xsi:type="properties:SelectDescription" name="binding" labelExpression="Member:" valueExpression="aql:self.binding" candidatesExpression="aql:self.eContainer().oclAsType(structure::TransferObjectType).mapping.target.getAllAttributes()->select(e | e.oclAsType(structure::DataMember).dataType = self.dataType)->sortedBy(e | e.name)" candidateDisplayExpression="aql:candidate.getFQName()">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="var:newValue"/>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <style expandedByDefault="true"/>
+      </groups>
     </categories>
-    <categories name="TransferObjectReadOnlyAttribute">
-      <pages name="TransferObjectReadOnlyAttributeMain" labelExpression="Main" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) = 'InheritedTransferAttribute' or (self.eContainer().oclIsTypeOf(structure::EntityType) and self.getDiagramElementName(input.context().semanticDecorator()) = 'TransferAttribute')" groups="//@extensions.5/@categories.3/@groups.0 //@extensions.5/@categories.3/@groups.5 //@extensions.5/@categories.3/@groups.1 //@extensions.5/@categories.3/@groups.2 //@extensions.5/@categories.3/@groups.3 //@extensions.5/@categories.3/@groups.4"/>
-      <groups name="TransferObjectReadOnlyAttribute::PropertiesGroup" labelExpression="Properties" domainClass="structure::DataMember" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.2/@groups.3">
-        <controls xsi:type="properties:CheckboxDescription" name="property" labelExpression="Derived" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('property'))" isEnabledExpression="aql:false" valueExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType) or self.property">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="property" valueExpression="var:newValue"/>
-          </initialOperation>
-          <conditionalStyles preconditionExpression="aql:self.eClass().getEStructuralFeature('property').lowerBound = 1">
-            <style>
-              <labelFontFormat>bold</labelFontFormat>
-            </style>
-          </conditionalStyles>
+    <categories name="TransferObjectInheritedAttribute">
+      <pages name="TransferObjectInheritedAttribute::Main" labelExpression="Main" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getDiagramElementName(input.context().semanticDecorator()) = 'InheritedTransferAttribute'" groups="//@extensions.5/@categories.3/@groups.0 //@extensions.5/@categories.3/@groups.1 //@extensions.5/@categories.3/@groups.2"/>
+      <groups name="TransferObjectInheritedAttribute::PropertiesGroup" domainClass="structure::DataMember" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.0">
+        <controls xsi:type="properties:SelectDescription" name="dataType" labelExpression="Datatype:" isEnabledExpression="aql:false" valueExpression="aql:self.dataType" candidatesExpression="aql:self.getAllInstancesOf(type::Primitive)->sortedBy(t | t.oclAsType(namespace::NamedElement).getFQName())" candidateDisplayExpression="aql:candidate.oclAsType(namespace::NamedElement).getFQName()">
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:TextDescription" name="defaultExpression" labelExpression="Default expression:" isEnabledExpression="aql:false" valueExpression="aql:self.defaultExpression"/>
+        <controls xsi:type="properties:RadioDescription" name="required" labelExpression="Required:" isEnabledExpression="aql:false" valueExpression="aql:self.required" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="kind" labelExpression="Kind:" isEnabledExpression="aql:false" valueExpression="aql:structure::DataMemberKind.getEEnumLiteral(self.kind.toString())" candidatesExpression="aql:Sequence{structure::DataMemberKind.getEEnumLiteral('ATTRIBUTE'), structure::DataMemberKind.getEEnumLiteral('PROPERTY'), structure::DataMemberKind.getEEnumLiteral('BOUND')}" candidateDisplayExpression="aql:candidate.oclAsType(ecore::EEnumLiteral).name" numberOfColumns="0">
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
         </controls>
       </groups>
-      <groups name="TransferObjectReadOnlyAttribute::GetterExpressionGroup" labelExpression="Getter Expression" semanticCandidateExpression="aql:self.oclAsType(structure::DataMember).getterExpression" preconditionExpression="aql:self.oclAsType(structure::DataMember).property" extends="//@extensions.0/@categories.2/@groups.1"/>
-      <groups name="TransferObjectReadOnlyAttribute::SetterExpressionGroup" labelExpression="Setter Expression" semanticCandidateExpression="aql:self.oclAsType(structure::DataMember).setterExpression" preconditionExpression="aql:self.oclAsType(structure::DataMember).property" extends="//@extensions.0/@categories.2/@groups.1"/>
-      <groups name="TransferObjectReadOnlyAttribute::IndirectGetterExpressionGroup" labelExpression="Getter Expression" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType) and not self.property">
-        <controls xsi:type="properties:ContainerDescription" name="expressionContainer">
-          <controls xsi:type="properties:SelectDescription" name="dialect" isEnabledExpression="aql:false" valueExpression="aql:'JQL'" candidatesExpression="aql:Sequence{'JQL'}" candidateDisplayExpression="aql:candidate">
-            <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
-            </initialOperation>
-          </controls>
-          <controls xsi:type="properties:TextDescription" name="expression" isEnabledExpression="aql:false" valueExpression="aql:'self.' + self.name">
-            <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
-            </initialOperation>
-          </controls>
-          <layout xsi:type="properties:GridLayoutDescription" numberOfColumns="2"/>
+      <groups name="TransferObjectInheritedAttribute::GetterExpressionGroup" labelExpression="Property Getter Expression" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.kind = structure::DataMemberKind::PROPERTY">
+        <controls xsi:type="properties:TextDescription" name="getterExpression" labelExpression="Getter expression:" isEnabledExpression="aql:false" valueExpression="aql:self.getterExpression">
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
         </controls>
       </groups>
-      <groups name="TransferObjectReadOnlyAttribute::IndirectSetterExpressionGroup" labelExpression="Setter Expression" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType) and not self.property">
-        <controls xsi:type="properties:ContainerDescription" name="expressionContainer">
-          <controls xsi:type="properties:SelectDescription" name="dialect" isEnabledExpression="aql:false" valueExpression="aql:'JQL'" candidatesExpression="aql:Sequence{'JQL'}" candidateDisplayExpression="aql:candidate">
-            <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
-            </initialOperation>
-          </controls>
-          <controls xsi:type="properties:TextDescription" name="expression" isEnabledExpression="aql:false" valueExpression="aql:'self.' + self.name">
-            <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
-            </initialOperation>
-          </controls>
-          <layout xsi:type="properties:GridLayoutDescription" numberOfColumns="2"/>
+      <groups name="TransferObjectInheritedAttribute::AttributeBinding" labelExpression="Attribute Binding" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.kind = structure::DataMemberKind::BOUND">
+        <controls xsi:type="properties:SelectDescription" name="binding" labelExpression="Member:" isEnabledExpression="aql:false" valueExpression="aql:self.binding" candidatesExpression="aql:self.eContainer().oclAsType(structure::TransferObjectType).mapping.target.getAllAttributes()->select(e | e.oclAsType(structure::DataMember).dataType = self.dataType)->sortedBy(e | e.name)" candidateDisplayExpression="aql:candidate.getFQName()">
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <style expandedByDefault="true"/>
+      </groups>
+    </categories>
+    <categories name="TransferObjectImplicitAttribute">
+      <pages name="TransferObjectImplicitAttribute::Main" labelExpression="Main" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType) and (self.getDiagramElementName(input.context().semanticDecorator()) = 'TransferAttribute' or self.getDiagramElementName(input.context().semanticDecorator()) = 'InheritedTransferAttribute')" groups="//@extensions.5/@categories.4/@groups.0 //@extensions.5/@categories.4/@groups.1"/>
+      <groups name="TransferObjectImplicitAttribute::PropertiesGroup" labelExpression="Properties" domainClass="structure::DataMember" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.2/@groups.0">
+        <controls xsi:type="properties:SelectDescription" name="dataType" labelExpression="Datatype:" isEnabledExpression="aql:false" valueExpression="aql:self.dataType" candidatesExpression="aql:self.getAllInstancesOf(type::Primitive)->sortedBy(t | t.oclAsType(namespace::NamedElement).getFQName())" candidateDisplayExpression="aql:candidate.oclAsType(namespace::NamedElement).getFQName()">
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:TextDescription" name="defaultExpression" labelExpression="Default expression:" isEnabledExpression="aql:false" valueExpression="aql:self.defaultExpression"/>
+        <controls xsi:type="properties:RadioDescription" name="required" labelExpression="Required:" isEnabledExpression="aql:false" valueExpression="aql:self.required" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="kind" labelExpression="Kind:" isEnabledExpression="aql:false" valueExpression="aql:structure::DataMemberKind.getEEnumLiteral('BOUND')" candidatesExpression="aql:Sequence{structure::DataMemberKind.getEEnumLiteral('ATTRIBUTE'), structure::DataMemberKind.getEEnumLiteral('PROPERTY'), structure::DataMemberKind.getEEnumLiteral('BOUND')}" candidateDisplayExpression="aql:candidate.oclAsType(ecore::EEnumLiteral).name" numberOfColumns="0">
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
         </controls>
       </groups>
-      <groups name="TransferObjectReadOnlyAttribute::DefaultExpressionGroup" labelExpression="Default Expression" semanticCandidateExpression="aql:self.oclAsType(structure::DataMember).defaultExpression" extends="//@extensions.0/@categories.2/@groups.1"/>
+      <groups name="TransferObjectImplicitAttribute::AttributeBinding" labelExpression="Attribute Binding" domainClass="structure::DataMember" semanticCandidateExpression="aql:self">
+        <controls xsi:type="properties:SelectDescription" name="binding" labelExpression="Member:" isEnabledExpression="aql:false" valueExpression="aql:self.binding" candidatesExpression="aql:self.eContainer().oclAsType(structure::TransferObjectType).mapping.target.getAllAttributes()->select(e | e.oclAsType(structure::DataMember).dataType = self.dataType)->sortedBy(e | e.name)" candidateDisplayExpression="aql:candidate.getFQName()">
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+      </groups>
     </categories>
     <categories name="TransferObjectRelation">
-      <pages name="TransferObjectRelationMain" labelExpression="Main" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getDiagramElementName(input.context().semanticDecorator()) = 'TransferRelation'" groups="//@extensions.5/@categories.4/@groups.0 //@extensions.5/@categories.4/@groups.3 //@extensions.5/@categories.4/@groups.4 //@extensions.5/@categories.4/@groups.1 //@extensions.5/@categories.4/@groups.2"/>
+      <pages name="TransferObjectRelationMain" labelExpression="Main" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getDiagramElementName(input.context().semanticDecorator()) = 'TransferRelation'" groups="//@extensions.5/@categories.5/@groups.0 //@extensions.5/@categories.5/@groups.3 //@extensions.5/@categories.5/@groups.4 //@extensions.5/@categories.5/@groups.1 //@extensions.5/@categories.5/@groups.2"/>
       <groups name="TransferObjectRelation::SourceGroup" labelExpression="Properties" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.2">
         <controls xsi:type="properties:CheckboxDescription" name="containment" labelExpression="Containment" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('containment'))" isEnabledExpression="aql:self.target.isMapped() and (self.eContainer().oclIsTypeOf(structure::EntityType) implies not self.property)" valueExpression="aql:self.containment">
           <initialOperation>
@@ -2838,7 +2993,7 @@
       <groups name="TransferObjectRelation::RangeExpressionGroup" labelExpression="Range Expression" semanticCandidateExpression="aql:self.oclAsType(structure::OneWayRelationMember).rangeExpression" extends="//@extensions.0/@categories.1/@groups.3"/>
     </categories>
     <categories name="TransferObjectReadOnlyRelation">
-      <pages name="TransferObjectReadOnlyRelationMain" labelExpression="Main" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) = 'InheritedTransferRelation' or (self.eContainer().oclIsTypeOf(structure::EntityType) and self.getDiagramElementName(input.context().semanticDecorator()) = 'TransferRelation')" groups="//@extensions.5/@categories.5/@groups.0 //@extensions.5/@categories.5/@groups.5 //@extensions.5/@categories.5/@groups.6 //@extensions.5/@categories.5/@groups.1 //@extensions.5/@categories.5/@groups.2 //@extensions.5/@categories.5/@groups.3 //@extensions.5/@categories.5/@groups.4"/>
+      <pages name="TransferObjectReadOnlyRelationMain" labelExpression="Main" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) = 'InheritedTransferRelation' or (self.eContainer().oclIsTypeOf(structure::EntityType) and self.getDiagramElementName(input.context().semanticDecorator()) = 'TransferRelation')" groups="//@extensions.5/@categories.6/@groups.0 //@extensions.5/@categories.6/@groups.5 //@extensions.5/@categories.6/@groups.6 //@extensions.5/@categories.6/@groups.1 //@extensions.5/@categories.6/@groups.2 //@extensions.5/@categories.6/@groups.3 //@extensions.5/@categories.6/@groups.4"/>
       <groups name="TransferObjectReadOnlyRelation::SourceGroup" labelExpression="Properties" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.2/@groups.4">
         <controls xsi:type="properties:CheckboxDescription" name="containment" labelExpression="Containment" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('containment'))" isEnabledExpression="aql:false" valueExpression="aql:self.containment">
           <initialOperation>
@@ -2897,7 +3052,7 @@
       <groups name="TransferObjectReadOnlyRelation::RangeExpressionGroup" labelExpression="Range Expression" semanticCandidateExpression="aql:self.oclAsType(structure::OneWayRelationMember).rangeExpression" extends="//@extensions.0/@categories.2/@groups.1"/>
     </categories>
     <categories name="TransferObjectTwoWayRelation">
-      <pages name="TransferObjectTwoWayRelationMain" labelExpression="Main" domainClass="structure::TwoWayRelationMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) = 'TransferRelation' or self.getDiagramElementName(input.context().semanticDecorator()) = 'InheritedTransferRelation'" groups="//@extensions.5/@categories.6/@groups.0 //@extensions.5/@categories.6/@groups.3 //@extensions.5/@categories.6/@groups.4 //@extensions.5/@categories.6/@groups.1 //@extensions.5/@categories.6/@groups.2"/>
+      <pages name="TransferObjectTwoWayRelationMain" labelExpression="Main" domainClass="structure::TwoWayRelationMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) = 'TransferRelation' or self.getDiagramElementName(input.context().semanticDecorator()) = 'InheritedTransferRelation'" groups="//@extensions.5/@categories.7/@groups.0 //@extensions.5/@categories.7/@groups.3 //@extensions.5/@categories.7/@groups.4 //@extensions.5/@categories.7/@groups.1 //@extensions.5/@categories.7/@groups.2"/>
       <groups name="TransferObjectTwoWayRelation::SourceGroup" labelExpression="Properties" domainClass="structure::TwoWayRelationMember" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.2/@groups.4">
         <controls xsi:type="properties:CheckboxDescription" name="containment" labelExpression="Containment" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('containment'))" isEnabledExpression="aql:false" valueExpression="aql:false">
           <initialOperation>
