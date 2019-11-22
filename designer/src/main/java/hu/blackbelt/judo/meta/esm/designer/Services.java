@@ -402,7 +402,7 @@ public class Services {
     		
         	while (iter.hasNext()) {
         		DataMember attr = (DataMember)iter.next();
-        		attr.setKind(MemberKind.ATTRIBUTE);
+        		attr.setKind(DataMemberKind.ATTRIBUTE);
         	}
     	}
     	

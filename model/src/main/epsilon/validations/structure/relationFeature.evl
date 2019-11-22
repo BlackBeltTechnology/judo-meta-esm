@@ -20,5 +20,19 @@ context ESM!RelationFeature {
         check : self.upper == 1
         message: "Cascade delete behavior only allowed on endpoints if their upper cardinality is 1: " + self.name
     }
+    
+    //if container is not entity type, reverse cascade delete must be false
+    constraint ReverseCascadeDeleteIsFalseIfContainerIsTransferObjectType {
+        guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
+        check: not self.reverseCascadeDelete
+        message: "Relation feature: " + self.name + " (in: " + self.eContainer.name + ") cannot be reverse cascade delete, because container is transfer object type and not entity type."
+    }
+    
+    //owner and target of relation feature must have mapping if createable, updateable or deleteable
+    constraint TargetIsMappedIfCreatableOrUpdateableOrDeleteable {
+        guard: self.satisfies("NamedElementHasContainer") and (self.createable or self.updateable or self.deleteable)
+        check: self.eContainer.mapping.isDefined() and self.target.mapping.isDefined()
+        message: "Owner and target of relation feature: " + self.name + " (in: " + self.eContainer.name + ") must be mapped, if createable or updateable or deleteable."
+    }
 }
     

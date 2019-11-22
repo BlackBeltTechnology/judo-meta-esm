@@ -5,4 +5,9 @@ context ESM!StaticData {
         check: not ESM!StaticData.all.excluding(self).exists(t | t.name.toLowerCase() == self.name.toLowerCase())
         message: "Static data name is not unique: " + self.name
     }
+    
+    constraint StaticDataGetterCannotBeEmpty {
+        check: self.getterExpression.trim().length() > 0
+        message: "Getter expression of static data: " + self.name + " cannot be empty."
+    }
 }
