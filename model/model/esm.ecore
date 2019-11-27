@@ -126,14 +126,17 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="deleteable" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="aggregation" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="false"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="DataFeature" abstract="true" eSuperTypes="#//structure/PrimitiveTypedElement">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="defaultExpression" eType="#//expression/DataExpression"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="DataMember" eSuperTypes="#//structure/DataFeature">
       <eStructuralFeatures xsi:type="ecore:EReference" name="binding" eType="#//structure/DataFeature"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="kind" lowerBound="1"
-          eType="#//structure/DataMemberKind" defaultValueLiteral="ATTRIBUTE"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="dataMemberType" lowerBound="1"
+          eType="#//structure/DataMemberType" defaultValueLiteral="ATTRIBUTE"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="getterExpression" eType="#//expression/DataExpression"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="identifier" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
@@ -144,8 +147,8 @@
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="false"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="binding" eType="#//structure/RelationFeature"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="kind" lowerBound="1"
-          eType="#//structure/RelationMemberKind" defaultValueLiteral="RELATION"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="relationMemberType" lowerBound="1"
+          eType="#//structure/RelationMemberType" defaultValueLiteral="RELATION"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="getterExpression" eType="#//expression/ReferenceExpression"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Generalization" eSuperTypes="#//structure/ClassReference"/>
@@ -178,20 +181,20 @@
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="EntitySequence" eSuperTypes="#//structure/Sequence"/>
     <eClassifiers xsi:type="ecore:EClass" name="NamespaceSequence" eSuperTypes="#//structure/Sequence #//namespace/NamespaceElement"/>
-    <eClassifiers xsi:type="ecore:EEnum" name="DataMemberKind">
+    <eClassifiers xsi:type="ecore:EEnum" name="DataMemberType">
       <eLiterals name="ATTRIBUTE"/>
       <eLiterals name="PROPERTY" value="2"/>
       <eLiterals name="BOUND" value="3"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EEnum" name="RelationMemberKind">
+    <eClassifiers xsi:type="ecore:EEnum" name="RelationMemberType">
       <eLiterals name="RELATION"/>
       <eLiterals name="PROPERTY" value="1"/>
       <eLiterals name="BOUND" value="2"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EEnum" name="EntityRelationType">
+    <eClassifiers xsi:type="ecore:EEnum" name="RelationKind">
       <eLiterals name="SIMPLE"/>
       <eLiterals name="CONTAINMENT" value="1"/>
-      <eLiterals name="REVERSE_CASCADE" value="2"/>
+      <eLiterals name="AGGREGATION" value="2"/>
     </eClassifiers>
   </eSubpackages>
   <eSubpackages name="script" nsURI="http://blackbelt.hu/judo/meta/esm/script" nsPrefix="script">

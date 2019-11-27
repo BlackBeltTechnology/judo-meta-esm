@@ -69,16 +69,20 @@
         resource="XMI" disposableProviderFactory="true" dataTypeConverters="true"
         extensibleProviderFactory="true" childCreationExtenders="true" fileExtensions="judo-meta-esm-structure"
         ecorePackage="esm.ecore#//structure">
-      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//structure/DataMemberKind">
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/DataMemberKind/ATTRIBUTE"/>
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/DataMemberKind/IDENTIFIER"/>
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/DataMemberKind/PROPERTY"/>
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/DataMemberKind/BOUND"/>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//structure/DataMemberType">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/DataMemberType/ATTRIBUTE"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/DataMemberType/PROPERTY"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/DataMemberType/BOUND"/>
       </genEnums>
-      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//structure/RelationMemberKind">
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/RelationMemberKind/RELATION"/>
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/RelationMemberKind/PROPERTY"/>
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/RelationMemberKind/BOUND"/>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//structure/RelationMemberType">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/RelationMemberType/RELATION"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/RelationMemberType/PROPERTY"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/RelationMemberType/BOUND"/>
+      </genEnums>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//structure/RelationKind">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/RelationKind/SIMPLE"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/RelationKind/CONTAINMENT"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/RelationKind/AGGREGATION"/>
       </genEnums>
       <genClasses ecoreClass="esm.ecore#//structure/EntityType">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/EntityType/abstract"/>
@@ -118,6 +122,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/createable"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/updateable"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/deleteable"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/aggregation"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/DataFeature">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/DataFeature/defaultExpression"/>
@@ -125,14 +130,15 @@
       <genClasses ecoreClass="esm.ecore#//structure/DataMember">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//structure/DataMember/binding"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/DataMember/kind"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/DataMember/dataMemberType"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/DataMember/getterExpression"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/DataMember/identifier"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/OneWayRelationMember">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/OneWayRelationMember/containment"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//structure/OneWayRelationMember/binding"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/OneWayRelationMember/kind"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/OneWayRelationMember/relationMemberType"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/OneWayRelationMember/getterExpression"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/Generalization"/>
@@ -378,6 +384,7 @@
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//operation/Operation/faults"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/Operation/customImplementation"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//operation/Operation/input"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/Operation/stateful"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//operation/UnboundOperation"/>
       <genClasses ecoreClass="esm.ecore#//operation/BoundOperation">

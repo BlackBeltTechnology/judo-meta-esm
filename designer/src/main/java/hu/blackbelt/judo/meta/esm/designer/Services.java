@@ -95,8 +95,36 @@ public class Services {
     	return  tmp;
     }
     
+    /*
     public static String getLabel(ReferenceTypedElement self) {
     	return self.getName() + " " + getCardinalityLabel(self);
+    }
+    */
+
+    public  static String getCRUDLabel(RelationFeature self) {
+    	String tmp = "";
+    	
+    	if (self.isCreateable()) tmp += "C";
+    	if (self.isUpdateable()) tmp += "U";
+    	if (self.isDeleteable()) tmp += "D";
+    	
+    	if (tmp.length() > 0 ) tmp = "{" + tmp + "} "; 
+    	
+    	return tmp;
+    }
+    
+    public static String getLabel(RelationFeature self) {
+    	String tmp = getCRUDLabel(self) + self.getName() + " : " + self.getTarget().getName() + " " + getCardinalityLabel(self);
+
+    	if (self.isReverseCascadeDelete()) {
+    		tmp = "!" + tmp;
+    	}
+
+    	return tmp;
+    }
+
+    public static String getLineLabel(RelationFeature self) {
+    	return getCardinalityLabel(self) + System.lineSeparator() + self.getName() + System.lineSeparator() + getCRUDLabel(self);
     }
 
     public static String getLabel(Parameter self) {
@@ -402,7 +430,7 @@ public class Services {
     		
         	while (iter.hasNext()) {
         		DataMember attr = (DataMember)iter.next();
-        		attr.setKind(DataMemberKind.ATTRIBUTE);
+        		attr.setDataMemberType(DataMemberType.ATTRIBUTE);
         	}
     	}
     	
