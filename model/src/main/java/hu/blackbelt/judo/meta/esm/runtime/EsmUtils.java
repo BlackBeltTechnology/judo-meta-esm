@@ -38,6 +38,11 @@ public class EsmUtils {
 
 	public static final String NAMESPACE_SEPARATOR = "::";
 
+	public EsmUtils() {
+		// Dummy constructor for eclipse. It has to be defined in plugin.xml to be able to access the class itself,
+		// but the working instance is created by the esm-plugin-validator.evl
+	}
+
 	public EsmUtils(final ResourceSet resourceSet) {
 		this(resourceSet, false);
 	}

@@ -19,7 +19,7 @@
                   namespaceURI="http://blackbelt.hu/judo/meta/esm/type">
             </additionalNamespaceURI>    
             <additionalNamespaceURI
-                  namespaceURI="http://blackbelt.hu/judo/meta/esm/data">
+                  namespaceURI="http://blackbelt.hu/judo/meta/esm/structure">
             </additionalNamespaceURI>    
             <additionalNamespaceURI
                   namespaceURI="http://blackbelt.hu/judo/meta/esm/script">
@@ -34,9 +34,6 @@
                   namespaceURI="http://blackbelt.hu/judo/meta/esm/gui">
             </additionalNamespaceURI>    
             <additionalNamespaceURI
-                  namespaceURI="http://blackbelt.hu/judo/meta/esm/view">
-            </additionalNamespaceURI>    
-            <additionalNamespaceURI
                   namespaceURI="http://blackbelt.hu/judo/meta/esm/authentication">
             </additionalNamespaceURI>    
             <additionalNamespaceURI
@@ -46,10 +43,11 @@
                   namespaceURI="http://blackbelt.hu/judo/meta/esm/measure">
             </additionalNamespaceURI>    
             <additionalNamespaceURI
-                  namespaceURI="http://blackbelt.hu/judo/meta/esm/facade">
+                  namespaceURI="http://blackbelt.hu/judo/meta/esm/operation">
             </additionalNamespaceURI>    
       </constraintsBinding>
    </extension>
+
    <extension
          point="org.eclipse.ui.ide.markerResolution">
       <markerResolutionGenerator
@@ -67,8 +65,6 @@
 			class="hu.blackbelt.judo.meta.esm.runtime.EsmUtils"
 			defaultName="esmUtils"/>
    </extension>
-
-
 
    <extension point="org.eclipse.emf.ecore.generated_package">
       <!-- @generated esm -->
@@ -242,5 +238,4 @@
             type="judo-meta-esm-operation"
             class="hu.blackbelt.judo.meta.esm.operation.util.OperationResourceFactoryImpl"/>
    </extension>
-
 </plugin>
