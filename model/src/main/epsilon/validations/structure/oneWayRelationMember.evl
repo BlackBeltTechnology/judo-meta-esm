@@ -66,16 +66,6 @@ context ESM!OneWayRelationMember {
     guard: self.relationMemberType == ESM!RelationMemberType#RELATION and self.satisfies("NamedElementHasContainer")
     
                 //owner is transfer object type
-/*
-    //if owner is mapped and target is not mapped - relation must be aggregation
-//psm: TransferObjectRelationIsEmbedded
-   constraint ContainmentIfOwnerIsMappedAndTargetIsNotMapped {
-        guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
-                and not self.target.mapping.isDefined()
-               // and self.eContainer.mapping.isDefined() - ez kell?? psm-ben nem feltétel
-        check: self.aggregation
-        message: "One way relation member: " + self.name + " (in: " + self.eContainer.name + ") must be aggregation, if target is not mapped."
-    }*/
 
     //not containment if owner is transfer object type and type is relation
     constraint NotContainmentIfOwnerIsTransferObjectTypeAndTypeIsRelation {
@@ -87,21 +77,21 @@ context ESM!OneWayRelationMember {
     //not createable if owner is transfer object type and type is relation
     constraint NotCreateableIfOwnerIsTransferObjectTypeAndTypeIsRelation {
         guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
-        check: not self.createable
+        check: not self.isCreateAllowed()
         message: "One way relation member: " + self.name + " (in: " + self.eContainer.name + ") cannot be createable if owner is transfer object type and type is relation."
     }
     
     //not updateable if owner is transfer object type and type is relation
     constraint NotUpdateableIfOwnerIsTransferObjectTypeAndTypeIsRelation {
         guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
-        check: not self.updateable
+        check: not self.isUpdateAllowed()
         message: "One way relation member: " + self.name + " (in: " + self.eContainer.name + ") cannot be updateable if owner is transfer object type and type is relation."
     }
     
     //not deleteable if owner is transfer object type and type is relation
     constraint NotDeleteableIfOwnerIsTransferObjectTypeAndTypeIsRelation {
         guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
-        check: not self.deleteable
+        check: not self.isDeleteAllowed()
         message: "One way relation member: " + self.name + " (in: " + self.eContainer.name + ") cannot be deleteable if owner is transfer object type and type is relation."
     }
     
