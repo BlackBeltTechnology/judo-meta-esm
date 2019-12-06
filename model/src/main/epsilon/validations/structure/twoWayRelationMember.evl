@@ -1,5 +1,15 @@
 context ESM!TwoWayRelationMember {
-    
+
+//constraints on owner and target:
+
+    constraint TwoWayRelationMemberContainerIsEntityType {
+        guard: self.satisfies("NamedElementHasContainer")
+        check: self.eContainer.isKindOf(ESM!EntityType)
+        message: "Container of two way relation member: " + self.name + " must be entity type"
+    }
+
+//constraints on partner:
+
     // partner of an endpoint must be a different one
     constraint PartnerIsNotSelf {
         check: self.partner <> self
@@ -18,15 +28,18 @@ context ESM!TwoWayRelationMember {
         message: "Invalid partner type: " + self.partner.name + " for " + self.name
     }
 
+//critique on lower cardinality
     critique AtLeastOneReferenceOfBidirectionalAssociationHasZeroLowerBound {
         guard: self.satisfiesAll("ValidPartnerRelations", "ValidPartnerType") and self.partner.satisfiesAll("ValidPartnerRelations", "ValidPartnerType")
         check: (self.lower == 0) or (self.partner.lower == 0)
         message: "At least one reference of a bidirectional association should have lower bound with zero: " + self.name + " or " + self.partner.name
     }
     
-    constraint TwoWayRelationMemberContainerIsEntityType {
-        guard: self.satisfies("NamedElementHasContainer")
-        check: self.eContainer.isKindOf(ESM!EntityType)
-        message: "Container of two way relation member: " + self.name + " must be entity type"
-    }
+//constraints on createable, updateable, deleteable flags ??
+
+//can be reverse cascade delete - no constraints
+
+//constraints on aggregation flag ??
+
+//can have default and range expression - no constraints
 }

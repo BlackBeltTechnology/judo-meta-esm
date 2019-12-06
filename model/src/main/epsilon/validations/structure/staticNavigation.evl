@@ -10,4 +10,9 @@ context ESM!StaticNavigation {
         check: self.getterExpression.trim().length() > 0
         message: "Getter expression of static navigation: " + self.name + " cannot be empty."
     }
+    
+    constraint StaticNavigationTargetIsMappedTransferObejctType {
+        check: self.target.mapping.isDefined()
+        message: "Target of static navigation: " + self.name + " must be mapped transfer object type."
+    }
 }

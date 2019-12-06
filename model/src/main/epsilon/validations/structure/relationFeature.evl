@@ -9,12 +9,26 @@ context ESM!RelationFeature {
         message: "Relation: " + self.name + " has the same name as inherited content(s) of type: " + self.eContainer().name
     }
     
+//default and range expression can be set or not set
+    
+//constraints on owner and target of relation feature:
+    
+    //target of relation feature must be entity type if owner is entity type
     constraint RelationFeautureOfEntityTypeTargetsEntityType {
         guard: self.eContainer.isKindOf(ESM!EntityType)
         check: self.target.isKindOf(ESM!EntityType)
-        message: "Target of relation feature: " + self.name + " must be entity type"
+        message: "Target of relation feature: " + self.name + " must be entity type, because its container is entity type."
     }
     
+    constraint RelationFeautureOfTransferObjectTypeTargetsTransferObjectType {
+        guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
+        check: self.target.isKindOf(ESM!TransferObjectType)
+        message: "Target of relation feature: " + self.name + " must be transfer object type, because its container is transfer object type."
+    }
+
+//constraints on reverse cascade delete flag:
+
+    //if reverse cascade delete is true, upper cardinality must be 1
     constraint CascadeDeleteOnlyAllowedIfUpperCardinalityIsOne {
         guard: self.reverseCascadeDelete
         check : self.upper == 1
@@ -27,12 +41,26 @@ context ESM!RelationFeature {
         check: not self.reverseCascadeDelete
         message: "Relation feature: " + self.name + " (in: " + self.eContainer.name + ") cannot be reverse cascade delete, because container is transfer object type and not entity type."
     }
-    
+
+//constraints on createable, updateable and deleteable flags:
+
     //owner and target of relation feature must have mapping if createable, updateable or deleteable
-    constraint TargetIsMappedIfCreatableOrUpdateableOrDeleteable {
-        guard: self.satisfies("NamedElementHasContainer") and (self.createable or self.updateable or self.deleteable)
+    critique TargetIsMappedIfCreateable {
+        guard: self.satisfies("NamedElementHasContainer") and self.createable
         check: self.eContainer.mapping.isDefined() and self.target.mapping.isDefined()
-        message: "Owner and target of relation feature: " + self.name + " (in: " + self.eContainer.name + ") must be mapped, if createable or updateable or deleteable."
+        message: "Owner and target of relation feature: " + self.name + " (in: " + self.eContainer.name + ") must be mapped, if createable."
+    }
+    
+    critique TargetIsMappedIfUpdateable {
+        guard: self.satisfies("NamedElementHasContainer") and self.updateable
+        check: self.eContainer.mapping.isDefined() and self.target.mapping.isDefined()
+        message: "Owner and target of relation feature: " + self.name + " (in: " + self.eContainer.name + ") must be mapped, if updateable."
+    }
+    
+    critique TargetIsMappedIfDeleteable {
+        guard: self.satisfies("NamedElementHasContainer") and self.deleteable
+        check: self.eContainer.mapping.isDefined() and self.target.mapping.isDefined()
+        message: "Owner and target of relation feature: " + self.name + " (in: " + self.eContainer.name + ") must be mapped, if deleteable."
     }
 }
     

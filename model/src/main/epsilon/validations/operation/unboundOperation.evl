@@ -1,0 +1,8 @@
+context ESM!UnboundOperation {
+    
+    // unbound operation type names should be unique
+    critique UnboundOperationNamesAreUnique {
+        check: not ESM!UnboundOperation.all.excluding(self).exists(t | t.name.toLowerCase() == self.name.toLowerCase())
+        message: "Unbound operation name is not unique: " + self.name
+    }
+}
