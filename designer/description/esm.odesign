@@ -92,8 +92,8 @@
       <ownedRules xsi:type="validation:SemanticValidationRule" name="OneWayRelationmember::BoundRelationLowerMustBeEqual" level="ERROR" message="Bound relation lower must be equal to the referenced relation lower." targetClass="structure::OneWayRelationMember">
         <audits auditExpression="aql:self.getBinding() &lt;> null implies self.lower = self.binding.lower"/>
       </ownedRules>
-      <ownedRules xsi:type="validation:SemanticValidationRule" name="OneWayRelationmember::BoundRelationToPropertyIsNotCreatable" level="ERROR" message="Bound relation to property must not be createable." targetClass="structure::OneWayRelationMember">
-        <audits auditExpression="aql:(self.getRelationMemberType() = structure::RelationMemberType::BOUND and self.getBinding().getRelationMemberType() = structure::RelationMemberType::PROPERTY) implies not self.createable"/>
+      <ownedRules xsi:type="validation:SemanticValidationRule" name="OneWayRelationmember::BoundRelationToPropertyIsNotCreatable" message="Bound relation to property must not be createable." targetClass="structure::OneWayRelationMember">
+        <audits auditExpression="aql:true or ((self.getRelationMemberType() = structure::RelationMemberType::BOUND and self.getBinding().getRelationMemberType() = structure::RelationMemberType::PROPERTY) implies not self.createable)"/>
       </ownedRules>
       <ownedRules xsi:type="validation:SemanticValidationRule" name="OneWayRelationmember::PropertyRelationIsNotReverseCascadeDelete" level="ERROR" message="property relation must not be reverse cascade delete." targetClass="structure::OneWayRelationMember">
         <audits auditExpression="aql:self.relationMemberType = structure::RelationMemberType::PROPERTY implies not self.reverseCascadeDelete"/>

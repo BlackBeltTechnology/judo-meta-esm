@@ -164,9 +164,9 @@
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/getCRUDLabel"
             body="String tmp = &quot;&quot;;&#xA;&#xA;if (this.isCreateAllowed()) tmp += &quot;C&quot;;&#xA;tmp += &quot;R&quot;;&#xA;if (this.isUpdateAllowed()) tmp += &quot;U&quot;;&#xA;if (this.isDeleteAllowed()) tmp += &quot;D&quot;;&#xA;&#xA;if (tmp.length() > 0 ) tmp = &quot;&lt;&lt;&quot; + tmp + &quot;>> &quot;; &#xA;&#xA;return tmp;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/getDisplayLabel"
-            body="String tmp = this.getCRUDLabel();&#xA;&#xA;if (this.getRelationMemberType() == RelationMemberType.PROPERTY) tmp += &quot;/&quot;;&#xA;if (this.getRelationMemberType() == RelationMemberType.BOUND) tmp += &quot;\\&quot;;&#xA;&#xA;tmp += this.getName() + &quot; : &quot; + this.getTarget().getName() + &quot; &quot; + this.getCardinalityLabel();&#xA;&#xA;if (this.isReverseCascadeDelete()) tmp = &quot;!&quot; + tmp;&#xA;&#xA;return tmp;"/>
+            body="String tmp = this.getCRUDLabel();&#xA;&#xA;if (this.getRelationMemberType() == RelationMemberType.PROPERTY) tmp += &quot;/&quot;;&#xA;if (this.getRelationMemberType() == RelationMemberType.BOUND) tmp += &quot;=&quot;;&#xA;&#xA;tmp += this.getName() + &quot; : &quot; + this.getTarget().getName() + &quot; &quot; + this.getCardinalityLabel();&#xA;&#xA;if (this.isReverseCascadeDelete()) tmp = &quot;!&quot; + tmp;&#xA;&#xA;return tmp;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/getLineDisplayLabel"
-            body="String tmp = this.getCardinalityLabel() + System.lineSeparator();&#xA;if (this.getRelationMemberType() == RelationMemberType.PROPERTY) tmp += &quot;/&quot;;&#xA;if (this.getRelationMemberType() == RelationMemberType.BOUND) tmp += &quot;\\&quot;;&#xA;tmp += this.getName() + System.lineSeparator() + this.getCRUDLabel();&#xA;&#xA;return tmp;&#xA;"/>
+            body="String tmp = this.getCardinalityLabel() + System.lineSeparator();&#xA;if (this.getRelationMemberType() == RelationMemberType.PROPERTY) tmp += &quot;/&quot;;&#xA;if (this.getRelationMemberType() == RelationMemberType.BOUND) tmp += &quot;=&quot;;&#xA;tmp += this.getName() + System.lineSeparator() + this.getCRUDLabel();&#xA;&#xA;return tmp;&#xA;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/getSeparator"
             body="return &quot;.&quot;;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/isUpdateAllowed"
@@ -186,7 +186,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/DataMember/getterExpression"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/DataMember/identifier"/>
         <genOperations ecoreOperation="esm.ecore#//structure/DataMember/getDisplayLabel"
-            body="if (this.getDataMemberType() == DataMemberType.PROPERTY) return &quot;/&quot; + super.getDisplayLabel();&#xA;if (this.getDataMemberType() == DataMemberType.BOUND) return &quot;\\&quot; + super.getDisplayLabel();&#xA;&#xA;return super.getDisplayLabel();"/>
+            body="if (this.getDataMemberType() == DataMemberType.PROPERTY) return &quot;/&quot; + super.getDisplayLabel();&#xA;if (this.getDataMemberType() == DataMemberType.BOUND) return &quot;=&quot; + super.getDisplayLabel();&#xA;&#xA;return super.getDisplayLabel();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/OneWayRelationMember">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/OneWayRelationMember/containment"/>
