@@ -46,19 +46,19 @@ context ESM!RelationFeature {
 
     //owner and target of relation feature must have mapping if createable, updateable or deleteable
     critique TargetIsMappedIfCreateable {
-        guard: self.satisfies("NamedElementHasContainer") and self.createable
+        guard: self.satisfies("NamedElementHasContainer") and self.isCreateAllowed()
         check: self.eContainer.mapping.isDefined() and self.target.mapping.isDefined()
         message: "Owner and target of relation feature: " + self.name + " (in: " + self.eContainer.name + ") must be mapped, if createable."
     }
     
     critique TargetIsMappedIfUpdateable {
-        guard: self.satisfies("NamedElementHasContainer") and self.updateable
+        guard: self.satisfies("NamedElementHasContainer") and self.isUpdateAllowed()
         check: self.eContainer.mapping.isDefined() and self.target.mapping.isDefined()
         message: "Owner and target of relation feature: " + self.name + " (in: " + self.eContainer.name + ") must be mapped, if updateable."
     }
     
     critique TargetIsMappedIfDeleteable {
-        guard: self.satisfies("NamedElementHasContainer") and self.deleteable
+        guard: self.satisfies("NamedElementHasContainer") and self.isDeleteAllowed()
         check: self.eContainer.mapping.isDefined() and self.target.mapping.isDefined()
         message: "Owner and target of relation feature: " + self.name + " (in: " + self.eContainer.name + ") must be mapped, if deleteable."
     }

@@ -40,7 +40,7 @@ context ESM!OneWayRelationMember {
     
 //if type is property, createable is false
     critique NotCreateableIfOneWayRelationMemberTypeIsProperty {
-        check: not self.createable
+        check: not self.isCreateAllowed()
         message: "One way relation member: " + self.name + " (in: " + self.eContainer.name + ") cannot be createable, if type is property."
     }
     
@@ -195,7 +195,7 @@ context ESM!OneWayRelationMember {
     
     constraint NotCreateableIfBindingIsProperty {
         guard: self.satisfies("BindingIsSetIfOneWayRelationMemberTypeIsBound") and self.binding.relationMemberType == ESM!RelationMemberType#PROPERTY
-        check: not self.createable
+        check: not self.isCreateAllowed()
         message: "One way relation member: " + self.name + " cannot be createable, because binding is property."
     }
 }

@@ -116,7 +116,7 @@ context ESM!DataMember {
         message: "Binding of data member: " + self.name + " (in: " + self.eContainer.name + ") must be itself, if type is attribute."
     }
     
-    //binding cannot be set if owner is transfer object type and type is property
+    //binding cannot be set if owner is transfer object type and type is attribute
     critique CannotHaveBindingIfTypeIsAttributeAndOwnerIsTransferObjectType {
         guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
         check: not self.binding.isDefined()

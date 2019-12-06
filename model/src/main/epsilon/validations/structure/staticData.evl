@@ -7,7 +7,7 @@ context ESM!StaticData {
     }
     
     constraint StaticDataGetterCannotBeEmpty {
-        check: self.getterExpression.trim().length() > 0
+        check: self.getterExpression.isDefined() and self.getterExpression.trim().length() > 0
         message: "Getter expression of static data: " + self.name + " cannot be empty."
     }
 }

@@ -14,6 +14,12 @@ context ESM!EntityType {
     constraint InheritedOperationAndSequenceNamesAreUnique {
         check: not esmUtils.getInheritedSequenceNames(self).exists(name | esmUtils.getInheritedOperationNames(self)
                     .exists(a | name.toLowerCase() == a.toLowerCase()))
-        message: "Entity type: " + self.name + " has inherited operation(s) and inherited attribute(s) of the same name." 
+        message: "Entity type: " + self.name + " has inherited operation(s) and inherited entity sequence(s) of the same name." 
+    }
+    
+    constraint InheritedOperationAndConstraintNamesAreUnique {
+        check: not esmUtils.getInheritedConstraintNames(self).exists(name | esmUtils.getInheritedOperationNames(self)
+                    .exists(a | name.toLowerCase() == a.toLowerCase()))
+        message: "Entity type: " + self.name + " has inherited operation(s) and inherited constraint(s) of the same name." 
     }
 }

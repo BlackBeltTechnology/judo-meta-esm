@@ -57,6 +57,8 @@ public class EsmValidationNamespaceTest {
 		}
 	}
 
+	// model.evl
+
 	@Test
 	void testStandaloneModelLoadedOnly() throws Exception {
 		log.info("Testing constraint: StandaloneModelLoadedOnly");
@@ -70,13 +72,15 @@ public class EsmValidationNamespaceTest {
 				Collections.emptyList());
 	}
 
+	// namedElement.evl
+
 	@Test
 	public void testElementNameNotEmpty() throws Exception {
 		logger.info("Testing constraint: ElementNameNotEmpty");
 		StringType stringType = newStringTypeBuilder().withName("").withMaxLength(255).build();
-		
+
 		Model m = ModelBuilder.create().withName("M").withElements(ImmutableList.of(stringType)).build();
-		
+
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
 				"ElementNameNotEmpty|Named element name must contain at least one character. Zero length name found in M"),
@@ -87,9 +91,9 @@ public class EsmValidationNamespaceTest {
 	public void testNamedElementNameContainsValidCharacters() throws Exception {
 		logger.info("Testing constraint: NamedElementNameContainsValidCharacters");
 		StringType stringType = newStringTypeBuilder().withName("string$string").withMaxLength(255).build();
-		
+
 		Model m = ModelBuilder.create().withName("M").withElements(ImmutableList.of(stringType)).build();
-		
+
 		esmModel.addContent(m);
 		runEpsilon(
 				ImmutableList.of("NamedElementNameContainsValidCharacters|Named element's name can only contain "
@@ -101,21 +105,23 @@ public class EsmValidationNamespaceTest {
 	public void testNamedElementNameCannotContainSubsequentUnderscores() throws Exception {
 		logger.info("Testing constraint: NamedElementNameCannotContainSubsequentUnderscores");
 		StringType stringType = newStringTypeBuilder().withName("str__ing").withMaxLength(255).build();
-		
+
 		Model m = ModelBuilder.create().withName("M").withElements(ImmutableList.of(stringType)).build();
-		
+
 		esmModel.addContent(m);
-		runEpsilon(ImmutableList.of("NamedElementNameCannotContainSubsequentUnderscores|Named element's name cannot contain "
-				+ "two subsequent underscore characters: str__ing"), Collections.emptyList());
+		runEpsilon(ImmutableList
+				.of("NamedElementNameCannotContainSubsequentUnderscores|Named element's name cannot contain "
+						+ "two subsequent underscore characters: str__ing"),
+				Collections.emptyList());
 	}
 
 	@Test
 	public void testNamedElementNameFirstCharacterMustBeALetter() throws Exception {
 		logger.info("Testing constraint: NamedElementNameFirstCharacterMustBeALetter");
 		StringType stringType = newStringTypeBuilder().withName("0string").withMaxLength(255).build();
-		
+
 		Model m = ModelBuilder.create().withName("M").withElements(ImmutableList.of(stringType)).build();
-		
+
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of("NamedElementNameFirstCharacterMustBeALetter|Named element's name must start "
 				+ "with an English letter: 0string"), Collections.emptyList());
@@ -135,7 +141,7 @@ public class EsmValidationNamespaceTest {
 	public void testNamedElementHasContainer() throws Exception {
 		logger.info("Testing constraint: NamedElementHasContainer");
 		Package p = PackageBuilder.create().withName("p").build();
-		
+
 		esmModel.addContent(p);
 		runEpsilon(ImmutableList.of("NamedElementHasContainer|Named element p has no container"),
 				Collections.emptyList());

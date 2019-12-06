@@ -65,6 +65,8 @@ public class EsmValidationOperationTest {
 		}
 	}
 
+	//unboundOperation.evl
+	
 	@Test
 	void testUnboundOperationNamesAreUnique() throws Exception {
 		log.info("Testing critique: UnboundOperationNamesAreUnique");
@@ -83,6 +85,8 @@ public class EsmValidationOperationTest {
 						"UnboundOperationNamesAreUnique|Unbound operation name is not unique: uo"));
 	}
 
+	//boundOperation.evl
+	
 	@Test
 	void testContainerIsMapped() throws Exception {
 		log.info("Testing constraint: ContainerIsMapped");
