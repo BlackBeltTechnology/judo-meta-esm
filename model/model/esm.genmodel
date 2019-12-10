@@ -162,9 +162,9 @@
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/isCreateAllowed"
             body="return this.isCreateable();"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/getCRUDLabel"
-            body="String tmp = &quot;&quot;;&#xA;&#xA;if (this.isCreateAllowed()) tmp += &quot;C&quot;;&#xA;tmp += &quot;R&quot;;&#xA;if (this.isUpdateAllowed()) tmp += &quot;U&quot;;&#xA;if (this.isDeleteAllowed()) tmp += &quot;D&quot;;&#xA;&#xA;if (tmp.length() > 0 ) tmp = &quot;&lt;&lt;&quot; + tmp + &quot;>> &quot;; &#xA;&#xA;return tmp;"/>
+            body="String tmp = &quot;≪&quot;;&#xA;&#xA;if (this.isCreateAllowed()) tmp += &quot;C&quot;;&#xA;tmp += &quot;R&quot;;&#xA;if (this.isUpdateAllowed()) tmp += &quot;U&quot;;&#xA;if (this.isDeleteAllowed()) tmp += &quot;D&quot;;&#xA;&#xA;tmp += &quot;≫&quot;; &#xA;&#xA;return tmp;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/getDisplayLabel"
-            body="String tmp = this.getCRUDLabel();&#xA;&#xA;if (this.getRelationMemberType() == RelationMemberType.PROPERTY) tmp += &quot;/&quot;;&#xA;if (this.getRelationMemberType() == RelationMemberType.BOUND) tmp += &quot;=&quot;;&#xA;&#xA;tmp += this.getName() + &quot; : &quot; + this.getTarget().getName() + &quot; &quot; + this.getCardinalityLabel();&#xA;&#xA;if (this.isReverseCascadeDelete()) tmp = &quot;!&quot; + tmp;&#xA;&#xA;return tmp;"/>
+            body="String tmp = this.getCRUDLabel() + &quot;  &quot;;&#xA;&#xA;if (this.getRelationMemberType() == RelationMemberType.PROPERTY) tmp += &quot;/&quot;;&#xA;if (this.getRelationMemberType() == RelationMemberType.BOUND) tmp += &quot;=&quot;;&#xA;&#xA;tmp += this.getName() + &quot; : &quot; + this.getTarget().getName() + &quot; &quot; + this.getCardinalityLabel();&#xA;&#xA;if (this.isReverseCascadeDelete()) tmp = &quot;!&quot; + tmp;&#xA;&#xA;return tmp;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/getLineDisplayLabel"
             body="String tmp = this.getCardinalityLabel() + System.lineSeparator();&#xA;if (this.getRelationMemberType() == RelationMemberType.PROPERTY) tmp += &quot;/&quot;;&#xA;if (this.getRelationMemberType() == RelationMemberType.BOUND) tmp += &quot;=&quot;;&#xA;tmp += this.getName() + System.lineSeparator() + this.getCRUDLabel();&#xA;&#xA;return tmp;&#xA;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/getSeparator"
@@ -173,11 +173,25 @@
             body="return this.isUpdateable();"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/isDeleteAllowed"
             body="return this.isDeleteable();"/>
+        <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/getTransferDisplayLabel"
+            body="if (this.eContainer() instanceof hu.blackbelt.judo.meta.esm.structure.EntityType)&#xA;&#x9;return this.getCRUDLabel() + &quot;  =&quot; + this.getName() + &quot; : &quot; + this.getTarget().getName() + &quot; &quot; + this.getCardinalityLabel();&#xA;&#xA;return this.getDisplayLabel();"/>
+        <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/getTransferLineDisplayLabel"
+            body="if (this.eContainer() instanceof hu.blackbelt.judo.meta.esm.structure.EntityType)&#xA;&#x9;return this.getCardinalityLabel() + System.lineSeparator() + &quot;=&quot; + this.getName() + System.lineSeparator() + this.getCRUDLabel();&#xA;&#xA;return this.getLineDisplayLabel();"/>
+        <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/isReadOnly"
+            body="return this.getRelationMemberType() == RelationMemberType.PROPERTY;"/>
+        <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/isContainment"
+            body="return false;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/DataFeature">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/DataFeature/defaultExpression"/>
         <genOperations ecoreOperation="esm.ecore#//structure/DataFeature/getSeparator"
             body="return &quot;.&quot;;"/>
+        <genOperations ecoreOperation="esm.ecore#//structure/DataFeature/getTransferDisplayLabel"
+            body="if (this.eContainer() instanceof hu.blackbelt.judo.meta.esm.structure.EntityType) return this.getRWLabel() + &quot;  =&quot; + super.getDisplayLabel();&#xA;return this.getDisplayLabel();"/>
+        <genOperations ecoreOperation="esm.ecore#//structure/DataFeature/isReadOnly"
+            body="return false;"/>
+        <genOperations ecoreOperation="esm.ecore#//structure/DataFeature/getRWLabel"
+            body="if (this.isReadOnly()) return &quot;≪R≫&quot;;&#xA;return &quot;≪RW≫&quot;;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/DataMember">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
@@ -186,7 +200,9 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/DataMember/getterExpression"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/DataMember/identifier"/>
         <genOperations ecoreOperation="esm.ecore#//structure/DataMember/getDisplayLabel"
-            body="if (this.getDataMemberType() == DataMemberType.PROPERTY) return &quot;/&quot; + super.getDisplayLabel();&#xA;if (this.getDataMemberType() == DataMemberType.BOUND) return &quot;=&quot; + super.getDisplayLabel();&#xA;&#xA;return super.getDisplayLabel();"/>
+            body="if (this.getDataMemberType() == DataMemberType.PROPERTY) return this.getRWLabel() + &quot;  /&quot; + super.getDisplayLabel();&#xA;if (this.getDataMemberType() == DataMemberType.BOUND) return this.getRWLabel() + &quot;  =&quot; + super.getDisplayLabel();&#xA;&#xA;return this.getRWLabel() + &quot;  &quot; + super.getDisplayLabel();"/>
+        <genOperations ecoreOperation="esm.ecore#//structure/DataMember/isReadOnly"
+            body="return this.getDataMemberType() == DataMemberType.PROPERTY;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/OneWayRelationMember">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/OneWayRelationMember/containment"/>
@@ -254,9 +270,9 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ExposedGraph/createable"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ExposedGraph/updateable"/>
         <genOperations ecoreOperation="esm.ecore#//accesspoint/ExposedGraph/getCRUDLabel"
-            body="String tmp = &quot;&quot;;&#xA;&#xA;if (this.isCreateable()) tmp += &quot;C&quot;;&#xA;tmp += &quot;R&quot;;&#xA;if (this.isUpdateable()) tmp += &quot;U&quot;;&#xA;if (this.isDeleteable()) tmp += &quot;D&quot;;&#xA;&#xA;if (tmp.length() > 0 ) tmp = &quot;&lt;&lt;&quot; + tmp + &quot;>> &quot;; &#xA;&#xA;return tmp;"/>
+            body="String tmp = &quot;≪&quot;;&#xA;&#xA;if (this.isCreateable()) tmp += &quot;C&quot;;&#xA;tmp += &quot;R&quot;;&#xA;if (this.isUpdateable()) tmp += &quot;U&quot;;&#xA;if (this.isDeleteable()) tmp += &quot;D&quot;;&#xA;&#xA;tmp += &quot;≫&quot;; &#xA;&#xA;return tmp;"/>
         <genOperations ecoreOperation="esm.ecore#//accesspoint/ExposedGraph/getDisplayLabel"
-            body="return this.getCRUDLabel() + this.getName() + &quot; : &quot; + this.getTarget().getName() + &quot; &quot; + this.getCardinalityLabel();"/>
+            body="return this.getCRUDLabel() + &quot;  &quot; + this.getName() + &quot; : &quot; + this.getTarget().getName() + &quot; &quot; + this.getCardinalityLabel();"/>
         <genOperations ecoreOperation="esm.ecore#//accesspoint/ExposedGraph/getLineDisplayLabel"
             body="return this.getCardinalityLabel() + System.lineSeparator() + this.getName() + System.lineSeparator() + this.getCRUDLabel();"/>
       </genClasses>
