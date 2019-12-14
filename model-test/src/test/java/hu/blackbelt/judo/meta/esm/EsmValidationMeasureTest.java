@@ -73,7 +73,8 @@ public class EsmValidationMeasureTest {
         executionContext.commit();
         executionContext.close();
     }
-
+    
+    //measure.evl
 	@Test
 	public void testNoCircularReferencesOfMeasureWithTerms() throws Exception {
 
@@ -140,6 +141,8 @@ public class EsmValidationMeasureTest {
 				Collections.emptyList());
 	}
 	
+	//unit.evl
+	
 	@Test
 	public void testUnitNameIsUnique() throws Exception {
 
@@ -189,6 +192,8 @@ public class EsmValidationMeasureTest {
 				"UnitSymbolIsUniqueInMeasure|Unit symbol: u of unit: unit2 of measure: m is not unique"),
 				Collections.emptyList());
 	}
+	
+	//durationUnit.evl
 	
 	@Test
 	public void testMicrosecondRateIsValid() throws Exception {

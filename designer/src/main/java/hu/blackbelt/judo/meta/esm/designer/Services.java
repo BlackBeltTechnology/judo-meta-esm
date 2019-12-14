@@ -18,12 +18,6 @@ import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.accesspoint.*;
 import hu.blackbelt.judo.meta.esm.operation.*;
 
-import org.eclipse.sirius.common.ui.tools.api.util.EclipseUIUtil;
-import org.eclipse.sirius.diagram.ui.tools.api.editor.*;
-
-import org.eclipse.sirius.diagram.DDiagram;
-import org.eclipse.sirius.diagram.description.AdditionalLayer;
-
 /**
  * The services class used by VSM.
  */
@@ -57,118 +51,6 @@ public class Services {
 		return true;
 	}
 	
-	///////////////////
-	//
-	// Label providers
-	//
-	//////////////////
-
-	// returns the label of the element
-	// for debug purpose only
-    public static String getLabel(EObject self) {
-    	return self.toString();
-    }
-
-    public static String getLabel(NamedElement self) {
-    	return self.getName();
-    }
-
-    public static String getLabel(DataType self) {
-    	String tmp;
-       
-    	if (self instanceof MeasuredType) {
-    		tmp = self.getName() + " [" + ((MeasuredType)self).getStoreUnit().getSymbol() + "]";
-    	} else {
-    		tmp = self.getName();
-    	}
-       
-    	return tmp;
-     }
-
-    public static String getLabel(PrimitiveTypedElement self) {
-    	String tmp = self.getName() + " : ";
-
-    	if (self.getDataType() !=  null) {
-    		tmp += getLabel(self.getDataType());
-    	}
-    	
-    	return  tmp;
-    }
-    
-    public static String getLabel(ReferenceTypedElement self) {
-    	return self.getName() + " " + getCardinalityLabel(self);
-    }
-
-    public static String getLabel(Parameter self) {
-    	String tmp = self.getName();
-
-    	if (self.getTarget() != null) {
-    		tmp = tmp + " : " + self.getTarget().getName();
-    		tmp = tmp + getCardinalityLabel(self);
-    	}
-    	
-    	return tmp;
-    }
-    
-    // aql:if self.oclIsTypeOf(measure::MeasuredType) then self.oclAsType(measure::MeasuredType).storeUnit.eContainer().oclAsType(measure::Measure).name + ' in ' + self.oclAsType(measure::MeasuredType).storeUnit.name + ' (' + self.oclAsType(measure::MeasuredType).storeUnit.symbol + ')' else self.eClass().name endif
-    public static String getFlatPrimitiveDetail(FlatPrimitiveType self) {
-    	String tmp = "";
-    	
-    	if (self instanceof MeasuredType) {
-    		MeasuredType measuredType = (MeasuredType)self;
-    		Measure measure = (Measure)measuredType.eContainer();
-
-    		tmp = tmp + measure.getName() + " in " + measuredType.getStoreUnit().getName() + " (" + measuredType.getStoreUnit().getSymbol() + ")";
-    	} else if (self instanceof TimestampType) {
-    		TimestampType timestampType = (TimestampType)self;
-    		
-    		tmp = tmp + timestampType.eClass().getName() + " (" + timestampType.getBaseUnit().getName() + ")";
-    	} else {
-    		tmp = tmp + self.eClass().getName();
-    	}
-    	
-    	return tmp;
-    }
-        
-    public static String getParametersLabel(Operation self) {
-    	String tmp = "(";
-
-    	if (self.getInput() != null && self.getInput().getTarget() != null) {
-    		tmp = tmp + self.getInput().getTarget().getName();
-    		tmp = tmp + getCardinalityLabel(self.getInput());
-    	}
-
-    	tmp = tmp + ")";
-
-    	if (self.getOutput() != null && self.getOutput().getTarget() != null) {
-    		tmp = tmp + " : " + self.getOutput().getTarget().getName();
-    		tmp = tmp + getCardinalityLabel(self.getOutput());
-    	}
-
-    	return tmp;    	
-    }
-    
-    public static String getLabel(Operation self) {
-    	return self.getName() + getParametersLabel(self);
-    }
-
-    public static String getLabel(ExposedService self) {
-    	return getFQName(self.getOperation()) + getParametersLabel(self.getOperation());
-    }
-
-    public static String getCardinalityLabel(Cardinality self) {
-    	String tmp = "[" + self.getLower() + "..";
-    	
-    	if (self.getUpper() == -1) {
-    		tmp += "*";
-    	} else {
-    		tmp += self.getUpper();
-    	}
- 
-    	tmp += "] ";
-    	
-    	return tmp;
-    }
     
     
 	///////////////////
@@ -266,32 +148,6 @@ public class Services {
     	return getUniqueName(self, namePrefix);
     }
 
-    // returns the fully qualified name of the element
-    // the fully qualified name starts with the model name
-    // the separator character is '::'
-    // in case of bound operation, data feature and relation feature the last separator is '.'
-    public static String getFQName(NamedElement self) {
-		String separator = "::";
-
-		if (self instanceof BoundOperation ||
-	    	self instanceof DataFeature ||
-	    	self instanceof RelationFeature)
-    	{
-    		separator = ".";
-    	}
-    	
-		if (self instanceof Unit ||
-		    self instanceof EnumerationMember)
-    	{
-    		separator = "#";
-    	}
-
-		if (self.eContainer() != null) {
-			return getFQName((NamedElement)self.eContainer()) + separator + self.getName();
-		} else {
-			return self.getName();
-		}
-    }
 
     // returns true if the name is unique in its container in case insensitive manner
     // otherwise returns false
@@ -322,6 +178,7 @@ public class Services {
 				.count() == 1;
     }
 
+    /*
     // returns true if the relation member should be visible on diagrams, because only one side of the two way reference pair shall be visible
     // otherwise returns false
     public static boolean isVisible(TwoWayRelationMember self) {
@@ -332,9 +189,9 @@ public class Services {
     	
     	return self.isPrimary();
     }
+    */
     
-    
-    
+    /*
     // ******
     public static DDiagram getActiveDiagram() {
 		DDiagramEditor editor = (DDiagramEditor)(EclipseUIUtil.getActiveEditor());
@@ -356,7 +213,7 @@ public class Services {
 
     	return true;
     }
-    
+    */
     
     /*
     public static boolean isLayerActive(DDiagram self, String name) {
@@ -382,7 +239,6 @@ public class Services {
     public static boolean editAccessAllowed(EObject self) {
     	return isLayerActive(getActiveDiagram(), "editAccess");
     }
-	*/
 
     // returns true if the transfer object type is mapped
     // otherwise returns false
@@ -394,6 +250,45 @@ public class Services {
     	
     	return ((TransferObjectType)self).getMapping() != null;
     }
+	*/
+    
+    public static Boolean deleteReference(ClassReference self) {
+    	if (self instanceof Mapping) {
+    		Class owner = (Class)self.eContainer();
+    		Iterator<DataFeature> dataFeatureIter = owner.getAttributes().iterator();
+    		
+        	while (dataFeatureIter.hasNext()) {
+        		DataMember attr = (DataMember)dataFeatureIter.next();
+        		attr.setDataMemberType(DataMemberType.ATTRIBUTE);
+        	}
+
+    		Iterator<RelationFeature> relationFeatureIter = owner.getRelations().iterator();
+
+    		while (relationFeatureIter.hasNext()) {
+        		RelationFeature relation = relationFeatureIter.next();
+
+        		if (relation instanceof OneWayRelationMember) {
+        			((OneWayRelationMember)relation).setRelationMemberType(RelationMemberType.RELATION);
+        			((OneWayRelationMember)relation).setAggregation(true);
+        		}
+        	}
+
+    		EList<EObject> relations = getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("OneWayRelationMember"));
+        	Iterator<EObject> oneWayRelationIter = relations.iterator();
+    		
+        	while (oneWayRelationIter.hasNext()) {
+        		OneWayRelationMember relation = (OneWayRelationMember)oneWayRelationIter.next();
+        		
+        		if (relation.getTarget().getFQName().equalsIgnoreCase(owner.getFQName())) {
+        			relation.setRelationMemberType(RelationMemberType.RELATION);
+        		}
+        	}    	
+    	}
+    	
+		EcoreUtil.delete(self);
+    	    	
+    	return true;
+    }
     
     // deletes the class and all of the references that designate the class
 	public static Boolean deleteClass(Class self) {
@@ -403,8 +298,8 @@ public class Services {
     	while (iter.hasNext()) {
     		ClassReference reference = (ClassReference)iter.next();
     		
-    		if (getFQName(reference.getTarget()).equalsIgnoreCase(getFQName(self))) {
-    			EcoreUtil.delete(reference);
+    		if (reference.getTarget().getFQName().equalsIgnoreCase(self.getFQName())) {
+    			deleteReference(reference);
     		}
     	}
 
@@ -458,7 +353,7 @@ public class Services {
     	while (iter.hasNext()) {
     		ExposedService reference = (ExposedService)iter.next();
     		
-    		if (getFQName(reference.getOperation()).equalsIgnoreCase(getFQName(self))) {
+    		if (reference.getOperation().getFQName().equalsIgnoreCase(self.getFQName())) {
     			EcoreUtil.delete(reference);
     		}
     	}
@@ -477,7 +372,7 @@ public class Services {
     	while (iter.hasNext()) {
     		MeasureDefinitionTerm term = (MeasureDefinitionTerm)iter.next();
     		
-    		if (term.getUnit() != null && getFQName(term.getUnit()).equalsIgnoreCase(getFQName(self))) {
+    		if (term.getUnit() != null && term.getUnit().getFQName().equalsIgnoreCase(self.getFQName())) {
     			EcoreUtil.delete(term);
     		}
     	}
@@ -511,7 +406,7 @@ public class Services {
     	while (iter.hasNext()) {
     		PrimitiveTypedElement reference = (PrimitiveTypedElement)iter.next();
     		
-    		if (getFQName(reference.getDataType()).equalsIgnoreCase(getFQName(self))) {
+    		if (reference.getDataType().getFQName().equalsIgnoreCase(self.getFQName())) {
     			return true;
     		}
     	}
@@ -528,7 +423,7 @@ public class Services {
     	while (iter.hasNext()) {
     		MeasuredType reference = (MeasuredType)iter.next();
     		
-    		if (getFQName(reference.getStoreUnit()).equalsIgnoreCase(getFQName(self))) {
+    		if (reference.getStoreUnit().getFQName().equalsIgnoreCase(self.getFQName())) {
     			return true;
     		}
     	}
@@ -551,59 +446,13 @@ public class Services {
 	}
 
 	public static String getTooltip(PrimitiveTypedElement self) {
-    	return getFQName(self) + " : " + getLabel(self.getDataType());
+    	return self.getFQName() + " : " + self.getDataType().getDisplayLabel();
     }
     
     public static String getTooltip(DataMember self) {
-    	return getFQName(self) + " : " + getLabel(self.getDataType())
-    			+ ((self.getGetterExpression() != null && self.getGetterExpression().getExpression() != null) ? "\ngetter:" + self.getGetterExpression().getExpression() : "")
-    			+ ((self.getSetterExpression() != null && self.getSetterExpression().getExpression() != null) ? "\nsetter:" + self.getSetterExpression().getExpression() : "");
+    	return self.getFQName() + " : " + self.getDataType().getDisplayLabel()
+    			+ ((self.getGetterExpression() != null) ? self.getGetterExpression() : "");
     }
-
-
-    /*
-    public static EList<DataFeature> getAllAttributes(TransferObjectType self) {
-    	UniqueEList<DataFeature> tmp = new UniqueEList<>();
-    	
-    	tmp.addAll(self.getAttributes());
-    	tmp.addAll(getMixinAttributes(self));
-    	
-    	return tmp;
-    }
-    
-    public static EList<DataFeature> getMixinAttributes(TransferObjectType self) {
-    	UniqueEList<DataFeature> tmp = new UniqueEList<>();
-
-    	for (Class cls : self.getSuperClasses()) {
-     		if (cls instanceof TransferObjectType) {
-     			tmp.addAll(getAllAttributes((TransferObjectType)cls));
-     		}
-    	}
-    	
-    	return tmp;
-    }
-    
-    public static EList<RelationFeature> getAllRelations(TransferObjectType self) {
-    	UniqueEList<RelationFeature> tmp = new UniqueEList<>();
-    	
-    	tmp.addAll(self.getRelations());
-    	tmp.addAll(getMixinRelations(self));
-
-    	return tmp;
-    }
-
-    public static EList<RelationFeature> getMixinRelations(TransferObjectType self) {
-    	UniqueEList<RelationFeature> tmp = new UniqueEList<>();
-    	
-    	for (Class cls : self.getSuperClasses()) {
-     		if (cls instanceof TransferObjectType) {
-     			tmp.addAll(getAllRelations((TransferObjectType)cls));
-     		}
-    	}
-
-    	return tmp;
-    }
-    */
 
     public static EList<Class> getSuperClasses(Class self) {
     	UniqueEList<Class> result = new UniqueEList<>();
@@ -720,7 +569,7 @@ public class Services {
     	return getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("Class")).stream()
 					.map(e -> (Class)e)
 					.filter(e -> getSuperClasses(e).stream()
-								.anyMatch(f -> getFQName(f).equalsIgnoreCase(getFQName(self))))
+								.anyMatch(f -> f.getFQName().equalsIgnoreCase(self.getFQName())))
 					.collect(Collectors.toCollection(UniqueEList::new));
     }
     

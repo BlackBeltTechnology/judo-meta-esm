@@ -9,6 +9,7 @@ import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
 import org.eclipse.emf.common.notify.Notifier;
+import org.eclipse.emf.common.util.BasicEList;
 import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.common.util.UniqueEList;
 import org.eclipse.emf.ecore.EObject;
@@ -37,6 +38,11 @@ public class EsmUtils {
 	private EsmModelResourceSupport esmModelResourceSupport;
 
 	public static final String NAMESPACE_SEPARATOR = "::";
+
+	public EsmUtils() {
+		// Dummy constructor for eclipse. It has to be defined in plugin.xml to be able to access the class itself,
+		// but the working instance is created by the esm-plugin-validator.evl
+	}
 
 	public EsmUtils(final ResourceSet resourceSet) {
 		this(resourceSet, false);
@@ -174,7 +180,7 @@ public class EsmUtils {
     }
     
     /**
-     * Get set of all inherited named element names of a given type.
+     * Get set of all inherited named element (except operations) names of a given type.
      *
      * @param type entity type
      * @return set of the names of inherited named elements
@@ -193,6 +199,87 @@ public class EsmUtils {
                 .flatMap(s -> s.stream())
         		.collect(Collectors.toSet());
     	}
+    }
+    
+    /**
+     * Get unique list of all inherited operation names of a given transfer object type.
+     *
+     * @param transferObjectType transfer object type
+     * @return unique list of the names of inherited operations
+     */
+    public static EList<String> getInheritedOperationNames(final TransferObjectType transferObjectType) {
+        EList<String> operationNames = new UniqueEList<>();
+        Set<String> operationNamesSet = getAllSuperTypes(transferObjectType).stream()
+                .filter(to -> to instanceof TransferObjectType)
+                .map(to -> (TransferObjectType)to)
+                .filter(to -> to.getMapping() != null)
+                .flatMap(mto -> mto.getOperations().stream())
+                .map(o -> o.getName())
+                .collect(Collectors.toSet());
+        operationNames.addAll(operationNamesSet);
+        return operationNames;
+    }
+
+    /**
+     * Get unique list of all operation names (inherited and not inherited) of a given mapped transfer object type.
+     *
+     * @param transferObjectType transfer object type
+     * @return unique list of the names of all operations
+     */
+    public static EList<String> getAllOperationNames(final TransferObjectType transferObjectType) {
+        EList<String> operationNames = new UniqueEList<>();
+
+        Set<String> operationNamesSet = transferObjectType.getOperations().stream()
+                .map(o -> o.getName())
+                .collect(Collectors.toSet());
+
+        operationNamesSet.addAll(getInheritedOperationNames(transferObjectType));
+        operationNames.addAll(operationNamesSet);
+        return operationNames;
+    }
+    
+    /**
+     * Get list of all implementations of a given inherited operation.
+     *
+     * @param transferObjectType transfer object type
+     * @param name
+     * @return list of the implementations of a given inherited operation
+     */
+    public static EList<String> getInheritedOperationImplementationsByName(final TransferObjectType transferObjectType, final String name) {
+        EList<String> implementations = new BasicEList<>();
+        
+        transferObjectType.getGeneralizations().stream().map(g -> g.getTarget())
+        .filter(to -> to instanceof TransferObjectType)
+        .map(to -> (TransferObjectType)to)
+        .filter(to -> to.getMapping() != null)
+        .forEach(s -> {
+                    final Optional<hu.blackbelt.judo.meta.esm.operation.BoundOperation> boundOperation = s.getOperations().stream()
+                            .filter(o -> o.getName().equalsIgnoreCase(name) && o.getBody() != null && o.getBody().trim().length() > 0).findAny();
+                    if (boundOperation.isPresent()) {
+                        implementations.add(boundOperation.get().getBody());
+                    } else {
+                        implementations.addAll(getInheritedOperationImplementationsByName(s, name));
+                    }
+                });
+        return implementations;
+    }
+
+    /**
+     * Get the implementation of a given inherited operation.
+     *
+     * @param transferObjectType transfer object type
+     * @param name
+     * @return OperationBody implementation of a given inherited operation
+     */
+    public static String getInheritedOperationImplementationByName(final TransferObjectType transferObjectType, final String name) {
+        EList<String> implementations = getInheritedOperationImplementationsByName(transferObjectType, name);
+        if (implementations.size() > 1) {
+            throw new IllegalStateException("Multiple implementation found and not overriden by transfer object type");
+        } else if (implementations.isEmpty()) {
+            return null;
+        } else {
+            return implementations.get(0);
+        }
     }
 
 	/**

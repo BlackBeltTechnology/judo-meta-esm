@@ -1,5 +1,6 @@
 context ESM!DataMember {
 
+    //check if the data member name is unique (no inherited elements have the same name)
     constraint InheritedNamesAndOwnDataMemberNameAreUnique {
         guard: self.satisfies("NamedElementHasContainer")
                 and not self.eContainer.generalizations.isEmpty()
@@ -7,29 +8,118 @@ context ESM!DataMember {
                     .collect(c | c.eContents()).flatten()
                     .select(c | c.isKindOf(ESM!NamedElement))
                     .exists(ne | ne.name.toLowerCase() == self.name.toLowerCase())
-        message: "Data member: " + self.name + " has the same name as inherited content(s) of type: " + self.eContainer.name
+        message: "Data member: " + self.name + " (in: " + self.eContainer.name + ") has the same name as inherited content(s) of type: " + self.eContainer.name
+    }
+}
+
+context ESM!DataMember {
+
+    guard: self.dataMemberType = ESM!DataMemberType#PROPERTY and self.satisfies("NamedElementHasContainer")
+    
+    //default expression can be set or not set
+    
+    //if type is property, getter must be set
+    constraint GetterIsNotEmptyIfDataMemberTypeIsProperty {
+        check: self.getterExpression.isDefined() and self.getterExpression.trim().length() > 0
+        message: "Getter of data member: " + self.name + " (in: " + self.eContainer.name + ") cannot be empty, if type is property."
+    }
+
+    critique NotIdentifierIfTypeIsProperty {
+        check: not self.identifier
+        message: "Data member: " + self.name + " (in: " + self.eContainer.name + ") cannot be identifier if type is property."
     }
     
-    constraint GetterIsNotEmptyIfDataMemberIsProperty {
-        guard: self.property
-        check: self.getterExpression.expression.trim().length() > 0
-        message: "Getter of data member: " + self.name + " in " + self.eContainer.name + " cannot be empty, because property is true."
+    //binding is self if owner is entity type
+    critique BindingIsSelfIfTypeIsPropertyAndOwnerIsEntityType {
+        guard: self.eContainer.isKindOf(ESM!EntityType)
+        check: self.binding.isDefined() and self.binding == self
+        message: "Data member: " + self.name + " (in entity type: " + self.eContainer.name + ") must bind itself, if type is property."
     }
     
-    constraint DataMemberIsNotPropertyIfContainerDoesNotHaveMapping {
-        guard: self.satisfies("NamedElementHasContainer")
-                and self.eContainer.isKindOf(ESM!TransferObjectType)
-                and not self.eContainer.isKindOf(ESM!EntityType)
-                and not self.eContainer.mapping.isDefined()
-        check: not self.property
-        message: "Property of data member: " + self.name +  " cannot be true, because the container: " + self.eContainer.name + " does not have mapping." 
+    //binding cannot be set if owner is transfer object type and type is property
+    critique CannotHaveBindingIfTypeIsPropertyAndOwnerIsTransferObjectType {
+        guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
+        check: not self.binding.isDefined()
+        message: "Data member: " + self.name + " (in transfer object type: " + self.eContainer.name + ") cannot have binding, if type is property."
     }
     
-    constraint SetterIsNotEmptyIfDefaultIsNotEmptyInDataMember {
-        guard: self.property and self.satisfies("GetterIsNotEmptyIfDataMemberIsProperty")
-                and self.satisfies("NamedElementHasContainer")
-                and self.eContainer.isKindOf(ESM!TransferObjectType)
-        check: (self.defaultExpression.expression.isDefined() and self.defaultExpression.expression.trim().length() > 0) implies (self.setterExpression.expression.isDefined() and self.setterExpression.expression.trim().length() > 0)
-        message: "Setter of data member: " + self.name + " cannot be empty, because the getter is not empty."
+    //if type is property container must be entity type or must have mapping
+    constraint ContainerHasMappingIfTypeIsProperty {
+        check: self.eContainer.mapping.isDefined()
+        message: "Data member: " + self.name +  " cannot be property, because the container: " + self.eContainer.name + " does not have mapping." 
+    }
+}
+
+context ESM!DataMember {
+
+    guard: self.dataMemberType = ESM!DataMemberType#BOUND and self.satisfies("NamedElementHasContainer")
+    
+    //owner cannot be entity type
+    constraint ContainerIsNotEntityTypeIfTypeIsBound {
+        check: not self.eContainer.isKindOf(ESM!EntityType)
+        message: "Type of data member: " + self.name + " (in: " + self.eContainer.name + ") cannot be bound if the container is entity type."
+    }
+    
+    //default and getter expression can be set or not set
+    
+    constraint NotIdentifierIfTypeIsBound {
+        check: not self.identifier
+        message: "Data member: " + self.name + " (in: " + self.eContainer.name + ") cannot be identifier if type is bound."
+    }
+    
+    //if data member is bound, the binding must be set
+    constraint BindingIsDefinedIfTypeIsBound {
+        check: self.binding.isDefined()
+        message: "Data member: " + self.name + " (in: " + self.eContainer.name + ") must have binding, if data member type is bound."
+    }
+    
+    //if binding is defined, the container of data member must have mapping, because binding must match the attributes of the target of mapping
+    constraint ContainerHasMappingIfTypeIsBound {
+        check: self.satisfies("BindingIsDefinedIfTypeIsBound") and self.eContainer.mapping.isDefined()
+        message: "Container of data member: " + self.name + " (in: " + self.eContainer.name + ") must have mapping, if binding is defined."
+    }
+    
+    //binding must be one of the attributes of the target of mapping of its container
+    constraint BindingIsValid {
+        guard: self.satisfies("ContainerHasMappingIfTypeIsBound")
+        check: esmUtils.getAllSuperTypes(self.eContainer.mapping.target).including(self.eContainer.mapping.target)
+                .collect(t | t.attributes).flatten().includes(self.binding)
+        message: "Binding of data member: " + self.name + " (in: " + self.eContainer.name + ") must match the container's mapping."
+    }
+    
+    //data type of binding must match data type of data member
+    constraint BindingDataTypeIsValid {
+        guard: self.satisfies("BindingIsValid")
+        check: self.binding.dataType == self.dataType
+        message: "Data type of data member: " + self.name + " (in: " + self.eContainer.name + ") must match the data type of its binding: " + self.binding.name
+    }
+}
+
+context ESM!DataMember {
+
+    guard: self.dataMemberType = ESM!DataMemberType#ATTRIBUTE and self.satisfies("NamedElementHasContainer")
+    
+    //default expression can be set or not set
+    
+    //getter expression can be set or not set
+
+    critique ContainerIsEntityTypeIfAttributeIsIdentifier {
+        guard: self.identifier
+        check: self.eContainer.isKindOf(ESM!EntityType)
+        message: "Container should be entity type if data member: " + self.name + " is identifier."
+    }
+    
+    //binding is self if owner is entity type
+    critique BindingIsSelfIfTypeIsAttributeAndOwnerIsEntityType {
+        guard: self.eContainer.isKindOf(ESM!EntityType)
+        check: self.binding.isDefined() and self.binding == self
+        message: "Binding of data member: " + self.name + " (in: " + self.eContainer.name + ") must be itself, if type is attribute."
+    }
+    
+    //binding cannot be set if owner is transfer object type and type is attribute
+    critique CannotHaveBindingIfTypeIsAttributeAndOwnerIsTransferObjectType {
+        guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
+        check: not self.binding.isDefined()
+        message: "Data member: " + self.name + " (in transfer object type: " + self.eContainer.name + ") cannot have binding, if type is attribute."
     }
 }

@@ -1,7 +1,19 @@
 context ESM!StaticNavigation {
+
     // static navigation type names should be unique
     critique StaticNavigationNamesAreUnique {
         check: not ESM!StaticNavigation.all.excluding(self).exists(t | t.name.toLowerCase() == self.name.toLowerCase())
         message: "Static navigation name is not unique: " + self.name
+    }
+    
+    constraint StaticNavigationGetterCannotBeEmpty {
+        check: self.getterExpression.isDefined() and self.getterExpression.trim().length() > 0
+        message: "Getter expression of static navigation: " + self.name + " cannot be empty."
+    }
+    
+    constraint StaticNavigationTargetIsMappedTransferObejctType {
+        guard: not self.isKindOf(ESM!ExposedGraph)
+        check: self.target.mapping.isDefined()
+        message: "Target of static navigation: " + self.name + " must be mapped transfer object type."
     }
 }
