@@ -331,8 +331,8 @@ public class EsmValidationStructureTest {
 		log.info("Testing constraint: InheritingNamedElementsOfTheSameNameIsNotAllowed");
 
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
-		DataMember property1 = newDataMemberBuilder().withName("member").withDataType(str).withDefaultExpression("")
-				.withGetterExpression("").build();
+		DataMember property1 = newDataMemberBuilder().withName("member").withDataType(str)
+				.build();
 		property1.setBinding(property1);
 		EntityType parent1 = newEntityTypeBuilder().withName("parent1").withAttributes(property1).build();
 		parent1.setMapping(newMappingBuilder().withTarget(parent1).build());
@@ -362,8 +362,8 @@ public class EsmValidationStructureTest {
 		log.info("Testing constraint: InheritingNamedElementsOfTheSameNameIsNotAllowed");
 
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
-		DataMember property1 = newDataMemberBuilder().withName("member").withDataType(str).withDefaultExpression("")
-				.withGetterExpression("").build();
+		DataMember property1 = newDataMemberBuilder().withName("member").withDataType(str)
+				.build();
 		TransferObjectType parent1 = newTransferObjectTypeBuilder().withName("parent1").withAttributes(property1)
 				.build();
 
@@ -372,9 +372,9 @@ public class EsmValidationStructureTest {
 		entityType1.setMapping(newMappingBuilder().withTarget(entityType1).build());
 		target.setMapping(newMappingBuilder().withTarget(entityType1).build());
 
-		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("member").withDefaultExpression("")
-				.withCreateable(false).withDeleteable(false).withUpdateable(false).withGetterExpression("")
-				.withRangeExpression("").withTarget(target).build();
+		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("member")
+				.withCreateable(false).withDeleteable(false).withUpdateable(false)
+				.withTarget(target).build();
 
 		TransferObjectType parent2 = newTransferObjectTypeBuilder().withName("parent2").withRelations(relation).build();
 		EntityType entityType2 = newEntityTypeBuilder().withName("entityType2").build();
@@ -403,24 +403,24 @@ public class EsmValidationStructureTest {
 
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
-		DataMember member1 = newDataMemberBuilder().withName("member1").withDataType(str).withDefaultExpression("")
-				.withGetterExpression("").build();
+		DataMember member1 = newDataMemberBuilder().withName("member1").withDataType(str)
+				.build();
 		member1.setBinding(member1);
 		EntityType grandParent = newEntityTypeBuilder().withName("grandParent").withAttributes(member1).build();
 		grandParent.setMapping(newMappingBuilder().withTarget(grandParent).build());
 
-		DataMember member2 = newDataMemberBuilder().withName("member2").withDataType(str).withDefaultExpression("")
-				.withGetterExpression("").build();
+		DataMember member2 = newDataMemberBuilder().withName("member2").withDataType(str)
+				.build();
 		member2.setBinding(member2);
 		EntityType parent = newEntityTypeBuilder().withName("parent").withAttributes(member2).build();
 		parent.setMapping(newMappingBuilder().withTarget(parent).build());
 
-		DataMember member3 = newDataMemberBuilder().withName("member1").withDataType(str).withDefaultExpression("")
-				.withGetterExpression("").build();
+		DataMember member3 = newDataMemberBuilder().withName("member1").withDataType(str)
+				.build();
 		member3.setBinding(member3);
 
-		DataMember member4 = newDataMemberBuilder().withName("member2").withDataType(str).withDefaultExpression("")
-				.withGetterExpression("").build();
+		DataMember member4 = newDataMemberBuilder().withName("member2").withDataType(str)
+				.build();
 		member4.setBinding(member4);
 
 		EntityType child = newEntityTypeBuilder().withName("child").withAttributes(ImmutableList.of(member3, member4))
@@ -449,10 +449,10 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember member1 = newDataMemberBuilder().withName("member1").withDataType(str)
-				.withDataMemberType(DataMemberType.PROPERTY).withDefaultExpression("").withGetterExpression("").build();
+				.withDataMemberType(DataMemberType.PROPERTY).build();
 		member1.setBinding(member1);
 		DataMember member2 = newDataMemberBuilder().withName("member2").withDataType(str)
-				.withDataMemberType(DataMemberType.PROPERTY).withDefaultExpression("").build();
+				.withDataMemberType(DataMemberType.PROPERTY).build();
 		member2.setBinding(member2);
 
 		EntityType entityType = newEntityTypeBuilder().withName("entityType")
@@ -475,7 +475,7 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember member1 = newDataMemberBuilder().withName("member1").withDataType(str)
-				.withDataMemberType(DataMemberType.PROPERTY).withIdentifier(true).withDefaultExpression("")
+				.withDataMemberType(DataMemberType.PROPERTY).withIdentifier(true)
 				.withGetterExpression("exp").build();
 		member1.setBinding(member1);
 
@@ -497,10 +497,10 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember member1 = newDataMemberBuilder().withName("member1").withDataType(str)
-				.withDataMemberType(DataMemberType.PROPERTY).withDefaultExpression("").withGetterExpression("exp")
+				.withDataMemberType(DataMemberType.PROPERTY).withGetterExpression("exp")
 				.build();
 		DataMember member2 = newDataMemberBuilder().withName("member2").withDataType(str)
-				.withDataMemberType(DataMemberType.PROPERTY).withDefaultExpression("").withGetterExpression("exp")
+				.withDataMemberType(DataMemberType.PROPERTY).withGetterExpression("exp")
 				.build();
 		member1.setBinding(member2);
 		member2.setBinding(member1);
@@ -524,10 +524,10 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember member1 = newDataMemberBuilder().withName("member1").withDataType(str)
-				.withDataMemberType(DataMemberType.PROPERTY).withDefaultExpression("").withGetterExpression("exp")
+				.withDataMemberType(DataMemberType.PROPERTY).withGetterExpression("exp")
 				.build();
 		DataMember member2 = newDataMemberBuilder().withName("member2").withDataType(str)
-				.withDataMemberType(DataMemberType.PROPERTY).withDefaultExpression("").withGetterExpression("exp")
+				.withDataMemberType(DataMemberType.PROPERTY).withGetterExpression("exp")
 				.build();
 		member1.setBinding(member2);
 
@@ -550,7 +550,7 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember member = newDataMemberBuilder().withName("member").withDataType(str)
-				.withDataMemberType(DataMemberType.PROPERTY).withDefaultExpression("").withGetterExpression("getter")
+				.withDataMemberType(DataMemberType.PROPERTY).withGetterExpression("getter")
 				.build();
 
 		TransferObjectType transferObjectType = newTransferObjectTypeBuilder().withName("transferObjectType")
@@ -572,10 +572,10 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember bound = newDataMemberBuilder().withName("bound").withDataType(str)
-				.withDataMemberType(DataMemberType.BOUND).withDefaultExpression("").withGetterExpression("").build();
+				.withDataMemberType(DataMemberType.BOUND).build();
 
 		DataMember attribute = newDataMemberBuilder().withName("attribute").withDataType(str)
-				.withDataMemberType(DataMemberType.ATTRIBUTE).withDefaultExpression("").withGetterExpression("")
+				.withDataMemberType(DataMemberType.ATTRIBUTE)
 				.build();
 		attribute.setBinding(attribute);
 
@@ -604,7 +604,7 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember member1 = newDataMemberBuilder().withName("member1").withDataType(str)
-				.withDataMemberType(DataMemberType.BOUND).withIdentifier(true).withDefaultExpression("")
+				.withDataMemberType(DataMemberType.BOUND).withIdentifier(true)
 				.withGetterExpression("exp").build();
 		member1.setBinding(member1);
 
@@ -628,7 +628,7 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember bound = newDataMemberBuilder().withName("bound").withDataType(str)
-				.withDataMemberType(DataMemberType.BOUND).withDefaultExpression("").withGetterExpression("").build();
+				.withDataMemberType(DataMemberType.BOUND).build();
 
 		TransferObjectType transferObjectType = newTransferObjectTypeBuilder().withName("transferObjectType")
 				.withAttributes(bound).build();
@@ -650,11 +650,11 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember attribute1 = newDataMemberBuilder().withName("attribute1").withDataType(str)
-				.withDataMemberType(DataMemberType.ATTRIBUTE).withDefaultExpression("").withGetterExpression("")
+				.withDataMemberType(DataMemberType.ATTRIBUTE)
 				.build();
 
 		DataMember attribute2 = newDataMemberBuilder().withName("attribute2").withDataType(str)
-				.withDataMemberType(DataMemberType.ATTRIBUTE).withDefaultExpression("").withGetterExpression("")
+				.withDataMemberType(DataMemberType.ATTRIBUTE)
 				.build();
 		attribute2.setBinding(attribute2);
 
@@ -682,8 +682,8 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember attribute = newDataMemberBuilder().withName("attribute").withDataType(str)
-				.withDataMemberType(DataMemberType.ATTRIBUTE).withIdentifier(true).withDefaultExpression("")
-				.withGetterExpression("").build();
+				.withDataMemberType(DataMemberType.ATTRIBUTE).withIdentifier(true)
+				.build();
 
 		TransferObjectType type = newTransferObjectTypeBuilder().withName("type").withAttributes(attribute).build();
 
@@ -701,7 +701,7 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember attribute = newDataMemberBuilder().withName("attribute").withDataType(str)
-				.withDataMemberType(DataMemberType.ATTRIBUTE).withDefaultExpression("").withGetterExpression("")
+				.withDataMemberType(DataMemberType.ATTRIBUTE)
 				.build();
 		attribute.setBinding(attribute);
 
@@ -722,7 +722,7 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember bound = newDataMemberBuilder().withName("bound").withDataType(str)
-				.withDataMemberType(DataMemberType.BOUND).withDefaultExpression("").withGetterExpression("").build();
+				.withDataMemberType(DataMemberType.BOUND).build();
 
 		bound.setBinding(bound);
 
@@ -744,10 +744,10 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember bound = newDataMemberBuilder().withName("bound").withDataType(str)
-				.withDataMemberType(DataMemberType.BOUND).withDefaultExpression("").withGetterExpression("").build();
+				.withDataMemberType(DataMemberType.BOUND).build();
 
 		DataMember attribute = newDataMemberBuilder().withName("attribute").withDataType(str)
-				.withDataMemberType(DataMemberType.ATTRIBUTE).withDefaultExpression("").withGetterExpression("")
+				.withDataMemberType(DataMemberType.ATTRIBUTE)
 				.build();
 		attribute.setBinding(attribute);
 
@@ -780,10 +780,10 @@ public class EsmValidationStructureTest {
 		StringType str2 = newStringTypeBuilder().withName("str2").withMaxLength(128).build();
 
 		DataMember bound = newDataMemberBuilder().withName("bound").withDataType(str1)
-				.withDataMemberType(DataMemberType.BOUND).withDefaultExpression("").withGetterExpression("").build();
+				.withDataMemberType(DataMemberType.BOUND).build();
 
 		DataMember attribute = newDataMemberBuilder().withName("attribute").withDataType(str2)
-				.withDataMemberType(DataMemberType.ATTRIBUTE).withDefaultExpression("").withGetterExpression("")
+				.withDataMemberType(DataMemberType.ATTRIBUTE)
 				.build();
 		attribute.setBinding(attribute);
 
@@ -831,7 +831,7 @@ public class EsmValidationStructureTest {
 		log.info("Testing constraint: StaticDataGetterCannotBeEmpty");
 
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
-		StaticData staticData1 = newStaticDataBuilder().withName("data").withDataType(str).withGetterExpression("")
+		StaticData staticData1 = newStaticDataBuilder().withName("data").withDataType(str)
 				.build();
 
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(str, staticData1)).build();
@@ -859,8 +859,8 @@ public class EsmValidationStructureTest {
 		EntityType target = newEntityTypeBuilder().withName("target").build();
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 
-		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation").withDefaultExpression("")
-				.withGetterExpression("").withRangeExpression("").withLower(-2).withUpper(1).withContainment(true)
+		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
+				.withLower(-2).withUpper(1).withContainment(true)
 				.withAggregation(true).withTarget(target).build();
 
 		relation.setBinding(relation);
@@ -896,8 +896,8 @@ public class EsmValidationStructureTest {
 		EntityType target = newEntityTypeBuilder().withName("target").build();
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 
-		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation").withDefaultExpression("")
-				.withGetterExpression("").withRangeExpression("").withLower(2).withUpper(1).withTarget(target).build();
+		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
+				.withLower(2).withUpper(1).withTarget(target).build();
 
 		relation.setBinding(relation);
 
@@ -930,8 +930,8 @@ public class EsmValidationStructureTest {
 		EntityType target = newEntityTypeBuilder().withName("target").build();
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 
-		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation").withDefaultExpression("")
-				.withGetterExpression("").withRangeExpression("").withLower(0).withUpper(0).withContainment(true)
+		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
+				.withLower(0).withUpper(0).withContainment(true)
 				.withAggregation(true).withTarget(target).build();
 
 		relation.setBinding(relation);
@@ -992,7 +992,7 @@ public class EsmValidationStructureTest {
 		transferTarget.setMapping(newMappingBuilder().withTarget(mapping).build());
 
 		StaticNavigation staticNavigation = newStaticNavigationBuilder().withName("navigation")
-				.withTarget(transferTarget).withGetterExpression("").build();
+				.withTarget(transferTarget).build();
 
 		Model m = newModelBuilder().withName("M")
 				.withElements(ImmutableList.of(staticNavigation, transferTarget, mapping)).build();
@@ -1017,26 +1017,26 @@ public class EsmValidationStructureTest {
 		EntityType target4 = newEntityTypeBuilder().withName("target4").build();
 		target4.setMapping(newMappingBuilder().withTarget(target4).build());
 
-		OneWayRelationMember r1 = newOneWayRelationMemberBuilder().withName("relation1").withDefaultExpression("")
-				.withRangeExpression("").withGetterExpression("").withTarget(target1).build();
+		OneWayRelationMember r1 = newOneWayRelationMemberBuilder().withName("relation1")
+				.withTarget(target1).build();
 		r1.setBinding(r1);
 
 		EntityType grandParent = newEntityTypeBuilder().withName("grandParent").withRelations(r1).build();
 		grandParent.setMapping(newMappingBuilder().withTarget(grandParent).build());
 
-		OneWayRelationMember r2 = newOneWayRelationMemberBuilder().withName("Relation2").withDefaultExpression("")
-				.withRangeExpression("").withGetterExpression("").withTarget(target2).build();
+		OneWayRelationMember r2 = newOneWayRelationMemberBuilder().withName("Relation2")
+				.withTarget(target2).build();
 		r2.setBinding(r2);
 
 		EntityType parent = newEntityTypeBuilder().withName("parent").withRelations(r2).build();
 		parent.setMapping(newMappingBuilder().withTarget(parent).build());
 
-		OneWayRelationMember r3 = newOneWayRelationMemberBuilder().withName("relation1").withDefaultExpression("")
-				.withRangeExpression("").withGetterExpression("").withTarget(target3).build();
+		OneWayRelationMember r3 = newOneWayRelationMemberBuilder().withName("relation1")
+				.withTarget(target3).build();
 		r3.setBinding(r3);
 
-		OneWayRelationMember r4 = newOneWayRelationMemberBuilder().withName("Relation2").withDefaultExpression("")
-				.withRangeExpression("").withGetterExpression("").withTarget(target4).build();
+		OneWayRelationMember r4 = newOneWayRelationMemberBuilder().withName("Relation2")
+				.withTarget(target4).build();
 		r4.setBinding(r4);
 
 		EntityType child = newEntityTypeBuilder().withName("child").withRelations(ImmutableList.of(r3, r4)).build();
@@ -1068,8 +1068,8 @@ public class EsmValidationStructureTest {
 		TransferObjectType target = newTransferObjectTypeBuilder().withName("target").build();
 		target.setMapping(newMappingBuilder().withTarget(mapping).build());
 
-		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation").withDefaultExpression("")
-				.withGetterExpression("").withRangeExpression("").withTarget(target).build();
+		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
+				.withTarget(target).build();
 		relation.setBinding(relation);
 
 		EntityType entityType = newEntityTypeBuilder().withName("entityType").withRelations(relation).build();
@@ -1091,8 +1091,8 @@ public class EsmValidationStructureTest {
 		EntityType target = newEntityTypeBuilder().withName("target").build();
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 
-		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation").withDefaultExpression("")
-				.withGetterExpression("").withRangeExpression("").withTarget(target).withReverseCascadeDelete(true)
+		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
+				.withTarget(target).withReverseCascadeDelete(true)
 				.withUpper(2).build();
 		relation.setBinding(relation);
 
@@ -1117,8 +1117,8 @@ public class EsmValidationStructureTest {
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
 				.withRelationMemberType(RelationMemberType.RELATION).withReverseCascadeDelete(true)
-				.withDefaultExpression("").withCreateable(false).withDeleteable(false).withUpdateable(false)
-				.withGetterExpression("").withRangeExpression("").withTarget(target).build();
+				.withCreateable(false).withDeleteable(false).withUpdateable(false)
+				.withTarget(target).build();
 
 		TransferObjectType transferObjectType = newTransferObjectTypeBuilder().withName("transferObjectType")
 				.withRelations(relation).build();
@@ -1142,8 +1142,8 @@ public class EsmValidationStructureTest {
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
 				.withRelationMemberType(RelationMemberType.PROPERTY).withReverseCascadeDelete(true)
-				.withDefaultExpression("").withCreateable(false).withDeleteable(false).withUpdateable(false)
-				.withGetterExpression("get").withRangeExpression("").withTarget(target).build();
+				.withCreateable(false).withDeleteable(false).withUpdateable(false)
+				.withGetterExpression("get").withTarget(target).build();
 		relation.setBinding(relation);
 
 		EntityType entityType = newEntityTypeBuilder().withName("entityType").withRelations(relation).build();
@@ -1166,9 +1166,9 @@ public class EsmValidationStructureTest {
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
-				.withRelationMemberType(RelationMemberType.PROPERTY).withContainment(true).withDefaultExpression("")
+				.withRelationMemberType(RelationMemberType.PROPERTY).withContainment(true)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false).withGetterExpression("get")
-				.withRangeExpression("").withTarget(target).build();
+				.withTarget(target).build();
 		relation.setBinding(relation);
 
 		EntityType entityType = newEntityTypeBuilder().withName("entityType").withRelations(relation).build();
@@ -1191,8 +1191,8 @@ public class EsmValidationStructureTest {
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
-				.withRelationMemberType(RelationMemberType.PROPERTY).withDefaultExpression("").withGetterExpression("")
-				.withCreateable(false).withDeleteable(false).withUpdateable(false).withRangeExpression("")
+				.withRelationMemberType(RelationMemberType.PROPERTY)
+				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
 		relation.setBinding(relation);
 
@@ -1216,9 +1216,9 @@ public class EsmValidationStructureTest {
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
-				.withRelationMemberType(RelationMemberType.PROPERTY).withDefaultExpression("")
+				.withRelationMemberType(RelationMemberType.PROPERTY)
 				.withGetterExpression("exp").withCreateable(false).withDeleteable(false).withUpdateable(false)
-				.withRangeExpression("").withTarget(target).build();
+				.withTarget(target).build();
 
 		EntityType entityType = newEntityTypeBuilder().withName("entityType").withRelations(relation).build();
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
@@ -1240,8 +1240,8 @@ public class EsmValidationStructureTest {
 		target.setMapping(newMappingBuilder().withTarget(entityType1).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
-				.withRelationMemberType(RelationMemberType.PROPERTY).withDefaultExpression("")
-				.withGetterExpression("exp").withRangeExpression("").withTarget(target).withCreateable(false)
+				.withRelationMemberType(RelationMemberType.PROPERTY)
+				.withGetterExpression("exp").withTarget(target).withCreateable(false)
 				.withDeleteable(false).withUpdateable(false).build();
 		relation.setBinding(relation);
 
@@ -1269,8 +1269,8 @@ public class EsmValidationStructureTest {
 		target.setMapping(newMappingBuilder().withTarget(entityType).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
-				.withRelationMemberType(RelationMemberType.PROPERTY).withDefaultExpression("")
-				.withGetterExpression("exp").withRangeExpression("").withTarget(target).withCreateable(false)
+				.withRelationMemberType(RelationMemberType.PROPERTY)
+				.withGetterExpression("exp").withTarget(target).withCreateable(false)
 				.withDeleteable(false).withUpdateable(false).build();
 
 		TransferObjectType transferObjectType = newTransferObjectTypeBuilder().withName("transferObjectType")
@@ -1298,8 +1298,8 @@ public class EsmValidationStructureTest {
 		target.setMapping(newMappingBuilder().withTarget(targetOfTarget).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation").withContainment(false)
-				.withRelationMemberType(RelationMemberType.RELATION).withDefaultExpression("").withGetterExpression("")
-				.withRangeExpression("").withTarget(target).withCreateable(false).withDeleteable(false)
+				.withRelationMemberType(RelationMemberType.RELATION)
+				.withTarget(target).withCreateable(false).withDeleteable(false)
 				.withUpdateable(false).build();
 
 		TransferObjectType transferObjectType = newTransferObjectTypeBuilder().withName("transferObjectType")
@@ -1322,8 +1322,8 @@ public class EsmValidationStructureTest {
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
-				.withRelationMemberType(RelationMemberType.RELATION).withDefaultExpression("").withGetterExpression("")
-				.withCreateable(false).withDeleteable(false).withUpdateable(false).withRangeExpression("")
+				.withRelationMemberType(RelationMemberType.RELATION)
+				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
 
 		EntityType entityType = newEntityTypeBuilder().withName("entityType").withRelations(relation).build();
@@ -1345,8 +1345,8 @@ public class EsmValidationStructureTest {
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 
 		OneWayRelationMember bound = newOneWayRelationMemberBuilder().withName("bound")
-				.withRelationMemberType(RelationMemberType.BOUND).withDefaultExpression("").withGetterExpression("")
-				.withCreateable(false).withDeleteable(false).withUpdateable(false).withRangeExpression("")
+				.withRelationMemberType(RelationMemberType.BOUND)
+				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
 
 		TransferObjectType transferObjectType = newTransferObjectTypeBuilder().withName("transferObjectType")
@@ -1379,16 +1379,16 @@ public class EsmValidationStructureTest {
 		EntityType target = newEntityTypeBuilder().withName("target").build();
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 		OneWayRelationMember binding = newOneWayRelationMemberBuilder().withName("binding")
-				.withRelationMemberType(RelationMemberType.RELATION).withDefaultExpression("").withGetterExpression("")
-				.withCreateable(false).withDeleteable(false).withUpdateable(false).withRangeExpression("")
+				.withRelationMemberType(RelationMemberType.RELATION)
+				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
 		binding.setBinding(binding);
 
 		entityType.getRelations().add(binding);
 
 		OneWayRelationMember bound = newOneWayRelationMemberBuilder().withName("bound")
-				.withRelationMemberType(RelationMemberType.BOUND).withDefaultExpression("").withGetterExpression("")
-				.withCreateable(false).withDeleteable(false).withUpdateable(false).withRangeExpression("")
+				.withRelationMemberType(RelationMemberType.BOUND)
+				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
 
 		bound.setBinding(binding);
@@ -1416,8 +1416,8 @@ public class EsmValidationStructureTest {
 		EntityType target = newEntityTypeBuilder().withName("target").build();
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 		OneWayRelationMember binding = newOneWayRelationMemberBuilder().withName("binding")
-				.withRelationMemberType(RelationMemberType.RELATION).withDefaultExpression("").withGetterExpression("")
-				.withCreateable(false).withDeleteable(false).withUpdateable(false).withRangeExpression("")
+				.withRelationMemberType(RelationMemberType.RELATION)
+				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
 		binding.setBinding(binding);
 
@@ -1426,8 +1426,8 @@ public class EsmValidationStructureTest {
 		wrongTarget.getRelations().add(binding);
 
 		OneWayRelationMember bound = newOneWayRelationMemberBuilder().withName("bound")
-				.withRelationMemberType(RelationMemberType.BOUND).withDefaultExpression("").withGetterExpression("")
-				.withCreateable(false).withDeleteable(false).withUpdateable(false).withRangeExpression("")
+				.withRelationMemberType(RelationMemberType.BOUND)
+				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
 
 		transferObject.getRelations().add(bound);
@@ -1454,8 +1454,8 @@ public class EsmValidationStructureTest {
 		EntityType target = newEntityTypeBuilder().withName("target").build();
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 		OneWayRelationMember binding = newOneWayRelationMemberBuilder().withName("binding")
-				.withRelationMemberType(RelationMemberType.RELATION).withDefaultExpression("").withGetterExpression("")
-				.withCreateable(false).withDeleteable(false).withUpdateable(false).withRangeExpression("")
+				.withRelationMemberType(RelationMemberType.RELATION)
+				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
 		binding.setBinding(binding);
 
@@ -1465,8 +1465,8 @@ public class EsmValidationStructureTest {
 		wrongTarget.setMapping(newMappingBuilder().withTarget(wrongTarget).build());
 
 		OneWayRelationMember bound = newOneWayRelationMemberBuilder().withName("bound")
-				.withRelationMemberType(RelationMemberType.BOUND).withDefaultExpression("").withGetterExpression("")
-				.withCreateable(false).withDeleteable(false).withUpdateable(false).withRangeExpression("")
+				.withRelationMemberType(RelationMemberType.BOUND)
+				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(wrongTarget).build();
 
 		transferObject.getRelations().add(bound);
@@ -1496,13 +1496,13 @@ public class EsmValidationStructureTest {
 		target.setMapping(newMappingBuilder().withTarget(targetMapping).build());
 
 		OneWayRelationMember bound = newOneWayRelationMemberBuilder().withName("bound")
-				.withRelationMemberType(RelationMemberType.RELATION).withDefaultExpression("").withGetterExpression("")
-				.withCreateable(false).withDeleteable(false).withUpdateable(false).withRangeExpression("")
+				.withRelationMemberType(RelationMemberType.RELATION)
+				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(targetMapping).build();
 
 		OneWayRelationMember binding = newOneWayRelationMemberBuilder().withName("binding")
-				.withRelationMemberType(RelationMemberType.BOUND).withDefaultExpression("").withGetterExpression("")
-				.withCreateable(false).withDeleteable(false).withUpdateable(false).withRangeExpression("").withUpper(6)
+				.withRelationMemberType(RelationMemberType.BOUND)
+				.withCreateable(false).withDeleteable(false).withUpdateable(false).withUpper(6)
 				.withLower(2).withTarget(targetMapping).build();
 
 		transferObject.getRelations().add(binding);
@@ -1529,16 +1529,16 @@ public class EsmValidationStructureTest {
 		EntityType target = newEntityTypeBuilder().withName("target").build();
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 		OneWayRelationMember binding = newOneWayRelationMemberBuilder().withName("binding")
-				.withRelationMemberType(RelationMemberType.RELATION).withDefaultExpression("").withGetterExpression("")
-				.withCreateable(false).withDeleteable(false).withUpdateable(false).withRangeExpression("")
+				.withRelationMemberType(RelationMemberType.RELATION)
+				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
 		binding.setBinding(binding);
 
 		entityType.getRelations().add(binding);
 
 		OneWayRelationMember bound = newOneWayRelationMemberBuilder().withName("bound")
-				.withRelationMemberType(RelationMemberType.BOUND).withDefaultExpression("").withGetterExpression("")
-				.withCreateable(false).withDeleteable(false).withUpdateable(false).withRangeExpression("")
+				.withRelationMemberType(RelationMemberType.BOUND)
+				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
 
 		entityType.getRelations().add(bound);
@@ -1562,7 +1562,7 @@ public class EsmValidationStructureTest {
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
 				.withRelationMemberType(RelationMemberType.RELATION).withReverseCascadeDelete(true)
 				.withContainment(true).withCreateable(false).withDeleteable(false).withUpdateable(false)
-				.withDefaultExpression("").withGetterExpression("get").withRangeExpression("").withTarget(target)
+				.withGetterExpression("get").withTarget(target)
 				.build();
 		relation.setBinding(relation);
 
@@ -1591,7 +1591,7 @@ public class EsmValidationStructureTest {
 		thatType.setMapping(newMappingBuilder().withTarget(thatType).build());
 
 		TwoWayRelationMember thisRelation = newTwoWayRelationMemberBuilder().withName("thisRelation")
-				.withDefaultExpression("").withRangeExpression("").withTarget(thatType).build();
+				.withTarget(thatType).build();
 
 		thisType.getRelations().add(thisRelation);
 
@@ -1617,13 +1617,13 @@ public class EsmValidationStructureTest {
 		thatType.setMapping(newMappingBuilder().withTarget(thatType).build());
 
 		TwoWayRelationMember thisRelation = newTwoWayRelationMemberBuilder().withName("thisRelation")
-				.withDefaultExpression("").withRangeExpression("").withTarget(thatType).build();
+				.withTarget(thatType).build();
 
 		TwoWayRelationMember thatRelation = newTwoWayRelationMemberBuilder().withName("thatRelation")
-				.withDefaultExpression("").withRangeExpression("").withTarget(thisType).build();
+				.withTarget(thisType).build();
 
 		TwoWayRelationMember otherRelation = newTwoWayRelationMemberBuilder().withName("otherRelation")
-				.withDefaultExpression("").withRangeExpression("").withTarget(thatType).build();
+				.withTarget(thatType).build();
 
 		thisType.getRelations().add(thisRelation);
 		thisType.getRelations().add(otherRelation);
@@ -1658,10 +1658,10 @@ public class EsmValidationStructureTest {
 		otherType.setMapping(newMappingBuilder().withTarget(otherType).build());
 
 		TwoWayRelationMember thisRelation = newTwoWayRelationMemberBuilder().withName("thisRelation")
-				.withDefaultExpression("").withRangeExpression("").withTarget(otherType).build();
+				.withTarget(otherType).build();
 
 		TwoWayRelationMember thatRelation = newTwoWayRelationMemberBuilder().withName("thatRelation")
-				.withDefaultExpression("").withRangeExpression("").withTarget(thisType).build();
+				.withTarget(thisType).build();
 
 		thisType.getRelations().add(thisRelation);
 		thatType.getRelations().add(thatRelation);
@@ -1689,11 +1689,11 @@ public class EsmValidationStructureTest {
 		thatType.setMapping(newMappingBuilder().withTarget(thatType).build());
 
 		TwoWayRelationMember thisRelation = newTwoWayRelationMemberBuilder().withName("thisRelation")
-				.withDefaultExpression("").withRangeExpression("").withTarget(thatType).withLower(2).withUpper(-1)
+				.withTarget(thatType).withLower(2).withUpper(-1)
 				.build();
 
 		TwoWayRelationMember thatRelation = newTwoWayRelationMemberBuilder().withName("thatRelation")
-				.withDefaultExpression("").withRangeExpression("").withTarget(thisType).withLower(2).withUpper(-1)
+				.withTarget(thisType).withLower(2).withUpper(-1)
 				.build();
 
 		thisType.getRelations().add(thisRelation);
@@ -1722,12 +1722,12 @@ public class EsmValidationStructureTest {
 		TransferObjectType thatType = newTransferObjectTypeBuilder().withName("that").build();
 
 		TwoWayRelationMember thisRelation = newTwoWayRelationMemberBuilder().withName("thisRelation")
-				.withCreateable(false).withDeleteable(false).withUpdateable(false).withDefaultExpression("")
-				.withRangeExpression("").withTarget(thatType).build();
+				.withCreateable(false).withDeleteable(false).withUpdateable(false)
+				.withTarget(thatType).build();
 
 		TwoWayRelationMember thatRelation = newTwoWayRelationMemberBuilder().withName("thatRelation")
-				.withCreateable(false).withDeleteable(false).withUpdateable(false).withDefaultExpression("")
-				.withRangeExpression("").withTarget(thisType).build();
+				.withCreateable(false).withDeleteable(false).withUpdateable(false)
+				.withTarget(thisType).build();
 
 		EntityType mapping = newEntityTypeBuilder().withName("mapping").build();
 		mapping.setMapping(newMappingBuilder().withTarget(mapping).build());
@@ -1747,6 +1747,39 @@ public class EsmValidationStructureTest {
 				"RelationFeautureOfEntityTypeTargetsEntityType|Target of relation feature: thisRelation must be entity type, because its container is entity type."),
 				Collections.emptyList());
 	}
+	
+	@Test
+	void testAggregationOnBothSidesAreNotAllowed() throws Exception {
+		log.info("Testing constraint: AggregationOnBothSidesAreNotAllowed");
+
+		EntityType thisType = newEntityTypeBuilder().withName("this").build();
+		thisType.setMapping(newMappingBuilder().withTarget(thisType).build());
+
+		EntityType thatType = newEntityTypeBuilder().withName("that").build();
+		thatType.setMapping(newMappingBuilder().withTarget(thatType).build());
+
+		TwoWayRelationMember thisRelation = newTwoWayRelationMemberBuilder().withName("thisRelation")
+				.withCreateable(false).withDeleteable(false).withUpdateable(false).withAggregation(true)
+				.withTarget(thatType).build();
+
+		TwoWayRelationMember thatRelation = newTwoWayRelationMemberBuilder().withName("thatRelation")
+				.withCreateable(false).withDeleteable(false).withUpdateable(false).withAggregation(true)
+				.withTarget(thisType).build();
+
+		thisType.getRelations().add(thisRelation);
+		thatType.getRelations().add(thatRelation);
+
+		thisRelation.setPartner(thatRelation);
+		thatRelation.setPartner(thisRelation);
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of(
+				"AggregationOnBothSidesAreNotAllowed|Partner relation of two way relation member: thisRelation(in: this) cannot be aggregation.",
+				"AggregationOnBothSidesAreNotAllowed|Partner relation of two way relation member: thatRelation(in: that) cannot be aggregation."),
+				Collections.emptyList());
+	}
 
 	// entitySequence.evl
 	@Test
@@ -1754,8 +1787,8 @@ public class EsmValidationStructureTest {
 		log.info("Testing constraint: InheritedAndOwnSequenceNameIsUniqueInEntityType");
 
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
-		DataMember property1 = newDataMemberBuilder().withName("member1").withDataType(str).withDefaultExpression("")
-				.withGetterExpression("").build();
+		DataMember property1 = newDataMemberBuilder().withName("member1").withDataType(str)
+				.build();
 		property1.setBinding(property1);
 
 		EntityType parent1 = newEntityTypeBuilder().withName("parent1").withAttributes(property1).build();
@@ -1851,8 +1884,7 @@ public class EsmValidationStructureTest {
 		log.info("Testing constraint: InheritedAndOwnConstraintNameIsUniqueInEntityType");
 
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
-		DataMember property1 = newDataMemberBuilder().withName("member").withDataType(str).withDefaultExpression("")
-				.withGetterExpression("").build();
+		DataMember property1 = newDataMemberBuilder().withName("member").withDataType(str).build();
 		property1.setBinding(property1);
 
 		EntityType parent1 = newEntityTypeBuilder().withName("parent1").withAttributes(property1).build();

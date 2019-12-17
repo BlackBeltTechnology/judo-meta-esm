@@ -35,11 +35,17 @@ context ESM!TwoWayRelationMember {
         message: "At least one reference of a bidirectional association should have lower bound with zero: " + self.name + " or " + self.partner.name
     }
     
+    constraint AggregationOnBothSidesAreNotAllowed {
+        guard: self.satisfiesAll("ValidPartnerRelations", "ValidPartnerType")
+                and self.partner.satisfiesAll("ValidPartnerRelations", "ValidPartnerType")
+                and self.aggregation
+        check: not self.partner.aggregation
+        message: "Partner relation of two way relation member: " + self.name + "(in: " + self.eContainer.name + ") cannot be aggregation."
+    }
+
 //constraints on createable, updateable, deleteable flags ??
 
 //can be reverse cascade delete - no constraints
-
-//constraints on aggregation flag ??
 
 //can have default and range expression - no constraints
 }
