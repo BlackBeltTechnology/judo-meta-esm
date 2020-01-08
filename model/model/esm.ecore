@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="esm" nsURI="http://blackbelt.hu/judo/meta/esm" nsPrefix="esm">
+  <eAnnotations source="http://blackbelt.hu/judo/meta/ExtendedMetadata/version">
+    <details key="value" value="$VERSION_PLACEHOLDER$"/>
+  </eAnnotations>
   <eClassifiers xsi:type="ecore:EClass" name="PlaceHolder"/>
   <eSubpackages name="namespace" nsURI="http://blackbelt.hu/judo/meta/esm/namespace"
       nsPrefix="namespace">
@@ -15,7 +18,11 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="elements" upperBound="-1"
           eType="#//namespace/NamespaceElement" containment="true"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="Model" eSuperTypes="#//namespace/Namespace #//namespace/NamedElement"/>
+    <eClassifiers xsi:type="ecore:EClass" name="Model" eSuperTypes="#//namespace/Namespace #//namespace/NamedElement">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="metaVersion" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
+          defaultValueLiteral="$VERSION_PLACEHOLDER$"/>
+    </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Package" eSuperTypes="#//namespace/Namespace #//namespace/NamespaceElement"/>
     <eClassifiers xsi:type="ecore:EClass" name="NamespaceElement" abstract="true"
         eSuperTypes="#//namespace/NamedElement"/>

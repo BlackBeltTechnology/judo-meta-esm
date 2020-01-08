@@ -26,7 +26,9 @@
       <genClasses image="false" ecoreClass="esm.ecore#//namespace/Namespace">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//namespace/Namespace/elements"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//namespace/Model"/>
+      <genClasses ecoreClass="esm.ecore#//namespace/Model">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//namespace/Model/metaVersion"/>
+      </genClasses>
       <genClasses ecoreClass="esm.ecore#//namespace/Package"/>
       <genClasses image="false" ecoreClass="esm.ecore#//namespace/NamespaceElement"/>
       <genClasses image="false" ecoreClass="esm.ecore#//namespace/Element"/>
