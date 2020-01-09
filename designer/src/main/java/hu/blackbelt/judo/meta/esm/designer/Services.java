@@ -6,8 +6,9 @@ import java.util.stream.*;
 import org.eclipse.emf.ecore.*;
 import org.eclipse.emf.ecore.util.*;
 import org.eclipse.emf.common.util.*;
-
+import org.eclipse.sirius.common.ui.tools.api.util.EclipseUIUtil;
 import org.eclipse.sirius.diagram.*;
+import org.eclipse.sirius.diagram.ui.tools.api.editor.DDiagramEditor;
 
 import hu.blackbelt.judo.meta.esm.type.*;
 import hu.blackbelt.judo.meta.esm.structure.*;
@@ -178,6 +179,19 @@ public class Services {
 				.count() == 1;
     }
 
+    public static DDiagram getActiveDiagram() {
+		DDiagramEditor editor = (DDiagramEditor)(EclipseUIUtil.getActiveEditor());
+		return (DDiagram)(editor.getRepresentation());
+	}
+
+    public static boolean activateAllFilters(EObject self) {
+    	DDiagram diagram = getActiveDiagram();
+    	
+    	diagram.getActivatedFilters().addAll(diagram.getDescription().getFilters());
+    	
+    	return true;
+    }
+      
     /*
     // returns true if the relation member should be visible on diagrams, because only one side of the two way reference pair shall be visible
     // otherwise returns false
@@ -193,10 +207,6 @@ public class Services {
     
     /*
     // ******
-    public static DDiagram getActiveDiagram() {
-		DDiagramEditor editor = (DDiagramEditor)(EclipseUIUtil.getActiveEditor());
-		return (DDiagram)(editor.getRepresentation());
-	}
     
     public static boolean setLayerActive(EObject self, String name) {
     	DDiagram activeDiagram = getActiveDiagram();
