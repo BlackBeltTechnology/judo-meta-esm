@@ -476,7 +476,8 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="faults" upperBound="-1"
           eType="#//operation/Parameter" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="customImplementation"
-          lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+          lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="input" eType="#//operation/Parameter"
           containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="stateful" lowerBound="1"

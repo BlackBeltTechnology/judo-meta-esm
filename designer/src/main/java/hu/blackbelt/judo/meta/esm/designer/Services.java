@@ -39,7 +39,7 @@ public class Services {
 	// returns the name of the current diagram element
 	public static String getDiagramElementName(EObject self, Object obj) {
 		if (obj == null || !(obj instanceof DDiagramElement)) {
-			return null;
+			return "";
 		}
 		
 		return ((DDiagramElement)obj).getDiagramElementMapping().getName();
