@@ -2380,7 +2380,7 @@
         </controls>
         <controls xsi:type="properties:TextAreaDescription" name="body" labelExpression="Body:" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('body'))" isEnabledExpression="aql:not self.oclAsType(operation::Operation).customImplementation" valueExpression="aql:self.oclAsType(operation::Operation).body">
           <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="body" valueExpression="var:newValue"/>
           </initialOperation>
         </controls>
         <controls xsi:type="properties:ContainerDescription" name="buttonContainer">
