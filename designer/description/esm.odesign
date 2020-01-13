@@ -2084,6 +2084,84 @@
       <ownedColumnMappings name="maximumValue" headerLabelExpression="Maximum value" initialWidth="100" featureName="maximumValue"/>
       <ownedColumnMappings name="cyclic" headerLabelExpression="Cyclic" initialWidth="100" featureName="cyclic"/>
     </ownedRepresentations>
+    <ownedRepresentations xsi:type="description_3:EditionTableDescription" name="exposedGraphTable" titleExpression="Accesspoints" initialisation="true" domainClass="namespace::Model">
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//authorization"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//expression"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//gui"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//measure"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//operation"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//script"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//structure"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//type"/>
+      <ownedLineMappings name="accesspoint" domainClass="accesspoint::AccessPoint" headerLabelExpression="aql:self.getFQName()">
+        <defaultForeground labelSize="10">
+          <foreGroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+        </defaultForeground>
+        <ownedSubLines name="exposedGraph" domainClass="accesspoint::ExposedGraph" headerLabelExpression="aql:self.name">
+          <defaultForeground labelSize="10">
+            <foreGroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+          </defaultForeground>
+        </ownedSubLines>
+        <create name="createExposedGraph" label="New exposed graph" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='exposedGraphTable']/@ownedLineMappings[name='accesspoint']/@ownedSubLines[name='exposedGraph']">
+          <variables name="root" documentation="The semantic root element of the table."/>
+          <variables name="element" documentation="The semantic currently edited element."/>
+          <variables name="container" documentation="The semantic element corresponding to the view container."/>
+          <firstModelOperation xsi:type="tool_1:CreateInstance" typeName="accesspoint::ExposedGraph" referenceName="exposedGraphs">
+            <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="Create exposed graph">
+              <buttons labelExpression="Cancel" closeDialogOnClick="true" rollbackChangesOnClose="true">
+                <initialOperation/>
+              </buttons>
+              <buttons labelExpression="OK" default="true" closeDialogOnClick="true">
+                <initialOperation/>
+              </buttons>
+              <page name="Default Page" domainClass="accesspoint::ExposedGraph" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='exposedGraphTable']/@ownedLineMappings[name='accesspoint']/@create.0/@firstModelOperation/@subModelOperations.0/@groups.0"/>
+              <groups name="Default Group" domainClass="accesspoint::ExposedGraph" semanticCandidateExpression="var:self">
+                <controls xsi:type="properties:TextDescription" name="name" labelExpression="Name:" valueExpression="aql:self.name">
+                  <initialOperation>
+                    <firstModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:newValue"/>
+                  </initialOperation>
+                  <style>
+                    <labelFontFormat>bold</labelFontFormat>
+                  </style>
+                </controls>
+                <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="target" labelExpression="Target" referenceNameExpression="target">
+                  <onClickOperation>
+                    <firstModelOperations xsi:type="tool_1:SetValue" featureName="target" valueExpression="var:newValue"/>
+                  </onClickOperation>
+                  <style>
+                    <labelFontFormat>bold</labelFontFormat>
+                  </style>
+                </controls>
+                <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
+              </groups>
+            </subModelOperations>
+          </firstModelOperation>
+        </create>
+      </ownedLineMappings>
+      <ownedCreateLine name="createAccessPoint" label="New accesspoint">
+        <variables name="root" documentation="The semantic root element of the table."/>
+        <variables name="element" documentation="The semantic currently edited element."/>
+        <variables name="container" documentation="The semantic element corresponding to the view container.">
+          <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedNamespace" candidatesExpression="aql:self.getAllInstancesOf(namespace::Namespace)" tree="true" rootExpression="aql:self.getModel()" childrenExpression="aql:self.elements" message="Select the container namespace"/>
+        </variables>
+        <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="var:selectedNamespace">
+          <subModelOperations xsi:type="tool_1:CreateInstance" typeName="accesspoint::AccessPoint" referenceName="elements" variableName="instanceAccessPoint">
+            <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
+          </subModelOperations>
+        </firstModelOperation>
+      </ownedCreateLine>
+      <ownedColumnMappings name="targetName" headerLabelExpression="Target" canEdit="aql:false" featureName="name" labelExpression="aql:self.getFQName()" featureParentExpression="aql:self.target"/>
+      <ownedColumnMappings name="createable" headerLabelExpression="Create" featureName="createable"/>
+      <ownedColumnMappings name="updateable" headerLabelExpression="Update" featureName="updateable"/>
+      <ownedColumnMappings name="deleteable" headerLabelExpression="Delete" featureName="deleteable"/>
+      <ownedColumnMappings name="lower" headerLabelExpression="Lower" featureName="lower"/>
+      <ownedColumnMappings name="upper" headerLabelExpression="Upper" featureName="upper" labelExpression="aql:if self.upper = -1 then '*' else self.upper endif"/>
+      <ownedColumnMappings name="getter" headerLabelExpression="Getter" featureName="getterExpression"/>
+    </ownedRepresentations>
     <ownedJavaExtensions qualifiedClassName="hu.blackbelt.judo.meta.esm.designer.Services"/>
     <ownedJavaExtensions qualifiedClassName="org.eclipse.sirius.common.tools.api.interpreter.StandardServices"/>
   </ownedViewpoints>
@@ -3456,7 +3534,10 @@
       <pages name="ExposedGraph::Main" labelExpression="Main" domainClass="accesspoint::ExposedGraph" semanticCandidateExpression="var:self" groups="//@extensions.6/@categories.1/@groups.0"/>
       <pages name="ExposedGraph::CRUD" labelExpression="CRUD" domainClass="accesspoint::ExposedGraph" semanticCandidateExpression="var:self" groups="//@extensions.6/@categories.1/@groups.1"/>
       <groups name="ExposedGraph::PropertiesGroup" labelExpression="aql:'Properties of ' + self.getFQName() + ' ' + self.getCRUDLabel()" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.0">
-        <controls xsi:type="properties:LabelDescription" name="target" labelExpression="Target:" valueExpression="aql:self.target.getFQName()">
+        <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="target" labelExpression="Target:" referenceNameExpression="target">
+          <onClickOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="target" valueExpression="var:newValue"/>
+          </onClickOperation>
           <style>
             <labelFontFormat>bold</labelFontFormat>
           </style>
