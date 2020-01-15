@@ -179,6 +179,26 @@ public class Services {
 				.count() == 1;
     }
 
+    // returns a unique name staring with the namePrefix
+    // in case of no collision it returns namePrefix
+    // in case of collision it returns namePrefix appended with an underscore and a number
+    public static int getNextOrdinal(EnumerationMember self) {
+    	int i = 0;
+    	Optional<EObject> collidingEObject;
+    	
+    	do {
+    		i += 1;
+    		int candidate = i;
+    		
+    		collidingEObject = self.eContainer().eContents().stream()
+    								.filter(member -> ((EnumerationMember)member).getOrdinal() == candidate)
+    								.findAny();
+
+    	} while (collidingEObject.isPresent());
+    	
+    	return i;
+    }
+
     public static DDiagram getActiveDiagram() {
 		DDiagramEditor editor = (DDiagramEditor)(EclipseUIUtil.getActiveEditor());
 		return (DDiagram)(editor.getRepresentation());
