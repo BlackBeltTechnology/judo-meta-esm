@@ -2695,15 +2695,21 @@
       <pages name="OperationMain" labelExpression="Main" domainClass="operation::Operation" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.0 //@extensions.1/@categories.1/@groups.1 //@extensions.1/@categories.1/@groups.2"/>
       <pages name="OperationFaultsPage" labelExpression="Faults" domainClass="operation::Operation" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.3" indented="true"/>
       <groups name="Operation::PropertiesGroup" labelExpression="Properties" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.0">
-        <controls xsi:type="properties:CheckboxDescription" name="customImplementation" labelExpression="Custom implementation" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('customImplementation'))" isEnabledExpression="aql:self.eClass().getEStructuralFeature('customImplementation').changeable" valueExpression="aql:self.oclAsType(operation::Operation).customImplementation">
+        <controls xsi:type="properties:RadioDescription" name="stateful" labelExpression="Stateful:" isEnabledExpression="aql:self.eClass().getEStructuralFeature('stateful').changeable" valueExpression="aql:self.oclAsType(operation::Operation).stateful" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="stateful" valueExpression="var:newValue"/>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="customImplementation" labelExpression="Custom implementation:" isEnabledExpression="aql:self.eClass().getEStructuralFeature('customImplementation').changeable" valueExpression="aql:self.oclAsType(operation::Operation).customImplementation" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="customImplementation" valueExpression="var:newValue"/>
           </initialOperation>
-          <conditionalStyles preconditionExpression="aql:self.eClass().getEStructuralFeature('undefined').lowerBound = 1">
-            <style>
-              <labelFontFormat>bold</labelFontFormat>
-            </style>
-          </conditionalStyles>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
         </controls>
         <controls xsi:type="properties:TextAreaDescription" name="body" labelExpression="Body:" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('body'))" isEnabledExpression="aql:not self.oclAsType(operation::Operation).customImplementation" valueExpression="aql:self.oclAsType(operation::Operation).body">
           <initialOperation>
@@ -3292,15 +3298,13 @@
     <categories name="EntityType">
       <pages name="EntityType::Main" labelExpression="Main" domainClass="structure::EntityType" semanticCandidateExpression="aql:self" preconditionExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'TransferObjectType'" groups="//@extensions.4/@categories.0/@groups.0"/>
       <groups name="EntityType::PropertiesGroup" domainClass="structure::EntityType" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.5">
-        <controls xsi:type="properties:CheckboxDescription" name="abstract" labelExpression="Abstract" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('abstract'))" isEnabledExpression="aql:self.eClass().getEStructuralFeature('abstract').changeable" valueExpression="aql:self.oclAsType(structure::EntityType).abstract">
+        <controls xsi:type="properties:RadioDescription" name="abstract" labelExpression="Abstract:" isEnabledExpression="aql:self.eClass().getEStructuralFeature('abstract').changeable" valueExpression="aql:self.abstract" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="abstract" valueExpression="var:newValue"/>
           </initialOperation>
-          <conditionalStyles preconditionExpression="aql:self.eClass().getEStructuralFeature('abstract').lowerBound = 1">
-            <style>
-              <labelFontFormat>bold</labelFontFormat>
-            </style>
-          </conditionalStyles>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
         </controls>
         <controls xsi:type="properties:ListDescription" name="superTypes" labelExpression="Supertypes:" valueExpression="aql:self.getSuperClasses()" displayExpression="aql:value.getFQName()"/>
       </groups>
