@@ -282,6 +282,99 @@ public class Services {
     }
 	*/
     
+    public static AccessPoint getDemoAcccessPoint(Namespace self) {
+		return self.getElements().stream().filter(e -> e instanceof AccessPoint && ((AccessPoint)e).isDemo()).map(e -> (AccessPoint)e).findAny().get();
+    }
+
+    public static boolean hasDemoAcccessPoint(Namespace self) {
+		return self.getElements().stream().filter(e -> e instanceof AccessPoint && ((AccessPoint)e).isDemo()).findAny().isPresent();
+    }
+    
+    public static AccessPoint createDemoAcccessPoint(Namespace self) {
+    	if (!hasDemoAcccessPoint(self)) {
+    		AccessPoint defaultAP = AccesspointFactory.eINSTANCE.createAccessPoint();
+    		self.getElements().add(defaultAP);
+    		defaultAP.setName(getUniqueName(defaultAP, "demo_ap"));
+    		defaultAP.setDemo(true);
+    		updateDemoAcccessPoint(self);
+    		return defaultAP;
+    	}
+
+    	return getDemoAcccessPoint(self);
+    }
+
+    public static boolean deleteDemoAcccessPoint(Namespace self) {
+    	if (hasDemoAcccessPoint(self)) {
+    		EcoreUtil.delete(getDemoAcccessPoint(self));
+    	}
+    	
+    	return true;
+    }
+    
+    public static boolean updateDemoAcccessPointExposedServices(Namespace self) {
+    	AccessPoint defaultAP = getDemoAcccessPoint(self);
+    	defaultAP.getExposedServices().clear();
+
+    	Iterator<UnboundOperation> iter = self.getElements().stream()
+				.filter(e -> e instanceof UnboundOperation)
+				.map(e -> (UnboundOperation) e)
+				.iterator();
+
+		while (iter.hasNext()) {
+			UnboundOperation operation = iter.next();
+			ExposedService es = AccesspointFactory.eINSTANCE.createExposedService();
+			defaultAP.getExposedServices().add(es);
+			
+			es.setOperation(operation);
+		}
+
+		return true;
+    }
+    
+    public static boolean updateDemoAcccessPointExposedGraphs(Namespace self) {
+    	AccessPoint defaultAP = getDemoAcccessPoint(self);
+    	defaultAP.getExposedGraphs().clear();
+    	
+		Iterator<EntityType> iter = self.getElements().stream()
+													.filter(e -> e instanceof EntityType)
+													.map(e -> (EntityType) e)
+													.iterator();
+
+    	while (iter.hasNext()) {
+    		EntityType entityType = iter.next();
+    		ExposedGraph eg = AccesspointFactory.eINSTANCE.createExposedGraph();
+    		defaultAP.getExposedGraphs().add(eg);
+    		
+    		eg.setName(entityType.getName());
+    		eg.setTarget(entityType);
+    		eg.setUpper(-1);
+    		eg.setGetterExpression(entityType.getFQName());
+    	}
+
+    	return true;
+    }
+
+    public static boolean updateDemoAcccessPoint(Namespace self) {
+    	updateDemoAcccessPointExposedServices(self);
+    	updateDemoAcccessPointExposedGraphs(self);
+    	
+    	return true;
+    }
+
+    public static boolean setNamespace(NamespaceElement self, Namespace target) {
+    	Namespace source = (Namespace)self.eContainer();
+    	source.getElements().remove(self);
+    	target.getElements().add(self);
+    	
+    	if (self instanceof EntityType || self instanceof UnboundOperation) {
+    		System.out.println("Entity moves");
+    		if (hasDemoAcccessPoint(source)) updateDemoAcccessPoint(source);
+    		if (hasDemoAcccessPoint(target)) updateDemoAcccessPoint(target);
+    	}
+
+    	return true;
+    }
+    
     public static Boolean deleteReference(ClassReference self) {
     	if (self instanceof Mapping) {
     		Class owner = (Class)self.eContainer();

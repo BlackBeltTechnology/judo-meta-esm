@@ -25,6 +25,7 @@
       </genClasses>
       <genClasses image="false" ecoreClass="esm.ecore#//namespace/Namespace">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//namespace/Namespace/elements"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//namespace/Namespace/demoAccessPoint"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//namespace/Model"/>
       <genClasses ecoreClass="esm.ecore#//namespace/Package"/>
@@ -261,7 +262,7 @@
       <genClasses ecoreClass="esm.ecore#//accesspoint/AccessPoint">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//accesspoint/AccessPoint/exposedServices"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//accesspoint/AccessPoint/exposedGraphs"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/AccessPoint/defaultAccesspoint"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/AccessPoint/demo"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//accesspoint/ExposedGraph">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ExposedGraph/deleteable"/>
