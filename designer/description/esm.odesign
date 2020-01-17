@@ -138,7 +138,7 @@
         <audits auditExpression="aql:self.aggregation implies not self.partner.aggregation"/>
       </ownedRules>
     </validationSet>
-    <ownedRepresentations xsi:type="description_1:DiagramDescription" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@toolSections.0/@ownedTools[name='dropPackage'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='TypeLayer']/@toolSections.0/@ownedTools[name='dropFlatPrimitive'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='TypeLayer']/@toolSections.0/@ownedTools[name='dropEnumeration'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.0/@ownedTools[name='dropAccessPoint']" name="diagramEntity" label="EntityType Diagram" domainClass="namespace::Namespace" defaultConcern="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@concerns/@ownedConcernDescriptions.0" enablePopupBars="true">
+    <ownedRepresentations xsi:type="description_1:DiagramDescription" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@toolSections.0/@ownedTools[name='dropPackage'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='TypeLayer']/@toolSections.0/@ownedTools[name='dropFlatPrimitive'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='TypeLayer']/@toolSections.0/@ownedTools[name='dropEnumeration'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.0/@ownedTools[name='dropAccessPoint'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.6/@ownedTools[name='dropEntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.6/@ownedTools[name='dropTransferObjectType']" name="diagramEntity" label="EntityType Diagram" domainClass="namespace::Namespace" defaultConcern="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@concerns/@ownedConcernDescriptions.0" enablePopupBars="true">
       <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
@@ -234,6 +234,25 @@
                       </controls>
                       <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
                     </groups>
+                  </subModelOperations>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:NodeCreationDescription" name="createOperation" label="Operation" nodeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='OperationCompartment']/@subNodeMappings[name='Operation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@containerMappings[name='Package']/@subContainerMappings[name='UnoundOperationContainer']/@subNodeMappings[name='UnboundOperation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@nodeMappings[name='UnboundOperation']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/operation.gif">
+            <variable name="container"/>
+            <viewVariable name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:container">
+                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.oclIsKindOf(namespace::Namespace)">
+                  <subModelOperations xsi:type="tool_1:CreateInstance" typeName="operation::UnboundOperation" referenceName="elements">
+                    <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
+                  </subModelOperations>
+                  <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.updateDemoAcccessPoint()"/>
+                </subModelOperations>
+                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.oclIsKindOf(structure::EntityType)">
+                  <subModelOperations xsi:type="tool_1:CreateInstance" typeName="operation::BoundOperation" referenceName="operations">
+                    <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
                   </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
@@ -427,6 +446,29 @@
             </subNodeMappings>
             <style xsi:type="style:FlatContainerStyleDescription" borderSizeComputationExpression="1" labelSize="10" showIcon="false" labelExpression="" hideLabelByDefault="true" widthComputationExpression="20">
               <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+              <foregroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='light_gray']"/>
+            </style>
+          </subContainerMappings>
+          <subContainerMappings name="OperationCompartment" preconditionExpression="aql:self.isMapped() or self.operations->size() > 0" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" semanticCandidatesExpression="var:self" domainClass="structure::EntityType" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.0/@ownedTools[name='dropBoundOperation']" childrenPresentation="List">
+            <subNodeMappings name="Operation" semanticCandidatesExpression="aql:self.operations" domainClass="operation::BoundOperation">
+              <style xsi:type="style:SquareDescription" labelExpression="aql:self.oclAsType(operation::BoundOperation).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/operation.gif" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
+                <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+                <color xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+              </style>
+            </subNodeMappings>
+            <subNodeMappings name="InheritedOperation" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" semanticCandidatesExpression="aql:self.getVisibleInheritedOperations()" domainClass="operation::BoundOperation">
+              <style xsi:type="style:SquareDescription" labelExpression="aql:self.oclAsType(operation::BoundOperation).getDisplayLabel() + ' from ' + self.eContainer().oclAsType(namespace::NamedElement).name" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/operation.gif" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
+                <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+                <color xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+              </style>
+            </subNodeMappings>
+            <style xsi:type="style:FlatContainerStyleDescription" arcWidth="1" arcHeight="1" borderSizeComputationExpression="1" showIcon="false" labelExpression="" hideLabelByDefault="true" widthComputationExpression="20">
+              <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <labelFormat>italic</labelFormat>
               <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
               <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
               <foregroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='light_gray']"/>
@@ -1506,28 +1548,7 @@
             </initialOperation>
           </ownedTools>
         </toolSections>
-        <toolSections name="createFeatures" label="Feature">
-          <ownedTools xsi:type="tool:NodeCreationDescription" name="createOperation" label="Operation" precondition="aql:container.oclIsKindOf(structure::Class) implies container.isMapped()" nodeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@containerMappings[name='Package']/@subContainerMappings[name='UnoundOperationContainer']/@subNodeMappings[name='UnboundOperation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='OperationCompartment']/@subNodeMappings[name='Operation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@nodeMappings[name='UnboundOperation']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/operation.gif">
-            <variable name="container"/>
-            <viewVariable name="containerView"/>
-            <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:container">
-                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.oclIsKindOf(namespace::Namespace)">
-                  <subModelOperations xsi:type="tool_1:CreateInstance" typeName="operation::UnboundOperation" referenceName="elements">
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
-                  </subModelOperations>
-                  <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.updateDemoAcccessPoint()"/>
-                </subModelOperations>
-                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.oclIsKindOf(structure::TransferObjectType)">
-                  <subModelOperations xsi:type="tool_1:CreateInstance" typeName="operation::BoundOperation" referenceName="operations">
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
-                  </subModelOperations>
-                </subModelOperations>
-                <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:self.print(self)"/>
-              </firstModelOperations>
-            </initialOperation>
-          </ownedTools>
-        </toolSections>
+        <toolSections name="createFeatures" label="Feature"/>
         <toolSections name="deleteElements">
           <ownedTools xsi:type="tool:DeleteElementDescription" name="deleteTransferObjectType" precondition="aql:self.oclIsTypeOf(structure::TransferObjectType)">
             <element name="element"/>
@@ -2844,7 +2865,7 @@
         </controls>
       </groups>
       <groups name="BoundOperation::PropertiesGroup" domainClass="operation::BoundOperation" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.0">
-        <controls xsi:type="properties:RadioDescription" name="stateful" labelExpression="Stateful:" isEnabledExpression="aql:self.eClass().getEStructuralFeature('stateful').changeable" valueExpression="aql:self.oclAsType(operation::Operation).stateful" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="stateful" labelExpression="Stateful:" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedOperation'" valueExpression="aql:self.oclAsType(operation::Operation).stateful" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="stateful" valueExpression="var:newValue"/>
           </initialOperation>
@@ -2852,7 +2873,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="customImplementation" labelExpression="Custom implementation:" isEnabledExpression="aql:self.eClass().getEStructuralFeature('customImplementation').changeable" valueExpression="aql:self.oclAsType(operation::Operation).customImplementation" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="customImplementation" labelExpression="Custom implementation:" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedOperation'" valueExpression="aql:self.oclAsType(operation::Operation).customImplementation" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="customImplementation" valueExpression="var:newValue"/>
           </initialOperation>
@@ -2860,13 +2881,13 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:TextAreaDescription" name="body" labelExpression="Body:" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('body'))" isEnabledExpression="aql:not self.oclAsType(operation::Operation).customImplementation" valueExpression="aql:self.oclAsType(operation::Operation).body">
+        <controls xsi:type="properties:TextAreaDescription" name="body" labelExpression="Body:" helpExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedOperation'" isEnabledExpression="aql:not self.oclAsType(operation::Operation).customImplementation" valueExpression="aql:self.oclAsType(operation::Operation).body">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="body" valueExpression="var:newValue"/>
           </initialOperation>
         </controls>
         <controls xsi:type="properties:ContainerDescription" name="buttonContainer">
-          <controls xsi:type="properties:ButtonDescription" name="createInput" isEnabledExpression="aql:self.oclAsType(operation::Operation).input = null" buttonLabelExpression="New input">
+          <controls xsi:type="properties:ButtonDescription" name="createInput" isEnabledExpression="aql:self.oclAsType(operation::Operation).input = null and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedOperation'" buttonLabelExpression="New input">
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:input.getSemanticElement()">
                 <subModelOperations xsi:type="tool_1:CreateInstance" typeName="operation::Parameter" referenceName="input">
@@ -2893,7 +2914,7 @@
               </firstModelOperations>
             </initialOperation>
           </controls>
-          <controls xsi:type="properties:ButtonDescription" name="createOutput" isEnabledExpression="aql:self.oclAsType(operation::Operation).output = null" buttonLabelExpression="New output">
+          <controls xsi:type="properties:ButtonDescription" name="createOutput" isEnabledExpression="aql:self.oclAsType(operation::Operation).output = null and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedOperation'" buttonLabelExpression="New output">
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:input.getSemanticElement()">
                 <subModelOperations xsi:type="tool_1:CreateInstance" typeName="operation::Parameter" referenceName="output">
@@ -2924,7 +2945,7 @@
         </controls>
       </groups>
       <groups name="Operation::InputGroup" labelExpression="Input parameter" semanticCandidateExpression="aql:self.oclAsType(operation::Operation).input" preconditionExpression="aql:self.oclAsType(operation::Operation).input &lt;> null" extends="//@extensions.0/@categories.1/@groups.3">
-        <controls xsi:type="properties:ButtonDescription" name="removeInput" buttonLabelExpression="Remove input">
+        <controls xsi:type="properties:ButtonDescription" name="removeInput" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedOperation'" buttonLabelExpression="Remove input">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
               <subModelOperations xsi:type="tool_1:RemoveElement"/>
@@ -2933,7 +2954,7 @@
         </controls>
       </groups>
       <groups name="Operation::OutputGroup" labelExpression="Output parameter" semanticCandidateExpression="aql:self.oclAsType(operation::Operation).output" preconditionExpression="aql:self.oclAsType(operation::Operation).output &lt;> null" extends="//@extensions.0/@categories.1/@groups.3">
-        <controls xsi:type="properties:ButtonDescription" name="removeOutput" buttonLabelExpression="Remove output">
+        <controls xsi:type="properties:ButtonDescription" name="removeOutput" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedOperation'" buttonLabelExpression="Remove output">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
               <subModelOperations xsi:type="tool_1:RemoveElement"/>
@@ -2942,7 +2963,7 @@
         </controls>
       </groups>
       <groups name="Operation::FaultsGroup" labelExpression="Faults" domainClass="operation::Operation" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:ListDescription" name="faults" labelExpression="Faults:" valueExpression="aql:self.oclAsType(operation::Operation).faults" displayExpression="aql:value.getDisplayLabel()">
+        <controls xsi:type="properties:ListDescription" name="faults" labelExpression="Faults:" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedOperation'" valueExpression="aql:self.oclAsType(operation::Operation).faults" displayExpression="aql:value.getDisplayLabel()">
           <onClickOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
           </onClickOperation>
