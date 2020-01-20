@@ -311,6 +311,7 @@ public class Services {
     	return true;
     }
     
+    /*
     public static boolean updateDemoAcccessPointExposedServices(Namespace self) {
     	AccessPoint defaultAP = getDemoAcccessPoint(self);
     	defaultAP.getExposedServices().clear();
@@ -330,6 +331,7 @@ public class Services {
 
 		return true;
     }
+    */
     
     public static boolean updateDemoAcccessPointExposedGraphs(Namespace self) {
     	AccessPoint defaultAP = getDemoAcccessPoint(self);
@@ -355,7 +357,7 @@ public class Services {
     }
 
     public static boolean updateDemoAcccessPoint(Namespace self) {
-    	updateDemoAcccessPointExposedServices(self);
+    	// updateDemoAcccessPointExposedServices(self);
     	updateDemoAcccessPointExposedGraphs(self);
     	
     	return true;
@@ -366,8 +368,7 @@ public class Services {
     	source.getElements().remove(self);
     	target.getElements().add(self);
     	
-    	if (self instanceof EntityType || self instanceof UnboundOperation) {
-    		System.out.println("Entity moves");
+    	if (self instanceof EntityType || self instanceof Operation) {
     		if (hasDemoAcccessPoint(source)) updateDemoAcccessPoint(source);
     		if (hasDemoAcccessPoint(target)) updateDemoAcccessPoint(target);
     	}
@@ -447,9 +448,12 @@ public class Services {
     			deleteClass((Class)element);
     		} else if (element instanceof Measure) {
     			deleteMeasure((Measure)element);
-    		} else if (element instanceof UnboundOperation) {
+    		}
+    		/*
+    		   else if (element instanceof UnboundOperation) {
     			deleteUnboundOperation((UnboundOperation)element);
     		}
+    		*/
     	}
 
     	EcoreUtil.delete(self);
@@ -468,6 +472,7 @@ public class Services {
 		return true;
 	}
 
+	/*
     // deletes the operation and its exposed services if they exist
 	public static Boolean deleteUnboundOperation(UnboundOperation self) {
 		EList<EObject> references = getAllInstancesOf(self, AccesspointPackage.eINSTANCE.getEClassifier("ExposedService"));
@@ -485,6 +490,7 @@ public class Services {
     	
 		return true;
 	}
+	*/
 
 	// deletes the unit and all of the definition terms that designate the unit
 	public static Boolean deleteUnit(Unit self) {
@@ -589,13 +595,13 @@ public class Services {
         
     // returns true if two operations are compatible from inheritance point of view
     // TODO: parameter checking is missing
-    public static boolean isOperationCompatible(BoundOperation self, BoundOperation operation) {
+    public static boolean isOperationCompatible(Operation self, Operation operation) {
     	return self.getName().equalsIgnoreCase(operation.getName());
     }
     
     // returns 
-    public static EList<BoundOperation> getInheritedOperations(TransferObjectType self) {
-    	UniqueEList<BoundOperation> result = new UniqueEList<>();
+    public static EList<Operation> getInheritedOperations(TransferObjectType self) {
+    	UniqueEList<Operation> result = new UniqueEList<>();
     	
     	for (Class cls : getSuperClasses(self)) {
     		if (cls instanceof TransferObjectType) {
@@ -606,8 +612,8 @@ public class Services {
     	return result;
     }
 
-    public static EList<BoundOperation> getAllOperations(TransferObjectType self) {
-    	UniqueEList<BoundOperation> result = new UniqueEList<>();
+    public static EList<Operation> getAllOperations(TransferObjectType self) {
+    	UniqueEList<Operation> result = new UniqueEList<>();
     	
     	result.addAll(getVisibleInheritedOperations(self));
     	result.addAll(self.getOperations());
@@ -615,8 +621,8 @@ public class Services {
     	return result;
     }
 
-    public static EList<BoundOperation> getVisibleInheritedOperations(TransferObjectType self) {
-    	UniqueEList<BoundOperation> result = new UniqueEList<>();
+    public static EList<Operation> getVisibleInheritedOperations(TransferObjectType self) {
+    	UniqueEList<Operation> result = new UniqueEList<>();
     	
     	getInheritedOperations(self).stream()
     		.filter(inheritedOperation -> self.getOperations().stream()

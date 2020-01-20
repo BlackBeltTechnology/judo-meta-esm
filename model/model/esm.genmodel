@@ -110,7 +110,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/EntityType/abstract"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/EntityType/constraints"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/EntityType/sequences"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/EntityType/boundOperation"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/EntityType/operations"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/TwoWayRelationMember">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
@@ -227,7 +227,7 @@
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/TransferObjectType">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/TransferObjectType/mapping"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/TransferObjectType/unboundOperations"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/TransferObjectType/exposedOperations"/>
         <genOperations ecoreOperation="esm.ecore#//structure/TransferObjectType/isMapped"
             body="return this.getMapping() != null;"/>
       </genClasses>
@@ -467,16 +467,7 @@
         resource="XMI" disposableProviderFactory="true" dataTypeConverters="true"
         extensibleProviderFactory="true" childCreationExtenders="true" fileExtensions="judo-meta-esm-operation"
         ecorePackage="esm.ecore#//operation">
-      <genClasses image="false" ecoreClass="esm.ecore#//operation/Operation">
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//operation/Operation/output"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//operation/Operation/faults"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//operation/Operation/input"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//operation/Operation/operationBody"/>
-        <genOperations ecoreOperation="esm.ecore#//operation/Operation/getDisplayLabel"
-            body="return this.getName() + this.getParametersDisplayLabel();"/>
-        <genOperations ecoreOperation="esm.ecore#//operation/Operation/getParametersDisplayLabel"
-            body="String tmp = &quot;(&quot;;&#xA;&#xA;if (this.getInput() != null) tmp += this.getInput().getTarget().getName() + this.getInput().getCardinalityLabel();&#xA;tmp += &quot;)&quot;;&#xA;&#xA;if (this.getOutput() != null) tmp += &quot; : &quot; + this.getOutput().getTarget().getName() + this.getOutput().getCardinalityLabel();&#xA;&#xA;return tmp;    &#x9;&#xA;"/>
-      </genClasses>
+      <genClasses image="false" ecoreClass="esm.ecore#//operation/Operation"/>
       <genClasses ecoreClass="esm.ecore#//operation/Parameter">
         <genOperations ecoreOperation="esm.ecore#//operation/Parameter/getDisplayLabel"
             body="return this.getName() + &quot; : &quot; + this.getTarget().getName()+ this.getCardinalityLabel();&#xA;"/>
@@ -486,9 +477,20 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/OperationBody/customImplementation"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/OperationBody/stateful"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//operation/UnboundOperation"/>
-      <genClasses ecoreClass="esm.ecore#//operation/BoundOperation">
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/BoundOperation/binding"/>
+      <genClasses ecoreClass="esm.ecore#//operation/OperationDeclaration">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//operation/OperationDeclaration/faults"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//operation/OperationDeclaration/input"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//operation/OperationDeclaration/output"/>
+        <genOperations ecoreOperation="esm.ecore#//operation/OperationDeclaration/getDisplayLabel"/>
+        <genOperations ecoreOperation="esm.ecore#//operation/OperationDeclaration/getParametersDisplayLabel"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//operation/ExposedOperation">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/ExposedOperation/binding"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//operation/Operation.1">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/Operation.1/static"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/Operation.1/abstract"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//operation/Operation.1/operationBody"/>
       </genClasses>
     </nestedGenPackages>
   </genPackages>
