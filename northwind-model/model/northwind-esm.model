@@ -432,18 +432,6 @@
       <attributes xsi:type="structure:DataMember" xmi:id="_s8EiB_8MEem4dONaAfrVDg" name="companyName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" binding="_JYmDhuq1EemUZMITjXqp8w" dataMemberType="BOUND" getterExpression="self.companyName"/>
       <mapping xmi:id="_s8EiC_8MEem4dONaAfrVDg" target="_JYofyuq1EemUZMITjXqp8w" filter=""/>
     </elements>
-    <elements xsi:type="operation:UnboundOperation" xmi:id="_s8EiDf8MEem4dONaAfrVDg" name="createCategory" customImplementation="true">
-      <output xmi:id="_s8EiDv8MEem4dONaAfrVDg" lower="1" name="output" target="_JYpGxeq1EemUZMITjXqp8w"/>
-      <input xmi:id="_s8EiD_8MEem4dONaAfrVDg" lower="1" name="input" target="_JYpGxeq1EemUZMITjXqp8w"/>
-    </elements>
-    <elements xsi:type="operation:UnboundOperation" xmi:id="_s8EiEP8MEem4dONaAfrVDg" name="createInternationalOrder" customImplementation="true">
-      <output xmi:id="_s8FI8P8MEem4dONaAfrVDg" lower="1" name="output" target="_s8DTzP8MEem4dONaAfrVDg"/>
-      <input xmi:id="_s8FI8f8MEem4dONaAfrVDg" lower="1" name="input" target="_s8DTzP8MEem4dONaAfrVDg"/>
-    </elements>
-    <elements xsi:type="operation:UnboundOperation" xmi:id="_s8FI8v8MEem4dONaAfrVDg" name="createOrder" customImplementation="true">
-      <output xmi:id="_s8FI8_8MEem4dONaAfrVDg" lower="1" name="output" target="_s8FI9f8MEem4dONaAfrVDg"/>
-      <input xmi:id="_s8FI9P8MEem4dONaAfrVDg" lower="1" name="input" target="_s8FI9f8MEem4dONaAfrVDg"/>
-    </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8FI9f8MEem4dONaAfrVDg" name="OrderInfo">
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8FI9v8MEem4dONaAfrVDg" lower="1" upper="-1" name="items" target="_s8FwAv8MEem4dONaAfrVDg" aggregation="true" binding="_JYnRs-q1EemUZMITjXqp8w" relationMemberType="BOUND" getterExpression="self.orderDetails"/>
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8FI-_8MEem4dONaAfrVDg" name="shipper" target="_s8EiBv8MEem4dONaAfrVDg" binding="_JYnRr-q1EemUZMITjXqp8w" relationMemberType="BOUND" getterExpression="self.shipper"/>
@@ -452,32 +440,9 @@
       <attributes xsi:type="structure:DataMember" xmi:id="_s8FJCv8MEem4dONaAfrVDg" name="orderDate" dataType="_Z9J8IIN1EeiLE-B2bbL0fg" required="true" binding="_JYnRueq1EemUZMITjXqp8w" dataMemberType="BOUND" getterExpression="self.orderDate"/>
       <attributes xsi:type="structure:DataMember" xmi:id="_s8FJDv8MEem4dONaAfrVDg" name="shipperName" dataType="_Nppx8IUcEeipmMyz9cMCRA" binding="_JYn4meq1EemUZMITjXqp8w" dataMemberType="BOUND" getterExpression="self.shipperName"/>
       <mapping xmi:id="_s8FJEv8MEem4dONaAfrVDg" target="_JYnRrOq1EemUZMITjXqp8w" filter=""/>
-      <operations xmi:id="_s8FJFP8MEem4dONaAfrVDg" name="updateOrder" customImplementation="true">
-        <output xmi:id="_s8FJFf8MEem4dONaAfrVDg" lower="1" name="output" target="_s8FI9f8MEem4dONaAfrVDg"/>
-        <input xmi:id="_s8FJFv8MEem4dONaAfrVDg" lower="1" name="input" target="_s8FI9f8MEem4dONaAfrVDg"/>
-      </operations>
-      <operations xmi:id="_s8FJF_8MEem4dONaAfrVDg" name="deleteOrder" customImplementation="true"/>
-      <operations xmi:id="_s8FJGP8MEem4dONaAfrVDg" name="changeShipment" customImplementation="true">
-        <output xmi:id="_s8FwAP8MEem4dONaAfrVDg" lower="1" name="output" target="_s8Eh_f8MEem4dONaAfrVDg"/>
-        <input xmi:id="_s8FwAf8MEem4dONaAfrVDg" lower="1" name="input" target="_s8FI9f8MEem4dONaAfrVDg"/>
-      </operations>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8FwAv8MEem4dONaAfrVDg" name="OrderItem">
       <mapping xmi:id="_s8FwA_8MEem4dONaAfrVDg" target="_JYn4nuq1EemUZMITjXqp8w" filter=""/>
-    </elements>
-    <elements xsi:type="operation:UnboundOperation" xmi:id="_s8FwBf8MEem4dONaAfrVDg" name="createProduct">
-      <output xmi:id="_s8FwBv8MEem4dONaAfrVDg" lower="1" name="output" target="_s8D6-P8MEem4dONaAfrVDg"/>
-      <input xmi:id="_s8FwB_8MEem4dONaAfrVDg" lower="1" name="input" target="_s8D6-P8MEem4dONaAfrVDg"/>
-    </elements>
-    <elements xsi:type="operation:UnboundOperation" xmi:id="_s8FwCP8MEem4dONaAfrVDg" name="createShipper">
-      <output xmi:id="_s8FwCf8MEem4dONaAfrVDg" lower="1" name="output" target="_s8EiBv8MEem4dONaAfrVDg"/>
-      <input xmi:id="_s8FwCv8MEem4dONaAfrVDg" lower="1" name="input" target="_s8EiBv8MEem4dONaAfrVDg"/>
-    </elements>
-    <elements xsi:type="operation:UnboundOperation" xmi:id="_s8FwC_8MEem4dONaAfrVDg" name="getAllInternationalOrders">
-      <output xmi:id="_s8FwDP8MEem4dONaAfrVDg" lower="1" name="output" target="_s8DT6f8MEem4dONaAfrVDg"/>
-    </elements>
-    <elements xsi:type="operation:UnboundOperation" xmi:id="_s8FwDf8MEem4dONaAfrVDg" name="getAllOrders">
-      <output xmi:id="_s8FwDv8MEem4dONaAfrVDg" lower="1" name="output" target="_s8FwD_8MEem4dONaAfrVDg"/>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8FwD_8MEem4dONaAfrVDg" name="OrderInforQuery">
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8FwEP8MEem4dONaAfrVDg" lower="1" upper="-1" name="orderDetails" target="_s8D62_8MEem4dONaAfrVDg" aggregation="true" binding="_JYnRs-q1EemUZMITjXqp8w" relationMemberType="BOUND" getterExpression="self.orderDetails"/>
@@ -488,13 +453,6 @@
     </elements>
   </elements>
   <elements xsi:type="accesspoint:AccessPoint" xmi:id="_BwhYMAVjEeqKgZHIs7Kffw" name="InternalAP">
-    <exposedServices xmi:id="_BwhYMQVjEeqKgZHIs7Kffw" operation="_s8FwDf8MEem4dONaAfrVDg"/>
-    <exposedServices xmi:id="_BwhYMgVjEeqKgZHIs7Kffw" operation="_s8FwC_8MEem4dONaAfrVDg"/>
-    <exposedServices xmi:id="_BwhYMwVjEeqKgZHIs7Kffw" operation="_s8FI8v8MEem4dONaAfrVDg"/>
-    <exposedServices xmi:id="_BwhYNAVjEeqKgZHIs7Kffw" operation="_s8EiEP8MEem4dONaAfrVDg"/>
-    <exposedServices xmi:id="_BwhYNQVjEeqKgZHIs7Kffw" operation="_s8FwCP8MEem4dONaAfrVDg"/>
-    <exposedServices xmi:id="_BwhYNgVjEeqKgZHIs7Kffw" operation="_s8FwBf8MEem4dONaAfrVDg"/>
-    <exposedServices xmi:id="_BwhYNwVjEeqKgZHIs7Kffw" operation="_s8EiDf8MEem4dONaAfrVDg"/>
     <exposedGraphs xmi:id="_BwhYOAVjEeqKgZHIs7Kffw" name="ordersAssignedToEmployee" upper="-1" target="_s8FwD_8MEem4dONaAfrVDg" getterExpression="northwind::entities::Employee.orders"/>
   </elements>
   <elements xsi:type="accesspoint:AccessPoint" xmi:id="_BwhYOwVjEeqKgZHIs7Kffw" name="ExternalAP">

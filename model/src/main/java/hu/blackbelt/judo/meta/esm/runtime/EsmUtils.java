@@ -250,10 +250,10 @@ public class EsmUtils {
         transferObjectType.getGeneralizations().stream().map(g -> g.getTarget())
                 .filter(to -> to instanceof TransferObjectType)
                 .map(to -> (TransferObjectType) to)
-                .filter(to -> to.getMapping() != null)
+                .filter(to -> to.getMapping() != null && to.getMapping().getTarget() instanceof EntityType)
                 .forEach(s -> {
-                	final Optional<Operation> boundOperation = ((EntityType)s.getMapping()).getOperations().stream()
-							.filter(o -> o.getName().equalsIgnoreCase(name) && o.getBody() != null && o.getBody().trim().length() > 0).findAny();
+                    final Optional<Operation> boundOperation = ((EntityType) s.getMapping().getTarget()).getOperations().stream()
+                            .filter(o -> o.getName().equalsIgnoreCase(name) && o.getBody() != null && o.getBody().trim().length() > 0).findAny();
                     if (boundOperation.isPresent()) {
                         implementations.add(boundOperation.get().getBody());
                     } else {
