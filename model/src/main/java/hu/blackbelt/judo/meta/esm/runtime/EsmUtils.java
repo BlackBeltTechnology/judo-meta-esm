@@ -212,7 +212,7 @@ public class EsmUtils {
                 .filter(to -> to instanceof TransferObjectType)
                 .map(to -> (TransferObjectType) to)
                 .filter(to -> to.getMapping() != null)
-                .flatMap(mto -> mto.getExposedOperations().stream())
+                .flatMap(mto -> mto.getOperations().stream())
                 .map(o -> o.getName())
                 .collect(Collectors.toSet());
         operationNames.addAll(operationNamesSet);
@@ -228,7 +228,7 @@ public class EsmUtils {
     public static EList<String> getAllOperationNames(final TransferObjectType transferObjectType) {
         EList<String> operationNames = new UniqueEList<>();
 
-        Set<String> operationNamesSet = transferObjectType.getExposedOperations().stream()
+        Set<String> operationNamesSet = transferObjectType.getOperations().stream()
                 .map(o -> o.getName())
                 .collect(Collectors.toSet());
 
