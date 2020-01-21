@@ -170,8 +170,8 @@ public class Services {
 		elements.addAll(getAllAttributes(cls));
 		elements.addAll(getAllRelations(cls));
 		
-		if (cls instanceof EntityType) {
-			elements.addAll(getAllOperations((EntityType)cls));
+		if (cls instanceof TransferObjectType) {
+			elements.addAll(getAllOperations((TransferObjectType)cls));
 		}
 		
 		return elements.stream()
@@ -595,24 +595,24 @@ public class Services {
         
     // returns true if two operations are compatible from inheritance point of view
     // TODO: parameter checking is missing
-    public static boolean isOperationCompatible(OperationDeclaration self, OperationDeclaration operation) {
+    public static boolean isOperationCompatible(Operation self, Operation operation) {
     	return self.getName().equalsIgnoreCase(operation.getName());
     }
     
     // returns 
-    public static EList<Operation> getInheritedOperations(EntityType self) {
+    public static EList<Operation> getInheritedOperations(TransferObjectType self) {
     	UniqueEList<Operation> result = new UniqueEList<>();
     	
     	for (Class cls : getSuperClasses(self)) {
-    		if (cls instanceof EntityType) {
-    			result.addAll(getAllOperations((EntityType)cls));
+    		if (cls instanceof TransferObjectType) {
+    			result.addAll(getAllOperations((TransferObjectType)cls));
     		}
     	}
 
     	return result;
     }
 
-    public static EList<Operation> getAllOperations(EntityType self) {
+    public static EList<Operation> getAllOperations(TransferObjectType self) {
     	UniqueEList<Operation> result = new UniqueEList<>();
     	
     	result.addAll(getVisibleInheritedOperations(self));
@@ -621,7 +621,7 @@ public class Services {
     	return result;
     }
 
-    public static EList<Operation> getVisibleInheritedOperations(EntityType self) {
+    public static EList<Operation> getVisibleInheritedOperations(TransferObjectType self) {
     	UniqueEList<Operation> result = new UniqueEList<>();
     	
     	getInheritedOperations(self).stream()
