@@ -42,7 +42,7 @@ public class EsmUtilsTest {
         final String operationName = "operation";
 
         Operation operation0 = newOperationBuilder().withName(operationName)
-                .withOperationModfier(OperationModifier.ABSTRACT)
+                .withModifier(OperationModifier.ABSTRACT)
                 .build();
         EntityType baseMapping = newEntityTypeBuilder().withName("baseMapping").withOperations(operation0).build();
         baseMapping.setMapping(newMappingBuilder().withTarget(baseMapping).build());
