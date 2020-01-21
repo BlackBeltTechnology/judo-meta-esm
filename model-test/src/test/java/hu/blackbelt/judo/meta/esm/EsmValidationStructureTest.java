@@ -6,7 +6,6 @@ import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionExcep
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
-import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
@@ -33,7 +32,6 @@ import java.util.Collections;
 
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newPackageBuilder;
-import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newOperationBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.*;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
 
@@ -144,61 +142,61 @@ public class EsmValidationStructureTest {
 				Collections.emptyList());
 	}
 
-	@Test
-	void testInheritedOperationAndSequenceNamesAreUnique() throws Exception {
-		log.info("Testing constraint: InheritedOperationAndSequenceNamesAreUnique");
-
-		Operation bo = newOperationBuilder().withName("bo").build();
-		EntitySequence es = newEntitySequenceBuilder().withName("bo").build();
-
-		EntityType entityType = newEntityTypeBuilder().withName("entityType").withOperations(bo).build();
-		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
-
-		EntityType entityType2 = newEntityTypeBuilder().withName("entityType2").withSequences(es).build();
-		entityType2.setMapping(newMappingBuilder().withTarget(entityType2).build());
-
-		EntityType entityType3 = newEntityTypeBuilder().withName("entityType3").build();
-		entityType3.setMapping(newMappingBuilder().withTarget(entityType3).build());
-
-		entityType3.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType).build());
-		entityType3.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType2).build());
-
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, entityType2, entityType3))
-				.build();
-
-		esmModel.addContent(m);
-		runEpsilon(ImmutableList.of(
-				"InheritedOperationAndSequenceNamesAreUnique|Entity type: entityType3 has inherited operation(s) and inherited entity sequence(s) of the same name."),
-				Collections.emptyList());
-	}
-
-	@Test
-	void testInheritedOperationAndConstraintNamesAreUnique() throws Exception {
-		log.info("Testing constraint: InheritedOperationAndConstraintNamesAreUnique");
-
-		Operation bo = newOperationBuilder().withName("bo").build();
-		InvariantConstraint ic = newInvariantConstraintBuilder().withName("bo").build();
-
-		EntityType entityType = newEntityTypeBuilder().withName("entityType").withOperations(bo).build();
-		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
-
-		EntityType entityType2 = newEntityTypeBuilder().withName("entityType2").withConstraints(ic).build();
-		entityType2.setMapping(newMappingBuilder().withTarget(entityType2).build());
-
-		EntityType entityType3 = newEntityTypeBuilder().withName("entityType3").build();
-		entityType3.setMapping(newMappingBuilder().withTarget(entityType3).build());
-
-		entityType3.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType).build());
-		entityType3.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType2).build());
-
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, entityType2, entityType3))
-				.build();
-
-		esmModel.addContent(m);
-		runEpsilon(ImmutableList.of(
-				"InheritedOperationAndConstraintNamesAreUnique|Entity type: entityType3 has inherited operation(s) and inherited constraint(s) of the same name."),
-				Collections.emptyList());
-	}
+//	@Test
+//	void testInheritedOperationAndSequenceNamesAreUnique() throws Exception {
+//		log.info("Testing constraint: InheritedOperationAndSequenceNamesAreUnique");
+//
+//		Operation bo = newOperationBuilder().withName("bo").build();
+//		EntitySequence es = newEntitySequenceBuilder().withName("bo").build();
+//
+//		EntityType entityType = newEntityTypeBuilder().withName("entityType").withOperations(bo).build();
+//		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+//
+//		EntityType entityType2 = newEntityTypeBuilder().withName("entityType2").withSequences(es).build();
+//		entityType2.setMapping(newMappingBuilder().withTarget(entityType2).build());
+//
+//		EntityType entityType3 = newEntityTypeBuilder().withName("entityType3").build();
+//		entityType3.setMapping(newMappingBuilder().withTarget(entityType3).build());
+//
+//		entityType3.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType).build());
+//		entityType3.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType2).build());
+//
+//		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, entityType2, entityType3))
+//				.build();
+//
+//		esmModel.addContent(m);
+//		runEpsilon(ImmutableList.of(
+//				"InheritedOperationAndSequenceNamesAreUnique|Entity type: entityType3 has inherited operation(s) and inherited entity sequence(s) of the same name."),
+//				Collections.emptyList());
+//	}
+//
+//	@Test
+//	void testInheritedOperationAndConstraintNamesAreUnique() throws Exception {
+//		log.info("Testing constraint: InheritedOperationAndConstraintNamesAreUnique");
+//
+//		Operation bo = newOperationBuilder().withName("bo").build();
+//		InvariantConstraint ic = newInvariantConstraintBuilder().withName("bo").build();
+//
+//		EntityType entityType = newEntityTypeBuilder().withName("entityType").withOperations(bo).build();
+//		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+//
+//		EntityType entityType2 = newEntityTypeBuilder().withName("entityType2").withConstraints(ic).build();
+//		entityType2.setMapping(newMappingBuilder().withTarget(entityType2).build());
+//
+//		EntityType entityType3 = newEntityTypeBuilder().withName("entityType3").build();
+//		entityType3.setMapping(newMappingBuilder().withTarget(entityType3).build());
+//
+//		entityType3.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType).build());
+//		entityType3.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType2).build());
+//
+//		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, entityType2, entityType3))
+//				.build();
+//
+//		esmModel.addContent(m);
+//		runEpsilon(ImmutableList.of(
+//				"InheritedOperationAndConstraintNamesAreUnique|Entity type: entityType3 has inherited operation(s) and inherited constraint(s) of the same name."),
+//				Collections.emptyList());
+//	}
 
 	// generalization.evl
 	@Test

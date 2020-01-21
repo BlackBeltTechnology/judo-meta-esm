@@ -42,7 +42,7 @@ public class EsmEpsilonValidator {
                                 .resource(esmModel.getResource())
                                 .validateModel(false)
                                 .build()))
-                .injectContexts(singletonMap("esmUtils", new EsmUtils(esmModel.getResourceSet(), false)))
+                .injectContexts(singletonMap("esmUtils", new EsmUtils()))
                 .build();
 
         try {

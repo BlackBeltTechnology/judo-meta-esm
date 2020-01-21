@@ -33,19 +33,19 @@ context ESM!TransferObjectType {
 //        message: "Transfer object type: " + self.name + " is inheriting operation(s) having the same name from unrelated transfer object types."
 //    }
     
-    constraint InheritedOperationAndAttributeNamesAreUnique {
-        guard: self.mapping.isDefined()
-        check: not esmUtils.getInheritedAttributeNames(self).exists(name | esmUtils.getInheritedOperationNames(self)
-                    .exists(a | name.toLowerCase() == a.toLowerCase()))
-        message: "Transfer object type: " + self.name + " has inherited operation(s) and inherited attribute(s) of the same name." 
-    }
-
-    constraint InheritedOperationAndRelationNamesAreUnique {
-        guard: self.mapping.isDefined()
-        check: not esmUtils.getInheritedRelationNames(self).exists(name | esmUtils.getInheritedOperationNames(self)
-                    .exists(a | name.toLowerCase() == a.toLowerCase()))
-        message:  "Transfer object type: " + self.name + " has inherited operation(s) and inherited relation(s) of the same name."
-    }
+//    constraint InheritedOperationAndAttributeNamesAreUnique {
+//        guard: self.mapping.isDefined()
+//        check: not esmUtils.getInheritedAttributeNames(self).exists(name | esmUtils.getInheritedOperationNames(self)
+//                    .exists(a | name.toLowerCase() == a.toLowerCase()))
+//        message: "Transfer object type: " + self.name + " has inherited operation(s) and inherited attribute(s) of the same name."
+//    }
+//
+//    constraint InheritedOperationAndRelationNamesAreUnique {
+//        guard: self.mapping.isDefined()
+//        check: not esmUtils.getInheritedRelationNames(self).exists(name | esmUtils.getInheritedOperationNames(self)
+//                    .exists(a | name.toLowerCase() == a.toLowerCase()))
+//        message:  "Transfer object type: " + self.name + " has inherited operation(s) and inherited relation(s) of the same name."
+//    }
     
     constraint TargetOfMappingMustBeEntityType {
         guard: self.mapping.isDefined()

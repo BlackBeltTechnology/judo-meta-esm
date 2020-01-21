@@ -8,11 +8,12 @@ import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
+import hu.blackbelt.judo.meta.esm.operation.OperationModifier;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
-import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
 import org.eclipse.emf.common.notify.Notifier;
 import org.eclipse.emf.common.util.BasicEList;
+import org.eclipse.emf.common.util.ECollections;
 import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.common.util.UniqueEList;
 import org.eclipse.emf.ecore.EObject;
@@ -20,6 +21,8 @@ import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.regex.Pattern;
@@ -32,31 +35,12 @@ public class EsmUtils {
 
     private static final Logger log = LoggerFactory.getLogger(EsmUtils.class);
 
-    private boolean failOnError;
-
-    private EsmModelResourceSupport esmModelResourceSupport;
-
     public static final String NAMESPACE_SEPARATOR = "::";
+    public static final String OPERATION_SEPARATOR = ".";
 
     public EsmUtils() {
         // Dummy constructor for eclipse. It has to be defined in plugin.xml to be able to access the class itself,
         // but the working instance is created by the esm-plugin-validator.evl
-    }
-
-    public EsmUtils(final ResourceSet resourceSet) {
-        this(resourceSet, false);
-    }
-
-    public EsmUtils(final ResourceSet resourceSet, final boolean failOnError) {
-        this.failOnError = failOnError;
-
-        this.esmModelResourceSupport = EsmModelResourceSupport.esmModelResourceSupportBuilder().resourceSet(resourceSet)
-                .build();
-
-    }
-
-    public void setFailOnError(final boolean failOnError) {
-        this.failOnError = failOnError;
     }
 
     /**
@@ -93,6 +77,10 @@ public class EsmUtils {
         fqName = ((Model) container).getName() + NAMESPACE_SEPARATOR + fqName;
 
         return fqName;
+    }
+
+    public static String getTransferOperationFQName(Operation operation) {
+        return getNamespaceElementFQName((NamespaceElement) operation.eContainer()) + OPERATION_SEPARATOR + operation.getName();
     }
 
     /**
@@ -179,109 +167,6 @@ public class EsmUtils {
     }
 
     /**
-     * Get set of all inherited named element (except operations) names of a given type.
-     *
-     * @param type entity type
-     * @return set of the names of inherited named elements
-     */
-    public static Set<String> getInheritedNamedElementNames(final hu.blackbelt.judo.meta.esm.structure.Class type) {
-        if (type instanceof EntityType) {
-            return Stream.of(getInheritedAttributeNames(type),
-                    getInheritedRelationNames(type),
-                    getInheritedConstraintNames((EntityType) type),
-                    getInheritedSequenceNames((EntityType) type))
-                    .flatMap(s -> s.stream())
-                    .collect(Collectors.toSet());
-        } else {
-            return Stream.of(getInheritedAttributeNames(type),
-                    getInheritedRelationNames(type))
-                    .flatMap(s -> s.stream())
-                    .collect(Collectors.toSet());
-        }
-    }
-
-    /**
-     * Get unique list of all inherited operation names of a given transfer object type.
-     *
-     * @param transferObjectType transfer object type
-     * @return unique list of the names of inherited operations
-     */
-    public static EList<String> getInheritedOperationNames(final TransferObjectType transferObjectType) {
-        EList<String> operationNames = new UniqueEList<>();
-        Set<String> operationNamesSet = getAllSuperTypes(transferObjectType).stream()
-                .filter(to -> to instanceof TransferObjectType)
-                .map(to -> (TransferObjectType) to)
-                .filter(to -> to.getMapping() != null)
-                .flatMap(mto -> mto.getOperations().stream())
-                .map(o -> o.getName())
-                .collect(Collectors.toSet());
-        operationNames.addAll(operationNamesSet);
-        return operationNames;
-    }
-
-    /**
-     * Get unique list of all operation names (inherited and not inherited) of a given mapped transfer object type.
-     *
-     * @param transferObjectType transfer object type
-     * @return unique list of the names of all operations
-     */
-    public static EList<String> getAllOperationNames(final TransferObjectType transferObjectType) {
-        EList<String> operationNames = new UniqueEList<>();
-
-        Set<String> operationNamesSet = transferObjectType.getOperations().stream()
-                .map(o -> o.getName())
-                .collect(Collectors.toSet());
-
-        operationNamesSet.addAll(getInheritedOperationNames(transferObjectType));
-        operationNames.addAll(operationNamesSet);
-        return operationNames;
-    }
-
-    /**
-     * Get list of all implementations of a given inherited operation.
-     *
-     * @param transferObjectType transfer object type
-     * @param name
-     * @return list of the implementations of a given inherited operation
-     */
-    public static EList<String> getInheritedOperationImplementationsByName(final TransferObjectType transferObjectType, final String name) {
-        EList<String> implementations = new BasicEList<>();
-
-        transferObjectType.getGeneralizations().stream().map(g -> g.getTarget())
-                .filter(to -> to instanceof TransferObjectType)
-                .map(to -> (TransferObjectType) to)
-                .filter(to -> to.getMapping() != null && to.getMapping().getTarget() instanceof EntityType)
-                .forEach(s -> {
-                    final Optional<Operation> boundOperation = ((EntityType) s.getMapping().getTarget()).getOperations().stream()
-                            .filter(o -> o.getName().equalsIgnoreCase(name) && o.getBody() != null && o.getBody().trim().length() > 0).findAny();
-                    if (boundOperation.isPresent()) {
-                        implementations.add(boundOperation.get().getBody());
-                    } else {
-                        implementations.addAll(getInheritedOperationImplementationsByName(s, name));
-                    }
-                });
-        return implementations;
-    }
-
-    /**
-     * Get the implementation of a given inherited operation.
-     *
-     * @param transferObjectType transfer object type
-     * @param name
-     * @return OperationBody implementation of a given inherited operation
-     */
-    public static String getInheritedOperationImplementationByName(final TransferObjectType transferObjectType, final String name) {
-        EList<String> implementations = getInheritedOperationImplementationsByName(transferObjectType, name);
-        if (implementations.size() > 1) {
-            throw new IllegalStateException("Multiple implementation found and not overriden by transfer object type");
-        } else if (implementations.isEmpty()) {
-            return null;
-        } else {
-            return implementations.get(0);
-        }
-    }
-
-    /**
      * Add term measures of a given measure recursively to a list.
      *
      * @param measure measure
@@ -298,6 +183,97 @@ public class EsmUtils {
                     .filter(m -> !terms.contains(m)).filter(m -> !m.getTerms().isEmpty()).collect(Collectors.toSet());
             terms.addAll(newDerivedTerms);
             newDerivedTerms.forEach(s -> addTermMeasures(s, terms));
+        }
+    }
+
+    public static EList<Operation> getAllOperationsOfEntityType(final EntityType entityType, final boolean staticOperation, final boolean withImplementation) {
+        final EList<Operation> newOperations = ECollections.asEList(entityType.getOperations().stream()
+                .filter(op -> staticOperation ? op.getModifier() == OperationModifier.STATIC : op.getModifier() != OperationModifier.STATIC)
+                .collect(Collectors.toList()));
+        final EList<EntityType> visited = new BasicEList<>();
+        visited.add(entityType);
+        return collectAllOperationsOfSuperEntityTypes(entityType, newOperations, staticOperation, withImplementation, visited);
+    }
+
+    private static EList<Operation> collectAllOperationsOfSuperEntityTypes(final EntityType entityType, final EList<Operation> operationsCollected, final boolean staticOperation, final boolean withImplementation, final EList<EntityType> visited) {
+        final List<Operation> newOperations = entityType.getOperations().stream()
+                .filter(op -> staticOperation ? op.getModifier() == OperationModifier.STATIC : op.getModifier() != OperationModifier.STATIC)
+                .filter(op -> withImplementation ? op.getModifier() != OperationModifier.ABSTRACT : true)
+                .filter(op -> !operationsCollected.stream().anyMatch(oc -> Objects.equals(oc.getName(), op.getName())))
+                .collect(Collectors.toList());
+
+        operationsCollected.addAll(newOperations);
+
+        entityType.getGeneralizations().stream()
+                .map(c -> c.getTarget())
+                .filter(c -> c instanceof EntityType).map(c -> (EntityType) c)
+                .forEach(superEntityType -> {
+                    if (!visited.contains(superEntityType)) {
+                        visited.add(superEntityType);
+                        collectAllOperationsOfSuperEntityTypes(superEntityType, operationsCollected, staticOperation, withImplementation, visited);
+                    }
+                });
+
+        return operationsCollected;
+    }
+
+    public static EList<Operation> getAllOperationsOfTransferObjectType(final TransferObjectType transferObjectType, final boolean staticOperation, final boolean withImplementation) {
+        final EList<Operation> newOperations = ECollections.asEList(transferObjectType.getOperations().stream()
+                .filter(op -> staticOperation ? op.getModifier() == OperationModifier.STATIC : op.getModifier() != OperationModifier.STATIC)
+                .collect(Collectors.toList()));
+        final EList<TransferObjectType> visited = new BasicEList<>();
+        visited.add(transferObjectType);
+        return collectAllOperationsOfSuperTransferObjectTypes(transferObjectType, newOperations, staticOperation, withImplementation, visited);
+    }
+
+    private static EList<Operation> collectAllOperationsOfSuperTransferObjectTypes(final TransferObjectType transferObjectType, final EList<Operation> operationsCollected, final boolean staticOperation, final boolean withImplementation, final EList<TransferObjectType> visited) {
+        final List<Operation> newOperations = transferObjectType.getOperations().stream()
+                .filter(op -> staticOperation ? op.getModifier() == OperationModifier.STATIC : op.getModifier() != OperationModifier.STATIC)
+                .filter(op -> !operationsCollected.stream().anyMatch(oc -> Objects.equals(oc.getName(), op.getName())))
+                .collect(Collectors.toList());
+
+        operationsCollected.addAll(newOperations);
+
+        transferObjectType.getGeneralizations().stream()
+                .map(c -> c.getTarget())
+                .filter(c -> c instanceof TransferObjectType).map(c -> (TransferObjectType) c)
+                .forEach(superTransferObjectType -> {
+                    if (!visited.contains(superTransferObjectType)) {
+                        visited.add(superTransferObjectType);
+                        collectAllOperationsOfSuperTransferObjectTypes(superTransferObjectType, operationsCollected, staticOperation, withImplementation, visited);
+                    }
+                });
+
+        return operationsCollected;
+    }
+
+    public static Optional<Operation> getBoundOperationOfEntityTypeByName(final EntityType entityType, final String name) {
+        return getAllOperationsOfEntityType(entityType, false, true).stream().filter(op -> Objects.equals(name, op.getName())).findAny();
+    }
+
+    public static Optional<Operation> getBoundOperationOfTransferObjectTypeByName(final TransferObjectType transferObjectType, final String name) {
+        return getAllOperationsOfTransferObjectType(transferObjectType, false, true).stream().filter(op -> Objects.equals(name, op.getName())).findAny();
+    }
+
+    public static Optional<Operation> getUnoundOperationOfTransferObjectTypeByName(final TransferObjectType transferObjectType, final String name) {
+        return getAllOperationsOfTransferObjectType(transferObjectType, true, true).stream().filter(op -> Objects.equals(name, op.getName())).findAny();
+    }
+
+    public static Optional<Operation> resolveBindingOfOperation(final TransferObjectType transferObjectType, final Operation transferOperation) {
+        if (!transferOperation.isBound()) {
+            return Optional.empty();
+        }
+
+        if (transferOperation.getModifier() == OperationModifier.STATIC) {
+            return getAllContents(transferObjectType, Operation.class)
+                    .filter(op -> Objects.equals(getTransferOperationFQName(op), transferOperation.getBinding()))
+                    .findAny();
+        } else if (transferObjectType.getMapping() != null) {
+            return getAllOperationsOfEntityType(((EntityType) transferObjectType.getMapping().getTarget()), false, false).stream()
+                    .filter(op -> Objects.equals(op.getName(), transferOperation.getBinding()))
+                    .findAny();
+        } else {
+            return Optional.empty();
         }
     }
 
