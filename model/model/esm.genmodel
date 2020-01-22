@@ -260,7 +260,6 @@
         extensibleProviderFactory="true" childCreationExtenders="true" fileExtensions="judo-meta-esm-accesspoint"
         ecorePackage="esm.ecore#//accesspoint">
       <genClasses ecoreClass="esm.ecore#//accesspoint/AccessPoint">
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//accesspoint/AccessPoint/exposedServices"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//accesspoint/AccessPoint/exposedGraphs"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/AccessPoint/demo"/>
       </genClasses>
@@ -274,12 +273,6 @@
             body="return this.getCRUDLabel() + &quot;  &quot; + this.getName() + &quot; : &quot; + this.getTarget().getName() + &quot; &quot; + this.getCardinalityLabel();"/>
         <genOperations ecoreOperation="esm.ecore#//accesspoint/ExposedGraph/getLineDisplayLabel"
             body="return this.getCardinalityLabel() + System.lineSeparator() + this.getName() + System.lineSeparator() + this.getCRUDLabel();"/>
-      </genClasses>
-      <genClasses ecoreClass="esm.ecore#//accesspoint/ExposedService">
-        <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//accesspoint/ExposedService/operation"/>
-        <genOperations ecoreOperation="esm.ecore#//accesspoint/ExposedService/getDisplayLabel"
-            body="return this.getOperation().getFQName() + this.getOperation().getParametersDisplayLabel();"/>
       </genClasses>
     </nestedGenPackages>
     <nestedGenPackages prefix="Gui" disposableProviderFactory="true" fileExtensions="judo-meta-esm-gui"
@@ -350,8 +343,6 @@
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//gui/Action/target"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//gui/Action/operation"/>
-        <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//gui/Action/resultView"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//gui/Action/faultViews"/>
@@ -384,10 +375,7 @@
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//gui/EntryMenuItem/selector"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//gui/ActionMenuItem">
-        <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//gui/ActionMenuItem/exposedService"/>
-      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//gui/ActionMenuItem"/>
       <genClasses ecoreClass="esm.ecore#//gui/UserInterface">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//gui/UserInterface/mainView"/>
@@ -415,8 +403,6 @@
         extensibleProviderFactory="true" childCreationExtenders="true" fileExtensions="judo-meta-esm-authorization"
         ecorePackage="esm.ecore#//authorization">
       <genClasses ecoreClass="esm.ecore#//authorization/AuthorizationResource">
-        <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//authorization/AuthorizationResource/operations"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//authorization/AuthorizationResource/includedAuthorizationResources"/>
       </genClasses>
@@ -468,27 +454,31 @@
         resource="XMI" disposableProviderFactory="true" dataTypeConverters="true"
         extensibleProviderFactory="true" childCreationExtenders="true" fileExtensions="judo-meta-esm-operation"
         ecorePackage="esm.ecore#//operation">
-      <genClasses image="false" ecoreClass="esm.ecore#//operation/Operation">
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/Operation/body"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//operation/Operation/output"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//operation/Operation/faults"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/Operation/customImplementation"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//operation/Operation/input"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/Operation/stateful"/>
-        <genOperations ecoreOperation="esm.ecore#//operation/Operation/getDisplayLabel"
-            body="return this.getName() + this.getParametersDisplayLabel();"/>
-        <genOperations ecoreOperation="esm.ecore#//operation/Operation/getParametersDisplayLabel"
-            body="String tmp = &quot;(&quot;;&#xA;&#xA;if (this.getInput() != null) tmp += this.getInput().getTarget().getName() + this.getInput().getCardinalityLabel();&#xA;tmp += &quot;)&quot;;&#xA;&#xA;if (this.getOutput() != null) tmp += &quot; : &quot; + this.getOutput().getTarget().getName() + this.getOutput().getCardinalityLabel();&#xA;&#xA;return tmp;    &#x9;&#xA;"/>
-      </genClasses>
-      <genClasses ecoreClass="esm.ecore#//operation/UnboundOperation"/>
-      <genClasses ecoreClass="esm.ecore#//operation/BoundOperation">
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/BoundOperation/abstract"/>
-        <genOperations ecoreOperation="esm.ecore#//operation/BoundOperation/getSeparator"
-            body="return &quot;.&quot;;"/>
-      </genClasses>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//operation/OperationModifier">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//operation/OperationModifier/NONE"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//operation/OperationModifier/ABSTRACT"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//operation/OperationModifier/STATIC"/>
+      </genEnums>
       <genClasses ecoreClass="esm.ecore#//operation/Parameter">
         <genOperations ecoreOperation="esm.ecore#//operation/Parameter/getDisplayLabel"
             body="return this.getName() + &quot; : &quot; + this.getTarget().getName()+ this.getCardinalityLabel();&#xA;"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//operation/Operation">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//operation/Operation/faults"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//operation/Operation/input"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//operation/Operation/output"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/Operation/customImplementation"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/Operation/body"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/Operation/stateful"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/Operation/modifier"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/Operation/binding"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/Operation/bound"/>
+        <genOperations ecoreOperation="esm.ecore#//operation/Operation/getDisplayLabel"
+            body="return this.getName() + this.getParametersDisplayLabel();"/>
+        <genOperations ecoreOperation="esm.ecore#//operation/Operation/getParametersDisplayLabel"
+            body="String tmp = &quot;(&quot;;&#xA;&#xA;if (this.getInput() != null) tmp += this.getInput().getTarget().getName() + this.getInput().getCardinalityLabel();&#xA;tmp += &quot;)&quot;;&#xA;&#xA;if (this.getOutput() != null) tmp += &quot; : &quot; + this.getOutput().getTarget().getName() + this.getOutput().getCardinalityLabel();&#xA;&#xA;return tmp;"/>
+        <genOperations ecoreOperation="esm.ecore#//operation/Operation/getSeparator"
+            body="return &quot;.&quot;;"/>
       </genClasses>
     </nestedGenPackages>
   </genPackages>
