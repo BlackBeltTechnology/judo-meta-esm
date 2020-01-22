@@ -153,7 +153,7 @@
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//type"/>
       <metamodel href="http://www.eclipse.org/sirius/tree/1.0.0#/"/>
       <filters xsi:type="filter:CompositeFilterDescription" name="HideRelationCompartment" label="Hide relation compartment">
-        <filters xsi:type="filter:MappingFilter" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='AccessPoint']/@subContainerMappings[name='ExposedGraphCompartment']"/>
+        <filters xsi:type="filter:MappingFilter" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']"/>
       </filters>
       <concerns>
         <ownedConcernDescriptions name="activeRelationFilterConcern" filters="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@filters[name='HideRelationCompartment']"/>
@@ -1008,21 +1008,6 @@
           </style>
         </containerMappings>
         <containerMappings name="AccessPoint" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.6/@ownedTools[name='deleteAccessPoint']" createElements="false" domainClass="accesspoint::AccessPoint" childrenPresentation="VerticalStack">
-          <subContainerMappings name="ExposedServiceCompartment" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" semanticCandidatesExpression="var:self" domainClass="accesspoint::AccessPoint" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.0/@ownedTools[name='dropExposedService']" childrenPresentation="List">
-            <subNodeMappings name="ExposedService" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.6/@ownedTools[name='deleteExposedService']" semanticCandidatesExpression="aql:self.exposedServices" domainClass="namespace::Element">
-              <style xsi:type="style:SquareDescription" labelExpression="aql:self.oclAsType(accesspoint::ExposedService).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/exposedservice_4.gif" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
-                <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
-                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
-                <color xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
-              </style>
-            </subNodeMappings>
-            <style xsi:type="style:FlatContainerStyleDescription" borderSizeComputationExpression="1" labelSize="10" showIcon="false" hideLabelByDefault="true" widthComputationExpression="15">
-              <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
-              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
-              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
-              <foregroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='light_gray']"/>
-            </style>
-          </subContainerMappings>
           <subContainerMappings name="ExposedGraphCompartment" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" semanticCandidatesExpression="var:self" domainClass="accesspoint::AccessPoint" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.0/@ownedTools[name='dropExposedGraph']" childrenPresentation="List">
             <subNodeMappings name="ExposedGraph" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.6/@ownedTools[name='deleteExposedGraph']" semanticCandidatesExpression="aql:self.exposedGraphs" domainClass="namespace::NamedElement">
               <style xsi:type="style:SquareDescription" labelExpression="aql:self.oclAsType(accesspoint::ExposedGraph).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/exposedgraph.gif" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
@@ -1031,14 +1016,14 @@
                 <color xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
               </style>
             </subNodeMappings>
-            <style xsi:type="style:FlatContainerStyleDescription" borderSizeComputationExpression="1" labelSize="10" showIcon="false" hideLabelByDefault="true" widthComputationExpression="15">
+            <style xsi:type="style:FlatContainerStyleDescription" borderSizeComputationExpression="1" labelSize="10" showIcon="false" hideLabelByDefault="true" widthComputationExpression="20">
               <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
               <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
               <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
               <foregroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='light_gray']"/>
             </style>
           </subContainerMappings>
-          <style xsi:type="style:FlatContainerStyleDescription" borderSizeComputationExpression="2" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/accesspoint.gif" tooltipExpression="aql:self.getFQName()" roundedCorner="true">
+          <style xsi:type="style:FlatContainerStyleDescription" borderSizeComputationExpression="2" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/accesspoint.gif" tooltipExpression="aql:self.getFQName()" roundedCorner="true" widthComputationExpression="15">
             <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
@@ -1059,7 +1044,7 @@
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
-          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropExposedService" precondition="aql:true" forceRefresh="true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='AccessPoint']/@subContainerMappings[name='ExposedServiceCompartment']/@subNodeMappings[name='ExposedService']">
+          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropExposedService" precondition="aql:true" forceRefresh="true">
             <oldContainer name="oldSemanticContainer"/>
             <newContainer name="newSemanticContainer"/>
             <element name="element"/>
@@ -2354,11 +2339,6 @@
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//script"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//structure"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//type"/>
-    <categories name="Default">
-      <pages name="DiagramMain" labelExpression="Main" domainClass="diagram::DSemanticDiagram" semanticCandidateExpression="var:self">
-        <extends href="platform:/plugin/org.eclipse.sirius.properties.defaultrules/model/properties.odesign#//@extensions.0/@categories.0/@pages.0"/>
-      </pages>
-    </categories>
     <categories name="Generic">
       <groups name="Generic::NamedElementGroup" labelExpression="aql:'Properties of ' + self.getFQName()" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:TextDescription" name="name" labelExpression="Name:" valueExpression="aql:self.name">
@@ -2377,25 +2357,7 @@
           </conditionalStyles>
         </controls>
       </groups>
-      <groups name="Generic::DataMemberGroup" domainClass="structure::PrimitiveTypedElement" extends="//@extensions.0/@categories.1/@groups.0">
-        <controls xsi:type="properties:SelectDescription" name="dataType" labelExpression="Datatype:" valueExpression="aql:self.dataType" candidatesExpression="aql:self.getAllInstancesOf(type::Primitive)->sortedBy(t | t.oclAsType(namespace::NamedElement).getFQName())" candidateDisplayExpression="aql:candidate.oclAsType(namespace::NamedElement).getFQName()">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="dataType" valueExpression="var:newValue"/>
-          </initialOperation>
-          <style>
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
-        <controls xsi:type="properties:RadioDescription" name="required" labelExpression="Required:" valueExpression="aql:self.required" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="required" valueExpression="var:newValue"/>
-          </initialOperation>
-          <style>
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
-      </groups>
-      <groups name="Generic::ReferenceTypedElementGroup" domainClass="structure::ReferenceTypedElement" extends="//@extensions.0/@categories.1/@groups.0">
+      <groups name="Generic::ReferenceTypedElementGroup" domainClass="structure::ReferenceTypedElement" extends="//@extensions.0/@categories.0/@groups.0">
         <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="target" labelExpression="Target:" referenceNameExpression="target">
           <style>
             <labelFontFormat>bold</labelFontFormat>
@@ -2433,19 +2395,7 @@
           </conditionalStyles>
         </controls>
       </groups>
-      <groups name="Generic::ParameterGroup" domainClass="operation::Parameter" extends="//@extensions.0/@categories.1/@groups.2"/>
-      <groups name="Generic::AttributeBindingGroup" labelExpression="Bound" domainClass="structure::DataMember" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:SelectDescription" name="binding" labelExpression="Member:" valueExpression="aql:self.binding" candidatesExpression="aql:self.eContainer().oclAsType(structure::Class).getAllAttributes()->select(e | e.oclAsType(structure::DataMember).dataType = self.dataType)->sortedBy(e | e.name)" candidateDisplayExpression="aql:candidate.getFQName()">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="var:newValue"/>
-          </initialOperation>
-          <style>
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
-        <style expandedByDefault="true"/>
-      </groups>
-      <groups name="Generic::NamespaceElementGroup" domainClass="namespace::NamespaceElement" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.0">
+      <groups name="Generic::NamespaceElementGroup" domainClass="namespace::NamespaceElement" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
         <controls xsi:type="properties:SelectDescription" name="package" labelExpression="Package" valueExpression="aql:self.eContainer()" candidatesExpression="aql:self.getAllInstancesOf(namespace::Namespace)->excluding(self)->select(i | self.eAllContents()->excludes(i))->sortedBy(i | i.oclAsType(namespace::NamedElement).getFQName())" candidateDisplayExpression="aql:candidate.oclAsType(namespace::NamedElement).getFQName()">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(namespace::NamespaceElement)">
@@ -2455,73 +2405,6 @@
           <style>
             <labelFontFormat>bold</labelFontFormat>
           </style>
-        </controls>
-      </groups>
-    </categories>
-    <categories name="GenericReadOnly">
-      <groups name="GenericReadOnly::NamedElementGroup" labelExpression="aql:'Properties of ' + self.getFQName()" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:TextDescription" name="name" labelExpression="Name:" isEnabledExpression="aql:false" valueExpression="aql:self.name">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
-          </initialOperation>
-          <conditionalStyles preconditionExpression="aql:self.eClass().getEStructuralFeature('name').lowerBound = 1">
-            <style>
-              <labelFontFormat>bold</labelFontFormat>
-            </style>
-          </conditionalStyles>
-        </controls>
-      </groups>
-      <groups name="GenericReadOnly::PrimitiveTypedElementGroup" domainClass="structure::PrimitiveTypedElement" extends="//@extensions.0/@categories.2/@groups.0">
-        <controls xsi:type="properties:SelectDescription" name="dataType" labelExpression="Datatype:" isEnabledExpression="aql:false" valueExpression="aql:self.dataType" candidatesExpression="aql:self.getAllInstancesOf(type::Primitive)->sortedBy(t | t.oclAsType(namespace::NamedElement).getFQName())" candidateDisplayExpression="aql:candidate.oclAsType(namespace::NamedElement).getFQName()">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
-          </initialOperation>
-          <style>
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
-        <controls xsi:type="properties:RadioDescription" name="required" labelExpression="Required:" isEnabledExpression="aql:false" valueExpression="aql:self.required" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
-          </initialOperation>
-          <style>
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
-        <controls xsi:type="properties:RadioDescription" name="dataMemberType" labelExpression="Kind:" isEnabledExpression="aql:false" valueExpression="aql:structure::DataMemberType.getEEnumLiteral(self.dataType.toString())" candidatesExpression="aql:Sequence{structure::DataMemberType.getEEnumLiteral('ATTRIBUTE'), structure::DataMemberType.getEEnumLiteral('IDENTIFIER'), structure::DataMemberType.getEEnumLiteral('PROPERTY')}" candidateDisplayExpression="aql:candidate.oclAsType(ecore::EEnumLiteral).name" numberOfColumns="0">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
-          </initialOperation>
-          <style>
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
-      </groups>
-      <groups name="GenericReadOnly::ReferenceTypedElementGroup" domainClass="structure::ReferenceTypedElement" extends="//@extensions.0/@categories.2/@groups.0">
-        <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="target" labelExpression="Target:" isEnabledExpression="aql:false" referenceNameExpression="target">
-          <style>
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
-        <controls xsi:type="properties:TextDescription" name="lower" labelExpression="Lower:" isEnabledExpression="aql:false" valueExpression="aql:self.lower">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
-          </initialOperation>
-          <conditionalStyles preconditionExpression="aql:self.eClass().getEStructuralFeature('lower').lowerBound = 1">
-            <style>
-              <labelFontFormat>bold</labelFontFormat>
-            </style>
-          </conditionalStyles>
-        </controls>
-        <controls xsi:type="properties:TextDescription" name="upper" labelExpression="Upper:" isEnabledExpression="aql:false" valueExpression="aql:if self.upper = -1 then '*' else self.upper endif">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
-          </initialOperation>
-          <conditionalStyles preconditionExpression="aql:self.eClass().getEStructuralFeature('upper').lowerBound = 1">
-            <style>
-              <labelFontFormat>bold</labelFontFormat>
-            </style>
-          </conditionalStyles>
         </controls>
       </groups>
     </categories>
@@ -2539,12 +2422,12 @@
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//script"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//structure"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//type"/>
-    <categories name="Package">
+    <categories name="Namespace">
       <pages name="PackageMain" labelExpression="Main" domainClass="namespace::Package" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.0/@groups.0"/>
-      <groups name="Package::PropertiesGroup" domainClass="namespace::Package" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.5">
+      <groups name="Package::PropertiesGroup" domainClass="namespace::Package" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.2">
         <controls xsi:type="properties:RadioDescription" name="demoAccessPoint" labelExpression="Demo accesspoint:" isEnabledExpression="aql:self.eClass().getEStructuralFeature('demotAccessPoint').changeable" valueExpression="aql:self.demoAccessPoint" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(namespace::Model)">
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(namespace::Namespace)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="demoAccessPoint" valueExpression="var:newValue"/>
               <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.demoAccessPoint">
                 <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.createDemoAcccessPoint()"/>
@@ -2565,7 +2448,7 @@
       <pages name="OperationInputOutpuPage" labelExpression="Input/Output" domainClass="operation::Operation" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.6 //@extensions.1/@categories.1/@groups.1 //@extensions.1/@categories.1/@groups.2"/>
       <pages name="OperationBodyPage" labelExpression="Body" domainClass="operation::Operation" semanticCandidateExpression="var:self" preconditionExpression="aql:self.modifier &lt;> operation::OperationModifier::ABSTRACT and not self.bound" groups="//@extensions.1/@categories.1/@groups.4"/>
       <pages name="OperationFaultsPage" labelExpression="Faults" domainClass="operation::Operation" semanticCandidateExpression="var:self" preconditionExpression="aql:false" groups="//@extensions.1/@categories.1/@groups.3" indented="true"/>
-      <groups name="Operation::EntityPropertiesGroup" domainClass="operation::Operation" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType)" extends="//@extensions.0/@categories.1/@groups.0">
+      <groups name="Operation::EntityPropertiesGroup" domainClass="operation::Operation" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType)" extends="//@extensions.0/@categories.0/@groups.0">
         <controls xsi:type="properties:RadioDescription" name="modifier" labelExpression="Modifier:" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedOperation'" valueExpression="aql:operation::OperationModifier.getEEnumLiteral(self.modifier.toString())" candidatesExpression="aql:Sequence{operation::OperationModifier.getEEnumLiteral('NONE'), operation::OperationModifier.getEEnumLiteral('ABSTRACT'), operation::OperationModifier.getEEnumLiteral('STATIC')}" candidateDisplayExpression="aql:candidate.oclAsType(ecore::EEnumLiteral).name">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="modifier" valueExpression="aql:newValue.oclAsType(ecore::EEnumLiteral).instance"/>
@@ -2575,7 +2458,7 @@
           </style>
         </controls>
       </groups>
-      <groups name="Operation::InputGroup" labelExpression="Input parameter" semanticCandidateExpression="aql:self.oclAsType(operation::Operation).input" preconditionExpression="aql:self.oclAsType(operation::Operation).input &lt;> null" extends="//@extensions.0/@categories.1/@groups.3">
+      <groups name="Operation::InputGroup" labelExpression="Input parameter" domainClass="operation::Parameter" semanticCandidateExpression="aql:self.oclAsType(operation::Operation).input" preconditionExpression="aql:self.oclAsType(operation::Operation).input &lt;> null" extends="//@extensions.0/@categories.0/@groups.1">
         <controls xsi:type="properties:ButtonDescription" name="removeInput" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedOperation'" buttonLabelExpression="Remove input">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
@@ -2584,7 +2467,7 @@
           </initialOperation>
         </controls>
       </groups>
-      <groups name="Operation::OutputGroup" labelExpression="Output parameter" semanticCandidateExpression="aql:self.oclAsType(operation::Operation).output" preconditionExpression="aql:self.oclAsType(operation::Operation).output &lt;> null" extends="//@extensions.0/@categories.1/@groups.3">
+      <groups name="Operation::OutputGroup" labelExpression="Output parameter" domainClass="operation::Parameter" semanticCandidateExpression="aql:self.oclAsType(operation::Operation).output" preconditionExpression="aql:self.oclAsType(operation::Operation).output &lt;> null" extends="//@extensions.0/@categories.0/@groups.1">
         <controls xsi:type="properties:ButtonDescription" name="removeOutput" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedOperation'" buttonLabelExpression="Remove output">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
@@ -2711,7 +2594,7 @@
           </initialOperation>
         </controls>
       </groups>
-      <groups name="Operation::TransferObjectPropertiesGroup" domainClass="operation::Operation" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType)" extends="//@extensions.0/@categories.1/@groups.0">
+      <groups name="Operation::TransferObjectPropertiesGroup" domainClass="operation::Operation" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType)" extends="//@extensions.0/@categories.0/@groups.0">
         <controls xsi:type="properties:RadioDescription" name="modifier" isEnabledExpression="aql:self.eContainer().isMapped() or self.modifier = operation::OperationModifier::NONE" candidatesExpression="aql:Sequence{operation::OperationModifier.getEEnumLiteral('NONE'), operation::OperationModifier.getEEnumLiteral('STATIC')}" extends="//@extensions.1/@categories.1/@groups.0/@controls.0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::Operation)">
@@ -2752,7 +2635,7 @@
                       </initialOperation>
                     </buttons>
                     <page name="Default Page" domainClass="operation::Parameter" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.6/@controls.0/@controls.0/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.3/@groups.0"/>
-                    <groups name="Default Group" domainClass="operation::Parameter" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.2">
+                    <groups name="Default Group" domainClass="operation::Parameter" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.1">
                       <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
                     </groups>
                   </subModelOperations>
@@ -2779,7 +2662,7 @@
                       </initialOperation>
                     </buttons>
                     <page name="Default Page" domainClass="operation::Parameter" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.6/@controls.0/@controls.1/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.3/@groups.0"/>
-                    <groups name="Default Group" domainClass="operation::Parameter" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.2">
+                    <groups name="Default Group" domainClass="operation::Parameter" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.1">
                       <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
                     </groups>
                   </subModelOperations>
@@ -2800,7 +2683,7 @@
     </categories>
     <categories name="StaticNavigation">
       <pages name="StaticNavigation::Main" labelExpression="Main" domainClass="structure::StaticNavigation" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::StaticNavigation)" groups="//@extensions.1/@categories.2/@groups.0"/>
-      <groups name="StaticNavigation::BasicGroup" domainClass="structure::StaticNavigation" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.5">
+      <groups name="StaticNavigation::BasicGroup" domainClass="structure::StaticNavigation" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.2">
         <controls xsi:type="properties:LabelDescription" name="target" labelExpression="Target:" valueExpression="aql:self.target.getFQName()">
           <style>
             <labelFontFormat>bold</labelFontFormat>
@@ -2849,7 +2732,7 @@
     </categories>
     <categories name="StaticData">
       <pages name="StaticData::Main" labelExpression="Main" domainClass="structure::StaticData" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.3/@groups.0"/>
-      <groups name="StaticData::PropertiesGroup" domainClass="structure::StaticData" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.5">
+      <groups name="StaticData::PropertiesGroup" domainClass="structure::StaticData" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.2">
         <controls xsi:type="properties:SelectDescription" name="dataType" labelExpression="Datatype:" valueExpression="aql:self.dataType" candidatesExpression="aql:self.getAllInstancesOf(type::Primitive)->sortedBy(t | t.oclAsType(namespace::NamedElement).getFQName())" candidateDisplayExpression="aql:candidate.oclAsType(namespace::NamedElement).getFQName()">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="dataType" valueExpression="var:newValue"/>
@@ -2878,7 +2761,7 @@
     </categories>
     <categories name="Sequence">
       <pages name="Sequence::Main" labelExpression="Sequence" domainClass="structure::Sequence" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.4/@groups.0"/>
-      <groups name="Sequence::PropertiesGroup" domainClass="structure::Sequence" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.5">
+      <groups name="Sequence::PropertiesGroup" domainClass="structure::Sequence" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.2">
         <controls xsi:type="properties:TextDescription" name="structure::Sequence initialValue" labelExpression="aql:input.emfEditServices(self).getText(self.eClass().getEStructuralFeature('initialValue')) + ':'" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('initialValue'))" isEnabledExpression="aql:self.eClass().getEStructuralFeature('initialValue').changeable" valueExpression="aql:self.initialValue">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="initialValue" valueExpression="var:newValue"/>
@@ -2919,23 +2802,8 @@
     </categories>
     <categories name="Model">
       <pages name="ModelMain" labelExpression="Main" domainClass="namespace::Model" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.5/@groups.0"/>
-      <groups name="Model::PropertiesGroup" domainClass="namespace::Model" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.0">
-        <controls xsi:type="properties:RadioDescription" name="demoAccessPoint" labelExpression="Demo accesspoint:" isEnabledExpression="aql:self.eClass().getEStructuralFeature('demotAccessPoint').changeable" valueExpression="aql:self.demoAccessPoint" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(namespace::Model)">
-              <subModelOperations xsi:type="tool_1:SetValue" featureName="demoAccessPoint" valueExpression="var:newValue"/>
-              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.demoAccessPoint">
-                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.createDemoAcccessPoint()"/>
-              </subModelOperations>
-              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:not self.demoAccessPoint">
-                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.deleteDemoAcccessPoint()"/>
-              </subModelOperations>
-            </firstModelOperations>
-          </initialOperation>
-          <style>
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
+      <groups name="Model::PropertiesGroup" domainClass="namespace::Model" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
+        <controls xsi:type="properties:RadioDescription" name="demoAccessPoint" labelExpression="Demo accesspoint:" isEnabledExpression="aql:self.eClass().getEStructuralFeature('demotAccessPoint').changeable" valueExpression="aql:self.demoAccessPoint" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif " extends="//@extensions.1/@categories.0/@groups.0/@controls.0"/>
       </groups>
     </categories>
   </extensions>
@@ -2960,7 +2828,7 @@
     </categories>
     <categories name="NumericType">
       <pages name="NumericTypeMain" labelExpression="Main" domainClass="type::NumericType" semanticCandidateExpression="aql:self" preconditionExpression="aql:self.oclIsTypeOf(type::NumericType)" groups="//@extensions.2/@categories.1/@groups.0"/>
-      <groups name="NumericType::PropertiesGroup" domainClass="type::NumericType" extends="//@extensions.0/@categories.1/@groups.5">
+      <groups name="NumericType::PropertiesGroup" domainClass="type::NumericType" extends="//@extensions.0/@categories.0/@groups.2">
         <controls xsi:type="properties:TextDescription" name="type::NumericType precision" labelExpression="Precision:" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('precision'))" isEnabledExpression="aql:self.eClass().getEStructuralFeature('precision').changeable" valueExpression="aql:self.precision">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="precision" valueExpression="var:newValue"/>
@@ -2985,7 +2853,7 @@
     </categories>
     <categories name="StringType">
       <pages name="StringTypeMain" labelExpression="Main" domainClass="type::StringType" semanticCandidateExpression="aql:self" groups="//@extensions.2/@categories.2/@groups.0"/>
-      <groups name="StringType::PropertiesGroup" domainClass="type::StringType" extends="//@extensions.0/@categories.1/@groups.5">
+      <groups name="StringType::PropertiesGroup" domainClass="type::StringType" extends="//@extensions.0/@categories.0/@groups.2">
         <controls xsi:type="properties:TextDescription" name="type::StringType maxLength" labelExpression="Maximum length:" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('maxLength'))" isEnabledExpression="aql:self.eClass().getEStructuralFeature('maxLength').changeable" valueExpression="aql:self.maxLength">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="maxLength" valueExpression="var:newValue"/>
@@ -3005,7 +2873,7 @@
     </categories>
     <categories name="XMLType">
       <pages name="XMLTypeMain" labelExpression="Main" domainClass="type::XMLType" semanticCandidateExpression="aql:self" groups="//@extensions.2/@categories.3/@groups.0"/>
-      <groups name="XMLType::PropertiesGroup" domainClass="type::XMLType" extends="//@extensions.0/@categories.1/@groups.5">
+      <groups name="XMLType::PropertiesGroup" domainClass="type::XMLType" extends="//@extensions.0/@categories.0/@groups.2">
         <controls xsi:type="properties:TextDescription" name="type::XMLType xmlNamespace" labelExpression="XML namespace:" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('xmlNamespace'))" isEnabledExpression="aql:self.eClass().getEStructuralFeature('xmlNamespace').changeable" valueExpression="aql:self.xmlNamespace">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="xmlNamespace" valueExpression="var:newValue"/>
@@ -3030,11 +2898,11 @@
     </categories>
     <categories name="FlatPrimitiveType">
       <pages name="FlatPrimitiveTypeMain" labelExpression="Main" domainClass="type::FlatPrimitiveType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(type::PasswordType) or self.oclIsTypeOf(type::DateType) or self.oclIsTypeOf(type::BooleanType) or self.oclIsTypeOf(type::CustomType)" groups="//@extensions.2/@categories.4/@groups.0"/>
-      <groups name="FlatPrimitiveType::PropertiesGroup" domainClass="type::FlatPrimitiveType" extends="//@extensions.0/@categories.1/@groups.5"/>
+      <groups name="FlatPrimitiveType::PropertiesGroup" domainClass="type::FlatPrimitiveType" extends="//@extensions.0/@categories.0/@groups.2"/>
     </categories>
     <categories name="Enumeration">
       <pages name="EnumerationMain" labelExpression="Main" domainClass="type::EnumerationType" semanticCandidateExpression="var:self" groups="//@extensions.2/@categories.5/@groups.0"/>
-      <groups name="Enumeration::PropertiesGroup" domainClass="type::EnumerationType" extends="//@extensions.0/@categories.1/@groups.5">
+      <groups name="Enumeration::PropertiesGroup" domainClass="type::EnumerationType" extends="//@extensions.0/@categories.0/@groups.2">
         <controls xsi:type="properties:ListDescription" name="members" labelExpression="Members:" valueExpression="aql:self.members" displayExpression="aql:value.getDisplayLabel()">
           <actions labelExpression="New">
             <initialOperation>
@@ -3133,7 +3001,7 @@
     </categories>
     <categories name="EnumerationMember">
       <pages name="EnumerationMemberMain" labelExpression="Main" domainClass="type::EnumerationMember" semanticCandidateExpression="var:self" groups="//@extensions.2/@categories.6/@groups.0"/>
-      <groups name="EnumerationMember::PropertiesGroup" domainClass="type::EnumerationMember" extends="//@extensions.0/@categories.1/@groups.0">
+      <groups name="EnumerationMember::PropertiesGroup" domainClass="type::EnumerationMember" extends="//@extensions.0/@categories.0/@groups.0">
         <controls xsi:type="properties:TextDescription" name="type::EnumerationMember ordinal" labelExpression="Ordinal:" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('ordinal'))" isEnabledExpression="aql:self.eClass().getEStructuralFeature('ordinal').changeable" valueExpression="aql:self.ordinal">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="ordinal" valueExpression="var:newValue"/>
@@ -3148,7 +3016,7 @@
     </categories>
     <categories name="TimestampType">
       <pages name="TimestampTypeMain" labelExpression="Main" domainClass="type::TimestampType" semanticCandidateExpression="aql:self" groups="//@extensions.2/@categories.7/@groups.0"/>
-      <groups name="TimestampType::PropertiesGroup" domainClass="type::TimestampType" extends="//@extensions.0/@categories.1/@groups.5">
+      <groups name="TimestampType::PropertiesGroup" domainClass="type::TimestampType" extends="//@extensions.0/@categories.0/@groups.2">
         <controls xsi:type="properties:SelectDescription" name="type::TimestampType baseUnit" labelExpression="Base unit:" valueExpression="aql:self.eClass().getEStructuralFeature('baseUnit').oclAsType(ecore::EAttribute).eType.oclAsType(ecore::EEnum).getEEnumLiteralByLiteral(self.baseUnit.toString())" candidatesExpression="aql:self.eClass().getEStructuralFeature('baseUnit').oclAsType(ecore::EAttribute).eType.oclAsType(ecore::EEnum).eLiterals" candidateDisplayExpression="aql:candidate.oclAsType(ecore::EEnumLiteral).name">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
@@ -3175,7 +3043,7 @@
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//type"/>
     <categories name="Measure">
       <pages name="MeasureMain" domainClass="measure::Measure" semanticCandidateExpression="var:self" groups="//@extensions.3/@categories.0/@groups.0"/>
-      <groups name="Measure::PropertiesGroup" domainClass="measure::Measure" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.5">
+      <groups name="Measure::PropertiesGroup" domainClass="measure::Measure" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.2">
         <controls xsi:type="properties:TextDescription" name="measure::Measure symbol" labelExpression="Symbol:" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('symbol'))" isEnabledExpression="aql:self.eClass().getEStructuralFeature('symbol').changeable" valueExpression="aql:self.symbol">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="symbol" valueExpression="var:newValue"/>
@@ -3185,7 +3053,7 @@
     </categories>
     <categories name="Unit">
       <pages name="UnitMain" domainClass="measure::Unit" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(measure::Unit)" groups="//@extensions.3/@categories.1/@groups.0"/>
-      <groups name="Unit::PropertiesGroup" domainClass="measure::Unit" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.0">
+      <groups name="Unit::PropertiesGroup" domainClass="measure::Unit" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
         <controls xsi:type="properties:TextDescription" name="measure::Unit rateDividend" labelExpression="Rate dividend:" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('rateDividend'))" isEnabledExpression="aql:self.eClass().getEStructuralFeature('rateDividend').changeable" valueExpression="aql:self.rateDividend">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="rateDividend" valueExpression="var:newValue"/>
@@ -3260,7 +3128,7 @@
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//type"/>
     <categories name="EntityType">
       <pages name="EntityType::Main" labelExpression="Main" domainClass="structure::EntityType" semanticCandidateExpression="aql:self" preconditionExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'TransferObjectType'" groups="//@extensions.4/@categories.0/@groups.0"/>
-      <groups name="EntityType::PropertiesGroup" domainClass="structure::EntityType" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.5">
+      <groups name="EntityType::PropertiesGroup" domainClass="structure::EntityType" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.2">
         <controls xsi:type="properties:RadioDescription" name="abstract" labelExpression="Abstract:" isEnabledExpression="aql:self.eClass().getEStructuralFeature('abstract').changeable" valueExpression="aql:self.abstract" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="abstract" valueExpression="var:newValue"/>
@@ -3632,13 +3500,13 @@
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//type"/>
     <categories name="TransferObjectType">
       <pages name="TransferObjectType::Main" labelExpression="Main" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.0/@groups.0 //@extensions.5/@categories.0/@groups.1"/>
-      <groups name="TransferObjectType::PropertiesGroup" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.1/@groups.5">
+      <groups name="TransferObjectType::PropertiesGroup" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.2">
         <controls xsi:type="properties:HyperlinkDescription" name="entityType" labelExpression="Mapped EntityType:" valueExpression="aql:self.mapping" displayExpression="aql:if (self.isMapped()) then self.mapping.target.getFQName() else '&lt;no value>' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
           </initialOperation>
         </controls>
-        <controls xsi:type="properties:ListDescription" name="mixins" labelExpression="Mixins:" valueExpression="aql:self.getSuperClasses()" displayExpression="aql:value.getFQName()"/>
+        <controls xsi:type="properties:ListDescription" name="superTypes" labelExpression="Supertypes:" valueExpression="aql:self.getSuperClasses()" displayExpression="aql:value.getFQName()"/>
       </groups>
       <groups name="TransferObjectType::FilterGroup" labelExpression="Filter expression" domainClass="structure::TransferObjectType" semanticCandidateExpression="aql:self" preconditionExpression="aql:self.mapping &lt;> null">
         <controls xsi:type="properties:TextDescription" name="filterExpression" labelExpression="Filter expression:" valueExpression="aql:self.mapping.filter">
@@ -4013,16 +3881,6 @@
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="deleteable" valueExpression="var:newValue"/>
           </initialOperation>
-          <style>
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
-      </groups>
-    </categories>
-    <categories name="ExposedService">
-      <pages name="ExposedServiceMain" labelExpression="Main" domainClass="accesspoint::ExposedService" semanticCandidateExpression="var:self" groups="//@extensions.6/@categories.2/@groups.0"/>
-      <groups name="ExposedService::PropertiesGroup" labelExpression="Properties" domainClass="accesspoint::ExposedService" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:LabelDescription" name="operationName" labelExpression="Exposed operation:" displayExpression="aql:self.operation.getFQName()">
           <style>
             <labelFontFormat>bold</labelFontFormat>
           </style>
