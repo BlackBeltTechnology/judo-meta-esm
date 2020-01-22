@@ -592,11 +592,41 @@ public class Services {
 
     	return result;
     }
-        
+
     // returns true if two operations are compatible from inheritance point of view
     // TODO: parameter checking is missing
     public static boolean isOperationCompatible(Operation self, Operation operation) {
+    	if (self.getModifier() == OperationModifier.STATIC || operation.getModifier() == OperationModifier.STATIC) return false;
+    	
+		if (self.getInput() != null ^ operation.getInput() != null) return false;
+    	if (self.getInput() != null && operation.getInput() != null) {
+    		if (!getSelfAndAllSubtypes(self.getInput().getTarget()).contains(operation.getInput().getTarget())) return false;
+    	}
+    	
+		if (self.getOutput() != null ^ operation.getOutput() != null) return false;
+    	if (self.getOutput() != null && operation.getOutput() != null) {
+    		if (!getSelfAndAllSupertypes(self.getOutput().getTarget()).contains(operation.getOutput().getTarget())) return false;
+    	}
+
     	return self.getName().equalsIgnoreCase(operation.getName());
+    }
+    
+    // returns true if two operations are compatible from inheritance point of view
+    // TODO: parameter checking is missing
+    public static boolean isOperationBoundAllowed(Operation self, Operation operation) {
+    	if (self.getModifier() == OperationModifier.STATIC ^ operation.getModifier() == OperationModifier.STATIC) return false;
+    	
+		if (self.getInput() != null ^ operation.getInput() != null) return false;
+    	if (self.getInput() != null && operation.getInput() != null) {
+    		if (!self.getInput().getTarget().equals(operation.getInput().getTarget())) return false;
+    	}
+    	
+		if (self.getOutput() != null ^ operation.getOutput() != null) return false;
+    	if (self.getOutput() != null && operation.getOutput() != null) {
+    		if (!self.getOutput().getTarget().equals(operation.getOutput().getTarget())) return false;
+    	}
+
+    	return true;
     }
     
     // returns 
@@ -626,7 +656,7 @@ public class Services {
     	
     	getInheritedOperations(self).stream()
     		.filter(inheritedOperation -> self.getOperations().stream()
-    				.noneMatch(localOperation -> isOperationCompatible(inheritedOperation, localOperation)))
+    				.noneMatch(localOperation -> isOperationCompatible(localOperation, inheritedOperation)))
     		.forEach(result::add);
     	
     	return result;
