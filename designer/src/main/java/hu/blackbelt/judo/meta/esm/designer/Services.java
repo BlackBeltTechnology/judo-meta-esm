@@ -596,7 +596,7 @@ public class Services {
     // returns true if two operations are compatible from inheritance point of view
     // TODO: parameter checking is missing
     public static boolean isOperationCompatible(Operation self, Operation operation) {
-    	if (self.getModifier() == OperationModifier.STATIC || operation.getModifier() == OperationModifier.STATIC) return false;
+    	if (self.getModifier() == OperationModifier.STATIC ^ operation.getModifier() == OperationModifier.STATIC) return false;
     	
 		if (self.getInput() != null ^ operation.getInput() != null) return false;
     	if (self.getInput() != null && operation.getInput() != null) {
