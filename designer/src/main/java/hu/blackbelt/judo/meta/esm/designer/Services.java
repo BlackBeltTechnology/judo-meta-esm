@@ -311,28 +311,6 @@ public class Services {
     	return true;
     }
     
-    /*
-    public static boolean updateDemoAcccessPointExposedServices(Namespace self) {
-    	AccessPoint defaultAP = getDemoAcccessPoint(self);
-    	defaultAP.getExposedServices().clear();
-
-    	Iterator<UnboundOperation> iter = self.getElements().stream()
-				.filter(e -> e instanceof UnboundOperation)
-				.map(e -> (UnboundOperation) e)
-				.iterator();
-
-		while (iter.hasNext()) {
-			UnboundOperation operation = iter.next();
-			ExposedService es = AccesspointFactory.eINSTANCE.createExposedService();
-			defaultAP.getExposedServices().add(es);
-			
-			es.setOperation(operation);
-		}
-
-		return true;
-    }
-    */
-    
     public static boolean updateDemoAcccessPointExposedGraphs(Namespace self) {
     	AccessPoint defaultAP = getDemoAcccessPoint(self);
     	defaultAP.getExposedGraphs().clear();
@@ -357,8 +335,10 @@ public class Services {
     }
 
     public static boolean updateDemoAcccessPoint(Namespace self) {
-    	// updateDemoAcccessPointExposedServices(self);
-    	updateDemoAcccessPointExposedGraphs(self);
+    	if (self.isDemoAccessPoint()) {
+    		createDemoAcccessPoint(self);
+    		updateDemoAcccessPointExposedGraphs(self);
+    	}
     	
     	return true;
     }
@@ -374,6 +354,103 @@ public class Services {
     	}
 
     	return true;
+    }
+    
+
+    public static DataMember createAttributeBinding(TransferObjectType self, DataFeature dataFeature) {
+    	DataMember attr = StructureFactory.eINSTANCE.createDataMember();
+    	
+    	attr.setName(dataFeature.getName());
+    	attr.setDataType(dataFeature.getDataType());
+    	attr.setRequired(dataFeature.isRequired());
+    	attr.setDataMemberType(DataMemberType.BOUND);
+    	attr.setBinding(dataFeature);
+    	
+    	self.getAttributes().add(attr);
+    	
+    	return attr;
+    }
+    
+    public static OneWayRelationMember createRelationBinding(TransferObjectType self, RelationFeature relationFeature) {
+    	OneWayRelationMember rel = StructureFactory.eINSTANCE.createOneWayRelationMember();
+    	
+    	rel.setName(relationFeature.getName());
+    	rel.setTarget(relationFeature.getTarget());
+    	rel.setLower(relationFeature.getLower());
+    	rel.setUpper(relationFeature.getUpper());
+    	rel.setRelationMemberType(RelationMemberType.BOUND);
+    	rel.setBinding(relationFeature);
+    	
+    	self.getRelations().add(rel);
+    	
+    	return rel;
+    }
+    
+    public static Operation createOperationBinding(TransferObjectType self, Operation operation) {
+    	Operation op = OperationFactory.eINSTANCE.createOperation();
+    	
+    	op.setName(operation.getName());
+    	op.setBound(true);
+    	
+    	if (operation.getModifier() == OperationModifier.STATIC) {
+    		op.setModifier(OperationModifier.STATIC);
+    		op.setBinding(operation.getFQName());
+    	} else {
+    		op.setModifier(OperationModifier.NONE);
+    		op.setBinding(operation.getName());
+    	}
+    	
+    	if (operation.getInput() != null) {
+    		Parameter param = OperationFactory.eINSTANCE.createParameter();
+
+    		param.setName("input");
+    		param.setTarget(operation.getInput().getTarget());
+    		param.setLower(operation.getInput().getLower());
+    		param.setUpper(operation.getInput().getUpper());
+    		
+    		op.setInput(param);
+    	}
+    	
+    	if (operation.getOutput() != null) {
+    		Parameter param = OperationFactory.eINSTANCE.createParameter();
+
+    		param.setName("output");
+    		param.setTarget(operation.getOutput().getTarget());
+    		param.setLower(operation.getOutput().getLower());
+    		param.setUpper(operation.getOutput().getUpper());
+    		
+    		op.setOutput(param);
+    	}
+    	
+    	self.getOperations().add(op);
+    	
+    	return op;
+    }
+    
+    public static TransferObjectType createTransferObjectType(EntityType self) {
+    	Namespace ns = (Namespace)self.eContainer();
+    	TransferObjectType trObj = StructureFactory.eINSTANCE.createTransferObjectType();
+    	Mapping mapping = StructureFactory.eINSTANCE.createMapping();
+    	
+    	ns.getElements().add(trObj);
+    	trObj.setName(getUniqueName(trObj, "Transfer" + self.getName()));
+
+    	mapping.setTarget(self);
+    	trObj.setMapping(mapping);
+    	    	
+    	for (Iterator<DataFeature> iterator = getAllAttributes(self).iterator(); iterator.hasNext();) {
+        	createAttributeBinding(trObj, iterator.next());
+        }
+    	
+    	for (Iterator<RelationFeature> iterator = getAllRelations(self).iterator(); iterator.hasNext();) {
+        	createRelationBinding(trObj, iterator.next());
+        }
+    	
+    	for (Iterator<Operation> iterator = getAllOperations(self).iterator(); iterator.hasNext();) {
+    		createOperationBinding(trObj, iterator.next());
+        }
+
+    	return trObj;
     }
     
     public static Boolean deleteReference(ClassReference self) {

@@ -270,9 +270,9 @@
         <genOperations ecoreOperation="esm.ecore#//accesspoint/ExposedGraph/getCRUDLabel"
             body="String tmp = &quot;≪&quot;;&#xA;&#xA;if (this.isCreateable()) tmp += &quot;C&quot;;&#xA;tmp += &quot;R&quot;;&#xA;if (this.isUpdateable()) tmp += &quot;U&quot;;&#xA;if (this.isDeleteable()) tmp += &quot;D&quot;;&#xA;&#xA;tmp += &quot;≫&quot;; &#xA;&#xA;return tmp;"/>
         <genOperations ecoreOperation="esm.ecore#//accesspoint/ExposedGraph/getDisplayLabel"
-            body="return this.getCRUDLabel() + &quot;  &quot; + this.getName() + &quot; : &quot; + this.getTarget().getName() + &quot; &quot; + this.getCardinalityLabel();"/>
+            body="String tmp = &quot;&quot;;&#xA;&#xA;if (this.getTarget().isMapped()) tmp += this.getCRUDLabel() + &quot;  &quot;;&#xA;tmp += this.getName() + &quot; : &quot; + this.getTarget().getName();&#xA;if (this.getTarget().isMapped()) tmp += &quot; &quot; + this.getCardinalityLabel();&#xA;&#xA;return tmp;"/>
         <genOperations ecoreOperation="esm.ecore#//accesspoint/ExposedGraph/getLineDisplayLabel"
-            body="return this.getCardinalityLabel() + System.lineSeparator() + this.getName() + System.lineSeparator() + this.getCRUDLabel();"/>
+            body="String tmp = &quot;&quot;;&#xA;&#xA;if (this.getTarget().isMapped()) tmp += this.getCardinalityLabel() + System.lineSeparator();&#xA;tmp += this.getName();&#xA;if (this.getTarget().isMapped()) tmp += System.lineSeparator() + this.getCRUDLabel();&#xA;&#xA;return tmp;"/>
       </genClasses>
     </nestedGenPackages>
     <nestedGenPackages prefix="Gui" disposableProviderFactory="true" fileExtensions="judo-meta-esm-gui"
