@@ -187,6 +187,12 @@
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
+          <ownedTools xsi:type="tool:DirectEditLabel" name="editLabel" inputLabelExpression="aql:self.name">
+            <mask mask="{0}"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:0"/>
+            </initialOperation>
+          </ownedTools>
         </toolSections>
         <toolSections name="createClassifiers" label="Classifier"/>
         <toolSections name="createClassifierRelations" label="Classifier relation">
@@ -381,7 +387,7 @@
             <strokeColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
           </style>
         </edgeMappings>
-        <containerMappings name="EntityType" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.2/@ownedTools[name='deleteEntityType']" createElements="false" domainClass="structure::EntityType" childrenPresentation="VerticalStack">
+        <containerMappings name="EntityType" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.2/@ownedTools[name='deleteEntityType']" labelDirectEdit="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='editLabel']" createElements="false" domainClass="structure::EntityType" childrenPresentation="VerticalStack">
           <subContainerMappings name="AttributeCompartment" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" semanticCandidatesExpression="var:self" domainClass="structure::EntityType" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.0/@ownedTools[name='dropAttribute']" childrenPresentation="List">
             <subNodeMappings name="Attribute" semanticCandidatesExpression="aql:self.attributes" domainClass="structure::DataFeature">
               <style xsi:type="style:SquareDescription" labelExpression="aql:self.oclAsType(structure::DataMember).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.gif" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
@@ -739,7 +745,7 @@
         </customization>
       </additionalLayers>
       <additionalLayers name="PackageLayer" activeByDefault="true" optional="false">
-        <containerMappings name="Package" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@toolSections.2/@ownedTools[name='deletePackage']" createElements="false" domainClass="namespace::Namespace" childrenPresentation="VerticalStack">
+        <containerMappings name="Package" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@toolSections.2/@ownedTools[name='deletePackage']" labelDirectEdit="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='editLabel']" createElements="false" domainClass="namespace::Namespace" childrenPresentation="VerticalStack">
           <subContainerMappings name="StaticDataContainer" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" semanticCandidatesExpression="var:self" domainClass="namespace::Namespace" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@toolSections.0/@ownedTools[name='dropStaticData']" childrenPresentation="List">
             <subNodeMappings name="StaticData" semanticCandidatesExpression="aql:self.elements" domainClass="structure::StaticData">
               <style xsi:type="style:SquareDescription" labelExpression="aql:self.oclAsType(structure::StaticData).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/derivedattribute.gif" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
@@ -924,7 +930,7 @@
             <strokeColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
           </style>
         </edgeMappings>
-        <containerMappings name="TransferObjectType" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType)" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.4/@ownedTools[name='deleteTransferObjectType']" createElements="false" domainClass="structure::TransferObjectType" childrenPresentation="VerticalStack">
+        <containerMappings name="TransferObjectType" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType)" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.4/@ownedTools[name='deleteTransferObjectType']" labelDirectEdit="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='editLabel']" createElements="false" domainClass="structure::TransferObjectType" childrenPresentation="VerticalStack">
           <subContainerMappings name="TransferAttributeCompartment" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" semanticCandidatesExpression="var:self" domainClass="structure::TransferObjectType" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.0/@ownedTools[name='dropAttribute']" childrenPresentation="List">
             <subNodeMappings name="TransferAttribute" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.4/@ownedTools[name='deleteAttribute']" semanticCandidatesExpression="aql:self.attributes" domainClass="structure::DataFeature">
               <style xsi:type="style:SquareDescription" labelExpression="aql:self.oclAsType(structure::DataFeature).getTransferDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.gif" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
@@ -999,7 +1005,7 @@
             <foregroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='light_yellow']"/>
           </style>
         </containerMappings>
-        <containerMappings name="AccessPoint" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.4/@ownedTools[name='deleteAccessPoint']" createElements="false" domainClass="accesspoint::AccessPoint" childrenPresentation="VerticalStack">
+        <containerMappings name="AccessPoint" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.4/@ownedTools[name='deleteAccessPoint']" labelDirectEdit="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='editLabel']" createElements="false" domainClass="accesspoint::AccessPoint" childrenPresentation="VerticalStack">
           <subContainerMappings name="ExposedGraphCompartment" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" semanticCandidatesExpression="var:self" domainClass="accesspoint::AccessPoint" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.0/@ownedTools[name='dropExposedGraph']" childrenPresentation="List">
             <subNodeMappings name="ExposedGraph" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.4/@ownedTools[name='deleteExposedGraph']" semanticCandidatesExpression="aql:self.exposedGraphs" domainClass="namespace::NamedElement">
               <style xsi:type="style:SquareDescription" labelExpression="aql:self.oclAsType(accesspoint::ExposedGraph).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/exposedgraph.gif" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
