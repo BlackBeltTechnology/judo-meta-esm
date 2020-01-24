@@ -6,8 +6,9 @@ import java.util.stream.*;
 import org.eclipse.emf.ecore.*;
 import org.eclipse.emf.ecore.util.*;
 import org.eclipse.emf.common.util.*;
-
+import org.eclipse.sirius.common.ui.tools.api.util.EclipseUIUtil;
 import org.eclipse.sirius.diagram.*;
+import org.eclipse.sirius.diagram.ui.tools.api.editor.DDiagramEditor;
 
 import hu.blackbelt.judo.meta.esm.type.*;
 import hu.blackbelt.judo.meta.esm.structure.*;
@@ -38,7 +39,7 @@ public class Services {
 	// returns the name of the current diagram element
 	public static String getDiagramElementName(EObject self, Object obj) {
 		if (obj == null || !(obj instanceof DDiagramElement)) {
-			return null;
+			return "";
 		}
 		
 		return ((DDiagramElement)obj).getDiagramElementMapping().getName();
@@ -178,6 +179,39 @@ public class Services {
 				.count() == 1;
     }
 
+    // returns a unique name staring with the namePrefix
+    // in case of no collision it returns namePrefix
+    // in case of collision it returns namePrefix appended with an underscore and a number
+    public static int getNextOrdinal(EnumerationMember self) {
+    	int i = 0;
+    	Optional<EObject> collidingEObject;
+    	
+    	do {
+    		i += 1;
+    		int candidate = i;
+    		
+    		collidingEObject = self.eContainer().eContents().stream()
+    								.filter(member -> ((EnumerationMember)member).getOrdinal() == candidate)
+    								.findAny();
+
+    	} while (collidingEObject.isPresent());
+    	
+    	return i;
+    }
+
+    public static DDiagram getActiveDiagram() {
+		DDiagramEditor editor = (DDiagramEditor)(EclipseUIUtil.getActiveEditor());
+		return (DDiagram)(editor.getRepresentation());
+	}
+
+    public static boolean activateAllFilters(EObject self) {
+    	DDiagram diagram = getActiveDiagram();
+    	
+    	diagram.getActivatedFilters().addAll(diagram.getDescription().getFilters());
+    	
+    	return true;
+    }
+      
     /*
     // returns true if the relation member should be visible on diagrams, because only one side of the two way reference pair shall be visible
     // otherwise returns false
@@ -193,10 +227,6 @@ public class Services {
     
     /*
     // ******
-    public static DDiagram getActiveDiagram() {
-		DDiagramEditor editor = (DDiagramEditor)(EclipseUIUtil.getActiveEditor());
-		return (DDiagram)(editor.getRepresentation());
-	}
     
     public static boolean setLayerActive(EObject self, String name) {
     	DDiagram activeDiagram = getActiveDiagram();
@@ -251,6 +281,177 @@ public class Services {
     	return ((TransferObjectType)self).getMapping() != null;
     }
 	*/
+    
+    public static AccessPoint getDemoAcccessPoint(Namespace self) {
+		return self.getElements().stream().filter(e -> e instanceof AccessPoint && ((AccessPoint)e).isDemo()).map(e -> (AccessPoint)e).findAny().get();
+    }
+
+    public static boolean hasDemoAcccessPoint(Namespace self) {
+		return self.getElements().stream().filter(e -> e instanceof AccessPoint && ((AccessPoint)e).isDemo()).findAny().isPresent();
+    }
+    
+    public static AccessPoint createDemoAcccessPoint(Namespace self) {
+    	if (!hasDemoAcccessPoint(self)) {
+    		AccessPoint defaultAP = AccesspointFactory.eINSTANCE.createAccessPoint();
+    		self.getElements().add(defaultAP);
+    		defaultAP.setName(getUniqueName(defaultAP, "demo_ap"));
+    		defaultAP.setDemo(true);
+    		updateDemoAcccessPoint(self);
+    		return defaultAP;
+    	}
+
+    	return getDemoAcccessPoint(self);
+    }
+
+    public static boolean deleteDemoAcccessPoint(Namespace self) {
+    	if (hasDemoAcccessPoint(self)) {
+    		EcoreUtil.delete(getDemoAcccessPoint(self));
+    	}
+    	
+    	return true;
+    }
+    
+    public static boolean updateDemoAcccessPointExposedGraphs(Namespace self) {
+    	AccessPoint defaultAP = getDemoAcccessPoint(self);
+    	defaultAP.getExposedGraphs().clear();
+    	
+		Iterator<EntityType> iter = self.getElements().stream()
+													.filter(e -> e instanceof EntityType)
+													.map(e -> (EntityType) e)
+													.iterator();
+
+    	while (iter.hasNext()) {
+    		EntityType entityType = iter.next();
+    		ExposedGraph eg = AccesspointFactory.eINSTANCE.createExposedGraph();
+    		defaultAP.getExposedGraphs().add(eg);
+    		
+    		eg.setName(entityType.getName());
+    		eg.setTarget(entityType);
+    		eg.setUpper(-1);
+    		eg.setGetterExpression(entityType.getFQName());
+    	}
+
+    	return true;
+    }
+
+    public static boolean updateDemoAcccessPoint(Namespace self) {
+    	if (self.isDemoAccessPoint()) {
+    		createDemoAcccessPoint(self);
+    		updateDemoAcccessPointExposedGraphs(self);
+    	}
+    	
+    	return true;
+    }
+
+    public static boolean setNamespace(NamespaceElement self, Namespace target) {
+    	Namespace source = (Namespace)self.eContainer();
+    	source.getElements().remove(self);
+    	target.getElements().add(self);
+    	
+    	if (self instanceof EntityType || self instanceof Operation) {
+    		if (hasDemoAcccessPoint(source)) updateDemoAcccessPoint(source);
+    		if (hasDemoAcccessPoint(target)) updateDemoAcccessPoint(target);
+    	}
+
+    	return true;
+    }
+    
+
+    public static DataMember createAttributeBinding(TransferObjectType self, DataFeature dataFeature) {
+    	DataMember attr = StructureFactory.eINSTANCE.createDataMember();
+    	
+    	attr.setName(dataFeature.getName());
+    	attr.setDataType(dataFeature.getDataType());
+    	attr.setRequired(dataFeature.isRequired());
+    	attr.setDataMemberType(DataMemberType.BOUND);
+    	attr.setBinding(dataFeature);
+    	
+    	self.getAttributes().add(attr);
+    	
+    	return attr;
+    }
+    
+    public static OneWayRelationMember createRelationBinding(TransferObjectType self, RelationFeature relationFeature) {
+    	OneWayRelationMember rel = StructureFactory.eINSTANCE.createOneWayRelationMember();
+    	
+    	rel.setName(relationFeature.getName());
+    	rel.setTarget(relationFeature.getTarget());
+    	rel.setLower(relationFeature.getLower());
+    	rel.setUpper(relationFeature.getUpper());
+    	rel.setRelationMemberType(RelationMemberType.BOUND);
+    	rel.setBinding(relationFeature);
+    	
+    	self.getRelations().add(rel);
+    	
+    	return rel;
+    }
+    
+    public static Operation createOperationBinding(TransferObjectType self, Operation operation) {
+    	Operation op = OperationFactory.eINSTANCE.createOperation();
+    	
+    	op.setName(operation.getName());
+    	op.setBound(true);
+    	
+    	if (operation.getModifier() == OperationModifier.STATIC) {
+    		op.setModifier(OperationModifier.STATIC);
+    		op.setBinding(operation.getFQName());
+    	} else {
+    		op.setModifier(OperationModifier.NONE);
+    		op.setBinding(operation.getName());
+    	}
+    	
+    	if (operation.getInput() != null) {
+    		Parameter param = OperationFactory.eINSTANCE.createParameter();
+
+    		param.setName("input");
+    		param.setTarget(operation.getInput().getTarget());
+    		param.setLower(operation.getInput().getLower());
+    		param.setUpper(operation.getInput().getUpper());
+    		
+    		op.setInput(param);
+    	}
+    	
+    	if (operation.getOutput() != null) {
+    		Parameter param = OperationFactory.eINSTANCE.createParameter();
+
+    		param.setName("output");
+    		param.setTarget(operation.getOutput().getTarget());
+    		param.setLower(operation.getOutput().getLower());
+    		param.setUpper(operation.getOutput().getUpper());
+    		
+    		op.setOutput(param);
+    	}
+    	
+    	self.getOperations().add(op);
+    	
+    	return op;
+    }
+    
+    public static TransferObjectType createTransferObjectType(EntityType self) {
+    	Namespace ns = (Namespace)self.eContainer();
+    	TransferObjectType trObj = StructureFactory.eINSTANCE.createTransferObjectType();
+    	Mapping mapping = StructureFactory.eINSTANCE.createMapping();
+    	
+    	ns.getElements().add(trObj);
+    	trObj.setName(getUniqueName(trObj, "Transfer" + self.getName()));
+
+    	mapping.setTarget(self);
+    	trObj.setMapping(mapping);
+    	    	
+    	for (Iterator<DataFeature> iterator = getAllAttributes(self).iterator(); iterator.hasNext();) {
+        	createAttributeBinding(trObj, iterator.next());
+        }
+    	
+    	for (Iterator<RelationFeature> iterator = getAllRelations(self).iterator(); iterator.hasNext();) {
+        	createRelationBinding(trObj, iterator.next());
+        }
+    	
+    	for (Iterator<Operation> iterator = getAllOperations(self).iterator(); iterator.hasNext();) {
+    		createOperationBinding(trObj, iterator.next());
+        }
+
+    	return trObj;
+    }
     
     public static Boolean deleteReference(ClassReference self) {
     	if (self instanceof Mapping) {
@@ -324,9 +525,12 @@ public class Services {
     			deleteClass((Class)element);
     		} else if (element instanceof Measure) {
     			deleteMeasure((Measure)element);
-    		} else if (element instanceof UnboundOperation) {
+    		}
+    		/*
+    		   else if (element instanceof UnboundOperation) {
     			deleteUnboundOperation((UnboundOperation)element);
     		}
+    		*/
     	}
 
     	EcoreUtil.delete(self);
@@ -345,6 +549,7 @@ public class Services {
 		return true;
 	}
 
+	/*
     // deletes the operation and its exposed services if they exist
 	public static Boolean deleteUnboundOperation(UnboundOperation self) {
 		EList<EObject> references = getAllInstancesOf(self, AccesspointPackage.eINSTANCE.getEClassifier("ExposedService"));
@@ -362,6 +567,7 @@ public class Services {
     	
 		return true;
 	}
+	*/
 
 	// deletes the unit and all of the definition terms that designate the unit
 	public static Boolean deleteUnit(Unit self) {
@@ -463,16 +669,46 @@ public class Services {
 
     	return result;
     }
-        
+
     // returns true if two operations are compatible from inheritance point of view
     // TODO: parameter checking is missing
-    public static boolean isOperationCompatible(BoundOperation self, BoundOperation operation) {
+    public static boolean isOperationCompatible(Operation self, Operation operation) {
+    	if (self.getModifier() == OperationModifier.STATIC ^ operation.getModifier() == OperationModifier.STATIC) return false;
+    	
+		if (self.getInput() != null ^ operation.getInput() != null) return false;
+    	if (self.getInput() != null && operation.getInput() != null) {
+    		if (!getSelfAndAllSubtypes(self.getInput().getTarget()).contains(operation.getInput().getTarget())) return false;
+    	}
+    	
+		if (self.getOutput() != null ^ operation.getOutput() != null) return false;
+    	if (self.getOutput() != null && operation.getOutput() != null) {
+    		if (!getSelfAndAllSupertypes(self.getOutput().getTarget()).contains(operation.getOutput().getTarget())) return false;
+    	}
+
     	return self.getName().equalsIgnoreCase(operation.getName());
     }
     
+    // returns true if two operations are compatible from inheritance point of view
+    // TODO: parameter checking is missing
+    public static boolean isOperationBoundAllowed(Operation self, Operation operation) {
+    	if (self.getModifier() == OperationModifier.STATIC ^ operation.getModifier() == OperationModifier.STATIC) return false;
+    	
+		if (self.getInput() != null ^ operation.getInput() != null) return false;
+    	if (self.getInput() != null && operation.getInput() != null) {
+    		if (!self.getInput().getTarget().equals(operation.getInput().getTarget())) return false;
+    	}
+    	
+		if (self.getOutput() != null ^ operation.getOutput() != null) return false;
+    	if (self.getOutput() != null && operation.getOutput() != null) {
+    		if (!self.getOutput().getTarget().equals(operation.getOutput().getTarget())) return false;
+    	}
+
+    	return true;
+    }
+    
     // returns 
-    public static EList<BoundOperation> getInheritedOperations(TransferObjectType self) {
-    	UniqueEList<BoundOperation> result = new UniqueEList<>();
+    public static EList<Operation> getInheritedOperations(TransferObjectType self) {
+    	UniqueEList<Operation> result = new UniqueEList<>();
     	
     	for (Class cls : getSuperClasses(self)) {
     		if (cls instanceof TransferObjectType) {
@@ -483,8 +719,8 @@ public class Services {
     	return result;
     }
 
-    public static EList<BoundOperation> getAllOperations(TransferObjectType self) {
-    	UniqueEList<BoundOperation> result = new UniqueEList<>();
+    public static EList<Operation> getAllOperations(TransferObjectType self) {
+    	UniqueEList<Operation> result = new UniqueEList<>();
     	
     	result.addAll(getVisibleInheritedOperations(self));
     	result.addAll(self.getOperations());
@@ -492,12 +728,12 @@ public class Services {
     	return result;
     }
 
-    public static EList<BoundOperation> getVisibleInheritedOperations(TransferObjectType self) {
-    	UniqueEList<BoundOperation> result = new UniqueEList<>();
+    public static EList<Operation> getVisibleInheritedOperations(TransferObjectType self) {
+    	UniqueEList<Operation> result = new UniqueEList<>();
     	
     	getInheritedOperations(self).stream()
     		.filter(inheritedOperation -> self.getOperations().stream()
-    				.noneMatch(localOperation -> isOperationCompatible(inheritedOperation, localOperation)))
+    				.noneMatch(localOperation -> isOperationCompatible(localOperation, inheritedOperation)))
     		.forEach(result::add);
     	
     	return result;

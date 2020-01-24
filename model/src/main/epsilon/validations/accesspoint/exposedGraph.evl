@@ -1,7 +1,0 @@
-context ESM!ExposedGraph {
-    
-    constraint TargetIsMapped {
-        check: self.target.mapping.isDefined()
-        message: "Target of exposed graph: " + self.name + " must be mapped."
-    }
-}

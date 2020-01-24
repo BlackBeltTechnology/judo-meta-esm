@@ -48,7 +48,7 @@ public class EsmValidationMeasureTest {
 
 		Log log = new Slf4jLog();
 
-		EsmUtils esmUtils = new EsmUtils(esmResourceSupport.getResourceSet(), false);
+		EsmUtils esmUtils = new EsmUtils();
 
 		// Execution context
 		executionContext = executionContextBuilder().log(log).resourceSet(esmResourceSupport.getResourceSet())
