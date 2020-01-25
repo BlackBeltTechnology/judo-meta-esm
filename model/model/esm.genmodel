@@ -181,7 +181,7 @@
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/getTransferLineDisplayLabel"
             body="if (this.eContainer() instanceof hu.blackbelt.judo.meta.esm.structure.EntityType)&#xA;&#x9;return this.getCardinalityLabel() + System.lineSeparator() + &quot;/&quot; + this.getName() + System.lineSeparator() + this.getCRUDLabel();&#xA;&#xA;return this.getLineDisplayLabel();"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/isReadOnly"
-            body="if (this.getRelationMemberType() == RelationMemberType.PROPERTY) return true;&#xA;if (this.getRelationMemberType() == RelationMemberType.BOUND &amp;&amp; this.getBinding().isReadOnly()) return true;&#xA;&#xA;return false;"/>
+            body="if (this.getRelationMemberType() == RelationMemberType.PROPERTY) return true;&#xA;if (this.getRelationMemberType() == RelationMemberType.BOUND &amp;&amp; this.getBinding() != null &amp;&amp; this.getBinding().isReadOnly()) return true;&#xA;&#xA;return false;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/isContainment"
             body="return false;"/>
       </genClasses>
@@ -203,7 +203,7 @@
         <genOperations ecoreOperation="esm.ecore#//structure/DataMember/getDisplayLabel"
             body="if (this.getDataMemberType() == DataMemberType.PROPERTY) return &quot;/&quot; + super.getDisplayLabel();&#xA;if (this.getDataMemberType() == DataMemberType.BOUND) return &quot;/&quot; + super.getDisplayLabel();&#xA;&#xA;return super.getDisplayLabel();"/>
         <genOperations ecoreOperation="esm.ecore#//structure/DataMember/isReadOnly"
-            body="if (this.getDataMemberType() == DataMemberType.PROPERTY) return true;&#xA;if (this.getDataMemberType() == DataMemberType.BOUND &amp;&amp; this.getBinding().isReadOnly()) return true;&#xA;&#xA;return false;"/>
+            body="if (this.getDataMemberType() == DataMemberType.PROPERTY) return true;&#xA;if (this.getDataMemberType() == DataMemberType.BOUND &amp;&amp; this.getBinding() != null &amp;&amp; this.getBinding().isReadOnly()) return true;&#xA;&#xA;return false;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/OneWayRelationMember">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/OneWayRelationMember/containment"/>
