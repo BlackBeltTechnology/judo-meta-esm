@@ -478,9 +478,13 @@
         <genOperations ecoreOperation="esm.ecore#//operation/Operation/getDisplayLabel"
             body="return this.getName() + this.getParametersDisplayLabel();"/>
         <genOperations ecoreOperation="esm.ecore#//operation/Operation/getParametersDisplayLabel"
-            body="String tmp = &quot;(&quot;;&#xA;&#xA;if (this.getInput() != null) tmp += this.getInput().getTarget().getName() + this.getInput().getCardinalityLabel();&#xA;tmp += &quot;)&quot;;&#xA;&#xA;if (this.getOutput() != null) tmp += &quot; : &quot; + this.getOutput().getTarget().getName() + this.getOutput().getCardinalityLabel();&#xA;&#xA;return tmp;"/>
+            body="String tmp = &quot;(&quot; + this.getInputDisplayLabel() + &quot;)&quot;;&#xA;&#xA;if (this.getOutput() != null) tmp += &quot; : &quot; + this.getOutput().getTarget().getName() + this.getOutput().getCardinalityLabel();&#xA;&#xA;return tmp;"/>
         <genOperations ecoreOperation="esm.ecore#//operation/Operation/getSeparator"
             body="return &quot;.&quot;;"/>
+        <genOperations ecoreOperation="esm.ecore#//operation/Operation/getLineDisplayLabel"
+            body="return this.getOutput().getCardinalityLabel() + System.lineSeparator() + this.getName() + &quot;(&quot; + this.getInputDisplayLabel() + &quot;)&quot;;"/>
+        <genOperations ecoreOperation="esm.ecore#//operation/Operation/getInputDisplayLabel"
+            body="if (this.getInput() != null) return this.getInput().getTarget().getName() + this.getInput().getCardinalityLabel();&#xA;return &quot;&quot;;"/>
       </genClasses>
     </nestedGenPackages>
   </genPackages>

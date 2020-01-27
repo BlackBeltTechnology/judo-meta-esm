@@ -670,27 +670,17 @@ public class Services {
     	return result;
     }
 
-    // returns true if two operations are compatible from inheritance point of view
+    // returns true if two operations are compatible
     // TODO: parameter checking is missing
     public static boolean isOperationCompatible(Operation self, Operation operation) {
-    	if (self.getModifier() == OperationModifier.STATIC ^ operation.getModifier() == OperationModifier.STATIC) return false;
-    	
-		if (self.getInput() != null ^ operation.getInput() != null) return false;
-    	if (self.getInput() != null && operation.getInput() != null) {
-    		if (!getSelfAndAllSubtypes(self.getInput().getTarget()).contains(operation.getInput().getTarget())) return false;
-    	}
-    	
-		if (self.getOutput() != null ^ operation.getOutput() != null) return false;
-    	if (self.getOutput() != null && operation.getOutput() != null) {
-    		if (!getSelfAndAllSupertypes(self.getOutput().getTarget()).contains(operation.getOutput().getTarget())) return false;
-    	}
+    	if (!areParametersCompatible(self, operation)) return false;
 
     	return self.getName().equalsIgnoreCase(operation.getName());
     }
     
-    // returns true if two operations are compatible from inheritance point of view
+    // returns true if two operations are compatible from static and parameters point of view
     // TODO: parameter checking is missing
-    public static boolean isOperationBoundAllowed(Operation self, Operation operation) {
+    public static boolean areParametersCompatible(Operation self, Operation operation) {
     	if (self.getModifier() == OperationModifier.STATIC ^ operation.getModifier() == OperationModifier.STATIC) return false;
     	
 		if (self.getInput() != null ^ operation.getInput() != null) return false;
