@@ -480,7 +480,7 @@ public class Services {
         	while (oneWayRelationIter.hasNext()) {
         		OneWayRelationMember relation = (OneWayRelationMember)oneWayRelationIter.next();
         		
-        		if (relation.getTarget().getFQName().equalsIgnoreCase(owner.getFQName())) {
+        		if (relation.getTarget() == owner) {
         			relation.setRelationMemberType(RelationMemberType.RELATION);
         		}
         	}    	
@@ -499,7 +499,7 @@ public class Services {
     	while (iter.hasNext()) {
     		ClassReference reference = (ClassReference)iter.next();
     		
-    		if (reference.getTarget().getFQName().equalsIgnoreCase(self.getFQName())) {
+    		if (reference.getTarget() == self) {
     			deleteReference(reference);
     		}
     	}
@@ -549,25 +549,6 @@ public class Services {
 		return true;
 	}
 
-	/*
-    // deletes the operation and its exposed services if they exist
-	public static Boolean deleteUnboundOperation(UnboundOperation self) {
-		EList<EObject> references = getAllInstancesOf(self, AccesspointPackage.eINSTANCE.getEClassifier("ExposedService"));
-    	Iterator<EObject> iter = references.iterator();
-		
-    	while (iter.hasNext()) {
-    		ExposedService reference = (ExposedService)iter.next();
-    		
-    		if (reference.getOperation().getFQName().equalsIgnoreCase(self.getFQName())) {
-    			EcoreUtil.delete(reference);
-    		}
-    	}
-
-    	EcoreUtil.delete(self);
-    	
-		return true;
-	}
-	*/
 
 	// deletes the unit and all of the definition terms that designate the unit
 	public static Boolean deleteUnit(Unit self) {
@@ -578,7 +559,7 @@ public class Services {
     	while (iter.hasNext()) {
     		MeasureDefinitionTerm term = (MeasureDefinitionTerm)iter.next();
     		
-    		if (term.getUnit() != null && term.getUnit().getFQName().equalsIgnoreCase(self.getFQName())) {
+    		if (term.getUnit() == self) {
     			EcoreUtil.delete(term);
     		}
     	}
@@ -612,7 +593,7 @@ public class Services {
     	while (iter.hasNext()) {
     		PrimitiveTypedElement reference = (PrimitiveTypedElement)iter.next();
     		
-    		if (reference.getDataType().getFQName().equalsIgnoreCase(self.getFQName())) {
+    		if (reference.getDataType() == self) {
     			return true;
     		}
     	}
@@ -629,7 +610,7 @@ public class Services {
     	while (iter.hasNext()) {
     		MeasuredType reference = (MeasuredType)iter.next();
     		
-    		if (reference.getStoreUnit().getFQName().equalsIgnoreCase(self.getFQName())) {
+    		if (reference.getStoreUnit() == self) {
     			return true;
     		}
     	}
@@ -809,7 +790,7 @@ public class Services {
     	return getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("Class")).stream()
 					.map(e -> (Class)e)
 					.filter(e -> getSuperClasses(e).stream()
-								.anyMatch(f -> f.getFQName().equalsIgnoreCase(self.getFQName())))
+								.anyMatch(f -> f == self))
 					.collect(Collectors.toCollection(UniqueEList::new));
     }
     
