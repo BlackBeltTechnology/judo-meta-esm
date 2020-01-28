@@ -2382,10 +2382,16 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:TextAreaDescription" name="body" labelExpression="Body:" helpExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedOperation' and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedTransferOperation'" isEnabledExpression="aql:not self.customImplementation" lineCount="20" valueExpression="aql:self.body">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="body" valueExpression="var:newValue"/>
-          </initialOperation>
+        <controls xsi:type="properties:CustomDescription" name="operationBody" labelExpression="Body:" helpExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedOperation' and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedTransferOperation'" isEnabledExpression="aql:not self.customImplementation">
+          <customExpressions name="value" customExpression="aql:self.body"/>
+          <customOperations name="setBody">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:SetValue" featureName="body" valueExpression="var:newValue"/>
+            </initialOperation>
+          </customOperations>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
         </controls>
       </groups>
       <groups name="Operation::TransferObjectPropertiesGroup" domainClass="operation::Operation" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType)" extends="//@extensions.0/@categories.0/@groups.0">
@@ -3002,10 +3008,13 @@
         </controls>
       </groups>
       <groups name="EntityAttribute::PropertyGroup" labelExpression="aql:structure::DataMemberType::PROPERTY.toString()" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataMemberType = structure::DataMemberType::PROPERTY">
-        <controls xsi:type="properties:TextDescription" name="getterExpression" labelExpression="Getter expression:" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedAttribute'" valueExpression="aql:self.getterExpression">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="getterExpression" valueExpression="var:newValue"/>
-          </initialOperation>
+        <controls xsi:type="properties:CustomDescription" name="getterExpression" labelExpression="Getter expression:" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedAttribute'">
+          <customExpressions name="value" customExpression="aql:self.getterExpression"/>
+          <customOperations name="setValue">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:SetValue" featureName="getterExpression" valueExpression="var:newValue"/>
+            </initialOperation>
+          </customOperations>
           <style>
             <labelFontFormat>bold</labelFontFormat>
           </style>
