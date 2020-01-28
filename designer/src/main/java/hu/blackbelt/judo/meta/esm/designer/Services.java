@@ -671,7 +671,6 @@ public class Services {
     }
 
     // returns true if two operations are compatible
-    // TODO: parameter checking is missing
     public static boolean isOperationCompatible(Operation self, Operation operation) {
     	if (!areParametersCompatible(self, operation)) return false;
 
@@ -679,24 +678,57 @@ public class Services {
     }
     
     // returns true if two operations are compatible from static and parameters point of view
-    // TODO: parameter checking is missing
     public static boolean areParametersCompatible(Operation self, Operation operation) {
     	if (self.getModifier() == OperationModifier.STATIC ^ operation.getModifier() == OperationModifier.STATIC) return false;
     	
 		if (self.getInput() != null ^ operation.getInput() != null) return false;
     	if (self.getInput() != null && operation.getInput() != null) {
     		if (!self.getInput().getTarget().equals(operation.getInput().getTarget())) return false;
+    		if (self.getInput().getLower() != operation.getInput().getLower()) return false;
+    		if (self.getInput().getUpper() != operation.getInput().getUpper()) return false;
     	}
     	
 		if (self.getOutput() != null ^ operation.getOutput() != null) return false;
     	if (self.getOutput() != null && operation.getOutput() != null) {
     		if (!self.getOutput().getTarget().equals(operation.getOutput().getTarget())) return false;
+    		if (self.getOutput().getLower() != operation.getOutput().getLower()) return false;
+    		if (self.getOutput().getUpper() != operation.getOutput().getUpper()) return false;
     	}
 
     	return true;
     }
     
-    // returns 
+
+    
+    public static EList<Operation> getAllOperations(TransferObjectType self) {
+    	UniqueEList<Operation> result = new UniqueEList<>();
+    	
+    	result.addAll(getVisibleInheritedOperations(self));
+    	result.addAll(self.getOperations());
+
+    	return result;
+    }
+
+    public static EList<Operation> getVisibleInheritedOperations(TransferObjectType self) {
+    	UniqueEList<Operation> result = new UniqueEList<>();
+
+    	getInheritedOperations(self).stream()
+    		.filter(inheritedOperation -> inheritedOperation.getModifier() != OperationModifier.ABSTRACT)
+	    	.filter(inheritedOperation -> self.getOperations().stream()
+	    			.noneMatch(localOperation -> isOperationCompatible(localOperation, inheritedOperation)))
+			.forEach(result::add);
+    	
+    	getInheritedOperations(self).stream()
+			.filter(inheritedOperation -> inheritedOperation.getModifier() == OperationModifier.ABSTRACT)
+    		.filter(inheritedOperation -> self.getOperations().stream()
+    				.noneMatch(localOperation -> isOperationCompatible(localOperation, inheritedOperation)))
+    		.filter(inheritedOperation -> result.stream()
+    				.noneMatch(localOperation -> isOperationCompatible(localOperation, inheritedOperation)))
+    		.forEach(result::add);
+    	
+    	return result;
+    }
+    
     public static EList<Operation> getInheritedOperations(TransferObjectType self) {
     	UniqueEList<Operation> result = new UniqueEList<>();
     	
@@ -709,25 +741,7 @@ public class Services {
     	return result;
     }
 
-    public static EList<Operation> getAllOperations(TransferObjectType self) {
-    	UniqueEList<Operation> result = new UniqueEList<>();
-    	
-    	result.addAll(getVisibleInheritedOperations(self));
-    	result.addAll(self.getOperations());
 
-    	return result;
-    }
-
-    public static EList<Operation> getVisibleInheritedOperations(TransferObjectType self) {
-    	UniqueEList<Operation> result = new UniqueEList<>();
-    	
-    	getInheritedOperations(self).stream()
-    		.filter(inheritedOperation -> self.getOperations().stream()
-    				.noneMatch(localOperation -> isOperationCompatible(localOperation, inheritedOperation)))
-    		.forEach(result::add);
-    	
-    	return result;
-    }
     
     public static EList<DataFeature> getAllAttributes(Class self) {
     	UniqueEList<DataFeature> tmp = new UniqueEList<>();
