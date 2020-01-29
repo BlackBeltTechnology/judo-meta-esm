@@ -480,7 +480,7 @@ public class Services {
         	while (oneWayRelationIter.hasNext()) {
         		OneWayRelationMember relation = (OneWayRelationMember)oneWayRelationIter.next();
         		
-        		if (relation.getTarget().getFQName().equalsIgnoreCase(owner.getFQName())) {
+        		if (relation.getTarget() == owner) {
         			relation.setRelationMemberType(RelationMemberType.RELATION);
         		}
         	}    	
@@ -499,7 +499,7 @@ public class Services {
     	while (iter.hasNext()) {
     		ClassReference reference = (ClassReference)iter.next();
     		
-    		if (reference.getTarget().getFQName().equalsIgnoreCase(self.getFQName())) {
+    		if (reference.getTarget() == self) {
     			deleteReference(reference);
     		}
     	}
@@ -549,25 +549,6 @@ public class Services {
 		return true;
 	}
 
-	/*
-    // deletes the operation and its exposed services if they exist
-	public static Boolean deleteUnboundOperation(UnboundOperation self) {
-		EList<EObject> references = getAllInstancesOf(self, AccesspointPackage.eINSTANCE.getEClassifier("ExposedService"));
-    	Iterator<EObject> iter = references.iterator();
-		
-    	while (iter.hasNext()) {
-    		ExposedService reference = (ExposedService)iter.next();
-    		
-    		if (reference.getOperation().getFQName().equalsIgnoreCase(self.getFQName())) {
-    			EcoreUtil.delete(reference);
-    		}
-    	}
-
-    	EcoreUtil.delete(self);
-    	
-		return true;
-	}
-	*/
 
 	// deletes the unit and all of the definition terms that designate the unit
 	public static Boolean deleteUnit(Unit self) {
@@ -578,7 +559,7 @@ public class Services {
     	while (iter.hasNext()) {
     		MeasureDefinitionTerm term = (MeasureDefinitionTerm)iter.next();
     		
-    		if (term.getUnit() != null && term.getUnit().getFQName().equalsIgnoreCase(self.getFQName())) {
+    		if (term.getUnit() == self) {
     			EcoreUtil.delete(term);
     		}
     	}
@@ -612,7 +593,7 @@ public class Services {
     	while (iter.hasNext()) {
     		PrimitiveTypedElement reference = (PrimitiveTypedElement)iter.next();
     		
-    		if (reference.getDataType().getFQName().equalsIgnoreCase(self.getFQName())) {
+    		if (reference.getDataType() == self) {
     			return true;
     		}
     	}
@@ -629,7 +610,7 @@ public class Services {
     	while (iter.hasNext()) {
     		MeasuredType reference = (MeasuredType)iter.next();
     		
-    		if (reference.getStoreUnit().getFQName().equalsIgnoreCase(self.getFQName())) {
+    		if (reference.getStoreUnit() == self) {
     			return true;
     		}
     	}
@@ -671,7 +652,6 @@ public class Services {
     }
 
     // returns true if two operations are compatible
-    // TODO: parameter checking is missing
     public static boolean isOperationCompatible(Operation self, Operation operation) {
     	if (!areParametersCompatible(self, operation)) return false;
 
@@ -679,24 +659,57 @@ public class Services {
     }
     
     // returns true if two operations are compatible from static and parameters point of view
-    // TODO: parameter checking is missing
     public static boolean areParametersCompatible(Operation self, Operation operation) {
     	if (self.getModifier() == OperationModifier.STATIC ^ operation.getModifier() == OperationModifier.STATIC) return false;
     	
 		if (self.getInput() != null ^ operation.getInput() != null) return false;
     	if (self.getInput() != null && operation.getInput() != null) {
     		if (!self.getInput().getTarget().equals(operation.getInput().getTarget())) return false;
+    		if (self.getInput().getLower() != operation.getInput().getLower()) return false;
+    		if (self.getInput().getUpper() != operation.getInput().getUpper()) return false;
     	}
     	
 		if (self.getOutput() != null ^ operation.getOutput() != null) return false;
     	if (self.getOutput() != null && operation.getOutput() != null) {
     		if (!self.getOutput().getTarget().equals(operation.getOutput().getTarget())) return false;
+    		if (self.getOutput().getLower() != operation.getOutput().getLower()) return false;
+    		if (self.getOutput().getUpper() != operation.getOutput().getUpper()) return false;
     	}
 
     	return true;
     }
     
-    // returns 
+
+    
+    public static EList<Operation> getAllOperations(TransferObjectType self) {
+    	UniqueEList<Operation> result = new UniqueEList<>();
+    	
+    	result.addAll(getVisibleInheritedOperations(self));
+    	result.addAll(self.getOperations());
+
+    	return result;
+    }
+
+    public static EList<Operation> getVisibleInheritedOperations(TransferObjectType self) {
+    	UniqueEList<Operation> result = new UniqueEList<>();
+
+    	getInheritedOperations(self).stream()
+    		.filter(inheritedOperation -> inheritedOperation.getModifier() != OperationModifier.ABSTRACT)
+	    	.filter(inheritedOperation -> self.getOperations().stream()
+	    			.noneMatch(localOperation -> isOperationCompatible(localOperation, inheritedOperation)))
+			.forEach(result::add);
+    	
+    	getInheritedOperations(self).stream()
+			.filter(inheritedOperation -> inheritedOperation.getModifier() == OperationModifier.ABSTRACT)
+    		.filter(inheritedOperation -> self.getOperations().stream()
+    				.noneMatch(localOperation -> isOperationCompatible(localOperation, inheritedOperation)))
+    		.filter(inheritedOperation -> result.stream()
+    				.noneMatch(localOperation -> isOperationCompatible(localOperation, inheritedOperation)))
+    		.forEach(result::add);
+    	
+    	return result;
+    }
+    
     public static EList<Operation> getInheritedOperations(TransferObjectType self) {
     	UniqueEList<Operation> result = new UniqueEList<>();
     	
@@ -709,25 +722,7 @@ public class Services {
     	return result;
     }
 
-    public static EList<Operation> getAllOperations(TransferObjectType self) {
-    	UniqueEList<Operation> result = new UniqueEList<>();
-    	
-    	result.addAll(getVisibleInheritedOperations(self));
-    	result.addAll(self.getOperations());
 
-    	return result;
-    }
-
-    public static EList<Operation> getVisibleInheritedOperations(TransferObjectType self) {
-    	UniqueEList<Operation> result = new UniqueEList<>();
-    	
-    	getInheritedOperations(self).stream()
-    		.filter(inheritedOperation -> self.getOperations().stream()
-    				.noneMatch(localOperation -> isOperationCompatible(localOperation, inheritedOperation)))
-    		.forEach(result::add);
-    	
-    	return result;
-    }
     
     public static EList<DataFeature> getAllAttributes(Class self) {
     	UniqueEList<DataFeature> tmp = new UniqueEList<>();
@@ -795,7 +790,7 @@ public class Services {
     	return getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("Class")).stream()
 					.map(e -> (Class)e)
 					.filter(e -> getSuperClasses(e).stream()
-								.anyMatch(f -> f.getFQName().equalsIgnoreCase(self.getFQName())))
+								.anyMatch(f -> f == self))
 					.collect(Collectors.toCollection(UniqueEList::new));
     }
     
