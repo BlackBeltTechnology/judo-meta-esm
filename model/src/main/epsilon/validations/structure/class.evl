@@ -1,18 +1,18 @@
 context ESM!Class {
 
-//    // type is inheriting unique named element names
-//    constraint InheritingNamedElementsOfTheSameNameIsNotAllowed {
-//        check: esmUtils.getInheritedNamedElementNames(self)
-//                    .forAll(n | esmUtils.getAllSuperTypes(self)
-//                                    .collect(s | s.eContents()).flatten()
-//                                    .select(c | c.isKindOf(ESM!NamedElement) and not c.isKindOf(ESM!BoundOperation))
-//                                    .select(e | e.name.toLowerCase() == n.toLowerCase()).size() == 1 )
-//        message: "Type: " + self.name + " has inherited named elements of the same name."
-//    }
+    // type is inheriting unique named element names (excluding operation names)
+    constraint InheritingNamedElementsOfTheSameNameIsNotAllowed {
+        check: esmUtils.getInheritedNamedElementNamesWithoutOperations(self)
+                    .forAll(n | esmUtils.getAllSuperTypes(self)
+                                    .collect(s | s.eContents()).flatten()
+                                    .select(e | e.isKindOf(ESM!NamedElement))
+                                    .select(e | e.name.toLowerCase() == n.toLowerCase()).size() == 1 )
+        message: self.name + " is inheriting named elements of the same name."
+    }
     
     // recursive inheritance is not supported
     constraint InheritanceIsNotRecursive {
         check: not esmUtils.getAllSuperTypes(self).contains(self)
-        message: "Type " + self.name + " is recursive"
+        message: self.name + " is recursive"
     }
 }

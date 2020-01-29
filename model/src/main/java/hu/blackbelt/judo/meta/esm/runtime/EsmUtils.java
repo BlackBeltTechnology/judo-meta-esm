@@ -11,6 +11,7 @@ import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationModifier;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
+
 import org.eclipse.emf.common.notify.Notifier;
 import org.eclipse.emf.common.util.BasicEList;
 import org.eclipse.emf.common.util.ECollections;
@@ -137,6 +138,47 @@ public class EsmUtils {
                 .map(r -> r.getName())
                 .collect(Collectors.toSet());
     }
+    
+    /**
+     * Get set of all inherited static operation names of a given type.
+     *
+     * @param type class
+     * @return set of the names of inherited static operations
+     */
+    public static Set<String> getInheritedStaticOperationNames(final hu.blackbelt.judo.meta.esm.structure.Class type) {
+        return getAllSuperTypes(type).stream()
+        		.flatMap(e -> ((TransferObjectType) e).getOperations().stream())
+        		.filter(o -> o.getModifier() == OperationModifier.STATIC)
+                .map(r -> r.getName())
+                .collect(Collectors.toSet());
+    }
+    
+    /**
+     * Get set of all inherited non static operation names of a given type.
+     *
+     * @param type class
+     * @return set of the names of inherited non static operations
+     */
+    public static Set<String> getInheritedNonStaticOperationNames(final hu.blackbelt.judo.meta.esm.structure.Class type) {
+        return getAllSuperTypes(type).stream()
+        		.flatMap(e -> ((TransferObjectType) e).getOperations().stream())
+        		.filter(o -> o.getModifier() != OperationModifier.STATIC)
+                .map(n -> n.getName())
+                .collect(Collectors.toSet());
+    }
+    
+    /**
+     * Get set of all inherited operation names of a given type.
+     *
+     * @param type class
+     * @return set of the names of inherited operations
+     */
+    public static Set<String> getInheritedOperationNames(final hu.blackbelt.judo.meta.esm.structure.Class type) {
+        return getAllSuperTypes(type).stream()
+        		.flatMap(e -> ((TransferObjectType) e).getOperations().stream())
+                .map(n -> n.getName())
+                .collect(Collectors.toSet());
+    }
 
     /**
      * Get set of all inherited entity sequence names of a given entity type.
@@ -164,6 +206,74 @@ public class EsmUtils {
                 .flatMap(e -> ((EntityType) e).getConstraints().stream())
                 .map(n -> n.getName())
                 .collect(Collectors.toSet());
+    }
+    
+    /**
+     * Get set of all inherited named element names of a given type.
+     *
+     * @param type type
+     * @return set of the names of inherited named elements excluding operation names
+     */
+    public static Set<String> getInheritedNamedElementNamesWithoutOperations(final hu.blackbelt.judo.meta.esm.structure.Class type) {
+       if (type instanceof EntityType) 
+    	    	return Stream.of(getInheritedAttributeNames(type),
+                getInheritedRelationNames(type),
+                getInheritedSequenceNames((EntityType)type),
+                getInheritedConstraintNames((EntityType)type))
+                .flatMap(s -> s.stream())
+                .collect(Collectors.toSet());
+       else return Stream.of(getInheritedAttributeNames(type),
+               getInheritedRelationNames(type))
+               .flatMap(s -> s.stream())
+               .collect(Collectors.toSet());
+    }
+    
+    /**
+     * Get set of all inherited named element names of a given type.
+     *
+     * @param type type
+     * @return set of the names of inherited named elements including operation names
+     */
+    public static Set<String> getInheritedNamedElementNamesWithOperations(final hu.blackbelt.judo.meta.esm.structure.Class type) {
+       if (type instanceof EntityType) 
+    	    	return Stream.of(getInheritedAttributeNames(type),
+                getInheritedRelationNames(type),
+                getInheritedSequenceNames((EntityType)type),
+                getInheritedConstraintNames((EntityType)type),
+                getInheritedOperationNames(type))
+                .flatMap(s -> s.stream())
+                .collect(Collectors.toSet());
+       else return Stream.of(getInheritedAttributeNames(type),
+               getInheritedRelationNames(type),
+               getInheritedOperationNames(type))
+               .flatMap(s -> s.stream())
+               .collect(Collectors.toSet());
+    }
+
+    public static EList<Operation> getInheritedNonAbstractOperationsByName(final hu.blackbelt.judo.meta.esm.structure.Class type, final String name) {
+        EList<Operation> implementations = new UniqueEList<>();
+
+        type.getGeneralizations().stream()
+                .forEach(s -> {
+                    final Optional<Operation> operation = ((TransferObjectType)s.getTarget()).getOperations().stream()
+                            .filter(o -> o.getName().equalsIgnoreCase(name) && o.getModifier() == OperationModifier.NONE).findAny();
+                    if (operation.isPresent()) implementations.add(operation.get());
+                    else implementations.addAll(getInheritedNonAbstractOperationsByName(s.getTarget(), name));
+                });
+        return implementations;
+    }
+    
+    public static EList<Operation> getInheritedStaticOperationsByName(final hu.blackbelt.judo.meta.esm.structure.Class type, final String name) {
+        EList<Operation> implementations = new UniqueEList<>();
+
+        type.getGeneralizations().stream()
+                .forEach(s -> {
+                    final Optional<Operation> operation = ((TransferObjectType)s.getTarget()).getOperations().stream()
+                            .filter(o -> o.getName().equalsIgnoreCase(name) && o.getModifier() == OperationModifier.STATIC).findAny();
+                    if (operation.isPresent()) implementations.add(operation.get());
+                    else implementations.addAll(getInheritedStaticOperationsByName(s.getTarget(), name));
+                });
+        return implementations;
     }
 
     /**
@@ -255,7 +365,7 @@ public class EsmUtils {
         return getAllOperationsOfTransferObjectType(transferObjectType, false, true).stream().filter(op -> Objects.equals(name, op.getName())).findAny();
     }
 
-    public static Optional<Operation> getUnoundOperationOfTransferObjectTypeByName(final TransferObjectType transferObjectType, final String name) {
+    public static Optional<Operation> getUnboundOperationOfTransferObjectTypeByName(final TransferObjectType transferObjectType, final String name) {
         return getAllOperationsOfTransferObjectType(transferObjectType, true, true).stream().filter(op -> Objects.equals(name, op.getName())).findAny();
     }
 
@@ -275,6 +385,63 @@ public class EsmUtils {
         } else {
             return Optional.empty();
         }
+    }
+    
+    public static boolean bindingParametersAreValid(final TransferObjectType transferObjectType, final Operation transferOperation) {
+    	Optional<Operation> op = resolveBindingOfOperation(transferObjectType,transferOperation);
+    	if (!op.isPresent()) {
+            return false;
+        } else {
+        	return parametersAreCompatible(transferOperation, op.get());
+        }
+    }
+    
+    public static boolean bindingModifierIsValid(final TransferObjectType transferObjectType, final Operation transferOperation) {
+    	Optional<Operation> op = resolveBindingOfOperation(transferObjectType,transferOperation);
+    	if (!op.isPresent()) {
+            return false;
+        } else if (transferOperation.getModifier() == OperationModifier.STATIC) {
+        	return op.get().getModifier() == OperationModifier.STATIC;
+        } else return  op.get().getModifier() != OperationModifier.STATIC;
+    }
+    
+    /**
+     * Compares input, output and fault parameters of two operations. 
+     *
+     * @param op1 	operation, op2	operation
+     * @return true if the input, output and fault types and cardinalities are the same for both operations 
+     */
+    public static boolean parametersAreCompatible(final Operation op1, final Operation op2) {
+    	if (op1.getInput() != null)
+    	{ 
+    		if (op2.getInput() == null) return false;
+    		if (!op1.getInput().getTarget().equals(op2.getInput().getTarget())) return false;
+    		if (op1.getInput().getLower() != op2.getInput().getLower() || 
+        			op1.getInput().getUpper() != op2.getInput().getUpper() ) return false;
+    	} else if (op2.getInput() != null) return false;
+    	
+    	if (op1.getOutput() != null)
+    	{ 
+    		if (op2.getOutput() == null) return false;
+    		if (!op1.getOutput().getTarget().equals(op2.getOutput().getTarget())) return false;
+    		if (op1.getOutput().getLower() != op2.getOutput().getLower() || 
+    			op1.getOutput().getUpper() != op2.getOutput().getUpper() ) return false;
+    	} else if (op2.getOutput() != null) return false;
+    		
+    	if (op1.getFaults().size() != op2.getFaults().size()) return false;
+    	else if (op1.getFaults().isEmpty() && op2.getFaults().isEmpty()) return true;
+    	
+    	return op1.getFaults().stream()
+    			.allMatch( f -> op2.getFaults().stream()
+    								.anyMatch(f2 -> f.getTarget().equals(f2.getTarget()) &&
+    												f.getLower() == f2.getLower() &&
+    												f.getUpper() == f2.getUpper()))
+    			&&
+    			op2.getFaults().stream()
+    			.allMatch( f -> op1.getFaults().stream()
+    							.anyMatch(f1 -> f.getTarget().equals(f1.getTarget()) &&
+    											f.getLower() == f1.getLower() &&
+    											f.getUpper() == f1.getUpper())); 
     }
 
     /**

@@ -64,7 +64,7 @@ public class EsmValidationAccessPointTest {
 
 		esmModel.addContent(m);
 		runEpsilon(Collections.emptyList(),
-				ImmutableList.of("AccessPointNamesAreUnique|Access point name is not unique: ap",
-						"AccessPointNamesAreUnique|Access point name is not unique: ap"));
+				ImmutableList.of("AccessPointNamesAreUnique|Access point name is not unique: pkg1.ap",
+						"AccessPointNamesAreUnique|Access point name is not unique: pkg2.ap"));
 	}
 }

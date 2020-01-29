@@ -2,7 +2,8 @@ context ESM!AccessPoint {
     
     //accesspoint names should be unique
     critique AccessPointNamesAreUnique {
+    	guard: self.satisfies("NamedElementIsUniqueInItsContainer")
         check: not ESM!AccessPoint.all.excluding(self).exists(t | t.name.toLowerCase() == self.name.toLowerCase())
-        message: "Access point name is not unique: " + self.name
+        message: "Access point name is not unique: " + self.eContainer.name + "." + self.name
     }
 }

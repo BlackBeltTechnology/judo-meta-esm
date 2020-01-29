@@ -1,0 +1,93 @@
+context ESM!Operation {
+	
+	constraint AbstractOperationBelongsToAbstractEntityType {
+		guard: self.satisfies("NamedElementHasContainer") and self.eContainer.mapping.isDefined() and self.modifier == ESM!OperationModifier#ABSTRACT
+		check:  self.eContainer.isKindOf(ESM!EntityType) and self.eContainer.`abstract`
+		message: "Container (" + self.eContainer.name + ") of abstract operation: " + self.name + " must be abstract"
+	}
+	
+    constraint AbstractOperationIsValid {
+        guard: self.satisfies("NamedElementHasContainer") and self.modifier == ESM!OperationModifier#ABSTRACT 
+        check:  esmUtils.getInheritedNonAbstractOperationsByName(self.eContainer,self.name).size() == 0
+        message: "Operation: " + self.name + " (in: " + self.eContainer.name  +  ") cannot be abstract, if it has non abstract bases."
+    }
+    
+    constraint AbstractOperationCannotHaveImplementation {
+		guard: self.modifier == ESM!OperationModifier#ABSTRACT and self.satisfiesAll("AbstractOperationBelongsToAbstractEntityType","AbstractOperationIsValid")
+		check: not self.customImplementation and (self.body.isUndefined() or self.body.trim().length() == 0)
+		message: "Abstract operation: " + self.name + " cannot have implementation"
+	}
+	
+	constraint NonAbstractOperationHasImplementation {
+		guard: self.modifier <> ESM!OperationModifier#ABSTRACT
+		check: self.customImplementation or (self.body.isDefined() and self.body.trim().length() > 0)
+		message: "Non abstract operation: " + self.name + " must have implementation"
+	}
+	
+	constraint OperationInEntityTypeIsNotBound {
+		guard: self.satisfies("NamedElementHasContainer") and self.eContainer.isKindOf(ESM!EntityType)
+		check: not self.bound and (self.binding.isUndefined() or self.binding.trim().length() == 0)
+		message: "Operation: " + self.eContainer.name + "." + self.name + " cannot be bound"
+	}
+	
+	constraint UnmappedTransferObjectTypeHasStaticOperations {
+		guard: self.satisfies("NamedElementHasContainer") and self.eContainer.mapping.isUndefined()
+		check: self.modifier == ESM!OperationModifier#STATIC
+		message: "Operation: " + self.eContainer.name + "." + self.name + " must be static in unmapped transfer object type"
+	}	
+	
+	constraint MappedTransferObjectTypeHasStaticOrBoundOperations {
+		guard: self.satisfies("NamedElementHasContainer")
+		check: (self.eContainer.mapping.isDefined() and not self.eContainer.isKindOf(ESM!EntityType))
+			implies (self.modifier == ESM!OperationModifier#STATIC or (self.bound and self.binding.isDefined() and self.binding.trim.length() > 0))
+		message: "Operation: " + self.eContainer.name + "." + self.name + " must be static or bound"
+	}
+    
+    constraint BindingParametersAreValid {
+    	guard: self.satisfies("NamedElementHasContainer") and not self.eContainer.isKindOf(ESM!EntityType) and self.bound
+    	check: self.binding.isDefined() and self.binding.trim().length() > 0 and esmUtils.bindingParametersAreValid(self.eContainer,self)
+    	message: "Binding of operation: " + self.name + " must match the parameters of its binding"
+    }
+    
+    constraint BindingModifierOfStaticOperationIsValid {
+    	guard: self.satisfies("NamedElementHasContainer") and not self.eContainer.isKindOf(ESM!EntityType) and self.bound and self.modifier == ESM!OperationModifier#STATIC
+    	check: self.binding.isDefined() and self.binding.trim().length() > 0 and esmUtils.bindingModifierIsValid(self.eContainer,self)
+    	message: "Binding of static operation: " + self.name + " must be static"
+    }
+    
+    constraint BindingModifierOfNonStaticOperationIsValid {
+    	guard: self.satisfies("NamedElementHasContainer") and not self.eContainer.isKindOf(ESM!EntityType) and self.bound and self.modifier <> ESM!OperationModifier#STATIC
+    	check: self.binding.isDefined() and self.binding.trim().length() > 0 and esmUtils.bindingModifierIsValid(self.eContainer,self)
+    	message: "Binding of non static operation: " + self.name + " cannot be static"
+    }
+    
+   constraint InheritedNamesAndOwnStaticOperationNameAreUnique {
+        guard: self.satisfies("NamedElementHasContainer") and not self.eContainer.generalizations.isEmpty() and self.modifier == ESM!OperationModifier#STATIC
+        check: not esmUtils.getInheritedNamedElementNamesWithoutOperations(self.eContainer).includingAll(esmUtils.getInheritedNonStaticOperationNames(self.eContainer))
+                    .exists(n | n.toLowerCase() == self.name.toLowerCase())
+        message: "Static operation: " + self.eContainer.name + "." + self.name + " has the same name as inherited content(s)" 
+    }
+    
+   constraint InheritedNamesAndOwnNonStaticOperationNameAreUnique {
+        guard: self.satisfies("NamedElementHasContainer") and not self.eContainer.generalizations.isEmpty() and self.modifier <> ESM!OperationModifier#STATIC
+        check: not esmUtils.getInheritedNamedElementNamesWithoutOperations(self.eContainer).includingAll(esmUtils.getInheritedStaticOperationNames(self.eContainer))
+                    .exists(n | n.toLowerCase() == self.name.toLowerCase())
+        message: "Operation: " + self.eContainer.name + "." + self.name + " has the same name as inherited content(s)" 
+    }
+    
+    constraint OverridingStaticOperationWithValidParameters {
+		guard: self.satisfies("NamedElementHasContainer") and self.modifier == ESM!OperationModifier#STATIC
+		check: esmUtils.getAllSuperTypes(self.eContainer)
+                .collect(t | t.operations.select(o | o.modifier == ESM!OperationModifier#STATIC and o.name.toLowerCase() == self.name.toLowerCase())).flatten()
+                .forAll(o | esmUtils.parametersAreCompatible(o,self))
+		message:  "Overloading operation: " + self.eContainer.name + "." + self.name + " is not allowed."
+	}
+	
+	constraint OverridingNonStaticOperationWithValidParameters {
+		guard: self.satisfies("NamedElementHasContainer") and self.modifier <> ESM!OperationModifier#STATIC
+		check: esmUtils.getAllSuperTypes(self.eContainer)
+                .collect(t | t.operations.select(o | o.modifier <> ESM!OperationModifier#STATIC and o.name.toLowerCase() == self.name.toLowerCase())).flatten()
+                .forAll(o | esmUtils.parametersAreCompatible(o,self))
+		message:  "Overloading operation: " + self.eContainer.name + "." + self.name + " is not allowed."
+	}
+}

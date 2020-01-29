@@ -1,19 +1,5 @@
 context ESM!DataMember {
 
-    //check if the data member name is unique (no inherited elements have the same name)
-    constraint InheritedNamesAndOwnDataMemberNameAreUnique {
-        guard: self.satisfies("NamedElementHasContainer")
-                and not self.eContainer.generalizations.isEmpty()
-        check: not esmUtils.getAllSuperTypes(self.eContainer)
-                    .collect(c | c.eContents()).flatten()
-                    .select(c | c.isKindOf(ESM!NamedElement))
-                    .exists(ne | ne.name.toLowerCase() == self.name.toLowerCase())
-        message: "Data member: " + self.name + " (in: " + self.eContainer.name + ") has the same name as inherited content(s) of type: " + self.eContainer.name
-    }
-}
-
-context ESM!DataMember {
-
     guard: self.dataMemberType = ESM!DataMemberType#PROPERTY and self.satisfies("NamedElementHasContainer")
     
     //default expression can be set or not set
@@ -75,13 +61,14 @@ context ESM!DataMember {
     
     //if binding is defined, the container of data member must have mapping, because binding must match the attributes of the target of mapping
     constraint ContainerHasMappingIfTypeIsBound {
-        check: self.satisfies("BindingIsDefinedIfTypeIsBound") and self.eContainer.mapping.isDefined()
+    	guard: self.satisfies("BindingIsDefinedIfTypeIsBound")
+        check: self.eContainer.mapping.isDefined()
         message: "Container of data member: " + self.name + " (in: " + self.eContainer.name + ") must have mapping, if binding is defined."
     }
     
     //binding must be one of the attributes of the target of mapping of its container
     constraint BindingIsValid {
-        guard: self.satisfies("ContainerHasMappingIfTypeIsBound")
+        guard: self.satisfiesAll("BindingIsDefinedIfTypeIsBound","ContainerHasMappingIfTypeIsBound")
         check: esmUtils.getAllSuperTypes(self.eContainer.mapping.target).including(self.eContainer.mapping.target)
                 .collect(t | t.attributes).flatten().includes(self.binding)
         message: "Binding of data member: " + self.name + " (in: " + self.eContainer.name + ") must match the container's mapping."
@@ -89,7 +76,7 @@ context ESM!DataMember {
     
     //data type of binding must match data type of data member
     constraint BindingDataTypeIsValid {
-        guard: self.satisfies("BindingIsValid")
+        guard: self.satisfiesAll("BindingIsDefinedIfTypeIsBound","BindingIsValid","ContainerHasMappingIfTypeIsBound")
         check: self.binding.dataType == self.dataType
         message: "Data type of data member: " + self.name + " (in: " + self.eContainer.name + ") must match the data type of its binding: " + self.binding.name
     }
@@ -97,7 +84,7 @@ context ESM!DataMember {
 
 context ESM!DataMember {
 
-    guard: self.dataMemberType = ESM!DataMemberType#ATTRIBUTE and self.satisfies("NamedElementHasContainer")
+    guard: self.dataMemberType == ESM!DataMemberType#ATTRIBUTE and self.satisfies("NamedElementHasContainer")
     
     //default expression can be set or not set
     
