@@ -2,24 +2,12 @@ context ESM!EntityType {
 
     // entity type names should be unique
     critique EntityTypeNamesAreUnique {
-        check: not ESM!EntityType.all.excluding(self).exists(t | t.name.toLowerCase() == self.name.toLowerCase())
+        check: not ESM!EntityType.all.excluding(self).exists(t | t.name.toLowerCase() == self.name.toLowerCase() and t.eContainer <> self.eContainer)
         message: "Entity type name is not unique: " + self.name
     }
     
     constraint EntityTypeHasMapping {
         check: self.mapping.isDefined() and self.mapping.target = self
         message: "Entity type: " + self.name + " must have mapping with a target pointing to the entity type"
-    }
-    
-//    constraint InheritedOperationAndSequenceNamesAreUnique {
-//        check: not esmUtils.getInheritedSequenceNames(self).exists(name | esmUtils.getInheritedOperationNames(self)
-//                    .exists(a | name.toLowerCase() == a.toLowerCase()))
-//        message: "Entity type: " + self.name + " has inherited operation(s) and inherited entity sequence(s) of the same name."
-//    }
-//
-//    constraint InheritedOperationAndConstraintNamesAreUnique {
-//        check: not esmUtils.getInheritedConstraintNames(self).exists(name | esmUtils.getInheritedOperationNames(self)
-//                    .exists(a | name.toLowerCase() == a.toLowerCase()))
-//        message: "Entity type: " + self.name + " has inherited operation(s) and inherited constraint(s) of the same name."
-//    }
+	}
 }

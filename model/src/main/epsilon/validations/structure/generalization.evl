@@ -19,4 +19,10 @@ context ESM!Generalization {
             or esmUtils.getAllSuperTypes(self.eContainer.mapping.target).includes(self.target.mapping.target)
         message: "Mapping of generalized transfer object type: " + self.eContainer.name + " must match the mapping of generalization: " + self.target.name
     }
+    
+    constraint GeneralizationMustBeAbstractIfEntityTypeIsAbstract {
+    	guard: self.eContainer.isDefined() and self.eContainer.isKindOf(ESM!EntityType) and self.eContainer.abstract and self.satisfies("TargetOfEntityTypeGeneralizationMustMatchGeneralizationContainer")
+    	check: self.target.abstract
+    	message: "Generalization of abstract entity type: " + self.eContainer.name + " must be abstract"
+    }
 }

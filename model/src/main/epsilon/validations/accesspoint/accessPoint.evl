@@ -2,7 +2,7 @@ context ESM!AccessPoint {
     
     //accesspoint names should be unique
     critique AccessPointNamesAreUnique {
-        check: not ESM!AccessPoint.all.excluding(self).exists(t | t.name.toLowerCase() == self.name.toLowerCase())
-        message: "Access point name is not unique: " + self.name
+        check: not ESM!AccessPoint.all.excluding(self).exists(t | t.name.toLowerCase() == self.name.toLowerCase() and t.eContainer <> self.eContainer)
+        message: "Access point name is not unique: " + self.eContainer.name + "." + self.name
     }
 }

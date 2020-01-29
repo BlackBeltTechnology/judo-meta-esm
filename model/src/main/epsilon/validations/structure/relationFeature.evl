@@ -2,11 +2,9 @@ context ESM!RelationFeature {
 
     constraint InheritedNamesAndOwnRelationNameAreUnique {
         guard: self.satisfies("NamedElementHasContainer") and not self.eContainer.generalizations.isEmpty()
-        check: not esmUtils.getAllSuperTypes(self.eContainer())
-                    .collect(c | c.eContents()).flatten()
-                    .select(c | c.isKindOf(ESM!NamedElement))
-                    .exists(ne | ne.name.toLowerCase() == self.name.toLowerCase())
-        message: "Relation: " + self.name + " has the same name as inherited content(s) of type: " + self.eContainer().name
+        check: not esmUtils.getInheritedNamedElementNamesWithOperations(self.eContainer)
+                    .exists(n | n.toLowerCase() == self.name.toLowerCase())
+        message: "Relation: " + self.eContainer.name + "." + self.name + " has the same name as inherited content(s)" 
     }
     
 //default and range expression can be set or not set

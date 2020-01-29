@@ -6,6 +6,8 @@ import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionExcep
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
+import hu.blackbelt.judo.meta.esm.operation.Operation;
+import hu.blackbelt.judo.meta.esm.operation.OperationModifier;
 import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
@@ -22,16 +24,17 @@ import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
 import hu.blackbelt.judo.meta.esm.type.StringType;
 import org.eclipse.emf.common.util.URI;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.util.Collection;
 import java.util.Collections;
 
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newPackageBuilder;
+import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.*;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.*;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
 
@@ -49,6 +52,7 @@ public class EsmValidationStructureTest {
 
 	private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
 		try {
+			Assertions.assertTrue(esmModel.isValid());
 			EsmEpsilonValidator.validateEsm(log, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
 					expectedErrors, expectedWarnings);
 		} catch (EvlScriptExecutionException ex) {
@@ -102,8 +106,9 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(E1, E2, E3)).build();
 
 		esmModel.addContent(m);
-		runEpsilon(ImmutableList.of("InheritanceIsNotRecursive|Type E1 is recursive",
-				"InheritanceIsNotRecursive|Type E2 is recursive", "InheritanceIsNotRecursive|Type E3 is recursive"),
+		runEpsilon(ImmutableList.of("InheritanceIsNotRecursive|E1 is recursive",
+				"InheritanceIsNotRecursive|E2 is recursive",
+				"InheritanceIsNotRecursive|E3 is recursive"),
 				Collections.emptyList());
 	}
 
@@ -122,8 +127,9 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(E1, E2, E3)).build();
 
 		esmModel.addContent(m);
-		runEpsilon(ImmutableList.of("InheritanceIsNotRecursive|Type E1 is recursive",
-				"InheritanceIsNotRecursive|Type E2 is recursive", "InheritanceIsNotRecursive|Type E3 is recursive"),
+		runEpsilon(ImmutableList.of("InheritanceIsNotRecursive|E1 is recursive",
+				"InheritanceIsNotRecursive|E2 is recursive",
+				"InheritanceIsNotRecursive|E3 is recursive"),
 				Collections.emptyList());
 	}
 
@@ -142,61 +148,61 @@ public class EsmValidationStructureTest {
 				Collections.emptyList());
 	}
 
-//	@Test
-//	void testInheritedOperationAndSequenceNamesAreUnique() throws Exception {
-//		log.info("Testing constraint: InheritedOperationAndSequenceNamesAreUnique");
-//
-//		Operation bo = newOperationBuilder().withName("bo").build();
-//		EntitySequence es = newEntitySequenceBuilder().withName("bo").build();
-//
-//		EntityType entityType = newEntityTypeBuilder().withName("entityType").withOperations(bo).build();
-//		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
-//
-//		EntityType entityType2 = newEntityTypeBuilder().withName("entityType2").withSequences(es).build();
-//		entityType2.setMapping(newMappingBuilder().withTarget(entityType2).build());
-//
-//		EntityType entityType3 = newEntityTypeBuilder().withName("entityType3").build();
-//		entityType3.setMapping(newMappingBuilder().withTarget(entityType3).build());
-//
-//		entityType3.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType).build());
-//		entityType3.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType2).build());
-//
-//		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, entityType2, entityType3))
-//				.build();
-//
-//		esmModel.addContent(m);
-//		runEpsilon(ImmutableList.of(
-//				"InheritedOperationAndSequenceNamesAreUnique|Entity type: entityType3 has inherited operation(s) and inherited entity sequence(s) of the same name."),
-//				Collections.emptyList());
-//	}
-//
-//	@Test
-//	void testInheritedOperationAndConstraintNamesAreUnique() throws Exception {
-//		log.info("Testing constraint: InheritedOperationAndConstraintNamesAreUnique");
-//
-//		Operation bo = newOperationBuilder().withName("bo").build();
-//		InvariantConstraint ic = newInvariantConstraintBuilder().withName("bo").build();
-//
-//		EntityType entityType = newEntityTypeBuilder().withName("entityType").withOperations(bo).build();
-//		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
-//
-//		EntityType entityType2 = newEntityTypeBuilder().withName("entityType2").withConstraints(ic).build();
-//		entityType2.setMapping(newMappingBuilder().withTarget(entityType2).build());
-//
-//		EntityType entityType3 = newEntityTypeBuilder().withName("entityType3").build();
-//		entityType3.setMapping(newMappingBuilder().withTarget(entityType3).build());
-//
-//		entityType3.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType).build());
-//		entityType3.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType2).build());
-//
-//		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, entityType2, entityType3))
-//				.build();
-//
-//		esmModel.addContent(m);
-//		runEpsilon(ImmutableList.of(
-//				"InheritedOperationAndConstraintNamesAreUnique|Entity type: entityType3 has inherited operation(s) and inherited constraint(s) of the same name."),
-//				Collections.emptyList());
-//	}
+	@Test
+	void testInheritedOperationAndSequenceNamesAreUnique() throws Exception {
+		log.info("Testing constraint: InheritedOperationAndSequenceNamesAreUnique");
+
+		Operation bo = newOperationBuilder().withName("bo").withBinding("").build();
+		EntitySequence es = newEntitySequenceBuilder().withName("bo").build();
+
+		EntityType entityType = newEntityTypeBuilder().withName("entityType").withOperations(bo).build();
+		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+
+		EntityType entityType2 = newEntityTypeBuilder().withName("entityType2").withSequences(es).build();
+		entityType2.setMapping(newMappingBuilder().withTarget(entityType2).build());
+
+		EntityType entityType3 = newEntityTypeBuilder().withName("entityType3").build();
+		entityType3.setMapping(newMappingBuilder().withTarget(entityType3).build());
+
+		entityType3.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType).build());
+		entityType3.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType2).build());
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, entityType2, entityType3))
+				.build();
+
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of(
+				"InheritingNamedElementsOfTheSameNameIsNotAllowed|entityType3 is inheriting named elements of the same name."),
+				Collections.emptyList());
+	}
+
+	@Test
+	void testInheritedOperationAndConstraintNamesAreUnique() throws Exception {
+		log.info("Testing constraint: InheritedOperationAndConstraintNamesAreUnique");
+
+		Operation op = newOperationBuilder().withName("o").withBinding("").build();
+		InvariantConstraint ic = newInvariantConstraintBuilder().withName("o").withExpression("exp").build();
+
+		EntityType entityType = newEntityTypeBuilder().withName("entityType").withOperations(op).build();
+		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+
+		EntityType entityType2 = newEntityTypeBuilder().withName("entityType2").withConstraints(ic).build();
+		entityType2.setMapping(newMappingBuilder().withTarget(entityType2).build());
+
+		EntityType entityType3 = newEntityTypeBuilder().withName("entityType3").build();
+		entityType3.setMapping(newMappingBuilder().withTarget(entityType3).build());
+
+		entityType3.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType).build());
+		entityType3.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType2).build());
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, entityType2, entityType3))
+				.build();
+
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of(
+				"InheritingNamedElementsOfTheSameNameIsNotAllowed|entityType3 is inheriting named elements of the same name."),
+				Collections.emptyList());
+	}
 
 	// generalization.evl
 	@Test
@@ -309,75 +315,73 @@ public class EsmValidationStructureTest {
 	}
 
 	// class.evl
-//	@Test
-//	void testInheritingNamedElementsOfTheSameNameIsNotAllowedEntityType() throws Exception {
-//		log.info("Testing constraint: InheritingNamedElementsOfTheSameNameIsNotAllowed");
-//
-//		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
-//		DataMember property1 = newDataMemberBuilder().withName("member").withDataType(str)
-//				.build();
-//		property1.setBinding(property1);
-//		EntityType parent1 = newEntityTypeBuilder().withName("parent1").withAttributes(property1).build();
-//		parent1.setMapping(newMappingBuilder().withTarget(parent1).build());
-//
-//		EntitySequence sequence1 = newEntitySequenceBuilder().withName("member").build();
-//		EntityType parent2 = newEntityTypeBuilder().withName("parent2").withSequences(sequence1).build();
-//		parent2.setMapping(newMappingBuilder().withTarget(parent2).build());
-//
-//		Generalization gen1 = newGeneralizationBuilder().withTarget(parent1).build();
-//		Generalization gen2 = newGeneralizationBuilder().withTarget(parent2).build();
-//
-//		EntitySequence sequence2 = newEntitySequenceBuilder().withName("sequence2").build();
-//		EntityType entityType = newEntityTypeBuilder().withName("entityType")
-//				.withGeneralizations(ImmutableList.of(gen1, gen2)).withSequences(sequence2).build();
-//		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
-//
-//		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, parent1, parent2, str))
-//				.build();
-//
-//		esmModel.addContent(m);
-//		runEpsilon(ImmutableList.of("InheritingNamedElementsOfTheSameNameIsNotAllowed|"
-//				+ "Type: entityType has inherited named elements of the same name."), Collections.emptyList());
-//	}
-//
-//	@Test
-//	void testInheritingNamedElementsOfTheSameNameIsNotAllowedTransferObjectType() throws Exception {
-//		log.info("Testing constraint: InheritingNamedElementsOfTheSameNameIsNotAllowed");
-//
-//		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
-//		DataMember property1 = newDataMemberBuilder().withName("member").withDataType(str)
-//				.build();
-//		TransferObjectType parent1 = newTransferObjectTypeBuilder().withName("parent1").withAttributes(property1)
-//				.build();
-//
-//		TransferObjectType target = newTransferObjectTypeBuilder().withName("target").build();
-//		EntityType entityType1 = newEntityTypeBuilder().withName("entityType1").build();
-//		entityType1.setMapping(newMappingBuilder().withTarget(entityType1).build());
-//		target.setMapping(newMappingBuilder().withTarget(entityType1).build());
-//
-//		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("member")
-//				.withCreateable(false).withDeleteable(false).withUpdateable(false)
-//				.withTarget(target).build();
-//
-//		TransferObjectType parent2 = newTransferObjectTypeBuilder().withName("parent2").withRelations(relation).build();
-//		EntityType entityType2 = newEntityTypeBuilder().withName("entityType2").build();
-//		entityType2.setMapping(newMappingBuilder().withTarget(entityType2).build());
-//		parent2.setMapping(newMappingBuilder().withTarget(entityType2).build());
-//
-//		Generalization gen1 = newGeneralizationBuilder().withTarget(parent1).build();
-//		Generalization gen2 = newGeneralizationBuilder().withTarget(parent2).build();
-//
-//		TransferObjectType type = newTransferObjectTypeBuilder().withName("type")
-//				.withGeneralizations(ImmutableList.of(gen1, gen2)).build();
-//		type.setMapping(newMappingBuilder().withTarget(entityType2).build());
-//
-//		Model m = newModelBuilder().withName("M")
-//				.withElements(ImmutableList.of(type, parent1, parent2, str, target, entityType1, entityType2)).build();
-//
-//		esmModel.addContent(m);
-//		runEpsilon(ImmutableList.of("InheritingNamedElementsOfTheSameNameIsNotAllowed|"
-//				+ "Type: type has inherited named elements of the same name."), Collections.emptyList());
-//	}
+	@Test
+	void testInheritingNamedElementsOfTheSameNameIsNotAllowedEntityType() throws Exception {
+		log.info("Testing constraint: InheritingNamedElementsOfTheSameNameIsNotAllowed");
+
+		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
+		DataMember property1 = newDataMemberBuilder().withName("member").withDataType(str)
+				.build();
+		property1.setBinding(property1);
+		EntityType parent1 = newEntityTypeBuilder().withName("parent1").withAttributes(property1).build();
+		parent1.setMapping(newMappingBuilder().withTarget(parent1).build());
+
+		EntitySequence sequence1 = newEntitySequenceBuilder().withName("member").build();
+		EntityType parent2 = newEntityTypeBuilder().withName("parent2").withSequences(sequence1).build();
+		parent2.setMapping(newMappingBuilder().withTarget(parent2).build());
+
+		Generalization gen1 = newGeneralizationBuilder().withTarget(parent1).build();
+		Generalization gen2 = newGeneralizationBuilder().withTarget(parent2).build();
+
+		EntitySequence sequence2 = newEntitySequenceBuilder().withName("sequence2").build();
+		EntityType entityType = newEntityTypeBuilder().withName("entityType")
+				.withGeneralizations(ImmutableList.of(gen1, gen2)).withSequences(sequence2).build();
+		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, parent1, parent2, str))
+				.build();
+
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of("InheritingNamedElementsOfTheSameNameIsNotAllowed|entityType is inheriting named elements of the same name."), Collections.emptyList());
+	}
+
+	@Test
+	void testInheritingNamedElementsOfTheSameNameIsNotAllowedTransferObjectType() throws Exception {
+		log.info("Testing constraint: InheritingNamedElementsOfTheSameNameIsNotAllowed");
+
+		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
+		DataMember property1 = newDataMemberBuilder().withName("member").withDataType(str)
+				.build();
+		TransferObjectType parent1 = newTransferObjectTypeBuilder().withName("parent1").withAttributes(property1)
+				.build();
+
+		TransferObjectType target = newTransferObjectTypeBuilder().withName("target").build();
+		EntityType entityType1 = newEntityTypeBuilder().withName("entityType1").build();
+		entityType1.setMapping(newMappingBuilder().withTarget(entityType1).build());
+		target.setMapping(newMappingBuilder().withTarget(entityType1).build());
+
+		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("member")
+				.withCreateable(false).withDeleteable(false).withUpdateable(false)
+				.withTarget(target).build();
+
+		TransferObjectType parent2 = newTransferObjectTypeBuilder().withName("parent2").withRelations(relation).build();
+		EntityType entityType2 = newEntityTypeBuilder().withName("entityType2").build();
+		entityType2.setMapping(newMappingBuilder().withTarget(entityType2).build());
+		parent2.setMapping(newMappingBuilder().withTarget(entityType2).build());
+
+		Generalization gen1 = newGeneralizationBuilder().withTarget(parent1).build();
+		Generalization gen2 = newGeneralizationBuilder().withTarget(parent2).build();
+
+		TransferObjectType type = newTransferObjectTypeBuilder().withName("type")
+				.withGeneralizations(ImmutableList.of(gen1, gen2)).build();
+		type.setMapping(newMappingBuilder().withTarget(entityType2).build());
+
+		Model m = newModelBuilder().withName("M")
+				.withElements(ImmutableList.of(type, parent1, parent2, str, target, entityType1, entityType2)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of("InheritingNamedElementsOfTheSameNameIsNotAllowed|type is inheriting named elements of the same name."), Collections.emptyList());
+	}
 
 	// dataMember.evl
 	@Test
@@ -413,14 +417,14 @@ public class EsmValidationStructureTest {
 		child.getGeneralizations().add(newGeneralizationBuilder().withTarget(parent).build());
 		parent.getGeneralizations().add(newGeneralizationBuilder().withTarget(grandParent).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(grandParent, parent, child)).build();
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(grandParent, parent, child, str)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"InheritedNamesAndOwnDataMemberNameAreUnique|"
-						+ "Data member: member1 (in: child) has the same name as inherited content(s) of type: child",
-				"InheritedNamesAndOwnDataMemberNameAreUnique|"
-						+ "Data member: member2 (in: child) has the same name as inherited content(s) of type: child"),
+				"InheritedNamesAndOwnAttributeNamesAreUnique|"
+						+ "Data feature: child.member1 has the same name as inherited content(s)",
+				"InheritedNamesAndOwnAttributeNamesAreUnique|"
+						+ "Data feature: child.member2 has the same name as inherited content(s)"),
 				Collections.emptyList());
 	}
 
@@ -507,23 +511,27 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember member1 = newDataMemberBuilder().withName("member1").withDataType(str)
-				.withDataMemberType(DataMemberType.PROPERTY).withGetterExpression("exp")
+				.withDataMemberType(DataMemberType.PROPERTY).withGetterExpression("expr")
 				.build();
 		DataMember member2 = newDataMemberBuilder().withName("member2").withDataType(str)
-				.withDataMemberType(DataMemberType.PROPERTY).withGetterExpression("exp")
+				.withDataMemberType(DataMemberType.PROPERTY).withGetterExpression("expr")
 				.build();
 		member1.setBinding(member2);
 
 		EntityType target = newEntityTypeBuilder().withName("target").withAttributes(member2).build();
+		target.setMapping(newMappingBuilder().withTarget(target).build());
+		
 		TransferObjectType type = newTransferObjectTypeBuilder().withName("type")
-				.withMapping(newMappingBuilder().withTarget(target).build()).withAttributes(ImmutableList.of(member1))
+				.withMapping(newMappingBuilder().withTarget(target).build())
+				.withAttributes(ImmutableList.of(member1))
 				.build();
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(type, str)).build();
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(type, str, target)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(Collections.emptyList(), ImmutableList.of(
-				"CannotHaveBindingIfTypeIsPropertyAndOwnerIsTransferObjectType|Data member: member1 (in transfer object type: type) cannot have binding, if type is property."));
+				"CannotHaveBindingIfTypeIsPropertyAndOwnerIsTransferObjectType|Data member: member1 (in transfer object type: type) cannot have binding, if type is property.",
+				"BindingIsSelfIfTypeIsPropertyAndOwnerIsEntityType|Data member: member2 (in entity type: target) must bind itself, if type is property."));
 	}
 
 	@Test
@@ -620,8 +628,7 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of("BindingIsDefinedIfTypeIsBound|"
-				+ "Data member: bound (in: transferObjectType) must have binding, if data member type is bound.",
-				"ContainerHasMappingIfTypeIsBound|Container of data member: bound (in: transferObjectType) must have mapping, if binding is defined."),
+				+ "Data member: bound (in: transferObjectType) must have binding, if data member type is bound."),
 				Collections.emptyList());
 	}
 
@@ -815,6 +822,7 @@ public class EsmValidationStructureTest {
 
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 		StaticData staticData1 = newStaticDataBuilder().withName("data").withDataType(str)
+				.withGetterExpression("")
 				.build();
 
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(str, staticData1)).build();
@@ -893,8 +901,8 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"LowerMustBeLessOrEqualToUpper|Lower (2) must be less or equal to upper (1) of attribute: statNav",
-				"LowerMustBeLessOrEqualToUpper|Lower (2) must be less or equal to upper (1) of attribute: relation"),
+				"LowerMustBeLessOrEqualToUpper|Lower (2) must be less or equal to upper (1)",
+				"LowerMustBeLessOrEqualToUpper|Lower (2) must be less or equal to upper (1)"),
 				Collections.emptyList());
 	}
 
@@ -927,8 +935,8 @@ public class EsmValidationStructureTest {
 				.withElements(ImmutableList.of(entityType, statNav, target, transferTarget, mapping)).build();
 
 		esmModel.addContent(m);
-		runEpsilon(ImmutableList.of("CardinalityUpperIsAtLeastOne|Invalid upper attribute of statNav",
-				"CardinalityUpperIsAtLeastOne|Invalid upper attribute of relation"), Collections.emptyList());
+		runEpsilon(ImmutableList.of("CardinalityUpperIsAtLeastOne|Invalid upper attribute: 0",
+				"CardinalityUpperIsAtLeastOne|Invalid upper attribute: 0"), Collections.emptyList());
 	}
 
 	// staticNavigation.evl
@@ -975,6 +983,7 @@ public class EsmValidationStructureTest {
 		transferTarget.setMapping(newMappingBuilder().withTarget(mapping).build());
 
 		StaticNavigation staticNavigation = newStaticNavigationBuilder().withName("navigation")
+				.withGetterExpression("")
 				.withTarget(transferTarget).build();
 
 		Model m = newModelBuilder().withName("M")
@@ -1035,9 +1044,9 @@ public class EsmValidationStructureTest {
 		runEpsilon(
 				ImmutableList.of(
 						"InheritedNamesAndOwnRelationNameAreUnique|"
-								+ "Relation: relation1 has the same name as inherited content(s) of type: child",
+								+ "Relation: child.relation1 has the same name as inherited content(s)",
 						"InheritedNamesAndOwnRelationNameAreUnique|"
-								+ "Relation: Relation2 has the same name as inherited content(s) of type: child"),
+								+ "Relation: child.Relation2 has the same name as inherited content(s)"),
 				Collections.emptyList());
 	}
 
@@ -1259,7 +1268,7 @@ public class EsmValidationStructureTest {
 		TransferObjectType transferObjectType = newTransferObjectTypeBuilder().withName("transferObjectType")
 				.withRelations(ImmutableList.of(relation)).build();
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObjectType, target)).build();
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObjectType, target, entityType)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of("ContainerHasMappingIfTypeIsPropertyAndOwnerIsTransferObjectType|"
@@ -1336,7 +1345,7 @@ public class EsmValidationStructureTest {
 				.withRelations(bound).build();
 		transferObjectType.setMapping(newMappingBuilder().withTarget(target).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObjectType)).build();
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObjectType, target)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(
@@ -1493,7 +1502,7 @@ public class EsmValidationStructureTest {
 		entityType.getRelations().add(bound);
 		bound.setBinding(bound);
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObject, entityType, target))
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObject, entityType, target, targetMapping))
 				.build();
 
 		esmModel.addContent(m);
@@ -1652,7 +1661,7 @@ public class EsmValidationStructureTest {
 		thisRelation.setPartner(thatRelation);
 		thatRelation.setPartner(thisRelation);
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType)).build();
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType, otherType)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(
@@ -1794,7 +1803,7 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of("InheritedAndOwnSequenceNameIsUniqueInEntityType|"
-				+ "Entity sequence: Member1 has the same name as inherited content(s) of entity type: entityType"),
+				+ "Entity sequence: entityType.Member1 has the same name as inherited content(s)"),
 				Collections.emptyList());
 	}
 
@@ -1892,7 +1901,7 @@ public class EsmValidationStructureTest {
 		esmModel.addContent(m);
 		runEpsilon(
 				ImmutableList.of("InheritedAndOwnConstraintNameIsUniqueInEntityType|"
-						+ "Constraint: member has the same name as inherited content(s) of entity type: entityType"),
+						+ "Constraint: entityType.member has the same name as inherited content(s)"),
 				Collections.emptyList());
 	}
 
@@ -1915,101 +1924,358 @@ public class EsmValidationStructureTest {
 						"TransferObjectTypeNamesAreUnique|Transfer object type name is not unique: to"));
 	}
 
-//	@Test
-//	void testBoundOperationInheritanceIsValid() throws Exception {
-//		log.info("Testing constraint: BoundOperationInheritanceIsValid");
-//
-//		EntityType parentMapping1 = newEntityTypeBuilder().withName("parentMapping1").build();
-//		parentMapping1.setMapping(newMappingBuilder().withTarget(parentMapping1).build());
-//		EntityType parentMapping2 = newEntityTypeBuilder().withName("parentMapping2").build();
-//		parentMapping2.setMapping(newMappingBuilder().withTarget(parentMapping2).build());
-//
-//		EntityType mapping = newEntityTypeBuilder().withName("mapping").build();
-//		mapping.setMapping(newMappingBuilder().withTarget(mapping).build());
-//		mapping.getGeneralizations().add(newGeneralizationBuilder().withTarget(parentMapping1).build());
-//		mapping.getGeneralizations().add(newGeneralizationBuilder().withTarget(parentMapping2).build());
-//
-//		BoundOperation operation1 = newBoundOperationBuilder().withName("operation").build();
-//
-//		BoundOperation operation2 = newBoundOperationBuilder().withName("operation").build();
-//
-//		BoundOperation overriden = newBoundOperationBuilder().withName("operation").build();
-//
-//		TransferObjectType parent1 = newTransferObjectTypeBuilder().withName("parent1").withOperations(operation1)
-//				.withMapping(newMappingBuilder().withTarget(parentMapping1).build()).build();
-//
-//		TransferObjectType parent2 = newTransferObjectTypeBuilder().withName("parent2").withOperations(operation2)
-//				.withMapping(newMappingBuilder().withTarget(parentMapping2).build()).build();
-//
-//		TransferObjectType child = newTransferObjectTypeBuilder().withName("child").withOperations(overriden)
-//				.withMapping(newMappingBuilder().withTarget(mapping).build()).build();
-//
-//		child.getGeneralizations().add(newGeneralizationBuilder().withTarget(parent1).build());
-//		child.getGeneralizations().add(newGeneralizationBuilder().withTarget(parent2).build());
-//
-//		Model m = newModelBuilder().withName("M")
-//				.withElements(ImmutableList.of(parent1, parent2, child, mapping, parentMapping1, parentMapping2))
-//				.build();
-//
-//		esmModel.addContent(m);
-//		runEpsilon(ImmutableList.of("BoundOperationInheritanceIsValid|"
-//				+ "Transfer object type: child is inheriting operation(s) having the same name from unrelated transfer object types."),
-//				Collections.emptyList());
-//	}
+	@Test
+	void testOperationInheritanceInEntityType() throws Exception {
+		log.info("Testing constraint: InheritedStaticOperationParametersAreValid,"
+				+ "InheritedNonStaticOperationParametersAreValid,"
+				+ "InheritedStaticAndNonStaticOperationNamesAreUnique,"
+				+ "NeedToOverrideMultipleNonStaticOperationImplementations,"
+				+ "NeedToOverrideMultipleStaticOperationImplementations");
 
-//	@Test
-//	void testNeedToOverrideMultipleOperationImplementations() throws Exception {
-//		log.info("Testing constraint: NeedToOverrideMultipleOperationImplementations");
-//
-//		EntityType baseMapping = newEntityTypeBuilder().withName("baseMapping").build();
-//		baseMapping.setMapping(newMappingBuilder().withTarget(baseMapping).build());
-//
-//		EntityType parentMapping1 = newEntityTypeBuilder().withName("parentMapping1").build();
-//		parentMapping1.setMapping(newMappingBuilder().withTarget(parentMapping1).build());
-//		EntityType parentMapping2 = newEntityTypeBuilder().withName("parentMapping2").build();
-//		parentMapping2.setMapping(newMappingBuilder().withTarget(parentMapping2).build());
-//
-//		parentMapping1.getGeneralizations().add(newGeneralizationBuilder().withTarget(baseMapping).build());
-//		parentMapping2.getGeneralizations().add(newGeneralizationBuilder().withTarget(baseMapping).build());
-//
-//		EntityType mapping = newEntityTypeBuilder().withName("mapping").build();
-//		mapping.setMapping(newMappingBuilder().withTarget(mapping).build());
-//		mapping.getGeneralizations().add(newGeneralizationBuilder().withTarget(parentMapping1).build());
-//		mapping.getGeneralizations().add(newGeneralizationBuilder().withTarget(parentMapping2).build());
-//
-//		BoundOperation operation0 = newBoundOperationBuilder().withName("operation").build();
-//
-//		BoundOperation operation1 = newBoundOperationBuilder().withName("operation").withBody("implementation").build();
-//
-//		BoundOperation operation2 = newBoundOperationBuilder().withName("operation").withBody("implementation").build();
-//
-//		BoundOperation overriden = newBoundOperationBuilder().withName("operation").build();
-//
-//		TransferObjectType base = newTransferObjectTypeBuilder().withName("base").withOperations(operation0)
-//				.withMapping(newMappingBuilder().withTarget(baseMapping).build()).build();
-//
-//		TransferObjectType parent1 = newTransferObjectTypeBuilder().withName("parent1").withOperations(operation1)
-//				.withMapping(newMappingBuilder().withTarget(parentMapping1).build()).build();
-//
-//		TransferObjectType parent2 = newTransferObjectTypeBuilder().withName("parent2").withOperations(operation2)
-//				.withMapping(newMappingBuilder().withTarget(parentMapping2).build()).build();
-//		parent1.getGeneralizations().add(newGeneralizationBuilder().withTarget(base).build());
-//		parent2.getGeneralizations().add(newGeneralizationBuilder().withTarget(base).build());
-//
-//		TransferObjectType child = newTransferObjectTypeBuilder().withName("child").withOperations(overriden)
-//				.withMapping(newMappingBuilder().withTarget(mapping).build()).build();
-//
-//		child.getGeneralizations().add(newGeneralizationBuilder().withTarget(parent1).build());
-//		child.getGeneralizations().add(newGeneralizationBuilder().withTarget(parent2).build());
-//
-//		Model m = newModelBuilder().withName("M")
-//				.withElements(ImmutableList.of(base, parent1, parent2, child, mapping, parentMapping1, parentMapping2))
-//				.build();
-//
-//		esmModel.addContent(m);
-//		runEpsilon(ImmutableList.of("NeedToOverrideMultipleOperationImplementations|"
-//				+ "Transfer object type: child has inherited operations without implementation, but their bases have more than one implementation.",
-//				"InheritedBoundOperationHasNoImplementation|Bases of bound operation: operation (in: child) cannot have implementation, if operation doesn't have one."),
-//				Collections.emptyList());
-//	}
+		TransferObjectType targetType = newTransferObjectTypeBuilder().withName("targetType").build();
+		
+		Operation static1 = newOperationBuilder().withName("static")
+				.withModifier(OperationModifier.STATIC)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+
+		Operation static2 = newOperationBuilder().withName("static")
+				.withModifier(OperationModifier.STATIC)
+				.withBinding("")
+				.withOutput(newParameterBuilder().withName("output").withTarget(targetType).build())
+				.build();
+		
+		Operation operation1 = newOperationBuilder().withName("operation")
+				.withModifier(OperationModifier.NONE)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+
+		Operation operation2 = newOperationBuilder().withName("operation")
+				.withModifier(OperationModifier.NONE)
+				.withBinding("")
+				.withOutput(newParameterBuilder().withName("output").withTarget(targetType).build())
+				.build();
+		
+		Operation static3 = newOperationBuilder().withName("unique")
+				.withModifier(OperationModifier.STATIC)
+				.withBinding("")
+				.withOutput(newParameterBuilder().withName("output").withTarget(targetType).build())
+				.build();
+		
+		Operation operation3 = newOperationBuilder().withName("unique")
+				.withModifier(OperationModifier.NONE)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+		
+		Operation staticToOverride1 = newOperationBuilder().withName("staticToOverride")
+				.withModifier(OperationModifier.STATIC)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+
+		Operation staticToOverride2 = newOperationBuilder().withName("staticToOverride")
+				.withModifier(OperationModifier.STATIC)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("output").withTarget(targetType).build())
+				.build();
+		
+		Operation operationToOverride1 = newOperationBuilder().withName("operationToOverride")
+				.withModifier(OperationModifier.NONE)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+
+		Operation operationToOverride2 = newOperationBuilder().withName("operationToOverride")
+				.withModifier(OperationModifier.NONE)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+		
+		Operation directOperation1 = newOperationBuilder().withName("direct")
+				.withModifier(OperationModifier.NONE)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+
+		Operation directOperation2 = newOperationBuilder().withName("direct")
+				.withModifier(OperationModifier.NONE)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+		
+		Operation staticDirect1 = newOperationBuilder().withName("staticDirect")
+				.withModifier(OperationModifier.STATIC)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+
+		Operation staticDirect2 = newOperationBuilder().withName("staticDirect")
+				.withModifier(OperationModifier.STATIC)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+
+		EntityType grandParent2 = newEntityTypeBuilder().withName("grandParent2").withOperations(ImmutableList.of(static1,operation1,static3,staticToOverride1,operationToOverride1)).build();
+		grandParent2.setMapping(newMappingBuilder().withTarget(grandParent2).build());
+		
+		EntityType grandParent1 = newEntityTypeBuilder().withName("grandParent1").withOperations(ImmutableList.of(directOperation1,staticDirect1)).build();
+		grandParent1.setMapping(newMappingBuilder().withTarget(grandParent1).build());
+		
+		EntityType parent1 = newEntityTypeBuilder().withName("parent1").withOperations(ImmutableList.of(directOperation2,staticDirect2)).build();
+		parent1.setMapping(newMappingBuilder().withTarget(parent1).build());
+		parent1.getGeneralizations().add(newGeneralizationBuilder().withTarget(grandParent1).build());
+		
+		EntityType parent2 = newEntityTypeBuilder().withName("parent2").build();
+		parent2.setMapping(newMappingBuilder().withTarget(parent2).build());
+		parent2.getGeneralizations().add(newGeneralizationBuilder().withTarget(grandParent2).build());
+		
+		EntityType parent3 = newEntityTypeBuilder().withName("parent3").withOperations(ImmutableList.of(static2,operation2,operation3,staticToOverride2,operationToOverride2)).build();
+		parent3.setMapping(newMappingBuilder().withTarget(parent3).build());
+		
+		EntityType child1 = newEntityTypeBuilder().withName("child1").build();
+		child1.setMapping(newMappingBuilder().withTarget(child1).build());
+		child1.getGeneralizations().addAll(ImmutableList.of(
+				newGeneralizationBuilder().withTarget(parent1).build()));
+
+		EntityType child2 = newEntityTypeBuilder().withName("child2").build();
+		child2.setMapping(newMappingBuilder().withTarget(child2).build());
+		child2.getGeneralizations().addAll(ImmutableList.of(
+				newGeneralizationBuilder().withTarget(parent2).build(),
+				newGeneralizationBuilder().withTarget(parent3).build()));
+		
+		Model m = newModelBuilder().withName("M")
+				.withElements(ImmutableList.of(child1, child2, grandParent1, grandParent2, parent1, parent2, parent3, targetType))
+				.build();
+
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of("InheritedStaticOperationParametersAreValid|Inherited static operations of child2 must have the same parameters.",
+				"InheritedNonStaticOperationParametersAreValid|Inherited operations of child2 must have the same parameters.",
+				"InheritedStaticAndNonStaticOperationNamesAreUnique|child2 is inheriting static and non static operations of the same name.",
+				"NeedToOverrideMultipleNonStaticOperationImplementations|Operations in child2 must be implemented, because more than one implementations of the same operations are inherited",
+				"NeedToOverrideMultipleStaticOperationImplementations|Static operations in child2 must be implemented, because more than one implementations of the same operations are inherited"),
+				Collections.emptyList());
+	}
+
+	@Test
+	void testOperationInheritanceInTransferObjectType() throws Exception {
+		log.info("Testing constraint: InheritedStaticOperationParametersAreValid,"
+				+ "InheritedNonStaticOperationParametersAreValid,"
+				+ "InheritedStaticAndNonStaticOperationNamesAreUnique,"
+				+ "NeedToOverrideMultipleNonStaticOperationImplementations,"
+				+ "NeedToOverrideMultipleStaticOperationImplementations");
+
+		TransferObjectType targetType = newTransferObjectTypeBuilder().withName("targetType").build();
+		
+		Operation static1 = newOperationBuilder().withName("static")
+				.withModifier(OperationModifier.STATIC)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+
+		Operation static2 = newOperationBuilder().withName("static")
+				.withModifier(OperationModifier.STATIC)
+				.withBinding("")
+				.withOutput(newParameterBuilder().withName("output").withTarget(targetType).build())
+				.build();
+		
+		Operation operation1 = newOperationBuilder().withName("operation")
+				.withModifier(OperationModifier.NONE)
+				.withBound(true)
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+		
+		Operation operation1binding = newOperationBuilder().withName("operation1binding")
+				.withModifier(OperationModifier.NONE)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+		
+		operation1.setBinding(operation1binding.getFQName());
+		
+		Operation operation2 = newOperationBuilder().withName("operation")
+				.withModifier(OperationModifier.NONE)
+				.withBound(true)
+				.withOutput(newParameterBuilder().withName("output").withTarget(targetType).build())
+				.build();
+		
+		Operation operation2binding = newOperationBuilder().withName("operation2binding")
+				.withModifier(OperationModifier.NONE)
+				.withBinding("")
+				.withOutput(newParameterBuilder().withName("output").withTarget(targetType).build())
+				.build();
+		
+		operation2.setBinding(operation2binding.getFQName());
+		
+		Operation static3 = newOperationBuilder().withName("unique")
+				.withModifier(OperationModifier.STATIC)
+				.withBinding("")
+				.withOutput(newParameterBuilder().withName("output").withTarget(targetType).build())
+				.build();
+		
+		Operation operation3 = newOperationBuilder().withName("unique")
+				.withModifier(OperationModifier.NONE)
+				.withBound(true)
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+		
+		Operation operation3binding = newOperationBuilder().withName("operation3binding")
+				.withModifier(OperationModifier.NONE)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+		
+		operation3.setBinding(operation3binding.getFQName());
+		
+		Operation staticToOverride1 = newOperationBuilder().withName("staticToOverride")
+				.withModifier(OperationModifier.STATIC)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+
+		Operation staticToOverride2 = newOperationBuilder().withName("staticToOverride")
+				.withModifier(OperationModifier.STATIC)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("output").withTarget(targetType).build())
+				.build();
+		
+		Operation operationToOverride1 = newOperationBuilder().withName("operationToOverride")
+				.withModifier(OperationModifier.NONE)
+				.withBound(true)
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+		
+		Operation operationToOverride1binding = newOperationBuilder().withName("operationToOverride1binding")
+				.withModifier(OperationModifier.NONE)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+		
+		operationToOverride1.setBinding(operationToOverride1binding.getFQName());
+
+		Operation operationToOverride2 = newOperationBuilder().withName("operationToOverride")
+				.withModifier(OperationModifier.NONE)
+				.withBound(true)
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+		
+		Operation operationToOverride2binding = newOperationBuilder().withName("operationToOverride2binding")
+				.withModifier(OperationModifier.NONE)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+		
+		operationToOverride2.setBinding(operationToOverride2binding.getFQName());
+		
+		Operation directOperation1 = newOperationBuilder().withName("direct")
+				.withModifier(OperationModifier.NONE)
+				.withBound(true)
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+		
+		Operation directOperation1binding = newOperationBuilder().withName("directOperation1binding")
+				.withModifier(OperationModifier.NONE)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+		
+		directOperation1.setBinding(directOperation1binding.getFQName());
+		
+		Operation directOperation2 = newOperationBuilder().withName("direct")
+				.withModifier(OperationModifier.NONE)
+				.withBound(true)
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+		
+		Operation directOperation2binding = newOperationBuilder().withName("directOperation2binding")
+				.withModifier(OperationModifier.NONE)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+		
+		directOperation2.setBinding(directOperation2binding.getFQName());
+		
+		Operation staticDirect1 = newOperationBuilder().withName("staticDirect")
+				.withModifier(OperationModifier.STATIC)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+
+		Operation staticDirect2 = newOperationBuilder().withName("staticDirect")
+				.withModifier(OperationModifier.STATIC)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
+				.build();
+
+		EntityType grandParent2 = newEntityTypeBuilder().withName("grandParent2").withOperations(ImmutableList.of(operation1binding,operationToOverride1binding)).build();
+		grandParent2.setMapping(newMappingBuilder().withTarget(grandParent2).build());
+		
+		EntityType grandParent1 = newEntityTypeBuilder().withName("grandParent1").withOperations(ImmutableList.of(directOperation1binding)).build();
+		grandParent1.setMapping(newMappingBuilder().withTarget(grandParent1).build());
+		
+		EntityType parent1 = newEntityTypeBuilder().withName("parent1").withOperations(ImmutableList.of(directOperation2binding)).build();
+		parent1.setMapping(newMappingBuilder().withTarget(parent1).build());
+		parent1.getGeneralizations().add(newGeneralizationBuilder().withTarget(grandParent1).build());
+		
+		EntityType parent2 = newEntityTypeBuilder().withName("parent2").build();
+		parent2.setMapping(newMappingBuilder().withTarget(parent2).build());
+		parent2.getGeneralizations().add(newGeneralizationBuilder().withTarget(grandParent2).build());
+		
+		EntityType parent3 = newEntityTypeBuilder().withName("parent3").withOperations(ImmutableList.of(operation3binding,operation2binding,operationToOverride2binding)).build();
+		parent3.setMapping(newMappingBuilder().withTarget(parent3).build());
+		
+		EntityType child1 = newEntityTypeBuilder().withName("child1").build();
+		child1.setMapping(newMappingBuilder().withTarget(child1).build());
+		child1.getGeneralizations().addAll(ImmutableList.of(
+				newGeneralizationBuilder().withTarget(parent1).build()));
+
+		EntityType child2 = newEntityTypeBuilder().withName("child2").build();
+		child2.setMapping(newMappingBuilder().withTarget(child2).build());
+		child2.getGeneralizations().addAll(ImmutableList.of(
+				newGeneralizationBuilder().withTarget(parent2).build(),
+				newGeneralizationBuilder().withTarget(parent3).build()));
+		
+		TransferObjectType grandParentTO2 = newTransferObjectTypeBuilder().withName("grandParentTO2").withOperations(ImmutableList.of(static1,operation1,static3,staticToOverride1,operationToOverride1)).build();
+		grandParentTO2.setMapping(newMappingBuilder().withTarget(grandParent2).build());
+		
+		TransferObjectType grandParentTO1 = newTransferObjectTypeBuilder().withName("grandParentTO1").withOperations(ImmutableList.of(directOperation1,staticDirect1)).build();
+		grandParentTO1.setMapping(newMappingBuilder().withTarget(grandParent1).build());
+		
+		TransferObjectType parentTO1 = newTransferObjectTypeBuilder().withName("parentTO1").withOperations(ImmutableList.of(directOperation2,staticDirect2)).build();
+		parentTO1.setMapping(newMappingBuilder().withTarget(parent1).build());
+		parentTO1.getGeneralizations().add(newGeneralizationBuilder().withTarget(grandParentTO1).build());
+		
+		TransferObjectType parentTO2 = newTransferObjectTypeBuilder().withName("parentTO2").build();
+		parentTO2.setMapping(newMappingBuilder().withTarget(parent2).build());
+		parentTO2.getGeneralizations().add(newGeneralizationBuilder().withTarget(grandParentTO2).build());
+		
+		TransferObjectType parentTO3 = newTransferObjectTypeBuilder().withName("parentTO3").withOperations(ImmutableList.of(static2,operation2,operation3,staticToOverride2,operationToOverride2)).build();
+		parentTO3.setMapping(newMappingBuilder().withTarget(parent3).build());
+		
+		TransferObjectType childTO1 = newTransferObjectTypeBuilder().withName("childTO1").build();
+		childTO1.setMapping(newMappingBuilder().withTarget(child1).build());
+		childTO1.getGeneralizations().addAll(ImmutableList.of(
+				newGeneralizationBuilder().withTarget(parentTO1).build()));
+
+		TransferObjectType childTO2 = newTransferObjectTypeBuilder().withName("childTO2").build();
+		childTO2.setMapping(newMappingBuilder().withTarget(child2).build());
+		childTO2.getGeneralizations().addAll(ImmutableList.of(
+				newGeneralizationBuilder().withTarget(parentTO2).build(),
+				newGeneralizationBuilder().withTarget(parentTO3).build()));
+		
+		Model m = newModelBuilder().withName("M")
+				.withElements(ImmutableList.of(child1, child2, grandParent1, grandParent2, parent1, parent2, parent3, targetType,
+											childTO1, childTO2, grandParentTO1, grandParentTO2, parentTO1, parentTO2, parentTO3))
+				.build();
+
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of("InheritedStaticOperationParametersAreValid|Inherited static operations of childTO2 must have the same parameters.",
+				"InheritedNonStaticOperationParametersAreValid|Inherited operations of childTO2 must have the same parameters.",
+				"InheritedStaticAndNonStaticOperationNamesAreUnique|childTO2 is inheriting static and non static operations of the same name.",
+				"NeedToOverrideMultipleNonStaticOperationImplementations|Operations in childTO2 must be implemented, because more than one implementations of the same operations are inherited",
+				"NeedToOverrideMultipleStaticOperationImplementations|Static operations in childTO2 must be implemented, because more than one implementations of the same operations are inherited"),
+				Collections.emptyList());
+	}
 }
