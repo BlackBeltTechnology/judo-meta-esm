@@ -2,7 +2,8 @@ context ESM!EntityType {
 
     // entity type names should be unique
     critique EntityTypeNamesAreUnique {
-        check: not ESM!EntityType.all.excluding(self).exists(t | t.name.toLowerCase() == self.name.toLowerCase() and t.eContainer <> self.eContainer)
+    	guard: self.satisfies("NamedElementIsUniqueInItsContainer")
+        check: not ESM!EntityType.all.excluding(self).exists(t | t.name.toLowerCase() == self.name.toLowerCase())
         message: "Entity type name is not unique: " + self.name
     }
     

@@ -1,9 +1,9 @@
 context ESM!TransferObjectType {
     
     critique TransferObjectTypeNamesAreUnique {
-        guard: not self.isKindOf(ESM!EntityType)
+        guard: not self.isKindOf(ESM!EntityType) and self.satisfies("NamedElementIsUniqueInItsContainer")
         check: not ESM!TransferObjectType.all.excluding(self).select(t | not t.isKindOf(ESM!EntityType))
-        	.exists(t | t.name.toLowerCase() == self.name.toLowerCase() and t.eContainer <> self.eContainer)
+        	.exists(t | t.name.toLowerCase() == self.name.toLowerCase())
         message: "Transfer object type name is not unique: " + self.name
     }
     
