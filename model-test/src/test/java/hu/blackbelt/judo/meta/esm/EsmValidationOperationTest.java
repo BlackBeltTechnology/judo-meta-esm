@@ -182,7 +182,7 @@ public class EsmValidationOperationTest {
 		TransferObjectType mapped = newTransferObjectTypeBuilder().withName("mapped").withMapping(newMappingBuilder().withTarget(entity).build()).build();
 		
 		Operation operation3 = newOperationBuilder().withName("operation3")
-				.withModifier(OperationModifier.NONE).withCustomImplementation(true).withBinding("").build();
+				.withModifier(OperationModifier.NONE).withCustomImplementation(true).withBinding("").withBound(true).build();
 		mapped.getOperations().add(operation3);
 
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(
@@ -191,7 +191,9 @@ public class EsmValidationOperationTest {
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of("UnmappedTransferObjectTypeHasStaticOperations|Operation: unmapped.operation1 must be static in unmapped transfer object type",
 				"UnmappedTransferObjectTypeHasStaticOperations|Operation: unmapped.operation2 must be static in unmapped transfer object type",
-				"MappedTransferObjectTypeHasStaticOrBoundOperations|Operation: mapped.operation3 must be static or bound"),
+				"MappedTransferObjectTypeHasStaticOrBoundOperations|Operation: mapped.operation3 must be static or bound",
+				"BindingParametersAreValid|Binding of operation: operation3 must match the parameters of its binding",
+				"BindingModifierOfNonStaticOperationIsValid|Binding of non static operation: operation3 cannot be static"),
 				Collections.emptyList());
 	}
 	

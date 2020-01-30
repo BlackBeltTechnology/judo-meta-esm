@@ -39,7 +39,7 @@ context ESM!Operation {
 	constraint MappedTransferObjectTypeHasStaticOrBoundOperations {
 		guard: self.satisfies("NamedElementHasContainer")
 		check: (self.eContainer.mapping.isDefined() and not self.eContainer.isKindOf(ESM!EntityType))
-			implies (self.modifier == ESM!OperationModifier#STATIC or (self.bound and self.binding.isDefined() and self.binding.trim.length() > 0))
+			implies (self.modifier == ESM!OperationModifier#STATIC or (self.bound and self.binding.isDefined() and self.binding.trim().length() > 0))
 		message: "Operation: " + self.eContainer.name + "." + self.name + " must be static or bound"
 	}
     
@@ -76,7 +76,7 @@ context ESM!Operation {
     }
     
     constraint OverridingStaticOperationWithValidParameters {
-		guard: self.satisfies("NamedElementHasContainer") and self.modifier == ESM!OperationModifier#STATIC
+		guard: self.satisfies("NamedElementHasContainer") and not self.eContainer.generalizations.isEmpty() and self.modifier == ESM!OperationModifier#STATIC
 		check: esmUtils.getAllSuperTypes(self.eContainer)
                 .collect(t | t.operations.select(o | o.modifier == ESM!OperationModifier#STATIC and o.name.toLowerCase() == self.name.toLowerCase())).flatten()
                 .forAll(o | esmUtils.parametersAreCompatible(o,self))
@@ -84,7 +84,7 @@ context ESM!Operation {
 	}
 	
 	constraint OverridingNonStaticOperationWithValidParameters {
-		guard: self.satisfies("NamedElementHasContainer") and self.modifier <> ESM!OperationModifier#STATIC
+		guard: self.satisfies("NamedElementHasContainer") and not self.eContainer.generalizations.isEmpty() and self.modifier <> ESM!OperationModifier#STATIC
 		check: esmUtils.getAllSuperTypes(self.eContainer)
                 .collect(t | t.operations.select(o | o.modifier <> ESM!OperationModifier#STATIC and o.name.toLowerCase() == self.name.toLowerCase())).flatten()
                 .forAll(o | esmUtils.parametersAreCompatible(o,self))
