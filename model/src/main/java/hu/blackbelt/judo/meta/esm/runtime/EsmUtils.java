@@ -387,22 +387,13 @@ public class EsmUtils {
         }
     }
     
-    public static boolean bindingParametersAreValid(final TransferObjectType transferObjectType, final Operation transferOperation) {
+    public static boolean bindingParametersAreCompatible(final TransferObjectType transferObjectType, final Operation transferOperation) {
     	Optional<Operation> op = resolveBindingOfOperation(transferObjectType,transferOperation);
     	if (!op.isPresent()) {
             return false;
         } else {
         	return parametersAreCompatible(transferOperation, op.get());
         }
-    }
-    
-    public static boolean bindingModifierIsValid(final TransferObjectType transferObjectType, final Operation transferOperation) {
-    	Optional<Operation> op = resolveBindingOfOperation(transferObjectType,transferOperation);
-    	if (!op.isPresent()) {
-            return false;
-        } else if (transferOperation.getModifier() == OperationModifier.STATIC) {
-        	return op.get().getModifier() == OperationModifier.STATIC;
-        } else return  op.get().getModifier() != OperationModifier.STATIC;
     }
     
     /**
