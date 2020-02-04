@@ -312,8 +312,8 @@
       <attributes xsi:type="structure:DataMember" name="totalPrice" dataType="_VDVVQIUcEeipmMyz9cMCRA" required="true" binding="//@elements.2/@elements.12/@attributes.6" dataMemberType="PROPERTY" getterExpression="self.orderDetails!sum(od | od.price)"/>
       <attributes xsi:type="structure:DataMember" name="totalWeight" dataType="_h2iYkB1XEemwg4NgOjaKeA" binding="//@elements.2/@elements.12/@attributes.7" dataMemberType="PROPERTY" getterExpression="self.orderDetails!sum(od | od.weight)"/>
       <mapping xmi:id="_JYn4neq1EemUZMITjXqp8w" target="_JYnRrOq1EemUZMITjXqp8w" filter=""/>
-      <operations name="ship" binding=""/>
-      <operations name="shipAll" modifier="STATIC" binding=""/>
+      <operations name="ship" customImplementation="false" body="/* TODO */" binding=""/>
+      <operations name="shipAll" customImplementation="false" body="/* TODO */" modifier="STATIC" binding=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYn4nuq1EemUZMITjXqp8w" name="OrderDetail">
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYn4n-q1EemUZMITjXqp8w" lower="1" name="product" target="_JYofpOq1EemUZMITjXqp8w"/>
@@ -398,7 +398,7 @@
       <generalizations target="_s8FI9f8MEem4dONaAfrVDg"/>
       <mapping xmi:id="_s8DT5_8MEem4dONaAfrVDg" target="_JYnRjeq1EemUZMITjXqp8w" filter=""/>
       <operations name="shipAll" modifier="STATIC" binding="northwind::entities::Order.shipAll" bound="true"/>
-      <operations name="deleteAllCancelled" modifier="STATIC" binding=""/>
+      <operations name="deleteAllCancelled" customImplementation="false" body="/* TODO */" modifier="STATIC" binding=""/>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8D6-P8MEem4dONaAfrVDg" name="ProductInfo">
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8D6-f8MEem4dONaAfrVDg" lower="1" name="category" target="_JYpGxeq1EemUZMITjXqp8w" createable="false" updateable="false" deleteable="false" binding="_JYofpuq1EemUZMITjXqp8w" relationMemberType="BOUND" getterExpression="self.category"/>
