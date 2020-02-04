@@ -37,7 +37,7 @@ import hu.blackbelt.judo.meta.esm.type.StringType;
 
 public class EsmValidationOperationTest {
 
-	private static final Logger logger = LoggerFactory.getLogger(EsmValidationNamespaceTest.class);
+	private static final Logger logger = LoggerFactory.getLogger(EsmValidationOperationTest.class);
 	private final String createdSourceModelName = "urn:esm.judo-meta-esm";
 	private EsmModel esmModel;
 	private Log log = new Slf4jLog();
@@ -78,13 +78,13 @@ public class EsmValidationOperationTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
 
 		esmModel.addContent(m);
-		runEpsilon(ImmutableList.of("AbstractOperationBelongsToAbstractEntityType|Container (entityType) of abstract operation: operation must be abstract"),
+		runEpsilon(ImmutableList.of("AbstractOperationBelongsToAbstractEntityType|Container (entityType) of abstract operation: operation must be an abstract entity type"),
 				Collections.emptyList());
 	}
 	
 	@Test
 	void testAbstractOperationIsValid() throws Exception {
-		log.info("Testing constraint: AbstractOperationIsValid,AbstractOperationCannotHaveImplementation");
+		log.info("Testing constraint: AbstractOperationIsValid,AbstractOperationCannotHaveImplementation, OperationInEntityTypeIsNotBound");
 		
 		EntityType grandParent = newEntityTypeBuilder().withName("grandParent").withAbstract_(true).build();
 		grandParent.setMapping(newMappingBuilder().withTarget(grandParent).build());
@@ -123,6 +123,11 @@ public class EsmValidationOperationTest {
 				.withModifier(OperationModifier.ABSTRACT).withCustomImplementation(false).withBinding("")
 				.withBody("body").build();
 		child.getOperations().add(abstract4);
+		Operation abstract5 = newOperationBuilder().withName("operation5")
+				.withModifier(OperationModifier.ABSTRACT).withCustomImplementation(false).withBinding("op")
+				.withBody("").build();
+		child.getOperations().add(abstract5);
+
 
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(
 					grandParent,parent1,parent2,child)).build();
@@ -131,7 +136,8 @@ public class EsmValidationOperationTest {
 		runEpsilon(ImmutableList.of("AbstractOperationIsValid|Operation: operation1 (in: child) cannot be abstract, if it has non abstract bases.",
 				"AbstractOperationIsValid|Operation: operation2 (in: child) cannot be abstract, if it has non abstract bases.",
 				"AbstractOperationCannotHaveImplementation|Abstract operation: operation3 cannot have implementation",
-				"AbstractOperationCannotHaveImplementation|Abstract operation: operation4 cannot have implementation"),
+				"AbstractOperationCannotHaveImplementation|Abstract operation: operation4 cannot have implementation",
+				"OperationInEntityTypeIsNotBound|Operation: child.operation5 cannot be bound"),
 				Collections.emptyList());
 	}
 	
@@ -192,8 +198,8 @@ public class EsmValidationOperationTest {
 		runEpsilon(ImmutableList.of("UnmappedTransferObjectTypeHasStaticOperations|Operation: unmapped.operation1 must be static in unmapped transfer object type",
 				"UnmappedTransferObjectTypeHasStaticOperations|Operation: unmapped.operation2 must be static in unmapped transfer object type",
 				"MappedTransferObjectTypeHasStaticOrBoundOperations|Operation: mapped.operation3 must be static or bound",
-				"BindingParametersAreValid|Binding of operation: operation3 must match the parameters of its binding",
-				"BindingModifierOfNonStaticOperationIsValid|Binding of non static operation: operation3 cannot be static"),
+				"BindingOfNonStaticOperationIsValid|Binding of non static operation: mapped.operation3 must be the name of a non static operation in the mapping of the referencing transfer object type",
+				"AbstractOperationCannotHaveImplementation|Abstract operation: operation2 cannot have implementation"),
 				Collections.emptyList());
 	}
 	
@@ -201,39 +207,186 @@ public class EsmValidationOperationTest {
 	void testBindingIsValid() throws Exception {
 		log.info("Testing constraint: StaticBindingIsValid,NonStaticBindingIsValid");
 		
+		TransferObjectType type1 = newTransferObjectTypeBuilder().withName("type1").build();
+		TransferObjectType type2 = newTransferObjectTypeBuilder().withName("type2").build();
+		
+		EntityType other = newEntityTypeBuilder().withName("other").withAbstract_(true).build();
+		other.setMapping(newMappingBuilder().withTarget(other).build());
+		
+		TransferObjectType unmapped = newTransferObjectTypeBuilder().withName("unmapped").build();
+		
 		EntityType entity = newEntityTypeBuilder().withName("entity").withAbstract_(true).build();
 		entity.setMapping(newMappingBuilder().withTarget(entity).build());
 		
-		Operation operation = newOperationBuilder().withName("operation")
-				.withModifier(OperationModifier.ABSTRACT).withCustomImplementation(false).withBinding("").build();
-		entity.getOperations().add(operation);
-		
-		Operation none = newOperationBuilder().withName("none")
-				.withModifier(OperationModifier.NONE).withCustomImplementation(true).withBinding("").build();
-		entity.getOperations().add(none);
-		
 		TransferObjectType mapped = newTransferObjectTypeBuilder().withName("mapped").withMapping(newMappingBuilder().withTarget(entity).build()).build();
 		
-		Operation operationWithBingding1 = newOperationBuilder().withName("operationWithBingding1")
-				.withModifier(OperationModifier.NONE).withCustomImplementation(true).withBound(true).withBinding("wrongBinding").build();
-		mapped.getOperations().add(operationWithBingding1);
+		Operation op1 = newOperationBuilder().withName("operation1")
+				.withModifier(OperationModifier.ABSTRACT).withCustomImplementation(false).withBinding("").build();
+		other.getOperations().add(op1);
 		
-		Operation operationWithBingding2 = newOperationBuilder().withName("operationWithBingding2")
-				.withModifier(OperationModifier.NONE).withCustomImplementation(true).withBound(true).withBinding("operation").build();
-		mapped.getOperations().add(operationWithBingding2);
+		Operation bound1 = newOperationBuilder().withName("bound1")
+				.withModifier(OperationModifier.STATIC)
+				.withBound(true)
+				.withBinding(op1.getFQName()).build();
+		mapped.getOperations().add(bound1);
 		
-		Operation operationWithBingding3 = newOperationBuilder().withName("operationWithBingding3")
-				.withModifier(OperationModifier.STATIC).withCustomImplementation(true).withBound(true).withBinding("none").build();
-		mapped.getOperations().add(operationWithBingding3);
+		Operation op2 = newOperationBuilder()
+				.withName("operation2")
+				.withModifier(OperationModifier.NONE)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(type1).build())
+				.withCustomImplementation(true)
+				.build();
+		other.getOperations().add(op2);
 		
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(
-					mapped,entity)).build();
+		Operation bound2 = newOperationBuilder()
+				.withName("bound2")
+				.withModifier(OperationModifier.NONE)
+				.withBound(true)
+				.withBinding("operation2")
+				.withInput(newParameterBuilder().withName("input").withLower(2).withUpper(3).withTarget(type1).build())
+				.build();
+		mapped.getOperations().add(bound2);
+		
+		Operation op2a = newOperationBuilder()
+				.withName("operation2a")
+				.withModifier(OperationModifier.NONE)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(type1).build())
+				.withCustomImplementation(true)
+				.build();
+		entity.getOperations().add(op2a);
+		
+		Operation bound2a = newOperationBuilder()
+				.withName("bound2a")
+				.withModifier(OperationModifier.NONE)
+				.withBound(true)
+				.withBinding("operation2a")
+				.withInput(newParameterBuilder().withName("input").withLower(2).withUpper(3).withTarget(type1).build())
+				.build();
+		mapped.getOperations().add(bound2a);
+		
+		Operation op2b = newOperationBuilder()
+				.withName("operation2b")
+				.withModifier(OperationModifier.NONE)
+				.withBinding("")
+				.withOutput(newParameterBuilder().withName("output").withTarget(type1).build())
+				.withCustomImplementation(true)
+				.build();
+		entity.getOperations().add(op2b);
+		
+		Operation bound2b = newOperationBuilder()
+				.withName("bound2b")
+				.withModifier(OperationModifier.NONE)
+				.withBound(true)
+				.withBinding("operation2b")
+				.withOutput(newParameterBuilder().withName("output").withTarget(type2).build())
+				.build();
+		mapped.getOperations().add(bound2b);
+		
+		Operation op2c = newOperationBuilder()
+				.withName("operation2c")
+				.withModifier(OperationModifier.NONE)
+				.withBinding("")
+				.withFaults(newParameterBuilder().withName("fault").withTarget(type1).build())
+				.withCustomImplementation(true)
+				.build();
+		entity.getOperations().add(op2c);
+		
+		Operation bound2c = newOperationBuilder()
+				.withName("bound2c")
+				.withModifier(OperationModifier.NONE)
+				.withBound(true)
+				.withBinding("operation2c")
+				.withFaults(ImmutableList.of(newParameterBuilder().withName("fault").withTarget(type1).build(),
+							newParameterBuilder().withName("fault2").withTarget(type2).build()))
+				.build();
+		mapped.getOperations().add(bound2c);
+		
+		Operation op2d = newOperationBuilder()
+				.withName("operation2d")
+				.withModifier(OperationModifier.STATIC)
+				.withBinding("")
+				.withCustomImplementation(true)
+				.build();
+		entity.getOperations().add(op2d);
+		
+		Operation bound2d = newOperationBuilder()
+				.withName("bound2d")
+				.withModifier(OperationModifier.NONE)
+				.withBound(true)
+				.withBinding("operation2d")
+				.build();
+		mapped.getOperations().add(bound2d);
+
+		Operation op3a = newOperationBuilder()
+				.withName("operation3a")
+				.withModifier(OperationModifier.STATIC)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(type1).build())
+				.withCustomImplementation(true)
+				.build();
+		unmapped.getOperations().add(op3a);
+		
+		Operation bound3a = newOperationBuilder()
+				.withName("bound3a")
+				.withModifier(OperationModifier.STATIC)
+				.withBound(true)
+				.withBinding(op3a.getFQName())
+				.withInput(newParameterBuilder().withName("input").withLower(2).withUpper(3).withTarget(type1).build())
+				.build();
+		mapped.getOperations().add(bound3a);
+		
+		Operation op3b = newOperationBuilder()
+				.withName("operation3b")
+				.withModifier(OperationModifier.STATIC)
+				.withBinding("")
+				.withOutput(newParameterBuilder().withName("output").withTarget(type1).build())
+				.withCustomImplementation(true)
+				.build();
+		unmapped.getOperations().add(op3b);
+		
+		Operation bound3b = newOperationBuilder()
+				.withName("bound3b")
+				.withModifier(OperationModifier.STATIC)
+				.withBound(true)
+				.withBinding(op3b.getFQName())
+				.withOutput(newParameterBuilder().withName("output").withTarget(type2).build())
+				.build();
+		mapped.getOperations().add(bound3b);
+		
+		Operation op3c = newOperationBuilder()
+				.withName("operation3c")
+				.withModifier(OperationModifier.STATIC)
+				.withBinding("")
+				.withFaults(newParameterBuilder().withName("fault").withTarget(type1).build())
+				.withCustomImplementation(true)
+				.build();
+		unmapped.getOperations().add(op3c);
+		
+		Operation bound3c = newOperationBuilder()
+				.withName("bound3c")
+				.withModifier(OperationModifier.STATIC)
+				.withBound(true)
+				.withBinding(op3c.getFQName())
+				.withFaults(ImmutableList.of(newParameterBuilder().withName("fault").withTarget(type1).build(),
+							newParameterBuilder().withName("fault2").withTarget(type2).build()))
+				.build();
+		mapped.getOperations().add(bound3c);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(mapped,entity,unmapped,other,type1,type2)).build();
 
 		esmModel.addContent(m);
-		runEpsilon(ImmutableList.of("BindingParametersAreValid|Binding of operation: operationWithBingding1 must match the parameters of its binding",
-				"BindingParametersAreValid|Binding of operation: operationWithBingding3 must match the parameters of its binding",
-				"BindingModifierOfStaticOperationIsValid|Binding of static operation: operationWithBingding3 must be static",
-				"BindingModifierOfNonStaticOperationIsValid|Binding of non static operation: operationWithBingding1 cannot be static"),
+		runEpsilon(ImmutableList.of(
+				"BindingOfNonStaticOperationIsValid|Binding of non static operation: mapped.bound2 must be the name of a non static operation in the mapping of the referencing transfer object type",
+				"BindingParametersOfNonStaticOperationAreValid|Binding of operation: bound2a must match the parameters of its binding",
+				"BindingParametersOfNonStaticOperationAreValid|Binding of operation: bound2c must match the parameters of its binding",
+				"BindingParametersOfNonStaticOperationAreValid|Binding of operation: bound2b must match the parameters of its binding",
+				"BindingOfStaticOperationIsValid|Binding of static operation: mapped.bound1 must be the FQ name of a static operation in a transfer object type",
+				"BindingOfNonStaticOperationIsValid|Binding of non static operation: mapped.bound2d must be the name of a non static operation in the mapping of the referencing transfer object type",
+				"BindingOfStaticOperationIsValid|Binding of static operation: mapped.bound3a must be the FQ name of a static operation in a transfer object type",
+				"BindingOfStaticOperationIsValid|Binding of static operation: mapped.bound3b must be the FQ name of a static operation in a transfer object type",
+				"BindingOfStaticOperationIsValid|Binding of static operation: mapped.bound3c must be the FQ name of a static operation in a transfer object type"),
 				Collections.emptyList());
 	}
 	
