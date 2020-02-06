@@ -202,6 +202,9 @@
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="containment" valueExpression="aql:true"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="aql:self"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="createable" valueExpression="aql:true"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="updateable" valueExpression="aql:true"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="deleteable" valueExpression="aql:true"/>
                 </subModelOperations>
               </firstModelOperations>
             </initialOperation>
@@ -2346,7 +2349,20 @@
       <groups name="Operation::EntityPropertiesGroup" domainClass="operation::Operation" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType)" extends="//@extensions.0/@categories.0/@groups.0">
         <controls xsi:type="properties:RadioDescription" name="modifier" labelExpression="Modifier:" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedOperation' and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedTransferOperation'" valueExpression="aql:self.eClass().getEStructuralFeature('modifier').eType.oclAsType(ecore::EEnum).getEEnumLiteralByLiteral(self.modifier.toString())" candidatesExpression="aql:self.eClass().getEStructuralFeature('modifier').eType.oclAsType(ecore::EEnum).eLiterals" candidateDisplayExpression="aql:candidate.oclAsType(ecore::EEnumLiteral).name">
           <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="modifier" valueExpression="aql:newValue.oclAsType(ecore::EEnumLiteral).instance"/>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::Operation)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="modifier" valueExpression="aql:newValue.oclAsType(ecore::EEnumLiteral).instance"/>
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.modifier = operation::OperationModifier::NONE">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="initializer" valueExpression="aql:false"/>
+              </subModelOperations>
+            </firstModelOperations>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="initializer" labelExpression="Initializer:" isEnabledExpression="aql:self.modifier = operation::OperationModifier::STATIC and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedOperation' and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedTransferOperation'" valueExpression="aql:self.initializer" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="initializer" valueExpression="var:newValue"/>
           </initialOperation>
           <style>
             <labelFontFormat>bold</labelFontFormat>
@@ -2502,9 +2518,18 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="modifier" valueExpression="aql:newValue.oclAsType(ecore::EEnumLiteral).instance"/>
               <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.modifier = operation::OperationModifier::NONE">
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="bound" valueExpression="aql:true"/>
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="initializer" valueExpression="aql:false"/>
               </subModelOperations>
             </firstModelOperations>
           </initialOperation>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="initializer" labelExpression="Initializer:" isEnabledExpression="aql:self.modifier = operation::OperationModifier::STATIC and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedOperation' and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedTransferOperation'" valueExpression="aql:self.initializer" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="initializer" valueExpression="var:newValue"/>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
         </controls>
         <controls xsi:type="properties:RadioDescription" name="bound" labelExpression="Bound:" isEnabledExpression="aql:self.modifier = operation::OperationModifier::STATIC and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedOperation' and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedTransferOperation'" valueExpression="aql:self.bound" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
