@@ -69,10 +69,9 @@
                 </executions>
                 <configuration>
                     <ignoreMissingFile>false</ignoreMissingFile>
-                    <basedir>${basedir}/src-gen/hu/blackbelt/judo/meta/esm</basedir>
+                    <basedir>${basedir}/src-gen</basedir>
                     <includes>
-                        <include>impl/EsmPackageImpl.java</include>
-                        <include>namespace/impl/ModelImpl.java</include>
+                        <include>**/*.java</include>
                     </includes>
                     <replacements>
                         <replacement>
