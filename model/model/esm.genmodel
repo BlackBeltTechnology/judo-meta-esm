@@ -475,6 +475,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/Operation/modifier"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/Operation/binding"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/Operation/bound"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/Operation/initializer"/>
         <genOperations ecoreOperation="esm.ecore#//operation/Operation/getDisplayLabel"
             body="return this.getName() + this.getParametersDisplayLabel();"/>
         <genOperations ecoreOperation="esm.ecore#//operation/Operation/getParametersDisplayLabel"
