@@ -1665,9 +1665,7 @@
         <delete name="deleteUnit" precondition="aql:not self.isReferred()">
           <variables name="element" documentation="The semantic currently edited element."/>
           <variables name="root" documentation="The semantic root element of the table."/>
-          <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
-            <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.deleteUnit()"/>
-          </firstModelOperation>
+          <firstModelOperation xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:element.deleteUnit()"/>
         </delete>
       </ownedLineMappings>
       <ownedCreateLine name="createUnit" label="New unit">
@@ -1799,7 +1797,7 @@
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
-          <ownedTools xsi:type="description_2:TableCreationDescription" name="createUnitTable" label="Units table" tableDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='measureUnitsTable']">
+          <ownedTools xsi:type="description_2:TableCreationDescription" name="createUnitTable" label="Units table" precondition="aql:self.eInverse(table::DTable)->size() = 0" tableDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='measureUnitsTable']">
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
             </initialOperation>
