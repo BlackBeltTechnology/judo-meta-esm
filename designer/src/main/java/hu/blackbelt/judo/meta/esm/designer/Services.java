@@ -305,7 +305,7 @@ public class Services {
 
     public static boolean deleteDemoAcccessPoint(Namespace self) {
     	if (hasDemoAcccessPoint(self)) {
-    		EcoreUtil.delete(getDemoAcccessPoint(self));
+    		EcoreUtil.remove(getDemoAcccessPoint(self));
     	}
     	
     	return true;
@@ -486,7 +486,7 @@ public class Services {
         	}    	
     	}
     	
-		EcoreUtil.delete(self);
+		EcoreUtil.remove(self);
     	    	
     	return true;
     }
@@ -504,7 +504,7 @@ public class Services {
     		}
     	}
 
-    	EcoreUtil.delete(self);
+    	EcoreUtil.remove(self);
     	
 		return true;
 	}
@@ -533,7 +533,7 @@ public class Services {
     		*/
     	}
 
-    	EcoreUtil.delete(self);
+    	EcoreUtil.remove(self);
 
 		return true;
 	}
@@ -541,10 +541,10 @@ public class Services {
     // deletes the relation and its partner if it exists
 	public static Boolean deleteRelation(RelationFeature self) {
 		if (self instanceof TwoWayRelationMember) {
-	    	EcoreUtil.delete(((TwoWayRelationMember)self).getPartner());
+	    	EcoreUtil.remove(((TwoWayRelationMember)self).getPartner());
 		}
 
-    	EcoreUtil.delete(self);
+    	EcoreUtil.remove(self);
     	
 		return true;
 	}
@@ -553,18 +553,24 @@ public class Services {
 	// deletes the unit and all of the definition terms that designate the unit
 	public static Boolean deleteUnit(Unit self) {
 		System.out.println("deleteUnit");
+		System.out.println(self.getFQName());
 		EList<EObject> terms = getAllInstancesOf(self, MeasurePackage.eINSTANCE.getEClassifier("MeasureDefinitionTerm"));
     	Iterator<EObject> iter = terms.iterator();
+		System.out.println("deleteUnit2");
 		
     	while (iter.hasNext()) {
     		MeasureDefinitionTerm term = (MeasureDefinitionTerm)iter.next();
     		
+    		System.out.println("deleteTerm1");
     		if (term.getUnit() == self) {
-    			EcoreUtil.delete(term);
+        		System.out.println("deleteTerm2");
+    			EcoreUtil.remove(term);
     		}
     	}
 
-    	EcoreUtil.delete(self);
+		System.out.println("deleteUnit3");
+    	EcoreUtil.remove(self);
+		System.out.println("deleteUnit4");
     	
 		return true;
 	}
@@ -579,7 +585,7 @@ public class Services {
     		deleteUnit(iter.next());
        	}
 
-    	EcoreUtil.delete(self);
+    	EcoreUtil.remove(self);
 
 		return true;
 	}

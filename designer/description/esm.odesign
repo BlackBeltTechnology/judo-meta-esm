@@ -1665,7 +1665,9 @@
         <delete name="deleteUnit" precondition="aql:not self.isReferred()">
           <variables name="element" documentation="The semantic currently edited element."/>
           <variables name="root" documentation="The semantic root element of the table."/>
-          <firstModelOperation xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.deleteUnit()"/>
+          <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
+            <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.deleteUnit()"/>
+          </firstModelOperation>
         </delete>
       </ownedLineMappings>
       <ownedCreateLine name="createUnit" label="New unit">
@@ -2988,7 +2990,7 @@
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//script"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//type"/>
     <categories name="Measure">
-      <pages name="MeasureMain" domainClass="measure::Measure" semanticCandidateExpression="var:self" groups="//@extensions.3/@categories.0/@groups.0"/>
+      <pages name="MeasureMain" labelExpression="Main" domainClass="measure::Measure" semanticCandidateExpression="var:self" groups="//@extensions.3/@categories.0/@groups.0"/>
       <groups name="Measure::PropertiesGroup" domainClass="measure::Measure" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.2">
         <controls xsi:type="properties:TextDescription" name="measure::Measure symbol" labelExpression="Symbol:" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('symbol'))" isEnabledExpression="aql:self.eClass().getEStructuralFeature('symbol').changeable" valueExpression="aql:self.symbol">
           <initialOperation>
@@ -2998,7 +3000,7 @@
       </groups>
     </categories>
     <categories name="Unit">
-      <pages name="UnitMain" domainClass="measure::Unit" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(measure::Unit)" groups="//@extensions.3/@categories.1/@groups.0"/>
+      <pages name="UnitMain" labelExpression="Main" domainClass="measure::Unit" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(measure::Unit)" groups="//@extensions.3/@categories.1/@groups.0"/>
       <groups name="Unit::PropertiesGroup" domainClass="measure::Unit" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
         <controls xsi:type="properties:TextDescription" name="measure::Unit rateDividend" labelExpression="Rate dividend:" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('rateDividend'))" isEnabledExpression="aql:self.eClass().getEStructuralFeature('rateDividend').changeable" valueExpression="aql:self.rateDividend">
           <initialOperation>
@@ -3028,7 +3030,7 @@
       </groups>
     </categories>
     <categories name="DurationUnit">
-      <pages name="DurationUnitMain" domainClass="measure::DurationUnit" semanticCandidateExpression="var:self" groups="//@extensions.3/@categories.2/@groups.0"/>
+      <pages name="DurationUnitMain" labelExpression="Main" domainClass="measure::DurationUnit" semanticCandidateExpression="var:self" groups="//@extensions.3/@categories.2/@groups.0"/>
       <groups name="DurationUnit::PropertiesGroup" domainClass="measure::DurationUnit" semanticCandidateExpression="var:self" extends="//@extensions.3/@categories.1/@groups.0">
         <controls xsi:type="properties:RadioDescription" name="measure::DurationUnit unitType" labelExpression="Unit type:" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('unitType'))" isEnabledExpression="aql:self.eClass().getEStructuralFeature('unitType').changeable" valueExpression="aql:self.eClass().getEStructuralFeature('unitType').oclAsType(ecore::EAttribute).eType.oclAsType(ecore::EEnum).getEEnumLiteralByLiteral(self.unitType.toString())" candidatesExpression="aql:self.eClass().getEStructuralFeature('unitType').oclAsType(ecore::EAttribute).eType.oclAsType(ecore::EEnum).eLiterals" candidateDisplayExpression="aql:candidate.oclAsType(ecore::EEnumLiteral).name" numberOfColumns="5">
           <initialOperation>
@@ -3043,7 +3045,7 @@
       </groups>
     </categories>
     <categories name="MeasureDefinitionTerm">
-      <pages name="MeasureDefinitionTermMain" domainClass="measure::MeasureDefinitionTerm" semanticCandidateExpression="var:self" groups="//@extensions.3/@categories.3/@groups.0"/>
+      <pages name="MeasureDefinitionTermMain" labelExpression="Main" domainClass="measure::MeasureDefinitionTerm" semanticCandidateExpression="var:self" groups="//@extensions.3/@categories.3/@groups.0"/>
       <groups name="MeasureDefinitionTerm::PropertiesGroup" labelExpression="Main" domainClass="measure::MeasureDefinitionTerm" semanticCandidateExpression="var:self">
         <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="measure::MeasureDefinitionTerm unit" labelExpression="Unit:" referenceNameExpression="aql:'unit'"/>
         <controls xsi:type="properties:TextDescription" name="measure::MeasureDefinitionTerm exponent" labelExpression="Exponent:" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('exponent'))" isEnabledExpression="aql:self.eClass().getEStructuralFeature('exponent').changeable" valueExpression="aql:self.exponent">
