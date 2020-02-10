@@ -190,7 +190,7 @@
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
-          <ownedTools xsi:type="tool:EdgeCreationDescription" name="createContainment" label="Containment" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='OneWayRelation']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/containment.gif">
+          <ownedTools xsi:type="tool:EdgeCreationDescription" name="createComposition" label="Composition" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='OneWayRelation']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/containment.gif">
             <sourceVariable name="sourceEntityType"/>
             <targetVariable name="targetEntityType"/>
             <sourceViewVariable name="sourceView"/>
@@ -232,7 +232,7 @@
           </ownedTools>
         </toolSections>
         <toolSections name="createDerivedAssociations" label="Derived association">
-          <ownedTools xsi:type="tool:EdgeCreationDescription" name="createOneWayDerivedAssociation" label="Unidirectional derived association" precondition="aql:preSource.oclIsTypeOf(structure::EntityType) implies preTarget.oclIsTypeOf(structure::EntityType)" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='OneWayRelation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.gif" connectionStartPrecondition="aql:preSource.isMapped()">
+          <ownedTools xsi:type="tool:EdgeCreationDescription" name="createOneWayDerivedAssociation" label="Derived association" precondition="aql:preSource.oclIsTypeOf(structure::EntityType) implies preTarget.oclIsTypeOf(structure::EntityType)" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='OneWayRelation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.gif" connectionStartPrecondition="aql:preSource.isMapped()">
             <sourceVariable name="source"/>
             <targetVariable name="target"/>
             <sourceViewVariable name="sourceView"/>
@@ -2958,14 +2958,14 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="relationKind" labelExpression="Kind:" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedRelation'" valueExpression="aql:if self.aggregation then structure::RelationKind::AGGREGATION else if self.containment then structure::RelationKind::CONTAINMENT else structure::RelationKind::SIMPLE endif endif" candidatesExpression="aql:if self.relationMemberType = structure::RelationMemberType::RELATION then Sequence{structure::RelationKind::SIMPLE, structure::RelationKind::AGGREGATION, structure::RelationKind::CONTAINMENT} else Sequence{structure::RelationKind::SIMPLE, structure::RelationKind::AGGREGATION} endif" candidateDisplayExpression="aql:candidate.toString()">
+        <controls xsi:type="properties:RadioDescription" name="relationKind" labelExpression="Kind:" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedRelation'" valueExpression="aql:if self.aggregation then structure::RelationKind::AGGREGATION else if self.containment then structure::RelationKind::COMPOSITION else structure::RelationKind::SIMPLE endif endif" candidatesExpression="aql:if self.relationMemberType = structure::RelationMemberType::RELATION then Sequence{structure::RelationKind::SIMPLE, structure::RelationKind::AGGREGATION, structure::RelationKind::COMPOSITION} else Sequence{structure::RelationKind::SIMPLE, structure::RelationKind::AGGREGATION} endif" candidateDisplayExpression="aql:candidate.toString()">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
               <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue = structure::RelationKind::SIMPLE">
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="containment" valueExpression="aql:false"/>
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="aggregation" valueExpression="aql:false"/>
               </subModelOperations>
-              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue = structure::RelationKind::CONTAINMENT">
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue = structure::RelationKind::COMPOSITION">
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="containment" valueExpression="aql:true"/>
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="aggregation" valueExpression="aql:false"/>
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="reverseCascadeDelete" valueExpression="aql:false"/>
@@ -3336,7 +3336,7 @@
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="containment" valueExpression="aql:false"/>
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="aggregation" valueExpression="aql:false"/>
               </subModelOperations>
-              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue = structure::RelationKind::CONTAINMENT">
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue = structure::RelationKind::COMPOSITION">
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="containment" valueExpression="aql:true"/>
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="aggregation" valueExpression="aql:false"/>
               </subModelOperations>
