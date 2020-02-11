@@ -2892,10 +2892,13 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="defaultExpression" labelExpression="Default expression:" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedAttribute'" valueExpression="aql:self.defaultExpression">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="var:newValue"/>
-          </initialOperation>
+        <controls xsi:type="properties:CustomDescription" name="defaultExpression" labelExpression="Default expression:" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedAttribute'">
+          <customExpressions name="value" customExpression="aql:self.defaultExpression"/>
+          <customOperations name="setValue">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="var:newValue"/>
+            </initialOperation>
+          </customOperations>
         </controls>
       </groups>
     </categories>
@@ -2982,10 +2985,13 @@
         </controls>
       </groups>
       <groups name="OneWayRelation::PropertyGroup" labelExpression="aql:structure::RelationMemberType::PROPERTY.toString()" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.relationMemberType = structure::RelationMemberType::PROPERTY">
-        <controls xsi:type="properties:TextDescription" name="getterExpression" labelExpression="Getter expression:" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedRelation'" valueExpression="aql:self.getterExpression">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="getterExpression" valueExpression="var:newValue"/>
-          </initialOperation>
+        <controls xsi:type="properties:CustomDescription" name="getterExpression" labelExpression="Getter expression:" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedRelation'">
+          <customExpressions name="value" customExpression="aql:self.getterExpression"/>
+          <customOperations name="setValue">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:SetValue" featureName="getterExpression" valueExpression="var:newValue"/>
+            </initialOperation>
+          </customOperations>
           <style>
             <labelFontFormat>bold</labelFontFormat>
           </style>
@@ -3028,15 +3034,21 @@
         </controls>
       </groups>
       <groups name="OneWayRelation::ExpressionGroup" labelExpression="Expressions" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.relationMemberType = structure::RelationMemberType::RELATION and not self.isContainment()">
-        <controls xsi:type="properties:TextDescription" name="defaultExpression" labelExpression="Default expression:" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedRelation'" valueExpression="aql:self.defaultExpression">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="var:newValue"/>
-          </initialOperation>
+        <controls xsi:type="properties:CustomDescription" name="defaultExpression" labelExpression="Default expression:" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedRelation'">
+          <customExpressions name="value" customExpression="aql:self.defaultExpression"/>
+          <customOperations name="setValue">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="var:newValue"/>
+            </initialOperation>
+          </customOperations>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="rangeExpression" labelExpression="Range expression:" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedRelation'" valueExpression="aql:self.rangeExpression">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="rangeExpression" valueExpression="var:newValue"/>
-          </initialOperation>
+        <controls xsi:type="properties:CustomDescription" name="rangeExpression" labelExpression="Range expression:" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedRelation'">
+          <customExpressions name="value" customExpression="aql:self.rangeExpression"/>
+          <customOperations name="setValue">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:SetValue" featureName="rangeExpression" valueExpression="var:newValue"/>
+            </initialOperation>
+          </customOperations>
         </controls>
       </groups>
     </categories>
@@ -3111,15 +3123,21 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="defaultExpression" labelExpression="Default expression:" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedRelation'" valueExpression="aql:self.defaultExpression">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="var:newValue"/>
-          </initialOperation>
+        <controls xsi:type="properties:CustomDescription" name="defaultExpression" labelExpression="Default expression:" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedRelation'">
+          <customExpressions name="value" customExpression="aql:self.defaultExpression"/>
+          <customOperations name="setValue">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="var:newValue"/>
+            </initialOperation>
+          </customOperations>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="rangeExpression" labelExpression="Range expression:" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedRelation'" valueExpression="aql:self.rangeExpression">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="rangeExpression" valueExpression="var:newValue"/>
-          </initialOperation>
+        <controls xsi:type="properties:CustomDescription" name="rangeExpression" labelExpression="Range expression:" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedRelation'">
+          <customExpressions name="value" customExpression="aql:self.rangeExpression"/>
+          <customOperations name="setValue">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:SetValue" featureName="rangeExpression" valueExpression="var:newValue"/>
+            </initialOperation>
+          </customOperations>
         </controls>
       </groups>
       <groups name="TwoWayRelation::TargetGroup" domainClass="structure::TwoWayRelationMember" semanticCandidateExpression="aql:self.oclAsType(structure::TwoWayRelationMember).partner" extends="//@extensions.4/@categories.3/@groups.0"/>
@@ -3176,13 +3194,15 @@
         <controls xsi:type="properties:ListDescription" name="superTypes" labelExpression="Supertypes:" valueExpression="aql:self.getSuperClasses()" displayExpression="aql:value.getFQName()"/>
       </groups>
       <groups name="TransferObjectType::FilterGroup" labelExpression="Filter expression" domainClass="structure::TransferObjectType" semanticCandidateExpression="aql:self" preconditionExpression="aql:self.mapping &lt;> null">
-        <controls xsi:type="properties:TextDescription" name="filterExpression" labelExpression="Filter expression:" valueExpression="aql:self.mapping.filter">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::TransferObjectType).mapping">
-              <subModelOperations xsi:type="tool_1:SetValue" featureName="filter" valueExpression="aql:newValue"/>
-            </firstModelOperations>
-          </initialOperation>
-          <style/>
+        <controls xsi:type="properties:CustomDescription" name="filterExpression" labelExpression="Filter expression:">
+          <customExpressions name="value" customExpression="aql:self.mapping.filter"/>
+          <customOperations name="setValue">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::TransferObjectType).mapping">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="filter" valueExpression="aql:newValue"/>
+              </firstModelOperations>
+            </initialOperation>
+          </customOperations>
         </controls>
       </groups>
     </categories>
@@ -3234,20 +3254,26 @@
         </controls>
       </groups>
       <groups name="TransferObjectAttribute::PropertyGroup" labelExpression="aql:structure::DataMemberType::PROPERTY.toString()" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataMemberType = structure::DataMemberType::PROPERTY">
-        <controls xsi:type="properties:TextDescription" name="getterExpression" labelExpression="Getter expression:" isEnabledExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedTransferAttribute'" valueExpression="aql:self.getterExpression">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="getterExpression" valueExpression="var:newValue"/>
-          </initialOperation>
+        <controls xsi:type="properties:CustomDescription" name="getterExpression" labelExpression="Getter expression:" isEnabledExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedTransferAttribute'">
+          <customExpressions name="value" customExpression="aql:self.getterExpression"/>
+          <customOperations name="setValue">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:SetValue" featureName="getterExpression" valueExpression="var:newValue"/>
+            </initialOperation>
+          </customOperations>
           <style>
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
       </groups>
       <groups name="TransferObjectAttribute::AttributeGroup" labelExpression="aql:structure::DataMemberType::ATTRIBUTE.toString()" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataMemberType = structure::DataMemberType::ATTRIBUTE">
-        <controls xsi:type="properties:TextDescription" name="defaultExpression" labelExpression="Default expression:" isEnabledExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedTransferAttribute'" valueExpression="aql:self.defaultExpression">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="var:newValue"/>
-          </initialOperation>
+        <controls xsi:type="properties:CustomDescription" name="defaultExpression" labelExpression="Default expression:" isEnabledExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedTransferAttribute'">
+          <customExpressions name="value" customExpression="aql:self.defaultExpression"/>
+          <customOperations name="setValue">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="var:newValue"/>
+            </initialOperation>
+          </customOperations>
         </controls>
       </groups>
       <groups name="TransferObjectAttribute::BoundGroup" labelExpression="aql:structure::DataMemberType::BOUND.toString()" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataMemberType = structure::DataMemberType::BOUND and self.binding &lt;> null and self.binding.oclAsType(structure::DataMember).dataMemberType = structure::DataMemberType::PROPERTY">
@@ -3262,10 +3288,13 @@
         <style expandedByDefault="true"/>
       </groups>
       <groups name="TransferObjectAttribute::BoundAndDefaultGroup" labelExpression="aql:structure::DataMemberType::BOUND.toString()" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataMemberType = structure::DataMemberType::BOUND and (self.binding = null or self.binding.oclAsType(structure::DataMember).dataMemberType = structure::DataMemberType::ATTRIBUTE)" extends="//@extensions.5/@categories.1/@groups.3">
-        <controls xsi:type="properties:TextDescription" name="defaultExpression" labelExpression="Default expression:" isEnabledExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedTransferAttribute'" valueExpression="aql:self.defaultExpression">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="var:newValue"/>
-          </initialOperation>
+        <controls xsi:type="properties:CustomDescription" name="defaultExpression" labelExpression="Default expression:" isEnabledExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedTransferAttribute'">
+          <customExpressions name="value" customExpression="aql:self.defaultExpression"/>
+          <customOperations name="setValue">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="var:newValue"/>
+            </initialOperation>
+          </customOperations>
         </controls>
         <style expandedByDefault="true"/>
       </groups>
@@ -3352,10 +3381,13 @@
         </controls>
       </groups>
       <groups name="TransferObjectRelation::PropertyGroup" labelExpression="aql:structure::RelationMemberType::PROPERTY.toString()" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getRelationMemberType() = structure::RelationMemberType::PROPERTY">
-        <controls xsi:type="properties:TextDescription" name="getterExpression" labelExpression="Getter expression:" isEnabledExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedTransferRelation'" valueExpression="aql:self.getterExpression">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="getterExpression" valueExpression="var:newValue"/>
-          </initialOperation>
+        <controls xsi:type="properties:CustomDescription" name="getterExpression" labelExpression="Getter expression:" isEnabledExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedTransferRelation'">
+          <customExpressions name="value" customExpression="aql:self.getterExpression"/>
+          <customOperations name="setValue">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:SetValue" featureName="getterExpression" valueExpression="var:newValue"/>
+            </initialOperation>
+          </customOperations>
           <style>
             <labelFontFormat>bold</labelFontFormat>
           </style>
@@ -3399,15 +3431,21 @@
         <style expandedByDefault="true"/>
       </groups>
       <groups name="TransferObjectRelation::ExpressionGroup" labelExpression="Expressions" domainClass="structure::RelationFeature" semanticCandidateExpression="var:self" preconditionExpression="aql:not (self.isContainment() or not self.target.isMapped() or self.getRelationMemberType() = structure::RelationMemberType::PROPERTY or (self.getRelationMemberType() = structure::RelationMemberType::BOUND and (self.getBinding().isContainment() or self.getBinding().getRelationMemberType() = structure::RelationMemberType::PROPERTY)))">
-        <controls xsi:type="properties:TextDescription" name="defaultExpression" labelExpression="Default expression:" isEnabledExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedTransferRelation'" valueExpression="aql:self.defaultExpression">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="var:newValue"/>
-          </initialOperation>
+        <controls xsi:type="properties:CustomDescription" name="defaultExpression" labelExpression="Default expression:" isEnabledExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedTransferRelation'">
+          <customExpressions name="value" customExpression="aql:self.defaultExpression"/>
+          <customOperations name="setValue">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="var:newValue"/>
+            </initialOperation>
+          </customOperations>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="rangeExpression" labelExpression="Range expression:" isEnabledExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedTransferRelation'" valueExpression="aql:self.rangeExpression">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="rangeExpression" valueExpression="var:newValue"/>
-          </initialOperation>
+        <controls xsi:type="properties:CustomDescription" name="rangeExpression" labelExpression="Range expression:" isEnabledExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedTransferRelation'">
+          <customExpressions name="value" customExpression="aql:self.rangeExpression"/>
+          <customOperations name="setValue">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:SetValue" featureName="rangeExpression" valueExpression="var:newValue"/>
+            </initialOperation>
+          </customOperations>
         </controls>
       </groups>
     </categories>
@@ -3529,10 +3567,13 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="getterExpression" labelExpression="Getter expression:" isEnabledExpression="aql:not self.eContainer().oclAsType(accesspoint::AccessPoint).demo" valueExpression="aql:self.getterExpression">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="getterExpression" valueExpression="var:newValue"/>
-          </initialOperation>
+        <controls xsi:type="properties:CustomDescription" name="getterExpression" labelExpression="Getter expression:" isEnabledExpression="aql:not self.eContainer().oclAsType(accesspoint::AccessPoint).demo">
+          <customExpressions name="value" customExpression="aql:self.getterExpression"/>
+          <customOperations name="setValue">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:SetValue" featureName="getterExpression" valueExpression="var:newValue"/>
+            </initialOperation>
+          </customOperations>
           <style>
             <labelFontFormat>bold</labelFontFormat>
           </style>
