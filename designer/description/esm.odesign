@@ -2158,7 +2158,7 @@
           </style>
         </controls>
       </groups>
-      <groups name="Generic::ReferenceTypedElementGroup" domainClass="structure::ReferenceTypedElement">
+      <groups name="Generic::OperationParameterGroup" domainClass="structure::ReferenceTypedElement">
         <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="target" labelExpression="Target:" referenceNameExpression="target">
           <style>
             <labelFontFormat>bold</labelFontFormat>
@@ -2178,9 +2178,6 @@
               <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue = '0..*'">
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="0"/>
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="upper" valueExpression="-1"/>
-              </subModelOperations>
-              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.oclAsType(structure::RelationFeature).upper > 1">
-                <subModelOperations xsi:type="tool_1:SetValue" featureName="reverseCascadeDelete" valueExpression="aql:false"/>
               </subModelOperations>
             </firstModelOperations>
           </initialOperation>
@@ -2276,9 +2273,6 @@
               <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue = '0..*'">
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="0"/>
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="upper" valueExpression="-1"/>
-              </subModelOperations>
-              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.oclAsType(structure::RelationFeature).upper > 1">
-                <subModelOperations xsi:type="tool_1:SetValue" featureName="reverseCascadeDelete" valueExpression="aql:false"/>
               </subModelOperations>
             </firstModelOperations>
           </initialOperation>
