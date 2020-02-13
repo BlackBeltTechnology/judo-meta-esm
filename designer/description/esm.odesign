@@ -3239,7 +3239,7 @@
         </controls>
         <controls xsi:type="properties:ListDescription" name="superTypes" labelExpression="Supertypes:" valueExpression="aql:self.getSuperClasses()" displayExpression="aql:value.getFQName()"/>
       </groups>
-      <groups name="TransferObjectType::FilterGroup" labelExpression="Filter expression" domainClass="structure::TransferObjectType" semanticCandidateExpression="aql:self" preconditionExpression="aql:self.mapping &lt;> null">
+      <groups name="TransferObjectType::FilterGroup" labelExpression="Filter expression" domainClass="structure::TransferObjectType" semanticCandidateExpression="aql:self" preconditionExpression="aql:false and self.mapping &lt;> null">
         <controls xsi:type="properties:CustomDescription" name="filterExpression" labelExpression="Filter expression:">
           <customExpressions name="value" customExpression="aql:self.mapping.filter"/>
           <customOperations name="setValue">
