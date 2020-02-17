@@ -1,21 +1,40 @@
 package hu.blackbelt.judo.meta.esm;
 
+import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
+import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newOperationBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newDataMemberBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newEntityTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newGeneralizationBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newMappingBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newOneWayRelationMemberBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newTransferObjectTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newNumericTypeBuilder;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.HashSet;
+import java.util.Set;
+
+import org.eclipse.emf.common.util.EList;
+import org.eclipse.emf.common.util.URI;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
 import com.google.common.collect.ImmutableList;
+
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationModifier;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
+import hu.blackbelt.judo.meta.esm.structure.DataMember;
+import hu.blackbelt.judo.meta.esm.structure.DataMemberType;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
+import hu.blackbelt.judo.meta.esm.structure.RelationMemberType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
+import hu.blackbelt.judo.meta.esm.type.NumericType;
 import lombok.extern.slf4j.Slf4j;
-import org.eclipse.emf.common.util.URI;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
-import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newOperationBuilder;
-import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.*;
 
 @Slf4j
 public class EsmUtilsTest {
@@ -84,7 +103,85 @@ public class EsmUtilsTest {
 
         Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(base, parent1, parent2, child, mapping, parentMapping1, parentMapping2)).build();
 
-        //List<String> inheritedOperationImplementationsByName = esmUtils.getInheritedOperationImplementationsByName(child, operationName);
-        //assertEquals(2, inheritedOperationImplementationsByName.size());
+        esmModel.addContent(m);
+        
+        EList<Operation> inheritedNonAbstractOperationsByName = EsmUtils.getInheritedNonAbstractOperationsByName(child, operationName);
+        assertEquals(2, inheritedNonAbstractOperationsByName.size());
+    }
+    
+    @Test
+    void testGetUnboundRequiredFeaturesOfMappingTarget() {
+    	
+    	NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+    	
+    	EntityType order = newEntityTypeBuilder().withName("order").build();
+    	order.setMapping(newMappingBuilder().withTarget(order).build());
+    	
+    	EntityType orderDetailBase = newEntityTypeBuilder().withName("orderDetailBase").build();
+    	orderDetailBase.setMapping(newMappingBuilder().withTarget(orderDetailBase).build());
+    	
+    	EntityType orderDetail = newEntityTypeBuilder().withName("orderDetail")
+    			.withGeneralizations(newGeneralizationBuilder().withTarget(orderDetailBase)).build();
+    	orderDetail.setMapping(newMappingBuilder().withTarget(orderDetail).build());
+    	
+    	EntityType product = newEntityTypeBuilder().withName("product").build();
+    	product.setMapping(newMappingBuilder().withTarget(product).build());
+    	
+    	TransferObjectType orderInfo = newTransferObjectTypeBuilder().withName("orderInfo").withMapping(newMappingBuilder().withTarget(order).build()).build();
+    	TransferObjectType orderItemBase = newTransferObjectTypeBuilder().withName("orderItemBase").withMapping(newMappingBuilder().withTarget(orderDetailBase).build()).build();
+    	TransferObjectType orderItem = newTransferObjectTypeBuilder().withName("orderItem")
+    			.withGeneralizations(newGeneralizationBuilder().withTarget(orderItemBase).build())
+    			.withMapping(newMappingBuilder().withTarget(orderDetail).build()).build();
+    	
+    	TransferObjectType productInfo = newTransferObjectTypeBuilder().withName("productInfo").withMapping(newMappingBuilder().withTarget(product).build()).build();
+    	
+    	DataMember unitPrice = newDataMemberBuilder().withName("unitPrice").withDataType(numeric).withRequired(true).build();
+    	orderDetailBase.getAttributes().add(unitPrice);
+    	
+    	DataMember quantity = newDataMemberBuilder().withName("quantity").withDataType(numeric).withRequired(true).build();
+    	orderDetail.getAttributes().add(quantity);
+    	
+    	OneWayRelationMember details = newOneWayRelationMemberBuilder().withName("details").withTarget(orderDetail).withContainment(true).build();
+    	order.getRelations().add(details);
+    	
+    	OneWayRelationMember products = newOneWayRelationMemberBuilder().withName("products").withTarget(product).withContainment(false)
+    			.withLower(1).withUpper(1).build();
+    	orderDetail.getRelations().add(products);
+    	
+    	OneWayRelationMember items = newOneWayRelationMemberBuilder().withName("items").withTarget(orderDetail).withAggregation(true)
+    			.withCreateable(true)
+    			.build();
+    	orderInfo.getRelations().add(items);
+    	
+    	
+    	DataMember boundUnitPrice = newDataMemberBuilder().withName("boundUnitPrice")
+    			.withDataMemberType(DataMemberType.BOUND)
+    			.withBinding(unitPrice)
+    			.withDataType(numeric).withRequired(true).build();
+    	orderItem.getAttributes().add(boundUnitPrice);
+    	
+    	DataMember boundQuantity = newDataMemberBuilder().withName("boundQuantity")
+    			.withDataMemberType(DataMemberType.BOUND)
+    			.withBinding(quantity)
+    			.withDataType(numeric).withRequired(true).build();
+    	orderItem.getAttributes().add(boundQuantity);
+    	
+    	OneWayRelationMember productInfos = newOneWayRelationMemberBuilder().withName("products").withTarget(productInfo)
+    			.withRelationMemberType(RelationMemberType.BOUND)
+    			.withBinding(products)
+    			.withLower(1).withUpper(1).build();
+    	orderItem.getRelations().add(productInfos);
+    	
+    	
+    	Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(
+    			numeric, order, orderDetail, product, orderInfo, orderItem, orderItemBase, orderDetailBase, productInfo
+    			)).build();
+    	
+    	esmModel.addContent(m);
+    	
+    	Set<String> actual = EsmUtils.getUnboundRequiredFeaturesOfMappingTarget(orderItem);
+    	Set<String> expected = new HashSet<>();
+    	assertTrue(actual.isEmpty());
+    	assertEquals(expected, actual);
     }
 }

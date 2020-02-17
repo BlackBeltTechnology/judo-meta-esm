@@ -250,7 +250,7 @@ public class EsmValidationTypeTest {
 		esmResourceSupport.addContent(model);
         
         runEpsilon(Collections.emptyList(),
-        		ImmutableList.of("EnumerationContainsAtLeastTwoMembers|Enum enumeration has only a single member"));
+        		ImmutableList.of("EnumerationContainsAtLeastTwoMembers|Enum enumeration shall have more than one members"));
 	}
 	
 	@Test

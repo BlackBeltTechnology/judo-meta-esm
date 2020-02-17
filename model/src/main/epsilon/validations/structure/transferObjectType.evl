@@ -4,7 +4,7 @@ context ESM!TransferObjectType {
         guard: not self.isKindOf(ESM!EntityType) and self.satisfies("NamedElementIsUniqueInItsContainer")
         check: not ESM!TransferObjectType.all.excluding(self).select(t | not t.isKindOf(ESM!EntityType))
         	.exists(t | t.name.toLowerCase() == self.name.toLowerCase())
-        message: "Transfer object type name is not unique: " + self.name
+        message: "There are two or more transfer object types of the same name: " + self.name
     }
     
     constraint TargetOfMappingMustBeEntityType {
@@ -53,5 +53,13 @@ context ESM!TransferObjectType {
         	.forAll(opName | esmUtils.getInheritedStaticOperationsByName(self,opName).size() > 1 implies
         		self.operations.exists(o | o.name.toLowerCase() == opName.toLowerCase() and o.modifier == ESM!OperationModifier#STATIC))
         message: "Static operations in " + self.name + " must be implemented, because more than one implementations of the same operations are inherited"
+    }
+    
+    constraint AllRequiredFeaturesHaveBindingIfCreatable {
+    	guard: not self.isKindOf(ESM!EntityType) and
+    		(ESM!OneWayRelationMember.all.exists(r | r.isCreateAllowed() and r.target == self) or
+    		ESM!ExposedGraph.all.exists(g | g.createable and g.target == self))
+    	check: esmUtils.getUnboundRequiredFeaturesOfMappingTarget(self).isEmpty()
+    	message: self.name + " is used by create operation and excludes required features: " + esmUtils.getUnboundRequiredFeaturesOfMappingTargetToString(self)
     }
 }

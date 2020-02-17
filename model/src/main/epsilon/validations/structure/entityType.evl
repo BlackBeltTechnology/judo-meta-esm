@@ -4,7 +4,7 @@ context ESM!EntityType {
     critique EntityTypeNamesAreUnique {
     	guard: self.satisfies("NamedElementIsUniqueInItsContainer")
         check: not ESM!EntityType.all.excluding(self).exists(t | t.name.toLowerCase() == self.name.toLowerCase())
-        message: "Entity type name is not unique: " + self.name
+        message: "There are two or more entity types of the same name: " + self.name
     }
     
     constraint EntityTypeHasMapping {

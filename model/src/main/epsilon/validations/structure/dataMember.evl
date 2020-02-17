@@ -80,6 +80,12 @@ context ESM!DataMember {
         check: self.binding.dataType == self.dataType
         message: "Data type of data member: " + self.name + " (in: " + self.eContainer.name + ") must match the data type of its binding: " + self.binding.name
     }
+    
+    constraint BindingIsRequiredIfBoundAttributeIsRequired {
+        guard: self.satisfiesAll("BindingIsDefinedIfTypeIsBound","BindingIsValid","ContainerHasMappingIfTypeIsBound")
+        check: self.binding.required implies self.required
+        message: "Data member: " + self.name + " (in: " + self.eContainer.name + ") must be required if bound attribute is required"
+    }
 }
 
 context ESM!DataMember {

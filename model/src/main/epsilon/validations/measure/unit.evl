@@ -4,7 +4,7 @@ context ESM!Unit {
     critique UnitNameIsUnique {
         check: not ESM!Unit.all.excluding(self)
                     .exists(u | u.name.toLowerCase() == self.name.toLowerCase() or (u.symbol.isDefined() and u.symbol.toLowerCase() == self.name.toLowerCase()) )
-        message: "Unit name is not unique: " + self.name
+        message: "There are two or more units of the same name: " + self.name
     }
     
     // unit symbol should be unique
@@ -12,7 +12,7 @@ context ESM!Unit {
         guard: self.symbol.isDefined() and self.satisfies("UnitSymbolIsUniqueInMeasure")
         check: not ESM!Unit.all.excluding(self)
                     .exists(u | u.name.toLowerCase() == self.symbol.toLowerCase() or (u.symbol.isDefined() and u.symbol == self.symbol) )
-        message: "Unit symbol is not unique: " + self.symbol + " in unit: " + self.name
+        message: "There are two or more units that have the same symbol: " + self.symbol
     }
     
     //unit symbol must be unique in its measure

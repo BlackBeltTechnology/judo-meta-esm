@@ -198,4 +198,11 @@ context ESM!OneWayRelationMember {
         check: not self.isCreateAllowed()
         message: "One way relation member: " + self.name + " cannot be createable, because binding is property."
     }
+    
+    constraint AggregationOnBothSidesAreNotAllowed {
+    	guard: self.satisfiesAll("BindingIsSetIfOneWayRelationMemberTypeIsBound","ContainerHasMappingIfTypeIsBound","BindingIsValid","BindingTargetIsValid")
+    		and self.binding.isKindOf(ESM!TwoWayRelationMember) and self.aggregation
+    	check: not self.target.relations.exists(r | r.aggregation and r.binding == self.binding.partner)
+    	message: "Aggregation: " + self.name + " between two transfer objects is not allowed if the aggregations are are bound to two way relation partners."
+    }
 }
