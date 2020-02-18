@@ -83,6 +83,8 @@
                 <subModelOperations xsi:type="tool_1:CreateInstance" typeName="structure::DataMember" referenceName="attributes" variableName="instanceAttribute">
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="dataType" valueExpression="aql:self.getAllInstancesOf(type::Primitive)->sortedBy(t | t.oclAsType(namespace::NamedElement).getFQName())->first()"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="aql:''"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="getterExpression" valueExpression="aql:''"/>
                   <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType)">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="aql:self"/>
                   </subModelOperations>
@@ -99,7 +101,7 @@
                         <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
                       </initialOperation>
                     </buttons>
-                    <page name="Default Page" domainClass="structure::DataMember" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createAttribute']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.3/@groups.0"/>
+                    <page name="Default Page" domainClass="structure::DataMember" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createAttribute']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.5/@groups.0"/>
                     <groups name="Default Group" labelExpression="Group" domainClass="structure::DataMember" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.2">
                       <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
                     </groups>
@@ -117,6 +119,8 @@
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="dataType" valueExpression="aql:self.getAllInstancesOf(type::Primitive)->sortedBy(t | t.oclAsType(namespace::NamedElement).getFQName())->first()"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="dataMemberType" valueExpression="aql:structure::DataMemberType::PROPERTY"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="aql:''"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="getterExpression" valueExpression="aql:''"/>
                   <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType)">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="aql:self"/>
                   </subModelOperations>
@@ -133,7 +137,7 @@
                         <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
                       </initialOperation>
                     </buttons>
-                    <page name="Default Page" domainClass="structure::DataMember" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createProperty']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.4/@groups.0"/>
+                    <page name="Default Page" domainClass="structure::DataMember" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createProperty']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.6/@groups.0"/>
                     <groups name="Default Group" labelExpression="Group" domainClass="structure::DataMember" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.2">
                       <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
                     </groups>
@@ -154,11 +158,11 @@
                 <subModelOperations xsi:type="tool_1:CreateInstance" typeName="structure::OneWayRelationMember" referenceName="relations" variableName="relation">
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="target" valueExpression="var:target"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="aql:''"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="getterExpression" valueExpression="aql:''"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="rangeExpression" valueExpression="aql:''"/>
                   <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:source.oclIsTypeOf(structure::EntityType)">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="aql:self"/>
-                  </subModelOperations>
-                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:target.isMapped()">
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="rangeExpression" valueExpression="aql:target.mapping.target.getFQName()"/>
                   </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
@@ -175,12 +179,14 @@
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="target" valueExpression="var:targetEntityType"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="rangeExpression" valueExpression="aql:targetEntityType.oclAsType(structure::EntityType).getFQName()"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="aql:''"/>
                   <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:targetEntityType">
                     <subModelOperations xsi:type="tool_1:CreateInstance" typeName="structure::TwoWayRelationMember" referenceName="relations" variableName="targetEndpoint">
                       <subModelOperations xsi:type="tool_1:SetValue" featureName="target" valueExpression="var:sourceEntityType"/>
                       <subModelOperations xsi:type="tool_1:SetValue" featureName="partner" valueExpression="var:sourceEndpoint"/>
                       <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
                       <subModelOperations xsi:type="tool_1:SetValue" featureName="rangeExpression" valueExpression="aql:sourceEntityType.oclAsType(structure::EntityType).getFQName()"/>
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="aql:''"/>
                       <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:sourceEndpoint">
                         <subModelOperations xsi:type="tool_1:SetValue" featureName="partner" valueExpression="var:targetEndpoint"/>
                       </subModelOperations>
@@ -205,6 +211,9 @@
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="createable" valueExpression="aql:true"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="updateable" valueExpression="aql:true"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="deleteable" valueExpression="aql:true"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="aql:''"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="getterExpression" valueExpression="aql:''"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="rangeExpression" valueExpression="aql:''"/>
                 </subModelOperations>
               </firstModelOperations>
             </initialOperation>
@@ -220,11 +229,11 @@
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="target" valueExpression="var:target"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="aggregation" valueExpression="aql:true"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="aql:''"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="getterExpression" valueExpression="aql:''"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="rangeExpression" valueExpression="aql:''"/>
                   <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:source.oclIsTypeOf(structure::EntityType)">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="aql:self"/>
-                  </subModelOperations>
-                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:target.isMapped()">
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="rangeExpression" valueExpression="aql:target.mapping.target.getFQName()"/>
                   </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
@@ -243,11 +252,11 @@
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="target" valueExpression="var:target"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="relationMemberType" valueExpression="aql:structure::RelationMemberType::PROPERTY"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="aql:''"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="getterExpression" valueExpression="aql:''"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="rangeExpression" valueExpression="aql:''"/>
                   <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:source.oclIsTypeOf(structure::EntityType)">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="aql:self"/>
-                  </subModelOperations>
-                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:target.isMapped()">
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="rangeExpression" valueExpression="aql:target.mapping.target.getFQName()"/>
                   </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
@@ -265,11 +274,11 @@
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="aggregation" valueExpression="aql:true"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="relationMemberType" valueExpression="aql:structure::RelationMemberType::PROPERTY"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="aql:''"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="getterExpression" valueExpression="aql:''"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="rangeExpression" valueExpression="aql:''"/>
                   <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:source.oclIsTypeOf(structure::EntityType)">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="aql:self"/>
-                  </subModelOperations>
-                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:target.isMapped()">
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="rangeExpression" valueExpression="aql:target.mapping.target.getFQName()"/>
                   </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
@@ -284,6 +293,7 @@
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:container">
                 <subModelOperations xsi:type="tool_1:CreateInstance" typeName="operation::Operation" referenceName="operations" variableName="instanceOperation">
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName('action')"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="body" valueExpression="aql:''"/>
                   <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType)">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="modifier" valueExpression="aql:operation::OperationModifier::STATIC"/>
                   </subModelOperations>
@@ -301,7 +311,7 @@
                         <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
                       </initialOperation>
                     </buttons>
-                    <page name="Default Page" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.7/@ownedTools[name='createAction']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.3/@groups.0"/>
+                    <page name="Default Page" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.7/@ownedTools[name='createAction']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.4/@groups.0"/>
                     <groups name="Default Group" labelExpression="Group" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
                       <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
                     </groups>
@@ -320,6 +330,7 @@
                 <subModelOperations xsi:type="tool_1:CreateInstance" typeName="operation::Operation" referenceName="operations" variableName="instanceOperation">
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName('function')"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="aql:''"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="body" valueExpression="aql:''"/>
                   <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType)">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="modifier" valueExpression="aql:operation::OperationModifier::STATIC"/>
                   </subModelOperations>
@@ -342,7 +353,7 @@
                         <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
                       </initialOperation>
                     </buttons>
-                    <page name="Default Page" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.7/@ownedTools[name='createFunction']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.4/@groups.0"/>
+                    <page name="Default Page" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.7/@ownedTools[name='createFunction']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.5/@groups.0"/>
                     <groups name="Default Group" labelExpression="Group" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
                       <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
                     </groups>
