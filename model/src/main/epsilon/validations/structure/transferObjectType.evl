@@ -60,6 +60,6 @@ context ESM!TransferObjectType {
     		(ESM!OneWayRelationMember.all.exists(r | r.isCreateAllowed() and r.target == self) or
     		ESM!ExposedGraph.all.exists(g | g.createable and g.target == self))
     	check: esmUtils.getUnboundRequiredFeaturesOfMappingTarget(self).isEmpty()
-    	message: self.name + " is used by create operation and excludes required features: " + esmUtils.getUnboundRequiredFeaturesOfMappingTargetToString(self)
+    	message: self.name + " is used by create operation and excludes required features: " + esmUtils.getUnboundRequiredFeaturesOfMappingTarget(self).concat(", ")
     }
 }

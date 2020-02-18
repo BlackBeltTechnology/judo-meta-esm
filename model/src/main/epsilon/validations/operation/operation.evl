@@ -13,10 +13,10 @@ context ESM!Operation {
         message: "Operation: " + self.name + " (in: " + self.eContainer.name  +  ") cannot be abstract, if it has non abstract bases."
     }
     
-    constraint AbstractOperationCannotHaveImplementation {
+    critique AbstractOperationCannotHaveImplementation {
 		guard: self.satisfies("AbstractOperationIsValid")
 		check: not self.customImplementation and (self.body.isUndefined() or self.body.trim().length() == 0)
-		message: "Abstract operation: " + self.name + " cannot have implementation"
+		message: "Abstract operation: " + self.name + " should not have implementation"
 	}
 	
 	constraint OverridingAbstractOperationWithValidParameters {

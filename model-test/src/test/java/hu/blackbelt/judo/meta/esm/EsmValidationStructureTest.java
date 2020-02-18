@@ -2381,8 +2381,8 @@ public class EsmValidationStructureTest {
 		esmModel.addContent(m);
 		runEpsilon(
 				ImmutableList.of(
-						"AggregationOnBothSidesAreNotAllowed|Aggregation: thisBound between two transfer objects is not allowed if the aggregations are are bound to two way relation partners.",
-						"AggregationOnBothSidesAreNotAllowed|Aggregation: thatBound between two transfer objects is not allowed if the aggregations are are bound to two way relation partners."),
+						"AggregationOnBothSidesAreNotAllowed|Circular aggregation found on relation: M::thisTransfer.thisBound",
+						"AggregationOnBothSidesAreNotAllowed|Circular aggregation found on relation: M::thatTransfer.thatBound"),
 				Collections.emptyList());
 	}
 }

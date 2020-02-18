@@ -203,6 +203,6 @@ context ESM!OneWayRelationMember {
     	guard: self.satisfiesAll("BindingIsSetIfOneWayRelationMemberTypeIsBound","ContainerHasMappingIfTypeIsBound","BindingIsValid","BindingTargetIsValid")
     		and self.binding.isKindOf(ESM!TwoWayRelationMember) and self.aggregation
     	check: not self.target.relations.exists(r | r.aggregation and r.binding == self.binding.partner)
-    	message: "Aggregation: " + self.name + " between two transfer objects is not allowed if the aggregations are are bound to two way relation partners."
+    	message: "Circular aggregation found on relation: " + esmUtils.getOneWayRelationFQName(self)
     }
 }

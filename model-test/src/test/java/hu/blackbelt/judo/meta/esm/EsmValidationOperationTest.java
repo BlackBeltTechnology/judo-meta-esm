@@ -147,10 +147,9 @@ public class EsmValidationOperationTest {
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of("AbstractOperationIsValid|Operation: operation1 (in: child) cannot be abstract, if it has non abstract bases.",
 				"AbstractOperationIsValid|Operation: operation2 (in: child) cannot be abstract, if it has non abstract bases.",
-				"AbstractOperationCannotHaveImplementation|Abstract operation: operation3 cannot have implementation",
-				"AbstractOperationCannotHaveImplementation|Abstract operation: operation4 cannot have implementation",
 				"OperationInEntityTypeIsNotBound|Operation: child.operation5 cannot be bound"),
-				Collections.emptyList());
+				ImmutableList.of("AbstractOperationCannotHaveImplementation|Abstract operation: operation4 should not have implementation",
+						"AbstractOperationCannotHaveImplementation|Abstract operation: operation3 should not have implementation"));
 	}
 	
 	@Test
@@ -213,9 +212,10 @@ public class EsmValidationOperationTest {
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of("UnmappedTransferObjectTypeHasStaticOperations|Operation: unmapped.operation1 must be static in unmapped transfer object type",
 				"UnmappedTransferObjectTypeHasStaticOperations|Operation: unmapped.operation2 must be static in unmapped transfer object type",
-				"BindingOfNonStaticOperationIsValid|Binding of non static operation: mapped.operation3 must be the name of a non static operation in the mapping of the referencing transfer object type",
-				"AbstractOperationCannotHaveImplementation|Abstract operation: operation2 cannot have implementation"),
-				Collections.emptyList());
+				"BindingOfNonStaticOperationIsValid|Binding of non static operation: mapped.operation3 must be the name of a non static operation in the mapping of the referencing transfer object type"),
+				ImmutableList.of(
+						"AbstractOperationCannotHaveImplementation|Abstract operation: operation2 should not have implementation"
+						));
 	}
 	
 	@Test

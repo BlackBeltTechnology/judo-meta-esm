@@ -44,6 +44,7 @@ public class EsmUtils {
 
     public static final String NAMESPACE_SEPARATOR = "::";
     public static final String OPERATION_SEPARATOR = ".";
+    public static final String FEATURE_SEPARATOR = ".";
 
     public EsmUtils() {
         // Dummy constructor for eclipse. It has to be defined in plugin.xml to be able to access the class itself,
@@ -88,6 +89,14 @@ public class EsmUtils {
 
     public static String getTransferOperationFQName(Operation operation) {
         return getNamespaceElementFQName((NamespaceElement) operation.eContainer()) + OPERATION_SEPARATOR + operation.getName();
+    }
+    
+    public static String getOneWayRelationFQName(OneWayRelationMember relation) {
+    	return getNamespaceElementFQName((NamespaceElement) relation.eContainer()) + FEATURE_SEPARATOR + relation.getName();
+    }
+    
+    public static String getDataMemberFQName(DataMember attribute) {
+    	return getNamespaceElementFQName((NamespaceElement) attribute.eContainer()) + FEATURE_SEPARATOR + attribute.getName();
     }
 
     /**
@@ -180,12 +189,6 @@ public class EsmUtils {
     	names.removeIf(n -> boundRelations.stream().anyMatch(r -> r.getBinding().getName().equalsIgnoreCase(n)) || 
     						boundAttributes.stream().anyMatch(a -> a.getBinding().getName().equalsIgnoreCase(n)));
     	return names;
-    }
-    
-    public static String getUnboundRequiredFeaturesOfMappingTargetToString(final TransferObjectType transferObject) {
-    	Set<String> names = getUnboundRequiredFeaturesOfMappingTarget(transferObject);
-    	if (names.isEmpty()) return null; 
-    	else return String.join(", ", names);
     }
 
     /**
