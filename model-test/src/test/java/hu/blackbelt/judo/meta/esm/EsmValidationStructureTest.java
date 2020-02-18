@@ -512,36 +512,6 @@ public class EsmValidationStructureTest {
 	}
 
 	@Test
-	void testCannotHaveBindingIfTypeIsPropertyAndOwnerIsTransferObjectType() throws Exception {
-		log.info("Testing critique: CannotHaveBindingIfTypeIsPropertyAndOwnerIsTransferObjectType");
-
-		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
-
-		DataMember member1 = newDataMemberBuilder().withName("member1").withDataType(str)
-				.withDataMemberType(DataMemberType.PROPERTY).withGetterExpression("expr")
-				.build();
-		DataMember member2 = newDataMemberBuilder().withName("member2").withDataType(str)
-				.withDataMemberType(DataMemberType.PROPERTY).withGetterExpression("expr")
-				.build();
-		member1.setBinding(member2);
-
-		EntityType target = newEntityTypeBuilder().withName("target").withAttributes(member2).build();
-		target.setMapping(newMappingBuilder().withTarget(target).build());
-		
-		TransferObjectType type = newTransferObjectTypeBuilder().withName("type")
-				.withMapping(newMappingBuilder().withTarget(target).build())
-				.withAttributes(ImmutableList.of(member1))
-				.build();
-
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(type, str, target)).build();
-
-		esmModel.addContent(m);
-		runEpsilon(Collections.emptyList(), ImmutableList.of(
-				"CannotHaveBindingIfTypeIsPropertyAndOwnerIsTransferObjectType|Data member: member1 (in transfer object type: type) cannot have binding, if type is property.",
-				"BindingIsSelfIfTypeIsPropertyAndOwnerIsEntityType|Data member: member2 (in entity type: target) must bind itself, if type is property."));
-	}
-
-	@Test
 	void testContainerHasMappingIfTypeIsProperty() throws Exception {
 		log.info("Testing constraint: ContainerHasMappingIfTypeIsProperty");
 
@@ -689,26 +659,6 @@ public class EsmValidationStructureTest {
 		esmModel.addContent(m);
 		runEpsilon(Collections.emptyList(), ImmutableList.of(
 				"ContainerIsEntityTypeIfAttributeIsIdentifier|Container should be entity type if data member: attribute is identifier."));
-	}
-
-	@Test
-	void testCannotHaveBindingIfTypeIsAttributeAndOwnerIsTransferObjectType() throws Exception {
-		log.info("Testing critique: CannotHaveBindingIfTypeIsAttributeAndOwnerIsTransferObjectType");
-
-		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
-
-		DataMember attribute = newDataMemberBuilder().withName("attribute").withDataType(str)
-				.withDataMemberType(DataMemberType.ATTRIBUTE)
-				.build();
-		attribute.setBinding(attribute);
-
-		TransferObjectType type = newTransferObjectTypeBuilder().withName("type").withAttributes(attribute).build();
-
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(type, str)).build();
-
-		esmModel.addContent(m);
-		runEpsilon(Collections.emptyList(), ImmutableList.of(
-				"CannotHaveBindingIfTypeIsAttributeAndOwnerIsTransferObjectType|Data member: attribute (in transfer object type: type) cannot have binding, if type is attribute."));
 	}
 
 	// dataMember.evl: binding is defined
@@ -1204,35 +1154,6 @@ public class EsmValidationStructureTest {
 		esmModel.addContent(m);
 		runEpsilon(Collections.emptyList(), ImmutableList.of("BindingIsSelfIfTypeIsPropertyAndOwnerIsEntityType|"
 				+ "One way relation member: relation (in entity type: entityType) must bind itself, if type is property."));
-	}
-
-	@Test
-	void testBindingIsNotSetIfKindIsPropertyAndOwnerIsTransferObjectType() throws Exception {
-		log.info("Testing critique: BindingIsNotSetIfKindIsPropertyAndOwnerIsTransferObjectType");
-
-		TransferObjectType target = newTransferObjectTypeBuilder().withName("target").build();
-		EntityType entityType1 = newEntityTypeBuilder().withName("mapping1").build();
-		entityType1.setMapping(newMappingBuilder().withTarget(entityType1).build());
-		target.setMapping(newMappingBuilder().withTarget(entityType1).build());
-
-		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
-				.withRelationMemberType(RelationMemberType.PROPERTY)
-				.withGetterExpression("exp").withTarget(target).withCreateable(false)
-				.withDeleteable(false).withUpdateable(false).build();
-		relation.setBinding(relation);
-
-		TransferObjectType transferObjectType = newTransferObjectTypeBuilder().withName("transferObjectType")
-				.withRelations(ImmutableList.of(relation)).build();
-		EntityType entityType2 = newEntityTypeBuilder().withName("mapping2").build();
-		entityType2.setMapping(newMappingBuilder().withTarget(entityType2).build());
-		transferObjectType.setMapping(newMappingBuilder().withTarget(entityType2).build());
-
-		Model m = newModelBuilder().withName("M")
-				.withElements(ImmutableList.of(transferObjectType, target, entityType1, entityType2)).build();
-
-		esmModel.addContent(m);
-		runEpsilon(Collections.emptyList(), ImmutableList.of(
-				"BindingIsNotSetIfTypeIsPropertyAndOwnerIsTransferObjectType|Binding of one way relation member: relation (in: transferObjectType) cannot be set, if type is property and owner is not entity type."));
 	}
 
 	@Test
