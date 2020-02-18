@@ -365,6 +365,8 @@ public class Services {
     	attr.setRequired(dataFeature.isRequired());
     	attr.setDataMemberType(DataMemberType.BOUND);
     	attr.setBinding(dataFeature);
+    	attr.setGetterExpression("");
+    	attr.setDefaultExpression("");
     	
     	self.getAttributes().add(attr);
     	
@@ -380,6 +382,9 @@ public class Services {
     	rel.setUpper(relationFeature.getUpper());
     	rel.setRelationMemberType(RelationMemberType.BOUND);
     	rel.setBinding(relationFeature);
+    	rel.setGetterExpression("");
+    	rel.setDefaultExpression("");
+    	rel.setRangeExpression("");
     	
     	self.getRelations().add(rel);
     	
@@ -391,6 +396,7 @@ public class Services {
     	
     	op.setName(operation.getName());
     	op.setBound(true);
+    	op.setBody("");
     	
     	if (operation.getModifier() == OperationModifier.STATIC) {
     		op.setModifier(OperationModifier.STATIC);
