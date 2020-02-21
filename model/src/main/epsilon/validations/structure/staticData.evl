@@ -3,7 +3,7 @@ context ESM!StaticData {
     // static navigation type names should be unique
     critique StaticDataNamesAreUnique {
         check: not ESM!StaticData.all.excluding(self).exists(t | t.name.toLowerCase() == self.name.toLowerCase())
-        message: "Static data name is not unique: " + self.name
+        message: "There are two or more static data of the same name: " + self.name
     }
     
     constraint StaticDataGetterCannotBeEmpty {

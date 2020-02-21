@@ -1,6 +1,35 @@
 package hu.blackbelt.judo.meta.esm;
 
+import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
+import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newPackageBuilder;
+import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newOperationBuilder;
+import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newParameterBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newDataMemberBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newEntitySequenceBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newEntityTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newGeneralizationBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newInvariantConstraintBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newMappingBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newOneWayRelationMemberBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newStaticDataBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newStaticNavigationBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newTransferObjectTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newTwoWayRelationMemberBuilder;
+import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newNumericTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
+
+import java.util.Collection;
+import java.util.Collections;
+
+import org.eclipse.emf.common.util.URI;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.google.common.collect.ImmutableList;
+
 import hu.blackbelt.epsilon.runtime.execution.api.Log;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
@@ -16,27 +45,15 @@ import hu.blackbelt.judo.meta.esm.structure.EntitySequence;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.Generalization;
 import hu.blackbelt.judo.meta.esm.structure.InvariantConstraint;
+import hu.blackbelt.judo.meta.esm.structure.Mapping;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.RelationMemberType;
 import hu.blackbelt.judo.meta.esm.structure.StaticData;
 import hu.blackbelt.judo.meta.esm.structure.StaticNavigation;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
+import hu.blackbelt.judo.meta.esm.type.NumericType;
 import hu.blackbelt.judo.meta.esm.type.StringType;
-import org.eclipse.emf.common.util.URI;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import java.util.Collection;
-import java.util.Collections;
-
-import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
-import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newPackageBuilder;
-import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.*;
-import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.*;
-import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
 
 public class EsmValidationStructureTest {
 
@@ -84,8 +101,8 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(Collections.emptyList(),
-				ImmutableList.of("EntityTypeNamesAreUnique|Entity type name is not unique: entity",
-						"EntityTypeNamesAreUnique|Entity type name is not unique: Entity"));
+				ImmutableList.of("EntityTypeNamesAreUnique|There are two or more entity types of the same name: entity",
+						"EntityTypeNamesAreUnique|There are two or more entity types of the same name: Entity"));
 	}
 
 	@Test
@@ -505,36 +522,6 @@ public class EsmValidationStructureTest {
 	}
 
 	@Test
-	void testCannotHaveBindingIfTypeIsPropertyAndOwnerIsTransferObjectType() throws Exception {
-		log.info("Testing critique: CannotHaveBindingIfTypeIsPropertyAndOwnerIsTransferObjectType");
-
-		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
-
-		DataMember member1 = newDataMemberBuilder().withName("member1").withDataType(str)
-				.withDataMemberType(DataMemberType.PROPERTY).withGetterExpression("expr")
-				.build();
-		DataMember member2 = newDataMemberBuilder().withName("member2").withDataType(str)
-				.withDataMemberType(DataMemberType.PROPERTY).withGetterExpression("expr")
-				.build();
-		member1.setBinding(member2);
-
-		EntityType target = newEntityTypeBuilder().withName("target").withAttributes(member2).build();
-		target.setMapping(newMappingBuilder().withTarget(target).build());
-		
-		TransferObjectType type = newTransferObjectTypeBuilder().withName("type")
-				.withMapping(newMappingBuilder().withTarget(target).build())
-				.withAttributes(ImmutableList.of(member1))
-				.build();
-
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(type, str, target)).build();
-
-		esmModel.addContent(m);
-		runEpsilon(Collections.emptyList(), ImmutableList.of(
-				"CannotHaveBindingIfTypeIsPropertyAndOwnerIsTransferObjectType|Data member: member1 (in transfer object type: type) cannot have binding, if type is property.",
-				"BindingIsSelfIfTypeIsPropertyAndOwnerIsEntityType|Data member: member2 (in entity type: target) must bind itself, if type is property."));
-	}
-
-	@Test
 	void testContainerHasMappingIfTypeIsProperty() throws Exception {
 		log.info("Testing constraint: ContainerHasMappingIfTypeIsProperty");
 
@@ -684,26 +671,6 @@ public class EsmValidationStructureTest {
 				"ContainerIsEntityTypeIfAttributeIsIdentifier|Container should be entity type if data member: attribute is identifier."));
 	}
 
-	@Test
-	void testCannotHaveBindingIfTypeIsAttributeAndOwnerIsTransferObjectType() throws Exception {
-		log.info("Testing critique: CannotHaveBindingIfTypeIsAttributeAndOwnerIsTransferObjectType");
-
-		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
-
-		DataMember attribute = newDataMemberBuilder().withName("attribute").withDataType(str)
-				.withDataMemberType(DataMemberType.ATTRIBUTE)
-				.build();
-		attribute.setBinding(attribute);
-
-		TransferObjectType type = newTransferObjectTypeBuilder().withName("type").withAttributes(attribute).build();
-
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(type, str)).build();
-
-		esmModel.addContent(m);
-		runEpsilon(Collections.emptyList(), ImmutableList.of(
-				"CannotHaveBindingIfTypeIsAttributeAndOwnerIsTransferObjectType|Data member: attribute (in transfer object type: type) cannot have binding, if type is attribute."));
-	}
-
 	// dataMember.evl: binding is defined
 	@Test
 	void testContainerHasMappingIfTypeIsBound() throws Exception {
@@ -764,7 +731,7 @@ public class EsmValidationStructureTest {
 
 	@Test
 	void testBindingDataTypeIsValid() throws Exception {
-		log.info("Testing constraint: BindingDataTypeIsValid");
+		log.info("Testing constraint: BindingDataTypeIsValid, BindingIsRequiredIfBoundAttributeIsRequired");
 
 		StringType str1 = newStringTypeBuilder().withName("str1").withMaxLength(256).build();
 		StringType str2 = newStringTypeBuilder().withName("str2").withMaxLength(128).build();
@@ -778,19 +745,30 @@ public class EsmValidationStructureTest {
 		attribute.setBinding(attribute);
 
 		bound.setBinding(attribute);
+		
+		DataMember boundRequired = newDataMemberBuilder().withName("boundRequired").withDataType(str1)
+				.withDataMemberType(DataMemberType.BOUND).build();
 
-		EntityType entityType1 = newEntityTypeBuilder().withName("entityType").withAttributes(attribute).build();
-		entityType1.setMapping(newMappingBuilder().withTarget(entityType1).build());
+		DataMember attributeRequired = newDataMemberBuilder().withName("attributeRequired").withDataType(str1)
+				.withRequired(true)
+				.withDataMemberType(DataMemberType.ATTRIBUTE)
+				.build();
+		attributeRequired.setBinding(attributeRequired);
+
+		boundRequired.setBinding(attributeRequired);
+
+		EntityType entityType = newEntityTypeBuilder().withName("entityType").withAttributes(ImmutableList.of(attribute,attributeRequired)).build();
+		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
 		TransferObjectType transferObject = newTransferObjectTypeBuilder().withName("transferObject")
-				.withMapping(newMappingBuilder().withTarget(entityType1).build()).withAttributes(bound).build();
+				.withMapping(newMappingBuilder().withTarget(entityType).build()).withAttributes(ImmutableList.of(bound,boundRequired)).build();
 
 		Model m = newModelBuilder().withName("M")
-				.withElements(ImmutableList.of(entityType1, str1, str2, transferObject)).build();
+				.withElements(ImmutableList.of(entityType, str1, str2, transferObject)).build();
 
 		esmModel.addContent(m);
-		runEpsilon(ImmutableList.of("BindingDataTypeIsValid|"
-				+ "Data type of data member: bound (in: transferObject) must match the data type of its binding: attribute"),
+		runEpsilon(ImmutableList.of("BindingDataTypeIsValid|Data type of data member: bound (in: transferObject) must match the data type of its binding: attribute",
+				"BindingIsRequiredIfBoundAttributeIsRequired|Data member: boundRequired (in: transferObject) must be required if bound attribute is required"),
 				Collections.emptyList());
 	}
 
@@ -812,8 +790,8 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(Collections.emptyList(),
-				ImmutableList.of("StaticDataNamesAreUnique|Static data name is not unique: data",
-						"StaticDataNamesAreUnique|Static data name is not unique: Data"));
+				ImmutableList.of("StaticDataNamesAreUnique|There are two or more static data of the same name: data",
+						"StaticDataNamesAreUnique|There are two or more static data of the same name: Data"));
 	}
 
 	@Test
@@ -937,40 +915,6 @@ public class EsmValidationStructureTest {
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of("CardinalityUpperIsAtLeastOne|Invalid upper attribute: 0",
 				"CardinalityUpperIsAtLeastOne|Invalid upper attribute: 0"), Collections.emptyList());
-	}
-
-	// staticNavigation.evl
-	@Test
-	void testStaticNavigationNamesAreUnique() throws Exception {
-		log.info("Testing critique: StaticNavigationNamesAreUnique");
-
-		TransferObjectType transferTarget1 = newTransferObjectTypeBuilder().withName("transferTarget1").build();
-		EntityType mapping1 = newEntityTypeBuilder().withName("mapping1").build();
-		mapping1.setMapping(newMappingBuilder().withTarget(mapping1).build());
-		transferTarget1.setMapping(newMappingBuilder().withTarget(mapping1).build());
-
-		StaticNavigation staticNavigation1 = newStaticNavigationBuilder().withName("navigation")
-				.withTarget(transferTarget1).withGetterExpression("exp").build();
-
-		Package p1 = newPackageBuilder().withName("p1")
-				.withElements(ImmutableList.of(staticNavigation1, transferTarget1, mapping1)).build();
-
-		TransferObjectType transferTarget2 = newTransferObjectTypeBuilder().withName("transferTarget2").build();
-		EntityType mapping2 = newEntityTypeBuilder().withName("mapping2").build();
-		mapping2.setMapping(newMappingBuilder().withTarget(mapping2).build());
-		transferTarget2.setMapping(newMappingBuilder().withTarget(mapping2).build());
-
-		StaticNavigation staticNavigation2 = newStaticNavigationBuilder().withName("Navigation")
-				.withTarget(transferTarget2).withGetterExpression("exp").build();
-		Package p2 = newPackageBuilder().withName("p2")
-				.withElements(ImmutableList.of(staticNavigation2, transferTarget2, mapping2)).build();
-
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(p1, p2)).build();
-
-		esmModel.addContent(m);
-		runEpsilon(Collections.emptyList(),
-				ImmutableList.of("StaticNavigationNamesAreUnique|Static navigation name is not unique: navigation",
-						"StaticNavigationNamesAreUnique|Static navigation name is not unique: Navigation"));
 	}
 
 	@Test
@@ -1223,35 +1167,6 @@ public class EsmValidationStructureTest {
 	}
 
 	@Test
-	void testBindingIsNotSetIfKindIsPropertyAndOwnerIsTransferObjectType() throws Exception {
-		log.info("Testing critique: BindingIsNotSetIfKindIsPropertyAndOwnerIsTransferObjectType");
-
-		TransferObjectType target = newTransferObjectTypeBuilder().withName("target").build();
-		EntityType entityType1 = newEntityTypeBuilder().withName("mapping1").build();
-		entityType1.setMapping(newMappingBuilder().withTarget(entityType1).build());
-		target.setMapping(newMappingBuilder().withTarget(entityType1).build());
-
-		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
-				.withRelationMemberType(RelationMemberType.PROPERTY)
-				.withGetterExpression("exp").withTarget(target).withCreateable(false)
-				.withDeleteable(false).withUpdateable(false).build();
-		relation.setBinding(relation);
-
-		TransferObjectType transferObjectType = newTransferObjectTypeBuilder().withName("transferObjectType")
-				.withRelations(ImmutableList.of(relation)).build();
-		EntityType entityType2 = newEntityTypeBuilder().withName("mapping2").build();
-		entityType2.setMapping(newMappingBuilder().withTarget(entityType2).build());
-		transferObjectType.setMapping(newMappingBuilder().withTarget(entityType2).build());
-
-		Model m = newModelBuilder().withName("M")
-				.withElements(ImmutableList.of(transferObjectType, target, entityType1, entityType2)).build();
-
-		esmModel.addContent(m);
-		runEpsilon(Collections.emptyList(), ImmutableList.of(
-				"BindingIsNotSetIfTypeIsPropertyAndOwnerIsTransferObjectType|Binding of one way relation member: relation (in: transferObjectType) cannot be set, if type is property and owner is not entity type."));
-	}
-
-	@Test
 	void testContainerHasMappingIfTypeIsPropertyAndOwnerIsTransferObjectType() throws Exception {
 		log.info("Testing constraint: ContainerHasMappingIfTypeIsPropertyAndOwnerIsTransferObjectType");
 
@@ -1487,20 +1402,22 @@ public class EsmValidationStructureTest {
 		targetMapping.setMapping(newMappingBuilder().withTarget(targetMapping).build());
 		target.setMapping(newMappingBuilder().withTarget(targetMapping).build());
 
-		OneWayRelationMember bound = newOneWayRelationMemberBuilder().withName("bound")
+		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("bound")
 				.withRelationMemberType(RelationMemberType.RELATION)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(targetMapping).build();
 
-		OneWayRelationMember binding = newOneWayRelationMemberBuilder().withName("binding")
+		OneWayRelationMember transferRelation = newOneWayRelationMemberBuilder().withName("binding")
 				.withRelationMemberType(RelationMemberType.BOUND)
-				.withCreateable(false).withDeleteable(false).withUpdateable(false).withUpper(6)
-				.withLower(2).withTarget(targetMapping).build();
+				.withCreateable(false).withDeleteable(false).withUpdateable(false)
+				.withUpper(6)
+				.withLower(2)
+				.withTarget(target).build();
 
-		transferObject.getRelations().add(binding);
-		binding.setBinding(bound);
-		entityType.getRelations().add(bound);
-		bound.setBinding(bound);
+		transferObject.getRelations().add(transferRelation);
+		transferRelation.setBinding(relation);
+		entityType.getRelations().add(relation);
+		relation.setBinding(relation);
 
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObject, entityType, target, targetMapping))
 				.build();
@@ -1920,8 +1837,8 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(Collections.emptyList(),
-				ImmutableList.of("TransferObjectTypeNamesAreUnique|Transfer object type name is not unique: to",
-						"TransferObjectTypeNamesAreUnique|Transfer object type name is not unique: to"));
+				ImmutableList.of("TransferObjectTypeNamesAreUnique|There are two or more transfer object types of the same name: to",
+						"TransferObjectTypeNamesAreUnique|There are two or more transfer object types of the same name: to"));
 	}
 
 	@Test
@@ -2276,6 +2193,174 @@ public class EsmValidationStructureTest {
 				"InheritedStaticAndNonStaticOperationNamesAreUnique|childTO2 is inheriting static and non static operations of the same name.",
 				"NeedToOverrideMultipleNonStaticOperationImplementations|Operations in childTO2 must be implemented, because more than one implementations of the same operations are inherited",
 				"NeedToOverrideMultipleStaticOperationImplementations|Static operations in childTO2 must be implemented, because more than one implementations of the same operations are inherited"),
+				Collections.emptyList());
+	}
+	
+	@Test
+	void testAllRequiredFeaturesHaveBindingIfCreatable() throws Exception {
+		log.info("Testing constraint: AllRequiredFeaturesHaveBindingIfCreatable");
+	
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		
+		EntityType order = newEntityTypeBuilder().withName("order").build();
+		Mapping m1 = newMappingBuilder().withTarget(order).build();
+		order.setMapping(m1);
+		
+		EntityType orderDetailBase = newEntityTypeBuilder().withName("orderDetailBase").build();
+		Mapping m2 = newMappingBuilder().withTarget(orderDetailBase).build();
+		orderDetailBase.setMapping(m2);
+		
+		Generalization g1 = newGeneralizationBuilder().withTarget(orderDetailBase).build();
+		EntityType orderDetail = newEntityTypeBuilder().withName("orderDetail")
+				.withGeneralizations(g1).build();
+		Mapping m3 = newMappingBuilder().withTarget(orderDetail).build();
+		orderDetail.setMapping(m3);
+		
+		EntityType product = newEntityTypeBuilder().withName("product").build();
+		Mapping m4 = newMappingBuilder().withTarget(product).build();
+		product.setMapping(m4);
+		
+		Mapping m5 = newMappingBuilder().withTarget(order).build();
+		TransferObjectType orderInfo = newTransferObjectTypeBuilder()
+				.withName("orderInfo")
+				.withMapping(m5)
+				.build();
+		
+		Mapping m7 = newMappingBuilder().withTarget(orderDetail).build();
+		TransferObjectType orderItem = newTransferObjectTypeBuilder()
+				.withName("orderItem")
+				.withMapping(m7)
+				.build();
+		
+		DataMember unitPrice = newDataMemberBuilder().withName("unitPrice").withDataType(numeric).withRequired(true).build();
+		unitPrice.setBinding(unitPrice);
+		orderDetailBase.getAttributes().add(unitPrice);
+		
+		DataMember quantity = newDataMemberBuilder().withName("quantity").withDataType(numeric).withRequired(true).build();
+		quantity.setBinding(quantity);
+		orderDetail.getAttributes().add(quantity);
+		
+		OneWayRelationMember details = newOneWayRelationMemberBuilder().withName("details").withTarget(orderDetail)
+				.withContainment(true).withAggregation(true).build();
+		details.setBinding(details);
+		order.getRelations().add(details);
+		
+		OneWayRelationMember products = newOneWayRelationMemberBuilder().withName("products").withTarget(product).withContainment(false)
+				.withLower(1).withUpper(1).build();
+		products.setBinding(products);
+		orderDetail.getRelations().add(products);
+		
+		OneWayRelationMember items = newOneWayRelationMemberBuilder().withName("items").withTarget(orderItem).withAggregation(true)
+				.withRelationMemberType(RelationMemberType.BOUND)
+				.withCreateable(true)
+				.build();
+		items.setBinding(details);
+		orderInfo.getRelations().add(items);
+		
+    	Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(
+    			numeric, order, orderDetail, product, orderInfo, orderItem, orderDetailBase
+    			)).build();
+    	
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of("AllRequiredFeaturesHaveBindingIfCreatable|orderItem is used by create operation and excludes required features: unitPrice, quantity, products"),
+				Collections.emptyList());
+	}
+	
+	@Test
+	void testBoundAggregationOnBothSidesAreNotAllowed() throws Exception {
+		log.info("Testing constraint: AggregationOnBothSidesAreNotAllowed");
+
+		EntityType thisType = newEntityTypeBuilder().withName("this").build();
+		thisType.setMapping(newMappingBuilder().withTarget(thisType).build());
+
+		EntityType thatType = newEntityTypeBuilder().withName("that").build();
+		thatType.setMapping(newMappingBuilder().withTarget(thatType).build());
+
+		TwoWayRelationMember thisRelation = newTwoWayRelationMemberBuilder().withName("thisRelation")
+				.withTarget(thatType).build();
+
+		TwoWayRelationMember thatRelation = newTwoWayRelationMemberBuilder().withName("thatRelation")
+				.withTarget(thisType).build();
+
+		thisType.getRelations().add(thisRelation);
+		thatType.getRelations().add(thatRelation);
+
+		thisRelation.setPartner(thatRelation);
+		thatRelation.setPartner(thisRelation);
+		
+		TransferObjectType thisTransfer = newTransferObjectTypeBuilder().withName("thisTransfer")
+				.withMapping(newMappingBuilder().withTarget(thisType).build()).build();
+		TransferObjectType thatTransfer = newTransferObjectTypeBuilder().withName("thatTransfer")
+				.withMapping(newMappingBuilder().withTarget(thatType).build()).build();
+
+		OneWayRelationMember thisBound = newOneWayRelationMemberBuilder().withName("thisBound").withAggregation(true)
+				.withBinding(thisRelation)
+				.withTarget(thatTransfer)
+				.withRelationMemberType(RelationMemberType.BOUND)
+				.build();
+		thisTransfer.getRelations().add(thisBound);
+		
+		OneWayRelationMember thatBound = newOneWayRelationMemberBuilder().withName("thatBound").withAggregation(true)
+				.withBinding(thatRelation)
+				.withTarget(thisTransfer)
+				.withRelationMemberType(RelationMemberType.BOUND)
+				.build();
+		thatTransfer.getRelations().add(thatBound);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType, thisTransfer, thatTransfer)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(
+				ImmutableList.of(
+						"AggregationOnBothSidesAreNotAllowed|Circular aggregation found on relation: M::thisTransfer.thisBound",
+						"AggregationOnBothSidesAreNotAllowed|Circular aggregation found on relation: M::thatTransfer.thatBound"),
+				Collections.emptyList());
+	}
+	
+	@Test
+	void testTargetIsNotAbstractIfCreateable() throws Exception {
+		log.info("Testing constraint: TargetIsNotAbstractIfCreateable");
+	
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		
+		EntityType order = newEntityTypeBuilder().withName("order").build();
+		Mapping m1 = newMappingBuilder().withTarget(order).build();
+		order.setMapping(m1);
+		
+		EntityType orderDetail = newEntityTypeBuilder().withName("orderDetail").withAbstract_(true).build();
+		Mapping m3 = newMappingBuilder().withTarget(orderDetail).build();
+		orderDetail.setMapping(m3);
+		
+		Mapping m5 = newMappingBuilder().withTarget(order).build();
+		TransferObjectType orderInfo = newTransferObjectTypeBuilder()
+				.withName("orderInfo")
+				.withMapping(m5)
+				.build();
+		
+		Mapping m7 = newMappingBuilder().withTarget(orderDetail).build();
+		TransferObjectType orderItem = newTransferObjectTypeBuilder()
+				.withName("orderItem")
+				.withMapping(m7)
+				.build();
+		
+		OneWayRelationMember details = newOneWayRelationMemberBuilder().withName("details").withTarget(orderDetail)
+				.withContainment(true).withAggregation(true).build();
+		details.setBinding(details);
+		order.getRelations().add(details);
+		
+		OneWayRelationMember items = newOneWayRelationMemberBuilder().withName("items").withTarget(orderItem).withAggregation(true)
+				.withRelationMemberType(RelationMemberType.BOUND)
+				.withCreateable(true)
+				.build();
+		items.setBinding(details);
+		orderInfo.getRelations().add(items);
+		
+    	Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(
+    			numeric, order, orderDetail, orderInfo, orderItem)).build();
+    	
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of(
+				"TargetIsNotAbstractIfCreateable|Creatable relation's (items) target must be mapped to non abstract entity type: orderDetail"),
 				Collections.emptyList());
 	}
 }

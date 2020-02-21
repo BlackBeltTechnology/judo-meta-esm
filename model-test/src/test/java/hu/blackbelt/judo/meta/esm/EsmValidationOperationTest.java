@@ -72,7 +72,8 @@ public class EsmValidationOperationTest {
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 		
 		Operation operation = newOperationBuilder().withName("operation")
-				.withModifier(OperationModifier.ABSTRACT).withCustomImplementation(false).withBinding("").build();
+				.withModifier(OperationModifier.ABSTRACT).withCustomImplementation(false).withBinding("")
+				.build();
 		entityType.getOperations().add(operation);
 
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
@@ -90,7 +91,9 @@ public class EsmValidationOperationTest {
 		grandParent.setMapping(newMappingBuilder().withTarget(grandParent).build());
 		
 		Operation nonAbstract1 = newOperationBuilder().withName("operation1")
-				.withModifier(OperationModifier.NONE).withCustomImplementation(true).withBinding("").build();
+				.withModifier(OperationModifier.NONE).withCustomImplementation(true)
+				.withBody("implementation")
+				.withBinding("").build();
 		grandParent.getOperations().add(nonAbstract1);
 		
 		EntityType parent1 = newEntityTypeBuilder().withName("parent1").withAbstract_(true).build();
@@ -101,7 +104,9 @@ public class EsmValidationOperationTest {
 		parent2.setMapping(newMappingBuilder().withTarget(parent2).build());
 		
 		Operation nonAbstract2 = newOperationBuilder().withName("operation2")
-				.withModifier(OperationModifier.NONE).withCustomImplementation(true).withBinding("").build();
+				.withModifier(OperationModifier.NONE).withCustomImplementation(true)
+				.withBody("implementation")
+				.withBinding("").build();
 		parent2.getOperations().add(nonAbstract2);
 
 		EntityType child = newEntityTypeBuilder().withName("child").withAbstract_(true).build();
@@ -111,20 +116,27 @@ public class EsmValidationOperationTest {
 				newGeneralizationBuilder().withTarget(parent2).build()));
 		
 		Operation abstract1 = newOperationBuilder().withName("operation1")
-				.withModifier(OperationModifier.ABSTRACT).withCustomImplementation(false).withBinding("").build();
+				.withModifier(OperationModifier.ABSTRACT).withCustomImplementation(false)
+				.withBody("implementation")
+				.withBinding("").build();
 		child.getOperations().add(abstract1);
 		Operation abstract2 = newOperationBuilder().withName("operation2")
-				.withModifier(OperationModifier.ABSTRACT).withCustomImplementation(false).withBinding("").build();
+				.withModifier(OperationModifier.ABSTRACT).withCustomImplementation(false)
+				.withBody("implementation")
+				.withBinding("").build();
 		child.getOperations().add(abstract2);
 		Operation abstract3 = newOperationBuilder().withName("operation3")
-				.withModifier(OperationModifier.ABSTRACT).withCustomImplementation(true).withBinding("").build();
+				.withModifier(OperationModifier.ABSTRACT).withCustomImplementation(true)
+				.withBinding("").build();
 		child.getOperations().add(abstract3);
 		Operation abstract4 = newOperationBuilder().withName("operation4")
-				.withModifier(OperationModifier.ABSTRACT).withCustomImplementation(false).withBinding("")
+				.withModifier(OperationModifier.ABSTRACT).withCustomImplementation(false)
+				.withBinding("")
 				.withBody("body").build();
 		child.getOperations().add(abstract4);
 		Operation abstract5 = newOperationBuilder().withName("operation5")
-				.withModifier(OperationModifier.ABSTRACT).withCustomImplementation(false).withBinding("op")
+				.withModifier(OperationModifier.ABSTRACT).withCustomImplementation(false)
+				.withBinding("op")
 				.withBody("").build();
 		child.getOperations().add(abstract5);
 
@@ -135,10 +147,9 @@ public class EsmValidationOperationTest {
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of("AbstractOperationIsValid|Operation: operation1 (in: child) cannot be abstract, if it has non abstract bases.",
 				"AbstractOperationIsValid|Operation: operation2 (in: child) cannot be abstract, if it has non abstract bases.",
-				"AbstractOperationCannotHaveImplementation|Abstract operation: operation3 cannot have implementation",
-				"AbstractOperationCannotHaveImplementation|Abstract operation: operation4 cannot have implementation",
 				"OperationInEntityTypeIsNotBound|Operation: child.operation5 cannot be bound"),
-				Collections.emptyList());
+				ImmutableList.of("AbstractOperationCannotHaveImplementation|Abstract operation: operation4 should not have implementation",
+						"AbstractOperationCannotHaveImplementation|Abstract operation: operation3 should not have implementation"));
 	}
 	
 	@Test
@@ -153,11 +164,15 @@ public class EsmValidationOperationTest {
 		entity.getOperations().add(operation1);
 		
 		Operation operation2 = newOperationBuilder().withName("operation2")
-				.withModifier(OperationModifier.NONE).withCustomImplementation(true).withBound(true).withBinding("op").build();
+				.withModifier(OperationModifier.NONE).withCustomImplementation(true)
+				.withBody("implementation")
+				.withBound(true).withBinding("op").build();
 		entity.getOperations().add(operation2);
 		
 		Operation staticOp = newOperationBuilder().withName("static")
-				.withModifier(OperationModifier.STATIC).withCustomImplementation(true).withBound(true).withBinding("op").build();
+				.withModifier(OperationModifier.STATIC).withCustomImplementation(true)
+				.withBody("implementation")
+				.withBound(true).withBinding("op").build();
 		entity.getOperations().add(staticOp);
 
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(
@@ -197,10 +212,10 @@ public class EsmValidationOperationTest {
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of("UnmappedTransferObjectTypeHasStaticOperations|Operation: unmapped.operation1 must be static in unmapped transfer object type",
 				"UnmappedTransferObjectTypeHasStaticOperations|Operation: unmapped.operation2 must be static in unmapped transfer object type",
-				"MappedTransferObjectTypeHasStaticOrBoundOperations|Operation: mapped.operation3 must be static or bound",
-				"BindingOfNonStaticOperationIsValid|Binding of non static operation: mapped.operation3 must be the name of a non static operation in the mapping of the referencing transfer object type",
-				"AbstractOperationCannotHaveImplementation|Abstract operation: operation2 cannot have implementation"),
-				Collections.emptyList());
+				"BindingOfNonStaticOperationIsValid|Binding of non static operation: mapped.operation3 must be the name of a non static operation in the mapping of the referencing transfer object type"),
+				ImmutableList.of(
+						"AbstractOperationCannotHaveImplementation|Abstract operation: operation2 should not have implementation"
+						));
 	}
 	
 	@Test
@@ -221,7 +236,8 @@ public class EsmValidationOperationTest {
 		TransferObjectType mapped = newTransferObjectTypeBuilder().withName("mapped").withMapping(newMappingBuilder().withTarget(entity).build()).build();
 		
 		Operation op1 = newOperationBuilder().withName("operation1")
-				.withModifier(OperationModifier.ABSTRACT).withCustomImplementation(false).withBinding("").build();
+				.withModifier(OperationModifier.ABSTRACT).withCustomImplementation(false)
+				.withBinding("").build();
 		other.getOperations().add(op1);
 		
 		Operation bound1 = newOperationBuilder().withName("bound1")
@@ -236,6 +252,7 @@ public class EsmValidationOperationTest {
 				.withBinding("")
 				.withInput(newParameterBuilder().withName("input").withTarget(type1).build())
 				.withCustomImplementation(true)
+				.withBody("implementation")
 				.build();
 		other.getOperations().add(op2);
 		
@@ -254,6 +271,7 @@ public class EsmValidationOperationTest {
 				.withBinding("")
 				.withInput(newParameterBuilder().withName("input").withTarget(type1).build())
 				.withCustomImplementation(true)
+				.withBody("implementation")
 				.build();
 		entity.getOperations().add(op2a);
 		
@@ -272,6 +290,7 @@ public class EsmValidationOperationTest {
 				.withBinding("")
 				.withOutput(newParameterBuilder().withName("output").withTarget(type1).build())
 				.withCustomImplementation(true)
+				.withBody("implementation")
 				.build();
 		entity.getOperations().add(op2b);
 		
@@ -290,6 +309,7 @@ public class EsmValidationOperationTest {
 				.withBinding("")
 				.withFaults(newParameterBuilder().withName("fault").withTarget(type1).build())
 				.withCustomImplementation(true)
+				.withBody("implementation")
 				.build();
 		entity.getOperations().add(op2c);
 		
@@ -308,6 +328,7 @@ public class EsmValidationOperationTest {
 				.withModifier(OperationModifier.STATIC)
 				.withBinding("")
 				.withCustomImplementation(true)
+				.withBody("implementation")
 				.build();
 		entity.getOperations().add(op2d);
 		
@@ -325,6 +346,7 @@ public class EsmValidationOperationTest {
 				.withBinding("")
 				.withInput(newParameterBuilder().withName("input").withTarget(type1).build())
 				.withCustomImplementation(true)
+				.withBody("implementation")
 				.build();
 		unmapped.getOperations().add(op3a);
 		
@@ -343,6 +365,7 @@ public class EsmValidationOperationTest {
 				.withBinding("")
 				.withOutput(newParameterBuilder().withName("output").withTarget(type1).build())
 				.withCustomImplementation(true)
+				.withBody("implementation")
 				.build();
 		unmapped.getOperations().add(op3b);
 		
@@ -361,6 +384,7 @@ public class EsmValidationOperationTest {
 				.withBinding("")
 				.withFaults(newParameterBuilder().withName("fault").withTarget(type1).build())
 				.withCustomImplementation(true)
+				.withBody("implementation")
 				.build();
 		unmapped.getOperations().add(op3c);
 		
@@ -569,6 +593,62 @@ public class EsmValidationOperationTest {
 		runEpsilon(ImmutableList.of(
 				"InheritedNamesAndOwnStaticOperationNameAreUnique|Static operation: child.static has the same name as inherited content(s)",
 				"InheritedNamesAndOwnStaticOperationNameAreUnique|Static operation: child.operation has the same name as inherited content(s)"),
+				Collections.emptyList());
+	}
+	
+	@Test
+	void testInitializerOperationIsValid() throws Exception {
+		log.info("Testing constraint: InitializerOperationIsValid");
+
+		TransferObjectType type = newTransferObjectTypeBuilder().withName("type").build();
+		
+		EntityType mapping = newEntityTypeBuilder().withName("mapping").build();
+		mapping.setMapping(newMappingBuilder().withTarget(mapping).build());
+		Operation initOne = newOperationBuilder().withName("initOne").withModifier(OperationModifier.NONE)
+				.withInitializer(true)
+				.withCustomImplementation(false)
+				.withBinding("")
+				.build();
+		mapping.getOperations().add(initOne);
+		
+		Operation initOneStatic = newOperationBuilder().withName("initOneStatic").withModifier(OperationModifier.STATIC)
+				.withInitializer(true)
+				.withInput(newParameterBuilder().withName("input").withTarget(type).build())
+				.withBinding("")
+				.withCustomImplementation(false)
+				.build();
+		mapping.getOperations().add(initOneStatic);
+		
+		TransferObjectType transferObject = newTransferObjectTypeBuilder().withName("transfer").withMapping(newMappingBuilder().withTarget(mapping)).build();
+		
+		Operation initTwo = newOperationBuilder().withName("initTwo").withModifier(OperationModifier.NONE)
+				.withBound(true)
+				.withBinding("initOne")
+				.withInitializer(true)
+				.withCustomImplementation(false)
+				.build();
+		transferObject.getOperations().add(initTwo);
+		
+		Operation initTwoStatic = newOperationBuilder().withName("initTwoStatic").withModifier(OperationModifier.STATIC)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(type).build())
+				.withInitializer(true)
+				.withCustomImplementation(false)
+				.build();
+		transferObject.getOperations().add(initTwoStatic);
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(mapping,type,transferObject)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of(
+				"InitializerOperationIsValid|Initializer operation: mapping.initOne must be static without input.",
+				"InitializerOperationIsValid|Initializer operation: mapping.initOneStatic must be static without input.",
+				"InitializerOperationIsValid|Initializer operation: transfer.initTwoStatic must be static without input.",
+				"InitializerOperationIsValid|Initializer operation: transfer.initTwo must be static without input.",
+				"NonAbstractOperationHasImplementation|Non abstract operation: initTwo must have implementation",
+				"NonAbstractOperationHasImplementation|Non abstract operation: initTwoStatic must have implementation",
+				"NonAbstractOperationHasImplementation|Non abstract operation: initOneStatic must have implementation",
+				"NonAbstractOperationHasImplementation|Non abstract operation: initOne must have implementation"),
 				Collections.emptyList());
 	}
 }

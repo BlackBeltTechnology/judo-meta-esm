@@ -120,8 +120,8 @@ public class EsmValidationMeasureTest {
 		esmResourceSupport.addContent(model);
 
 		runEpsilon(Collections.emptyList(),
-				ImmutableList.of("MeasureNameIsUnique|Measure name is not unique: m",
-						"MeasureNameIsUnique|Measure name is not unique: m"));
+				ImmutableList.of("MeasureNameIsUnique|There are two or more measures of the same name: m",
+						"MeasureNameIsUnique|There are two or more measures of the same name: m"));
 	}
 	
 	@Test
@@ -156,8 +156,8 @@ public class EsmValidationMeasureTest {
 		esmResourceSupport.addContent(model);
 
 		runEpsilon(Collections.emptyList(),
-				ImmutableList.of("UnitNameIsUnique|Unit name is not unique: unit",
-						"UnitNameIsUnique|Unit name is not unique: unit"));
+				ImmutableList.of("UnitNameIsUnique|There are two or more units of the same name: unit",
+						"UnitNameIsUnique|There are two or more units of the same name: unit"));
 	}
 	
 	@Test
@@ -173,8 +173,8 @@ public class EsmValidationMeasureTest {
 		esmResourceSupport.addContent(model);
 
 		runEpsilon(Collections.emptyList(),
-				ImmutableList.of("UnitSymbolIsUnique|Unit symbol is not unique: u in unit: unit1",
-						"UnitSymbolIsUnique|Unit symbol is not unique: u in unit: unit2"));
+				ImmutableList.of("UnitSymbolIsUnique|There are two or more units that have the same symbol: u",
+						"UnitSymbolIsUnique|There are two or more units that have the same symbol: u"));
 	}
 	
 	@Test

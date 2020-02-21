@@ -16,7 +16,7 @@ context ESM!Measure {
     // measure name should be unique
     critique MeasureNameIsUnique {
         check: not ESM!Measure.all.excluding(self).exists(m | m.name.toLowerCase() == self.name.toLowerCase())
-        message: "Measure name is not unique: " + self.name
+        message: "There are two or more measures of the same name: " + self.name
     }
     
     // symbol of measures must be unique

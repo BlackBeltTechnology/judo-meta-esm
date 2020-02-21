@@ -9,7 +9,13 @@ import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationModifier;
+import hu.blackbelt.judo.meta.esm.structure.DataFeature;
+import hu.blackbelt.judo.meta.esm.structure.DataMember;
+import hu.blackbelt.judo.meta.esm.structure.DataMemberType;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
+import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
+import hu.blackbelt.judo.meta.esm.structure.RelationMemberType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 
 import org.eclipse.emf.common.notify.Notifier;
@@ -38,6 +44,7 @@ public class EsmUtils {
 
     public static final String NAMESPACE_SEPARATOR = "::";
     public static final String OPERATION_SEPARATOR = ".";
+    public static final String FEATURE_SEPARATOR = ".";
 
     public EsmUtils() {
         // Dummy constructor for eclipse. It has to be defined in plugin.xml to be able to access the class itself,
@@ -83,6 +90,14 @@ public class EsmUtils {
     public static String getTransferOperationFQName(Operation operation) {
         return getNamespaceElementFQName((NamespaceElement) operation.eContainer()) + OPERATION_SEPARATOR + operation.getName();
     }
+    
+    public static String getOneWayRelationFQName(OneWayRelationMember relation) {
+    	return getNamespaceElementFQName((NamespaceElement) relation.eContainer()) + FEATURE_SEPARATOR + relation.getName();
+    }
+    
+    public static String getDataMemberFQName(DataMember attribute) {
+    	return getNamespaceElementFQName((NamespaceElement) attribute.eContainer()) + FEATURE_SEPARATOR + attribute.getName();
+    }
 
     /**
      * Get list of all super types of a given type. The given
@@ -111,6 +126,69 @@ public class EsmUtils {
                 .collect(Collectors.toSet());
         foundSuperTypes.addAll(newSuperTypes);
         newSuperTypes.forEach(s -> addSuperTypes(s, foundSuperTypes));
+    }
+    
+    public static EList<DataMember> getAllDataMembers(final hu.blackbelt.judo.meta.esm.structure.Class type) {
+    	EList<DataMember> dataMembers = new UniqueEList<>();
+    	dataMembers.addAll(type.getAttributes().stream()
+    			.filter(a -> a instanceof DataMember )
+    			.map(a -> (DataMember)a)
+    			.collect(Collectors.toSet()));
+    	dataMembers.addAll(getAllSuperTypes(type).stream()
+                .flatMap(e -> e.getAttributes().stream())
+    			.filter(a -> a instanceof DataMember )
+    			.map(a -> (DataMember)a)
+                .collect(Collectors.toSet()));
+    	return dataMembers;
+    }
+    
+    public static EList<RelationFeature> getAllRelationFeatures(final hu.blackbelt.judo.meta.esm.structure.Class type) {
+    	EList<RelationFeature> relationFeatures = new UniqueEList<>();
+    	relationFeatures.addAll(type.getRelations());
+    	relationFeatures.addAll(getAllSuperTypes(type).stream()
+                .flatMap(e -> e.getRelations().stream())
+                .collect(Collectors.toSet()));
+    	return relationFeatures;
+    }
+    
+    public static EList<OneWayRelationMember> getAllOneWayRelationMembers(final hu.blackbelt.judo.meta.esm.structure.Class type) {
+    	EList<OneWayRelationMember> oneWayRelationMembers = new UniqueEList<>();
+    	oneWayRelationMembers.addAll(type.getRelations().stream()
+    			.filter(r -> r instanceof OneWayRelationMember)
+    			.map(r -> (OneWayRelationMember)r)
+    			.collect(Collectors.toSet()));
+    	
+    	oneWayRelationMembers.addAll(getAllSuperTypes(type).stream()
+                .flatMap(e -> e.getRelations().stream())
+                .filter(r -> r instanceof OneWayRelationMember)
+    			.map(r -> (OneWayRelationMember)r)
+                .collect(Collectors.toSet()));
+    	return oneWayRelationMembers;
+    }
+    
+    public static Set<String> getUnboundRequiredFeaturesOfMappingTarget(final TransferObjectType transferObject) {
+    	if (transferObject instanceof EntityType || !transferObject.isMapped()) return null;
+    	
+    	Set<String> names = getAllRelationFeatures(transferObject.getMapping().getTarget()).stream()
+    			.filter(r -> r.getLower() > 0)
+    			.map(r -> r.getName())
+    			.collect(Collectors.toSet());
+    	
+    	names.addAll(getAllDataMembers(transferObject.getMapping().getTarget()).stream()
+    			.filter(a -> a.isRequired())
+    			.map(a -> a.getName())
+    			.collect(Collectors.toSet()));
+    	
+    	Set<OneWayRelationMember> boundRelations = getAllOneWayRelationMembers(transferObject).stream()
+    			.filter(r -> r.getRelationMemberType() == RelationMemberType.BOUND)
+    			.collect(Collectors.toSet());
+    	Set<DataMember> boundAttributes = getAllDataMembers(transferObject).stream()
+    			.filter(a -> a.getDataMemberType() == DataMemberType.BOUND)
+    			.collect(Collectors.toSet());
+    	
+    	names.removeIf(n -> boundRelations.stream().anyMatch(r -> r.getBinding().getName().equalsIgnoreCase(n)) || 
+    						boundAttributes.stream().anyMatch(a -> a.getBinding().getName().equalsIgnoreCase(n)));
+    	return names;
     }
 
     /**

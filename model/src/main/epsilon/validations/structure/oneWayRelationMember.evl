@@ -31,13 +31,6 @@ context ESM!OneWayRelationMember {
         message: "One way relation member: " + self.name + " (in entity type: " + self.eContainer.name + ") must bind itself, if type is property."
     }
     
-    //cannot have binding if owner is not entity type and type is property
-    critique BindingIsNotSetIfTypeIsPropertyAndOwnerIsTransferObjectType {
-        guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
-        check: not self.binding.isDefined()
-        message: "Binding of one way relation member: " + self.name + " (in: " + self.eContainer.name + ") cannot be set, if type is property and owner is not entity type."
-    }
-    
 //if type is property, createable is false
     critique NotCreateableIfOneWayRelationMemberTypeIsProperty {
         check: not self.isCreateAllowed()
@@ -93,13 +86,6 @@ context ESM!OneWayRelationMember {
         guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
         check: not self.isDeleteAllowed()
         message: "One way relation member: " + self.name + " (in: " + self.eContainer.name + ") cannot be deleteable if owner is transfer object type and type is relation."
-    }
-    
-    //if owner is transfer object type, binding cannot be defined
-    critique BindingIsNotDefinedIfOwnerIsNotEntityTypeAndTypeIsRelation {
-        guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
-        check: not self.binding.isDefined()
-        message: "One way relation member: " + self.name + " (in: " + self.eContainer.name + ") cannot have binding, because its container is a transfer object type."
     }
     
     //owner must be mapped if owner is transfer object type and aggregation is false
@@ -197,5 +183,12 @@ context ESM!OneWayRelationMember {
         guard: self.satisfies("BindingIsSetIfOneWayRelationMemberTypeIsBound") and self.binding.relationMemberType == ESM!RelationMemberType#PROPERTY
         check: not self.isCreateAllowed()
         message: "One way relation member: " + self.name + " cannot be createable, because binding is property."
+    }
+    
+    constraint AggregationOnBothSidesAreNotAllowed {
+    	guard: self.satisfiesAll("BindingIsSetIfOneWayRelationMemberTypeIsBound","ContainerHasMappingIfTypeIsBound","BindingIsValid","BindingTargetIsValid")
+    		and self.binding.isKindOf(ESM!TwoWayRelationMember) and self.aggregation
+    	check: not self.target.relations.exists(r | r.aggregation and r.binding == self.binding.partner)
+    	message: "Circular aggregation found on relation: " + esmUtils.getOneWayRelationFQName(self)
     }
 }

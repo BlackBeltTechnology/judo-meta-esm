@@ -3,6 +3,6 @@ context ESM!EnumerationType {
     critique EnumerationContainsAtLeastTwoMembers {
         guard: self.satisfies("NamedElementHasContainer")
         check: self.members.size() > 1
-        message: "Enum " + self.name + " has only a single member"
+        message: "Enum " + self.name + " shall have more than one members"
     }
 }

@@ -22,13 +22,6 @@ context ESM!DataMember {
         message: "Data member: " + self.name + " (in entity type: " + self.eContainer.name + ") must bind itself, if type is property."
     }
     
-    //binding cannot be set if owner is transfer object type and type is property
-    critique CannotHaveBindingIfTypeIsPropertyAndOwnerIsTransferObjectType {
-        guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
-        check: not self.binding.isDefined()
-        message: "Data member: " + self.name + " (in transfer object type: " + self.eContainer.name + ") cannot have binding, if type is property."
-    }
-    
     //if type is property container must be entity type or must have mapping
     constraint ContainerHasMappingIfTypeIsProperty {
         check: self.eContainer.mapping.isDefined()
@@ -80,6 +73,12 @@ context ESM!DataMember {
         check: self.binding.dataType == self.dataType
         message: "Data type of data member: " + self.name + " (in: " + self.eContainer.name + ") must match the data type of its binding: " + self.binding.name
     }
+    
+    constraint BindingIsRequiredIfBoundAttributeIsRequired {
+        guard: self.satisfiesAll("BindingIsDefinedIfTypeIsBound","BindingIsValid","ContainerHasMappingIfTypeIsBound")
+        check: self.binding.required implies self.required
+        message: "Data member: " + self.name + " (in: " + self.eContainer.name + ") must be required if bound attribute is required"
+    }
 }
 
 context ESM!DataMember {
@@ -103,10 +102,4 @@ context ESM!DataMember {
         message: "Binding of data member: " + self.name + " (in: " + self.eContainer.name + ") must be itself, if type is attribute."
     }
     
-    //binding cannot be set if owner is transfer object type and type is attribute
-    critique CannotHaveBindingIfTypeIsAttributeAndOwnerIsTransferObjectType {
-        guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
-        check: not self.binding.isDefined()
-        message: "Data member: " + self.name + " (in transfer object type: " + self.eContainer.name + ") cannot have binding, if type is attribute."
-    }
 }

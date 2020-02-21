@@ -13,10 +13,18 @@ context ESM!Operation {
         message: "Operation: " + self.name + " (in: " + self.eContainer.name  +  ") cannot be abstract, if it has non abstract bases."
     }
     
-    constraint AbstractOperationCannotHaveImplementation {
+    critique AbstractOperationCannotHaveImplementation {
 		guard: self.satisfies("AbstractOperationIsValid")
 		check: not self.customImplementation and (self.body.isUndefined() or self.body.trim().length() == 0)
-		message: "Abstract operation: " + self.name + " cannot have implementation"
+		message: "Abstract operation: " + self.name + " should not have implementation"
+	}
+	
+	constraint OverridingAbstractOperationWithValidParameters {
+		guard: self.satisfiesAll("AbstractOperationBelongsToAbstractEntityType","AbstractOperationIsValid","AbstractOperationCannotHaveImplementation")
+		check: esmUtils.getAllSuperTypes(self.eContainer)
+                .collect(t | t.operations.select(o | o.modifier <> ESM!OperationModifier#STATIC and o.name.toLowerCase() == self.name.toLowerCase())).flatten()
+                .forAll(o | esmUtils.parametersAreCompatible(o,self))
+		message:  "Overloading abstract operation: " + self.eContainer.name + "." + self.name + " is not allowed."
 	}
 }
 
@@ -43,6 +51,7 @@ context ESM!Operation {
     }
 	
 	constraint OverridingNonStaticOperationWithValidParameters {
+		guard: self.modifier == ESM!OperationModifier#NONE
 		check: esmUtils.getAllSuperTypes(self.eContainer)
                 .collect(t | t.operations.select(o | o.modifier <> ESM!OperationModifier#STATIC and o.name.toLowerCase() == self.name.toLowerCase())).flatten()
                 .forAll(o | esmUtils.parametersAreCompatible(o,self))
@@ -104,7 +113,12 @@ context ESM!Operation {
 	
 	constraint MappedTransferObjectTypeHasStaticOrBoundOperations {
 		check: (self.eContainer.mapping.isDefined() and not self.eContainer.isKindOf(ESM!EntityType))
-			implies (self.modifier == ESM!OperationModifier#STATIC or (self.bound and self.binding.isDefined() and self.binding.trim().length() > 0))
+			implies (self.modifier == ESM!OperationModifier#STATIC or self.bound)
 		message: "Operation: " + self.eContainer.name + "." + self.name + " must be static or bound"
+	}
+	
+	constraint InitializerOperationIsValid {
+		check: self.initializer implies (self.modifier == ESM!OperationModifier#STATIC and self.input.isUndefined())
+		message: "Initializer operation: " + self.eContainer.name + "." + self.name + " must be static without input."
 	}
 }
