@@ -1,26 +1,37 @@
 package hu.blackbelt.judo.meta.esm;
 
-import com.google.common.collect.ImmutableList;
-import hu.blackbelt.epsilon.runtime.execution.api.Log;
-import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
-import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
-import hu.blackbelt.judo.meta.esm.accesspoint.AccessPoint;
-import hu.blackbelt.judo.meta.esm.namespace.Model;
-import hu.blackbelt.judo.meta.esm.namespace.Package;
-import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
-import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
+import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newAccessPointBuilder;
+import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newExposedGraphBuilder;
+import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
+import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newPackageBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newEntityTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newMappingBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newTransferObjectTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
+
+import java.util.Collection;
+import java.util.Collections;
+
 import org.eclipse.emf.common.util.URI;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.Collection;
-import java.util.Collections;
+import com.google.common.collect.ImmutableList;
 
-import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newAccessPointBuilder;
-import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
-import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newPackageBuilder;
+import hu.blackbelt.epsilon.runtime.execution.api.Log;
+import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
+import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
+import hu.blackbelt.judo.meta.esm.accesspoint.AccessPoint;
+import hu.blackbelt.judo.meta.esm.accesspoint.ExposedGraph;
+import hu.blackbelt.judo.meta.esm.namespace.Model;
+import hu.blackbelt.judo.meta.esm.namespace.Package;
+import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
+import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
+import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
+import hu.blackbelt.judo.meta.esm.type.StringType;
 
 public class EsmValidationAccessPointTest {
 
@@ -66,5 +77,29 @@ public class EsmValidationAccessPointTest {
 		runEpsilon(Collections.emptyList(),
 				ImmutableList.of("AccessPointNamesAreUnique|There are two or more accesspoints of the same name: ap",
 						"AccessPointNamesAreUnique|There are two or more accesspoints of the same name: ap"));
+	}
+	
+	@Test
+	void testTargetIsNotAbstractIfCreateable() throws Exception {
+		log.info("Testing constraint: TargetIsNotAbstractIfCreateable");
+
+		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
+		AccessPoint ap = newAccessPointBuilder().withName("ap").build();
+		ExposedGraph eg = newExposedGraphBuilder().withName("eg").withGetterExpression("exp").withCreateable(true).build();
+		
+		EntityType entity = newEntityTypeBuilder().withName("entity").withAbstract_(true).build();
+		entity.setMapping(newMappingBuilder().withTarget(entity).build());
+		
+		TransferObjectType to = newTransferObjectTypeBuilder().withName("to").build();
+		to.setMapping(newMappingBuilder().withTarget(entity).build());
+		
+		ap.getExposedGraphs().add(eg);
+		eg.setTarget(to);
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(str,ap, entity,to)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of("TargetIsNotAbstractIfCreateable|Creatable exposed graph's (eg) target must be mapped to non abstract entity type: entity"),
+				Collections.emptyList());
 	}
 }

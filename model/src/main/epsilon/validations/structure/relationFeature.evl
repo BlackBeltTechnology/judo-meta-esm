@@ -60,5 +60,11 @@ context ESM!RelationFeature {
         check: self.eContainer.mapping.isDefined() and self.target.mapping.isDefined()
         message: "Owner and target of relation feature: " + self.name + " (in: " + self.eContainer.name + ") must be mapped, if deleteable."
     }
+    
+    constraint TargetIsNotAbstractIfCreateable {
+		guard: self.isCreateAllowed() and self.target.isMapped()
+		check: not self.target.mapping.target.abstract
+		message: "Creatable relation's (" + self.name + ") target must be mapped to non abstract entity type: " + self.target.mapping.target.name
+	}
 }
     

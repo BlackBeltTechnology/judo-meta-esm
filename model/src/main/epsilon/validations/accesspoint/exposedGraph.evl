@@ -1,0 +1,8 @@
+context ESM!ExposedGraph {
+
+	constraint TargetIsNotAbstractIfCreateable {
+		guard: self.createable and self.target.isMapped()
+		check: not self.target.mapping.target.abstract
+		message: "Creatable exposed graph's (" + self.name + ") target must be mapped to non abstract entity type: " + self.target.mapping.target.name
+	}
+}
