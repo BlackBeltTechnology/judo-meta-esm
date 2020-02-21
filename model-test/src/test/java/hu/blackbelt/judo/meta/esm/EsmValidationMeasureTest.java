@@ -311,18 +311,4 @@ public class EsmValidationMeasureTest {
 				Collections.emptyList());
 	}
 	
-	@Test
-	public void testYearRateIsValid() throws Exception {
-
-		DurationUnit year = newDurationUnitBuilder().withName("year").withRateDividend(1).withRateDivisor(1).withUnitType(DurationType.YEAR).build();
-		DurationUnit month = newDurationUnitBuilder().withName("month").withRateDividend(1).withRateDivisor(10).withUnitType(DurationType.MONTH).build();
-		Measure measure = newMeasureBuilder().withName("measure").withUnits(ImmutableList.of(year,month)).build();
-		
-		final Model model = newModelBuilder().withName("Model").withElements(ImmutableList.of(measure)).build();
-
-		esmResourceSupport.addContent(model);
-
-		runEpsilon(ImmutableList.of("YearRateIsValid|Rate of year (year) temporal measure unit is invalid"),
-				Collections.emptyList());
-	}
 }

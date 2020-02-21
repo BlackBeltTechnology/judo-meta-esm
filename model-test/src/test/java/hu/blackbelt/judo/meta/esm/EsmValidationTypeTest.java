@@ -272,17 +272,13 @@ public class EsmValidationTypeTest {
 	public void testTimeStampBaseUnitIsValid() throws Exception
 	{
         TimestampType weekTimestamp = newTimestampTypeBuilder().withName("weekTimestamp").withBaseUnit(DurationType.WEEK).build();
-        TimestampType monthTimestamp = newTimestampTypeBuilder().withName("monthTimestamp").withBaseUnit(DurationType.MONTH).build();
-        TimestampType yearTimestamp = newTimestampTypeBuilder().withName("yearTimestamp").withBaseUnit(DurationType.YEAR).build();
                 
-        Model model = newModelBuilder().withName("M").withElements(ImmutableList.of(weekTimestamp,monthTimestamp,yearTimestamp)).build();
+        Model model = newModelBuilder().withName("M").withElements(ImmutableList.of(weekTimestamp)).build();
 
         esmResourceSupport.addContent(model);
         
         runEpsilon(ImmutableList.of(
-        		"TimeStampBaseUnitIsValid|Base unit of timestamp type: weekTimestamp is invalid.",
-        		"TimeStampBaseUnitIsValid|Base unit of timestamp type: monthTimestamp is invalid.",
-        		"TimeStampBaseUnitIsValid|Base unit of timestamp type: yearTimestamp is invalid."),
+        		"TimeStampBaseUnitIsValid|Base unit of timestamp type: weekTimestamp is invalid."),
         		Collections.emptyList());
 	}
     

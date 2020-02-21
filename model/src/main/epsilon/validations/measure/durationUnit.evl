@@ -111,14 +111,4 @@ context ESM!DurationUnit {
         }
         message: "Rate of week (" + self.name + ") temporal measure unit is invalid"
     }
-    
-    // rate of year unit to smaller temporal unit(s) must be valid
-    constraint YearRateIsValid {
-        guard: self.unitType = ESM!DurationType#year
-        check {
-            var rateToMonth = esmUtils.getRate(self, ESM!DurationType#month);
-            return not rateToMonth.isPresent() or rateToMonth.get().dividend == rateToMonth.get().divisor * 12.0;
-        }
-        message: "Rate of year (" + self.name + ") temporal measure unit is invalid"
-    }
 }
