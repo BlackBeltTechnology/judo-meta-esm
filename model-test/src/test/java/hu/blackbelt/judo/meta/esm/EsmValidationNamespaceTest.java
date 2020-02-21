@@ -190,6 +190,6 @@ public class EsmValidationNamespaceTest {
                         "NamedElementIsUniqueInItsContainer|Named element ps is not unique in its container",
                         "NamedElementIsUniqueInItsContainer|Named element PS is not unique in its container",
                         "NamedElementIsUniqueInItsContainer|Named element x1 is not unique in its container"),
-                ImmutableList.of("EntityTypeNamesAreUnique|Entity type name is not unique: E1"));
+                ImmutableList.of("EntityTypeNamesAreUnique|There are two or more entity types of the same name: E1"));
     }
 }
