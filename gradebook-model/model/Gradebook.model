@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type" xmi:id="_iuBi4EgxEeq3WZhgHuYL0g" name="gradebook">
+  <elements xsi:type="namespace:Package" xmi:id="_iuBi4UgxEeq3WZhgHuYL0g" name="types">
+    <elements xsi:type="type:StringType" xmi:id="_iuBi4kgxEeq3WZhgHuYL0g" name="String" maxLength="255"/>
+    <elements xsi:type="type:NumericType" xmi:id="_iuBi40gxEeq3WZhgHuYL0g" name="Long" precision="18"/>
+    <elements xsi:type="type:NumericType" xmi:id="_iuBi5EgxEeq3WZhgHuYL0g" name="Integer" precision="9"/>
+    <elements xsi:type="type:NumericType" xmi:id="_iuBi5UgxEeq3WZhgHuYL0g" name="Double" precision="15" scale="4"/>
+    <elements xsi:type="type:NumericType" xmi:id="_iuBi5kgxEeq3WZhgHuYL0g" name="Float" precision="7" scale="4"/>
+    <elements xsi:type="type:BooleanType" xmi:id="_iuBi50gxEeq3WZhgHuYL0g" name="Boolean"/>
+    <elements xsi:type="type:DateType" xmi:id="_iuBi6EgxEeq3WZhgHuYL0g" name="Date"/>
+    <elements xsi:type="type:TimestampType" xmi:id="_iuBi6UgxEeq3WZhgHuYL0g" name="Timestamp"/>
+    <elements xsi:type="type:StringType" xmi:id="_iuBi6kgxEeq3WZhgHuYL0g" name="Phone" maxLength="20"/>
+    <elements xsi:type="type:StringType" xmi:id="_iuBi60gxEeq3WZhgHuYL0g" name="Text" maxLength="250"/>
+    <elements xsi:type="type:StringType" xmi:id="_iuBi7EgxEeq3WZhgHuYL0g" name="URL" maxLength="1024"/>
+    <elements xsi:type="type:StringType" xmi:id="_iuBi7UgxEeq3WZhgHuYL0g" name="Email" maxLength="255" regExp="^[_A-Za-z0-9-\\+]+(\\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(\\.[A-Za-z]{2,})$"/>
+    <elements xsi:type="type:EnumerationType" name="ApplicationStatus">
+      <members name="NEW"/>
+      <members name="ACCEPTED" ordinal="1"/>
+      <members name="REJECTED" ordinal="2"/>
+    </elements>
+  </elements>
+  <elements xsi:type="namespace:Package" xmi:id="_iuBi7kgxEeq3WZhgHuYL0g" name="measures">
+    <elements xsi:type="measure:Measure" xmi:id="_iuBi70gxEeq3WZhgHuYL0g" name="Mass">
+      <units xmi:id="_iuBi8EgxEeq3WZhgHuYL0g" name="milligram" rateDividend="1.0E-6" symbol="mg"/>
+      <units xmi:id="_iuBi8UgxEeq3WZhgHuYL0g" name="gram" rateDividend="0.001" symbol="g"/>
+      <units xmi:id="_iuBi8kgxEeq3WZhgHuYL0g" name="dekagram" rateDividend="0.01" symbol="dkg"/>
+      <units xmi:id="_iuBi80gxEeq3WZhgHuYL0g" name="kilogram" symbol="kg"/>
+      <units xmi:id="_iuBi9EgxEeq3WZhgHuYL0g" name="quintal" rateDividend="100.0" symbol="q"/>
+      <units xmi:id="_iuBi9UgxEeq3WZhgHuYL0g" name="tonne" rateDividend="1000.0" symbol="t"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBi9kgxEeq3WZhgHuYL0g" name="Time">
+      <units xsi:type="measure:DurationUnit" xmi:id="_iuBi90gxEeq3WZhgHuYL0g" name="millisecond" rateDividend="0.001" symbol="ms" unitType="millisecond"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_iuBi-EgxEeq3WZhgHuYL0g" name="second" symbol="s" unitType="second"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_iuBi-UgxEeq3WZhgHuYL0g" name="minute" rateDividend="60.0" symbol="min" unitType="minute"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_iuBi-kgxEeq3WZhgHuYL0g" name="hour" rateDividend="3600.0" symbol="h" unitType="hour"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_iuBi-0gxEeq3WZhgHuYL0g" name="day" rateDividend="86400.0" symbol="" unitType="day"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_iuBi_EgxEeq3WZhgHuYL0g" name="week" rateDividend="604800.0" symbol="" unitType="week"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjAEgxEeq3WZhgHuYL0g" name="Length">
+      <units xmi:id="_iuBjAUgxEeq3WZhgHuYL0g" name="nanometre" rateDividend="1.0E-9" symbol="nm"/>
+      <units xmi:id="_iuBjAkgxEeq3WZhgHuYL0g" name="micrometre" rateDividend="1.0E-6" symbol="μm"/>
+      <units xmi:id="_iuBjA0gxEeq3WZhgHuYL0g" name="millimetre" rateDividend="0.001" symbol="mm"/>
+      <units xmi:id="_iuBjBEgxEeq3WZhgHuYL0g" name="centimetre" rateDividend="0.01" symbol="cm"/>
+      <units xmi:id="_iuBjBUgxEeq3WZhgHuYL0g" name="decimetre" rateDividend="0.1" symbol="dm"/>
+      <units xmi:id="_iuBjBkgxEeq3WZhgHuYL0g" name="metre" symbol="m"/>
+      <units xmi:id="_iuBjB0gxEeq3WZhgHuYL0g" name="kilometre" rateDividend="1000.0" symbol="km"/>
+      <units xmi:id="_iuBjCEgxEeq3WZhgHuYL0g" name="inch" rateDividend="0.0254" symbol="&quot;"/>
+      <units xmi:id="_iuBjCUgxEeq3WZhgHuYL0g" name="foot" rateDividend="0.3048" symbol="ft"/>
+      <units xmi:id="_iuBjCkgxEeq3WZhgHuYL0g" name="mile" rateDividend="1609.344" symbol="mi"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjC0gxEeq3WZhgHuYL0g" name="Temperature">
+      <units xmi:id="_iuBjDEgxEeq3WZhgHuYL0g" name="celsius" symbol="°C"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjDUgxEeq3WZhgHuYL0g" name="Area">
+      <units xmi:id="_iuBjDkgxEeq3WZhgHuYL0g" name="squareMillimetre" rateDividend="1.0E-6" symbol="mm²"/>
+      <units xmi:id="_iuBjD0gxEeq3WZhgHuYL0g" name="squareCentimetre" rateDividend="1.0E-4" symbol="cm²"/>
+      <units xmi:id="_iuBjEEgxEeq3WZhgHuYL0g" name="squareDecimetre" rateDividend="0.01" symbol="dm²"/>
+      <units xmi:id="_iuBjEUgxEeq3WZhgHuYL0g" name="squareMetre" symbol="m²"/>
+      <units xmi:id="_iuBjEkgxEeq3WZhgHuYL0g" name="hectare" rateDividend="10000.0" symbol="ha"/>
+      <units xmi:id="_iuBjE0gxEeq3WZhgHuYL0g" name="squareKilometre" rateDividend="1000000.0" symbol="km²"/>
+      <terms xmi:id="_iuBjFEgxEeq3WZhgHuYL0g" exponent="2" unit="_iuBjBkgxEeq3WZhgHuYL0g"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjFUgxEeq3WZhgHuYL0g" name="Volume">
+      <units xmi:id="_iuBjFkgxEeq3WZhgHuYL0g" name="cubicMillimetre" rateDividend="1.0E-9" symbol="mm³"/>
+      <units xmi:id="_iuBjF0gxEeq3WZhgHuYL0g" name="cubicCentimetre" rateDividend="1.0E-6" symbol="cm³"/>
+      <units xmi:id="_iuBjGEgxEeq3WZhgHuYL0g" name="cubicDecimetre" rateDividend="0.001" symbol="dm³"/>
+      <units xmi:id="_iuBjGUgxEeq3WZhgHuYL0g" name="cubicMetre" symbol="m³"/>
+      <units xmi:id="_iuBjGkgxEeq3WZhgHuYL0g" name="millilitre" rateDividend="1.0E-6" symbol="ml"/>
+      <units xmi:id="_iuBjG0gxEeq3WZhgHuYL0g" name="centilitre" rateDividend="1.0E-5" symbol="cl"/>
+      <units xmi:id="_iuBjHEgxEeq3WZhgHuYL0g" name="decilitre" rateDividend="1.0E-4" symbol="dl"/>
+      <units xmi:id="_iuBjHUgxEeq3WZhgHuYL0g" name="litre" rateDividend="0.001" symbol="l"/>
+      <units xmi:id="_iuBjHkgxEeq3WZhgHuYL0g" name="hectolitre" rateDividend="0.1" symbol="hl"/>
+      <terms xmi:id="_iuBjH0gxEeq3WZhgHuYL0g" exponent="3" unit="_iuBjBkgxEeq3WZhgHuYL0g"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjIEgxEeq3WZhgHuYL0g" name="Velocity">
+      <units xmi:id="_iuBjIUgxEeq3WZhgHuYL0g" name="kilometrePerHour" rateDivisor="3.6" symbol="km/h"/>
+      <units xmi:id="_iuBjIkgxEeq3WZhgHuYL0g" name="metrePerSecond" symbol="m/s"/>
+      <terms xmi:id="_iuBjI0gxEeq3WZhgHuYL0g" unit="_iuBjBkgxEeq3WZhgHuYL0g"/>
+      <terms xmi:id="_iuBjJEgxEeq3WZhgHuYL0g" exponent="-1" unit="_iuBi-EgxEeq3WZhgHuYL0g"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjJUgxEeq3WZhgHuYL0g" name="Acceleration">
+      <units xmi:id="_iuBjJkgxEeq3WZhgHuYL0g" name="metrePerSecondSquared" symbol="m/s²"/>
+      <terms xmi:id="_iuBjJ0gxEeq3WZhgHuYL0g" unit="_iuBjIkgxEeq3WZhgHuYL0g"/>
+      <terms xmi:id="_iuBjKEgxEeq3WZhgHuYL0g" exponent="-1" unit="_iuBi-EgxEeq3WZhgHuYL0g"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjKUgxEeq3WZhgHuYL0g" name="Momentum">
+      <units xmi:id="_iuBjKkgxEeq3WZhgHuYL0g" name="kilogramMetrePerSecond" symbol="kg*m/s"/>
+      <terms xmi:id="_iuBjK0gxEeq3WZhgHuYL0g" unit="_iuBi80gxEeq3WZhgHuYL0g"/>
+      <terms xmi:id="_iuBjLEgxEeq3WZhgHuYL0g" unit="_iuBjIkgxEeq3WZhgHuYL0g"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjLUgxEeq3WZhgHuYL0g" name="Force">
+      <units xmi:id="_iuBjLkgxEeq3WZhgHuYL0g" name="newton" symbol="N"/>
+      <terms xmi:id="_iuBjL0gxEeq3WZhgHuYL0g" unit="_iuBi80gxEeq3WZhgHuYL0g"/>
+      <terms xmi:id="_iuBjMEgxEeq3WZhgHuYL0g" unit="_iuBjJkgxEeq3WZhgHuYL0g"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjMUgxEeq3WZhgHuYL0g" name="Work">
+      <units xmi:id="_iuBjMkgxEeq3WZhgHuYL0g" name="joule" symbol="J"/>
+      <units xmi:id="_iuBjM0gxEeq3WZhgHuYL0g" name="kilojoule" rateDividend="1000.0" symbol="kJ"/>
+      <units xmi:id="_iuBjNEgxEeq3WZhgHuYL0g" name="megajoule" rateDividend="1000000.0" symbol="MJ"/>
+      <units xmi:id="_iuBjNUgxEeq3WZhgHuYL0g" name="watthour" rateDividend="3600.0"/>
+      <units xmi:id="_iuBjNkgxEeq3WZhgHuYL0g" name="kilowatthour" rateDividend="3600000.0" symbol="kWh"/>
+      <terms xmi:id="_iuBjN0gxEeq3WZhgHuYL0g" unit="_iuBjLkgxEeq3WZhgHuYL0g"/>
+      <terms xmi:id="_iuBjOEgxEeq3WZhgHuYL0g" unit="_iuBjBkgxEeq3WZhgHuYL0g"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjOUgxEeq3WZhgHuYL0g" name="Power">
+      <units xmi:id="_iuBjOkgxEeq3WZhgHuYL0g" name="watt" symbol="W"/>
+      <units xmi:id="_iuBjO0gxEeq3WZhgHuYL0g" name="kilowatt" rateDividend="1000.0" symbol="kW"/>
+      <units xmi:id="_iuBjPEgxEeq3WZhgHuYL0g" name="megawatt" rateDividend="1000000.0" symbol="MW"/>
+      <terms xmi:id="_iuBjPUgxEeq3WZhgHuYL0g" unit="_iuBjMkgxEeq3WZhgHuYL0g"/>
+      <terms xmi:id="_iuBjPkgxEeq3WZhgHuYL0g" exponent="-1" unit="_iuBi-EgxEeq3WZhgHuYL0g"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjP0gxEeq3WZhgHuYL0g" name="Frequency">
+      <units xmi:id="_iuBjQEgxEeq3WZhgHuYL0g" name="hertz" symbol="Hz"/>
+      <units xmi:id="_iuBjQUgxEeq3WZhgHuYL0g" name="kilohertz" rateDividend="1000.0" symbol="kHz"/>
+      <units xmi:id="_iuBjQkgxEeq3WZhgHuYL0g" name="megahertz" rateDividend="1000000.0" symbol="Mhz"/>
+      <units xmi:id="_iuBjQ0gxEeq3WZhgHuYL0g" name="gigahertz" rateDividend="1.0E9" symbol="Ghz"/>
+      <terms xmi:id="_iuBjREgxEeq3WZhgHuYL0g" exponent="-1" unit="_iuBi-EgxEeq3WZhgHuYL0g"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjRUgxEeq3WZhgHuYL0g" name="Pressure">
+      <units xmi:id="_iuBjRkgxEeq3WZhgHuYL0g" name="pascal" symbol="Pa"/>
+      <units xmi:id="_iuBjR0gxEeq3WZhgHuYL0g" name="hectopascal" rateDividend="100.0" symbol="hPa"/>
+      <terms xmi:id="_iuBjSEgxEeq3WZhgHuYL0g" unit="_iuBjLkgxEeq3WZhgHuYL0g"/>
+      <terms xmi:id="_iuBjSUgxEeq3WZhgHuYL0g" exponent="-1" unit="_iuBjEUgxEeq3WZhgHuYL0g"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjSkgxEeq3WZhgHuYL0g" name="Density">
+      <units xmi:id="_iuBjS0gxEeq3WZhgHuYL0g" name="kilogramPerCubicMetre" symbol="kg/m³"/>
+      <units xmi:id="_iuBjTEgxEeq3WZhgHuYL0g" name="gramPerCubicCentimetre" rateDividend="1000.0" symbol="g/cm³"/>
+      <terms xmi:id="_iuBjTUgxEeq3WZhgHuYL0g" unit="_iuBi80gxEeq3WZhgHuYL0g"/>
+      <terms xmi:id="_iuBjTkgxEeq3WZhgHuYL0g" exponent="-1" unit="_iuBjGUgxEeq3WZhgHuYL0g"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjT0gxEeq3WZhgHuYL0g" name="ElectricCurrent">
+      <units xmi:id="_iuBjUEgxEeq3WZhgHuYL0g" name="milliampere" rateDividend="0.001" symbol="mA"/>
+      <units xmi:id="_iuBjUUgxEeq3WZhgHuYL0g" name="ampere" symbol="A"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjUkgxEeq3WZhgHuYL0g" name="ThermodynamicTemperature">
+      <units xmi:id="_iuBjU0gxEeq3WZhgHuYL0g" name="kelvin" symbol="K"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjVEgxEeq3WZhgHuYL0g" name="AmountOfSubstance">
+      <units xmi:id="_iuBjVUgxEeq3WZhgHuYL0g" name="mol" symbol="mol"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjVkgxEeq3WZhgHuYL0g" name="LuminousIntensity">
+      <units xmi:id="_iuBjV0gxEeq3WZhgHuYL0g" name="candela" symbol="cd"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjWEgxEeq3WZhgHuYL0g" name="ElectricCharge">
+      <units xmi:id="_iuBjWUgxEeq3WZhgHuYL0g" name="coulomb" symbol="C"/>
+      <terms xmi:id="_iuBjWkgxEeq3WZhgHuYL0g" unit="_iuBjUUgxEeq3WZhgHuYL0g"/>
+      <terms xmi:id="_iuBjW0gxEeq3WZhgHuYL0g" unit="_iuBi-EgxEeq3WZhgHuYL0g"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjXEgxEeq3WZhgHuYL0g" name="ElectricPotential">
+      <units xmi:id="_iuBjXUgxEeq3WZhgHuYL0g" name="volt" symbol="V"/>
+      <units xmi:id="_iuBjXkgxEeq3WZhgHuYL0g" name="kilovolt" rateDividend="1000.0" symbol="kV"/>
+      <terms xmi:id="_iuBjX0gxEeq3WZhgHuYL0g" unit="_iuBjMkgxEeq3WZhgHuYL0g"/>
+      <terms xmi:id="_iuBjYEgxEeq3WZhgHuYL0g" exponent="-1" unit="_iuBjWUgxEeq3WZhgHuYL0g"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjYUgxEeq3WZhgHuYL0g" name="Capacitance">
+      <units xmi:id="_iuBjYkgxEeq3WZhgHuYL0g" name="pikofarad" rateDividend="1.0E-12" symbol="pF"/>
+      <units xmi:id="_iuBjY0gxEeq3WZhgHuYL0g" name="nanofarad" rateDividend="1.0E-9" symbol="nF"/>
+      <units xmi:id="_iuBjZEgxEeq3WZhgHuYL0g" name="microfarad" rateDividend="1.0E-6" symbol="μF"/>
+      <units xmi:id="_iuBjZUgxEeq3WZhgHuYL0g" name="farad" symbol="F"/>
+      <terms xmi:id="_iuBjZkgxEeq3WZhgHuYL0g" unit="_iuBjWUgxEeq3WZhgHuYL0g"/>
+      <terms xmi:id="_iuBjZ0gxEeq3WZhgHuYL0g" exponent="-1" unit="_iuBjXUgxEeq3WZhgHuYL0g"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjaEgxEeq3WZhgHuYL0g" name="ElectricalResistance">
+      <units xmi:id="_iuBjaUgxEeq3WZhgHuYL0g" name="microohm" rateDividend="1.0E-6" symbol="μΩ"/>
+      <units xmi:id="_iuBjakgxEeq3WZhgHuYL0g" name="milliohm" rateDividend="0.001" symbol="mΩ"/>
+      <units xmi:id="_iuBja0gxEeq3WZhgHuYL0g" name="ohm" symbol="Ω"/>
+      <terms xmi:id="_iuBjbEgxEeq3WZhgHuYL0g" unit="_iuBjXUgxEeq3WZhgHuYL0g"/>
+      <terms xmi:id="_iuBjbUgxEeq3WZhgHuYL0g" exponent="-1" unit="_iuBjUUgxEeq3WZhgHuYL0g"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjbkgxEeq3WZhgHuYL0g" name="ElectricalConductance">
+      <units xmi:id="_iuBjb0gxEeq3WZhgHuYL0g" name="siemens" symbol="S"/>
+      <terms xmi:id="_iuBjcEgxEeq3WZhgHuYL0g" exponent="-1" unit="_iuBja0gxEeq3WZhgHuYL0g"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjcUgxEeq3WZhgHuYL0g" name="MagneticFlux">
+      <units xmi:id="_iuBjckgxEeq3WZhgHuYL0g" name="weber" symbol="Wb"/>
+      <terms xmi:id="_iuBjc0gxEeq3WZhgHuYL0g" unit="_iuBjXUgxEeq3WZhgHuYL0g"/>
+      <terms xmi:id="_iuBjdEgxEeq3WZhgHuYL0g" unit="_iuBi-EgxEeq3WZhgHuYL0g"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjdUgxEeq3WZhgHuYL0g" name="MagneticFluxDensity">
+      <units xmi:id="_iuBjdkgxEeq3WZhgHuYL0g" name="tesla" symbol="T"/>
+      <terms xmi:id="_iuBjd0gxEeq3WZhgHuYL0g" unit="_iuBjckgxEeq3WZhgHuYL0g"/>
+      <terms xmi:id="_iuBjeEgxEeq3WZhgHuYL0g" exponent="-1" unit="_iuBjEUgxEeq3WZhgHuYL0g"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjeUgxEeq3WZhgHuYL0g" name="Inductance">
+      <units xmi:id="_iuBjekgxEeq3WZhgHuYL0g" name="henry" symbol="H"/>
+      <terms xmi:id="_iuBje0gxEeq3WZhgHuYL0g" unit="_iuBjckgxEeq3WZhgHuYL0g"/>
+      <terms xmi:id="_iuBjfEgxEeq3WZhgHuYL0g" exponent="-1" unit="_iuBjUUgxEeq3WZhgHuYL0g"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_iuBjfUgxEeq3WZhgHuYL0g" name="Illuminance">
+      <units xmi:id="_iuBjfkgxEeq3WZhgHuYL0g" name="lux" symbol="lx"/>
+      <terms xmi:id="_iuBjf0gxEeq3WZhgHuYL0g" unit="_iuBjV0gxEeq3WZhgHuYL0g"/>
+      <terms xmi:id="_iuBjgEgxEeq3WZhgHuYL0g" exponent="-1" unit="_iuBjEUgxEeq3WZhgHuYL0g"/>
+    </elements>
+  </elements>
+  <elements xsi:type="structure:EntityType" name="Student">
+    <relations xsi:type="structure:TwoWayRelationMember" upper="-1" name="attendances" target="//@elements.7" defaultExpression="" rangeExpression="gradebook::Attendance" partner="//@elements.7/@relations.2" primary="true"/>
+    <generalizations target="//@elements.4"/>
+    <mapping target="//@elements.2"/>
+  </elements>
+  <elements xsi:type="structure:EntityType" name="Teacher">
+    <relations xsi:type="structure:TwoWayRelationMember" upper="-1" name="courses" target="//@elements.6" defaultExpression="" rangeExpression="gradebook::Course" partner="//@elements.6/@relations.1" primary="true"/>
+    <generalizations target="//@elements.4"/>
+    <mapping target="//@elements.3"/>
+  </elements>
+  <elements xsi:type="structure:EntityType" name="Person" abstract="true">
+    <attributes xsi:type="structure:DataMember" name="firstName" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="" binding="//@elements.4/@attributes.0" getterExpression=""/>
+    <attributes xsi:type="structure:DataMember" name="lastName" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="" binding="//@elements.4/@attributes.1" getterExpression=""/>
+    <attributes xsi:type="structure:DataMember" name="fullName" dataType="_iuBi4kgxEeq3WZhgHuYL0g" defaultExpression="" binding="//@elements.4/@attributes.2" dataMemberType="PROPERTY" getterExpression="self.lastName + &quot;, &quot; + self.firstName"/>
+    <mapping target="//@elements.4"/>
+  </elements>
+  <elements xsi:type="structure:EntityType" name="Grade">
+    <attributes xsi:type="structure:DataMember" name="points" dataType="_iuBi5EgxEeq3WZhgHuYL0g" required="true" defaultExpression="" binding="//@elements.5/@attributes.0" getterExpression="self.grade.points"/>
+    <attributes xsi:type="structure:DataMember" name="letter" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="self.grade.letter&#xA;" binding="//@elements.5/@attributes.2" getterExpression="self.grade.letter"/>
+    <attributes xsi:type="structure:DataMember" name="note" dataType="_iuBi60gxEeq3WZhgHuYL0g" binding="//@elements.5/@attributes.1"/>
+    <mapping target="//@elements.5"/>
+  </elements>
+  <elements xsi:type="structure:EntityType" name="Course">
+    <relations xsi:type="structure:TwoWayRelationMember" upper="-1" name="attendances" target="//@elements.7" defaultExpression="" rangeExpression="gradebook::Attendance" partner="//@elements.7/@relations.0" primary="true"/>
+    <relations xsi:type="structure:TwoWayRelationMember" name="teacher" target="//@elements.3" defaultExpression="" rangeExpression="gradebook::Teacher" partner="//@elements.3/@relations.0"/>
+    <attributes xsi:type="structure:DataMember" name="name" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="" binding="//@elements.6/@attributes.0" getterExpression=""/>
+    <mapping target="//@elements.6"/>
+  </elements>
+  <elements xsi:type="structure:EntityType" name="Attendance">
+    <relations xsi:type="structure:TwoWayRelationMember" lower="1" name="course" target="//@elements.6" defaultExpression="" rangeExpression="gradebook::Course" partner="//@elements.6/@relations.0"/>
+    <relations xsi:type="structure:OneWayRelationMember" upper="-1" name="grades" target="//@elements.5" defaultExpression="" rangeExpression="" binding="//@elements.7/@relations.1" getterExpression=""/>
+    <relations xsi:type="structure:TwoWayRelationMember" lower="1" name="student" target="//@elements.2" defaultExpression="" rangeExpression="gradebook::Student" partner="//@elements.2/@relations.0"/>
+    <attributes xsi:type="structure:DataMember" name="courseName" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="" binding="//@elements.7/@attributes.0" dataMemberType="PROPERTY" getterExpression="self.course.name"/>
+    <attributes xsi:type="structure:DataMember" name="studentName" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="" binding="//@elements.7/@attributes.3" dataMemberType="PROPERTY" getterExpression="self.student.fullName"/>
+    <attributes xsi:type="structure:DataMember" name="gradePointsAverage" dataType="_iuBi5kgxEeq3WZhgHuYL0g" defaultExpression="" binding="//@elements.7/@attributes.1" dataMemberType="PROPERTY" getterExpression="self.grades!avg(eval | eval.points)"/>
+    <attributes xsi:type="structure:DataMember" name="gradeLetterAverage" dataType="_iuBi4kgxEeq3WZhgHuYL0g" defaultExpression="" binding="//@elements.7/@attributes.2" getterExpression="gradebook::Grade[]"/>
+    <mapping target="//@elements.7"/>
+    <operations name="evaluate" customImplementation="false" body="var gradebook::Grade grade := new gradebook::Grade(letter := input.letter, note := input.note, points := 0)&#xA;&#xA;this.grades += grade&#xA;&#xA;if (grade.letter = &quot;A&quot;) grade.points := 6&#xA;if (grade.letter = &quot;B&quot;) grade.points := 5&#xA;if (grade.letter = &quot;C&quot;) grade.points := 4&#xA;if (grade.letter = &quot;D&quot;) grade.points := 3&#xA;if (grade.letter = &quot;E&quot;) grade.points := 2&#xA;if (grade.letter = &quot;F&quot;) grade.points := 1&#xA;&#xA;if (this.gradePointsAverage >= 5.5) this.gradeLetterAverage := &quot;A&quot;&#xA;if (this.gradePointsAverage >= 4.5 and this.gradePointsAverage &lt; 5.5) this.gradeLetterAverage := &quot;B&quot;&#xA;if (this.gradePointsAverage >= 3.5 and this.gradePointsAverage &lt; 4.5) this.gradeLetterAverage := &quot;C&quot;&#xA;if (this.gradePointsAverage >= 2.5 and this.gradePointsAverage &lt; 3.5) this.gradeLetterAverage := &quot;D&quot;&#xA;if (this.gradePointsAverage >= 1.5 and this.gradePointsAverage &lt; 2.5) this.gradeLetterAverage := &quot;E&quot;&#xA;if (this.gradePointsAverage &lt; 1.5) this.gradeLetterAverage := &quot;F&quot;&#xA;" binding="">
+      <input lower="1" name="input" target="//@elements.10/@elements.3"/>
+    </operations>
+  </elements>
+  <elements xsi:type="structure:EntityType" name="Gradebook" abstract="true">
+    <mapping target="//@elements.8"/>
+    <operations name="initGradebook" customImplementation="false" body="var gradebook::Student student_1 := new gradebook::Student(firstName := &quot;Harry&quot;, lastName := &quot;Potter&quot;)&#xA;var gradebook::Student student_2 := new gradebook::Student(firstName := &quot;Ron&quot;, lastName := &quot;Weasley&quot;)&#xA;var gradebook::Student student_3 := new gradebook::Student(firstName := &quot;Hermione&quot;, lastName := &quot;Granger&quot;)&#xA;&#xA;var gradebook::Teacher teacher_1 := new gradebook::Teacher(firstName := &quot;Rolanda&quot;, lastName := &quot;Hooch&quot;) // Flying&#xA;var gradebook::Teacher teacher_2 := new gradebook::Teacher(firstName := &quot;Filius&quot;, lastName := &quot;Flitwick&quot;) // Charms&#xA;var gradebook::Teacher teacher_3 := new gradebook::Teacher(firstName := &quot;Cuthbert&quot;, lastName := &quot;Binns&quot;) // History of Magic&#xA;&#xA;var gradebook::Course course_1 := new gradebook::Course(name := &quot;Flying&quot;, teacher := teacher_1)&#xA;var gradebook::Course course_2 := new gradebook::Course(name := &quot;Charms&quot;, teacher := teacher_2)&#xA;var gradebook::Course course_3 := new gradebook::Course(name := &quot;History of Magic&quot;, teacher := teacher_3)&#xA;&#xA;var gradebook::Course[] courses := new gradebook::Course[] {course_1, course_2, course_3}&#xA;var gradebook::Student[] students := gradebook::Student&#xA;&#xA;for (course in courses) {&#xA;&#x9;for (student in students) {&#xA;&#x9;&#x9;var gradebook::Attendance attendance := new gradebook::Attendance(course := course, student := student)&#xA;&#x9;}&#xA;}&#xA;" modifier="STATIC" binding="" initializer="true"/>
+  </elements>
+  <elements xsi:type="namespace:Package" name="Students">
+    <elements xsi:type="accesspoint:AccessPoint" name="ForStudents">
+      <exposedGraphs name="students" upper="-1" target="//@elements.9/@elements.1" getterExpression="gradebook::Student" deleteable="false" createable="false" updateable="false"/>
+    </elements>
+    <elements xsi:type="structure:TransferObjectType" name="Student">
+      <relations xsi:type="structure:OneWayRelationMember" upper="-1" name="courses" target="//@elements.9/@elements.2" defaultExpression="" rangeExpression="" aggregation="true" binding="//@elements.2/@relations.0" relationMemberType="BOUND" getterExpression=""/>
+      <attributes xsi:type="structure:DataMember" name="name" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="" binding="//@elements.4/@attributes.2" dataMemberType="BOUND" getterExpression=""/>
+      <mapping target="//@elements.2"/>
+    </elements>
+    <elements xsi:type="structure:TransferObjectType" name="Course">
+      <relations xsi:type="structure:OneWayRelationMember" upper="-1" name="grades" target="//@elements.9/@elements.3" defaultExpression="" rangeExpression="" aggregation="true" binding="//@elements.7/@relations.1" relationMemberType="BOUND" getterExpression=""/>
+      <attributes xsi:type="structure:DataMember" name="course" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="" binding="//@elements.7/@attributes.0" dataMemberType="BOUND" getterExpression=""/>
+      <attributes xsi:type="structure:DataMember" name="teacher" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="" dataMemberType="PROPERTY" getterExpression="self.course.teacher.fullName"/>
+      <attributes xsi:type="structure:DataMember" name="GPA" dataType="_iuBi5kgxEeq3WZhgHuYL0g" defaultExpression="" binding="//@elements.7/@attributes.2" dataMemberType="BOUND" getterExpression=""/>
+      <mapping target="//@elements.7"/>
+    </elements>
+    <elements xsi:type="structure:TransferObjectType" name="Grade">
+      <attributes xsi:type="structure:DataMember" name="letter" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="" binding="//@elements.5/@attributes.1" dataMemberType="BOUND" getterExpression=""/>
+      <mapping target="//@elements.5"/>
+    </elements>
+  </elements>
+  <elements xsi:type="namespace:Package" name="Courses">
+    <elements xsi:type="accesspoint:AccessPoint" name="ForTeachers">
+      <exposedGraphs name="courses" upper="-1" target="//@elements.10/@elements.1" getterExpression="gradebook::Course" deleteable="false" createable="false" updateable="false"/>
+    </elements>
+    <elements xsi:type="structure:TransferObjectType" name="Course">
+      <relations xsi:type="structure:OneWayRelationMember" upper="-1" name="attendees" target="//@elements.10/@elements.2" defaultExpression="" rangeExpression="" aggregation="true" binding="//@elements.6/@relations.0" relationMemberType="BOUND" getterExpression=""/>
+      <attributes xsi:type="structure:DataMember" name="name" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="" binding="//@elements.6/@attributes.0" dataMemberType="BOUND" getterExpression=""/>
+      <mapping target="//@elements.6"/>
+    </elements>
+    <elements xsi:type="structure:TransferObjectType" name="Attendee">
+      <relations xsi:type="structure:OneWayRelationMember" upper="-1" name="grades" target="//@elements.5" defaultExpression="" rangeExpression="" aggregation="true" binding="//@elements.7/@relations.1" relationMemberType="BOUND" getterExpression=""/>
+      <attributes xsi:type="structure:DataMember" name="studentName" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="" binding="//@elements.7/@attributes.3" dataMemberType="BOUND" getterExpression=""/>
+      <mapping target="//@elements.7"/>
+      <operations name="evaluate" body="" binding="evaluate" bound="true">
+        <input lower="1" name="input" target="//@elements.10/@elements.3"/>
+      </operations>
+    </elements>
+    <elements xsi:type="structure:TransferObjectType" name="Grade">
+      <attributes xsi:type="structure:DataMember" name="letter" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="" getterExpression=""/>
+      <attributes xsi:type="structure:DataMember" name="note" dataType="_iuBi60gxEeq3WZhgHuYL0g" defaultExpression="" getterExpression=""/>
+    </elements>
+  </elements>
+</namespace:Model>
