@@ -104,13 +104,6 @@ context ESM!OneWayRelationMember {
         message: "One way relation member: " + self.name + " (in: " + self.eContainer.name + ") cannot be containment, if reverse cascade delete is true."
     }
     
-    //if owner is entity type aggregation must be true if containment is true
-    critique AggregationIsTrueIfContainmentIsTrue {
-        guard: self.containment //and self.eContainer.isKindOf(ESM!EntityType)
-        check: self.aggregation
-        message: "One way relation member: " + self.name + " (in: " + self.eContainer.name + ") must be aggregation, if containment is true."
-    }
-    
     //binding is self if owner is entity type
     critique BindingIsSelfIfTypeIsRelationAndOwnerIsEntityType {
         guard: self.eContainer.isKindOf(ESM!EntityType)
