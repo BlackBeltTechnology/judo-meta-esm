@@ -105,8 +105,8 @@ context ESM!OneWayRelationMember {
     }
     
     //if owner is entity type aggregation must be true if containment is true
-    critique AggregationIsTrueIfContainmentIsTrue {
-        guard: self.containment //and self.eContainer.isKindOf(ESM!EntityType)
+    constraint AggregationIsTrueIfContainmentIsTrue {
+        guard: self.containment
         check: self.aggregation
         message: "One way relation member: " + self.name + " (in: " + self.eContainer.name + ") must be aggregation, if containment is true."
     }

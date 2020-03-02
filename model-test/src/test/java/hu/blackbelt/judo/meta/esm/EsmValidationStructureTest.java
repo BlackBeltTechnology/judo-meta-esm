@@ -1483,9 +1483,9 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"NotContainmentAndNotReverseCascadeDelete|One way relation member: relation (in: entityType) cannot be containment, if reverse cascade delete is true."),
-				ImmutableList.of(
-						"AggregationIsTrueIfContainmentIsTrue|One way relation member: relation (in: entityType) must be aggregation, if containment is true."));
+				"NotContainmentAndNotReverseCascadeDelete|One way relation member: relation (in: entityType) cannot be containment, if reverse cascade delete is true.",
+				"AggregationIsTrueIfContainmentIsTrue|One way relation member: relation (in: entityType) must be aggregation, if containment is true."),
+				Collections.emptyList());
 	}
 	
 	// twoWayRelationMember.evl
