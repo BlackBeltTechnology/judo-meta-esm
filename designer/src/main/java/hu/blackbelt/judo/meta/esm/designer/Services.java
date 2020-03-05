@@ -329,7 +329,7 @@ public class Services {
     		eg.setTarget(entityType);
     		eg.setUpper(-1);
     		eg.setGetterExpression(entityType.getFQName());
-    		eg.setCreateable(true);
+    		if (!entityType.isAbstract()) eg.setCreateable(true);
     		eg.setDeleteable(true);
     		eg.setUpdateable(true);
     	}
