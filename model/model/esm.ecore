@@ -153,6 +153,9 @@
       <eOperations name="getTransferLineDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="isReadOnly" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isContainment" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="getRelationMemberTypeLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+        <eParameters name="input" eType="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral"/>
+      </eOperations>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="reverseCascadeDelete"
           lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="false"/>
@@ -175,6 +178,9 @@
       <eOperations name="getSeparator" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="getTransferDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="isReadOnly" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="getDataMemberTypeLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+        <eParameters name="input" eType="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral"/>
+      </eOperations>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="defaultExpression" eType="#//expression/DataExpression"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="DataMember" eSuperTypes="#//structure/DataFeature">
@@ -233,12 +239,12 @@
     <eClassifiers xsi:type="ecore:EClass" name="NamespaceSequence" eSuperTypes="#//structure/Sequence #//namespace/NamespaceElement"/>
     <eClassifiers xsi:type="ecore:EEnum" name="DataMemberType">
       <eLiterals name="ATTRIBUTE"/>
-      <eLiterals name="DERIVED" value="2" literal="PROPERTY"/>
+      <eLiterals name="PROPERTY" value="2" literal="PROPERTY"/>
       <eLiterals name="BOUND" value="3"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="RelationMemberType">
       <eLiterals name="RELATION"/>
-      <eLiterals name="DERIVED" value="1" literal="PROPERTY"/>
+      <eLiterals name="PROPERTY" value="1" literal="PROPERTY"/>
       <eLiterals name="BOUND" value="2"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="RelationKind">
