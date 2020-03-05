@@ -34,7 +34,7 @@
       <units xsi:type="measure:DurationUnit" xmi:id="_iuBi-UgxEeq3WZhgHuYL0g" name="minute" rateDividend="60.0" symbol="min" unitType="minute"/>
       <units xsi:type="measure:DurationUnit" xmi:id="_iuBi-kgxEeq3WZhgHuYL0g" name="hour" rateDividend="3600.0" symbol="h" unitType="hour"/>
       <units xsi:type="measure:DurationUnit" xmi:id="_iuBi-0gxEeq3WZhgHuYL0g" name="day" rateDividend="86400.0" symbol="" unitType="day"/>
-      <units xsi:type="measure:DurationUnit" xmi:id="_iuBi_EgxEeq3WZhgHuYL0g" name="week" rateDividend="604800.0" symbol="" unitType="week"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_iuBi_EgxEeq3WZhgHuYL0g" name="week" rateDividend="604800.0" symbol=""/>
     </elements>
     <elements xsi:type="measure:Measure" xmi:id="_iuBjAEgxEeq3WZhgHuYL0g" name="Length">
       <units xmi:id="_iuBjAUgxEeq3WZhgHuYL0g" name="nanometre" rateDividend="1.0E-9" symbol="nm"/>
@@ -194,6 +194,7 @@
   </elements>
   <elements xsi:type="structure:EntityType" name="Student">
     <relations xsi:type="structure:TwoWayRelationMember" upper="-1" name="attendances" target="//@elements.7" defaultExpression="" rangeExpression="gradebook::Attendance" partner="//@elements.7/@relations.2" primary="true"/>
+    <attributes xsi:type="structure:DataMember" name="studentID" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="" binding="//@elements.2/@attributes.0" getterExpression="" identifier="true"/>
     <generalizations target="//@elements.4"/>
     <mapping target="//@elements.2"/>
   </elements>
@@ -210,8 +211,8 @@
   </elements>
   <elements xsi:type="structure:EntityType" name="Grade">
     <attributes xsi:type="structure:DataMember" name="points" dataType="_iuBi5EgxEeq3WZhgHuYL0g" required="true" defaultExpression="" binding="//@elements.5/@attributes.0" getterExpression="self.grade.points"/>
-    <attributes xsi:type="structure:DataMember" name="letter" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="self.grade.letter&#xA;" binding="//@elements.5/@attributes.2" getterExpression="self.grade.letter"/>
-    <attributes xsi:type="structure:DataMember" name="note" dataType="_iuBi60gxEeq3WZhgHuYL0g" binding="//@elements.5/@attributes.1"/>
+    <attributes xsi:type="structure:DataMember" name="letter" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="self.grade.letter&#xA;" binding="//@elements.5/@attributes.1" getterExpression="self.grade.letter"/>
+    <attributes xsi:type="structure:DataMember" name="note" dataType="_iuBi60gxEeq3WZhgHuYL0g" binding="//@elements.5/@attributes.2"/>
     <mapping target="//@elements.5"/>
   </elements>
   <elements xsi:type="structure:EntityType" name="Course">
@@ -225,9 +226,9 @@
     <relations xsi:type="structure:OneWayRelationMember" upper="-1" name="grades" target="//@elements.5" defaultExpression="" rangeExpression="" binding="//@elements.7/@relations.1" getterExpression=""/>
     <relations xsi:type="structure:TwoWayRelationMember" lower="1" name="student" target="//@elements.2" defaultExpression="" rangeExpression="gradebook::Student" partner="//@elements.2/@relations.0"/>
     <attributes xsi:type="structure:DataMember" name="courseName" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="" binding="//@elements.7/@attributes.0" dataMemberType="PROPERTY" getterExpression="self.course.name"/>
-    <attributes xsi:type="structure:DataMember" name="studentName" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="" binding="//@elements.7/@attributes.3" dataMemberType="PROPERTY" getterExpression="self.student.fullName"/>
-    <attributes xsi:type="structure:DataMember" name="gradePointsAverage" dataType="_iuBi5kgxEeq3WZhgHuYL0g" defaultExpression="" binding="//@elements.7/@attributes.1" dataMemberType="PROPERTY" getterExpression="self.grades!avg(eval | eval.points)"/>
-    <attributes xsi:type="structure:DataMember" name="gradeLetterAverage" dataType="_iuBi4kgxEeq3WZhgHuYL0g" defaultExpression="" binding="//@elements.7/@attributes.2" getterExpression="gradebook::Grade[]"/>
+    <attributes xsi:type="structure:DataMember" name="studentName" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="" binding="//@elements.7/@attributes.1" dataMemberType="PROPERTY" getterExpression="self.student.fullName"/>
+    <attributes xsi:type="structure:DataMember" name="gradePointsAverage" dataType="_iuBi5kgxEeq3WZhgHuYL0g" defaultExpression="" binding="//@elements.7/@attributes.2" dataMemberType="PROPERTY" getterExpression="self.grades!avg(eval | eval.points)"/>
+    <attributes xsi:type="structure:DataMember" name="gradeLetterAverage" dataType="_iuBi4kgxEeq3WZhgHuYL0g" defaultExpression="" binding="//@elements.7/@attributes.3" getterExpression="gradebook::Grade[]"/>
     <mapping target="//@elements.7"/>
     <operations name="evaluate" customImplementation="false" body="var gradebook::Grade grade := new gradebook::Grade(letter := input.letter, note := input.note, points := 0)&#xA;&#xA;this.grades += grade&#xA;&#xA;if (grade.letter = &quot;A&quot;) grade.points := 6&#xA;if (grade.letter = &quot;B&quot;) grade.points := 5&#xA;if (grade.letter = &quot;C&quot;) grade.points := 4&#xA;if (grade.letter = &quot;D&quot;) grade.points := 3&#xA;if (grade.letter = &quot;E&quot;) grade.points := 2&#xA;if (grade.letter = &quot;F&quot;) grade.points := 1&#xA;&#xA;if (this.gradePointsAverage >= 5.5) this.gradeLetterAverage := &quot;A&quot;&#xA;if (this.gradePointsAverage >= 4.5 and this.gradePointsAverage &lt; 5.5) this.gradeLetterAverage := &quot;B&quot;&#xA;if (this.gradePointsAverage >= 3.5 and this.gradePointsAverage &lt; 4.5) this.gradeLetterAverage := &quot;C&quot;&#xA;if (this.gradePointsAverage >= 2.5 and this.gradePointsAverage &lt; 3.5) this.gradeLetterAverage := &quot;D&quot;&#xA;if (this.gradePointsAverage >= 1.5 and this.gradePointsAverage &lt; 2.5) this.gradeLetterAverage := &quot;E&quot;&#xA;if (this.gradePointsAverage &lt; 1.5) this.gradeLetterAverage := &quot;F&quot;&#xA;" binding="">
       <input lower="1" name="input" target="//@elements.10/@elements.3"/>
@@ -235,7 +236,7 @@
   </elements>
   <elements xsi:type="structure:EntityType" name="Gradebook" abstract="true">
     <mapping target="//@elements.8"/>
-    <operations name="initGradebook" customImplementation="false" body="var gradebook::Student student_1 := new gradebook::Student(firstName := &quot;Harry&quot;, lastName := &quot;Potter&quot;)&#xA;var gradebook::Student student_2 := new gradebook::Student(firstName := &quot;Ron&quot;, lastName := &quot;Weasley&quot;)&#xA;var gradebook::Student student_3 := new gradebook::Student(firstName := &quot;Hermione&quot;, lastName := &quot;Granger&quot;)&#xA;&#xA;var gradebook::Teacher teacher_1 := new gradebook::Teacher(firstName := &quot;Rolanda&quot;, lastName := &quot;Hooch&quot;) // Flying&#xA;var gradebook::Teacher teacher_2 := new gradebook::Teacher(firstName := &quot;Filius&quot;, lastName := &quot;Flitwick&quot;) // Charms&#xA;var gradebook::Teacher teacher_3 := new gradebook::Teacher(firstName := &quot;Cuthbert&quot;, lastName := &quot;Binns&quot;) // History of Magic&#xA;&#xA;var gradebook::Course course_1 := new gradebook::Course(name := &quot;Flying&quot;, teacher := teacher_1)&#xA;var gradebook::Course course_2 := new gradebook::Course(name := &quot;Charms&quot;, teacher := teacher_2)&#xA;var gradebook::Course course_3 := new gradebook::Course(name := &quot;History of Magic&quot;, teacher := teacher_3)&#xA;&#xA;var gradebook::Course[] courses := new gradebook::Course[] {course_1, course_2, course_3}&#xA;var gradebook::Student[] students := gradebook::Student&#xA;&#xA;for (course in courses) {&#xA;&#x9;for (student in students) {&#xA;&#x9;&#x9;var gradebook::Attendance attendance := new gradebook::Attendance(course := course, student := student)&#xA;&#x9;}&#xA;}&#xA;" modifier="STATIC" binding="" initializer="true"/>
+    <operations name="initGradebook" customImplementation="false" body="var gradebook::Student student_1 := new gradebook::Student(studentID := &quot;id1&quot;, firstName := &quot;Harry&quot;, lastName := &quot;Potter&quot;)&#xA;var gradebook::Student student_2 := new gradebook::Student(studentID := &quot;id2&quot;, firstName := &quot;Ron&quot;, lastName := &quot;Weasley&quot;)&#xA;var gradebook::Student student_3 := new gradebook::Student(studentID := &quot;id1&quot;, firstName := &quot;Hermione&quot;, lastName := &quot;Granger&quot;)&#xA;&#xA;var gradebook::Teacher teacher_1 := new gradebook::Teacher(firstName := &quot;Rolanda&quot;, lastName := &quot;Hooch&quot;) // Flying&#xA;var gradebook::Teacher teacher_2 := new gradebook::Teacher(firstName := &quot;Filius&quot;, lastName := &quot;Flitwick&quot;) // Charms&#xA;var gradebook::Teacher teacher_3 := new gradebook::Teacher(firstName := &quot;Cuthbert&quot;, lastName := &quot;Binns&quot;) // History of Magic&#xA;&#xA;var gradebook::Course course_1 := new gradebook::Course(name := &quot;Flying&quot;, teacher := teacher_1)&#xA;var gradebook::Course course_2 := new gradebook::Course(name := &quot;Charms&quot;, teacher := teacher_2)&#xA;var gradebook::Course course_3 := new gradebook::Course(name := &quot;History of Magic&quot;, teacher := teacher_3)&#xA;&#xA;var gradebook::Course[] courses := new gradebook::Course[] {course_1, course_2, course_3}&#xA;var gradebook::Student[] students := gradebook::Student&#xA;&#xA;for (course in courses) {&#xA;&#x9;for (student in students) {&#xA;&#x9;&#x9;var gradebook::Attendance attendance := new gradebook::Attendance(course := course, student := student)&#xA;&#x9;}&#xA;}&#xA;" modifier="STATIC" binding="" initializer="true"/>
   </elements>
   <elements xsi:type="namespace:Package" name="Students">
     <elements xsi:type="accesspoint:AccessPoint" name="ForStudents">
@@ -244,13 +245,18 @@
     <elements xsi:type="structure:TransferObjectType" name="Student">
       <relations xsi:type="structure:OneWayRelationMember" upper="-1" name="courses" target="//@elements.9/@elements.2" defaultExpression="" rangeExpression="" aggregation="true" binding="//@elements.2/@relations.0" relationMemberType="BOUND" getterExpression=""/>
       <attributes xsi:type="structure:DataMember" name="name" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="" binding="//@elements.4/@attributes.2" dataMemberType="BOUND" getterExpression=""/>
+      <attributes xsi:type="structure:DataMember" name="studentID" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="" binding="//@elements.2/@attributes.0" dataMemberType="BOUND" getterExpression=""/>
       <mapping target="//@elements.2"/>
+      <operations name="myGradebook" customImplementation="false" body="for (student in gradebook::Students::Student) {&#xA;&#x9;if (student.studentID = input.identifier) return student.courses&#xA;}&#xA;" modifier="STATIC" binding="">
+        <input lower="1" name="input" target="//@elements.11"/>
+        <output upper="-1" name="output" target="//@elements.9/@elements.2"/>
+      </operations>
     </elements>
     <elements xsi:type="structure:TransferObjectType" name="Course">
       <relations xsi:type="structure:OneWayRelationMember" upper="-1" name="grades" target="//@elements.9/@elements.3" defaultExpression="" rangeExpression="" aggregation="true" binding="//@elements.7/@relations.1" relationMemberType="BOUND" getterExpression=""/>
       <attributes xsi:type="structure:DataMember" name="course" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="" binding="//@elements.7/@attributes.0" dataMemberType="BOUND" getterExpression=""/>
       <attributes xsi:type="structure:DataMember" name="teacher" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="" dataMemberType="PROPERTY" getterExpression="self.course.teacher.fullName"/>
-      <attributes xsi:type="structure:DataMember" name="GPA" dataType="_iuBi5kgxEeq3WZhgHuYL0g" defaultExpression="" binding="//@elements.7/@attributes.2" dataMemberType="BOUND" getterExpression=""/>
+      <attributes xsi:type="structure:DataMember" name="GPA" dataType="_iuBi4kgxEeq3WZhgHuYL0g" defaultExpression="" binding="//@elements.7/@attributes.3" dataMemberType="BOUND" getterExpression=""/>
       <mapping target="//@elements.7"/>
     </elements>
     <elements xsi:type="structure:TransferObjectType" name="Grade">
@@ -269,7 +275,7 @@
     </elements>
     <elements xsi:type="structure:TransferObjectType" name="Attendee">
       <relations xsi:type="structure:OneWayRelationMember" upper="-1" name="grades" target="//@elements.5" defaultExpression="" rangeExpression="" aggregation="true" binding="//@elements.7/@relations.1" relationMemberType="BOUND" getterExpression=""/>
-      <attributes xsi:type="structure:DataMember" name="studentName" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="" binding="//@elements.7/@attributes.3" dataMemberType="BOUND" getterExpression=""/>
+      <attributes xsi:type="structure:DataMember" name="studentName" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="" binding="//@elements.7/@attributes.1" dataMemberType="BOUND" getterExpression=""/>
       <mapping target="//@elements.7"/>
       <operations name="evaluate" body="" binding="evaluate" bound="true">
         <input lower="1" name="input" target="//@elements.10/@elements.3"/>
@@ -279,5 +285,8 @@
       <attributes xsi:type="structure:DataMember" name="letter" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="" getterExpression=""/>
       <attributes xsi:type="structure:DataMember" name="note" dataType="_iuBi60gxEeq3WZhgHuYL0g" defaultExpression="" getterExpression=""/>
     </elements>
+  </elements>
+  <elements xsi:type="structure:TransferObjectType" name="StudentID">
+    <attributes xsi:type="structure:DataMember" name="identifier" dataType="_iuBi4kgxEeq3WZhgHuYL0g" required="true" defaultExpression="" getterExpression=""/>
   </elements>
 </namespace:Model>
