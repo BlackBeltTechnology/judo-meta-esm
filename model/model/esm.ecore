@@ -233,12 +233,12 @@
     <eClassifiers xsi:type="ecore:EClass" name="NamespaceSequence" eSuperTypes="#//structure/Sequence #//namespace/NamespaceElement"/>
     <eClassifiers xsi:type="ecore:EEnum" name="DataMemberType">
       <eLiterals name="ATTRIBUTE"/>
-      <eLiterals name="PROPERTY" value="2"/>
+      <eLiterals name="DERIVED" value="2" literal="PROPERTY"/>
       <eLiterals name="BOUND" value="3"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="RelationMemberType">
       <eLiterals name="RELATION"/>
-      <eLiterals name="PROPERTY" value="1"/>
+      <eLiterals name="DERIVED" value="1" literal="PROPERTY"/>
       <eLiterals name="BOUND" value="2"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="RelationKind">
@@ -271,13 +271,13 @@
       <eOperations name="getLineDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="deleteable" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
-          defaultValueLiteral="true"/>
+          defaultValueLiteral="false"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="createable" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
-          defaultValueLiteral="true"/>
+          defaultValueLiteral="false"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="updateable" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
-          defaultValueLiteral="true"/>
+          defaultValueLiteral="false"/>
     </eClassifiers>
   </eSubpackages>
   <eSubpackages name="gui" nsURI="http://blackbelt.hu/judo/meta/esm/gui" nsPrefix="gui">
