@@ -2203,34 +2203,17 @@ public class EsmValidationStructureTest {
 		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
 		
 		EntityType order = newEntityTypeBuilder().withName("order").build();
-		Mapping m1 = newMappingBuilder().withTarget(order).build();
-		order.setMapping(m1);
+		order.setMapping(newMappingBuilder().withTarget(order).build());
 		
 		EntityType orderDetailBase = newEntityTypeBuilder().withName("orderDetailBase").build();
-		Mapping m2 = newMappingBuilder().withTarget(orderDetailBase).build();
-		orderDetailBase.setMapping(m2);
+		orderDetailBase.setMapping(newMappingBuilder().withTarget(orderDetailBase).build());
 		
-		Generalization g1 = newGeneralizationBuilder().withTarget(orderDetailBase).build();
 		EntityType orderDetail = newEntityTypeBuilder().withName("orderDetail")
-				.withGeneralizations(g1).build();
-		Mapping m3 = newMappingBuilder().withTarget(orderDetail).build();
-		orderDetail.setMapping(m3);
+				.withGeneralizations(newGeneralizationBuilder().withTarget(orderDetailBase).build()).build();
+		orderDetail.setMapping(newMappingBuilder().withTarget(orderDetail).build());
 		
 		EntityType product = newEntityTypeBuilder().withName("product").build();
-		Mapping m4 = newMappingBuilder().withTarget(product).build();
-		product.setMapping(m4);
-		
-		Mapping m5 = newMappingBuilder().withTarget(order).build();
-		TransferObjectType orderInfo = newTransferObjectTypeBuilder()
-				.withName("orderInfo")
-				.withMapping(m5)
-				.build();
-		
-		Mapping m7 = newMappingBuilder().withTarget(orderDetail).build();
-		TransferObjectType orderItem = newTransferObjectTypeBuilder()
-				.withName("orderItem")
-				.withMapping(m7)
-				.build();
+		product.setMapping(newMappingBuilder().withTarget(product).build());
 		
 		DataMember unitPrice = newDataMemberBuilder().withName("unitPrice").withDataType(numeric).withRequired(true).build();
 		unitPrice.setBinding(unitPrice);
@@ -2250,19 +2233,49 @@ public class EsmValidationStructureTest {
 		products.setBinding(products);
 		orderDetail.getRelations().add(products);
 		
-		OneWayRelationMember items = newOneWayRelationMemberBuilder().withName("items").withTarget(orderItem).withAggregation(true)
+		TransferObjectType orderInfo = newTransferObjectTypeBuilder()
+				.withName("orderInfo")
+				.withMapping(newMappingBuilder().withTarget(order).build())
+				.build();
+		
+		TransferObjectType orderItem1 = newTransferObjectTypeBuilder()
+				.withName("orderItem1")
+				.withMapping(newMappingBuilder().withTarget(orderDetail).build())
+				.build();
+		
+		TransferObjectType orderItem2 = newTransferObjectTypeBuilder()
+				.withName("orderItem2")
+				.withMapping(newMappingBuilder().withTarget(orderDetail).build())
+				.build();
+		
+		OneWayRelationMember items = newOneWayRelationMemberBuilder().withName("items").withTarget(orderItem1).withAggregation(true)
 				.withRelationMemberType(RelationMemberType.BOUND)
 				.withCreateable(true)
 				.build();
 		items.setBinding(details);
 		orderInfo.getRelations().add(items);
 		
+		OneWayRelationMember items2 = newOneWayRelationMemberBuilder().withName("items2").withTarget(orderItem2).withAggregation(true)
+				.withRelationMemberType(RelationMemberType.BOUND)
+				.withCreateable(true)
+				.build();
+		items2.setBinding(details);
+		orderInfo.getRelations().add(items2);
+		
+		DataMember q = newDataMemberBuilder().withName("quantity").withDataType(numeric)
+				.withRequired(true)
+				.withDataMemberType(DataMemberType.BOUND)
+				.build();
+		orderItem2.getAttributes().add(q);
+	
     	Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(
-    			numeric, order, orderDetail, product, orderInfo, orderItem, orderDetailBase
+    			numeric, order, orderDetail, product, orderInfo, orderItem1, orderItem2, orderDetailBase
     			)).build();
     	
 		esmModel.addContent(m);
-		runEpsilon(ImmutableList.of("AllRequiredFeaturesHaveBindingIfCreatable|orderItem is used by create operation and excludes required features: unitPrice, quantity, products"),
+		runEpsilon(ImmutableList.of(
+				"AllRequiredFeaturesHaveBindingIfCreatable|orderItem1 is used by create operation and excludes required features: unitPrice, quantity, products",
+				"BindingIsDefinedIfTypeIsBound|Data member: quantity (in: orderItem2) must have binding, if data member type is bound."),
 				Collections.emptyList());
 	}
 	

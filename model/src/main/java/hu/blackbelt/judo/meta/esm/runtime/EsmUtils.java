@@ -186,8 +186,8 @@ public class EsmUtils {
     			.filter(a -> a.getDataMemberType() == DataMemberType.BOUND)
     			.collect(Collectors.toSet());
     	
-    	names.removeIf(n -> boundRelations.stream().anyMatch(r -> r.getBinding().getName().equalsIgnoreCase(n)) || 
-    						boundAttributes.stream().anyMatch(a -> a.getBinding().getName().equalsIgnoreCase(n)));
+    	names.removeIf(n -> boundRelations.stream().anyMatch(r -> r.getBinding() != null && r.getBinding().getName().equalsIgnoreCase(n)) || 
+    						boundAttributes.stream().anyMatch(a -> a.getBinding() != null && a.getBinding().getName().equalsIgnoreCase(n)));
     	return names;
     }
 
