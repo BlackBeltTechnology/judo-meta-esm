@@ -137,6 +137,12 @@
           eType="#//structure/DataFeature" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="generalizations" upperBound="-1"
           eType="#//structure/Generalization" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="form" eType="#//ui/Form"
+          containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="grid" eType="#//ui/Grid"
+          containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="card" eType="#//ui/Card"
+          containment="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="RelationFeature" abstract="true" eSuperTypes="#//structure/ReferenceTypedElement">
       <eOperations name="getBinding" eType="#//structure/RelationFeature"/>
@@ -173,6 +179,8 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="aggregation" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="false"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="widget" eType="#//ui/RelationWidget"
+          containment="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="DataFeature" abstract="true" eSuperTypes="#//structure/PrimitiveTypedElement">
       <eOperations name="getSeparator" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
@@ -182,6 +190,8 @@
         <eParameters name="input" eType="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral"/>
       </eOperations>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="defaultExpression" eType="#//expression/DataExpression"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="widget" eType="#//ui/DataWidget"
+          containment="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="DataMember" eSuperTypes="#//structure/DataFeature">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
@@ -499,11 +509,52 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="initializer" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="false"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="widget" eType="#//ui/OperationWidget"
+          containment="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="OperationModifier">
       <eLiterals name="NONE"/>
       <eLiterals name="ABSTRACT" value="1"/>
       <eLiterals name="STATIC" value="2"/>
     </eClassifiers>
+  </eSubpackages>
+  <eSubpackages name="ui" nsURI="http://blackbelt.hu/judo/meta/esm/ui" nsPrefix="ui">
+    <eClassifiers xsi:type="ecore:EClass" name="Form" abstract="true" eSuperTypes="#//ui/Container"/>
+    <eClassifiers xsi:type="ecore:EClass" name="Group" eSuperTypes="#//ui/Component #//ui/Container"/>
+    <eClassifiers xsi:type="ecore:EClass" name="Container" abstract="true">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="layout" lowerBound="1"
+          eType="#//ui/Layout"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="components" upperBound="-1"
+          eType="#//ui/Component" eOpposite="#//ui/Component/container"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Component" abstract="true">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="enabledExpression" eType="#//expression/LogicalExpression"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="visibleExpression" eType="#//expression/LogicalExpression"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="container" lowerBound="1"
+          eType="#//ui/Container" eOpposite="#//ui/Container/components"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="Layout">
+      <eLiterals name="HORIZONTAL"/>
+      <eLiterals name="VERTICAL" value="1"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Widget" abstract="true" eSuperTypes="#//ui/Component"/>
+    <eClassifiers xsi:type="ecore:EClass" name="DataWidget" eSuperTypes="#//ui/Widget"/>
+    <eClassifiers xsi:type="ecore:EClass" name="RelationWidget" eSuperTypes="#//ui/Widget">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" lowerBound="1"
+          eType="#//ui/RelationWidgetType"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="OperationWidget" eSuperTypes="#//ui/Widget"/>
+    <eClassifiers xsi:type="ecore:EClass" name="Grid">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="columns" upperBound="-1"
+          eType="#//ui/Column" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="masterDetail" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="RelationWidgetType">
+      <eLiterals name="EMBEDDED"/>
+      <eLiterals name="REPRESENTATION" value="1"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Column"/>
+    <eClassifiers xsi:type="ecore:EClass" name="Card"/>
   </eSubpackages>
 </ecore:EPackage>
