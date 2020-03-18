@@ -122,8 +122,7 @@
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="StaticNavigation" eSuperTypes="#//namespace/NamespaceElement #//structure/ReferenceTypedElement">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="getterExpression" lowerBound="1"
-          eType="#//expression/ReferenceExpression"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="getterExpression" eType="#//expression/ReferenceExpression"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="StaticData" eSuperTypes="#//namespace/NamespaceElement #//structure/PrimitiveTypedElement">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="getterExpression" lowerBound="1"
