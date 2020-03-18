@@ -518,6 +518,28 @@ public class Services {
 		return true;
 	}
 
+	public static Boolean setAbstract(EntityType self, Boolean value) {
+		self.setAbstract(value);
+
+		if (value) {
+			EList<EObject> relations = getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("ReferenceTypedElement"));
+	    	Iterator<EObject> iter = relations.iterator();
+			
+	    	while (iter.hasNext()) {
+	    		ReferenceTypedElement reference = (ReferenceTypedElement)iter.next();
+	    		TransferObjectType trObj = (TransferObjectType)reference.getTarget();
+	    		EntityType entity = (EntityType)trObj.getMapping().getTarget();
+	    		
+	    		if (entity.isAbstract()) {
+	    			if (reference instanceof ExposedGraph) ((ExposedGraph)reference).setCreateable(false);
+	    			if (reference instanceof RelationFeature) ((RelationFeature)reference).setCreateable(false);
+	    		}
+	    	}
+    	}
+ 
+		return value;
+	}
+	
 	// deletes the package recursively with all classes within the package
 	public static Boolean deletePackage(Package self) {
 		UniqueEList<NamespaceElement> elements = new UniqueEList<>();

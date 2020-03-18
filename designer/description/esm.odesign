@@ -2875,7 +2875,7 @@
         <controls xsi:type="properties:RadioDescription" name="abstract" labelExpression="Abstract:" valueExpression="aql:self.abstract" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
-              <subModelOperations xsi:type="tool_1:SetValue" featureName="abstract" valueExpression="var:newValue"/>
+              <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::EntityType).setAbstract(newValue)"/>
               <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.eContainer().oclAsType(namespace::Namespace).updateDemoAcccessPoint()"/>
             </firstModelOperations>
           </initialOperation>
@@ -3071,7 +3071,7 @@
         </controls>
       </groups>
       <groups name="OneWayRelation::CRUDGroup" labelExpression="CRUD" domainClass="structure::OneWayRelationMember" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:RadioDescription" name="createable" labelExpression="Create is allowed:" isEnabledExpression="aql:(self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedRelation') and self.getRelationMemberType() &lt;> structure::RelationMemberType::PROPERTY" valueExpression="aql:self.isCreateAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="createable" labelExpression="Create is allowed:" isEnabledExpression="aql:(self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedRelation') and self.getRelationMemberType() &lt;> structure::RelationMemberType::PROPERTY and not self.target.isAbstract()" valueExpression="aql:self.isCreateAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="createable" valueExpression="var:newValue"/>
           </initialOperation>
@@ -3187,7 +3187,7 @@
       </groups>
       <groups name="TwoWayRelation::TargetGroup" domainClass="structure::TwoWayRelationMember" semanticCandidateExpression="aql:self.oclAsType(structure::TwoWayRelationMember).partner" extends="//@extensions.4/@categories.3/@groups.0"/>
       <groups name="TwoWayRelation::SourceCRUDGroup" labelExpression="aql:'CRUD of ' + self.getFQName()" domainClass="structure::TwoWayRelationMember" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:RadioDescription" name="createable" labelExpression="Create is allowed:" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedRelation'" valueExpression="aql:self.isCreateAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="createable" labelExpression="Create is allowed:" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedRelation' and not self.target.isAbstract()" valueExpression="aql:self.isCreateAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="createable" valueExpression="var:newValue"/>
           </initialOperation>
@@ -3439,7 +3439,7 @@
         </controls>
       </groups>
       <groups name="TransferObjectRelation::CRUDGroup" labelExpression="CRUD" domainClass="structure::RelationFeature" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:RadioDescription" name="createable" labelExpression="Create is allowed:" isEnabledExpression="aql:(self.eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedTransferRelation') and self.getRelationMemberType() = structure::RelationMemberType::BOUND and self.getBinding().getRelationMemberType() &lt;>  structure::RelationMemberType::PROPERTY" valueExpression="aql:self.isCreateAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="createable" labelExpression="Create is allowed:" isEnabledExpression="aql:(self.eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedTransferRelation') and self.getRelationMemberType() = structure::RelationMemberType::BOUND and self.getBinding().getRelationMemberType() &lt;>  structure::RelationMemberType::PROPERTY and not self.target.oclAsType(structure::TransferObjectType).mapping.target.isAbstract()" valueExpression="aql:self.isCreateAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="createable" valueExpression="var:newValue"/>
           </initialOperation>
@@ -3562,7 +3562,7 @@
         </controls>
       </groups>
       <groups name="ExposedGraph::CRUDGroup" labelExpression="CRUD" domainClass="accesspoint::ExposedGraph" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:RadioDescription" name="createable" labelExpression="Create is allowed:" isEnabledExpression="aql:not self.eContainer().oclAsType(accesspoint::AccessPoint).demo" valueExpression="aql:self.createable" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="createable" labelExpression="Create is allowed:" isEnabledExpression="aql:not self.eContainer().oclAsType(accesspoint::AccessPoint).demo and not self.target.oclAsType(structure::TransferObjectType).mapping.target.isAbstract()" valueExpression="aql:self.createable" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="createable" valueExpression="var:newValue"/>
           </initialOperation>

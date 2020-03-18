@@ -152,6 +152,7 @@
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/Class/grid"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/Class/card"/>
         <genOperations ecoreOperation="esm.ecore#//structure/Class/isMapped" body="return false;"/>
+        <genOperations ecoreOperation="esm.ecore#//structure/Class/isAbstract" body="return false;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/RelationFeature">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/reverseCascadeDelete"/>
