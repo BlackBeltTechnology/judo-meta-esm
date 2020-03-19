@@ -148,7 +148,11 @@
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/Class/attributes"/>
         <genFeatures children="true" createChild="true" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//structure/Class/generalizations"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/Class/form"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/Class/grid"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/Class/card"/>
         <genOperations ecoreOperation="esm.ecore#//structure/Class/isMapped" body="return false;"/>
+        <genOperations ecoreOperation="esm.ecore#//structure/Class/isAbstract" body="return false;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/RelationFeature">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/reverseCascadeDelete"/>
@@ -158,6 +162,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/updateable"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/deleteable"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/aggregation"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/RelationFeature/widget"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/getBinding"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/getRelationMemberType"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/containerIsEntity"
@@ -191,6 +196,7 @@
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/DataFeature">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/DataFeature/defaultExpression"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/DataFeature/widget"/>
         <genOperations ecoreOperation="esm.ecore#//structure/DataFeature/getSeparator"
             body="return &quot;.&quot;;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/DataFeature/getTransferDisplayLabel"
@@ -482,6 +488,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/Operation/binding"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/Operation/bound"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/Operation/initializer"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//operation/Operation/widget"/>
         <genOperations ecoreOperation="esm.ecore#//operation/Operation/getDisplayLabel"
             body="return this.getName() + this.getParametersDisplayLabel();"/>
         <genOperations ecoreOperation="esm.ecore#//operation/Operation/getParametersDisplayLabel"
@@ -493,6 +500,41 @@
         <genOperations ecoreOperation="esm.ecore#//operation/Operation/getInputDisplayLabel"
             body="if (this.getInput() != null) return this.getInput().getTarget().getName() + this.getInput().getCardinalityLabel();&#xA;return &quot;&quot;;"/>
       </genClasses>
+    </nestedGenPackages>
+    <nestedGenPackages prefix="NewPackage12" disposableProviderFactory="true" ecorePackage="esm.ecore#//ui">
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//ui/Layout">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/Layout/HORIZONTAL"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/Layout/VERTICAL"/>
+      </genEnums>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//ui/RelationWidgetType">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/RelationWidgetType/EMBEDDED"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/RelationWidgetType/REPRESENTATION"/>
+      </genEnums>
+      <genClasses ecoreClass="esm.ecore#//ui/Form"/>
+      <genClasses ecoreClass="esm.ecore#//ui/Group"/>
+      <genClasses ecoreClass="esm.ecore#//ui/Container">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Container/layout"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//ui/Container/components"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//ui/Component">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Component/enabledExpression"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Component/visibleExpression"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//ui/Component/container"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//ui/Widget"/>
+      <genClasses ecoreClass="esm.ecore#//ui/DataWidget"/>
+      <genClasses ecoreClass="esm.ecore#//ui/RelationWidget">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/RelationWidget/type"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//ui/OperationWidget"/>
+      <genClasses ecoreClass="esm.ecore#//ui/Grid">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//ui/Grid/columns"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Grid/masterDetail"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//ui/Column"/>
+      <genClasses ecoreClass="esm.ecore#//ui/Card"/>
     </nestedGenPackages>
   </genPackages>
 </genmodel:GenModel>

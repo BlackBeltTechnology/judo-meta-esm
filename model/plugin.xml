@@ -238,4 +238,12 @@
             type="judo-meta-esm-operation"
             class="hu.blackbelt.judo.meta.esm.operation.util.OperationResourceFactoryImpl"/>
    </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated esm -->
+      <package
+            uri="http://blackbelt.hu/judo/meta/esm/ui"
+            class="hu.blackbelt.judo.meta.esm.ui.NewPackage12Package"
+            genModel="model/esm.genmodel"/>
+   </extension>
 </plugin>
