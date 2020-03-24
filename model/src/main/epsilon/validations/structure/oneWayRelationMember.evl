@@ -188,7 +188,7 @@ context ESM!OneWayRelationMember {
     constraint AggregationOnBothSidesAreNotAllowed {
     	guard: self.satisfiesAll("BindingIsSetIfOneWayRelationMemberTypeIsBound","ContainerHasMappingIfTypeIsBound","BindingIsValid","BindingTargetIsValid")
     		and self.binding.isKindOf(ESM!TwoWayRelationMember) and self.aggregation
-    	check: not self.target.relations.exists(r | r.aggregation and r.binding == self.binding.partner)
+    	check: not self.target.relations.exists(r | r.aggregation and r.binding.isDefined() and r.binding == self.binding.partner)
     	message: "Circular aggregation found on relation: " + esmUtils.getOneWayRelationFQName(self)
     }
 }
