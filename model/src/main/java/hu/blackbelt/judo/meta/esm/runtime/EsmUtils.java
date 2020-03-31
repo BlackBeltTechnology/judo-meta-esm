@@ -28,6 +28,7 @@ import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -167,7 +168,7 @@ public class EsmUtils {
     }
     
     public static Set<String> getUnboundRequiredFeaturesOfMappingTarget(final TransferObjectType transferObject) {
-    	if (transferObject instanceof EntityType || !transferObject.isMapped()) return null;
+    	if (transferObject instanceof EntityType || !transferObject.isMapped()) return new HashSet<String>();
     	
     	Set<String> names = getAllRelationFeatures(transferObject.getMapping().getTarget()).stream()
     			.filter(r -> r.getLower() > 0)
