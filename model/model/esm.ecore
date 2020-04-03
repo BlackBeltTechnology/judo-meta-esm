@@ -154,6 +154,9 @@
       <eOperations name="getRelationMemberTypeLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
         <eParameters name="input" eType="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral"/>
       </eOperations>
+      <eOperations name="moveDown"/>
+      <eOperations name="moveUp"/>
+      <eOperations name="getSimpleDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="reverseCascadeDelete"
           lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="false"/>
@@ -179,6 +182,8 @@
       <eOperations name="getDataMemberTypeLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
         <eParameters name="input" eType="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral"/>
       </eOperations>
+      <eOperations name="moveDown"/>
+      <eOperations name="moveUp"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="defaultExpression" eType="#//expression/DataExpression"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="DataMember" eSuperTypes="#//structure/DataFeature">
@@ -218,13 +223,12 @@
           containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="operations" upperBound="-1"
           eType="#//operation/Operation" containment="true"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="defaultForm" eType="#//ui/TransferObjectForm"
+      <eStructuralFeatures xsi:type="ecore:EReference" name="form" eType="#//ui/TransferObjectForm"
           containment="true"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="defaultTable" eType="#//ui/TableView"
+      <eStructuralFeatures xsi:type="ecore:EReference" name="table" eType="#//ui/TransferObjectTable"
           containment="true"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="defaultView" eType="#//ui/TransferObjectView"
+      <eStructuralFeatures xsi:type="ecore:EReference" name="view" eType="#//ui/TransferObjectView"
           containment="true"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="representation" eType="#//expression/DataExpression"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="InvariantConstraint" eSuperTypes="#//namespace/NamedElement">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="expression" lowerBound="1"
@@ -481,6 +485,8 @@
       <eOperations name="getSeparator" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="getLineDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="getInputDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eOperations name="moveDown"/>
+      <eOperations name="moveUp"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="faults" upperBound="-1"
           eType="#//operation/Parameter" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="input" eType="#//operation/Parameter"
@@ -512,20 +518,25 @@
     </eClassifiers>
   </eSubpackages>
   <eSubpackages name="ui" nsURI="http://blackbelt.hu/judo/meta/esm/ui" nsPrefix="ui">
-    <eClassifiers xsi:type="ecore:EClass" name="Form" abstract="true" eSuperTypes="#//structure/ClassReference #//namespace/NamespaceElement"/>
-    <eClassifiers xsi:type="ecore:EClass" name="Group" eSuperTypes="#//ui/Component #//ui/Container"/>
-    <eClassifiers xsi:type="ecore:EClass" name="Container" abstract="true">
+    <eClassifiers xsi:type="ecore:EClass" name="Group" eSuperTypes="#//ui/Component #//ui/Container">
+      <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Container" abstract="true" eSuperTypes="#//namespace/NamedElement">
+      <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+        <eParameters name="element" eType="#//namespace/Element"/>
+      </eOperations>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="layout" lowerBound="1"
           eType="#//ui/Layout" defaultValueLiteral="DEFAULT"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="components" upperBound="-1"
           eType="#//ui/Component" containment="true"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="Component" abstract="true">
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="enabledExpression" eType="#//expression/LogicalExpression"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="visibleExpression" eType="#//expression/LogicalExpression"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="showLabel" lowerBound="1"
-          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
-          defaultValueLiteral="true"/>
+    <eClassifiers xsi:type="ecore:EClass" name="Component" abstract="true" eSuperTypes="#//namespace/NamedElement">
+      <eOperations name="moveUp"/>
+      <eOperations name="moveDown"/>
+      <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+        <eParameters name="element" eType="#//namespace/Element"/>
+      </eOperations>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="isVisible" eType="#//structure/DataFeature"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="Layout">
       <eLiterals name="HORIZONTAL"/>
@@ -534,52 +545,65 @@
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Widget" abstract="true" eSuperTypes="#//ui/Component"/>
     <eClassifiers xsi:type="ecore:EClass" name="DataField" eSuperTypes="#//ui/Widget">
-      <eStructuralFeatures xsi:type="ecore:EReference" name="dataFeature" eType="#//structure/DataFeature"/>
+      <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+        <eParameters name="element" eType="#//namespace/Element"/>
+      </eOperations>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="dataFeature" lowerBound="1"
+          eType="#//structure/DataFeature"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="Button" eSuperTypes="#//ui/Widget">
-      <eStructuralFeatures xsi:type="ecore:EReference" name="inputForm" eType="#//ui/Form"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="outputView" eType="#//ui/View"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="operation" eType="#//operation/Operation"/>
+    <eClassifiers xsi:type="ecore:EClass" name="OperationForm" eSuperTypes="#//ui/Widget">
+      <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+        <eParameters name="element" eType="#//namespace/Element"/>
+      </eOperations>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="operation" lowerBound="1"
+          eType="#//operation/Operation"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="TableView" eSuperTypes="#//ui/View #//ui/Row">
-      <eStructuralFeatures xsi:type="ecore:EReference" name="buttons" upperBound="-1"
-          eType="#//ui/Button" containment="true"/>
-    </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="Column" abstract="true"/>
-    <eClassifiers xsi:type="ecore:EClass" name="ReferenceField" eSuperTypes="#//ui/Widget #//ui/Row">
-      <eStructuralFeatures xsi:type="ecore:EReference" name="relationFeature" eType="#//structure/RelationFeature"/>
-    </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="View" abstract="true" eSuperTypes="#//structure/ClassReference #//namespace/NamespaceElement"/>
-    <eClassifiers xsi:type="ecore:EClass" name="TransferObjectView" eSuperTypes="#//ui/Container #//ui/View">
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="defaultActions" lowerBound="1"
-          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
-          defaultValueLiteral="false"/>
-    </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="TransferObjectForm" eSuperTypes="#//ui/Container #//ui/Form"/>
-    <eClassifiers xsi:type="ecore:EClass" name="DataColum" eSuperTypes="#//ui/Column">
-      <eStructuralFeatures xsi:type="ecore:EReference" name="dataFeature" eType="#//structure/DataFeature"/>
-    </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="ReferenceColumn" eSuperTypes="#//ui/Column">
-      <eStructuralFeatures xsi:type="ecore:EReference" name="relationFeature" eType="#//structure/RelationFeature"/>
-    </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="Row" abstract="true">
-      <eStructuralFeatures xsi:type="ecore:EReference" name="columns" upperBound="-1"
-          eType="#//ui/Column" containment="true"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="representation" eType="#//expression/DataExpression"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="layout" lowerBound="1"
-          eType="#//ui/Layout" defaultValueLiteral="VERTICAL"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="defaultActions" lowerBound="1"
-          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
-          defaultValueLiteral="false"/>
+    <eClassifiers xsi:type="ecore:EClass" name="TransferObjectTable" eSuperTypes="#//ui/Tabular #//namespace/NamedElement">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="masterDetail" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxVisibleElements" lowerBound="1"
-          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" defaultValueLiteral="1"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="detailView" eType="#//ui/TransferObjectView"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Column" abstract="true">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="visible" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
+          defaultValueLiteral=""/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="ReferenceField" abstract="true" eSuperTypes="#//ui/Widget">
+      <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+        <eParameters name="element" eType="#//namespace/Element"/>
+      </eOperations>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="relationFeature" lowerBound="1"
+          eType="#//structure/RelationFeature"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="TransferObjectView" eSuperTypes="#//ui/Container">
+      <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="TransferObjectForm" eSuperTypes="#//ui/Container"/>
+    <eClassifiers xsi:type="ecore:EClass" name="DataColum" eSuperTypes="#//ui/Column">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="dataFeature" lowerBound="1"
+          eType="#//structure/DataFeature"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="ReferenceColumn" eSuperTypes="#//ui/Column">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="relationFeature" lowerBound="1"
+          eType="#//structure/RelationFeature"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Tabular" abstract="true">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="columns" upperBound="-1"
+          eType="#//ui/Column" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxVisibleElements" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          defaultValueLiteral="5"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="TabBar" eSuperTypes="#//ui/Component">
+      <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+        <eParameters name="element" eType="#//namespace/Element"/>
+      </eOperations>
       <eStructuralFeatures xsi:type="ecore:EReference" name="tabs" upperBound="-1"
           eType="#//ui/Group" containment="true"/>
     </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="TabularReferenceField" eSuperTypes="#//ui/Tabular #//ui/ReferenceField"/>
   </eSubpackages>
 </ecore:EPackage>

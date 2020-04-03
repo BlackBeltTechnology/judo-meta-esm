@@ -358,7 +358,6 @@ public class Services {
 
     	return true;
     }
-    
 
     public static DataMember createAttributeBinding(TransferObjectType self, DataFeature dataFeature) {
     	DataMember attr = StructureFactory.eINSTANCE.createDataMember();
