@@ -22,6 +22,10 @@
             body="if (this.eContainer() != null)&#xA;&#x9;return ((NamedElement)this.eContainer()).getFQName() + this.getSeparator() + this.getName();&#xA;else&#xA;&#x9;return this.getName();"/>
         <genOperations ecoreOperation="esm.ecore#//namespace/NamedElement/getSeparator"
             body="return &quot;::&quot;;"/>
+        <genOperations ecoreOperation="esm.ecore#//namespace/NamedElement/getElementByName"
+            body="String[] names = name.split(&quot;::&quot;, 2);&#xA;if (names.length == 1 &amp;&amp; this.getName().equalsIgnoreCase(names[0])) return this;&#xA;&#xA;if (names.length == 2 &amp;&amp; this.getName().equalsIgnoreCase(names[0])) {&#xA;&#x9;if (this instanceof hu.blackbelt.judo.meta.esm.namespace.Namespace) {&#xA;&#x9;&#x9;for (hu.blackbelt.judo.meta.esm.namespace.NamespaceElement child : ((hu.blackbelt.judo.meta.esm.namespace.Namespace)this).getElements()) {&#xA;&#x9;&#x9;&#x9;NamedElement result = child.getElementByName(names[1]);&#xA;&#x9;&#x9;&#x9;if (result != null) return result;&#xA;&#x9;&#x9;}&#xA;&#x9;}&#xA;}&#xA;&#x9;&#xA;return null;&#xA;">
+          <genParameters ecoreParameter="esm.ecore#//namespace/NamedElement/getElementByName/name"/>
+        </genOperations>
       </genClasses>
       <genClasses image="false" ecoreClass="esm.ecore#//namespace/Namespace">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//namespace/Namespace/elements"/>
@@ -29,6 +33,8 @@
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//namespace/Model">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//namespace/Model/metaVersion"/>
+        <genOperations ecoreOperation="esm.ecore#//namespace/Model/getDefaultPrimitive"
+            body="hu.blackbelt.judo.meta.esm.namespace.NamedElement result = this.getElementByName(this.getName() + &quot;::types::String&quot;);&#xA;if (result != null &amp;&amp; result instanceof hu.blackbelt.judo.meta.esm.type.Primitive) return (hu.blackbelt.judo.meta.esm.type.Primitive)result;&#xA;return null;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//namespace/Package"/>
       <genClasses image="false" ecoreClass="esm.ecore#//namespace/NamespaceElement"/>
