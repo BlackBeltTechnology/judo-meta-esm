@@ -169,6 +169,18 @@
                   <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:source.oclIsTypeOf(structure::EntityType)">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="aql:self"/>
                   </subModelOperations>
+                  <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="Relation Dialog">
+                    <buttons labelExpression="Cancel" closeDialogOnClick="true" rollbackChangesOnClose="true">
+                      <initialOperation/>
+                    </buttons>
+                    <buttons labelExpression="OK" default="true" closeDialogOnClick="true">
+                      <initialOperation/>
+                    </buttons>
+                    <page name="Default Page" domainClass="structure::ReferenceTypedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.5/@ownedTools[name='createOneWayAssociation']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.6/@groups.0"/>
+                    <groups name="Default Group" labelExpression="Group" domainClass="structure::ReferenceTypedElement" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.3">
+                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
+                    </groups>
+                  </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
             </initialOperation>
@@ -192,10 +204,23 @@
                       <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
                       <subModelOperations xsi:type="tool_1:SetValue" featureName="rangeExpression" valueExpression="aql:sourceEntityType.oclAsType(structure::EntityType).getFQName()"/>
                       <subModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="aql:''"/>
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="upper" valueExpression="aql:1"/>
                       <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:sourceEndpoint">
                         <subModelOperations xsi:type="tool_1:SetValue" featureName="partner" valueExpression="var:targetEndpoint"/>
                       </subModelOperations>
                     </subModelOperations>
+                  </subModelOperations>
+                  <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="Relation Dialog">
+                    <buttons labelExpression="Cancel" closeDialogOnClick="true" rollbackChangesOnClose="true">
+                      <initialOperation/>
+                    </buttons>
+                    <buttons labelExpression="OK" default="true" closeDialogOnClick="true">
+                      <initialOperation/>
+                    </buttons>
+                    <page name="Default Page" domainClass="structure::ReferenceTypedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.5/@ownedTools[name='createTwoWayAssociation']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.5/@groups.0"/>
+                    <groups name="Default Group" labelExpression="Group" domainClass="structure::ReferenceTypedElement" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.3">
+                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
+                    </groups>
                   </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
@@ -220,6 +245,18 @@
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="aql:''"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="getterExpression" valueExpression="aql:''"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="rangeExpression" valueExpression="aql:''"/>
+                  <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="Relation Dialog">
+                    <buttons labelExpression="Cancel" closeDialogOnClick="true" rollbackChangesOnClose="true">
+                      <initialOperation/>
+                    </buttons>
+                    <buttons labelExpression="OK" default="true" closeDialogOnClick="true">
+                      <initialOperation/>
+                    </buttons>
+                    <page name="Default Page" domainClass="structure::ReferenceTypedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.5/@ownedTools[name='createComposition']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.11/@groups.0"/>
+                    <groups name="Default Group" labelExpression="Group" domainClass="structure::ReferenceTypedElement" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.3">
+                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
+                    </groups>
+                  </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
             </initialOperation>
@@ -240,6 +277,18 @@
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="rangeExpression" valueExpression="aql:''"/>
                   <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:source.oclIsTypeOf(structure::EntityType)">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="aql:self"/>
+                  </subModelOperations>
+                  <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="Relation Dialog">
+                    <buttons labelExpression="Cancel" closeDialogOnClick="true" rollbackChangesOnClose="true">
+                      <initialOperation/>
+                    </buttons>
+                    <buttons labelExpression="OK" default="true" closeDialogOnClick="true">
+                      <initialOperation/>
+                    </buttons>
+                    <page name="Default Page" domainClass="structure::ReferenceTypedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.5/@ownedTools[name='createAggregation']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.7/@groups.0"/>
+                    <groups name="Default Group" labelExpression="Group" domainClass="structure::ReferenceTypedElement" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.3">
+                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
+                    </groups>
                   </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
@@ -264,6 +313,18 @@
                   <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:source.oclIsTypeOf(structure::EntityType)">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="aql:self"/>
                   </subModelOperations>
+                  <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="Relation Dialog">
+                    <buttons labelExpression="Cancel" closeDialogOnClick="true" rollbackChangesOnClose="true">
+                      <initialOperation/>
+                    </buttons>
+                    <buttons labelExpression="OK" default="true" closeDialogOnClick="true">
+                      <initialOperation/>
+                    </buttons>
+                    <page name="Default Page" domainClass="structure::ReferenceTypedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.6/@ownedTools[name='createOneWayDerivedAssociation']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.7/@groups.0"/>
+                    <groups name="Default Group" labelExpression="Group" domainClass="structure::ReferenceTypedElement" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.3">
+                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
+                    </groups>
+                  </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
             </initialOperation>
@@ -285,6 +346,18 @@
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="rangeExpression" valueExpression="aql:''"/>
                   <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:source.oclIsTypeOf(structure::EntityType)">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="aql:self"/>
+                  </subModelOperations>
+                  <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="Relation Dialog">
+                    <buttons labelExpression="Cancel" closeDialogOnClick="true" rollbackChangesOnClose="true">
+                      <initialOperation/>
+                    </buttons>
+                    <buttons labelExpression="OK" default="true" closeDialogOnClick="true">
+                      <initialOperation/>
+                    </buttons>
+                    <page name="Default Page" domainClass="structure::ReferenceTypedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.6/@ownedTools[name='createDerivedAggregation']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.8/@groups.0"/>
+                    <groups name="Default Group" labelExpression="Group" domainClass="structure::ReferenceTypedElement" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.3">
+                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
+                    </groups>
                   </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
@@ -2841,6 +2914,47 @@
           </style>
         </controls>
       </groups>
+      <groups name="Generic::ReferenceTypedElementGroup" labelExpression="aql:'Properties of ' + self.getFQName()" domainClass="structure::ReferenceTypedElement" semanticCandidateExpression="var:self">
+        <controls xsi:type="properties:TextDescription" name="name" labelExpression="Target role:" valueExpression="aql:self.name">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:newValue"/>
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.oclIsTypeOf(structure::EntityType)">
+                <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:self.eContainer().oclAsType(namespace::Namespace).updateDemoAcccessPoint()"/>
+              </subModelOperations>
+            </firstModelOperations>
+          </initialOperation>
+          <conditionalStyles preconditionExpression="aql:self.eClass().getEStructuralFeature('name').lowerBound = 1">
+            <style>
+              <labelFontFormat>bold</labelFontFormat>
+            </style>
+          </conditionalStyles>
+        </controls>
+        <controls xsi:type="properties:SelectDescription" name="cardinality" labelExpression="Cardinality:" valueExpression="aql:if self.upper &lt;> 1 then '0..*' else if self.lower = 0 then '0..1' else '1..1' endif endif" candidatesExpression="aql:if self.reverseCascadeDelete then Sequence{'0..1', '1..1'} else Sequence{'0..1', '1..1', '0..*'} endif" candidateDisplayExpression="aql:candidate">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue = '0..1'">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="0"/>
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="upper" valueExpression="1"/>
+              </subModelOperations>
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue = '1..1'">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="1"/>
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="upper" valueExpression="1"/>
+              </subModelOperations>
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue = '0..*'">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="0"/>
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="upper" valueExpression="-1"/>
+              </subModelOperations>
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.oclAsType(structure::RelationFeature).upper > 1">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="reverseCascadeDelete" valueExpression="aql:false"/>
+              </subModelOperations>
+            </firstModelOperations>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+      </groups>
       <groups name="Generic::OperationParameterGroup" domainClass="structure::ReferenceTypedElement">
         <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="target" labelExpression="Target:" referenceNameExpression="target">
           <style>
@@ -3146,7 +3260,7 @@
                       </initialOperation>
                     </buttons>
                     <page name="Default Page" domainClass="operation::Parameter" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.6/@controls.0/@controls.0/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.3/@groups.0"/>
-                    <groups name="Default Group" domainClass="operation::Parameter" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.3">
+                    <groups name="Default Group" domainClass="operation::Parameter" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.4">
                       <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
                     </groups>
                   </subModelOperations>
@@ -3173,7 +3287,7 @@
                       </initialOperation>
                     </buttons>
                     <page name="Default Page" domainClass="operation::Parameter" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.6/@controls.0/@controls.1/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.3/@groups.0"/>
-                    <groups name="Default Group" domainClass="operation::Parameter" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.3">
+                    <groups name="Default Group" domainClass="operation::Parameter" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.4">
                       <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
                     </groups>
                   </subModelOperations>
