@@ -469,8 +469,40 @@
         <toolSections name="Representation">
           <ownedTools xsi:type="description_2:TreeCreationDescription" name="createTransferObjectView" label="View" precondition="aql:self.view = null" titleExpression="View" treeDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']">
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TransferObjectView" referenceName="view">
+              <firstModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TransferObjectView" referenceName="view" variableName="rootContainer">
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:treeName"/>
+                <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllAttributes()" iteratorName="attr">
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:rootContainer">
+                    <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataField" referenceName="components">
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:attr.name"/>
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="aql:attr"/>
+                    </subModelOperations>
+                  </subModelOperations>
+                </subModelOperations>
+                <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllRelations()" iteratorName="rel">
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:rootContainer">
+                    <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TabularReferenceField" referenceName="components" variableName="tabularReferenceField">
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:rel.name"/>
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="relationFeature" valueExpression="aql:rel"/>
+                      <subModelOperations xsi:type="tool_1:For" expression="aql:rel.target.getAllAttributes()" iteratorName="attr">
+                        <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:tabularReferenceField">
+                          <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataColumn" referenceName="columns">
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:attr.name"/>
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="aql:attr"/>
+                          </subModelOperations>
+                        </subModelOperations>
+                      </subModelOperations>
+                    </subModelOperations>
+                  </subModelOperations>
+                </subModelOperations>
+                <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllOperations()" iteratorName="op">
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:rootContainer">
+                    <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::OperationForm" referenceName="components">
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:op.name"/>
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="operation" valueExpression="aql:op"/>
+                    </subModelOperations>
+                  </subModelOperations>
+                </subModelOperations>
               </firstModelOperations>
             </initialOperation>
             <containerViewVariable name="containerView"/>
@@ -478,8 +510,32 @@
           </ownedTools>
           <ownedTools xsi:type="description_2:TreeCreationDescription" name="createTransferObjectForm" label="Form" precondition="aql:self.form = null" titleExpression="Form" treeDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']">
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TransferObjectForm" referenceName="form">
+              <firstModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TransferObjectForm" referenceName="form" variableName="rootContainer">
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:treeName"/>
+                <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllAttributes()" iteratorName="attr">
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:rootContainer">
+                    <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataField" referenceName="components">
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:attr.name"/>
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="aql:attr"/>
+                    </subModelOperations>
+                  </subModelOperations>
+                </subModelOperations>
+                <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllRelations()" iteratorName="rel">
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:rootContainer">
+                    <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TabularReferenceField" referenceName="components" variableName="tabularReferenceField">
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:rel.name"/>
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="relationFeature" valueExpression="aql:rel"/>
+                      <subModelOperations xsi:type="tool_1:For" expression="aql:rel.target.getAllAttributes()" iteratorName="attr">
+                        <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:tabularReferenceField">
+                          <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataColumn" referenceName="columns">
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:attr.name"/>
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="aql:attr"/>
+                          </subModelOperations>
+                        </subModelOperations>
+                      </subModelOperations>
+                    </subModelOperations>
+                  </subModelOperations>
+                </subModelOperations>
               </firstModelOperations>
             </initialOperation>
             <containerViewVariable name="containerView"/>
@@ -487,8 +543,16 @@
           </ownedTools>
           <ownedTools xsi:type="description_2:TreeCreationDescription" name="createTransferObjectTable" label="Table" precondition="aql:self.table = null" titleExpression="Table" treeDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']">
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TransferObjectTable" referenceName="table">
+              <firstModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TransferObjectTable" referenceName="table" variableName="rootContainer">
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:treeName"/>
+                <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllAttributes()" iteratorName="attr">
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:rootContainer">
+                    <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataColumn" referenceName="columns">
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:attr.name"/>
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="aql:attr"/>
+                    </subModelOperations>
+                  </subModelOperations>
+                </subModelOperations>
               </firstModelOperations>
             </initialOperation>
             <containerViewVariable name="containerView"/>
@@ -2326,6 +2390,10 @@
               <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
               <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
             </defaultStyle>
+            <delete name="hidden">
+              <variables name="root" documentation="The semantic element of the tree."/>
+              <variables name="element" documentation="The currently edited element."/>
+            </delete>
           </subItemMappings>
           <dropTools name="dropComponentToGroup" precondition="aql:newContainer.oclIsKindOf(ui::Container) and element.oclIsKindOf(ui::Component)" forceRefresh="true" elementsToSelect="aql:element">
             <firstModelOperation xsi:type="tool_1:If" conditionExpression="aql:newContainer.oclIsKindOf(ui::Container) and element.oclIsKindOf(ui::Component)">
@@ -2369,6 +2437,10 @@
             <newViewContainer name="newViewContainer"/>
             <precedingSiblings name="precedingSiblings" documentation="The list of all the preceding siblings in a Drag and Drop operation"/>
           </dropTools>
+          <delete name="hidden">
+            <variables name="root" documentation="The semantic element of the tree."/>
+            <variables name="element" documentation="The currently edited element."/>
+          </delete>
           <popupMenus name="Create" label="Create...">
             <menuItemDescriptions xsi:type="tool_1:MenuItemDescriptionReference" item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectView']/@popupMenus.0/@menuItemDescriptions.0"/>
             <menuItemDescriptions xsi:type="tool_1:MenuItemDescriptionReference" item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectView']/@popupMenus.0/@menuItemDescriptions.1"/>
@@ -2412,6 +2484,10 @@
           <newViewContainer name="newViewContainer"/>
           <precedingSiblings name="precedingSiblings" documentation="The list of all the preceding siblings in a Drag and Drop operation"/>
         </dropTools>
+        <delete name="hidden">
+          <variables name="root" documentation="The semantic element of the tree."/>
+          <variables name="element" documentation="The currently edited element."/>
+        </delete>
         <popupMenus name="Create" label="Create...">
           <menuItemDescriptions xsi:type="tool_1:OperationAction" name="createColmn" label="New column" precondition="aql:self.oclAsType(ui::Tabular)">
             <view name="views"/>
@@ -2730,6 +2806,48 @@
               <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
             </defaultStyle>
           </subItemMappings>
+          <dropTools name="dropComponentToGroup" precondition="aql:newContainer.oclIsKindOf(ui::Container) and element.oclIsKindOf(ui::Component)" forceRefresh="true" elementsToSelect="aql:element">
+            <firstModelOperation xsi:type="tool_1:If" conditionExpression="aql:newContainer.oclIsKindOf(ui::Container) and element.oclIsKindOf(ui::Component)">
+              <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:newContainer.oclAsType(ui::Container)">
+                <subModelOperations xsi:type="tool_1:Let" variableName="position" valueExpression="aql:precedingSiblings->size() + 1">
+                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.components->includes(element) and self.components->indexOf(element) &lt;= precedingSiblings->size()">
+                    <subModelOperations xsi:type="tool_1:Let" variableName="position" valueExpression="aql:precedingSiblings->size()"/>
+                  </subModelOperations>
+                  <subModelOperations xsi:type="tool_1:Unset" featureName="components" elementExpression="var:element"/>
+                  <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.components->insertAt(position, element)">
+                    <subModelOperations xsi:type="tool_1:Unset" featureName="components" elementExpression="feature:components"/>
+                    <subModelOperations xsi:type="tool_1:SetValue" featureName="components" valueExpression="var:tmp"/>
+                  </subModelOperations>
+                </subModelOperations>
+              </subModelOperations>
+            </firstModelOperation>
+            <oldContainer name="oldContainer"/>
+            <newContainer name="newContainer"/>
+            <element name="element"/>
+            <newViewContainer name="newViewContainer"/>
+            <precedingSiblings name="precedingSiblings" documentation="The list of all the preceding siblings in a Drag and Drop operation"/>
+          </dropTools>
+          <dropTools name="dropGroupToTabbar" precondition="aql:newContainer.oclIsTypeOf(ui::TabBar) and element.oclIsTypeOf(ui::Group)" forceRefresh="true" elementsToSelect="aql:element">
+            <firstModelOperation xsi:type="tool_1:If" conditionExpression="aql:newContainer.oclIsTypeOf(ui::TabBar) and element.oclIsTypeOf(ui::Group)">
+              <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:newContainer.oclAsType(ui::TabBar)">
+                <subModelOperations xsi:type="tool_1:Let" variableName="position" valueExpression="aql:precedingSiblings->size() + 1">
+                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.tabs->includes(element) and self.tabs->indexOf(element) &lt;= precedingSiblings->size()">
+                    <subModelOperations xsi:type="tool_1:Let" variableName="position" valueExpression="aql:precedingSiblings->size()"/>
+                  </subModelOperations>
+                  <subModelOperations xsi:type="tool_1:Unset" featureName="tabs" elementExpression="var:element"/>
+                  <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.tabs->insertAt(position, element)">
+                    <subModelOperations xsi:type="tool_1:Unset" featureName="tabs" elementExpression="feature:tabs"/>
+                    <subModelOperations xsi:type="tool_1:SetValue" featureName="tabs" valueExpression="var:tmp"/>
+                  </subModelOperations>
+                </subModelOperations>
+              </subModelOperations>
+            </firstModelOperation>
+            <oldContainer name="oldContainer"/>
+            <newContainer name="newContainer"/>
+            <element name="element"/>
+            <newViewContainer name="newViewContainer"/>
+            <precedingSiblings name="precedingSiblings" documentation="The list of all the preceding siblings in a Drag and Drop operation"/>
+          </dropTools>
           <popupMenus name="Create" label="Create...">
             <menuItemDescriptions xsi:type="tool_1:MenuItemDescriptionReference" item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectView']/@popupMenus.0/@menuItemDescriptions.0"/>
             <menuItemDescriptions xsi:type="tool_1:MenuItemDescriptionReference" item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectView']/@popupMenus.0/@menuItemDescriptions.1"/>
@@ -2749,6 +2867,27 @@
             <menuItemDescriptions xsi:type="tool_1:MenuItemDescriptionReference" item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectView']/@popupMenus.2/@menuItemDescriptions.4"/>
           </popupMenus>
         </subItemMappings>
+        <dropTools name="dropComponentToGroup" precondition="aql:element.oclIsKindOf(ui::Component)" forceRefresh="true" elementsToSelect="aql:element">
+          <firstModelOperation xsi:type="tool_1:If" conditionExpression="aql:element.oclIsKindOf(ui::Component)">
+            <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:newContainer.oclAsType(ui::Container)">
+              <subModelOperations xsi:type="tool_1:Let" variableName="position" valueExpression="aql:precedingSiblings->size() + 1">
+                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.components->includes(element) and self.components->indexOf(element) &lt;= precedingSiblings->size()">
+                  <subModelOperations xsi:type="tool_1:Let" variableName="position" valueExpression="aql:precedingSiblings->size()"/>
+                </subModelOperations>
+                <subModelOperations xsi:type="tool_1:Unset" featureName="components" elementExpression="var:element"/>
+                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.components->insertAt(position, element)">
+                  <subModelOperations xsi:type="tool_1:Unset" featureName="components" elementExpression="feature:components"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="components" valueExpression="var:tmp"/>
+                </subModelOperations>
+              </subModelOperations>
+            </subModelOperations>
+          </firstModelOperation>
+          <oldContainer name="oldContainer"/>
+          <newContainer name="newContainer"/>
+          <element name="element"/>
+          <newViewContainer name="newViewContainer"/>
+          <precedingSiblings name="precedingSiblings" documentation="The list of all the preceding siblings in a Drag and Drop operation"/>
+        </dropTools>
         <popupMenus name="Create" label="Create...">
           <menuItemDescriptions xsi:type="tool_1:MenuItemDescriptionReference" item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectView']/@popupMenus.0/@menuItemDescriptions.0"/>
           <menuItemDescriptions xsi:type="tool_1:MenuItemDescriptionReference" item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectView']/@popupMenus.0/@menuItemDescriptions.1"/>
@@ -4486,14 +4625,14 @@
     <categories name="OperationForm">
       <pages name="OperationFormMain" labelExpression="Main" domainClass="ui::OperationForm" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.4/@groups.0" extends="//@extensions.7/@categories.0/@pages.0"/>
       <groups name="OperationForm::PropertiesGroup" domainClass="ui::OperationForm" semanticCandidateExpression="var:self" extends="//@extensions.7/@categories.1/@groups.0">
-        <controls xsi:type="properties:SelectDescription" name="operation" labelExpression="Operation:" valueExpression="aql:self.operation" candidatesExpression="aql:self.eContainerOrSelf(structure::TransferObjectType).getAllOperations()->sortedBy(a | a.name)->excluding(self.operation)->prepend(self.operation)->prepend(null)" candidateDisplayExpression="aql:candidate.getDisplayLabel()">
+        <controls xsi:type="properties:SelectDescription" name="operation" labelExpression="Operation:" valueExpression="aql:self.operation" candidatesExpression="aql:self.eContainerOrSelf(structure::TransferObjectType).getAllOperations()->sortedBy(a | a.name)->excluding(self.operation)->prepend(self.operation)->excluding(null)->prepend(null)" candidateDisplayExpression="aql:candidate.getDisplayLabel()">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="operation" valueExpression="aql:newValue"/>
             </firstModelOperations>
           </initialOperation>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="input" labelExpression="Input:" isEnabledExpression="aql:false" valueExpression="aql:self.operation.getInputDisplayLabel()">
+        <controls xsi:type="properties:TextDescription" name="input" labelExpression="Input:" isEnabledExpression="aql:false" valueExpression="aql:if self.operation &lt;> null then self.operation.getInputDisplayLabel() else null endif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
           </initialOperation>
