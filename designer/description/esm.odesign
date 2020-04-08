@@ -2390,10 +2390,6 @@
               <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
               <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
             </defaultStyle>
-            <delete name="hidden">
-              <variables name="root" documentation="The semantic element of the tree."/>
-              <variables name="element" documentation="The currently edited element."/>
-            </delete>
           </subItemMappings>
           <dropTools name="dropComponentToGroup" precondition="aql:newContainer.oclIsKindOf(ui::Container) and element.oclIsKindOf(ui::Component)" forceRefresh="true" elementsToSelect="aql:element">
             <firstModelOperation xsi:type="tool_1:If" conditionExpression="aql:newContainer.oclIsKindOf(ui::Container) and element.oclIsKindOf(ui::Component)">
@@ -2437,10 +2433,6 @@
             <newViewContainer name="newViewContainer"/>
             <precedingSiblings name="precedingSiblings" documentation="The list of all the preceding siblings in a Drag and Drop operation"/>
           </dropTools>
-          <delete name="hidden">
-            <variables name="root" documentation="The semantic element of the tree."/>
-            <variables name="element" documentation="The currently edited element."/>
-          </delete>
           <popupMenus name="Create" label="Create...">
             <menuItemDescriptions xsi:type="tool_1:MenuItemDescriptionReference" item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectView']/@popupMenus.0/@menuItemDescriptions.0"/>
             <menuItemDescriptions xsi:type="tool_1:MenuItemDescriptionReference" item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectView']/@popupMenus.0/@menuItemDescriptions.1"/>
@@ -2484,10 +2476,6 @@
           <newViewContainer name="newViewContainer"/>
           <precedingSiblings name="precedingSiblings" documentation="The list of all the preceding siblings in a Drag and Drop operation"/>
         </dropTools>
-        <delete name="hidden">
-          <variables name="root" documentation="The semantic element of the tree."/>
-          <variables name="element" documentation="The currently edited element."/>
-        </delete>
         <popupMenus name="Create" label="Create...">
           <menuItemDescriptions xsi:type="tool_1:OperationAction" name="createColmn" label="New column" precondition="aql:self.oclAsType(ui::Tabular)">
             <view name="views"/>
