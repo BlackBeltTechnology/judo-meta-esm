@@ -1281,8 +1281,8 @@
             </initialOperation>
           </ownedTools>
           <ownedTools xsi:type="tool_1:GroupMenu" name="groupMenuTransferObjectTypeAdd" locationURI="menu:root">
-            <itemDescriptions xsi:type="tool_1:PopupMenu" name="addAttributes" label="Add attributes">
-              <menuItemDescription xsi:type="tool_1:OperationAction" name="addAttributeFromMappedEntity" label="Add attribute from mapped entity" precondition="aql:views->size() = 1 and self.oclIsTypeOf(structure::TransferObjectType) and self.isMapped()">
+            <itemDescriptions xsi:type="tool_1:PopupMenu" name="Add" label="Add...">
+              <menuItemDescription xsi:type="tool_1:OperationAction" name="addAttributeFromMappedEntity" label="Attribute from mapped entity" precondition="aql:views->size() = 1 and self.oclIsTypeOf(structure::TransferObjectType) and self.isMapped()">
                 <view name="views">
                   <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedAttributes" candidatesExpression="aql:views.target.oclAsType(structure::TransferObjectType).mapping.target.getAllAttributes()" multiple="true"/>
                 </view>
@@ -1294,19 +1294,7 @@
                   </firstModelOperations>
                 </initialOperation>
               </menuItemDescription>
-              <menuItemDescription xsi:type="tool_1:OperationAction" name="addAllAttributesFromMappedEntity" label="Add all attributes from mapped entity" precondition="aql:views->size() = 1 and self.oclIsTypeOf(structure::TransferObjectType) and self.isMapped()">
-                <view name="views"/>
-                <initialOperation>
-                  <firstModelOperations xsi:type="tool_1:For" expression="aql:views->first().target.oclAsType(structure::TransferObjectType).mapping.target.getAllAttributes()" iteratorName="attr">
-                    <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:views->first().target">
-                      <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::TransferObjectType).createAttributeBinding(attr)"/>
-                    </subModelOperations>
-                  </firstModelOperations>
-                </initialOperation>
-              </menuItemDescription>
-            </itemDescriptions>
-            <itemDescriptions xsi:type="tool_1:PopupMenu" name="addRelations" label="Add relations">
-              <menuItemDescription xsi:type="tool_1:OperationAction" name="addRelationFromMappedEntity" label="Add relation from mapped entity" precondition="aql:views->size() = 1 and self.oclIsTypeOf(structure::TransferObjectType) and self.isMapped()">
+              <menuItemDescription xsi:type="tool_1:OperationAction" name="addRelationFromMappedEntity" label="Relation from mapped entity" precondition="aql:views->size() = 1 and self.oclIsTypeOf(structure::TransferObjectType) and self.isMapped()">
                 <view name="views">
                   <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedRelations" candidatesExpression="aql:views.target.oclAsType(structure::TransferObjectType).mapping.target.getAllRelations()" multiple="true"/>
                 </view>
@@ -1318,19 +1306,7 @@
                   </firstModelOperations>
                 </initialOperation>
               </menuItemDescription>
-              <menuItemDescription xsi:type="tool_1:OperationAction" name="addAllRelationsFromMappedEntity" label="Add all relations from mapped entity" precondition="aql:views->size() = 1 and self.oclIsTypeOf(structure::TransferObjectType) and self.isMapped()">
-                <view name="views"/>
-                <initialOperation>
-                  <firstModelOperations xsi:type="tool_1:For" expression="aql:views->first().target.oclAsType(structure::TransferObjectType).mapping.target.getAllRelations()" iteratorName="relation">
-                    <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:views->first().target">
-                      <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::TransferObjectType).createRelationBinding(relation)"/>
-                    </subModelOperations>
-                  </firstModelOperations>
-                </initialOperation>
-              </menuItemDescription>
-            </itemDescriptions>
-            <itemDescriptions xsi:type="tool_1:PopupMenu" name="addOperations" label="Add operations">
-              <menuItemDescription xsi:type="tool_1:OperationAction" name="addOperationFromMappedEntity" label="Add operation from mapped entity" precondition="aql:views->size() = 1 and self.oclIsTypeOf(structure::TransferObjectType) and self.isMapped()">
+              <menuItemDescription xsi:type="tool_1:OperationAction" name="addOperationFromMappedEntity" label="Operation from mapped entity" precondition="aql:views->size() = 1 and self.oclIsTypeOf(structure::TransferObjectType) and self.isMapped()">
                 <view name="views">
                   <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedOperations" candidatesExpression="aql:views.target.oclAsType(structure::TransferObjectType).mapping.target.oclAsType(structure::EntityType).getAllOperations()" multiple="true"/>
                 </view>
@@ -1342,7 +1318,29 @@
                   </firstModelOperations>
                 </initialOperation>
               </menuItemDescription>
-              <menuItemDescription xsi:type="tool_1:OperationAction" name="addAllOperationsFromMappedEntity" label="Add all operations from mapped entity" precondition="aql:views->size() = 1 and self.oclIsTypeOf(structure::TransferObjectType) and self.isMapped()">
+            </itemDescriptions>
+            <itemDescriptions xsi:type="tool_1:PopupMenu" name="AddAll" label="Add all...">
+              <menuItemDescription xsi:type="tool_1:OperationAction" name="addAllAttributesFromMappedEntity" label="Attributes from mapped entity" precondition="aql:views->size() = 1 and self.oclIsTypeOf(structure::TransferObjectType) and self.isMapped()">
+                <view name="views"/>
+                <initialOperation>
+                  <firstModelOperations xsi:type="tool_1:For" expression="aql:views->first().target.oclAsType(structure::TransferObjectType).mapping.target.getAllAttributes()" iteratorName="attr">
+                    <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:views->first().target">
+                      <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::TransferObjectType).createAttributeBinding(attr)"/>
+                    </subModelOperations>
+                  </firstModelOperations>
+                </initialOperation>
+              </menuItemDescription>
+              <menuItemDescription xsi:type="tool_1:OperationAction" name="addAllRelationsFromMappedEntity" label="Relations from mapped entity" precondition="aql:views->size() = 1 and self.oclIsTypeOf(structure::TransferObjectType) and self.isMapped()">
+                <view name="views"/>
+                <initialOperation>
+                  <firstModelOperations xsi:type="tool_1:For" expression="aql:views->first().target.oclAsType(structure::TransferObjectType).mapping.target.getAllRelations()" iteratorName="relation">
+                    <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:views->first().target">
+                      <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::TransferObjectType).createRelationBinding(relation)"/>
+                    </subModelOperations>
+                  </firstModelOperations>
+                </initialOperation>
+              </menuItemDescription>
+              <menuItemDescription xsi:type="tool_1:OperationAction" name="addAllOperationsFromMappedEntity" label="Operations from mapped entity" precondition="aql:views->size() = 1 and self.oclIsTypeOf(structure::TransferObjectType) and self.isMapped()">
                 <view name="views"/>
                 <initialOperation>
                   <firstModelOperations xsi:type="tool_1:For" expression="aql:views->first().target.oclAsType(structure::TransferObjectType).mapping.target.oclAsType(structure::EntityType).getAllOperations()" iteratorName="operation">
