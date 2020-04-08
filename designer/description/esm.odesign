@@ -106,11 +106,6 @@
                       <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
                     </groups>
                   </subModelOperations>
-                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.view">
-                    <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataField" referenceName="components">
-                      <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="var:instanceAttribute"/>
-                    </subModelOperations>
-                  </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
             </initialOperation>
@@ -417,6 +412,7 @@
                     <subModelOperations xsi:type="tool_1:CreateInstance" typeName="operation::Parameter" referenceName="output" variableName="instanceParameter">
                       <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="output"/>
                       <subModelOperations xsi:type="tool_1:SetValue" featureName="target" valueExpression="var:target"/>
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="upper" valueExpression="1"/>
                     </subModelOperations>
                   </subModelOperations>
                   <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="Enter new operation name">
@@ -2561,15 +2557,13 @@
           <menuItemDescriptions xsi:type="tool_1:OperationAction" name="addMissingFieldsFromTransferObject" label="Fields from transfer object" precondition="aql:self.oclIsKindOf(ui::Container)">
             <view name="views"/>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
-                <subModelOperations xsi:type="tool_1:Let" variableName="rootContainer" valueExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Container).rootContainer()">
-                  <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllAttributes()" iteratorName="attr">
-                    <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:not rootContainer.includesFeature(attr)">
-                      <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:views.oclAsType(tree::DTreeItem).target">
-                        <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataField" referenceName="components">
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:attr.name"/>
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="aql:attr"/>
-                        </subModelOperations>
+              <firstModelOperations xsi:type="tool_1:Let" variableName="rootContainer" valueExpression="aql:self.oclAsType(ui::VisualElement).getRoot().oclAsType(ui::Container)">
+                <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllAttributes()" iteratorName="attr">
+                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:not rootContainer.includesFeature(attr)">
+                    <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:views.oclAsType(tree::DTreeItem).target">
+                      <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataField" referenceName="components">
+                        <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:attr.name"/>
+                        <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="aql:attr"/>
                       </subModelOperations>
                     </subModelOperations>
                   </subModelOperations>
@@ -2580,20 +2574,18 @@
           <menuItemDescriptions xsi:type="tool_1:OperationAction" name="addMissingReferencesFromTransferObject" label="Relations from transfer object" precondition="aql:self.oclIsKindOf(ui::Container)">
             <view name="views"/>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
-                <subModelOperations xsi:type="tool_1:Let" variableName="rootContainer" valueExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Container).rootContainer()">
-                  <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllRelations()" iteratorName="rel">
-                    <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:not rootContainer.includesFeature(rel)">
-                      <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:views.oclAsType(tree::DTreeItem).target">
-                        <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TabularReferenceField" referenceName="components" variableName="tabularReferenceField">
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:rel.name"/>
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="relationFeature" valueExpression="aql:rel"/>
-                          <subModelOperations xsi:type="tool_1:For" expression="aql:rel.target.getAllAttributes()" iteratorName="attr">
-                            <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:tabularReferenceField">
-                              <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataColumn" referenceName="columns">
-                                <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:attr.name"/>
-                                <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="aql:attr"/>
-                              </subModelOperations>
+              <firstModelOperations xsi:type="tool_1:Let" variableName="rootContainer" valueExpression="aql:self.oclAsType(ui::VisualElement).getRoot().oclAsType(ui::Container)">
+                <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllRelations()" iteratorName="rel">
+                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:not rootContainer.includesFeature(rel)">
+                    <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:views.oclAsType(tree::DTreeItem).target">
+                      <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TabularReferenceField" referenceName="components" variableName="tabularReferenceField">
+                        <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:rel.name"/>
+                        <subModelOperations xsi:type="tool_1:SetValue" featureName="relationFeature" valueExpression="aql:rel"/>
+                        <subModelOperations xsi:type="tool_1:For" expression="aql:rel.target.getAllAttributes()" iteratorName="attr">
+                          <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:tabularReferenceField">
+                            <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataColumn" referenceName="columns">
+                              <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:attr.name"/>
+                              <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="aql:attr"/>
                             </subModelOperations>
                           </subModelOperations>
                         </subModelOperations>
@@ -2607,15 +2599,13 @@
           <menuItemDescriptions xsi:type="tool_1:OperationAction" name="addMissingOperationFormsFromTransferObject" label="Operations from transfer object" precondition="aql:self.oclIsKindOf(ui::Container)">
             <view name="views"/>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
-                <subModelOperations xsi:type="tool_1:Let" variableName="rootContainer" valueExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Container).rootContainer()">
-                  <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllOperations()" iteratorName="op">
-                    <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:not rootContainer.includesFeature(op)">
-                      <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:views.oclAsType(tree::DTreeItem).target">
-                        <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::OperationForm" referenceName="components">
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:op.name"/>
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="operation" valueExpression="aql:op"/>
-                        </subModelOperations>
+              <firstModelOperations xsi:type="tool_1:Let" variableName="rootContainer" valueExpression="aql:self.oclAsType(ui::VisualElement).getRoot().oclAsType(ui::Container)">
+                <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllOperations()" iteratorName="op">
+                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:not rootContainer.includesFeature(op)">
+                    <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:views.oclAsType(tree::DTreeItem).target">
+                      <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::OperationForm" referenceName="components">
+                        <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:op.name"/>
+                        <subModelOperations xsi:type="tool_1:SetValue" featureName="operation" valueExpression="aql:op"/>
                       </subModelOperations>
                     </subModelOperations>
                   </subModelOperations>
@@ -2626,43 +2616,41 @@
           <menuItemDescriptions xsi:type="tool_1:OperationAction" name="addMissingComponentsFromTransferObject" label="Members from transfer object" precondition="aql:self.oclIsKindOf(ui::Container)">
             <view name="views"/>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
-                <subModelOperations xsi:type="tool_1:Let" variableName="rootContainer" valueExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Container).rootContainer()">
-                  <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllAttributes()" iteratorName="attr">
-                    <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:not rootContainer.includesFeature(attr)">
-                      <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:views.oclAsType(tree::DTreeItem).target">
-                        <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataField" referenceName="components">
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:attr.name"/>
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="aql:attr"/>
-                        </subModelOperations>
+              <firstModelOperations xsi:type="tool_1:Let" variableName="rootContainer" valueExpression="aql:self.oclAsType(ui::VisualElement).getRoot().oclAsType(ui::Container)">
+                <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllAttributes()" iteratorName="attr">
+                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:not rootContainer.includesFeature(attr)">
+                    <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:views.oclAsType(tree::DTreeItem).target">
+                      <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataField" referenceName="components">
+                        <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:attr.name"/>
+                        <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="aql:attr"/>
                       </subModelOperations>
                     </subModelOperations>
                   </subModelOperations>
-                  <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllRelations()" iteratorName="rel">
-                    <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:not rootContainer.includesFeature(rel)">
-                      <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:views.oclAsType(tree::DTreeItem).target">
-                        <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TabularReferenceField" referenceName="components" variableName="tabularReferenceField">
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:rel.name"/>
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="relationFeature" valueExpression="aql:rel"/>
-                          <subModelOperations xsi:type="tool_1:For" expression="aql:rel.target.getAllAttributes()" iteratorName="attr">
-                            <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:tabularReferenceField">
-                              <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataColumn" referenceName="columns">
-                                <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:attr.name"/>
-                                <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="aql:attr"/>
-                              </subModelOperations>
+                </subModelOperations>
+                <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllRelations()" iteratorName="rel">
+                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:not rootContainer.includesFeature(rel)">
+                    <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:views.oclAsType(tree::DTreeItem).target">
+                      <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TabularReferenceField" referenceName="components" variableName="tabularReferenceField">
+                        <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:rel.name"/>
+                        <subModelOperations xsi:type="tool_1:SetValue" featureName="relationFeature" valueExpression="aql:rel"/>
+                        <subModelOperations xsi:type="tool_1:For" expression="aql:rel.target.getAllAttributes()" iteratorName="attr">
+                          <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:tabularReferenceField">
+                            <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataColumn" referenceName="columns">
+                              <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:attr.name"/>
+                              <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="aql:attr"/>
                             </subModelOperations>
                           </subModelOperations>
                         </subModelOperations>
                       </subModelOperations>
                     </subModelOperations>
                   </subModelOperations>
-                  <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllOperations()" iteratorName="op">
-                    <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:not rootContainer.includesFeature(op) and rootContainer.eContainingFeature().eGet('name') = 'view'">
-                      <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:views.oclAsType(tree::DTreeItem).target">
-                        <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::OperationForm" referenceName="components">
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:op.name"/>
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="operation" valueExpression="aql:op"/>
-                        </subModelOperations>
+                </subModelOperations>
+                <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllOperations()" iteratorName="op">
+                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:not rootContainer.includesFeature(op) and rootContainer.eContainingFeature().eGet('name') = 'view'">
+                    <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:views.oclAsType(tree::DTreeItem).target">
+                      <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::OperationForm" referenceName="components">
+                        <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:op.name"/>
+                        <subModelOperations xsi:type="tool_1:SetValue" featureName="operation" valueExpression="aql:op"/>
                       </subModelOperations>
                     </subModelOperations>
                   </subModelOperations>
@@ -2673,15 +2661,13 @@
           <menuItemDescriptions xsi:type="tool_1:OperationAction" name="addMissingColumnsFromTransferObject" label="Columns from transfer object" precondition="aql:self.oclIsKindOf(ui::Tabular)">
             <view name="views"/>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext">
-                <subModelOperations xsi:type="tool_1:Let" variableName="transferObject" valueExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::ReferenceField).relationFeature.target">
-                  <subModelOperations xsi:type="tool_1:For" expression="aql:transferObject.getAllAttributes()" iteratorName="attr">
-                    <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular)">
-                      <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.columns.oclAsType(ui::DataColumn).dataFeature->excludes(attr)">
-                        <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataColumn" referenceName="columns">
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:attr.name"/>
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="aql:attr"/>
-                        </subModelOperations>
+              <firstModelOperations xsi:type="tool_1:Let" variableName="transferObject" valueExpression="aql:self.oclAsType(ui::ReferenceField).relationFeature.target">
+                <subModelOperations xsi:type="tool_1:For" expression="aql:transferObject.getAllAttributes()" iteratorName="attr">
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular)">
+                    <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.columns.oclAsType(ui::DataColumn).dataFeature->excludes(attr)">
+                      <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataColumn" referenceName="columns">
+                        <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:attr.name"/>
+                        <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="aql:attr"/>
                       </subModelOperations>
                     </subModelOperations>
                   </subModelOperations>
