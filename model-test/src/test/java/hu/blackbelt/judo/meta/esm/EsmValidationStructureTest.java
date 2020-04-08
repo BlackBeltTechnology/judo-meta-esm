@@ -1054,6 +1054,7 @@ public class EsmValidationStructureTest {
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
 				.withRelationMemberType(RelationMemberType.RELATION).withReverseCascadeDelete(true)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
+				.withLower(0).withUpper(1)
 				.withTarget(target).build();
 
 		TransferObjectType transferObjectType = newTransferObjectTypeBuilder().withName("transferObjectType")
@@ -1079,6 +1080,7 @@ public class EsmValidationStructureTest {
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
 				.withRelationMemberType(RelationMemberType.PROPERTY).withReverseCascadeDelete(true)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
+				.withLower(0).withUpper(1)
 				.withGetterExpression("get").withTarget(target).build();
 		relation.setBinding(relation);
 
@@ -1472,6 +1474,7 @@ public class EsmValidationStructureTest {
 				.withRelationMemberType(RelationMemberType.RELATION).withReverseCascadeDelete(true)
 				.withContainment(true).withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withGetterExpression("get").withTarget(target)
+				.withLower(0).withUpper(1)
 				.build();
 		relation.setBinding(relation);
 
