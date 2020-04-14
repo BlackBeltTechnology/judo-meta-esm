@@ -4,6 +4,7 @@ import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilder
 import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newOperationBuilder;
 import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newParameterBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newDataMemberBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newOneWayRelationMemberBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newEntityTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newGeneralizationBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newMappingBuilder;
@@ -32,6 +33,7 @@ import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.type.StringType;
 
@@ -649,6 +651,98 @@ public class EsmValidationOperationTest {
 				"NonAbstractOperationHasImplementation|Non abstract operation: initTwoStatic must have implementation",
 				"NonAbstractOperationHasImplementation|Non abstract operation: initOneStatic must have implementation",
 				"NonAbstractOperationHasImplementation|Non abstract operation: initOne must have implementation"),
+				Collections.emptyList());
+	}
+	
+	@Test
+	void testOperationNameIsValid() throws Exception {
+		log.info("Testing constraints: OperationNameIsNotSetter, OperationNameIsNotGetter");
+		
+		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
+		
+		EntityType parent = newEntityTypeBuilder().withName("parent").build();
+		parent.setMapping(newMappingBuilder().withTarget(parent).build());
+		
+		DataMember attribute1 = newDataMemberBuilder().withName("Attribute1").withDataType(str).build();
+		attribute1.setBinding(attribute1);
+		parent.getAttributes().add(attribute1);
+		
+		OneWayRelationMember relation1 = newOneWayRelationMemberBuilder().withName("relation1").withTarget(parent).build();
+		relation1.setBinding(relation1);
+		parent.getRelations().add(relation1);
+		
+		EntityType entityType = newEntityTypeBuilder().withName("entityType").withGeneralizations(newGeneralizationBuilder().withTarget(parent)).build();
+		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+		
+		DataMember attribute2 = newDataMemberBuilder().withName("attribute2").withDataType(str).build();
+		attribute2.setBinding(attribute2);
+		entityType.getAttributes().add(attribute2);
+		
+		OneWayRelationMember relation2 = newOneWayRelationMemberBuilder().withName("Relation2").withTarget(entityType).build();
+		relation2.setBinding(relation2);
+		entityType.getRelations().add(relation2);
+		
+		Operation operation1 = newOperationBuilder().withName("getRelation1")
+				.withModifier(OperationModifier.NONE)
+				.withCustomImplementation(false).withBinding("")
+				.withBody("// to do")
+				.build();
+		
+		Operation operation2 = newOperationBuilder().withName("getRelation2")
+				.withModifier(OperationModifier.NONE)
+				.withCustomImplementation(false).withBinding("")
+				.withBody("// to do")
+				.build();
+		
+		Operation operation3 = newOperationBuilder().withName("setRelation1")
+				.withModifier(OperationModifier.NONE)
+				.withCustomImplementation(false).withBinding("")
+				.withBody("// to do")
+				.build();
+		
+		Operation operation4 = newOperationBuilder().withName("setRelation2")
+				.withModifier(OperationModifier.NONE)
+				.withCustomImplementation(false).withBinding("")
+				.withBody("// to do")
+				.build();
+		
+		Operation operation5 = newOperationBuilder().withName("getattribute1")
+				.withModifier(OperationModifier.NONE)
+				.withCustomImplementation(false).withBinding("")
+				.withBody("// to do")
+				.build();
+		
+		Operation operation6 = newOperationBuilder().withName("getAttribute2")
+				.withModifier(OperationModifier.NONE)
+				.withCustomImplementation(false).withBinding("")
+				.withBody("// to do")
+				.build();
+		
+		Operation operation7 = newOperationBuilder().withName("setAttribute1")
+				.withModifier(OperationModifier.NONE)
+				.withCustomImplementation(false).withBinding("")
+				.withBody("// to do")
+				.build();
+		
+		Operation operation8 = newOperationBuilder().withName("SETATTRIBUTE2")
+				.withModifier(OperationModifier.NONE)
+				.withCustomImplementation(false).withBinding("")
+				.withBody("// to do")
+				.build();
+		
+		entityType.getOperations().addAll(ImmutableList.of(operation1,operation2,operation3,operation4,operation5,operation6,operation7,operation8));
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, parent, str)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of("OperationNameIsNotSetter|Name of operation setRelation1 cannot be an attribute or relation setter.",
+				"OperationNameIsNotSetter|Name of operation SETATTRIBUTE2 cannot be an attribute or relation setter.",
+				"OperationNameIsNotGetter|Name of operation getattribute1 cannot be an attribute or relation getter.",
+				"OperationNameIsNotSetter|Name of operation setAttribute1 cannot be an attribute or relation setter.",
+				"OperationNameIsNotGetter|Name of operation getRelation1 cannot be an attribute or relation getter.",
+				"OperationNameIsNotSetter|Name of operation setRelation2 cannot be an attribute or relation setter.",
+				"OperationNameIsNotGetter|Name of operation getAttribute2 cannot be an attribute or relation getter.",
+				"OperationNameIsNotGetter|Name of operation getRelation2 cannot be an attribute or relation getter."),
 				Collections.emptyList());
 	}
 }

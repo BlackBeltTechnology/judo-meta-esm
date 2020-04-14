@@ -91,7 +91,17 @@ context ESM!Operation {
 
 context ESM!Operation {
 
-	guard: self.satisfies("NamedElementHasContainer") 
+	guard: self.satisfies("NamedElementHasContainer")
+	
+	constraint OperationNameIsNotSetter {
+		check: not esmUtils.getAllDataMemberAndRelationFeatureNames(self.eContainer()).exists(n | self.name.toLowerCase().equals("set" + n.toLowerCase()))
+		message: "Name of operation " + self.name + " cannot be an attribute or relation setter."
+	}
+	
+	constraint OperationNameIsNotGetter {
+		check: not esmUtils.getAllDataMemberAndRelationFeatureNames(self.eContainer()).exists(n | self.name.toLowerCase().equals("get" + n.toLowerCase()))
+		message: "Name of operation " + self.name + " cannot be an attribute or relation getter."
+	}
 
 	constraint NonAbstractOperationHasImplementation {
 		guard: self.modifier <> ESM!OperationModifier#ABSTRACT
