@@ -1,22 +1,15 @@
 package hu.blackbelt.judo.meta.esm.runtime;
 
-import hu.blackbelt.judo.meta.esm.measure.DurationType;
-import hu.blackbelt.judo.meta.esm.measure.DurationUnit;
-import hu.blackbelt.judo.meta.esm.measure.Measure;
-import hu.blackbelt.judo.meta.esm.measure.Unit;
-import hu.blackbelt.judo.meta.esm.namespace.Model;
-import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
-import hu.blackbelt.judo.meta.esm.namespace.Package;
-import hu.blackbelt.judo.meta.esm.operation.Operation;
-import hu.blackbelt.judo.meta.esm.operation.OperationModifier;
-import hu.blackbelt.judo.meta.esm.structure.DataFeature;
-import hu.blackbelt.judo.meta.esm.structure.DataMember;
-import hu.blackbelt.judo.meta.esm.structure.DataMemberType;
-import hu.blackbelt.judo.meta.esm.structure.EntityType;
-import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
-import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
-import hu.blackbelt.judo.meta.esm.structure.RelationMemberType;
-import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
+import java.util.regex.Pattern;
+import java.util.regex.PatternSyntaxException;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+import java.util.stream.StreamSupport;
 
 import org.eclipse.emf.common.notify.Notifier;
 import org.eclipse.emf.common.util.BasicEList;
@@ -28,16 +21,22 @@ import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.Set;
-import java.util.regex.Pattern;
-import java.util.regex.PatternSyntaxException;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
-import java.util.stream.StreamSupport;
+import hu.blackbelt.judo.meta.esm.measure.DurationType;
+import hu.blackbelt.judo.meta.esm.measure.DurationUnit;
+import hu.blackbelt.judo.meta.esm.measure.Measure;
+import hu.blackbelt.judo.meta.esm.measure.Unit;
+import hu.blackbelt.judo.meta.esm.namespace.Model;
+import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
+import hu.blackbelt.judo.meta.esm.namespace.Package;
+import hu.blackbelt.judo.meta.esm.operation.Operation;
+import hu.blackbelt.judo.meta.esm.operation.OperationModifier;
+import hu.blackbelt.judo.meta.esm.structure.DataMember;
+import hu.blackbelt.judo.meta.esm.structure.DataMemberType;
+import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
+import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
+import hu.blackbelt.judo.meta.esm.structure.RelationMemberType;
+import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 
 public class EsmUtils {
 
@@ -153,9 +152,7 @@ public class EsmUtils {
     }
 
     public static List<String> getAllDataMemberAndRelationFeatureNames(final hu.blackbelt.judo.meta.esm.structure.Class type) {
-    	List<String> names = getAllDataMembers(type).stream().map(a -> a.getName()).collect(Collectors.toList());
-    	names.addAll(getAllRelationFeatures(type).stream().map(r -> r.getName()).collect(Collectors.toList()));
-    	return names;
+    	return Stream.concat(getAllDataMembers(type).stream(),getAllRelationFeatures(type).stream()).map(m -> m.getName()).collect(Collectors.toList());
     }
     
     public static EList<OneWayRelationMember> getAllOneWayRelationMembers(final hu.blackbelt.judo.meta.esm.structure.Class type) {
