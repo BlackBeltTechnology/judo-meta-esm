@@ -151,6 +151,12 @@ public class EsmUtils {
                 .collect(Collectors.toSet()));
     	return relationFeatures;
     }
+
+    public static List<String> getAllDataMemberAndRelationFeatureNames(final hu.blackbelt.judo.meta.esm.structure.Class type) {
+    	List<String> names = getAllDataMembers(type).stream().map(a -> a.getName()).collect(Collectors.toList());
+    	names.addAll(getAllRelationFeatures(type).stream().map(r -> r.getName()).collect(Collectors.toList()));
+    	return names;
+    }
     
     public static EList<OneWayRelationMember> getAllOneWayRelationMembers(final hu.blackbelt.judo.meta.esm.structure.Class type) {
     	EList<OneWayRelationMember> oneWayRelationMembers = new UniqueEList<>();
