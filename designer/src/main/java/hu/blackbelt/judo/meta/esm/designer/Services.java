@@ -167,8 +167,8 @@ public class Services {
     public static boolean isUniqueNameInClass(NamedElement self, Class cls) {
     	UniqueEList<EObject> elements = new UniqueEList<>();
 
-		elements.addAll(getAllAttributes(cls));
-		elements.addAll(getAllRelations(cls));
+		elements.addAll(cls.getAllAttributes());
+		elements.addAll(cls.getAllRelations());
 		
 		if (cls instanceof TransferObjectType) {
 			elements.addAll(getAllOperations((TransferObjectType)cls));
@@ -446,11 +446,11 @@ public class Services {
     	mapping.setTarget(self);
     	trObj.setMapping(mapping);
     	    	
-    	for (Iterator<DataFeature> iterator = getAllAttributes(self).iterator(); iterator.hasNext();) {
+    	for (Iterator<DataFeature> iterator = self.getAllAttributes().iterator(); iterator.hasNext();) {
         	createAttributeBinding(trObj, iterator.next());
         }
     	
-    	for (Iterator<RelationFeature> iterator = getAllRelations(self).iterator(); iterator.hasNext();) {
+    	for (Iterator<RelationFeature> iterator = self.getAllRelations().iterator(); iterator.hasNext();) {
         	createRelationBinding(trObj, iterator.next());
         }
     	
@@ -677,6 +677,7 @@ public class Services {
     			+ ((self.getGetterExpression() != null) ? self.getGetterExpression() : "");
     }
 
+    /*
     public static EList<Class> getSuperClasses(Class self) {
     	UniqueEList<Class> result = new UniqueEList<>();
     	
@@ -686,6 +687,7 @@ public class Services {
 
     	return result;
     }
+    */
 
     // returns true if two operations are compatible
     public static boolean isOperationCompatible(Operation self, Operation operation) {
@@ -749,7 +751,7 @@ public class Services {
     public static EList<Operation> getInheritedOperations(TransferObjectType self) {
     	UniqueEList<Operation> result = new UniqueEList<>();
     	
-    	for (Class cls : getSuperClasses(self)) {
+    	for (Class cls : self.getSuperClasses()) {
     		if (cls instanceof TransferObjectType) {
     			result.addAll(getAllOperations((TransferObjectType)cls));
     		}
@@ -759,7 +761,7 @@ public class Services {
     }
 
 
-    
+    /*
     public static EList<DataFeature> getAllAttributes(Class self) {
     	UniqueEList<DataFeature> tmp = new UniqueEList<>();
 
@@ -772,7 +774,7 @@ public class Services {
     public static EList<DataFeature> getInheritedAttributes(Class self) {
     	UniqueEList<DataFeature> tmp = new UniqueEList<>();
     	
-    	for (Class cls : getSuperClasses(self)) {
+    	for (Class cls : self.getSuperClasses()) {
         	tmp.addAll(getAllAttributes(cls));
     	}
     	
@@ -791,20 +793,21 @@ public class Services {
     public static EList<RelationFeature> getInheritedRelations(Class self) {
     	UniqueEList<RelationFeature> tmp = new UniqueEList<>();
     	
-    	for (Class cls : getSuperClasses(self)) {
+    	for (Class cls : self.getSuperClasses()) {
         	tmp.addAll(getAllRelations(cls));
     	}
     	
     	return tmp;
     }
+    */
     
     // returns all supertypes of a class recursively
     public static EList<Class> getAllSupertypes(Class self) {
     	UniqueEList<Class> tmp = new UniqueEList<>();
     	
-    	tmp.addAll(getSuperClasses(self));
+    	tmp.addAll(self.getSuperClasses());
     	
-    	for (Class cls : getSuperClasses(self)) {
+    	for (Class cls : self.getSuperClasses()) {
         	tmp.addAll(getAllSupertypes(cls));
     	}
     	
@@ -825,7 +828,7 @@ public class Services {
     public static EList<Class> getSubtypes(Class self) {
     	return getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("Class")).stream()
 					.map(e -> (Class)e)
-					.filter(e -> getSuperClasses(e).stream()
+					.filter(e -> e.getSuperClasses().stream()
 								.anyMatch(f -> f == self))
 					.collect(Collectors.toCollection(UniqueEList::new));
     }
