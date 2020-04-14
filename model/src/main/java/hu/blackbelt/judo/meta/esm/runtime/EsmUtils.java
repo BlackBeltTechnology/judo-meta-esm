@@ -438,6 +438,31 @@ public class EsmUtils {
 
         return operationsCollected;
     }
+    
+    public static EList<Operation> getAllOperations(final TransferObjectType transferObjectType) {
+        final EList<Operation> newOperations = transferObjectType.getOperations();
+        final EList<TransferObjectType> visited = new BasicEList<>();
+        visited.add(transferObjectType);
+        return collectInheritedOperations(transferObjectType, newOperations, visited);
+    }
+    
+    private static EList<Operation> collectInheritedOperations(final TransferObjectType transferObjectType, final EList<Operation> operationsCollected, final EList<TransferObjectType> visited) {
+        final List<Operation> newOperations = transferObjectType.getOperations().stream()
+                .filter(op -> !operationsCollected.stream().anyMatch(oc -> Objects.equals(oc.getName(), op.getName())))
+                .collect(Collectors.toList());
+        operationsCollected.addAll(newOperations);
+
+        transferObjectType.getGeneralizations().stream()
+                .map(c -> c.getTarget())
+                .filter(c -> c instanceof TransferObjectType).map(c -> (TransferObjectType) c)
+                .forEach(superTransferObjectType -> {
+                    if (!visited.contains(superTransferObjectType)) {
+                        visited.add(superTransferObjectType);
+                        collectInheritedOperations(superTransferObjectType, operationsCollected, visited);
+                    }
+                });
+        return operationsCollected;
+    }
 
     public static Optional<Operation> getBoundOperationOfEntityTypeByName(final EntityType entityType, final String name) {
         return getAllOperationsOfEntityType(entityType, false, true).stream().filter(op -> Objects.equals(name, op.getName())).findAny();

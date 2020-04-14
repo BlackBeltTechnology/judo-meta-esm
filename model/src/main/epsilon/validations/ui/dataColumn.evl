@@ -1,0 +1,7 @@
+context ESM!DataColumn {
+	
+	constraint DataFeatureIsValid {
+		check: esmUtils.getAllDataMembers(self.eContainer.eContainer).includes(self.dataFeature)
+		message: "Attribute: " + self.dataFeature.name  + " of data column " + self.getFQName() + " must belong to the root type: " + self.eContainer.eContainer.name
+	}
+}
