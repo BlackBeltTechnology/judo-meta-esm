@@ -365,7 +365,7 @@ public class Services {
     	attr.setName(dataFeature.getName());
     	attr.setDataType(dataFeature.getDataType());
     	attr.setRequired(dataFeature.isRequired());
-    	attr.setDataMemberType(DataMemberType.BOUND);
+    	attr.setMemberType(MemberType.BOUND);
     	attr.setBinding(dataFeature);
     	attr.setGetterExpression("");
     	attr.setDefaultExpression("");
@@ -382,7 +382,7 @@ public class Services {
     	rel.setTarget(relationFeature.getTarget());
     	rel.setLower(relationFeature.getLower());
     	rel.setUpper(relationFeature.getUpper());
-    	rel.setRelationMemberType(RelationMemberType.BOUND);
+    	rel.setMemberType(MemberType.BOUND);
     	rel.setBinding(relationFeature);
     	rel.setGetterExpression("");
     	rel.setDefaultExpression("");
@@ -468,7 +468,7 @@ public class Services {
     		
         	while (dataFeatureIter.hasNext()) {
         		DataMember attr = (DataMember)dataFeatureIter.next();
-        		attr.setDataMemberType(DataMemberType.ATTRIBUTE);
+        		attr.setMemberType(MemberType.STORED);
         	}
 
     		Iterator<RelationFeature> relationFeatureIter = owner.getRelations().iterator();
@@ -477,8 +477,8 @@ public class Services {
         		RelationFeature relation = relationFeatureIter.next();
 
         		if (relation instanceof OneWayRelationMember) {
-        			((OneWayRelationMember)relation).setRelationMemberType(RelationMemberType.RELATION);
-        			((OneWayRelationMember)relation).setAggregation(true);
+        			((OneWayRelationMember)relation).setMemberType(MemberType.STORED);
+        			((OneWayRelationMember)relation).setRelationKind(RelationKind.AGGREGATION);
         		}
         	}
 
@@ -489,7 +489,7 @@ public class Services {
         		OneWayRelationMember relation = (OneWayRelationMember)oneWayRelationIter.next();
         		
         		if (relation.getTarget() == owner) {
-        			relation.setRelationMemberType(RelationMemberType.RELATION);
+        			relation.setMemberType(MemberType.STORED);
         		}
         	}    	
     	}
@@ -760,6 +760,11 @@ public class Services {
     	return result;
     }
 
+    public static EList<OperationReference> getVisibleInheritedOperationReferences(TransferObjectType self) {
+    	UniqueEList<OperationReference> tmp = new UniqueEList<>();
+    	for (Operation op : getVisibleInheritedOperations(self)) tmp.add(op.getInherited());
+    	return tmp;
+    }
 
     /*
     public static EList<DataFeature> getAllAttributes(Class self) {
