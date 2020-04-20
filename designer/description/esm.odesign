@@ -561,10 +561,10 @@
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TransferObjectView" referenceName="view" variableName="rootContainer">
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:treeName"/>
-                <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllAttributes()" iteratorName="attr">
+                <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).attributes->concat(rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllInheritedAttributeReferences())" iteratorName="attr">
                   <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:rootContainer">
                     <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataField" referenceName="components">
-                      <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:attr.name"/>
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:attr.getMember().name"/>
                       <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="aql:attr"/>
                     </subModelOperations>
                   </subModelOperations>
@@ -2434,7 +2434,7 @@
           <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
           <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
         </defaultStyle>
-        <subItemMappings name="Component" domainClass="namespace::Element" semanticCandidatesExpression="aql:if self.oclIsKindOf(ui::Container) then self.oclAsType(ui::Container).components else if self.oclIsTypeOf(ui::TabBar) then self.oclAsType(ui::TabBar).tabs else null endif endif" reusedTreeItemMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectView']/@subItemMappings[name='Component']">
+        <subItemMappings name="Component" domainClass="ui::VisualElement" semanticCandidatesExpression="aql:if self.oclIsKindOf(ui::Container) then self.oclAsType(ui::Container).components else if self.oclIsTypeOf(ui::TabBar) then self.oclAsType(ui::TabBar).tabs else null endif endif" reusedTreeItemMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectView']/@subItemMappings[name='Component']">
           <defaultStyle labelExpression="'No name'">
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
@@ -2574,9 +2574,41 @@
           <menuItemDescriptions xsi:type="tool_1:OperationAction" name="createDataField" label="New data field" precondition="aql:self.oclIsKindOf(ui::Container)">
             <view name="views"/>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Container)">
-                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataField" referenceName="components">
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="Field"/>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
+                <subModelOperations xsi:type="tool_1:Let" variableName="container" valueExpression="var:self">
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Container).getRoot().eContainer().oclAsType(structure::TransferObjectType)">
+                    <subModelOperations xsi:type="tool_1:CreateInstance" typeName="structure::DataMember" referenceName="attributes" variableName="instanceAttribute">
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="dataType" valueExpression="aql:if self.getModel().getDefaultPrimitive() &lt;> null then self.getModel().getDefaultPrimitive() else self.getAllInstancesOf(type::Primitive)->sortedBy(t | t.oclAsType(namespace::NamedElement).getFQName())->first() endif"/>
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="defaultExpression" valueExpression="aql:''"/>
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="getterExpression" valueExpression="aql:''"/>
+                      <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType)">
+                        <subModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="aql:self"/>
+                      </subModelOperations>
+                      <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:instanceAttribute">
+                        <subModelOperations xsi:type="tool_1:CreateInstance" typeName="structure::InheritedDataFeatureReference" referenceName="inherited"/>
+                      </subModelOperations>
+                      <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:container">
+                        <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataField" referenceName="components">
+                          <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="var:instanceAttribute"/>
+                        </subModelOperations>
+                      </subModelOperations>
+                      <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="Attribute Dialog">
+                        <buttons labelExpression="Cancel" closeDialogOnClick="true" rollbackChangesOnClose="true"/>
+                        <buttons labelExpression="OK" isEnabledExpression="aql:self.oclAsType(structure::DataMember).dataType &lt;> null" default="true" closeDialogOnClick="true">
+                          <initialOperation>
+                            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
+                              <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:self.name"/>
+                            </firstModelOperations>
+                          </initialOperation>
+                        </buttons>
+                        <page name="Default Page" domainClass="structure::DataMember" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectView']/@popupMenus.0/@menuItemDescriptions.1/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@subModelOperations.0/@subModelOperations.7/@groups.0"/>
+                        <groups name="Default Group" labelExpression="Group" domainClass="structure::DataMember" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.2">
+                          <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
+                        </groups>
+                      </subModelOperations>
+                    </subModelOperations>
+                  </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
             </initialOperation>
@@ -2594,9 +2626,40 @@
           <menuItemDescriptions xsi:type="tool_1:OperationAction" name="createOperationForm" label="New operation form" precondition="aql:self.oclIsKindOf(ui::Container)">
             <view name="views"/>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Container)">
-                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::OperationForm" referenceName="components">
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="Button"/>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
+                <subModelOperations xsi:type="tool_1:Let" variableName="container" valueExpression="var:self">
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Container).getRoot().eContainer().oclAsType(structure::TransferObjectType)">
+                    <subModelOperations xsi:type="tool_1:CreateInstance" typeName="operation::Operation" referenceName="operations" variableName="instanceOperation">
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName('action')"/>
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="body" valueExpression="aql:''"/>
+                      <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType)">
+                        <subModelOperations xsi:type="tool_1:SetValue" featureName="modifier" valueExpression="aql:operation::OperationModifier::STATIC"/>
+                      </subModelOperations>
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="aql:''"/>
+                      <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:instanceOperation">
+                        <subModelOperations xsi:type="tool_1:CreateInstance" typeName="operation::InheritedOperationReference" referenceName="inherited"/>
+                      </subModelOperations>
+                      <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container">
+                        <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::OperationForm" referenceName="components">
+                          <subModelOperations xsi:type="tool_1:SetValue" featureName="operation" valueExpression="var:instanceOperation"/>
+                        </subModelOperations>
+                      </subModelOperations>
+                      <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="Enter new operation name">
+                        <buttons labelExpression="Cancel" closeDialogOnClick="true"/>
+                        <buttons labelExpression="OK" default="true" closeDialogOnClick="true">
+                          <initialOperation>
+                            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
+                              <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:self.name"/>
+                            </firstModelOperations>
+                          </initialOperation>
+                        </buttons>
+                        <page name="Default Page" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectView']/@popupMenus.0/@menuItemDescriptions.3/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@subModelOperations.0/@subModelOperations.6/@groups.0"/>
+                        <groups name="Default Group" labelExpression="Group" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
+                          <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
+                        </groups>
+                      </subModelOperations>
+                    </subModelOperations>
+                  </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
             </initialOperation>
@@ -3230,6 +3293,16 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:TextDescription" name="Operation::EntityPropertiesGroup::Label" labelExpression="Label:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().label">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember()">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
         <controls xsi:type="properties:RadioDescription" name="Operation::EntityPropertiesGroup::Modifier" labelExpression="Modifier:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().modifier" candidatesExpression="aql:Sequence{operation::OperationModifier::NONE, operation::OperationModifier::ABSTRACT, operation::OperationModifier::STATIC}" candidateDisplayExpression="aql:candidate.toString()">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember()">
@@ -3456,8 +3529,8 @@
       </groups>
       <groups name="Operation::TransferObjectPropertiesGroup" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::TransferObjectType)">
         <controls xsi:type="properties:TextDescription" name="Operation::TransferObjectPropertiesGroup::Name" extends="//@extensions.1/@categories.1/@groups.0/@controls.0"/>
-        <controls xsi:type="properties:RadioDescription" name="Operation::TransferObjectPropertiesGroup::Modifier" candidatesExpression="aql:Sequence{operation::OperationModifier::NONE, operation::OperationModifier::STATIC}" extends="//@extensions.1/@categories.1/@groups.0/@controls.1"/>
-        <controls xsi:type="properties:RadioDescription" name="Operation::TransferObjectPropertiesGroup::Initializer" extends="//@extensions.1/@categories.1/@groups.0/@controls.2"/>
+        <controls xsi:type="properties:RadioDescription" name="Operation::TransferObjectPropertiesGroup::Modifier" candidatesExpression="aql:Sequence{operation::OperationModifier::NONE, operation::OperationModifier::STATIC}" extends="//@extensions.1/@categories.1/@groups.0/@controls.2"/>
+        <controls xsi:type="properties:RadioDescription" name="Operation::TransferObjectPropertiesGroup::Initializer" extends="//@extensions.1/@categories.1/@groups.0/@controls.3"/>
         <controls xsi:type="properties:RadioDescription" name="Operation::TransferObjectPropertiesGroup::Bound" labelExpression="Bound:" isEnabledExpression="aql:self.isEnabled() and self.getMember().modifier = operation::OperationModifier::STATIC" valueExpression="aql:self.getMember().bound" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember()">
@@ -3926,6 +3999,18 @@
           </initialOperation>
           <style>
             <labelFontFormat>bold</labelFontFormat>
+            <fontFormat>bold</fontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:TextDescription" name="EntityAttribute::BasicGroup::Label" labelExpression="Label:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().label">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember()">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="var:newValue"/>
+              <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:self.eContainer().oclAsType(namespace::Namespace).updateDemoAcccessPoint()"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
         <controls xsi:type="properties:SelectDescription" name="EntityAttribute::BasicGroup::DataType" labelExpression="Datatype:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().dataType" candidatesExpression="aql:self.getAllInstancesOf(type::Primitive)->sortedBy(t | t.oclAsType(namespace::NamedElement).getFQName())" candidateDisplayExpression="aql:candidate.oclAsType(namespace::NamedElement).getFQName()">
@@ -4038,6 +4123,16 @@
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:TextDescription" name="OneWayRelation::BasicGroup::Label" labelExpression="Label:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().label">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
           <style>
@@ -4209,9 +4304,10 @@
       </pages>
       <groups name="TwoWayRelation::SourceGroup" labelExpression="aql:'Properties of ' + self.getMember().getFQName() + ' ' + self.getMember().getCRUDLabel()" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:TextDescription" name="TwoWayRelation::SourceGroup::Name" extends="//@extensions.4/@categories.2/@groups.0/@controls.0"/>
-        <controls xsi:type="properties:LabelDescription" name="TwoWayRelation::SourceGroup::Target" extends="//@extensions.4/@categories.2/@groups.0/@controls.1"/>
-        <controls xsi:type="properties:SelectDescription" name="TwoWayRelation::SourceGroup::Cardinality" extends="//@extensions.4/@categories.2/@groups.0/@controls.2"/>
-        <controls xsi:type="properties:RadioDescription" name="TwoWayRelation::SourceGroup::RelationKind" candidatesExpression="aql:Sequence{structure::RelationKind::ASSOCIATION, structure::RelationKind::AGGREGATION}" extends="//@extensions.4/@categories.2/@groups.0/@controls.4">
+        <controls xsi:type="properties:TextDescription" name="TwoWayRelation::SourceGroup::Label" extends="//@extensions.4/@categories.2/@groups.0/@controls.1"/>
+        <controls xsi:type="properties:LabelDescription" name="TwoWayRelation::SourceGroup::Target" extends="//@extensions.4/@categories.2/@groups.0/@controls.2"/>
+        <controls xsi:type="properties:SelectDescription" name="TwoWayRelation::SourceGroup::Cardinality" extends="//@extensions.4/@categories.2/@groups.0/@controls.3"/>
+        <controls xsi:type="properties:RadioDescription" name="TwoWayRelation::SourceGroup::RelationKind" candidatesExpression="aql:Sequence{structure::RelationKind::ASSOCIATION, structure::RelationKind::AGGREGATION}" extends="//@extensions.4/@categories.2/@groups.0/@controls.5">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember().oclAsType(structure::TwoWayRelationMember)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="relationKind" valueExpression="aql:newValue"/>
@@ -4284,10 +4380,11 @@
       </pages>
       <groups name="TransferObjectAttribute::BasicGroup" labelExpression="aql:'Properties of ' + self.getFQName()" domainClass="structure::DataFeatureReference" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:TextDescription" name="TransferObjectAttribute::BasicGroup::Name" extends="//@extensions.4/@categories.1/@groups.0/@controls.0"/>
-        <controls xsi:type="properties:SelectDescription" name="TransferObjectAttribute::BasicGroup::DataType" extends="//@extensions.4/@categories.1/@groups.0/@controls.1"/>
-        <controls xsi:type="properties:RadioDescription" name="TransferObjectAttribute::BasicGroup::ReadOnly" extends="//@extensions.4/@categories.1/@groups.0/@controls.2"/>
-        <controls xsi:type="properties:RadioDescription" name="TransferObjectAttribute::BasicGroup::Required" extends="//@extensions.4/@categories.1/@groups.0/@controls.3"/>
-        <controls xsi:type="properties:RadioDescription" name="TransferObjectAttribute::BasicGroup::MemberType" candidatesExpression="aql:if self.getMember().eContainer().isMapped() then Sequence{structure::MemberType::STORED, structure::MemberType::DERIVED, structure::MemberType::BOUND} else Sequence{structure::MemberType::STORED} endif" numberOfColumns="0" extends="//@extensions.4/@categories.1/@groups.0/@controls.4"/>
+        <controls xsi:type="properties:TextDescription" name="TransferObjectAttribute::BasicGroup::Label" extends="//@extensions.4/@categories.1/@groups.0/@controls.1"/>
+        <controls xsi:type="properties:SelectDescription" name="TransferObjectAttribute::BasicGroup::DataType" extends="//@extensions.4/@categories.1/@groups.0/@controls.2"/>
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectAttribute::BasicGroup::ReadOnly" extends="//@extensions.4/@categories.1/@groups.0/@controls.3"/>
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectAttribute::BasicGroup::Required" extends="//@extensions.4/@categories.1/@groups.0/@controls.4"/>
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectAttribute::BasicGroup::MemberType" candidatesExpression="aql:if self.getMember().eContainer().isMapped() then Sequence{structure::MemberType::STORED, structure::MemberType::DERIVED, structure::MemberType::BOUND} else Sequence{structure::MemberType::STORED} endif" numberOfColumns="0" extends="//@extensions.4/@categories.1/@groups.0/@controls.5"/>
       </groups>
       <groups name="TransferObjectAttribute::DerivedGroup" extends="//@extensions.4/@categories.1/@groups.1"/>
       <groups name="TransferObjectAttribute::StoredGroup" labelExpression="aql:self.getMember().memberType.toString()" domainClass="structure::DataFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().memberType = structure::MemberType::STORED">
@@ -4339,10 +4436,11 @@
       </pages>
       <groups name="TransferObjectRelation::BasicGroup" labelExpression="aql:'Properties of ' + self.getMember().getFQName() + ' ' + self.getMember().getCRUDLabel()" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:TextDescription" name="TransferObjectRelation::BasicGroup::Name" extends="//@extensions.4/@categories.2/@groups.0/@controls.0"/>
-        <controls xsi:type="properties:LabelDescription" name="TransferObjectRelation::BasicGroup::Target" extends="//@extensions.4/@categories.2/@groups.0/@controls.1"/>
-        <controls xsi:type="properties:SelectDescription" name="TransferObjectRelation::BasicGroup::Cardinality" extends="//@extensions.4/@categories.2/@groups.0/@controls.2"/>
-        <controls xsi:type="properties:RadioDescription" name="TransferObjectRelation::BasicGroup::MemberType" candidatesExpression="aql:if self.getMember().eContainer().isMapped() then Sequence{structure::MemberType::STORED, structure::MemberType::DERIVED, structure::MemberType::BOUND} else Sequence{structure::MemberType::STORED} endif" numberOfColumns="0" extends="//@extensions.4/@categories.2/@groups.0/@controls.3"/>
-        <controls xsi:type="properties:RadioDescription" name="TransferObjectRelation::BasicGroup::RelationKind" candidatesExpression="aql:Sequence{structure::RelationKind::ASSOCIATION, structure::RelationKind::AGGREGATION}" extends="//@extensions.4/@categories.2/@groups.0/@controls.4"/>
+        <controls xsi:type="properties:TextDescription" name="TransferObjectRelation::BasicGroup::Label" extends="//@extensions.4/@categories.2/@groups.0/@controls.1"/>
+        <controls xsi:type="properties:LabelDescription" name="TransferObjectRelation::BasicGroup::Target" extends="//@extensions.4/@categories.2/@groups.0/@controls.2"/>
+        <controls xsi:type="properties:SelectDescription" name="TransferObjectRelation::BasicGroup::Cardinality" extends="//@extensions.4/@categories.2/@groups.0/@controls.3"/>
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectRelation::BasicGroup::MemberType" candidatesExpression="aql:if self.getMember().eContainer().isMapped() then Sequence{structure::MemberType::STORED, structure::MemberType::DERIVED, structure::MemberType::BOUND} else Sequence{structure::MemberType::STORED} endif" numberOfColumns="0" extends="//@extensions.4/@categories.2/@groups.0/@controls.4"/>
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectRelation::BasicGroup::RelationKind" candidatesExpression="aql:Sequence{structure::RelationKind::ASSOCIATION, structure::RelationKind::AGGREGATION}" extends="//@extensions.4/@categories.2/@groups.0/@controls.5"/>
       </groups>
       <groups name="TransferObjectRelation::DerivedGroup" extends="//@extensions.4/@categories.2/@groups.1"/>
       <groups name="TransferObjectRelation::CRUDGroup" extends="//@extensions.4/@categories.2/@groups.3"/>
@@ -4536,38 +4634,11 @@
       </groups>
     </categories>
     <categories name="DataField">
-      <pages name="DataFieldMain" labelExpression="Main" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.3/@groups.0" extends="//@extensions.7/@categories.0/@pages.0"/>
-      <groups name="DataField::PropertiesGroup" domainClass="ui::DataField" semanticCandidateExpression="var:self" extends="//@extensions.7/@categories.1/@groups.0">
-        <controls xsi:type="properties:TextDescription" name="dataType" labelExpression="Datatype:" isEnabledExpression="aql:false" valueExpression="aql:self.dataFeature.dataType.getFQName()">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
-          </initialOperation>
-        </controls>
-        <controls xsi:type="properties:SelectDescription" name="attribute" labelExpression="Attribute:" valueExpression="aql:self.dataFeature" candidatesExpression="aql:self.eContainerOrSelf(structure::TransferObjectType).getAllAttributes()->sortedBy(a | a.name)->excluding(self.dataFeature)->prepend(self.dataFeature)->excluding(null)->prepend(null)" candidateDisplayExpression="aql:candidate.getFQName()">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-              <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="aql:newValue"/>
-            </firstModelOperations>
-          </initialOperation>
-        </controls>
-      </groups>
+      <pages name="Entity::DataFieldMain" labelExpression="Main" domainClass="structure::DataFeatureReference" semanticCandidateExpression="aql:self.dataFeature" preconditionExpression="aql:self.dataFeature.getMember().eContainer().oclIsTypeOf(structure::EntityType)" groups="//@extensions.4/@categories.1/@groups.0 //@extensions.4/@categories.1/@groups.1 //@extensions.4/@categories.1/@groups.2" extends="//@extensions.7/@categories.0/@pages.0"/>
+      <pages name="TransferObject::DataFieldMain" labelExpression="Main" domainClass="structure::DataFeatureReference" semanticCandidateExpression="aql:self.dataFeature" preconditionExpression="aql:self.dataFeature.getMember().eContainer().oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.1/@groups.0 //@extensions.5/@categories.1/@groups.1 //@extensions.5/@categories.1/@groups.2 //@extensions.5/@categories.1/@groups.3 //@extensions.5/@categories.1/@groups.4" extends="//@extensions.7/@categories.0/@pages.0"/>
     </categories>
     <categories name="OperationForm">
-      <pages name="OperationFormMain" labelExpression="Main" domainClass="ui::OperationForm" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.4/@groups.0" extends="//@extensions.7/@categories.0/@pages.0"/>
-      <groups name="OperationForm::PropertiesGroup" domainClass="ui::OperationForm" semanticCandidateExpression="var:self" extends="//@extensions.7/@categories.1/@groups.0">
-        <controls xsi:type="properties:SelectDescription" name="operation" labelExpression="Operation:" valueExpression="aql:self.operation" candidatesExpression="aql:self.eContainerOrSelf(structure::TransferObjectType).getAllOperations()->sortedBy(a | a.name)->excluding(self.operation)->prepend(self.operation)->excluding(null)->prepend(null)" candidateDisplayExpression="aql:candidate.getDisplayLabel()">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-              <subModelOperations xsi:type="tool_1:SetValue" featureName="operation" valueExpression="aql:newValue"/>
-            </firstModelOperations>
-          </initialOperation>
-        </controls>
-        <controls xsi:type="properties:TextDescription" name="input" labelExpression="Input:" isEnabledExpression="aql:false" valueExpression="aql:if self.operation &lt;> null then self.operation.getInputDisplayLabel() else null endif">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
-          </initialOperation>
-        </controls>
-      </groups>
+      <pages name="OperationFormMain" labelExpression="Main" domainClass="operation::OperationReference" semanticCandidateExpression="aql:self.operation" preconditionExpression="aql:true" groups="//@extensions.1/@categories.1/@groups.0 //@extensions.1/@categories.1/@groups.5 //@extensions.1/@categories.1/@groups.7" extends="//@extensions.7/@categories.0/@pages.0"/>
     </categories>
     <categories name="ReferenceField">
       <pages name="ReferenceFieldMain" labelExpression="Main" domainClass="ui::ReferenceField" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.5/@groups.0" extends="//@extensions.7/@categories.0/@pages.0"/>
