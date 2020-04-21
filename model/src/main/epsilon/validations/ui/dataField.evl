@@ -1,0 +1,7 @@
+context ESM!DataField {
+	
+	constraint DataFeatureIsValid {
+		check: esmUtils.getAllDataMembers(self.getRoot().eContainer).includes(self.dataFeature.getMember())
+		message: "Attribute: " + self.dataFeature.getMember().name  + " of data field " + self.getDisplayLabel() + " must belong to the root type: " + self.getRoot().eContainer.getDisplayLabel()
+	}
+}

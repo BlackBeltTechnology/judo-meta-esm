@@ -1,0 +1,7 @@
+context ESM!ReferenceField {
+
+	constraint RelationFeatureIsValid {
+		check: esmUtils.getAllRelationFeatures(self.getRoot().eContainer).includes(self.relationFeature.getMember())
+		message: "Reference: " + self.relationFeature.getMember().name  + " of reference field " + self.getDisplayLabel()+ " must belong to the root type: " + self.getRoot().eContainer.getDisplayLabel()
+	}
+}
