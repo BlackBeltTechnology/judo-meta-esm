@@ -1,40 +1,40 @@
 context ESM!OneWayRelationMember {
 
-    guard: self.relationMemberType == ESM!RelationMemberType#PROPERTY and self.satisfies("NamedElementHasContainer")
+    guard: self.memberType == ESM!MemberType#DERIVED and self.satisfies("NamedElementHasContainer")
     
 //cannot be reverse cascade delete
-    constraint ReverseCascadeDeleteIsFalseIfTypeIsProperty {
+    constraint NotReverseCascadeDeleteIfDerived {
         check: not self.reverseCascadeDelete
-        message: "One way relation member: " + self.name + " (in: " + self.eContainer.name + ") cannot be reverse cascade delete, if type is property."
+        message: "Derived one way relation: " + self.name + " (in: " + self.eContainer.name + ") cannot be reverse cascade delete."
     }
     
 //default and range expression can be set or not set
     
 //cannot be containment and aggregation if property - regardless of owner type ??
-    constraint ContainmentIsFalseIfTypeIsProperty {
-        check: not self.containment
-        message: "One way relation member: " + self.name + " (in: " + self.eContainer.name + ") cannot be containment, if type is property."
+    constraint NotCompositionIfDerived{
+        check: not self.isComposition()
+        message: "Derived one way relation: " + self.name + " (in: " + self.eContainer.name + ") cannot be composition."
     }
     
 //getter must be set   
-    constraint GetterIsNotEmptyIfTypeIsProperty {
+    constraint GetterIsNotEmptyIfDerived {
         check: self.getterExpression.isDefined() and self.getterExpression.trim().length() > 0
-        message: "Getter of one way relation: " + self.name + " (in: " + self.eContainer.name + ") cannot be empty, if type is property."
+        message: "Getter of derived one way relation: " + self.name + " (in: " + self.eContainer.name + ") cannot be empty."
     }
 
 //constraints on binding:
 
     //binding is self if type is property and owner is entity type
-    critique BindingIsSelfIfTypeIsPropertyAndOwnerIsEntityType {
+    critique BindingIsSelfIfDerivedAndOwnerIsEntityType {
         guard: self.eContainer.isKindOf(ESM!EntityType)
         check: self.binding.isDefined() and self.binding == self
-        message: "One way relation member: " + self.name + " (in entity type: " + self.eContainer.name + ") must bind itself, if type is property."
+        message: "Derived one way relation: " + self.name + " (in entity type: " + self.eContainer.name + ") must bind itself."
     }
     
 //if type is property, createable is false
-    critique NotCreateableIfOneWayRelationMemberTypeIsProperty {
+    critique NotCreateableIfDerived {
         check: not self.isCreateAllowed()
-        message: "One way relation member: " + self.name + " (in: " + self.eContainer.name + ") cannot be createable, if type is property."
+        message: "Derived one way relation: " + self.name + " (in: " + self.eContainer.name + ") cannot be createable."
     }
     
 //no constraint on updateable and deleteable
@@ -42,57 +42,57 @@ context ESM!OneWayRelationMember {
 //constraint on owner and target:
 
     //owner must have mapping
-    constraint ContainerHasMappingIfTypeIsPropertyAndOwnerIsTransferObjectType {
+    constraint ContainerHasMappingIfDerivedAndOwnerIsTransferObjectType {
         check: self.eContainer.mapping.isDefined()
-        message: "Container: " + self.eContainer.name + " must have mapping, because its one way relation member: " + self.name + " is property."
+        message: "Container: " + self.eContainer.name + " of derived one way relation: " + self.name + " must have mapping."
     }
     
     //target must have mapping is type is property
-    constraint TargetHasMappingIfTypeIsProperty {
+    constraint TargetHasMappingIfDerived {
         check: self.target.mapping.isDefined()
-        message: "Target of one way relation member: " + self.name + " must have mapping, because one way relation member is property."
+        message: "Target of derived one way relation member: " + self.name + " must have mapping."
     }
 }
 
 context ESM!OneWayRelationMember {
 
-    guard: self.relationMemberType == ESM!RelationMemberType#RELATION and self.satisfies("NamedElementHasContainer")
+    guard: self.memberType == ESM!MemberType#STORED and self.satisfies("NamedElementHasContainer")
     
                 //owner is transfer object type
 
     //not containment if owner is transfer object type and type is relation
-    constraint NotContainmentIfOwnerIsTransferObjectTypeAndTypeIsRelation {
+    constraint NotCompositionIfStoredAndOwnerIsTransferObjectType {
         guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
-        check: not self.containment
-        message: "One way relation member: " + self.name + " (in: " + self.eContainer.name + ") cannot be containment if owner is transfer object type and type is relation."
+        check: not self.isComposition()
+        message: "Stored one way relation: " + self.name + " in transfer object type: " + self.eContainer.name + " cannot be composition."
     }
     
     //not createable if owner is transfer object type and type is relation
-    constraint NotCreateableIfOwnerIsTransferObjectTypeAndTypeIsRelation {
+    constraint NotCreateableIfStoredAndOwnerIsTransferObjectType {
         guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
         check: not self.isCreateAllowed()
-        message: "One way relation member: " + self.name + " (in: " + self.eContainer.name + ") cannot be createable if owner is transfer object type and type is relation."
+        message: "Stored one way relation: " + self.name + " (in transfer object type: " + self.eContainer.name + ") cannot be createable."
     }
     
     //not updateable if owner is transfer object type and type is relation
-    constraint NotUpdateableIfOwnerIsTransferObjectTypeAndTypeIsRelation {
+    constraint NotUpdateableIfStoredAndOwnerIsTransferObjectType {
         guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
         check: not self.isUpdateAllowed()
-        message: "One way relation member: " + self.name + " (in: " + self.eContainer.name + ") cannot be updateable if owner is transfer object type and type is relation."
+        message: "Stored one way relation: " + self.name + " (in transfer object type: " + self.eContainer.name + ") cannot be updateable."
     }
     
     //not deleteable if owner is transfer object type and type is relation
-    constraint NotDeleteableIfOwnerIsTransferObjectTypeAndTypeIsRelation {
+    constraint NotDeleteableIfStoredAndOwnerIsTransferObjectType{
         guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
         check: not self.isDeleteAllowed()
-        message: "One way relation member: " + self.name + " (in: " + self.eContainer.name + ") cannot be deleteable if owner is transfer object type and type is relation."
+        message: "Stored one way relation: " + self.name + " (in transfer object type: " + self.eContainer.name + ") cannot be deleteable."
     }
     
     //owner must be mapped if owner is transfer object type and aggregation is false
-    constraint OwnerMustBeMappedIfAggregationIsFalse {
-        guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType) and not self.aggregation
+    constraint OwnerIsMappedIfNotAggregation {
+        guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType) and not self.isAggregation()
         check: self.eContainer.mapping.isDefined()
-        message: "Transfer object type owner of one way relation member: " + self.name + " (in: " + self.eContainer.name + ") must be mapped because aggregation is false."
+        message: "Owner of one way relation that is not aggregation: " + self.name + " (in: " + self.eContainer.name + ") must be mapped."
     }
 
                  //owner is entity type
@@ -100,45 +100,38 @@ context ESM!OneWayRelationMember {
     //if container is entity type containment and reverse cascade delete cannot be true at the same time
     constraint NotContainmentAndNotReverseCascadeDelete {
         guard: self.reverseCascadeDelete
-        check: not self.containment
-        message: "One way relation member: " + self.name + " (in: " + self.eContainer.name + ") cannot be containment, if reverse cascade delete is true."
-    }
-    
-    //if owner is entity type aggregation must be true if containment is true
-    constraint AggregationIsTrueIfContainmentIsTrue {
-        guard: self.containment
-        check: self.aggregation
-        message: "One way relation member: " + self.name + " (in: " + self.eContainer.name + ") must be aggregation, if containment is true."
+        check: not self.isComposition()
+        message: "Reverse cascade delete one way relation: " + self.name + " (in: " + self.eContainer.name + ") cannot be containment."
     }
     
     //binding is self if owner is entity type
-    critique BindingIsSelfIfTypeIsRelationAndOwnerIsEntityType {
+    critique BindingIsSelfIfStoredAndOwnerIsEntityType {
         guard: self.eContainer.isKindOf(ESM!EntityType)
         check: self.binding.isDefined() and self.binding == self
-        message: "One way relation member: " + self.name + " (in entity type: " + self.eContainer.name + ") must bind itself, if type is relation."
+        message: "Stored one way relation: " + self.name + " (in entity type: " + self.eContainer.name + ") must bind itself."
     }
 }
 
 context ESM!OneWayRelationMember {
 
-    guard: self.relationMemberType == ESM!RelationMemberType#BOUND and self.satisfies("NamedElementHasContainer")
+    guard: self.memberType == ESM!MemberType#BOUND and self.satisfies("NamedElementHasContainer")
     
     //cannot be bound if owner is entity type
-    constraint ContainerIsNotEntityTypeIfTypeIsBound{
+    constraint ContainerIsNotEntityTypeIfBound{
         check:  self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
-        message: "Type of one way relation member: " + self.name + " (in: " + self.eContainer.name + ") cannot be bound if the container is entity type."
+        message: "One way relation: " + self.name + " (in entity type: " + self.eContainer.name + ") cannot be bound."
     }
     
     //if binding is defined, the container of data member must have mapping, because binding must match the attributes of the target of mapping
-    constraint ContainerHasMappingIfTypeIsBound {
+    constraint ContainerHasMappingIfBound {
         check: self.eContainer.mapping.isDefined()
-        message: "Container of one way relation member: " + self.name + " (in: " + self.eContainer.name + ") must have mapping, if binding is defined."
+        message: "Container of bound one way relation: " + self.name + " (in: " + self.eContainer.name + ") must have mapping."
     }
     
     //target must have mapping
-    constraint TargetHasMappingIfTypeIsBound {
+    constraint TargetHasMappingIfBound {
         check: self.target.mapping.isDefined()
-        message: "Target of one way relation member: " + self.name + " must have mapping, because member is bound."
+        message: "Target of bound one way relation: " + self.name + " must have mapping."
     }
     
     //cannot be reverse cascade delete, but no constraint needed, because owner can only be transfer object type and reverse cascade delete owner cannot be transfer obejct type
@@ -146,49 +139,49 @@ context ESM!OneWayRelationMember {
     //getter, default and range expression can be set or not set
     
     //containment must be false
-    critique ContainmentIsFalseIfTypeIsBound {
-        check: not self.containment
-        message: "One way relation member: " + self.name + " (in: " + self.eContainer.name + ") cannot be aggregation, if type is bound."
+    critique NotContainmentIfBound {
+        check: not self.isComposition()
+        message: "Bound one way relation: " + self.name + " (in: " + self.eContainer.name + ") cannot be composition."
     }
     
     //binding must be set if  type is bound   
-    constraint BindingIsSetIfOneWayRelationMemberTypeIsBound {
+    constraint BindingIsSetIfBound {
         check: self.binding.isDefined()
-        message: "Binding of one way relation: " + self.name + " (in: " + self.eContainer.name + ") must be set, if type is bound."
+        message: "Binding of bound one way relation: " + self.name + " (in: " + self.eContainer.name + ") must be set."
     }
     
     //binding must be one of the relation type one way relation members of the target of mapping of its container
     constraint BindingIsValid {
-        guard: self.satisfiesAll("BindingIsSetIfOneWayRelationMemberTypeIsBound","ContainerHasMappingIfTypeIsBound")
+        guard: self.satisfiesAll("BindingIsSetIfBound","ContainerHasMappingIfBound")
         check: esmUtils.getAllSuperTypes(self.eContainer.mapping.target).including(self.eContainer.mapping.target)
                 .collect(t | t.relations).flatten().includes(self.binding)
-        message: "Binding of one way relation member: " + self.name + " (in: " + self.eContainer.name + ") must match the container's mapping."
+        message: "Binding of one way relation: " + self.name + " (in: " + self.eContainer.name + ") must match the container's mapping."
     }
     
     //target of binding must be type of the target of one way relation member
     constraint BindingTargetIsValid {
-        guard: self.satisfiesAll("BindingIsSetIfOneWayRelationMemberTypeIsBound","ContainerHasMappingIfTypeIsBound","BindingIsValid")
+        guard: self.satisfiesAll("BindingIsSetIfBound","ContainerHasMappingIfBound","BindingIsValid")
         check: esmUtils.getAllSuperTypes(self.binding.target).including(self.binding.target).includes(self.target.mapping.target)
-        message: "Target of binding of one way relation member: " + self.name 
-                + " (in: " + self.eContainer.name + ") must be type of or supertype of the mapping's target of the target of the one way relation member."
+        message: "Binding of one way relation: " + self.name 
+                + " (in: " + self.eContainer.name + ") must reference the type of or supertype of the mapping of the relation's target."
     }
     
     constraint CardinalityMatchesBindingCardinality {
-        guard: self.satisfies("BindingIsSetIfOneWayRelationMemberTypeIsBound")
+        guard: self.satisfies("BindingIsSetIfBound")
         check: self.upper == self.binding.upper and self.lower == self.binding.lower
-        message: "Cardinality upper and lower of one way relation member: "  + self.name + " (in: " + self.eContainer.name + ") must match the cardinality of its binding."
+        message: "Cardinality of bound one way relation: "  + self.name + " (in: " + self.eContainer.name + ") must match the cardinality of its binding."
     }
     
     constraint NotCreateableIfBindingIsProperty {
-        guard: self.satisfies("BindingIsSetIfOneWayRelationMemberTypeIsBound") and self.binding.relationMemberType == ESM!RelationMemberType#PROPERTY
+        guard: self.satisfies("BindingIsSetIfBound") and self.binding.memberType == ESM!MemberType#DERIVED
         check: not self.isCreateAllowed()
-        message: "One way relation member: " + self.name + " cannot be createable, because binding is property."
+        message: "One way relation: " + self.name + " cannot be createable, because binding is derived."
     }
     
     constraint AggregationOnBothSidesAreNotAllowed {
-    	guard: self.satisfiesAll("BindingIsSetIfOneWayRelationMemberTypeIsBound","ContainerHasMappingIfTypeIsBound","BindingIsValid","BindingTargetIsValid")
-    		and self.binding.isKindOf(ESM!TwoWayRelationMember) and self.aggregation
-    	check: not self.target.relations.exists(r | r.aggregation and r.binding.isDefined() and r.binding == self.binding.partner)
+    	guard: self.satisfiesAll("BindingIsSetIfBound","ContainerHasMappingIfBound","BindingIsValid","BindingTargetIsValid")
+    		and self.binding.isKindOf(ESM!TwoWayRelationMember) and self.isAggregation()
+    	check: not self.target.relations.exists(r | r.isAggregation() and r.binding.isDefined() and r.binding == self.binding.partner)
     	message: "Circular aggregation found on relation: " + esmUtils.getOneWayRelationFQName(self)
     }
 }

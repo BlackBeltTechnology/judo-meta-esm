@@ -40,14 +40,16 @@ import hu.blackbelt.judo.meta.esm.operation.OperationModifier;
 import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
-import hu.blackbelt.judo.meta.esm.structure.DataMemberType;
+//import hu.blackbelt.judo.meta.esm.structure.DataMemberType;
 import hu.blackbelt.judo.meta.esm.structure.EntitySequence;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.Generalization;
 import hu.blackbelt.judo.meta.esm.structure.InvariantConstraint;
 import hu.blackbelt.judo.meta.esm.structure.Mapping;
+import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
-import hu.blackbelt.judo.meta.esm.structure.RelationMemberType;
+import hu.blackbelt.judo.meta.esm.structure.RelationKind;
+//import hu.blackbelt.judo.meta.esm.structure.RelationMemberType;
 import hu.blackbelt.judo.meta.esm.structure.StaticData;
 import hu.blackbelt.judo.meta.esm.structure.StaticNavigation;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
@@ -57,7 +59,7 @@ import hu.blackbelt.judo.meta.esm.type.StringType;
 
 public class EsmValidationStructureTest {
 
-	private static final Logger logger = LoggerFactory.getLogger(EsmValidationNamespaceTest.class);
+	private static final Logger logger = LoggerFactory.getLogger(EsmValidationStructureTest.class);
 	private final String createdSourceModelName = "urn:esm.judo-meta-esm";
 	private EsmModel esmModel;
 	private Log log = new Slf4jLog();
@@ -453,10 +455,10 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember member1 = newDataMemberBuilder().withName("member1").withDataType(str)
-				.withDataMemberType(DataMemberType.PROPERTY).build();
+				.withMemberType(MemberType.DERIVED).build();
 		member1.setBinding(member1);
 		DataMember member2 = newDataMemberBuilder().withName("member2").withDataType(str)
-				.withDataMemberType(DataMemberType.PROPERTY).build();
+				.withMemberType(MemberType.DERIVED).build();
 		member2.setBinding(member2);
 
 		EntityType entityType = newEntityTypeBuilder().withName("entityType")
@@ -467,8 +469,8 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"GetterIsNotEmptyIfDataMemberTypeIsProperty|Getter of data member: member1 (in: entityType) cannot be empty, if type is property.",
-				"GetterIsNotEmptyIfDataMemberTypeIsProperty|Getter of data member: member2 (in: entityType) cannot be empty, if type is property."),
+				"GetterIsNotEmptyIfTypeIsDerived|Getter of derived data member: member1 (in: entityType) cannot be empty.",
+				"GetterIsNotEmptyIfTypeIsDerived|Getter of derived data member: member2 (in: entityType) cannot be empty."),
 				Collections.emptyList());
 	}
 
@@ -479,7 +481,7 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember member1 = newDataMemberBuilder().withName("member1").withDataType(str)
-				.withDataMemberType(DataMemberType.PROPERTY).withIdentifier(true)
+				.withMemberType(MemberType.DERIVED).withIdentifier(true)
 				.withGetterExpression("exp").build();
 		member1.setBinding(member1);
 
@@ -491,7 +493,7 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(Collections.emptyList(), ImmutableList.of(
-				"NotIdentifierIfTypeIsProperty|Data member: member1 (in: entityType) cannot be identifier if type is property."));
+				"NotIdentifierIfTypeIsDerived|Derived data member: member1 (in: entityType) cannot be identifier."));
 	}
 
 	@Test
@@ -501,10 +503,10 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember member1 = newDataMemberBuilder().withName("member1").withDataType(str)
-				.withDataMemberType(DataMemberType.PROPERTY).withGetterExpression("exp")
+				.withMemberType(MemberType.DERIVED).withGetterExpression("exp")
 				.build();
 		DataMember member2 = newDataMemberBuilder().withName("member2").withDataType(str)
-				.withDataMemberType(DataMemberType.PROPERTY).withGetterExpression("exp")
+				.withMemberType(MemberType.DERIVED).withGetterExpression("exp")
 				.build();
 		member1.setBinding(member2);
 		member2.setBinding(member1);
@@ -517,8 +519,8 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(Collections.emptyList(), ImmutableList.of(
-				"BindingIsSelfIfTypeIsPropertyAndOwnerIsEntityType|Data member: member1 (in entity type: entityType) must bind itself, if type is property.",
-				"BindingIsSelfIfTypeIsPropertyAndOwnerIsEntityType|Data member: member2 (in entity type: entityType) must bind itself, if type is property."));
+				"BindingIsSelfIfDerivedAndOwnerIsEntityType|Derived data member: member1 (in entity type: entityType) must bind itself.",
+				"BindingIsSelfIfDerivedAndOwnerIsEntityType|Derived data member: member2 (in entity type: entityType) must bind itself."));
 	}
 
 	@Test
@@ -528,7 +530,7 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember member = newDataMemberBuilder().withName("member").withDataType(str)
-				.withDataMemberType(DataMemberType.PROPERTY).withGetterExpression("getter")
+				.withMemberType(MemberType.DERIVED).withGetterExpression("getter")
 				.build();
 
 		TransferObjectType transferObjectType = newTransferObjectTypeBuilder().withName("transferObjectType")
@@ -538,7 +540,7 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"ContainerHasMappingIfTypeIsProperty|Data member: member cannot be property, because the container: transferObjectType does not have mapping."),
+				"ContainerHasMappingIfDerived|Container: transferObjectType of derived data member: member must have mapping."),
 				Collections.emptyList());
 	}
 
@@ -550,10 +552,10 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember bound = newDataMemberBuilder().withName("bound").withDataType(str)
-				.withDataMemberType(DataMemberType.BOUND).build();
+				.withMemberType(MemberType.BOUND).build();
 
 		DataMember attribute = newDataMemberBuilder().withName("attribute").withDataType(str)
-				.withDataMemberType(DataMemberType.ATTRIBUTE)
+				.withMemberType(MemberType.STORED)
 				.build();
 		attribute.setBinding(attribute);
 
@@ -571,18 +573,18 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"ContainerIsNotEntityTypeIfTypeIsBound|Type of data member: bound (in: entityType) cannot be bound if the container is entity type."),
+				"ContainerIsNotEntityTypeIfBound|Entity type cannot contain bound data member: bound (in: entityType)."),
 				Collections.emptyList());
 	}
 
-	@Test
+//	@Test
 	void testNotIdentifierIfTypeIsBound() throws Exception {
 		log.info("Testing critique: NotIdentifierIfTypeIsBound");
 
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember member1 = newDataMemberBuilder().withName("member1").withDataType(str)
-				.withDataMemberType(DataMemberType.BOUND).withIdentifier(true)
+				.withMemberType(MemberType.BOUND).withIdentifier(true)
 				.withGetterExpression("exp").build();
 		member1.setBinding(member1);
 
@@ -594,19 +596,19 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"NotIdentifierIfTypeIsBound|Data member: member1 (in: entityType) cannot be identifier if type is bound.",
-				"ContainerIsNotEntityTypeIfTypeIsBound|Type of data member: member1 (in: entityType) cannot be bound if the container is entity type."),
+				"NotIdentifierIfBound|Bound data member: member1 (in: entityType) cannot be identifier.",
+				"ContainerIsNotEntityTypeIfBound|Entity type cannot contain bound data member: member1 (in: entityType)."),
 				Collections.emptyList());
 	}
 
-	@Test
+//	@Test
 	void testBindingIsDefinedIfTypeIsBoundDataMember() throws Exception {
 		log.info("Testing constraint: BindingIsDefinedIfTypeIsBound");
 
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember bound = newDataMemberBuilder().withName("bound").withDataType(str)
-				.withDataMemberType(DataMemberType.BOUND).build();
+				.withMemberType(MemberType.BOUND).build();
 
 		TransferObjectType transferObjectType = newTransferObjectTypeBuilder().withName("transferObjectType")
 				.withAttributes(bound).build();
@@ -614,8 +616,8 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObjectType, str)).build();
 
 		esmModel.addContent(m);
-		runEpsilon(ImmutableList.of("BindingIsDefinedIfTypeIsBound|"
-				+ "Data member: bound (in: transferObjectType) must have binding, if data member type is bound."),
+		runEpsilon(ImmutableList.of("BindingIsDefinedIfBound|"
+				+ "Bound data member: bound (in: transferObjectType) must have binding."),
 				Collections.emptyList());
 	}
 
@@ -627,11 +629,11 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember attribute1 = newDataMemberBuilder().withName("attribute1").withDataType(str)
-				.withDataMemberType(DataMemberType.ATTRIBUTE)
+				.withMemberType(MemberType.STORED)
 				.build();
 
 		DataMember attribute2 = newDataMemberBuilder().withName("attribute2").withDataType(str)
-				.withDataMemberType(DataMemberType.ATTRIBUTE)
+				.withMemberType(MemberType.STORED)
 				.build();
 		attribute2.setBinding(attribute2);
 
@@ -649,7 +651,7 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(Collections.emptyList(), ImmutableList.of(
-				"BindingIsSelfIfTypeIsAttributeAndOwnerIsEntityType|Binding of data member: attribute1 (in: entityType) must be itself, if type is attribute."));
+				"BindingIsSelfIfStoredAndOwnedByEntityType|Stored data member: attribute1 (in: entityType) should bind itself."));
 	}
 
 	@Test
@@ -659,7 +661,7 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember attribute = newDataMemberBuilder().withName("attribute").withDataType(str)
-				.withDataMemberType(DataMemberType.ATTRIBUTE).withIdentifier(true)
+				.withMemberType(MemberType.STORED).withIdentifier(true)
 				.build();
 
 		TransferObjectType type = newTransferObjectTypeBuilder().withName("type").withAttributes(attribute).build();
@@ -668,18 +670,18 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(Collections.emptyList(), ImmutableList.of(
-				"ContainerIsEntityTypeIfAttributeIsIdentifier|Container should be entity type if data member: attribute is identifier."));
+				"ContainerIsEntityTypeIfStoredIdentifier|Stored identifier data member: attribute should be in entity type."));
 	}
 
 	// dataMember.evl: binding is defined
 	@Test
 	void testContainerHasMappingIfTypeIsBound() throws Exception {
-		log.info("Testing constraint: ContainerHasMappingIfTypeIsBound");
+		log.info("Testing constraint: ContainerHasMappingIfBound");
 
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember bound = newDataMemberBuilder().withName("bound").withDataType(str)
-				.withDataMemberType(DataMemberType.BOUND).build();
+				.withMemberType(MemberType.BOUND).build();
 
 		bound.setBinding(bound);
 
@@ -690,7 +692,7 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"ContainerHasMappingIfTypeIsBound|Container of data member: bound (in: transferObjectType) must have mapping, if binding is defined."),
+				"ContainerHasMappingIfBound|Container of bound data member: bound (in: transferObjectType) must have mapping."),
 				Collections.emptyList());
 	}
 
@@ -701,10 +703,10 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember bound = newDataMemberBuilder().withName("bound").withDataType(str)
-				.withDataMemberType(DataMemberType.BOUND).build();
+				.withMemberType(MemberType.BOUND).build();
 
 		DataMember attribute = newDataMemberBuilder().withName("attribute").withDataType(str)
-				.withDataMemberType(DataMemberType.ATTRIBUTE)
+				.withMemberType(MemberType.STORED)
 				.build();
 		attribute.setBinding(attribute);
 
@@ -737,21 +739,21 @@ public class EsmValidationStructureTest {
 		StringType str2 = newStringTypeBuilder().withName("str2").withMaxLength(128).build();
 
 		DataMember bound = newDataMemberBuilder().withName("bound").withDataType(str1)
-				.withDataMemberType(DataMemberType.BOUND).build();
+				.withMemberType(MemberType.BOUND).build();
 
 		DataMember attribute = newDataMemberBuilder().withName("attribute").withDataType(str2)
-				.withDataMemberType(DataMemberType.ATTRIBUTE)
+				.withMemberType(MemberType.STORED)
 				.build();
 		attribute.setBinding(attribute);
 
 		bound.setBinding(attribute);
 		
 		DataMember boundRequired = newDataMemberBuilder().withName("boundRequired").withDataType(str1)
-				.withDataMemberType(DataMemberType.BOUND).build();
+				.withMemberType(MemberType.BOUND).build();
 
 		DataMember attributeRequired = newDataMemberBuilder().withName("attributeRequired").withDataType(str1)
 				.withRequired(true)
-				.withDataMemberType(DataMemberType.ATTRIBUTE)
+				.withMemberType(MemberType.STORED)
 				.build();
 		attributeRequired.setBinding(attributeRequired);
 
@@ -829,8 +831,8 @@ public class EsmValidationStructureTest {
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
-				.withLower(-2).withUpper(1).withContainment(true)
-				.withAggregation(true).withTarget(target).build();
+				.withLower(-2).withUpper(1).withRelationKind(RelationKind.COMPOSITION)
+				.withTarget(target).build();
 
 		relation.setBinding(relation);
 
@@ -900,8 +902,7 @@ public class EsmValidationStructureTest {
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
-				.withLower(0).withUpper(0).withContainment(true)
-				.withAggregation(true).withTarget(target).build();
+				.withLower(0).withUpper(0).withRelationKind(RelationKind.COMPOSITION).withTarget(target).build();
 
 		relation.setBinding(relation);
 
@@ -1015,8 +1016,8 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target, mapping)).build();
 
 		esmModel.addContent(m);
-		runEpsilon(ImmutableList.of("RelationFeautureOfEntityTypeTargetsEntityType|"
-				+ "Target of relation feature: relation must be entity type, because its container is entity type."),
+		runEpsilon(ImmutableList.of("RelationOfEntityTypeTargetsEntityType|"
+				+ "Target of relation: relation must be entity type, because its container is entity type."),
 				Collections.emptyList());
 	}
 
@@ -1039,7 +1040,7 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target)).build();
 
 		esmModel.addContent(m);
-		runEpsilon(ImmutableList.of("CascadeDeleteOnlyAllowedIfUpperCardinalityIsOne|"
+		runEpsilon(ImmutableList.of("ReverseCascadeDeleteCardinalityIsValid|"
 				+ "Cascade delete behavior only allowed on endpoints if their upper cardinality is 1: relation"),
 				Collections.emptyList());
 	}
@@ -1052,7 +1053,7 @@ public class EsmValidationStructureTest {
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
-				.withRelationMemberType(RelationMemberType.RELATION).withReverseCascadeDelete(true)
+				.withMemberType(MemberType.STORED).withReverseCascadeDelete(true)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withLower(0).withUpper(1)
 				.withTarget(target).build();
@@ -1064,7 +1065,7 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObjectType, target)).build();
 
 		esmModel.addContent(m);
-		runEpsilon(ImmutableList.of("ReverseCascadeDeleteIsFalseIfContainerIsTransferObjectType|"
+		runEpsilon(ImmutableList.of("ReverseCascadeDeleteContainerIsValid|"
 				+ "Relation feature: relation (in: transferObjectType) cannot be reverse cascade delete, because container is transfer object type and not entity type."),
 				Collections.emptyList());
 	}
@@ -1078,7 +1079,7 @@ public class EsmValidationStructureTest {
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
-				.withRelationMemberType(RelationMemberType.PROPERTY).withReverseCascadeDelete(true)
+				.withMemberType(MemberType.DERIVED).withReverseCascadeDelete(true)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withLower(0).withUpper(1)
 				.withGetterExpression("get").withTarget(target).build();
@@ -1092,20 +1093,19 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"ReverseCascadeDeleteIsFalseIfTypeIsProperty|One way relation member: relation (in: entityType) cannot be reverse cascade delete, if type is property."),
+				"NotReverseCascadeDeleteIfDerived|Derived one way relation: relation (in: entityType) cannot be reverse cascade delete."),
 				Collections.emptyList());
 	}
 
 	@Test
 	void testContainmentIsFalseIfTypeIsProperty() throws Exception {
-		log.info("Testing constraint: ContainmentIsFalseIfTypeIsProperty");
+		log.info("Testing constraint: NotCompositionIfDerived");
 
 		EntityType target = newEntityTypeBuilder().withName("target").build();
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
-				.withRelationMemberType(RelationMemberType.PROPERTY).withContainment(true)
-				.withCreateable(false).withDeleteable(false).withUpdateable(false).withGetterExpression("get")
+				.withMemberType(MemberType.DERIVED).withRelationKind(RelationKind.COMPOSITION).withDeleteable(false).withUpdateable(false).withGetterExpression("get")
 				.withTarget(target).build();
 		relation.setBinding(relation);
 
@@ -1117,19 +1117,19 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"ContainmentIsFalseIfTypeIsProperty|One way relation member: relation (in: entityType) cannot be containment, if type is property."),
+				"NotCompositionIfDerived|Derived one way relation: relation (in: entityType) cannot be composition."),
 				Collections.emptyList());
 	}
 
 	@Test
 	void testGetterIsNotEmptyIfOneWayRelationMemberTypeIsProperty() throws Exception {
-		log.info("Testing constraint: GetterIsNotEmptyIfKindIsProperty");
+		log.info("Testing constraint: GetterIsNotEmptyIfDerived");
 
 		EntityType target = newEntityTypeBuilder().withName("target").build();
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
-				.withRelationMemberType(RelationMemberType.PROPERTY)
+				.withMemberType(MemberType.DERIVED)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
 		relation.setBinding(relation);
@@ -1141,20 +1141,20 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target)).build();
 
 		esmModel.addContent(m);
-		runEpsilon(ImmutableList.of("GetterIsNotEmptyIfTypeIsProperty|"
-				+ "Getter of one way relation: relation (in: entityType) cannot be empty, if type is property."),
+		runEpsilon(ImmutableList.of("GetterIsNotEmptyIfDerived|"
+				+ "Getter of derived one way relation: relation (in: entityType) cannot be empty."),
 				Collections.emptyList());
 	}
 
 	@Test
 	void testBindingIsSelfIfKindIsPropertyAndOwnerIsEntityType() throws Exception {
-		log.info("Testing critique: BindingIsSelfIfKindIsPropertyAndOwnerIsEntityType");
+		log.info("Testing critique: BindingIsSelfIfDerivedAndOwnerIsEntityType");
 
 		EntityType target = newEntityTypeBuilder().withName("target").build();
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
-				.withRelationMemberType(RelationMemberType.PROPERTY)
+				.withMemberType(MemberType.DERIVED)
 				.withGetterExpression("exp").withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
 
@@ -1164,13 +1164,13 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target)).build();
 
 		esmModel.addContent(m);
-		runEpsilon(Collections.emptyList(), ImmutableList.of("BindingIsSelfIfTypeIsPropertyAndOwnerIsEntityType|"
-				+ "One way relation member: relation (in entity type: entityType) must bind itself, if type is property."));
+		runEpsilon(Collections.emptyList(), ImmutableList.of("BindingIsSelfIfDerivedAndOwnerIsEntityType|"
+				+ "Derived one way relation: relation (in entity type: entityType) must bind itself."));
 	}
 
 	@Test
 	void testContainerHasMappingIfTypeIsPropertyAndOwnerIsTransferObjectType() throws Exception {
-		log.info("Testing constraint: ContainerHasMappingIfTypeIsPropertyAndOwnerIsTransferObjectType");
+		log.info("Testing constraint: ContainerHasMappingIfDerivedAndOwnerIsTransferObjectType");
 
 		TransferObjectType target = newTransferObjectTypeBuilder().withName("target").build();
 		EntityType entityType = newEntityTypeBuilder().withName("entityType").build();
@@ -1178,7 +1178,7 @@ public class EsmValidationStructureTest {
 		target.setMapping(newMappingBuilder().withTarget(entityType).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
-				.withRelationMemberType(RelationMemberType.PROPERTY)
+				.withMemberType(MemberType.DERIVED)
 				.withGetterExpression("exp").withTarget(target).withCreateable(false)
 				.withDeleteable(false).withUpdateable(false).build();
 
@@ -1188,8 +1188,8 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObjectType, target, entityType)).build();
 
 		esmModel.addContent(m);
-		runEpsilon(ImmutableList.of("ContainerHasMappingIfTypeIsPropertyAndOwnerIsTransferObjectType|"
-				+ "Container: transferObjectType must have mapping, because its one way relation member: relation is property."),
+		runEpsilon(ImmutableList.of("ContainerHasMappingIfDerivedAndOwnerIsTransferObjectType|"
+				+ "Container: transferObjectType of derived one way relation: relation must have mapping."),
 				Collections.emptyList());
 	}
 
@@ -1197,7 +1197,7 @@ public class EsmValidationStructureTest {
 
 	@Test
 	void testOwnerMustBeMappedIfAggregationIsFalse() throws Exception {
-		log.info("Testing constraint: OwnerMustBeMappedIfAggregationIsFalse");
+		log.info("Testing constraint: OwnerIsMappedIfNotAggregation");
 
 		TransferObjectType target = newTransferObjectTypeBuilder().withName("target").build();
 
@@ -1206,8 +1206,8 @@ public class EsmValidationStructureTest {
 
 		target.setMapping(newMappingBuilder().withTarget(targetOfTarget).build());
 
-		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation").withContainment(false)
-				.withRelationMemberType(RelationMemberType.RELATION)
+		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation").withRelationKind(RelationKind.ASSOCIATION)
+				.withMemberType(MemberType.STORED)
 				.withTarget(target).withCreateable(false).withDeleteable(false)
 				.withUpdateable(false).build();
 
@@ -1219,19 +1219,20 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"OwnerMustBeMappedIfAggregationIsFalse|Transfer object type owner of one way relation member: relation (in: transferObjectType) must be mapped because aggregation is false."),
+				"OwnerIsMappedIfNotAggregation|"
+				+ "Owner of one way relation that is not aggregation: relation (in: transferObjectType) must be mapped."),
 				Collections.emptyList());
 	}
 
 	@Test
 	void testBindingIsSelfIfKindIsRelationAndOwnerIsEntityType() throws Exception {
-		log.info("Testing constraint: BindingIsSelfIfKindIsRelationAndOwnerIsEntityType");
+		log.info("Testing constraint: BindingIsSelfIfStoredAndOwnerIsEntityType");
 
 		EntityType target = newEntityTypeBuilder().withName("target").build();
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
-				.withRelationMemberType(RelationMemberType.RELATION)
+				.withMemberType(MemberType.STORED)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
 
@@ -1241,20 +1242,20 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target)).build();
 
 		esmModel.addContent(m);
-		runEpsilon(Collections.emptyList(), ImmutableList.of("BindingIsSelfIfTypeIsRelationAndOwnerIsEntityType|"
-				+ "One way relation member: relation (in entity type: entityType) must bind itself, if type is relation."));
+		runEpsilon(Collections.emptyList(),
+				ImmutableList.of("BindingIsSelfIfStoredAndOwnerIsEntityType|Stored one way relation: relation (in entity type: entityType) must bind itself."));
 	}
 
 	// oneWayRelationMember.evl: kind = bound
 	@Test
 	void testBindingIsDefinedIfKindIsBoundOneWayRelationMember() throws Exception {
-		log.info("Testing constraint: BindingIsSetIfOneWayRelationMemberTypeIsBound");
+		log.info("Testing constraint: BindingIsSetIfBound");
 
 		EntityType target = newEntityTypeBuilder().withName("target").build();
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 
 		OneWayRelationMember bound = newOneWayRelationMemberBuilder().withName("bound")
-				.withRelationMemberType(RelationMemberType.BOUND)
+				.withMemberType(MemberType.BOUND)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
 
@@ -1266,15 +1267,8 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(
-				ImmutableList.of("BindingIsSetIfOneWayRelationMemberTypeIsBound|"
-						+ "Binding of one way relation: bound (in: transferObjectType) must be set, if type is bound."),
+				ImmutableList.of("BindingIsSetIfBound|Binding of bound one way relation: bound (in: transferObjectType) must be set."),
 				Collections.emptyList());
-	}
-
-	@Test
-	void testNotCreateableIfBindingIsProperty() throws Exception {
-		log.info("Testing constraint: NotCreateableIfBindingIsProperty");
-
 	}
 
 	@Test
@@ -1288,7 +1282,7 @@ public class EsmValidationStructureTest {
 		EntityType target = newEntityTypeBuilder().withName("target").build();
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 		OneWayRelationMember binding = newOneWayRelationMemberBuilder().withName("binding")
-				.withRelationMemberType(RelationMemberType.RELATION)
+				.withMemberType(MemberType.STORED)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
 		binding.setBinding(binding);
@@ -1296,7 +1290,7 @@ public class EsmValidationStructureTest {
 		entityType.getRelations().add(binding);
 
 		OneWayRelationMember bound = newOneWayRelationMemberBuilder().withName("bound")
-				.withRelationMemberType(RelationMemberType.BOUND)
+				.withMemberType(MemberType.BOUND)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
 
@@ -1309,7 +1303,7 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"ContainerHasMappingIfTypeIsBound|Container of one way relation member: bound (in: transferObject) must have mapping, if binding is defined."),
+				"ContainerHasMappingIfBound|Container of bound one way relation: bound (in: transferObject) must have mapping."),
 				Collections.emptyList());
 	}
 
@@ -1325,7 +1319,7 @@ public class EsmValidationStructureTest {
 		EntityType target = newEntityTypeBuilder().withName("target").build();
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 		OneWayRelationMember binding = newOneWayRelationMemberBuilder().withName("binding")
-				.withRelationMemberType(RelationMemberType.RELATION)
+				.withMemberType(MemberType.STORED)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
 		binding.setBinding(binding);
@@ -1335,7 +1329,7 @@ public class EsmValidationStructureTest {
 		wrongTarget.getRelations().add(binding);
 
 		OneWayRelationMember bound = newOneWayRelationMemberBuilder().withName("bound")
-				.withRelationMemberType(RelationMemberType.BOUND)
+				.withMemberType(MemberType.BOUND)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
 
@@ -1346,8 +1340,7 @@ public class EsmValidationStructureTest {
 				.withElements(ImmutableList.of(transferObject, entityType, target, wrongTarget)).build();
 
 		esmModel.addContent(m);
-		runEpsilon(ImmutableList.of("BindingIsValid|"
-				+ "Binding of one way relation member: bound (in: transferObject) must match the container's mapping."),
+		runEpsilon(ImmutableList.of("BindingIsValid|Binding of one way relation: bound (in: transferObject) must match the container's mapping."),
 				Collections.emptyList());
 	}
 
@@ -1363,7 +1356,7 @@ public class EsmValidationStructureTest {
 		EntityType target = newEntityTypeBuilder().withName("target").build();
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 		OneWayRelationMember binding = newOneWayRelationMemberBuilder().withName("binding")
-				.withRelationMemberType(RelationMemberType.RELATION)
+				.withMemberType(MemberType.STORED)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
 		binding.setBinding(binding);
@@ -1374,7 +1367,7 @@ public class EsmValidationStructureTest {
 		wrongTarget.setMapping(newMappingBuilder().withTarget(wrongTarget).build());
 
 		OneWayRelationMember bound = newOneWayRelationMemberBuilder().withName("bound")
-				.withRelationMemberType(RelationMemberType.BOUND)
+				.withMemberType(MemberType.BOUND)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(wrongTarget).build();
 
@@ -1386,7 +1379,7 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"BindingTargetIsValid|Target of binding of one way relation member: bound (in: transferObject) must be type of or supertype of the mapping's target of the target of the one way relation member."),
+				"BindingTargetIsValid|Binding of one way relation: bound (in: transferObject) must reference the type of or supertype of the mapping of the relation's target."),
 				Collections.emptyList());
 	}
 
@@ -1405,12 +1398,12 @@ public class EsmValidationStructureTest {
 		target.setMapping(newMappingBuilder().withTarget(targetMapping).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("bound")
-				.withRelationMemberType(RelationMemberType.RELATION)
+				.withMemberType(MemberType.STORED)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(targetMapping).build();
 
 		OneWayRelationMember transferRelation = newOneWayRelationMemberBuilder().withName("binding")
-				.withRelationMemberType(RelationMemberType.BOUND)
+				.withMemberType(MemberType.BOUND)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withUpper(6)
 				.withLower(2)
@@ -1426,7 +1419,7 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"CardinalityMatchesBindingCardinality|Cardinality upper and lower of one way relation member: binding (in: transferObject) must match the cardinality of its binding."),
+				"CardinalityMatchesBindingCardinality|Cardinality of bound one way relation: binding (in: transferObject) must match the cardinality of its binding."),
 				Collections.emptyList());
 	}
 
@@ -1440,7 +1433,7 @@ public class EsmValidationStructureTest {
 		EntityType target = newEntityTypeBuilder().withName("target").build();
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 		OneWayRelationMember binding = newOneWayRelationMemberBuilder().withName("binding")
-				.withRelationMemberType(RelationMemberType.RELATION)
+				.withMemberType(MemberType.STORED)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
 		binding.setBinding(binding);
@@ -1448,7 +1441,7 @@ public class EsmValidationStructureTest {
 		entityType.getRelations().add(binding);
 
 		OneWayRelationMember bound = newOneWayRelationMemberBuilder().withName("bound")
-				.withRelationMemberType(RelationMemberType.BOUND)
+				.withMemberType(MemberType.BOUND)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
 
@@ -1459,7 +1452,7 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"ContainerIsNotEntityTypeIfTypeIsBound|Type of one way relation member: bound (in: entityType) cannot be bound if the container is entity type."),
+				"ContainerIsNotEntityTypeIfBound|One way relation: bound (in entity type: entityType) cannot be bound."),
 				Collections.emptyList());
 	}
 
@@ -1471,8 +1464,8 @@ public class EsmValidationStructureTest {
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
-				.withRelationMemberType(RelationMemberType.RELATION).withReverseCascadeDelete(true)
-				.withContainment(true).withCreateable(false).withDeleteable(false).withUpdateable(false)
+				.withMemberType(MemberType.STORED).withReverseCascadeDelete(true)
+				.withRelationKind(RelationKind.COMPOSITION).withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withGetterExpression("get").withTarget(target)
 				.withLower(0).withUpper(1)
 				.build();
@@ -1486,8 +1479,7 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"NotContainmentAndNotReverseCascadeDelete|One way relation member: relation (in: entityType) cannot be containment, if reverse cascade delete is true.",
-				"AggregationIsTrueIfContainmentIsTrue|One way relation member: relation (in: entityType) must be aggregation, if containment is true."),
+				"NotContainmentAndNotReverseCascadeDelete|Reverse cascade delete one way relation: relation (in: entityType) cannot be containment."),
 				Collections.emptyList());
 	}
 	
@@ -1655,8 +1647,9 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"TwoWayRelationMemberContainerIsEntityType|Container of two way relation member: thatRelation must be entity type",
-				"RelationFeautureOfEntityTypeTargetsEntityType|Target of relation feature: thisRelation must be entity type, because its container is entity type."),
+				"TwoWayRelationContainerIsEntityType|Container of bidirectional association: thatRelation must be entity type",
+				"RelationOfEntityTypeTargetsEntityType|"
+				+ "Target of relation: thisRelation must be entity type, because its container is entity type."),
 				Collections.emptyList());
 	}
 	
@@ -1671,11 +1664,13 @@ public class EsmValidationStructureTest {
 		thatType.setMapping(newMappingBuilder().withTarget(thatType).build());
 
 		TwoWayRelationMember thisRelation = newTwoWayRelationMemberBuilder().withName("thisRelation")
-				.withCreateable(false).withDeleteable(false).withUpdateable(false).withAggregation(true)
+				.withCreateable(false).withDeleteable(false).withUpdateable(false)
+				.withRelationKind(RelationKind.AGGREGATION)
 				.withTarget(thatType).build();
 
 		TwoWayRelationMember thatRelation = newTwoWayRelationMemberBuilder().withName("thatRelation")
-				.withCreateable(false).withDeleteable(false).withUpdateable(false).withAggregation(true)
+				.withCreateable(false).withDeleteable(false).withUpdateable(false)
+				.withRelationKind(RelationKind.AGGREGATION)
 				.withTarget(thisType).build();
 
 		thisType.getRelations().add(thisRelation);
@@ -1688,8 +1683,8 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"AggregationOnBothSidesAreNotAllowed|Partner relation of two way relation member: thisRelation(in: this) cannot be aggregation.",
-				"AggregationOnBothSidesAreNotAllowed|Partner relation of two way relation member: thatRelation(in: that) cannot be aggregation."),
+				"AggregationOnBothSidesAreNotAllowed|Partner of bidirectional association: thatRelation(in: that) cannot be aggregation.",
+				"AggregationOnBothSidesAreNotAllowed|Partner of bidirectional association: thisRelation(in: this) cannot be aggregation."),
 				Collections.emptyList());
 	}
 
@@ -2227,11 +2222,11 @@ public class EsmValidationStructureTest {
 		orderDetail.getAttributes().add(quantity);
 		
 		OneWayRelationMember details = newOneWayRelationMemberBuilder().withName("details").withTarget(orderDetail)
-				.withContainment(true).withAggregation(true).build();
+				.withRelationKind(RelationKind.COMPOSITION).build();
 		details.setBinding(details);
 		order.getRelations().add(details);
 		
-		OneWayRelationMember products = newOneWayRelationMemberBuilder().withName("products").withTarget(product).withContainment(false)
+		OneWayRelationMember products = newOneWayRelationMemberBuilder().withName("products").withTarget(product)
 				.withLower(1).withUpper(1).build();
 		products.setBinding(products);
 		orderDetail.getRelations().add(products);
@@ -2251,15 +2246,17 @@ public class EsmValidationStructureTest {
 				.withMapping(newMappingBuilder().withTarget(orderDetail).build())
 				.build();
 		
-		OneWayRelationMember items = newOneWayRelationMemberBuilder().withName("items").withTarget(orderItem1).withAggregation(true)
-				.withRelationMemberType(RelationMemberType.BOUND)
+		OneWayRelationMember items = newOneWayRelationMemberBuilder().withName("items").withTarget(orderItem1)
+				.withRelationKind(RelationKind.AGGREGATION)
+				.withMemberType(MemberType.BOUND)
 				.withCreateable(true)
 				.build();
 		items.setBinding(details);
 		orderInfo.getRelations().add(items);
 		
-		OneWayRelationMember items2 = newOneWayRelationMemberBuilder().withName("items2").withTarget(orderItem2).withAggregation(true)
-				.withRelationMemberType(RelationMemberType.BOUND)
+		OneWayRelationMember items2 = newOneWayRelationMemberBuilder().withName("items2").withTarget(orderItem2)
+				.withRelationKind(RelationKind.AGGREGATION)
+				.withMemberType(MemberType.BOUND)
 				.withCreateable(true)
 				.build();
 		items2.setBinding(details);
@@ -2267,7 +2264,7 @@ public class EsmValidationStructureTest {
 		
 		DataMember q = newDataMemberBuilder().withName("quantity").withDataType(numeric)
 				.withRequired(true)
-				.withDataMemberType(DataMemberType.BOUND)
+				.withMemberType(MemberType.BOUND)
 				.build();
 		orderItem2.getAttributes().add(q);
 	
@@ -2278,7 +2275,7 @@ public class EsmValidationStructureTest {
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
 				"AllRequiredFeaturesHaveBindingIfCreatable|orderItem1 is used by create operation and excludes required features: unitPrice, quantity, products",
-				"BindingIsDefinedIfTypeIsBound|Data member: quantity (in: orderItem2) must have binding, if data member type is bound."),
+				"BindingIsDefinedIfBound|Bound data member: quantity (in: orderItem2) must have binding."),
 				Collections.emptyList());
 	}
 	
@@ -2309,17 +2306,19 @@ public class EsmValidationStructureTest {
 		TransferObjectType thatTransfer = newTransferObjectTypeBuilder().withName("thatTransfer")
 				.withMapping(newMappingBuilder().withTarget(thatType).build()).build();
 
-		OneWayRelationMember thisBound = newOneWayRelationMemberBuilder().withName("thisBound").withAggregation(true)
+		OneWayRelationMember thisBound = newOneWayRelationMemberBuilder().withName("thisBound")
+				.withRelationKind(RelationKind.AGGREGATION)
 				.withBinding(thisRelation)
 				.withTarget(thatTransfer)
-				.withRelationMemberType(RelationMemberType.BOUND)
+				.withMemberType(MemberType.BOUND)
 				.build();
 		thisTransfer.getRelations().add(thisBound);
 		
-		OneWayRelationMember thatBound = newOneWayRelationMemberBuilder().withName("thatBound").withAggregation(true)
+		OneWayRelationMember thatBound = newOneWayRelationMemberBuilder().withName("thatBound")
+				.withRelationKind(RelationKind.AGGREGATION)
 				.withBinding(thatRelation)
 				.withTarget(thisTransfer)
-				.withRelationMemberType(RelationMemberType.BOUND)
+				.withMemberType(MemberType.BOUND)
 				.build();
 		thatTransfer.getRelations().add(thatBound);
 		
@@ -2360,12 +2359,13 @@ public class EsmValidationStructureTest {
 				.build();
 		
 		OneWayRelationMember details = newOneWayRelationMemberBuilder().withName("details").withTarget(orderDetail)
-				.withContainment(true).withAggregation(true).build();
+				.withRelationKind(RelationKind.COMPOSITION).build();
 		details.setBinding(details);
 		order.getRelations().add(details);
 		
-		OneWayRelationMember items = newOneWayRelationMemberBuilder().withName("items").withTarget(orderItem).withAggregation(true)
-				.withRelationMemberType(RelationMemberType.BOUND)
+		OneWayRelationMember items = newOneWayRelationMemberBuilder().withName("items").withTarget(orderItem)
+				.withRelationKind(RelationKind.AGGREGATION)
+				.withMemberType(MemberType.BOUND)
 				.withCreateable(true)
 				.build();
 		items.setBinding(details);

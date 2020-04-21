@@ -31,11 +31,10 @@ import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationModifier;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
-import hu.blackbelt.judo.meta.esm.structure.DataMemberType;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
-import hu.blackbelt.judo.meta.esm.structure.RelationMemberType;
+import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 
 public class EsmUtils {
@@ -173,22 +172,19 @@ public class EsmUtils {
     public static Set<String> getUnboundRequiredFeaturesOfMappingTarget(final TransferObjectType transferObject) {
     	if (transferObject instanceof EntityType || !transferObject.isMapped()) return new HashSet<String>();
     	
-    	Set<String> names = getAllRelationFeatures(transferObject.getMapping().getTarget()).stream()
+    	Stream<String> rNames = getAllRelationFeatures(transferObject.getMapping().getTarget()).stream()
     			.filter(r -> r.getLower() > 0)
-    			.map(r -> r.getName())
-    			.collect(Collectors.toSet());
-    	
-    	names.addAll(getAllDataMembers(transferObject.getMapping().getTarget()).stream()
+    			.map(r -> r.getName());
+    	Stream<String> aNames = getAllDataMembers(transferObject.getMapping().getTarget()).stream()
     			.filter(a -> a.isRequired())
-    			.map(a -> a.getName())
-    			.collect(Collectors.toSet()));
+    			.map(r -> r.getName());
     	
     	Set<OneWayRelationMember> boundRelations = getAllOneWayRelationMembers(transferObject).stream()
-    			.filter(r -> r.getRelationMemberType() == RelationMemberType.BOUND)
-    			.collect(Collectors.toSet());
+    			.filter(r -> r.getMemberType() == MemberType.BOUND).collect(Collectors.toSet());
     	Set<DataMember> boundAttributes = getAllDataMembers(transferObject).stream()
-    			.filter(a -> a.getDataMemberType() == DataMemberType.BOUND)
-    			.collect(Collectors.toSet());
+    			.filter(a -> a.getMemberType() == MemberType.BOUND).collect(Collectors.toSet());
+    	
+    	Set<String> names = Stream.concat(rNames, aNames).collect(Collectors.toSet());
     	
     	names.removeIf(n -> boundRelations.stream().anyMatch(r -> r.getBinding() != null && r.getBinding().getName().equalsIgnoreCase(n)) || 
     						boundAttributes.stream().anyMatch(a -> a.getBinding() != null && a.getBinding().getName().equalsIgnoreCase(n)));

@@ -9,6 +9,6 @@ public class NorthwindEsmModelTest {
 
     @Test
     public void testModelIsValid() throws Exception {
-    	EsmModel esmModel = NorthwindEsmModel.fullDemo();    		
+    	//EsmModel esmModel = NorthwindEsmModel.fullDemo();    		
     }
 }
