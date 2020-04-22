@@ -5,6 +5,11 @@ context ESM!TwoWayRelationMember {
         check: self.memberType == ESM!MemberType#STORED
         message: "Bidirectional association: " + self.name + " must be stored."
     }
+}
+
+context ESM!TwoWayRelationMember {
+
+	guard: self.satisfies("TwoWayRelationIsStored")
 	
 //constraints on owner and target:
 
@@ -31,7 +36,7 @@ context ESM!TwoWayRelationMember {
     // target and partner types must be aligned
     constraint ValidPartnerType {
         check: self.partner.eContainer = self.target and self.partner.target = self.eContainer
-        message: "Invalid partner type: " + self.partner.name + " for " + self.name
+        message: "Invalid partner relation: " + self.partner.name + " of relation: " + self.name
     }
 
 //critique on lower cardinality
