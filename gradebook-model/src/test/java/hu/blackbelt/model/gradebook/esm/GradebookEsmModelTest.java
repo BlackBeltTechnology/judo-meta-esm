@@ -9,6 +9,6 @@ public class GradebookEsmModelTest {
 
     @Test
     public void testModelIsValid() throws Exception {
-    	//EsmModel esmModel = GradebookEsmModel.fullDemo();    		
+    	EsmModel esmModel = GradebookEsmModel.fullDemo();    		
     }
 }
