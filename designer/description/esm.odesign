@@ -835,7 +835,7 @@
         </edgeMappings>
         <containerMappings name="EntityType" detailDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.10/@ownedTools[name='createTransferObjectView'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.10/@ownedTools[name='createTransferObjectForm'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.10/@ownedTools[name='createTransferObjectTable']" navigationDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.10/@ownedTools[name='navigateView'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.10/@ownedTools[name='navigateForm'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.10/@ownedTools[name='navigateTable']" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.2/@ownedTools[name='deleteEntityType']" labelDirectEdit="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='editLabel']" createElements="false" domainClass="structure::EntityType" childrenPresentation="VerticalStack">
           <subContainerMappings name="AttributeCompartment" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" semanticCandidatesExpression="var:self" domainClass="structure::EntityType" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.0/@ownedTools[name='dropAttribute']" childrenPresentation="List">
-            <subNodeMappings name="Attribute" semanticCandidatesExpression="feature:attributes" domainClass="structure::DataFeatureReference">
+            <subNodeMappings name="Attribute" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.2/@ownedTools[name='deleteAttribute']" semanticCandidatesExpression="feature:attributes" domainClass="structure::DataFeatureReference">
               <style xsi:type="style:SquareDescription" labelExpression="aql:self.getMember().getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
                 <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
                 <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
@@ -1131,6 +1131,14 @@
             <containerView name="containerView"/>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:element.deleteRelation()"/>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:DeleteElementDescription" name="deleteAttribute">
+            <element name="element"/>
+            <elementView name="elementView"/>
+            <containerView name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:element.oclAsType(structure::DataFeature).deleteDataFeature()"/>
             </initialOperation>
           </ownedTools>
         </toolSections>
@@ -1824,7 +1832,7 @@
             <elementView name="elementView"/>
             <containerView name="containerView"/>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:RemoveElement"/>
+              <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:element.oclAsType(structure::DataFeature).deleteDataFeature()"/>
             </initialOperation>
           </ownedTools>
           <ownedTools xsi:type="tool:DeleteElementDescription" name="deleteRelation" precondition="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType)">
@@ -1832,7 +1840,7 @@
             <elementView name="elementView"/>
             <containerView name="containerView"/>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:RemoveElement"/>
+              <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:element.deleteRelation()"/>
             </initialOperation>
           </ownedTools>
           <ownedTools xsi:type="tool:DeleteElementDescription" name="deleteAccessPoint" precondition="aql:not self.demo">
@@ -2498,15 +2506,21 @@
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
           </style>
         </conditionalStyles>
-        <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::OperationForm) and self.getOperationReference().oclIsKindOf(operation::Operation)">
+        <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::OperationForm) and self.getOperationReference() &lt;> null and self.getOperationReference().oclIsKindOf(operation::Operation)">
           <style labelExpression="aql:self.oclAsType(ui::Component).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/operationform.gif">
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
           </style>
         </conditionalStyles>
-        <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::OperationForm) and self.getOperationReference().oclIsKindOf(operation::InheritedOperationReference)">
+        <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::OperationForm) and self.getOperationReference() &lt;> null and self.getOperationReference().oclIsKindOf(operation::InheritedOperationReference)">
           <style labelExpression="aql:self.oclAsType(ui::Component).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/operationform.gif">
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+            <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+          </style>
+        </conditionalStyles>
+        <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::OperationForm) and self.getOperationReference() = null">
+          <style labelExpression="aql:'Uknown operation: ' + self.oclAsType(ui::OperationForm).operation" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/operationform.gif">
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='red']"/>
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
           </style>
         </conditionalStyles>

@@ -11,6 +11,9 @@ import org.eclipse.sirius.diagram.*;
 import org.eclipse.sirius.diagram.ui.tools.api.editor.DDiagramEditor;
 
 import hu.blackbelt.judo.meta.esm.type.*;
+import hu.blackbelt.judo.meta.esm.ui.DataColumn;
+import hu.blackbelt.judo.meta.esm.ui.DataField;
+import hu.blackbelt.judo.meta.esm.ui.ReferenceField;
 import hu.blackbelt.judo.meta.esm.structure.*;
 import hu.blackbelt.judo.meta.esm.structure.Class;
 import hu.blackbelt.judo.meta.esm.measure.*;
@@ -568,9 +571,39 @@ public class Services {
 		return true;
 	}
 
+    // deletes the attribute and references to it
+    public static Boolean deleteAttribute(DataFeature self) {
+    	Collection<EStructuralFeature.Setting> usages = EcoreUtil.UsageCrossReferencer.find(self, self.eResource());
+    	usages.addAll(EcoreUtil.UsageCrossReferencer.find(self.getInherited(), self.eResource()));
+    	
+    	for (EStructuralFeature.Setting use : usages) {
+    		if (use.getEObject() instanceof DataField || use.getEObject() instanceof DataColumn) {
+    			EcoreUtil.remove(use.getEObject());
+    		}
+    	}
+
+    	EcoreUtil.remove(self);
+    	
+    	return true;
+    }
+    
     // deletes the relation and its partner if it exists
 	public static Boolean deleteRelation(RelationFeature self) {
-		if (self instanceof TwoWayRelationMember) {
+    	Collection<EStructuralFeature.Setting> usages = EcoreUtil.UsageCrossReferencer.find(self, self.eResource());
+    	usages.addAll(EcoreUtil.UsageCrossReferencer.find(self.getInherited(), self.eResource()));
+
+    	if (self instanceof TwoWayRelationMember) {
+        	usages.addAll(EcoreUtil.UsageCrossReferencer.find(((TwoWayRelationMember)self).getPartner(), self.eResource()));
+        	usages.addAll(EcoreUtil.UsageCrossReferencer.find(((TwoWayRelationMember)self).getPartner().getInherited(), self.eResource()));
+    	}
+
+    	for (EStructuralFeature.Setting use : usages) {
+    		if (use.getEObject() instanceof ReferenceField) {
+    			EcoreUtil.remove(use.getEObject());
+    		}
+    	}
+
+    	if (self instanceof TwoWayRelationMember) {
 	    	EcoreUtil.remove(((TwoWayRelationMember)self).getPartner());
 		}
 
