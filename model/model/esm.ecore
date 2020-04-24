@@ -566,7 +566,20 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="components" upperBound="-1"
           eType="#//ui/Component" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="reverse" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="wrap" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="justify" lowerBound="1"
+          eType="#//ui/Justify" defaultValueLiteral="DEFAULT"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="align" lowerBound="1"
+          eType="#//ui/Align" defaultValueLiteral="DEFAULT"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="basis" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" defaultValueLiteral="30"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="grow" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="alignSelf" lowerBound="1"
+          eType="#//ui/Align" defaultValueLiteral="DEFAULT"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Component" abstract="true" eSuperTypes="#//ui/VisualElement">
       <eOperations name="moveUp"/>
@@ -656,6 +669,21 @@
         <eParameters name="element" eType="#//namespace/Element"/>
       </eOperations>
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="Justify">
+      <eLiterals name="DEFAULT"/>
+      <eLiterals name="START" value="1"/>
+      <eLiterals name="END" value="2"/>
+      <eLiterals name="CENTER" value="3"/>
+      <eLiterals name="SPACE_BETWEEN" value="4"/>
+      <eLiterals name="SPACE_AROUND" value="5"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="Align">
+      <eLiterals name="DEFAULT"/>
+      <eLiterals name="STRETCH" value="1"/>
+      <eLiterals name="START" value="2"/>
+      <eLiterals name="END" value="3"/>
+      <eLiterals name="CENTER" value="4"/>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>
