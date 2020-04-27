@@ -581,7 +581,7 @@
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/Align/CENTER"/>
       </genEnums>
       <genClasses ecoreClass="esm.ecore#//ui/Group">
-        <genOperations ecoreOperation="esm.ecore#//ui/Group/getDisplayLabel" body="String label = this.getLabel();&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL) label = label + &quot; (H)&quot;;&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.VERTICAL) label = label + &quot; (V)&quot;;&#xA;return label;"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/Group/getDisplayLabel" body="String label = this.getName();&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL) label = label + &quot; (H)&quot;;&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.VERTICAL) label = label + &quot; (V)&quot;;&#xA;return label;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/Container">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Container/layout"/>
@@ -595,7 +595,7 @@
         <genOperations ecoreOperation="esm.ecore#//ui/Container/includesFeature" body="for (hu.blackbelt.judo.meta.esm.ui.Component component : this.getComponents()) {&#xA;&#x9;if (component.includesFeature(element)) return true;&#xA;}&#xA;return false;&#xA;">
           <genParameters ecoreParameter="esm.ecore#//ui/Container/includesFeature/element"/>
         </genOperations>
-        <genOperations ecoreOperation="esm.ecore#//ui/Container/getDisplayLabel" body="String label = this.getLabel();&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL) label = label + &quot; (H)&quot;;&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.VERTICAL) label = label + &quot; (V)&quot;;&#xA;label = label + &quot;   ▶   &quot; +  ((hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.eContainer()).getFQName();&#xA;return label;"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/Container/getDisplayLabel" body="String label = this.getName();&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL) label = label + &quot; (H)&quot;;&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.VERTICAL) label = label + &quot; (V)&quot;;&#xA;label = label + &quot;   ▶   &quot; +  ((hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.eContainer()).getFQName();&#xA;return label;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/Component">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
@@ -607,7 +607,7 @@
       <genClasses ecoreClass="esm.ecore#//ui/DataField">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//ui/DataField/dataFeature"/>
-        <genOperations ecoreOperation="esm.ecore#//ui/DataField/getDisplayLabel" body="return this.getLabel() + &quot;   ▶   &quot; + this.getDataFeature().getMember().getDisplayLabel();"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/DataField/getDisplayLabel" body="return this.getName() + &quot;   ▶   &quot; + this.getDataFeature().getMember().getDisplayLabel();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/DataField/includesFeature" body="if (!(element instanceof hu.blackbelt.judo.meta.esm.structure.DataFeatureReference)) return false;&#xA;return this.getDataFeature().getMember() == element;">
           <genParameters ecoreParameter="esm.ecore#//ui/DataField/includesFeature/element"/>
         </genOperations>
@@ -616,7 +616,7 @@
       <genClasses ecoreClass="esm.ecore#//ui/OperationForm">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/OperationForm/operation"/>
         <genOperations ecoreOperation="esm.ecore#//ui/OperationForm/getDisplayLabel"
-            body="return this.getLabel() + &quot;   ▶   &quot; + this.getOperationReference().getMember().getDisplayLabel();"/>
+            body="return this.getName() + &quot;   ▶   &quot; + this.getOperationReference().getMember().getDisplayLabel();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/OperationForm/includesFeature"
             body="if (!(element instanceof hu.blackbelt.judo.meta.esm.operation.OperationReference)) return false;&#xA;&#xA;hu.blackbelt.judo.meta.esm.operation.OperationReference opRef = (hu.blackbelt.judo.meta.esm.operation.OperationReference)element;&#xA;return opRef.getMember().getName().equalsIgnoreCase(this.getOperation());">
           <genParameters ecoreParameter="esm.ecore#//ui/OperationForm/includesFeature/element"/>
@@ -628,7 +628,7 @@
       <genClasses ecoreClass="esm.ecore#//ui/TransferObjectTable">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectTable/masterDetail"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectTable/getDisplayLabel"
-            body="return this.getLabel() + &quot;   ▶   &quot; + ((hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.eContainer()).getFQName();"/>
+            body="return this.getName() + &quot;   ▶   &quot; + ((hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.eContainer()).getFQName();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectTable/getColumnsOwner"
             body="return (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.eContainer();"/>
       </genClasses>
@@ -642,7 +642,7 @@
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//ui/ReferenceField/relationFeature"/>
         <genOperations ecoreOperation="esm.ecore#//ui/ReferenceField/getDisplayLabel"
-            body="return this.getLabel() + &quot;   ▶   &quot; + this.getRelationFeature().getMember().getSimpleDisplayLabel();"/>
+            body="return this.getName() + &quot;   ▶   &quot; + this.getRelationFeature().getMember().getSimpleDisplayLabel();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/ReferenceField/includesFeature"
             body="if (!(element instanceof hu.blackbelt.judo.meta.esm.structure.RelationFeatureReference)) return false;&#xA;return this.getRelationFeature().getMember() == element;">
           <genParameters ecoreParameter="esm.ecore#//ui/ReferenceField/includesFeature/element"/>
@@ -660,7 +660,7 @@
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//ui/DataColumn/dataFeature"/>
         <genOperations ecoreOperation="esm.ecore#//ui/DataColumn/getDisplayLabel"
-            body="return this.getLabel() + &quot;   ▶   &quot; + this.getDataFeature().getMember().getDisplayLabel();"/>
+            body="return this.getName() + &quot;   ▶   &quot; + this.getDataFeature().getMember().getDisplayLabel();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/DataColumn/getName" body="return this.getDataFeature().getMember().getName();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/Tabular">
@@ -673,7 +673,7 @@
         <genOperations ecoreOperation="esm.ecore#//ui/TabBar/includesFeature" body="for (hu.blackbelt.judo.meta.esm.ui.Group group : this.getTabs()) {&#xA;&#x9;if (group.includesFeature(element)) return true;&#xA;}&#xA;return false;">
           <genParameters ecoreParameter="esm.ecore#//ui/TabBar/includesFeature/element"/>
         </genOperations>
-        <genOperations ecoreOperation="esm.ecore#//ui/TabBar/getDisplayLabel" body="return this.getLabel();"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/TabBar/getDisplayLabel" body="return this.getName();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/TabularReferenceField">
         <genOperations ecoreOperation="esm.ecore#//ui/TabularReferenceField/getColumnsOwner"
