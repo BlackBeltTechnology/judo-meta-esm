@@ -1,7 +1,18 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><?pde?><target includeMode="feature" name="hu.blackbelt.judo.meta.esm.target" sequenceNumber="1558342632">
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?pde?>
+<target includeMode="feature" name="hu.blackbelt.judo.meta.esm.target" sequenceNumber="1558342632">
   <locations>
     <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
       <repository location="http://download.eclipse.org/releases/2019-03"/>
+		  <unit id="org.eclipse.e4.rcp.feature.group" version="0.0.0"/>
+		  <unit id="org.eclipse.e4.rcp.source.feature.group" version="0.0.0"/>
+		  <unit id="org.eclipse.draw2d.feature.group" version="0.0.0"/>
+		  <unit id="org.eclipse.platform.feature.group" version="0.0.0"/>
+		  <unit id="org.eclipse.platform.source.feature.group" version="0.0.0"/>
+		  <unit id="org.eclipse.rcp.feature.group" version="0.0.0"/>
+		  <unit id="org.eclipse.rcp.source.feature.group" version="0.0.0"/>
+		  <unit id="org.eclipse.sdk.feature.group" version="0.0.0"/>
+
 	    <unit id="org.eclipse.emf.mwe2.language.sdk.feature.group" version="2.10.0"/>
 	    <unit id="org.eclipse.emf.mwe2.runtime.sdk.feature.group" version="2.10.0"/>
 	    <unit id="org.eclipse.emf.sdk.feature.group" version="2.17.0.v20190301-1325"/>
