@@ -1,7 +1,7 @@
 context ESM!OperationForm {
 
 	constraint OperationIsValid {
-		check: esmUtils.getAllOperations(self.getRoot().eContainer).includes(self.`operation`.getMember())
-		message: "Operation: " + self.`operation`.getMember().name  + " of operation form " + self.getDisplayLabel() + " must belong to the root type: " + self.getRoot().eContainer.getDisplayLabel()
+		check: self.getOperationReference() <> null
+		message: "Operation: " + self.`operation`  + " of operation form must belong to the root type: " + self.getRoot().eContainer.getDisplayLabel()
 	}
 }

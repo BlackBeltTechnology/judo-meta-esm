@@ -153,7 +153,7 @@ public class EsmValidationUITest {
 		view.getComponents().add(group1);
 		group1.getComponents().add(group2);
 
-		OperationForm opForm = newOperationFormBuilder().withOperation(operation3).build();
+		OperationForm opForm = newOperationFormBuilder().withOperation("operation3").build();
 		form.getComponents().add(opForm);
 
 		DataField dataField = newDataFieldBuilder().withDataFeature(attribute3).build();
@@ -174,7 +174,7 @@ public class EsmValidationUITest {
 				"DataFeatureIsValid|Attribute: attribute3 of data column null   ▶   attribute3 : str must belong to the root type: entityType",
 				"RelationFeatureIsValid|Reference: relation3 of reference field null   ▶   relation3 : parent [0..*] must belong to the root type: entityType",
 				"DataFeatureIsValid|Attribute: attribute3 of data field null   ▶   attribute3 : str must belong to the root type: entityType",
-				"OperationIsValid|Operation: operation3 of operation form null   ▶   operation3() must belong to the root type: entityType"),
+				"OperationIsValid|Operation: operation3 of operation form must belong to the root type: entityType"),
 				Collections.emptyList());
 	}
 }
