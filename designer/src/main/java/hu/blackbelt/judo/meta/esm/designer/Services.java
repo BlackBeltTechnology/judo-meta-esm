@@ -11,9 +11,7 @@ import org.eclipse.sirius.diagram.*;
 import org.eclipse.sirius.diagram.ui.tools.api.editor.DDiagramEditor;
 
 import hu.blackbelt.judo.meta.esm.type.*;
-import hu.blackbelt.judo.meta.esm.ui.DataColumn;
-import hu.blackbelt.judo.meta.esm.ui.DataField;
-import hu.blackbelt.judo.meta.esm.ui.ReferenceField;
+import hu.blackbelt.judo.meta.esm.ui.*;
 import hu.blackbelt.judo.meta.esm.structure.*;
 import hu.blackbelt.judo.meta.esm.structure.Class;
 import hu.blackbelt.judo.meta.esm.measure.*;
@@ -504,7 +502,7 @@ public class Services {
     
     // deletes the class and all of the references that designate the class
 	public static Boolean deleteClass(Class self) {
-		EList<EObject> references = getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("ClassReference"));
+    	EList<EObject> references = getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("ClassReference"));
     	Iterator<EObject> iter = references.iterator();
 		
     	while (iter.hasNext()) {
@@ -513,6 +511,14 @@ public class Services {
     		if (reference.getTarget() == self) {
     			deleteReference(reference);
     		}
+    	}
+
+    	for (DataFeature attr: new UniqueEList<>(self.getAttributes())) {
+    		deleteAttribute(attr);
+    	}
+    	
+    	for (RelationFeature relation: new UniqueEList<>(self.getRelations())) {
+    		deleteRelation(relation);
     	}
 
     	EcoreUtil.remove(self);
@@ -569,6 +575,72 @@ public class Services {
     	EcoreUtil.remove(self);
 
 		return true;
+	}
+
+	public static DataColumn addDataColumn(Tabular self, DataFeatureReference attrRef) {
+		TransferObjectType trObj = (TransferObjectType)self.getColumnsOwner();
+		DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
+
+		self.getColumns().add(dataColumn);
+		dataColumn.setLabel(attrRef.getMember().getName());
+		
+		if (trObj.getAttributes().contains(attrRef.getMember())) {
+			dataColumn.setDataFeature(attrRef.getMember());
+		} else {
+			dataColumn.setDataFeature(attrRef.getMember().getInherited());
+		}
+		
+		return dataColumn;
+	}
+
+	public static DataField addDataField(Container self, DataFeatureReference attrRef) {
+		TransferObjectType trObj = (TransferObjectType)self.getRoot().eContainer();	
+		DataField dataField = UiFactory.eINSTANCE.createDataField();
+
+		self.getComponents().add(dataField);
+		dataField.setLabel(attrRef.getMember().getName());
+		
+		if (trObj.getAttributes().contains(attrRef.getMember())) {
+			dataField.setDataFeature(attrRef.getMember());
+		} else {
+			dataField.setDataFeature(attrRef.getMember().getInherited());
+		}
+		
+		return dataField;
+	}
+
+	public static TabularReferenceField addTabularReferenceField(Container self, RelationFeatureReference relRef) {
+		TransferObjectType trObj = (TransferObjectType)self.getRoot().eContainer();	
+		TabularReferenceField tabularReferenceField = UiFactory.eINSTANCE.createTabularReferenceField();
+
+		self.getComponents().add(tabularReferenceField);
+		tabularReferenceField.setLabel(relRef.getMember().getName());
+		
+		if (trObj.getRelations().contains(relRef.getMember())) {
+			tabularReferenceField.setRelationFeature(relRef.getMember());
+		} else {
+			tabularReferenceField.setRelationFeature(relRef.getMember().getInherited());
+		}
+		
+		for (DataFeature attr : relRef.getMember().getTarget().getAllAttributes()) {
+			DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
+			tabularReferenceField.getColumns().add(dataColumn);
+
+			dataColumn.setLabel(attr.getName());
+			dataColumn.setDataFeature(attr.getInherited());
+		}
+		
+		return tabularReferenceField;
+	}
+
+	public static OperationForm addOperationForm(Container self, OperationReference opRef) {
+		OperationForm opForm = UiFactory.eINSTANCE.createOperationForm();
+
+		self.getComponents().add(opForm);
+		opForm.setLabel(opRef.getMember().getName());
+		opForm.setOperation(opRef.getMember().getName());
+		
+		return opForm;
 	}
 
 	public static Operation createOperation(TransferObjectType self, Class target) {

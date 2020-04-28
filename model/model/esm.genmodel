@@ -559,7 +559,9 @@
             body="return (hu.blackbelt.judo.meta.esm.operation.Operation)this.eContainer();"/>
       </genClasses>
     </nestedGenPackages>
-    <nestedGenPackages prefix="NewPackage12" disposableProviderFactory="true" ecorePackage="esm.ecore#//ui">
+    <nestedGenPackages prefix="Ui" resource="XMI" disposableProviderFactory="true"
+        dataTypeConverters="true" extensibleProviderFactory="true" childCreationExtenders="true"
+        fileExtensions="judo-meta-esm-ui" ecorePackage="esm.ecore#//ui">
       <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//ui/Layout">
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/Layout/HORIZONTAL"/>
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/Layout/VERTICAL"/>
@@ -623,7 +625,7 @@
         </genOperations>
         <genOperations ecoreOperation="esm.ecore#//ui/OperationForm/getOperationReference"
             body="hu.blackbelt.judo.meta.esm.structure.TransferObjectType trObj = (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.getRoot().eContainer();&#xA;return trObj.getOperationReferenceByName(this.getOperation());"/>
-        <genOperations ecoreOperation="esm.ecore#//ui/OperationForm/getName" body="if (this.getOperationReference() == null) return null;&#xA;return this.getOperationReference().getMember().getName();"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/OperationForm/getName" body="return this.getOperation();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/TransferObjectTable">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectTable/masterDetail"/>
