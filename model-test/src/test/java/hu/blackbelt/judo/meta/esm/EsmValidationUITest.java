@@ -22,6 +22,7 @@ import java.util.Collections;
 
 import org.eclipse.emf.common.util.URI;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -81,7 +82,7 @@ public class EsmValidationUITest {
 	}
 
 	@Test
-	void testStandaloneModelLoadedOnly() throws Exception {
+	void testForms() throws Exception {
 		log.info("Testing constraint: DataFeatureIsValid");
 
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
@@ -139,31 +140,31 @@ public class EsmValidationUITest {
 
 		other.getOperations().addAll(ImmutableList.of(operation3, operation4));
 
-		TransferObjectTable table = newTransferObjectTableBuilder().build();
-		TransferObjectView view = newTransferObjectViewBuilder().build();
-		TransferObjectForm form = newTransferObjectFormBuilder().build();
+		TransferObjectTable table = newTransferObjectTableBuilder().withName("table").build();
+		TransferObjectView view = newTransferObjectViewBuilder().withName("view").build();
+		TransferObjectForm form = newTransferObjectFormBuilder().withName("form").build();
 
 		entityType.setForm(form);
 		entityType.setTable(table);
 		entityType.setView(view);
 
-		Group group1 = newGroupBuilder().withLabel("group1").build();
-		Group group2 = newGroupBuilder().withLabel("group2").build();
+		Group group1 = newGroupBuilder().withName("group1").build();
+		Group group2 = newGroupBuilder().withName("group2").build();
 
 		view.getComponents().add(group1);
 		group1.getComponents().add(group2);
 
-		OperationForm opForm = newOperationFormBuilder().withOperation("operation3").build();
+		OperationForm opForm = newOperationFormBuilder().withName("opForm").withOperation("operation3").build();
 		form.getComponents().add(opForm);
 
-		DataField dataField = newDataFieldBuilder().withDataFeature(attribute3).build();
+		DataField dataField = newDataFieldBuilder().withName("dataField").withDataFeature(attribute3).build();
 		group1.getComponents().add(dataField);
 
-		TabularReferenceField refField = newTabularReferenceFieldBuilder()
+		TabularReferenceField refField = newTabularReferenceFieldBuilder().withName("refField")
 				.withRelationFeature(relation3).build();
 		group2.getComponents().add(refField);
 
-		DataColumn col = newDataColumnBuilder().withDataFeature(attribute3).build();
+		DataColumn col = newDataColumnBuilder().withName("dataCol").withDataFeature(attribute3).build();
 		table.getColumns().add(col);
 
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, parent, str, other))
@@ -171,10 +172,10 @@ public class EsmValidationUITest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"DataFeatureIsValid|Attribute: attribute3 of data column null   ▶   attribute3 : str must belong to the root type: entityType",
-				"RelationFeatureIsValid|Reference: relation3 of reference field null   ▶   relation3 : parent [0..*] must belong to the root type: entityType",
-				"DataFeatureIsValid|Attribute: attribute3 of data field null   ▶   attribute3 : str must belong to the root type: entityType",
-				"OperationIsValid|Operation: operation3 of operation form must belong to the root type: entityType"),
+				"OperationIsValid|Operation: operation3 of operation form M::entityType::form::operation3 must belong to the root type: entityType",
+				"DataFeatureIsValid|Attribute: attribute3 of data column M::entityType::table::attribute3 must belong to the root type: entityType",
+				"DataFeatureIsValid|Attribute: attribute3 of data field M::entityType::view::group1::attribute3 must belong to the root type: entityType",
+				"RelationFeatureIsValid|Reference: relation3 of reference field M::entityType::view::group1::group2::relation3 must belong to the root type: entityType"),
 				Collections.emptyList());
 	}
 }
