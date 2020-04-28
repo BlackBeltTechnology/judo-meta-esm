@@ -502,17 +502,14 @@ public class Services {
     
     // deletes the class and all of the references that designate the class
 	public static Boolean deleteClass(Class self) {
-    	EList<EObject> references = getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("ClassReference"));
-    	Iterator<EObject> iter = references.iterator();
-		
-    	while (iter.hasNext()) {
-    		ClassReference reference = (ClassReference)iter.next();
+    	for (EObject obj : getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("ClassReference"))) {
+    		ClassReference reference = (ClassReference)obj;
     		
     		if (reference.getTarget() == self) {
     			deleteReference(reference);
     		}
     	}
-
+    	
     	for (DataFeature attr: new UniqueEList<>(self.getAttributes())) {
     		deleteAttribute(attr);
     	}

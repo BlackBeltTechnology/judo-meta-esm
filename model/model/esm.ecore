@@ -558,6 +558,10 @@
         <eParameters name="element" eType="#//namespace/Element"/>
       </eOperations>
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eOperations name="getEffectiveLayout" lowerBound="1" eType="#//ui/Layout"/>
+      <eOperations name="getEffectiveJustify" lowerBound="1" eType="#//ui/Justify"/>
+      <eOperations name="getEffectiveAlign" lowerBound="1" eType="#//ui/Align"/>
+      <eOperations name="getEffectivePadding" lowerBound="1" eType="#//ui/Padding"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="layout" lowerBound="1"
           eType="#//ui/Layout" defaultValueLiteral="DEFAULT"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="components" upperBound="-1"
@@ -575,6 +579,10 @@
     <eClassifiers xsi:type="ecore:EClass" name="Component" abstract="true" eSuperTypes="#//ui/VisualElement">
       <eOperations name="moveUp"/>
       <eOperations name="moveDown"/>
+      <eOperations name="getEffectiveBasis" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+      <eOperations name="getEffectiveGrow" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="getEffectiveAlignSelf" lowerBound="1" eType="#//ui/Align"/>
+      <eOperations name="getEffectivePaddingSelf" lowerBound="1" eType="#//ui/Padding"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="isVisible" eType="#//structure/DataFeature"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="basis" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" defaultValueLiteral="30"/>
@@ -591,7 +599,9 @@
       <eLiterals name="VERTICAL" value="1"/>
       <eLiterals name="DEFAULT" value="2"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="Widget" abstract="true" eSuperTypes="#//ui/Component"/>
+    <eClassifiers xsi:type="ecore:EClass" name="Widget" abstract="true" eSuperTypes="#//ui/Component">
+      <eOperations name="getEffectiveBasis" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="DataField" eSuperTypes="#//ui/Widget">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
@@ -641,9 +651,17 @@
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="TransferObjectView" eSuperTypes="#//ui/Container">
       <eOperations name="getRoot" eType="#//ui/VisualElement"/>
+      <eOperations name="getEffectiveLayout" lowerBound="1" eType="#//ui/Layout"/>
+      <eOperations name="getEffectiveJustify" lowerBound="1" eType="#//ui/Justify"/>
+      <eOperations name="getEffectiveAlign" lowerBound="1" eType="#//ui/Align"/>
+      <eOperations name="getEffectivePadding" lowerBound="1" eType="#//ui/Padding"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="TransferObjectForm" eSuperTypes="#//ui/Container">
       <eOperations name="getRoot" eType="#//ui/VisualElement"/>
+      <eOperations name="getEffectiveLayout" lowerBound="1" eType="#//ui/Layout"/>
+      <eOperations name="getEffectiveJustify" lowerBound="1" eType="#//ui/Justify"/>
+      <eOperations name="getEffectiveAlign" lowerBound="1" eType="#//ui/Align"/>
+      <eOperations name="getEffectivePadding" lowerBound="1" eType="#//ui/Padding"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="DataColumn" eSuperTypes="#//ui/Column">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>

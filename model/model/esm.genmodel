@@ -605,6 +605,14 @@
           <genParameters ecoreParameter="esm.ecore#//ui/Container/includesFeature/element"/>
         </genOperations>
         <genOperations ecoreOperation="esm.ecore#//ui/Container/getDisplayLabel" body="String label = this.getName();&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL) label = label + &quot; (H)&quot;;&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.VERTICAL) label = label + &quot; (V)&quot;;&#xA;label = label + &quot;   ▶   &quot; +  ((hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.eContainer()).getFQName();&#xA;return label;"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/Container/getEffectiveLayout"
+            body="if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.DEFAULT) return ((hu.blackbelt.judo.meta.esm.ui.Container)this.eContainer()).getEffectiveLayout();&#xA;return this.getLayout();&#xA;"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/Container/getEffectiveJustify"
+            body="if (this.getJustify() == hu.blackbelt.judo.meta.esm.ui.Justify.DEFAULT) return ((hu.blackbelt.judo.meta.esm.ui.Container)this.eContainer()).getEffectiveJustify();&#xA;return this.getJustify();"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/Container/getEffectiveAlign"
+            body="if (this.getAlign() == hu.blackbelt.judo.meta.esm.ui.Align.DEFAULT) return ((hu.blackbelt.judo.meta.esm.ui.Container)this.eContainer()).getEffectiveAlign();&#xA;return this.getAlign();"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/Container/getEffectivePadding"
+            body="if (this.getPadding() == hu.blackbelt.judo.meta.esm.ui.Padding.DEFAULT) return ((hu.blackbelt.judo.meta.esm.ui.Container)this.eContainer()).getEffectivePadding();&#xA;return this.getPadding();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/Component">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
@@ -615,8 +623,18 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Component/paddingSelf"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Component/moveUp" body="hu.blackbelt.judo.meta.esm.ui.VisualElement element = (hu.blackbelt.judo.meta.esm.ui.VisualElement)this.eContainer();&#xA;if (element instanceof hu.blackbelt.judo.meta.esm.ui.TabBar) {&#xA;&#x9;hu.blackbelt.judo.meta.esm.ui.TabBar tabBar = (hu.blackbelt.judo.meta.esm.ui.TabBar)element;&#xA;&#x9;hu.blackbelt.judo.meta.esm.ui.Group group = (hu.blackbelt.judo.meta.esm.ui.Group)this;&#xA;&#x9;tabBar.getTabs().move(tabBar.getTabs().indexOf(group) - 1, group);&#xA;}&#xA;if (element instanceof hu.blackbelt.judo.meta.esm.ui.Container) {&#xA;&#x9;hu.blackbelt.judo.meta.esm.ui.Container container = (hu.blackbelt.judo.meta.esm.ui.Container)element;&#xA;&#x9;hu.blackbelt.judo.meta.esm.ui.Component component = (hu.blackbelt.judo.meta.esm.ui.Component)this;&#xA;&#x9;container.getComponents().move(container.getComponents().indexOf(component) - 1, component);&#xA;}"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Component/moveDown" body="hu.blackbelt.judo.meta.esm.ui.VisualElement element = (hu.blackbelt.judo.meta.esm.ui.VisualElement)this.eContainer();&#xA;if (element instanceof hu.blackbelt.judo.meta.esm.ui.TabBar) {&#xA;&#x9;hu.blackbelt.judo.meta.esm.ui.TabBar tabBar = (hu.blackbelt.judo.meta.esm.ui.TabBar)element;&#xA;&#x9;hu.blackbelt.judo.meta.esm.ui.Group group = (hu.blackbelt.judo.meta.esm.ui.Group)this;&#xA;&#x9;tabBar.getTabs().move(tabBar.getTabs().indexOf(group) + 1, group);&#xA;}&#xA;if (element instanceof hu.blackbelt.judo.meta.esm.ui.Container) {&#xA;&#x9;hu.blackbelt.judo.meta.esm.ui.Container container = (hu.blackbelt.judo.meta.esm.ui.Container)element;&#xA;&#x9;hu.blackbelt.judo.meta.esm.ui.Component component = (hu.blackbelt.judo.meta.esm.ui.Component)this;&#xA;&#x9;container.getComponents().move(container.getComponents().indexOf(component) + 1, component);&#xA;}"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/Component/getEffectiveBasis"
+            body="return this.getBasis();"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/Component/getEffectiveGrow"
+            body="return this.isGrow();"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/Component/getEffectiveAlignSelf"
+            body="if (this.getAlignSelf() == hu.blackbelt.judo.meta.esm.ui.Align.DEFAULT) return ((hu.blackbelt.judo.meta.esm.ui.Container)this.eContainer()).getEffectiveAlign();&#xA;return this.getAlignSelf();"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/Component/getEffectivePaddingSelf"
+            body="if (this.getPaddingSelf() == hu.blackbelt.judo.meta.esm.ui.Padding.DEFAULT) return ((hu.blackbelt.judo.meta.esm.ui.Container)this.eContainer()).getEffectivePadding();&#xA;return this.getPaddingSelf();"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//ui/Widget"/>
+      <genClasses ecoreClass="esm.ecore#//ui/Widget">
+        <genOperations ecoreOperation="esm.ecore#//ui/Widget/getEffectiveBasis" body="hu.blackbelt.judo.meta.esm.ui.Container container = (hu.blackbelt.judo.meta.esm.ui.Container)this.eContainer();&#xA;if (container.getEffectiveLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.VERTICAL) return 0;&#xA;return this.getBasis();"/>
+      </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/DataField">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//ui/DataField/dataFeature"/>
@@ -667,10 +685,26 @@
       <genClasses ecoreClass="esm.ecore#//ui/TransferObjectView">
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectView/getRoot"
             body="return this;"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectView/getEffectiveLayout"
+            body="if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.DEFAULT) return hu.blackbelt.judo.meta.esm.ui.Layout.VERTICAL;&#xA;return this.getLayout();&#xA;"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectView/getEffectiveJustify"
+            body="if (this.getJustify() == hu.blackbelt.judo.meta.esm.ui.Justify.DEFAULT) return hu.blackbelt.judo.meta.esm.ui.Justify.START;&#xA;return this.getJustify();"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectView/getEffectiveAlign"
+            body="if (this.getAlign() == hu.blackbelt.judo.meta.esm.ui.Align.DEFAULT) return hu.blackbelt.judo.meta.esm.ui.Align.START;&#xA;return this.getAlign();"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectView/getEffectivePadding"
+            body="if (this.getPadding() == hu.blackbelt.judo.meta.esm.ui.Padding.DEFAULT) return hu.blackbelt.judo.meta.esm.ui.Padding.YES;&#xA;return this.getPadding();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/TransferObjectForm">
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectForm/getRoot"
             body="return this;"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectForm/getEffectiveLayout"
+            body="if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.DEFAULT) return hu.blackbelt.judo.meta.esm.ui.Layout.VERTICAL;&#xA;return this.getLayout();"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectForm/getEffectiveJustify"
+            body="if (this.getJustify() == hu.blackbelt.judo.meta.esm.ui.Justify.DEFAULT) return hu.blackbelt.judo.meta.esm.ui.Justify.START;&#xA;return this.getJustify();"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectForm/getEffectiveAlign"
+            body="if (this.getAlign() == hu.blackbelt.judo.meta.esm.ui.Align.DEFAULT) return hu.blackbelt.judo.meta.esm.ui.Align.START;&#xA;return this.getAlign();"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectForm/getEffectivePadding"
+            body="if (this.getPadding() == hu.blackbelt.judo.meta.esm.ui.Padding.DEFAULT) return hu.blackbelt.judo.meta.esm.ui.Padding.YES;&#xA;return this.getPadding();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/DataColumn">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
