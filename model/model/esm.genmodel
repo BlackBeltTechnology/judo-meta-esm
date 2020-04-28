@@ -613,6 +613,8 @@
             body="if (this.getAlign() == hu.blackbelt.judo.meta.esm.ui.Align.DEFAULT) return ((hu.blackbelt.judo.meta.esm.ui.Container)this.eContainer()).getEffectiveAlign();&#xA;return this.getAlign();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Container/getEffectivePadding"
             body="if (this.getPadding() == hu.blackbelt.judo.meta.esm.ui.Padding.DEFAULT) return ((hu.blackbelt.judo.meta.esm.ui.Container)this.eContainer()).getEffectivePadding();&#xA;return this.getPadding();"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/Container/getEffectiveWrap"
+            body="return this.isWrap();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/Component">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
@@ -737,6 +739,7 @@
         </genOperations>
         <genOperations ecoreOperation="esm.ecore#//ui/VisualElement/getDisplayLabel"/>
       </genClasses>
+      <genClasses ecoreClass="esm.ecore#//ui/FormElement"/>
     </nestedGenPackages>
   </genPackages>
 </genmodel:GenModel>

@@ -606,6 +606,8 @@ public class Services {
 		return dataField;
 	}
 
+	
+	
 	public static TabularReferenceField addTabularReferenceField(Container self, RelationFeatureReference relRef) {
 		TransferObjectType trObj = (TransferObjectType)self.getRoot().eContainer();	
 		TabularReferenceField tabularReferenceField = UiFactory.eINSTANCE.createTabularReferenceField();
@@ -783,25 +785,18 @@ public class Services {
 
 	// deletes the unit and all of the definition terms that designate the unit
 	public static Boolean deleteUnit(Unit self) {
-		System.out.println("deleteUnit");
-		System.out.println(self.getFQName());
 		EList<EObject> terms = getAllInstancesOf(self, MeasurePackage.eINSTANCE.getEClassifier("MeasureDefinitionTerm"));
     	Iterator<EObject> iter = terms.iterator();
-		System.out.println("deleteUnit2");
 		
     	while (iter.hasNext()) {
     		MeasureDefinitionTerm term = (MeasureDefinitionTerm)iter.next();
     		
-    		System.out.println("deleteTerm1");
     		if (term.getUnit() == self) {
-        		System.out.println("deleteTerm2");
     			EcoreUtil.remove(term);
     		}
     	}
 
-		System.out.println("deleteUnit3");
     	EcoreUtil.remove(self);
-		System.out.println("deleteUnit4");
     	
 		return true;
 	}

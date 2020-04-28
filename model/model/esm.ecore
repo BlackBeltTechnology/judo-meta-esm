@@ -553,7 +553,7 @@
     <eClassifiers xsi:type="ecore:EClass" name="Group" eSuperTypes="#//ui/Container #//ui/Component">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="Container" abstract="true" eSuperTypes="#//ui/VisualElement">
+    <eClassifiers xsi:type="ecore:EClass" name="Container" abstract="true" eSuperTypes="#//ui/FormElement">
       <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
         <eParameters name="element" eType="#//namespace/Element"/>
       </eOperations>
@@ -562,6 +562,7 @@
       <eOperations name="getEffectiveJustify" lowerBound="1" eType="#//ui/Justify"/>
       <eOperations name="getEffectiveAlign" lowerBound="1" eType="#//ui/Align"/>
       <eOperations name="getEffectivePadding" lowerBound="1" eType="#//ui/Padding"/>
+      <eOperations name="getEffectiveWrap" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="layout" lowerBound="1"
           eType="#//ui/Layout" defaultValueLiteral="DEFAULT"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="components" upperBound="-1"
@@ -576,7 +577,7 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="padding" lowerBound="1"
           eType="#//ui/Padding" defaultValueLiteral="DEFAULT"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="Component" abstract="true" eSuperTypes="#//ui/VisualElement">
+    <eClassifiers xsi:type="ecore:EClass" name="Component" abstract="true" eSuperTypes="#//ui/FormElement">
       <eOperations name="moveUp"/>
       <eOperations name="moveDown"/>
       <eOperations name="getEffectiveBasis" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
@@ -718,5 +719,6 @@
       <eLiterals name="COMBO"/>
       <eLiterals name="RADIO" value="1"/>
     </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="FormElement" abstract="true" eSuperTypes="#//ui/VisualElement"/>
   </eSubpackages>
 </ecore:EPackage>
