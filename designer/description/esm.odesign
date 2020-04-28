@@ -4281,9 +4281,9 @@
       </groups>
     </categories>
     <categories name="Widget">
-      <pages name="Widget" labelExpression="Widget" domainClass="ui::Widget" semanticCandidateExpression="var:self" groups="//@extensions.7/@categories.1/@groups.0"/>
+      <pages name="Widget" labelExpression="Widget" domainClass="ui::Widget" semanticCandidateExpression="var:self" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.1/@groups.2 //@extensions.7/@categories.1/@groups.1 //@extensions.7/@categories.1/@groups.3"/>
       <pages name="Column" labelExpression="Column" domainClass="ui::Column" semanticCandidateExpression="var:self" groups="//@extensions.7/@categories.1/@groups.0"/>
-      <groups name="Widget::PropertiesGroup" labelExpression="aql:'Properties of ' + self.getFQName()" domainClass="ui::VisualElement" semanticCandidateExpression="var:self">
+      <groups name="VisualElement::PropertiesGroup" labelExpression="aql:'Properties of ' + self.getFQName()" domainClass="ui::VisualElement" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:TextDescription" name="name" labelExpression="Name:" isEnabledExpression="aql:false" valueExpression="aql:self.name">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:newValue"/>
@@ -4298,12 +4298,33 @@
           </initialOperation>
         </controls>
       </groups>
-    </categories>
-    <categories name="Group">
-      <pages name="GroupMain" labelExpression="Group" domainClass="ui::Group" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.2/@groups.0 //@extensions.7/@categories.2/@groups.1 //@extensions.7/@categories.2/@groups.2"/>
-      <groups name="Group::PropertiesGroup" labelExpression="aql:'Properties of ' + self.getFQName()" domainClass="ui::Group" semanticCandidateExpression="var:self" extends="//@extensions.7/@categories.0/@groups.0"/>
-      <groups name="Group::SelfVisualGroup" labelExpression="Self visual properties" domainClass="ui::Group" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:TextDescription" name="Group::PropertiesGroup::Basis" labelExpression="Basis (REM):" helpExpression="This defines the minimum size of the visual element." valueExpression="aql:self.basis">
+      <groups name="VisualElement::Enum" labelExpression="aql:'Enumeration widget properties'" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::EnumerationType)">
+        <controls xsi:type="properties:RadioDescription" name="enumWidget" labelExpression="Widget type:" valueExpression="aql:self.enumWidget" candidatesExpression="aql:Sequence{ui::EnumWidget::RADIO, ui::EnumWidget::COMBO}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="enumWidget" valueExpression="aql:newValue"/>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+      </groups>
+      <groups name="VisualElement::Text" labelExpression="aql:'Text widget properties'" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::StringType)">
+        <controls xsi:type="properties:RadioDescription" name="multiLine" labelExpression="Multi-line:" valueExpression="aql:self.textMultiLine" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="textMultiLine" valueExpression="var:newValue"/>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:TextDescription" name="mask" labelExpression="Mask:" isEnabledExpression="aql:not self.textMultiLine" valueExpression="aql:if not self.textMultiLine then self.textMask else '' endif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="textMask" valueExpression="var:newValue"/>
+          </initialOperation>
+        </controls>
+      </groups>
+      <groups name="Component::SelfVisualGroup" labelExpression="Self visual properties" domainClass="ui::Component" semanticCandidateExpression="var:self">
+        <controls xsi:type="properties:TextDescription" name="Component::PropertiesGroup::Basis" labelExpression="Basis (REM):" helpExpression="This defines the minimum size of the visual element." valueExpression="aql:self.basis">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="basis" valueExpression="var:newValue"/>
           </initialOperation>
@@ -4311,7 +4332,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="Group::PropertiesGroup::Grow" labelExpression="Grow:" helpExpression="This defines the ability for the visual element to grow if necessary." valueExpression="aql:self.grow" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="Component::PropertiesGroup::Grow" labelExpression="Grow:" helpExpression="This defines the ability for the visual element to grow if necessary." valueExpression="aql:self.grow" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="grow" valueExpression="var:newValue"/>
           </initialOperation>
@@ -4319,7 +4340,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="Group::PropertiesGroup::AlignSelf" labelExpression="Align self:" helpExpression="This allows the default alignment (the one specified by the container) to be overridden for this visual element." valueExpression="aql:self.alignSelf" candidatesExpression="aql:Sequence{ui::Align::DEFAULT, ui::Align::STRETCH, ui::Align::START, ui::Align::END, ui::Align::CENTER}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
+        <controls xsi:type="properties:RadioDescription" name="Component::PropertiesGroup::AlignSelf" labelExpression="Align self:" helpExpression="This allows the default alignment (the one specified by the container) to be overridden for this visual element." valueExpression="aql:self.alignSelf" candidatesExpression="aql:Sequence{ui::Align::DEFAULT, ui::Align::STRETCH, ui::Align::START, ui::Align::END, ui::Align::CENTER}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="alignSelf" valueExpression="aql:newValue"/>
           </initialOperation>
@@ -4327,8 +4348,20 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:RadioDescription" name="Component::PropertiesGroup::PaddingSelf" labelExpression="Padding self:" valueExpression="aql:self.paddingSelf" candidatesExpression="aql:Sequence{ui::Padding::DEFAULT, ui::Padding::YES, ui::Padding::NO}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="paddingSelf" valueExpression="aql:newValue"/>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
       </groups>
-      <groups name="Group::ContainedVisualGroup" labelExpression="Contained elements visual properties" domainClass="ui::Group" semanticCandidateExpression="var:self">
+    </categories>
+    <categories name="Group">
+      <pages name="GroupMain" labelExpression="Group" domainClass="ui::Group" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.2/@groups.0 //@extensions.7/@categories.1/@groups.3 //@extensions.7/@categories.2/@groups.1"/>
+      <groups name="Group::PropertiesGroup" labelExpression="aql:'Properties of ' + self.getFQName()" domainClass="ui::Group" semanticCandidateExpression="var:self" extends="//@extensions.7/@categories.0/@groups.0"/>
+      <groups name="Group::ContainedVisualGroup" labelExpression="Contained elements visual properties" domainClass="ui::Container" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:RadioDescription" name="layout" labelExpression="Layout:" helpExpression="This establishes the main-axis, thus defining the direction conatined visual elements are placed in the container. " valueExpression="aql:self.layout" candidatesExpression="aql:Sequence{ui::Layout::HORIZONTAL, ui::Layout::VERTICAL, ui::Layout::DEFAULT}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="layout" valueExpression="aql:newValue"/>
@@ -4356,6 +4389,14 @@
         <controls xsi:type="properties:RadioDescription" name="Group::PropertiesGroup::Align" labelExpression="Align:" helpExpression="This defines the default behavior for how contained visual elements are laid out along the cross axis on the current line." valueExpression="aql:self.align" candidatesExpression="aql:Sequence{ui::Align::DEFAULT, ui::Align::STRETCH, ui::Align::START, ui::Align::END, ui::Align::CENTER}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="align" valueExpression="aql:newValue"/>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="Group::PropertiesGroup::Padding" labelExpression="Padding:" valueExpression="aql:self.padding" candidatesExpression="aql:Sequence{ui::Padding::DEFAULT, ui::Padding::YES, ui::Padding::NO}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="padding" valueExpression="aql:newValue"/>
           </initialOperation>
           <style>
             <labelFontFormat>bold</labelFontFormat>
@@ -4392,7 +4433,7 @@
       </groups>
     </categories>
     <categories name="TransferObjectView">
-      <pages name="TransferObjectViewMain" labelExpression="aql:if self.oclIsTypeOf(ui::TransferObjectView) then 'View' else 'Form' endif" domainClass="ui::Container" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(ui::TransferObjectView) or self.oclIsTypeOf(ui::TransferObjectForm)" groups="//@extensions.7/@categories.7/@groups.0"/>
+      <pages name="TransferObjectViewMain" labelExpression="aql:if self.oclIsTypeOf(ui::TransferObjectView) then 'View' else 'Form' endif" domainClass="ui::Container" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(ui::TransferObjectView) or self.oclIsTypeOf(ui::TransferObjectForm)" groups="//@extensions.7/@categories.7/@groups.0 //@extensions.7/@categories.2/@groups.1"/>
       <groups name="TransferObjectView::PropertiesGroup" domainClass="ui::Container" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(ui::TransferObjectView) or self.oclIsTypeOf(ui::TransferObjectForm)" extends="//@extensions.7/@categories.2/@groups.0"/>
     </categories>
     <categories name="TransferObjectTable">

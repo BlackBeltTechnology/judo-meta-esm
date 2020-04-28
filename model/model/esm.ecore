@@ -569,6 +569,13 @@
           eType="#//ui/Justify" defaultValueLiteral="DEFAULT"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="align" lowerBound="1"
           eType="#//ui/Align" defaultValueLiteral="DEFAULT"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="padding" lowerBound="1"
+          eType="#//ui/Padding" defaultValueLiteral="DEFAULT"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Component" abstract="true" eSuperTypes="#//ui/VisualElement">
+      <eOperations name="moveUp"/>
+      <eOperations name="moveDown"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="isVisible" eType="#//structure/DataFeature"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="basis" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" defaultValueLiteral="30"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="grow" lowerBound="1"
@@ -576,11 +583,8 @@
           defaultValueLiteral="true"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="alignSelf" lowerBound="1"
           eType="#//ui/Align" defaultValueLiteral="DEFAULT"/>
-    </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="Component" abstract="true" eSuperTypes="#//ui/VisualElement">
-      <eOperations name="moveUp"/>
-      <eOperations name="moveDown"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="isVisible" eType="#//structure/DataFeature"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="paddingSelf" lowerBound="1"
+          eType="#//ui/Padding" defaultValueLiteral="DEFAULT"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="Layout">
       <eLiterals name="HORIZONTAL"/>
@@ -596,6 +600,12 @@
       <eOperations name="getName" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="dataFeature" lowerBound="1"
           eType="#//structure/DataFeatureReference"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="enumWidget" lowerBound="1"
+          eType="#//ui/EnumWidget" defaultValueLiteral="RADIO"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="textMultiLine" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="false"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="textMask" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="OperationForm" eSuperTypes="#//ui/Widget">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
@@ -682,6 +692,15 @@
       <eLiterals name="START" value="2"/>
       <eLiterals name="END" value="3"/>
       <eLiterals name="CENTER" value="4"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="Padding">
+      <eLiterals name="DEFAULT"/>
+      <eLiterals name="YES" value="1"/>
+      <eLiterals name="NO" value="2"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="EnumWidget">
+      <eLiterals name="COMBO"/>
+      <eLiterals name="RADIO" value="1"/>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>
