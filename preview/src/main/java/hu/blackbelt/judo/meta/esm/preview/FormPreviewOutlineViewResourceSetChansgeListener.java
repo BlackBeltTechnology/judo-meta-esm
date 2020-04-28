@@ -43,7 +43,7 @@ public final class FormPreviewOutlineViewResourceSetChansgeListener extends Reso
             }
 
             if (r == null) {
-            	System.out.println(" Unknown: " + next.getNotifier());
+            	// System.out.println(" Unknown: " + next.getNotifier());
             } else if (checkedResources.contains(r)) {
             	resourcecModified = true;
             }

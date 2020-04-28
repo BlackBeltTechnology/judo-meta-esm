@@ -23,7 +23,7 @@ public final class FormPreviewOutlineViewDTreeitemSpecSelectionChangeListener im
 			if (selection instanceof IStructuredSelection) {			
 				IStructuredSelection s = (IStructuredSelection) selection;
 				if (s.getFirstElement() != null && s.getFirstElement() instanceof DTreeItemSpec) {
-					System.out.println(part.getClass().toString() + "  " + s.getFirstElement().toString());
+					// System.out.println(part.getClass().toString() + "  " + s.getFirstElement().toString());
 					this.formPreviewOutlineView.setSelectedItem((DTreeEditor) part, (DTreeItemSpec) s.getFirstElement());
 				}
 			}

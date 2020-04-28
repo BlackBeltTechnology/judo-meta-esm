@@ -376,8 +376,14 @@ public class main_css {
 	"    }\n" + 
 	"}" +
 	"#horizontalRulerSvg{\n" + 
-	"    width:100%;\n" + 
-	"    position: fixed;" +
+	"    width:5000px;\n" + 
+	"    position: fixed;\n" +
+	"    z-index: 99;\n" +
+	"}" +
+	"#verticalRulerSvg{\n" + 
+	"    width:5000px;\n" + 
+	"    position: fixed;\n" +
+	"    z-index: 99;\n" +
 	"}" +
 	".selected-element {\n" + 
 	"  box-shadow: 0 0 0 1px red;\n" + 
@@ -385,6 +391,12 @@ public class main_css {
 	".card {\n" + 
 	"  padding: 5px;\n" + 
 	"  margin: 5px;\n" + 
+	"}" +
+	".container-padding {\n" + 
+	"  padding: 5px;\n" + 
+	"}" +
+	".item-padding {\n" + 
+	"  padding: 5px;\n" + 
 	"}" +
 
 	"";

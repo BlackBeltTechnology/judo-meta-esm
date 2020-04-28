@@ -53,6 +53,7 @@ public class index_html {
 	"    <body>\n" + 
 	"\n" + 
 	"		 <svg id=\"horizontalRulerSvg\" xmlns=\"http://www.w3.org/2000/svg\"></svg>" +
+	"		 <svg id=\"verticalRulerSvg\" xmlns=\"http://www.w3.org/2000/svg\"></svg>" +
 	"        <div class=\"main-container\">\n" + 
 	"            <div class=\"main wrapper clearfix\">\n" + 
 	"";

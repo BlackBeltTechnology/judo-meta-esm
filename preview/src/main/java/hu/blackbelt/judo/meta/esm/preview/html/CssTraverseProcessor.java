@@ -19,11 +19,13 @@ import hu.blackbelt.judo.meta.esm.preview.DTreeTraverser.TraverseProcessor;
 import hu.blackbelt.judo.meta.esm.preview.html.HtmlTraverseProcessor.TagRenderer;
 import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.ui.Align;
+import hu.blackbelt.judo.meta.esm.ui.Component;
 import hu.blackbelt.judo.meta.esm.ui.Container;
 import hu.blackbelt.judo.meta.esm.ui.DataField;
 import hu.blackbelt.judo.meta.esm.ui.Group;
 import hu.blackbelt.judo.meta.esm.ui.Justify;
 import hu.blackbelt.judo.meta.esm.ui.Layout;
+import hu.blackbelt.judo.meta.esm.ui.Padding;
 import hu.blackbelt.judo.meta.esm.ui.ReferenceField;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectForm;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectTable;
@@ -41,31 +43,25 @@ public class CssTraverseProcessor extends HtmlTraverseProcessor {
 	}
 	
 		
-	private String getJustify(Container c) {
-		if (c.getJustify() == Justify.DEFAULT) {
-			// TODO: Inherit from parent
-			return "flex-start";
-		} else if (c.getJustify() == Justify.CENTER) {
+	private String getEffectiveJustify(Container c) {
+		if (c.getEffectiveJustify() == Justify.CENTER) {
 			return "center";
-		} else if (c.getJustify() == Justify.START) {
+		} else if (c.getEffectiveJustify() == Justify.START) {
 			return "flex-start";
-		} else if (c.getJustify() == Justify.END) {
+		} else if (c.getEffectiveJustify() == Justify.END) {
 			return "flex-end";
-		} else if (c.getJustify() == Justify.SPACE_AROUND) {
+		} else if (c.getEffectiveJustify() == Justify.SPACE_AROUND) {
 			return "space-around";
-		} else if (c.getJustify() == Justify.SPACE_BETWEEN) {
+		} else if (c.getEffectiveJustify() == Justify.SPACE_BETWEEN) {
 			return "space-between";
 		}
 		return "auto";
 	}
 
-	private String getLayout(Container c) {
-		if (c.getLayout() == Layout.DEFAULT) {
-			// TODO: Inherit from parent
-			return "column";
-		} else if (c.getLayout() == Layout.HORIZONTAL) {
+	private String getEffectiveLayout(Container c) {
+		if (c.getEffectiveLayout() == Layout.HORIZONTAL) {
 			return "row";
-		} else if (c.getLayout() == Layout.VERTICAL) {			
+		} else if (c.getEffectiveLayout() == Layout.VERTICAL) {			
 			return "column";
 		}
 		return "";
@@ -79,93 +75,140 @@ public class CssTraverseProcessor extends HtmlTraverseProcessor {
 		return "nowrap";
 	}
 
-	private String getAlignItems(Container c) {
-		if (c.getAlign() == Align.DEFAULT) {
-			// TODO: Inherit from parent
-			return "auto";			
-		} else if (c.getAlign() == Align.START) {
+	private String getEffectiveAlignItems(Container c) {
+		if (c.getEffectiveAlign() == Align.START) {
 			return "flex-start";
-		} else if (c.getAlign() == Align.END) {
+		} else if (c.getEffectiveAlign() == Align.END) {
 			return "flex-end";		
-		} else if (c.getAlign() == Align.CENTER) {
+		} else if (c.getEffectiveAlign() == Align.CENTER) {
 			return "center";		
-		} else if (c.getAlign() == Align.STRETCH) {
+		} else if (c.getEffectiveAlign() == Align.STRETCH) {
 			return "stretch";		
 		}
 		return "auto";
 	}
 
-	private String getAlignContents(Container c) {
-		if (c.getAlign() == Align.DEFAULT) {
-			// TODO: Inherit from parent
-			return "auto";			
-		} else if (c.getAlign() == Align.START) {
+	private String getEffectiveAlignContents(Container c) {
+		if (c.getEffectiveAlign() == Align.START) {
 			return "flex-start";
-		} else if (c.getAlign() == Align.END) {
+		} else if (c.getEffectiveAlign() == Align.END) {
 			return "flex-end";		
-		} else if (c.getAlign() == Align.CENTER) {
+		} else if (c.getEffectiveAlign() == Align.CENTER) {
 			return "center";		
-		} else if (c.getAlign() == Align.STRETCH) {
+		} else if (c.getEffectiveAlign() == Align.STRETCH) {
 			return "stretch";		
 		}
 		return "auto";
 	}
 
-	private String getFlexBasis(Container c) {
-		return c.getBasis() + "rem";
+	private String getFlexBasis(Component c) {
+		return c.getEffectiveBasis() + "rem";
 	}
 
-	private String getFlexGrow(Container c) {
+	private String getFlexGrow(Component c) {
 		if (c.isGrow()) {
 			return "1";
 		}
 		return "0";
 	}
 
-	private String getAlignSelf(Container c) {
-		if (c.getAlignSelf() == Align.DEFAULT) {
-			// TODO: Inherit from parent
-			return "auto";			
-		} else if (c.getAlignSelf() == Align.START) {
+	private String getEffectiveAlignSelf(Component c) {
+		if (c.getEffectiveAlignSelf() == Align.START) {
 			return "flex-start";
-		} else if (c.getAlignSelf() == Align.END) {
+		} else if (c.getEffectiveAlignSelf() == Align.END) {
 			return "flex-end";		
-		} else if (c.getAlignSelf() == Align.CENTER) {
+		} else if (c.getEffectiveAlignSelf() == Align.CENTER) {
 			return "center";		
-		} else if (c.getAlignSelf() == Align.STRETCH) {
+		} else if (c.getEffectiveAlignSelf() == Align.STRETCH) {
 			return "stretch";		
 		}
 		return "auto";
 	}
 
-	
+	// https://demos.scotch.io/visual-guide-to-css3-flexbox-flexbox-playground/demos/
+	// https://css-tricks.com/snippets/css/a-guide-to-flexbox/
+
 	private static Map<Class<?>, TagRenderer> renderers = new HashMap<>();
 	{
-		renderers.put(Group.class, new TagRenderer<Group>(
+
+		renderers.put(TransferObjectView.class, new TagRenderer<TransferObjectView>(
 				(t) -> {
 					
-					// https://demos.scotch.io/visual-guide-to-css3-flexbox-flexbox-playground/demos/
-					// https://css-tricks.com/snippets/css/a-guide-to-flexbox/
 					StringBuffer sb = new StringBuffer();
-					sb.append("#" + getId(t.getElement()) + "-container {");
-
-					sb.append("display:flex;");					
-					sb.append("flex-direction:" + getLayout(t.getElement()) + ";");
-					sb.append("flex-wrap:" + getWrap(t.getElement()) + ";");
-					sb.append("justify-content: " + getJustify(t.getElement()) + ";");
-					sb.append("align-items:" + getAlignItems(t.getElement())+  ";");
-					sb.append("align-content: " + getAlignContents(t.getElement()) + ";");
-					sb.append("}\n");
-
 					sb.append("#" + getId(t.getElement()) + " {");
-					sb.append("flex-basis:    " + getFlexBasis(t.getElement()) + ";");
-					sb.append("flex-grow:    " + getFlexGrow(t.getElement()) + ";");
-					sb.append("align-self:    " + getAlignSelf(t.getElement()) + ";");
 
+					if (t.getElement().getPadding() == Padding.YES) {
+						sb.append("padding: 5px;");								
+					}
+					
+					sb.append("display:flex;");					
+					sb.append("flex-direction:" + getEffectiveLayout(t.getElement()) + ";");
+					sb.append("flex-wrap:" + getWrap(t.getElement()) + ";");
+					sb.append("justify-content: " + getEffectiveJustify(t.getElement()) + ";");
+					sb.append("align-items:" + getEffectiveAlignItems(t.getElement())+  ";");
+					sb.append("align-content: " + getEffectiveAlignContents(t.getElement()) + ";");
 					sb.append("}\n");
 
 					return sb.toString();
 				}, (t) -> ""));
+
+		renderers.put(Group.class, new TagRenderer<Group>(
+				(t) -> {
+					
+					StringBuffer sb = new StringBuffer();
+
+					sb.append("#" + getId(t.getElement()) + "{");
+					if (t.getElement().getPadding() == Padding.YES) {
+						sb.append("padding: 5px;");								
+					}
+					sb.append("display:flex;");
+					sb.append("flex-direction: column;");
+					sb.append("flex-basis:    " + getFlexBasis(t.getElement()) + ";");
+					sb.append("flex-grow:    " + getFlexGrow(t.getElement()) + ";");
+					sb.append("align-self:    " + getEffectiveAlignSelf(t.getElement()) + ";");
+					sb.append("}\n");
+
+					
+					sb.append("#" + getId(t.getElement()) + "-header {");
+					sb.append("display:flex;");
+					sb.append("flex-direction: row;");
+					sb.append("flex-grow: 0;");
+					sb.append("justify-content: flex-start");
+					sb.append("}\n");
+
+					
+					sb.append("#" + getId(t.getElement()) + "-container {");
+
+					sb.append("flex-grow: 1;");
+					sb.append("display:flex;");					
+					sb.append("flex-direction:" + getEffectiveLayout(t.getElement()) + ";");
+					sb.append("flex-wrap:" + getWrap(t.getElement()) + ";");
+					sb.append("align-items:" + getEffectiveAlignItems(t.getElement())+  ";");
+					sb.append("justify-content: " + getEffectiveJustify(t.getElement()) + ";");
+					sb.append("}\n");
+
+					return sb.toString();
+				}, (t) -> ""));
+
+		renderers.put(DataField.class, new TagRenderer<DataField>(
+				(t) -> {
+					StringBuffer sb = new StringBuffer();
+
+					sb.append("#" + getId(t.getElement()) + " {");
+					if (t.getElement().getEffectivePaddingSelf() == Padding.YES) {
+						sb.append("padding: 5px;");								
+					}
+					
+					if (t.getLast() != null && ((Container) t.getLast()).getEffectiveLayout() == Layout.HORIZONTAL) {
+						sb.append("flex-basis:    " + getFlexBasis(t.getElement()) + ";");
+					}
+					sb.append("flex-grow:    " + getFlexGrow(t.getElement()) + ";");
+					sb.append("align-self:    " + getEffectiveAlignSelf(t.getElement()) + ";");
+
+					sb.append("}\n");
+					return sb.toString();				
+				}, (t) -> ""));
+
 	}
 	
 }

@@ -5,14 +5,24 @@ public class init_js {
 	"$(document).ready(function () {\n" + 
 	"    M.AutoInit();\n" + 
 	"    MaterialDateTimePicker.create($('.TimestampType'))\n" + 
-	"    $('.StringType').characterCounter();\n" +
+	"    /* $('.StringType').characterCounter(); */\n" +
 	"    $('.DateType').datepicker();\n" +
 	"    var horizontalRulerSvg = document.getElementById('horizontalRulerSvg');\n" + 
-	"    var rulez = new Rulez({\n" + 
+	"    var horizontalRuler = new Rulez({\n" + 
 	"        units: 'px',\n" + 
 	"        element: horizontalRulerSvg\n" + 
 	"    });\n" + 
-	"    rulez.render();\n" +	
+	"    horizontalRuler.render();\n" +	
+	"    var verticalRulerSvg = document.getElementById('verticalRulerSvg');\n" + 
+	"    var verticalRuler = new Rulez({\n" + 
+	"        units: 'px',\n" + 
+	"        element: verticalRulerSvg,\n" + 
+	"    	 layout: 'vertical',\n" + 
+	" 		 textDefaults: {\n" + 
+	"          rotation: 90\n" + 
+	"		 }\n" +
+	"    });\n" + 
+	"    verticalRuler.render();\n" +	
 	"});";
 	
 }

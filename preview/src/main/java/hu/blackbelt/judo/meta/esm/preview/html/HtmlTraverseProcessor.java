@@ -15,7 +15,9 @@ import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.preview.ContainerTraverser;
 import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
+import hu.blackbelt.judo.meta.esm.ui.Container;
 import hu.blackbelt.judo.meta.esm.ui.VisualElement;
+import hu.blackbelt.judo.meta.esm.ui.Widget;
 
 public abstract class HtmlTraverseProcessor implements ContainerTraverser.TraverseProcessor {
 
@@ -37,6 +39,9 @@ public abstract class HtmlTraverseProcessor implements ContainerTraverser.Traver
 			return stack;
 		}
 
+		public VisualElement getLast() {
+			return stack.get(stack.size() - 1);
+		}
 	}
 
 	static class TagRenderer<T> {
@@ -57,10 +62,6 @@ public abstract class HtmlTraverseProcessor implements ContainerTraverser.Traver
 		}
 	}
 
-	static String getParentId(List<VisualElement> stack) {
-		return getId(stack.get(stack.size() - 1));
-	}
-		
 	public static String getId(EObject t) {
 		String id = "";
 		XMLResource resource = (XMLResource) t.eResource();
@@ -87,9 +88,6 @@ public abstract class HtmlTraverseProcessor implements ContainerTraverser.Traver
             fqName = ((NamedElement) container).getName() + "__" + fqName;
             container = container.eContainer();
         }
-
-        //fqName = ((Model) container).getName() + "__" + fqName;
-
         return fqName;
     }
 
@@ -97,18 +95,12 @@ public abstract class HtmlTraverseProcessor implements ContainerTraverser.Traver
 	
 	@Override
 	public void start(VisualElement item, List<VisualElement> stack) {
-		//sb.append(String.join("", Collections.nCopies(stack.size(), "\t")));		
-		//sb.append(resolveRedererForClass(item.getTarget().getClass()).getStartTag(item.getTarget()));		
 		sb.append(resolveRedererForClass(item.getClass()).getStartTag(new TagRendererParams(item, stack)));		
-		//sb.append("\n");
 	}
 
 	@Override
 	public void end(VisualElement item, List<VisualElement> stack) {
-		//sb.append(String.join("", Collections.nCopies(stack.size(), "\t")));
-		// sb.append(resolveRedererForClass(item.getTarget().getClass()).getEndTag(item.getTarget()));		
 		sb.append(resolveRedererForClass(item.getClass()).getEndTag(new TagRendererParams(item, stack)));
-		//sb.append("\n");
 	}
 
 	static TagRenderer dummy = new TagRenderer((t) -> "", (t) -> "");

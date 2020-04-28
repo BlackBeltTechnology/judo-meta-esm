@@ -56,7 +56,7 @@ public class EsmPreviewOutlineView extends ViewPart {
 		public void partOpened(IWorkbenchPart part) {
 			if (part instanceof DTreeEditor) {
 				DTreeEditor dTreeEditor = (DTreeEditor) part;
-				System.out.println("Open DTree: " + part.getTitle() + " " + part.getTitle());				
+				// System.out.println("Open DTree: " + part.getTitle() + " " + part.getTitle());				
 				try {
 					EsmModelResolver esmModelResolver = new EsmModelResolver(dTreeEditor);
 					if (esmModelResolver.getEsmModel() != null) {
@@ -74,7 +74,7 @@ public class EsmPreviewOutlineView extends ViewPart {
 			System.out.println("Deactivate part: " + part.getTitle());
 			if (part instanceof DTreeEditor) {
 				DTreeEditor dTreeEditor = (DTreeEditor) part;
-				System.out.println("Close DTree: " + part.getTitle() + " " + part.getTitle());
+				// System.out.println("Close DTree: " + part.getTitle() + " " + part.getTitle());
 				if (selectionListener != null) {
 					getSite().getWorkbenchWindow().getSelectionService().removeSelectionListener(selectionListener);
 					selectionListener = null;
@@ -86,7 +86,7 @@ public class EsmPreviewOutlineView extends ViewPart {
 		public void partClosed(IWorkbenchPart part) {
 			if (part instanceof DTreeEditor) {
 				DTreeEditor dTreeEditor = (DTreeEditor) part;
-				System.out.println("Close DTree: " + part.getTitle() + " " + part.getTitle());
+				// System.out.println("Close DTree: " + part.getTitle() + " " + part.getTitle());
 				setSelectedItem(null, null);
 				if (selectionListener != null) {
 					getSite().getWorkbenchWindow().getSelectionService().removeSelectionListener(selectionListener);
@@ -101,12 +101,12 @@ public class EsmPreviewOutlineView extends ViewPart {
 
 		@Override
 		public void partBroughtToTop(IWorkbenchPart part) {
-			System.out.println("Top: " + part.getTitle());
+			// System.out.println("Top: " + part.getTitle());
 		}
 
 		@Override
 		public void partActivated(IWorkbenchPart part) {
-			System.out.println("Activate part: " + part.getTitle());
+			// System.out.println("Activate part: " + part.getTitle());
 			DTreeItemSpec selected = null;
 			if (part instanceof DTreeEditor) {
 				DTreeEditor dTreeEditor = (DTreeEditor) part;
@@ -114,7 +114,7 @@ public class EsmPreviewOutlineView extends ViewPart {
 				if (selection instanceof IStructuredSelection) {			
 					IStructuredSelection s = (IStructuredSelection) selection;
 					if (s.getFirstElement() != null && s.getFirstElement() instanceof DTreeItemSpec) {
-						System.out.println(part.getClass().toString() + "  " + s.getFirstElement().toString());
+						// System.out.println(part.getClass().toString() + "  " + s.getFirstElement().toString());
 						selected = (DTreeItemSpec) s.getFirstElement();
 					}
 				}
@@ -261,7 +261,7 @@ public class EsmPreviewOutlineView extends ViewPart {
             
             sb.append(index_html.body_end);
             
-            System.out.println(sb.toString());
+            // System.out.println(sb.toString());
                             
             browser.safeBrowserSetText(sb.toString());
     	}
