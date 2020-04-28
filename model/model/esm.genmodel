@@ -632,9 +632,7 @@
         <genOperations ecoreOperation="esm.ecore#//ui/Component/getEffectivePaddingSelf"
             body="if (this.getPaddingSelf() == hu.blackbelt.judo.meta.esm.ui.Padding.DEFAULT) return ((hu.blackbelt.judo.meta.esm.ui.Container)this.eContainer()).getEffectivePadding();&#xA;return this.getPaddingSelf();"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//ui/Widget">
-        <genOperations ecoreOperation="esm.ecore#//ui/Widget/getEffectiveBasis" body="hu.blackbelt.judo.meta.esm.ui.Container container = (hu.blackbelt.judo.meta.esm.ui.Container)this.eContainer();&#xA;if (container.getEffectiveLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.VERTICAL) return 0;&#xA;return this.getBasis();"/>
-      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//ui/Widget"/>
       <genClasses ecoreClass="esm.ecore#//ui/DataField">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//ui/DataField/dataFeature"/>
