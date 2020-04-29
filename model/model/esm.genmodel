@@ -686,7 +686,7 @@
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectView/getRoot"
             body="return this;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectView/getEffectiveLayout"
-            body="if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.DEFAULT) return hu.blackbelt.judo.meta.esm.ui.Layout.VERTICAL;&#xA;return this.getLayout();&#xA;"/>
+            body="if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.DEFAULT) return hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL;&#xA;return this.getLayout();&#xA;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectView/getEffectiveJustify"
             body="if (this.getJustify() == hu.blackbelt.judo.meta.esm.ui.Justify.DEFAULT) return hu.blackbelt.judo.meta.esm.ui.Justify.START;&#xA;return this.getJustify();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectView/getEffectiveAlign"
@@ -698,7 +698,7 @@
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectForm/getRoot"
             body="return this;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectForm/getEffectiveLayout"
-            body="if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.DEFAULT) return hu.blackbelt.judo.meta.esm.ui.Layout.VERTICAL;&#xA;return this.getLayout();"/>
+            body="if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.DEFAULT) return hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL;&#xA;return this.getLayout();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectForm/getEffectiveJustify"
             body="if (this.getJustify() == hu.blackbelt.judo.meta.esm.ui.Justify.DEFAULT) return hu.blackbelt.judo.meta.esm.ui.Justify.START;&#xA;return this.getJustify();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectForm/getEffectiveAlign"

@@ -2507,14 +2507,16 @@
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
                 <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.oclIsKindOf(ui::Container)">
                   <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::Group" referenceName="components">
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="Group"/>
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="Group"/>
+                    <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
+                    <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:self.name"/>
+                    <subModelOperations xsi:type="tool_1:SetValue" featureName="basis" valueExpression="30"/>
                   </subModelOperations>
                 </subModelOperations>
                 <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.oclIsKindOf(ui::TabBar)">
                   <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::Group" referenceName="tabs">
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="Group"/>
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="Group"/>
+                    <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
+                    <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:self.name"/>
+                    <subModelOperations xsi:type="tool_1:SetValue" featureName="basis" valueExpression="30"/>
                   </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
@@ -2525,8 +2527,9 @@
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Container)">
                 <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TabBar" referenceName="components">
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="Tabs"/>
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="Tabs"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:self.name"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="basis" valueExpression="30"/>
                 </subModelOperations>
               </firstModelOperations>
             </initialOperation>
