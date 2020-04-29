@@ -45,6 +45,9 @@
             <additionalNamespaceURI
                   namespaceURI="http://blackbelt.hu/judo/meta/esm/operation">
             </additionalNamespaceURI>    
+            <additionalNamespaceURI
+                  namespaceURI="http://blackbelt.hu/judo/meta/esm/ui">
+            </additionalNamespaceURI>    
       </constraintsBinding>
    </extension>
 
@@ -243,7 +246,15 @@
       <!-- @generated esm -->
       <package
             uri="http://blackbelt.hu/judo/meta/esm/ui"
-            class="hu.blackbelt.judo.meta.esm.ui.NewPackage12Package"
+            class="hu.blackbelt.judo.meta.esm.ui.UiPackage"
             genModel="model/esm.genmodel"/>
    </extension>
+
+   <extension point="org.eclipse.emf.ecore.extension_parser">
+      <!-- @generated esm -->
+      <parser
+            type="judo-meta-esm-ui"
+            class="hu.blackbelt.judo.meta.esm.ui.util.UiResourceFactoryImpl"/>
+   </extension>
+
 </plugin>

@@ -12,29 +12,29 @@ context ESM!RelationFeature {
 //constraints on owner and target of relation feature:
     
     //target of relation feature must be entity type if owner is entity type
-    constraint RelationFeautureOfEntityTypeTargetsEntityType {
+    constraint RelationOfEntityTypeTargetsEntityType {
         guard: self.eContainer.isKindOf(ESM!EntityType)
         check: self.target.isKindOf(ESM!EntityType)
-        message: "Target of relation feature: " + self.name + " must be entity type, because its container is entity type."
+        message: "Target of relation: " + self.name + " must be entity type, because its container is entity type."
     }
     
-    constraint RelationFeautureOfTransferObjectTypeTargetsTransferObjectType {
+    constraint RelationOfTransferObjectTypeTargetsTransferObjectType {
         guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
         check: self.target.isKindOf(ESM!TransferObjectType)
-        message: "Target of relation feature: " + self.name + " must be transfer object type, because its container is transfer object type."
+        message: "Target of relation: " + self.name + " must be transfer object type, because its container is transfer object type."
     }
 
 //constraints on reverse cascade delete flag:
 
     //if reverse cascade delete is true, upper cardinality must be 1
-    constraint CascadeDeleteOnlyAllowedIfUpperCardinalityIsOne {
+    constraint ReverseCascadeDeleteCardinalityIsValid {
         guard: self.reverseCascadeDelete
         check : self.upper == 1
         message: "Cascade delete behavior only allowed on endpoints if their upper cardinality is 1: " + self.name
     }
     
     //if container is not entity type, reverse cascade delete must be false
-    constraint ReverseCascadeDeleteIsFalseIfContainerIsTransferObjectType {
+    constraint ReverseCascadeDeleteContainerIsValid {
         guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
         check: not self.reverseCascadeDelete
         message: "Relation feature: " + self.name + " (in: " + self.eContainer.name + ") cannot be reverse cascade delete, because container is transfer object type and not entity type."

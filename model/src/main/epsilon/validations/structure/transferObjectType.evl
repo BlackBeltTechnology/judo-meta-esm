@@ -59,10 +59,10 @@ context ESM!TransferObjectType {
     	guard: not self.isKindOf(ESM!EntityType)
     		and	(ESM!OneWayRelationMember.all.exists(r | r.isCreateAllowed() and r.target == self) or
     			ESM!ExposedGraph.all.exists(g | g.createable and g.target == self))
-    		and esmUtils.getAllRelationFeatures(self).select(r | r.relationMemberType == ESM!RelationMemberType#BOUND)
-    			.forAll(r | r.satisfies("BindingIsSetIfOneWayRelationMemberTypeIsBound"))
-    		and esmUtils.getAllDataMembers(self).select(d | d.dataMemberType == ESM!DataMemberType#BOUND)
-    			.forAll(d | d.satisfies("BindingIsDefinedIfTypeIsBound"))
+    		and esmUtils.getAllRelationFeatures(self).select(r | r.memberType == ESM!MemberType#BOUND)
+    			.forAll(r | r.satisfies("BindingIsSetIfBound"))
+    		and esmUtils.getAllDataMembers(self).select(d | d.memberType == ESM!MemberType#BOUND)
+    			.forAll(d | d.satisfies("BindingIsDefinedIfBound"))
     			
     	check: esmUtils.getUnboundRequiredFeaturesOfMappingTarget(self).isEmpty()
     	

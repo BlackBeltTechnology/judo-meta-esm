@@ -11,6 +11,7 @@ import org.eclipse.sirius.diagram.*;
 import org.eclipse.sirius.diagram.ui.tools.api.editor.DDiagramEditor;
 
 import hu.blackbelt.judo.meta.esm.type.*;
+import hu.blackbelt.judo.meta.esm.ui.*;
 import hu.blackbelt.judo.meta.esm.structure.*;
 import hu.blackbelt.judo.meta.esm.structure.Class;
 import hu.blackbelt.judo.meta.esm.measure.*;
@@ -365,7 +366,7 @@ public class Services {
     	attr.setName(dataFeature.getName());
     	attr.setDataType(dataFeature.getDataType());
     	attr.setRequired(dataFeature.isRequired());
-    	attr.setDataMemberType(DataMemberType.BOUND);
+    	attr.setMemberType(MemberType.BOUND);
     	attr.setBinding(dataFeature);
     	attr.setGetterExpression("");
     	attr.setDefaultExpression("");
@@ -382,7 +383,7 @@ public class Services {
     	rel.setTarget(relationFeature.getTarget());
     	rel.setLower(relationFeature.getLower());
     	rel.setUpper(relationFeature.getUpper());
-    	rel.setRelationMemberType(RelationMemberType.BOUND);
+    	rel.setMemberType(MemberType.BOUND);
     	rel.setBinding(relationFeature);
     	rel.setGetterExpression("");
     	rel.setDefaultExpression("");
@@ -468,7 +469,7 @@ public class Services {
     		
         	while (dataFeatureIter.hasNext()) {
         		DataMember attr = (DataMember)dataFeatureIter.next();
-        		attr.setDataMemberType(DataMemberType.ATTRIBUTE);
+        		attr.setMemberType(MemberType.STORED);
         	}
 
     		Iterator<RelationFeature> relationFeatureIter = owner.getRelations().iterator();
@@ -477,8 +478,8 @@ public class Services {
         		RelationFeature relation = relationFeatureIter.next();
 
         		if (relation instanceof OneWayRelationMember) {
-        			((OneWayRelationMember)relation).setRelationMemberType(RelationMemberType.RELATION);
-        			((OneWayRelationMember)relation).setAggregation(true);
+        			((OneWayRelationMember)relation).setMemberType(MemberType.STORED);
+        			((OneWayRelationMember)relation).setRelationKind(RelationKind.AGGREGATION);
         		}
         	}
 
@@ -489,7 +490,7 @@ public class Services {
         		OneWayRelationMember relation = (OneWayRelationMember)oneWayRelationIter.next();
         		
         		if (relation.getTarget() == owner) {
-        			relation.setRelationMemberType(RelationMemberType.RELATION);
+        			relation.setMemberType(MemberType.STORED);
         		}
         	}    	
     	}
@@ -501,15 +502,20 @@ public class Services {
     
     // deletes the class and all of the references that designate the class
 	public static Boolean deleteClass(Class self) {
-		EList<EObject> references = getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("ClassReference"));
-    	Iterator<EObject> iter = references.iterator();
-		
-    	while (iter.hasNext()) {
-    		ClassReference reference = (ClassReference)iter.next();
+    	for (EObject obj : getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("ClassReference"))) {
+    		ClassReference reference = (ClassReference)obj;
     		
     		if (reference.getTarget() == self) {
     			deleteReference(reference);
     		}
+    	}
+    	
+    	for (DataFeature attr: new UniqueEList<>(self.getAttributes())) {
+    		deleteAttribute(attr);
+    	}
+    	
+    	for (RelationFeature relation: new UniqueEList<>(self.getRelations())) {
+    		deleteRelation(relation);
     	}
 
     	EcoreUtil.remove(self);
@@ -568,9 +574,206 @@ public class Services {
 		return true;
 	}
 
+	public static DataColumn addDataColumn(Tabular self, DataFeatureReference attrRef) {
+		TransferObjectType trObj = (TransferObjectType)self.getColumnsOwner();
+		DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
+
+		self.getColumns().add(dataColumn);
+		dataColumn.setLabel(attrRef.getMember().getName());
+		
+		if (trObj.getAttributes().contains(attrRef.getMember())) {
+			dataColumn.setDataFeature(attrRef.getMember());
+		} else {
+			dataColumn.setDataFeature(attrRef.getMember().getInherited());
+		}
+		
+		return dataColumn;
+	}
+
+	public static DataField addDataField(Container self, DataFeatureReference attrRef) {
+		TransferObjectType trObj = (TransferObjectType)self.getRoot().eContainer();	
+		DataField dataField = UiFactory.eINSTANCE.createDataField();
+
+		self.getComponents().add(dataField);
+		dataField.setLabel(attrRef.getMember().getName());
+		
+		if (trObj.getAttributes().contains(attrRef.getMember())) {
+			dataField.setDataFeature(attrRef.getMember());
+		} else {
+			dataField.setDataFeature(attrRef.getMember().getInherited());
+		}
+		
+		return dataField;
+	}
+
+	
+	
+	public static TabularReferenceField addTabularReferenceField(Container self, RelationFeatureReference relRef) {
+		TransferObjectType trObj = (TransferObjectType)self.getRoot().eContainer();	
+		TabularReferenceField tabularReferenceField = UiFactory.eINSTANCE.createTabularReferenceField();
+
+		self.getComponents().add(tabularReferenceField);
+		tabularReferenceField.setLabel(relRef.getMember().getName());
+		
+		if (trObj.getRelations().contains(relRef.getMember())) {
+			tabularReferenceField.setRelationFeature(relRef.getMember());
+		} else {
+			tabularReferenceField.setRelationFeature(relRef.getMember().getInherited());
+		}
+		
+		for (DataFeature attr : relRef.getMember().getTarget().getAllAttributes()) {
+			DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
+			tabularReferenceField.getColumns().add(dataColumn);
+
+			dataColumn.setLabel(attr.getName());
+			dataColumn.setDataFeature(attr.getInherited());
+		}
+		
+		return tabularReferenceField;
+	}
+
+	public static OperationForm addOperationForm(Container self, OperationReference opRef) {
+		OperationForm opForm = UiFactory.eINSTANCE.createOperationForm();
+
+		self.getComponents().add(opForm);
+		opForm.setLabel(opRef.getMember().getName());
+		opForm.setOperation(opRef.getMember().getName());
+		
+		return opForm;
+	}
+
+	public static Operation createOperation(TransferObjectType self, Class target) {
+		Operation op = OperationFactory.eINSTANCE.createOperation();
+		self.getOperations().add(op);
+
+		if (target == null) {
+			op.setName(getUniqueName(op, "action"));
+		} else {
+			op.setName(getUniqueName(op, "function"));
+			
+			Parameter output = OperationFactory.eINSTANCE.createParameter();
+			op.setOutput(output);
+			output.setName("output");
+			output.setTarget(target);
+			output.setUpper(1);
+		}
+		
+		op.setBinding("");
+		op.setBody("");
+		
+		if (!(self instanceof EntityType)) {
+			op.setModifier(OperationModifier.STATIC);
+		}
+		
+		op.setInherited(OperationFactory.eINSTANCE.createInheritedOperationReference());
+		
+		return op;
+	}
+
+	
+	public static DataMember createAttribute(Class self) {
+		DataMember attr = StructureFactory.eINSTANCE.createDataMember();
+		self.getAttributes().add(attr);
+
+		attr.setName(getUniqueName(attr));
+		
+		// aql:if self.getModel().getDefaultPrimitive() <> null then self.getModel().getDefaultPrimitive() else self.getAllInstancesOf(type::Primitive)->sortedBy(t | t.oclAsType(namespace::NamedElement).getFQName())->first() endif
+		Model model = getModel(self);
+		Primitive defaultPrimitive = model.getDefaultPrimitive();
+		if (defaultPrimitive == null)
+			defaultPrimitive = getAllInstancesOf(self, TypePackage.eINSTANCE.getEClassifier("Primitive")).stream().map(c -> (Primitive)c).sorted(Comparator.comparing(Primitive::getFQName)).findFirst().get();
+		attr.setDataType(defaultPrimitive);
+
+		attr.setDefaultExpression("");
+		attr.setGetterExpression("");
+		
+		if (self instanceof EntityType)
+			attr.setBinding(attr);
+	
+		attr.setInherited(StructureFactory.eINSTANCE.createInheritedDataFeatureReference());
+		
+		return attr;
+	}
+	
+    // deletes the attribute and references to it
+    public static Boolean deleteAttribute(DataFeature self) {
+    	Collection<EStructuralFeature.Setting> usages = EcoreUtil.UsageCrossReferencer.find(self, self.eResource());
+    	usages.addAll(EcoreUtil.UsageCrossReferencer.find(self.getInherited(), self.eResource()));
+    	
+    	for (EStructuralFeature.Setting use : usages) {
+    		if (use.getEObject() instanceof DataField || use.getEObject() instanceof DataColumn) {
+    			EcoreUtil.remove(use.getEObject());
+    		}
+    	}
+
+    	EcoreUtil.remove(self);
+    	
+    	return true;
+    }
+    
+    
+	public static OneWayRelationMember createOneWayRelation(Class self, Class target) {
+		OneWayRelationMember rel = StructureFactory.eINSTANCE.createOneWayRelationMember();
+		self.getRelations().add(rel);
+		
+		rel.setTarget(target);
+		rel.setName(getUniqueName(rel));
+		rel.setDefaultExpression("");
+		rel.setGetterExpression("");
+		rel.setRangeExpression("");
+		
+		if (self instanceof EntityType)
+			rel.setBinding(rel);
+	
+		rel.setInherited(StructureFactory.eINSTANCE.createInheritedRelationFeatureReference());
+		
+		return rel;
+	}
+    
+	public static TwoWayRelationMember createTwoWayRelation(Class self, Class target) {
+		TwoWayRelationMember rel = StructureFactory.eINSTANCE.createTwoWayRelationMember();
+		self.getRelations().add(rel);
+		
+		rel.setTarget(target);
+		rel.setName(getUniqueName(rel));
+		rel.setDefaultExpression("");
+		rel.setRangeExpression("");
+		rel.setInherited(StructureFactory.eINSTANCE.createInheritedRelationFeatureReference());
+		
+		TwoWayRelationMember relBack = StructureFactory.eINSTANCE.createTwoWayRelationMember();
+		target.getRelations().add(relBack);
+		
+		relBack.setTarget(self);
+		relBack.setName(getUniqueName(relBack));
+		relBack.setDefaultExpression("");
+		relBack.setRangeExpression("");
+		relBack.setInherited(StructureFactory.eINSTANCE.createInheritedRelationFeatureReference());
+		relBack.setUpper(1);
+
+		rel.setPartner(relBack);
+		relBack.setPartner(rel);
+		
+		return rel;
+	}
+
+	
     // deletes the relation and its partner if it exists
 	public static Boolean deleteRelation(RelationFeature self) {
-		if (self instanceof TwoWayRelationMember) {
+    	Collection<EStructuralFeature.Setting> usages = EcoreUtil.UsageCrossReferencer.find(self, self.eResource());
+    	usages.addAll(EcoreUtil.UsageCrossReferencer.find(self.getInherited(), self.eResource()));
+
+    	if (self instanceof TwoWayRelationMember) {
+        	usages.addAll(EcoreUtil.UsageCrossReferencer.find(((TwoWayRelationMember)self).getPartner(), self.eResource()));
+        	usages.addAll(EcoreUtil.UsageCrossReferencer.find(((TwoWayRelationMember)self).getPartner().getInherited(), self.eResource()));
+    	}
+
+    	for (EStructuralFeature.Setting use : usages) {
+    		if (use.getEObject() instanceof ReferenceField) {
+    			EcoreUtil.remove(use.getEObject());
+    		}
+    	}
+
+    	if (self instanceof TwoWayRelationMember) {
 	    	EcoreUtil.remove(((TwoWayRelationMember)self).getPartner());
 		}
 
@@ -582,25 +785,18 @@ public class Services {
 
 	// deletes the unit and all of the definition terms that designate the unit
 	public static Boolean deleteUnit(Unit self) {
-		System.out.println("deleteUnit");
-		System.out.println(self.getFQName());
 		EList<EObject> terms = getAllInstancesOf(self, MeasurePackage.eINSTANCE.getEClassifier("MeasureDefinitionTerm"));
     	Iterator<EObject> iter = terms.iterator();
-		System.out.println("deleteUnit2");
 		
     	while (iter.hasNext()) {
     		MeasureDefinitionTerm term = (MeasureDefinitionTerm)iter.next();
     		
-    		System.out.println("deleteTerm1");
     		if (term.getUnit() == self) {
-        		System.out.println("deleteTerm2");
     			EcoreUtil.remove(term);
     		}
     	}
 
-		System.out.println("deleteUnit3");
     	EcoreUtil.remove(self);
-		System.out.println("deleteUnit4");
     	
 		return true;
 	}
@@ -760,6 +956,11 @@ public class Services {
     	return result;
     }
 
+    public static EList<OperationReference> getVisibleInheritedOperationReferences(TransferObjectType self) {
+    	UniqueEList<OperationReference> tmp = new UniqueEList<>();
+    	for (Operation op : getVisibleInheritedOperations(self)) tmp.add(op.getInherited());
+    	return tmp;
+    }
 
     /*
     public static EList<DataFeature> getAllAttributes(Class self) {

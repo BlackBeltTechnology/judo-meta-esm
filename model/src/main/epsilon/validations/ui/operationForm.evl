@@ -1,0 +1,7 @@
+context ESM!OperationForm {
+
+	constraint OperationIsValid {
+		check: self.getOperationReference() <> null
+		message: "Operation: " + self.`operation`  + " of operation form " + self.getFQName() + " must belong to the root type: " + self.getRoot().eContainer.name
+	}
+}

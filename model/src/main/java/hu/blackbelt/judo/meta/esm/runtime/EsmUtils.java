@@ -31,11 +31,10 @@ import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationModifier;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
-import hu.blackbelt.judo.meta.esm.structure.DataMemberType;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
-import hu.blackbelt.judo.meta.esm.structure.RelationMemberType;
+import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 
 public class EsmUtils {
@@ -173,22 +172,19 @@ public class EsmUtils {
     public static Set<String> getUnboundRequiredFeaturesOfMappingTarget(final TransferObjectType transferObject) {
     	if (transferObject instanceof EntityType || !transferObject.isMapped()) return new HashSet<String>();
     	
-    	Set<String> names = getAllRelationFeatures(transferObject.getMapping().getTarget()).stream()
+    	Stream<String> rNames = getAllRelationFeatures(transferObject.getMapping().getTarget()).stream()
     			.filter(r -> r.getLower() > 0)
-    			.map(r -> r.getName())
-    			.collect(Collectors.toSet());
-    	
-    	names.addAll(getAllDataMembers(transferObject.getMapping().getTarget()).stream()
+    			.map(r -> r.getName());
+    	Stream<String> aNames = getAllDataMembers(transferObject.getMapping().getTarget()).stream()
     			.filter(a -> a.isRequired())
-    			.map(a -> a.getName())
-    			.collect(Collectors.toSet()));
+    			.map(r -> r.getName());
     	
     	Set<OneWayRelationMember> boundRelations = getAllOneWayRelationMembers(transferObject).stream()
-    			.filter(r -> r.getRelationMemberType() == RelationMemberType.BOUND)
-    			.collect(Collectors.toSet());
+    			.filter(r -> r.getMemberType() == MemberType.BOUND).collect(Collectors.toSet());
     	Set<DataMember> boundAttributes = getAllDataMembers(transferObject).stream()
-    			.filter(a -> a.getDataMemberType() == DataMemberType.BOUND)
-    			.collect(Collectors.toSet());
+    			.filter(a -> a.getMemberType() == MemberType.BOUND).collect(Collectors.toSet());
+    	
+    	Set<String> names = Stream.concat(rNames, aNames).collect(Collectors.toSet());
     	
     	names.removeIf(n -> boundRelations.stream().anyMatch(r -> r.getBinding() != null && r.getBinding().getName().equalsIgnoreCase(n)) || 
     						boundAttributes.stream().anyMatch(a -> a.getBinding() != null && a.getBinding().getName().equalsIgnoreCase(n)));
@@ -436,6 +432,31 @@ public class EsmUtils {
                     }
                 });
 
+        return operationsCollected;
+    }
+    
+    public static EList<Operation> getAllOperations(final TransferObjectType transferObjectType) {
+        final EList<Operation> newOperations = transferObjectType.getOperations();
+        final EList<TransferObjectType> visited = new BasicEList<>();
+        visited.add(transferObjectType);
+        return collectInheritedOperations(transferObjectType, newOperations, visited);
+    }
+    
+    private static EList<Operation> collectInheritedOperations(final TransferObjectType transferObjectType, final EList<Operation> operationsCollected, final EList<TransferObjectType> visited) {
+        final List<Operation> newOperations = transferObjectType.getOperations().stream()
+                .filter(op -> !operationsCollected.stream().anyMatch(oc -> Objects.equals(oc.getName(), op.getName())))
+                .collect(Collectors.toList());
+        operationsCollected.addAll(newOperations);
+
+        transferObjectType.getGeneralizations().stream()
+                .map(c -> c.getTarget())
+                .filter(c -> c instanceof TransferObjectType).map(c -> (TransferObjectType) c)
+                .forEach(superTransferObjectType -> {
+                    if (!visited.contains(superTransferObjectType)) {
+                        visited.add(superTransferObjectType);
+                        collectInheritedOperations(superTransferObjectType, operationsCollected, visited);
+                    }
+                });
         return operationsCollected;
     }
 

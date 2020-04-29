@@ -28,10 +28,12 @@ import hu.blackbelt.judo.meta.esm.operation.OperationModifier;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
-import hu.blackbelt.judo.meta.esm.structure.DataMemberType;
+//import hu.blackbelt.judo.meta.esm.structure.DataMemberType;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
-import hu.blackbelt.judo.meta.esm.structure.RelationMemberType;
+import hu.blackbelt.judo.meta.esm.structure.RelationKind;
+//import hu.blackbelt.judo.meta.esm.structure.RelationMemberType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
 import lombok.extern.slf4j.Slf4j;
@@ -141,33 +143,33 @@ public class EsmUtilsTest {
     	DataMember quantity = newDataMemberBuilder().withName("quantity").withDataType(numeric).withRequired(true).build();
     	orderDetail.getAttributes().add(quantity);
     	
-    	OneWayRelationMember details = newOneWayRelationMemberBuilder().withName("details").withTarget(orderDetail).withContainment(true).build();
+    	OneWayRelationMember details = newOneWayRelationMemberBuilder().withName("details").withTarget(orderDetail).withRelationKind(RelationKind.COMPOSITION).build();
     	order.getRelations().add(details);
     	
-    	OneWayRelationMember products = newOneWayRelationMemberBuilder().withName("products").withTarget(product).withContainment(false)
+    	OneWayRelationMember products = newOneWayRelationMemberBuilder().withName("products").withTarget(product)
     			.withLower(1).withUpper(1).build();
     	orderDetail.getRelations().add(products);
     	
-    	OneWayRelationMember items = newOneWayRelationMemberBuilder().withName("items").withTarget(orderDetail).withAggregation(true)
+    	OneWayRelationMember items = newOneWayRelationMemberBuilder().withName("items").withTarget(orderDetail).withRelationKind(RelationKind.AGGREGATION)
     			.withCreateable(true)
     			.build();
     	orderInfo.getRelations().add(items);
     	
     	
     	DataMember boundUnitPrice = newDataMemberBuilder().withName("boundUnitPrice")
-    			.withDataMemberType(DataMemberType.BOUND)
+    			.withMemberType(MemberType.BOUND)
     			.withBinding(unitPrice)
     			.withDataType(numeric).withRequired(true).build();
     	orderItem.getAttributes().add(boundUnitPrice);
     	
     	DataMember boundQuantity = newDataMemberBuilder().withName("boundQuantity")
-    			.withDataMemberType(DataMemberType.BOUND)
+    			.withMemberType(MemberType.BOUND)
     			.withBinding(quantity)
     			.withDataType(numeric).withRequired(true).build();
     	orderItem.getAttributes().add(boundQuantity);
     	
     	OneWayRelationMember productInfos = newOneWayRelationMemberBuilder().withName("products").withTarget(productInfo)
-    			.withRelationMemberType(RelationMemberType.BOUND)
+    			.withMemberType(MemberType.BOUND)
     			.withBinding(products)
     			.withLower(1).withUpper(1).build();
     	orderItem.getRelations().add(productInfos);
