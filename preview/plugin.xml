@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.0"?>
+<plugin>
+<extension
+         point="org.eclipse.ui.views">
+      <view
+            allowMultiple="false"
+            class="hu.blackbelt.judo.meta.esm.preview.EsmPreviewOutlineView"
+            id="hu.blackbelt.judo.meta.esm.preview.outline"
+            name="Preview"
+            restorable="true">
+      </view>    
+
+    </extension>
+
+   <extension
+         point="org.eclipse.ui.perspectiveExtensions">
+      <perspectiveExtension
+          targetID="org.eclipse.sirius.ui.tools.perspective.modeling">
+         <view
+               relative="org.eclipse.ui.views.ContentOutline"
+               visible="true"
+               id="hu.blackbelt.judo.meta.esm.preview.outline"
+               relationship="stack">
+         </view>
+         <viewShortcut id="hu.blackbelt.judo.meta.esm.preview.outline"/>
+      </perspectiveExtension>
+
+   </extension>
+
+</plugin>
