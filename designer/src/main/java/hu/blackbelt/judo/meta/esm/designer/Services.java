@@ -502,6 +502,8 @@ public class Services {
     
     // deletes the class and all of the references that designate the class
 	public static Boolean deleteClass(Class self) {
+		EList<Class> superClasses = getAllSupertypes(self);
+		
     	for (EObject obj : getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("ClassReference"))) {
     		ClassReference reference = (ClassReference)obj;
     		
@@ -518,6 +520,10 @@ public class Services {
     		deleteRelation(relation);
     	}
 
+    	for (Class superClass : superClasses) {
+    		purifyTransferObject((TransferObjectType)superClass);
+    	}
+    	
     	EcoreUtil.remove(self);
     	
 		return true;
@@ -711,8 +717,96 @@ public class Services {
     	return true;
     }
     
-    
-	public static OneWayRelationMember createOneWayRelation(Class self, Class target) {
+    public static DataFeature purifyAttribute(DataFeature self) {
+    	Collection<EStructuralFeature.Setting> usages = EcoreUtil.UsageCrossReferencer.find(self, self.eResource());
+    	usages.addAll(EcoreUtil.UsageCrossReferencer.find(self.getInherited(), self.eResource()));
+
+    	for (EStructuralFeature.Setting use : usages) {
+    		if (use.getEObject() instanceof DataField) {
+    			DataField dataField = (DataField) use.getEObject();
+    			Class owner = (Class)dataField.getRoot().eContainer();
+    			
+    			if (!(owner.getAllAttributes().contains(self))) {
+    				EcoreUtil.remove(use.getEObject());
+    			} else {
+    				if (owner.getAttributes().contains(self)) {
+    					dataField.setDataFeature(self);
+    				} else {
+    					dataField.setDataFeature(self.getInherited());
+    				}
+    			}
+    		}
+
+    		if (use.getEObject() instanceof DataColumn) {
+    			DataColumn dataColumn = (DataColumn) use.getEObject();
+    			Class owner = ((Tabular)dataColumn.eContainer()).getColumnsOwner();
+    			
+    			if (!(owner.getAllAttributes().contains(self))) {
+    				EcoreUtil.remove(use.getEObject());
+    			} else {
+    				if (dataColumn.eContainer() instanceof TransferObjectTable && owner.getAttributes().contains(self)) {
+    					dataColumn.setDataFeature(self);
+    				} else {
+    					dataColumn.setDataFeature(self.getInherited());
+    				}
+    			}
+    		}
+    	}
+
+    	return self;
+    }
+
+    public static RelationFeature purifyRelation(RelationFeature self) {
+    	Collection<EStructuralFeature.Setting> usages = EcoreUtil.UsageCrossReferencer.find(self, self.eResource());
+    	usages.addAll(EcoreUtil.UsageCrossReferencer.find(self.getInherited(), self.eResource()));
+
+    	for (EStructuralFeature.Setting use : usages) {
+    		if (use.getEObject() instanceof TabularReferenceField) {
+    			TabularReferenceField referenceField = (TabularReferenceField) use.getEObject();
+    			Class columnsOwner = referenceField.getColumnsOwner();
+    			Class owner = (Class)referenceField.getRoot().eContainer();
+    			
+    			if (!(owner.getAllRelations().contains(self))) {
+    				EcoreUtil.remove(use.getEObject());
+    			} else {
+    				if (owner.getRelations().contains(self)) {
+    					referenceField.setRelationFeature(self);
+    				} else {
+    					referenceField.setRelationFeature(self.getInherited());
+    				}
+ 
+    				EList<EObject> toRemove = new UniqueEList<>();
+    				for (Column column : referenceField.getColumns()) {
+    					DataColumn dataColumn = (DataColumn)column;
+    	    			
+    	    			if (!(columnsOwner.getAllAttributes().contains(dataColumn.getDataFeature().getMember()))) {
+    	    				toRemove.add(column);
+    	    			}    					
+    				}
+
+    				for (EObject eobj : toRemove) {
+        				EcoreUtil.remove(eobj);
+    				}
+    			}
+    		}
+    	}
+
+    	return self;
+    }
+
+    public static TransferObjectType purifyTransferObject(TransferObjectType self) {
+    	for (RelationFeature relation : self.getAllRelations()) {
+    		purifyRelation(relation);
+    	}
+
+    	for (DataFeature attr : self.getAllAttributes()) {
+    		purifyAttribute(attr);
+    	}
+    	
+    	return self;
+    }
+
+    public static OneWayRelationMember createOneWayRelation(Class self, Class target) {
 		OneWayRelationMember rel = StructureFactory.eINSTANCE.createOneWayRelationMember();
 		self.getRelations().add(rel);
 		

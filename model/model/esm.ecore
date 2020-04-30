@@ -564,18 +564,18 @@
       <eOperations name="getEffectivePadding" lowerBound="1" eType="#//ui/Padding"/>
       <eOperations name="getEffectiveWrap" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="layout" lowerBound="1"
-          eType="#//ui/Layout" defaultValueLiteral="DEFAULT"/>
+          eType="#//ui/Layout" defaultValueLiteral="HORIZONTAL"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="components" upperBound="-1"
           eType="#//ui/Component" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="wrap" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="true"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="justify" lowerBound="1"
-          eType="#//ui/Justify" defaultValueLiteral="DEFAULT"/>
+          eType="#//ui/Justify" defaultValueLiteral="START"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="align" lowerBound="1"
-          eType="#//ui/Align" defaultValueLiteral="DEFAULT"/>
+          eType="#//ui/Align" defaultValueLiteral="START"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="padding" lowerBound="1"
-          eType="#//ui/Padding" defaultValueLiteral="DEFAULT"/>
+          eType="#//ui/Padding" defaultValueLiteral="YES"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Component" abstract="true" eSuperTypes="#//ui/FormElement">
       <eOperations name="moveUp"/>
