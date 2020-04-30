@@ -4433,7 +4433,7 @@
       <pages name="GroupContained" labelExpression="Contained" domainClass="ui::Group" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.2/@groups.1"/>
       <groups name="Group::PropertiesGroup" labelExpression="aql:'Properties of ' + self.getFQName()" domainClass="ui::Group" semanticCandidateExpression="var:self" extends="//@extensions.7/@categories.0/@groups.0"/>
       <groups name="Group::ContainedVisualGroup" labelExpression="Contained elements visual properties" domainClass="ui::Container" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:RadioDescription" name="layout" labelExpression="Layout:" helpExpression="This establishes the main-axis, thus defining the direction conatined visual elements are placed in the container. " valueExpression="aql:self.layout" candidatesExpression="aql:Sequence{ui::Layout::HORIZONTAL, ui::Layout::VERTICAL, ui::Layout::DEFAULT}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
+        <controls xsi:type="properties:RadioDescription" name="lGroup::PropertiesGroup::Layout" labelExpression="Layout:" helpExpression="This establishes the main-axis, thus defining the direction conatined visual elements are placed in the container. " valueExpression="aql:self.layout" candidatesExpression="aql:Sequence{ui::Layout::HORIZONTAL, ui::Layout::VERTICAL}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="layout" valueExpression="aql:newValue"/>
           </initialOperation>
