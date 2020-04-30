@@ -165,9 +165,9 @@ public class CssTraverseProcessor extends HtmlTraverseProcessor {
 					sb.append("flex-direction: column;");
 					if (t.getLast() != null && ((Container) t.getLast()).getEffectiveLayout() == Layout.HORIZONTAL) {
 						sb.append("flex-basis:    " + getFlexBasis(t.getElement()) + ";");
+						sb.append("flex-grow:    " + getFlexGrow(t.getElement()) + ";");
 					}
 
-					sb.append("flex-grow:    " + getFlexGrow(t.getElement()) + ";");
 					sb.append("align-self:    " + getEffectiveAlignSelf(t.getElement()) + ";");
 					sb.append("}\n");
 
@@ -204,8 +204,8 @@ public class CssTraverseProcessor extends HtmlTraverseProcessor {
 					
 					if (t.getLast() != null && ((Container) t.getLast()).getEffectiveLayout() == Layout.HORIZONTAL) {
 						sb.append("flex-basis:    " + getFlexBasis(t.getElement()) + ";");
+						sb.append("flex-grow:    " + getFlexGrow(t.getElement()) + ";");
 					}
-					sb.append("flex-grow:    " + getFlexGrow(t.getElement()) + ";");
 					sb.append("align-self:    " + getEffectiveAlignSelf(t.getElement()) + ";");
 
 					sb.append("}\n");
