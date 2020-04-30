@@ -4406,53 +4406,26 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="Component::PropertiesGroup::AlignSelf::Deafult" labelExpression="aql:if self.eContainer().oclAsType(ui::Container).getEffectiveLayout() = ui::Layout::HORIZONTAL then 'Vertical:' else 'Horizontal:' endif" helpExpression="This allows the default alignment (the one specified by the container) to be overridden for this visual element." valueExpression="aql:self.alignSelf = ui::Align::DEFAULT" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Container' else 'Self' endif ">
+        <controls xsi:type="properties:RadioDescription" name="Component::PropertiesGroup::AlignSelf" labelExpression="aql:if self.eContainer().oclAsType(ui::Container).getEffectiveLayout() = ui::Layout::HORIZONTAL then 'Vertical:' else 'Horizontal:' endif" helpExpression="This allows the default alignment (the one specified by the container) to be overridden for this visual element." valueExpression="aql:self.alignSelf" candidatesExpression="aql:Sequence{ui::Align::DEFAULT, ui::Align::STRETCH, ui::Align::START, ui::Align::END, ui::Align::CENTER}" candidateDisplayExpression="aql:if candidate = ui::Align::DEFAULT then 'Container: (' + self.eContainer().getEffectiveAlign() + ')' else candidate.toString() endif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:not newValue">
-                <subModelOperations xsi:type="tool_1:SetValue" featureName="alignSelf" valueExpression="aql:self.oclAsType(ui::Component).getEffectiveAlignSelf()"/>
-              </subModelOperations>
-              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue">
-                <subModelOperations xsi:type="tool_1:SetValue" featureName="alignSelf" valueExpression="aql:ui::Align::DEFAULT"/>
-              </subModelOperations>
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="alignSelf" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
           <style>
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="Component::PropertiesGroup::AlignSelf" isEnabledExpression="aql:self.alignSelf &lt;> ui::Align::DEFAULT" valueExpression="aql:if self.alignSelf = ui::Align::DEFAULT then self.getEffectiveAlignSelf() else self.alignSelf endif" candidatesExpression="aql:Sequence{ui::Align::STRETCH, ui::Align::START, ui::Align::END, ui::Align::CENTER}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="alignSelf" valueExpression="aql:newValue"/>
-          </initialOperation>
-          <style>
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
-        <controls xsi:type="properties:RadioDescription" name="Component::PropertiesGroup::PaddingSelf::Deafult" labelExpression="Padding:" helpExpression="The visual element's padding is the space between its content and its border." valueExpression="aql:self.paddingSelf = ui::Padding::DEFAULT" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Container' else 'Self' endif ">
+        <controls xsi:type="properties:RadioDescription" name="Component::PropertiesGroup::Padding" labelExpression="Padding:" helpExpression="The visual element's padding is the space between its content and its border." valueExpression="aql:self.paddingSelf" candidatesExpression="aql:Sequence{ui::Padding::DEFAULT, ui::Padding::YES, ui::Padding::NO}" candidateDisplayExpression="aql:if candidate = ui::Padding::DEFAULT then 'Container: (' + self.eContainer().getEffectivePadding() + ')' else candidate.toString() endif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:not newValue">
-                <subModelOperations xsi:type="tool_1:SetValue" featureName="paddingSelf" valueExpression="aql:self.oclAsType(ui::Component).getEffectivePaddingSelf()"/>
-              </subModelOperations>
-              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue">
-                <subModelOperations xsi:type="tool_1:SetValue" featureName="paddingSelf" valueExpression="aql:ui::Padding::DEFAULT"/>
-              </subModelOperations>
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="paddingSelf" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
           <style>
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="Component::PropertiesGroup::PaddingSelf" isEnabledExpression="aql:self.paddingSelf &lt;> ui::Padding::DEFAULT" valueExpression="aql:if self.paddingSelf = ui::Padding::DEFAULT then self.getEffectivePaddingSelf() else self.paddingSelf endif" candidatesExpression="aql:Sequence{ui::Padding::YES, ui::Padding::NO}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="paddingSelf" valueExpression="aql:newValue"/>
-          </initialOperation>
-          <style>
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
-        <controls xsi:type="properties:ContainerDescription"/>
       </groups>
     </categories>
     <categories name="Group">
