@@ -24,6 +24,7 @@ import org.eclipse.sirius.ui.business.api.session.SessionEditorInput;
 import org.eclipse.sirius.viewpoint.DRepresentationElement;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.browser.Browser;
+import org.eclipse.swt.browser.BrowserFunction;
 import org.eclipse.swt.custom.SashForm;
 import org.eclipse.swt.layout.FillLayout;
 import org.eclipse.swt.widgets.Composite;
@@ -155,7 +156,9 @@ public class EsmPreviewOutlineView extends ViewPart {
 	
 	private DTreeEditor currentEditor;
 	private DTreeItemSpec currentItem;
+	private boolean browserIsReady = false;
 	
+	private int width = 1280 + 50;
 
 	public EsmPreviewOutlineView() {
 		this.partListener = new PreviewPartDTreeListener();
@@ -219,6 +222,8 @@ public class EsmPreviewOutlineView extends ViewPart {
 			}    		
     	});
         setInternalPreview(true);
+        
+        new BrowserIsReady(browser.getBrowser(), "browserIsReady");
 
     }
     
@@ -263,10 +268,76 @@ public class EsmPreviewOutlineView extends ViewPart {
             
             // System.out.println(sb.toString());
                             
+            
+            browserIsReady = false;
             browser.safeBrowserSetText(sb.toString());
-    	}
+            
+        	
+          
+            if (currentItem != null) {
+            	setSelectedItem(editor, currentItem);
+            }
+            // Object o = browser.safeBrowserEvaluateJavascript("$(document).scrollTop()");
+            // System.out.println(o);
+
+        }
     }
     
+    public class BrowserIsReady extends BrowserFunction {
+
+    	Browser browser = null;
+    	String functionName = null;
+    	
+		public BrowserIsReady(Browser browser, String name) {
+			super(browser, name);
+		
+			this.browser = browser;
+			this.functionName = name;
+		}
+    	
+
+		public Object function (Object[] args) {
+			browserIsReady = true;
+			
+            browser.execute(
+            		"$('body').css('width', '1400px');\n" +
+            		"M.AutoInit();\n" + 
+    				"MaterialDateTimePicker.create($('.TimestampType'))\n" + 
+    				"/* $('.StringType').characterCounter(); */\n" +
+    				"$('.DateType').datepicker();\n" +
+					"var rulerHSvg = document.getElementById('svgH');\n" + 
+    				"var rulerH = new Rulez({\n" + 
+    				"    units: 'px',\n" + 
+    				"    element: rulerHSvg\n" + 
+    				"});\n" + 
+    				"var rulerVSvg = document.getElementById('svgV');\n" + 
+    				"var rulerV = new Rulez({\n" + 
+    				"    units: 'px',\n" + 
+    				"    element: rulerVSvg,\n" + 
+    				"	 layout: 'vertical',\n" + 
+    				"    textDefaults: {\n" + 
+    				"      rotation: 90\n" + 
+    				"	 }\n" +
+    				"});\n" +             
+            		"$('#svgH').css('width', '" +  width + "');\n" +
+            		"$('#svgV').css('height', '100%');\n" +
+            		"$('#canvas').css('width', '" +  width + "');\n" +
+            		"rulerH.render();\n" +	
+                	"rulerV.render();\n" +
+            		"var scroll = window;\n" + 
+            		"scroll.addEventListener('scroll', function () {\n" + 
+            		"  rulerH.scrollTo(scroll.scrollX);\n" + 
+            		"  rulerV.scrollTo(scroll.scrollY);\n" + 
+            		"});\n" + 
+            		"");
+            
+            if (currentItem != null) {
+	    		setSelectedItem(currentEditor, currentItem);
+	    	}
+	    	return null;
+		}
+    }
+
     public void setSelectedItem(DTreeEditor editor, DTreeItemSpec selected) {
 
     	if (!initialized) {
@@ -286,16 +357,19 @@ public class EsmPreviewOutlineView extends ViewPart {
     		renderTree(editor);
     		currentEditor = editor;
     	}
-    	
-    	browser.safeBrowserEvaluateJavascript("if ($('.selected-element').length) { $('.selected-element').removeClass('selected-element'); }");
-    	if (selected != null) {
-    		String id = HtmlTraverseProcessor.getId(selected.getTarget());
-        	browser.safeBrowserEvaluateJavascript("$('#" + id + "').addClass('selected-element');");   
-        	browser.safeBrowserEvaluateJavascript("$([document.documentElement, document.body]).animate({\n" + 
-        			"        scrollTop: $(\"#" + id + "\").offset().top\n" + 
-        			"    }, 500);");
-        	
+
+    	if (browserIsReady) {
+	    	browser.safeBrowserExecuteJavascript("if ($('.selected-element').length) { $('.selected-element').removeClass('selected-element'); }");
+	    	if (selected != null) {
+	    		String id = HtmlTraverseProcessor.getId(selected.getTarget());
+	        	browser.safeBrowserExecuteJavascript("$('#" + id + "').addClass('selected-element');");   
+	        	browser.safeBrowserExecuteJavascript("$([document.documentElement, document.body]).animate({\n" + 
+	        			"        scrollTop: $(\"#" + id + "\").offset().top\n" + 
+	        			"    }, 0);");
+	        	
+	    	}
     	}
+    	currentItem = selected;
     }
     
     public void contentChanged() {
@@ -319,5 +393,36 @@ public class EsmPreviewOutlineView extends ViewPart {
         this.page.layout(); 
     }
 
+    
+    public void zoomIn() {
+    	System.out.println("Zoom in");
+    }
 
+    public void zoomOut() {
+    	System.out.println("Zoom out");
+    }
+
+    public void zoomReset() {
+    	System.out.println("Zoom reset");
+    }
+
+    public void resizePhone() {
+    	// 360
+    	width = 360;
+    	renderTree(currentEditor);
+    }
+
+    public void resizeTablet() {
+    	// 768
+    	width = 768;
+    	renderTree(currentEditor);
+    }
+
+    public void resizeScreen() {
+    	// 1280
+    	width = 1280;
+    	renderTree(currentEditor);
+    }
+
+    
 }

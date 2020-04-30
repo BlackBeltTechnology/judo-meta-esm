@@ -3,6 +3,7 @@ package hu.blackbelt.judo.meta.esm.preview.content;
 public class main_css {
 	public static String content = 
 	"/*! HTML5 Boilerplate v5.0 | MIT License | http://h5bp.com/ */\n" + 
+/*
 	"\n" + 
 	"html {\n" + 
 	"    color: #222;\n" + 
@@ -56,9 +57,11 @@ public class main_css {
 	"}\n" + 
 	"\n" + 
 	"\n" + 
+	*/
 	"/* ===== Initializr Styles ==================================================\n" + 
 	"   Author: Jonathan Verrecchia - verekia.com/initializr/responsive-template\n" + 
 	"   ========================================================================== */\n" + 
+	/*
 	"\n" + 
 	"body {\n" + 
 	"    font: 16px/26px Helvetica, Helvetica Neue, Arial;\n" + 
@@ -69,10 +72,12 @@ public class main_css {
 	"    margin: 0 5%;\n" + 
 	"}\n" + 
 	"\n" + 
+	*/
 	"/* ===================\n" + 
 	"    ALL: Orange Theme\n" + 
 	"   =================== */\n" + 
 	"\n" + 
+	/*
 	".header-container {\n" + 
 	"    border-bottom: 20px solid #e44d26;\n" + 
 	"}\n" + 
@@ -92,9 +97,11 @@ public class main_css {
 	"    color: white;\n" + 
 	"}\n" + 
 	"\n" + 
+	*/
 	"/* ==============\n" + 
 	"    MOBILE: Menu\n" + 
 	"   ============== */\n" + 
+	/*
 	"\n" + 
 	"nav ul {\n" + 
 	"    margin: 0;\n" + 
@@ -124,9 +131,11 @@ public class main_css {
 	"    text-decoration: underline;\n" + 
 	"}\n" + 
 	"\n" + 
+	*/
 	"/* ==============\n" + 
 	"    MOBILE: Main\n" + 
 	"   ============== */\n" + 
+	/*
 	"\n" + 
 	".main {\n" + 
 	"    padding: 30px 0;\n" + 
@@ -144,16 +153,19 @@ public class main_css {
 	".footer-container footer {\n" + 
 	"    color: white;\n" + 
 	"    padding: 20px 0;\n" + 
-	"}\n" + 
+	"}\n" +
 	"\n" + 
+	*/
 	"/* ===============\n" + 
 	"    ALL: IE Fixes\n" + 
 	"   =============== */\n" + 
+	/*
 	"\n" + 
 	".ie7 .title {\n" + 
 	"    padding-top: 20px;\n" + 
 	"}\n" + 
 	"\n" + 
+	*/
 	"/* ==========================================================================\n" + 
 	"   Author's custom styles\n" + 
 	"   ========================================================================== */\n" + 
@@ -175,12 +187,15 @@ public class main_css {
 	"/* ==========================================================================\n" + 
 	"   Media Queries\n" + 
 	"   ========================================================================== */\n" + 
+	/*
 	"\n" + 
 	"@media only screen and (min-width: 480px) {\n" + 
 	"\n" + 
+	*/
 	"/* ====================\n" + 
 	"    INTERMEDIATE: Menu\n" + 
 	"   ==================== */\n" + 
+	/*
 	"\n" + 
 	"    nav a {\n" + 
 	"        float: left;\n" + 
@@ -198,9 +213,11 @@ public class main_css {
 	"        margin-right: 0;\n" + 
 	"    }\n" + 
 	"\n" + 
+	*/
 	"/* ========================\n" + 
 	"    INTERMEDIATE: IE Fixes\n" + 
 	"   ======================== */\n" + 
+	/*
 	"\n" + 
 	"    nav ul li {\n" + 
 	"        display: inline;\n" + 
@@ -211,11 +228,13 @@ public class main_css {
 	"    }\n" + 
 	"}\n" + 
 	"\n" + 
+	*/
 	"@media only screen and (min-width: 768px) {\n" + 
 	"\n" + 
 	"/* ====================\n" + 
 	"    WIDE: CSS3 Effects\n" + 
 	"   ==================== */\n" + 
+	/*
 	"\n" + 
 	"    .header-container,\n" + 
 	"    .main aside {\n" + 
@@ -224,9 +243,11 @@ public class main_css {
 	"                box-shadow: 0 5px 10px #aaa;\n" + 
 	"    }\n" + 
 	"\n" + 
+	*/
 	"/* ============\n" + 
 	"    WIDE: Menu\n" + 
 	"   ============ */\n" + 
+	/*
 	"\n" + 
 	"    .title {\n" + 
 	"        float: left;\n" + 
@@ -237,9 +258,11 @@ public class main_css {
 	"        width: 38%;\n" + 
 	"    }\n" + 
 	"\n" + 
+	*/
 	"/* ============\n" + 
 	"    WIDE: Main\n" + 
 	"   ============ */\n" + 
+	/*
 	"\n" + 
 	"    .main article {\n" + 
 	"        float: left;\n" + 
@@ -254,19 +277,23 @@ public class main_css {
 	"\n" + 
 	"@media only screen and (min-width: 1140px) {\n" + 
 	"\n" + 
+	*/
 	"/* ===============\n" + 
 	"    Maximal Width\n" + 
 	"   =============== */\n" + 
+	/*
 	"\n" + 
 	"    .wrapper {\n" + 
-	"        width: 1026px; /* 1140px - 10% for margins */\n" + 
+	"        width: 1026px; // 1140px - 10% for margins \n" + 
 	"        margin: 0 auto;\n" + 
 	"    }\n" + 
 	"}\n" + 
 	"\n" + 
+	*/
 	"/* ==========================================================================\n" + 
 	"   Helper classes\n" + 
 	"   ========================================================================== */\n" + 
+	/*
 	"\n" + 
 	".hidden {\n" + 
 	"    display: none !important;\n" + 
@@ -312,9 +339,11 @@ public class main_css {
 	"    *zoom: 1;\n" + 
 	"}\n" + 
 	"\n" + 
+	*/
 	"/* ==========================================================================\n" + 
 	"   Print styles\n" + 
 	"   ========================================================================== */\n" + 
+	/*
 	"\n" + 
 	"@media print {\n" + 
 	"    *,\n" + 
@@ -375,16 +404,36 @@ public class main_css {
 	"        page-break-after: avoid;\n" + 
 	"    }\n" + 
 	"}" +
-	"#horizontalRulerSvg{\n" + 
-	"    width:5000px;\n" + 
-	"    position: fixed;\n" +
-	"    z-index: 99;\n" +
-	"}" +
-	"#verticalRulerSvg{\n" + 
-	"    width:5000px;\n" + 
-	"    position: fixed;\n" +
-	"    z-index: 99;\n" +
-	"}" +
+	*/
+	/*
+	"body {\n" + 
+	"    width: 2000px;\n" + 
+	"    height: 2000px;\n" + 
+	"}\n" + */
+	".ruler-vertical {\n" + 
+	"    position: fixed;\n" + 
+	"    background-color: #FEF9E7;\n" +
+	"    top: 0;\n" + 
+	"    z-index: 98;\n" + 
+	"    width: 35px;\n" + 
+	"    height: 100%;\n" + 
+	"    padding-top: 50px;\n" + 
+	"}\n" + 
+	"\n" + 
+	".ruler-horizontal {\n" + 
+	"    position: fixed;\n" + 
+	"    background-color: #FEF9E7;\n" +
+	"    top: 0;\n" + 
+	"    z-index: 99;\n" + 
+	"    width: 100%;\n" + 
+	"    height: 35px;\n" + 
+	"    padding-left: 50px;\n" + 
+	"}\n" + 
+	"\n" + 
+/*	".ruler-horizontal svg, .ruler-vertical svg {\n" + 
+	"    width: 100%;\n" + 
+	"    height: 100%;\n" + 
+	"}\n" + */
 	".selected-element {\n" + 
 	"  box-shadow: 0 0 0 1px red;\n" + 
 	"}" +
@@ -398,6 +447,9 @@ public class main_css {
 	".item-padding {\n" + 
 	"  padding: 5px;\n" + 
 	"}" +
-
+	".main-container {\n" +
+	"    margin-left: 50px;\n" + 
+	"    margin-top: 50px;\n" + 
+	"}\n" + 
 	"";
 }

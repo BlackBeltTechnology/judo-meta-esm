@@ -27,5 +27,87 @@
       </perspectiveExtension>
 
    </extension>
+   <extension
+         point="org.eclipse.ui.menus">
+      <menuContribution
+            allPopups="false"
+            locationURI="hu.blackbelt.judo.meta.esm.preview.commands.toolbar.view">
+      </menuContribution>
+   </extension>
+   <extension
+         point="org.eclipse.ui.commands">
+       <command
+             categoryId="hu.blackbelt.judo.meta.esm.preview"
+             description="Test"
+             id="hu.blackbelt.judo.meta.esm.preview.commands.test"
+             name="Test">
+       </command>
+   </extension>
+
+	<extension point="org.eclipse.ui.viewActions">
+		<viewContribution id="hu.blackbelt.judo.meta.esm.preview.zoomIn" targetID="hu.blackbelt.judo.meta.esm.preview.outline">
+<!--
+			<action
+				class="hu.blackbelt.judo.meta.esm.preview.actions.ZoomOutAction"
+				icon="icons/icons8-zoom-out-16.png"
+				disabledIcon="icons/icons8-zoom-out-16.png"
+				id="hu.blackbelt.judo.meta.esm.preview.zoomOutAction"
+				label="Zoom out"
+				style="push"
+				toolbarPath="additions">
+			</action>
+
+			<action
+				class="hu.blackbelt.judo.meta.esm.preview.actions.ZoomInAction"
+				icon="icons/icons8-zoom-in-16.png"
+				disabledIcon="icons/icons8-zoom-in-16.png"
+				id="hu.blackbelt.judo.meta.esm.preview.zoomInAction"
+				label="Zoom in"
+				style="push"
+				toolbarPath="additions">
+			</action>
+
+			<action
+				class="hu.blackbelt.judo.meta.esm.preview.actions.ZoomActualAction"
+				icon="icons/icons8-zoom-to-actual-size-16.png"
+				disabledIcon="icons/icons8-zoom-to-actual-size-16.png"
+				id="hu.blackbelt.judo.meta.esm.preview.zoomActualAction"
+				label="Reset Zoom"
+				style="push"
+				toolbarPath="additions">
+			</action>
+-->
+			<action
+				class="hu.blackbelt.judo.meta.esm.preview.actions.ResizePhoneAction"
+				icon="icons/icons8-android-16.png"
+				disabledIcon="icons/icons8-android-16.png"
+				id="hu.blackbelt.judo.meta.esm.preview.resizePhoneAction"
+				label="Size to phone"
+				style="push"
+				toolbarPath="additions">
+			</action>
+
+			<action
+				class="hu.blackbelt.judo.meta.esm.preview.actions.ResizeTabletAction"
+				icon="icons/icons8-android-tablet-16.png"
+				disabledIcon="icons/icons8-android-tablet-16.png"
+				id="hu.blackbelt.judo.meta.esm.preview.resizeTabletAction"
+				label="Size to tablet"
+				style="push"
+				toolbarPath="additions">
+			</action>
+
+			<action
+				class="hu.blackbelt.judo.meta.esm.preview.actions.ResizeScreenAction"
+				icon="icons/icons8-monitor-16.png"
+				disabledIcon="icons/icons8-monitor-16.png"
+				id="hu.blackbelt.judo.meta.esm.preview.resizeScreenAction"
+				label="Size to screen"
+				style="push"
+				toolbarPath="additions">
+			</action>
+
+		</viewContribution>
+	</extension>
 
 </plugin>

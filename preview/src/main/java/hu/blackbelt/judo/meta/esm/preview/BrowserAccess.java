@@ -56,6 +56,10 @@ public class BrowserAccess {
         safeBrowserExecuteJavascript("scroll(0,0)");
     }
 
+    public Browser getBrowser() {
+    	return browser;
+    }
+    
     public void dispose() {
         if (browser == null) {
             return;

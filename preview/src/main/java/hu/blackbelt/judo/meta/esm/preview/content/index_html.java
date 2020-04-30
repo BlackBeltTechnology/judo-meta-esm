@@ -52,9 +52,9 @@ public class index_html {
 	public static String body_start =				
 	"    <body>\n" + 
 	"\n" + 
-	"		 <svg id=\"horizontalRulerSvg\" xmlns=\"http://www.w3.org/2000/svg\"></svg>" +
-	"		 <svg id=\"verticalRulerSvg\" xmlns=\"http://www.w3.org/2000/svg\"></svg>" +
-	"        <div class=\"main-container\">\n" + 
+	"		 <div class=\"ruler-horizontal\"><svg id=\"svgH\" xmlns=\"http://www.w3.org/2000/svg\"></svg></div>" +
+	"		 <div class=\"ruler-vertical\"><svg id=\"svgV\" xmlns=\"http://www.w3.org/2000/svg\"></svg></div>" +
+	"        <div id=\"canvas\" class=\"main-container\">\n" + 
 	"            <div class=\"main wrapper clearfix\">\n" + 
 	"";
 	
