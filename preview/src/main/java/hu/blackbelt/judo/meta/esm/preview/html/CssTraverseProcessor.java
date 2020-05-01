@@ -164,8 +164,14 @@ public class CssTraverseProcessor extends HtmlTraverseProcessor {
 					sb.append("display:flex;");
 					sb.append("flex-direction: column;");
 					if (t.getLast() != null && ((Container) t.getLast()).getEffectiveLayout() == Layout.HORIZONTAL) {
-						sb.append("flex-basis:    " + getFlexBasis(t.getElement()) + ";");
-						sb.append("flex-grow:    " + getFlexGrow(t.getElement()) + ";");
+						sb.append("flex-basis:" + getFlexBasis(t.getElement()) + ";");
+						sb.append("flex-grow:" + getFlexGrow(t.getElement()) + ";");
+						sb.append("flex-shrink:" + getFlexGrow(t.getElement()) + ";");
+					} else {
+//						sb.append("flex-basis:0;");
+//						sb.append("flex-grow:1;");
+						sb.append("flex-shrink:1;");						
+						sb.append("min-width:" + getFlexBasis(t.getElement()) + ";");						
 					}
 
 					sb.append("align-self:    " + getEffectiveAlignSelf(t.getElement()) + ";");
@@ -176,6 +182,7 @@ public class CssTraverseProcessor extends HtmlTraverseProcessor {
 					sb.append("display:flex;");
 					sb.append("flex-direction: row;");
 					sb.append("flex-grow: 0;");
+					sb.append("flex-shrink: 0;");
 					sb.append("justify-content: flex-start");
 					sb.append("}\n");
 
@@ -205,7 +212,14 @@ public class CssTraverseProcessor extends HtmlTraverseProcessor {
 					if (t.getLast() != null && ((Container) t.getLast()).getEffectiveLayout() == Layout.HORIZONTAL) {
 						sb.append("flex-basis:    " + getFlexBasis(t.getElement()) + ";");
 						sb.append("flex-grow:    " + getFlexGrow(t.getElement()) + ";");
+						sb.append("flex-shrink:    " + getFlexGrow(t.getElement()) + ";");
+					} else {
+//						sb.append("flex-basis:0;");
+//						sb.append("flex-grow:1;");
+						sb.append("flex-shrink:1;");						
+						sb.append("min-width:" + getFlexBasis(t.getElement()) + ";");						
 					}
+
 					sb.append("align-self:    " + getEffectiveAlignSelf(t.getElement()) + ";");
 
 					sb.append("}\n");

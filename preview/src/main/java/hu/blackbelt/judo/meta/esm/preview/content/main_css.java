@@ -229,7 +229,8 @@ public class main_css {
 	"}\n" + 
 	"\n" + 
 	*/
-	"@media only screen and (min-width: 768px) {\n" + 
+	/*"@media only screen and (min-width: 768px) {\n" + 
+	*/
 	"\n" + 
 	"/* ====================\n" + 
 	"    WIDE: CSS3 Effects\n" + 
@@ -410,6 +411,12 @@ public class main_css {
 	"    width: 2000px;\n" + 
 	"    height: 2000px;\n" + 
 	"}\n" + */
+	"html, body {\n" + 
+	"    margin: 0;\n" + 
+	"    padding: 0;\n" + 
+	"    height: 100%;\n" + 
+	"    width: 100%;\n" + 
+	"}\n" + 
 	".ruler-vertical {\n" + 
 	"    position: fixed;\n" + 
 	"    background-color: #FEF9E7;\n" +
@@ -418,6 +425,7 @@ public class main_css {
 	"    width: 35px;\n" + 
 	"    height: 100%;\n" + 
 	"    padding-top: 50px;\n" + 
+	"    overflow: hidden; " +
 	"}\n" + 
 	"\n" + 
 	".ruler-horizontal {\n" + 
@@ -428,8 +436,16 @@ public class main_css {
 	"    width: 100%;\n" + 
 	"    height: 35px;\n" + 
 	"    padding-left: 50px;\n" + 
+	"    overflow: hidden; " +
 	"}\n" + 
-	"\n" + 
+	"#svgH {\n" + 
+	"    width: 100%;\n" + 
+	"    overflow: hidden; " +
+	"}\n" + 
+	"#svgV {\n" + 
+	"    width: 100%;\n" + 
+	"    overflow: hidden; " +
+	"}\n" + 
 /*	".ruler-horizontal svg, .ruler-vertical svg {\n" + 
 	"    width: 100%;\n" + 
 	"    height: 100%;\n" + 

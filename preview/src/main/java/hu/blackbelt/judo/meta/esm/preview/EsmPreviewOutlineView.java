@@ -300,7 +300,7 @@ public class EsmPreviewOutlineView extends ViewPart {
 			browserIsReady = true;
 			
             browser.execute(
-            		"$('body').css('width', '1400px');\n" +
+            		//"$('body').css('width', '1400px');\n" +
             		"M.AutoInit();\n" + 
     				"MaterialDateTimePicker.create($('.TimestampType'))\n" + 
     				"/* $('.StringType').characterCounter(); */\n" +
@@ -319,7 +319,7 @@ public class EsmPreviewOutlineView extends ViewPart {
     				"      rotation: 90\n" + 
     				"	 }\n" +
     				"});\n" +             
-            		"$('#svgH').css('width', '" +  width + "');\n" +
+            		"$('#svgH').css('width', '" + width + "');\n" +
             		"$('#svgV').css('height', '100%');\n" +
             		"$('#canvas').css('width', '" +  width + "');\n" +
             		"rulerH.render();\n" +	
@@ -364,7 +364,7 @@ public class EsmPreviewOutlineView extends ViewPart {
 	    		String id = HtmlTraverseProcessor.getId(selected.getTarget());
 	        	browser.safeBrowserExecuteJavascript("$('#" + id + "').addClass('selected-element');");   
 	        	browser.safeBrowserExecuteJavascript("$([document.documentElement, document.body]).animate({\n" + 
-	        			"        scrollTop: $(\"#" + id + "\").offset().top\n" + 
+	        			"        scrollTop: $(\"#" + id + "\").offset().top - 50\n" + 
 	        			"    }, 0);");
 	        	
 	    	}
