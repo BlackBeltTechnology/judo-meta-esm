@@ -4390,27 +4390,9 @@
         </controls>
       </groups>
       <groups name="Component::SelfVisualGroup" labelExpression="Self visual properties" domainClass="ui::Component" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:TextDescription" name="Component::PropertiesGroup::Basis" labelExpression="Basis (REM):" helpExpression="This defines the minimum size of the visual element." valueExpression="aql:self.basis">
+        <controls xsi:type="properties:TextDescription" name="Component::PropertiesGroup::Basis" labelExpression="Minimum width:" helpExpression="This defines the minimum width of the visual element." valueExpression="aql:self.basis">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="basis" valueExpression="var:newValue"/>
-          </initialOperation>
-          <style>
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
-        <controls xsi:type="properties:RadioDescription" name="Component::PropertiesGroup::Grow" labelExpression="Grow:" helpExpression="This defines the ability for the visual element to grow if necessary." valueExpression="aql:self.grow" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="grow" valueExpression="var:newValue"/>
-          </initialOperation>
-          <style>
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
-        <controls xsi:type="properties:RadioDescription" name="Component::PropertiesGroup::AlignSelf" labelExpression="aql:if self.eContainer().oclAsType(ui::Container).getEffectiveLayout() = ui::Layout::HORIZONTAL then 'Vertical:' else 'Horizontal:' endif" helpExpression="This allows the default alignment (the one specified by the container) to be overridden for this visual element." valueExpression="aql:self.alignSelf" candidatesExpression="aql:Sequence{ui::Align::DEFAULT, ui::Align::STRETCH, ui::Align::START, ui::Align::END, ui::Align::CENTER}" candidateDisplayExpression="aql:if candidate = ui::Align::DEFAULT then 'Container: (' + self.eContainer().getEffectiveAlign() + ')' else candidate.toString() endif">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-              <subModelOperations xsi:type="tool_1:SetValue" featureName="alignSelf" valueExpression="var:newValue"/>
-            </firstModelOperations>
           </initialOperation>
           <style>
             <labelFontFormat>bold</labelFontFormat>
@@ -4426,6 +4408,14 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:RadioDescription" name="Component::PropertiesGroup::Stretch" labelExpression="Stretch:" helpExpression="This defines the alignment along the main axis (vertical or horizontal as it is set). It helps distribute extra free space leftover when between the contained visual elements." valueExpression="aql:self.stretch" candidatesExpression="aql:Sequence{ui::Stretch::NONE,ui::Stretch::HORIZONTAL, ui::Stretch::VERTICAL, ui::Stretch::BOTH}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="stretch" valueExpression="aql:newValue"/>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
       </groups>
     </categories>
     <categories name="Group">
@@ -4433,9 +4423,30 @@
       <pages name="GroupContained" labelExpression="Contained" domainClass="ui::Group" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.2/@groups.1"/>
       <groups name="Group::PropertiesGroup" labelExpression="aql:'Properties of ' + self.getFQName()" domainClass="ui::Group" semanticCandidateExpression="var:self" extends="//@extensions.7/@categories.0/@groups.0"/>
       <groups name="Group::ContainedVisualGroup" labelExpression="Contained elements visual properties" domainClass="ui::Container" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:RadioDescription" name="lGroup::PropertiesGroup::Layout" labelExpression="Layout:" helpExpression="This establishes the main-axis, thus defining the direction conatined visual elements are placed in the container. " valueExpression="aql:self.layout" candidatesExpression="aql:Sequence{ui::Layout::HORIZONTAL, ui::Layout::VERTICAL}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
+        <controls xsi:type="properties:RadioDescription" name="Group::PropertiesGroup::Layout" labelExpression="Layout:" helpExpression="This establishes the main-axis, thus defining the direction conatined visual elements are placed in the container. " valueExpression="aql:self.layout" candidatesExpression="aql:Sequence{ui::Layout::HORIZONTAL, ui::Layout::VERTICAL}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
           <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="layout" valueExpression="aql:newValue"/>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Container)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="layout" valueExpression="aql:newValue"/>
+              <subModelOperations xsi:type="tool_1:Let" variableName="justify" valueExpression="aql:self.justify"/>
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.align = ui::Align::START">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="justify" valueExpression="aql:ui::Justify::START"/>
+              </subModelOperations>
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.align = ui::Align::END">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="justify" valueExpression="aql:ui::Justify::END"/>
+              </subModelOperations>
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.align = ui::Align::CENTER">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="justify" valueExpression="aql:ui::Justify::CENTER"/>
+              </subModelOperations>
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:justify = ui::Justify::START">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="align" valueExpression="aql:ui::Align::START"/>
+              </subModelOperations>
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:justify = ui::Justify::END">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="align" valueExpression="aql:ui::Align::END"/>
+              </subModelOperations>
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:justify = ui::Justify::CENTER">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="align" valueExpression="aql:ui::Align::CENTER"/>
+              </subModelOperations>
+            </firstModelOperations>
           </initialOperation>
           <style>
             <labelFontFormat>bold</labelFontFormat>
@@ -4449,25 +4460,25 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="Group::PropertiesGroup::Justify" labelExpression="aql:if self.getEffectiveLayout() = ui::Layout::HORIZONTAL then 'Horizontal:' else 'Vertical:' endif" helpExpression="This defines the alignment along the main axis (vertical or horizontal as it is set). It helps distribute extra free space leftover when between the contained visual elements." valueExpression="aql:self.justify" candidatesExpression="aql:Sequence{ui::Justify::START, ui::Justify::END, ui::Justify::CENTER, ui::Justify::SPACE_BETWEEN, ui::Justify::SPACE_AROUND}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="justify" valueExpression="aql:newValue"/>
-          </initialOperation>
-          <style>
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
-        <controls xsi:type="properties:RadioDescription" name="Group::PropertiesGroup::Align" labelExpression="aql:if self.getEffectiveLayout() = ui::Layout::HORIZONTAL then 'Vertical:' else 'Horizontal:' endif" helpExpression="This defines the default behavior for how contained visual elements are laid out along the cross axis on the current line." valueExpression="aql:self.align" candidatesExpression="aql:Sequence{ui::Align::STRETCH, ui::Align::START, ui::Align::END, ui::Align::CENTER}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="align" valueExpression="aql:newValue"/>
-          </initialOperation>
-          <style>
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
         <controls xsi:type="properties:RadioDescription" name="Group::PropertiesGroup::Padding" labelExpression="Padding:" valueExpression="aql:self.padding" candidatesExpression="aql:Sequence{ui::Padding::YES, ui::Padding::NO}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="padding" valueExpression="aql:newValue"/>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="Group::ContainedGroup::Horizontal" labelExpression="Horizontal:" helpExpression="This defines the alignment along the main axis (vertical or horizontal as it is set). It helps distribute extra free space leftover when between the contained visual elements." valueExpression="aql:self.horizontal" candidatesExpression="aql:Sequence{ui::Horizontal::LEFT, ui::Horizontal::RIGHT, ui::Horizontal::CENTER}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="horizontal" valueExpression="aql:newValue"/>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="Group::ContainedGroup::Vertical" labelExpression="Vertical:" helpExpression="This defines the alignment along the main axis (vertical or horizontal as it is set). It helps distribute extra free space leftover when between the contained visual elements." valueExpression="aql:self.vertical" candidatesExpression="aql:Sequence{ui::Vertical::TOP, ui::Vertical::BOTTOM, ui::Vertical::CENTER}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="vertical" valueExpression="aql:newValue"/>
           </initialOperation>
           <style>
             <labelFontFormat>bold</labelFontFormat>

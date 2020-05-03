@@ -570,12 +570,12 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="wrap" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="true"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="justify" lowerBound="1"
-          eType="#//ui/Justify" defaultValueLiteral="START"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="align" lowerBound="1"
-          eType="#//ui/Align" defaultValueLiteral="START"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="padding" lowerBound="1"
           eType="#//ui/Padding" defaultValueLiteral="YES"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="horizontal" lowerBound="1"
+          eType="#//ui/Horizontal" defaultValueLiteral="LEFT"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="vertical" lowerBound="1"
+          eType="#//ui/Vertical" defaultValueLiteral="TOP"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Component" abstract="true" eSuperTypes="#//ui/FormElement">
       <eOperations name="moveUp"/>
@@ -584,16 +584,14 @@
       <eOperations name="getEffectiveGrow" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="getEffectiveAlignSelf" lowerBound="1" eType="#//ui/Align"/>
       <eOperations name="getEffectivePaddingSelf" lowerBound="1" eType="#//ui/Padding"/>
+      <eOperations name="getContainerLayout" lowerBound="1" eType="#//ui/Layout"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="isVisible" eType="#//structure/DataFeature"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="basis" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" defaultValueLiteral="15"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="grow" lowerBound="1"
-          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
-          defaultValueLiteral="true"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="alignSelf" lowerBound="1"
-          eType="#//ui/Align" defaultValueLiteral="DEFAULT"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="paddingSelf" lowerBound="1"
           eType="#//ui/Padding" defaultValueLiteral="DEFAULT"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="stretch" lowerBound="1"
+          eType="#//ui/Stretch" defaultValueLiteral="NONE"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="Layout">
       <eLiterals name="HORIZONTAL"/>
@@ -651,15 +649,11 @@
     <eClassifiers xsi:type="ecore:EClass" name="TransferObjectView" eSuperTypes="#//ui/Container">
       <eOperations name="getRoot" eType="#//ui/VisualElement"/>
       <eOperations name="getEffectiveLayout" lowerBound="1" eType="#//ui/Layout"/>
-      <eOperations name="getEffectiveJustify" lowerBound="1" eType="#//ui/Justify"/>
-      <eOperations name="getEffectiveAlign" lowerBound="1" eType="#//ui/Align"/>
       <eOperations name="getEffectivePadding" lowerBound="1" eType="#//ui/Padding"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="TransferObjectForm" eSuperTypes="#//ui/Container">
       <eOperations name="getRoot" eType="#//ui/VisualElement"/>
       <eOperations name="getEffectiveLayout" lowerBound="1" eType="#//ui/Layout"/>
-      <eOperations name="getEffectiveJustify" lowerBound="1" eType="#//ui/Justify"/>
-      <eOperations name="getEffectiveAlign" lowerBound="1" eType="#//ui/Align"/>
       <eOperations name="getEffectivePadding" lowerBound="1" eType="#//ui/Padding"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="DataColumn" eSuperTypes="#//ui/Column">
@@ -720,5 +714,21 @@
       <eLiterals name="RADIO" value="1"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="FormElement" abstract="true" eSuperTypes="#//ui/VisualElement"/>
+    <eClassifiers xsi:type="ecore:EEnum" name="Horizontal">
+      <eLiterals name="LEFT"/>
+      <eLiterals name="RIGHT" value="1"/>
+      <eLiterals name="CENTER" value="2"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="Vertical">
+      <eLiterals name="TOP"/>
+      <eLiterals name="BOTTOM" value="1"/>
+      <eLiterals name="CENTER" value="2"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="Stretch">
+      <eLiterals name="NONE"/>
+      <eLiterals name="HORIZONTAL" value="1"/>
+      <eLiterals name="VERTICAL" value="2"/>
+      <eLiterals name="BOTH" value="3"/>
+    </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>
