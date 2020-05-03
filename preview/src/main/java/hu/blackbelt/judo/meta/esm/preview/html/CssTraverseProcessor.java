@@ -106,7 +106,7 @@ public class CssTraverseProcessor extends HtmlTraverseProcessor {
 	}
 
 	private String getFlexGrow(Component c) {
-		if (c.isGrow()) {
+		if (c.getEffectiveGrow()) {
 			return "1";
 		}
 		return "0";
