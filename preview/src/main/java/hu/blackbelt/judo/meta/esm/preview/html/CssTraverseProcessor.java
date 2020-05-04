@@ -25,6 +25,7 @@ import hu.blackbelt.judo.meta.esm.ui.DataField;
 import hu.blackbelt.judo.meta.esm.ui.Group;
 import hu.blackbelt.judo.meta.esm.ui.Justify;
 import hu.blackbelt.judo.meta.esm.ui.Layout;
+import hu.blackbelt.judo.meta.esm.ui.OperationForm;
 import hu.blackbelt.judo.meta.esm.ui.Padding;
 import hu.blackbelt.judo.meta.esm.ui.ReferenceField;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectForm;
@@ -229,6 +230,39 @@ public class CssTraverseProcessor extends HtmlTraverseProcessor {
 					return sb.toString();				
 				}, (t) -> ""));
 
+		renderers.put(OperationForm.class, new TagRenderer<OperationForm>(
+				(t) -> {
+					StringBuffer sb = new StringBuffer();
+
+					sb.append("#" + getId(t.getElement()) + " {");
+					if (t.getElement().getPadding() == Padding.YES) {
+						sb.append("padding: 5px;");								
+					}
+					
+
+					if (t.getLast() != null && ((Container) t.getLast()).getEffectiveLayout() == Layout.HORIZONTAL) {
+						sb.append("flex-basis:    " + getFlexBasis(t.getElement()) + ";");
+						sb.append("flex-grow:    " + getFlexGrow(t.getElement()) + ";");
+						sb.append("flex-shrink:    " + getFlexGrow(t.getElement()) + ";");
+					} else {
+//						sb.append("flex-basis:0;");
+//						sb.append("flex-grow:1;");
+						sb.append("flex-shrink:1;");						
+						sb.append("min-width:" + getFlexBasis(t.getElement()) + ";");						
+					}
+
+					sb.append("align-self:    " + getEffectiveAlignSelf(t.getElement()) + ";");
+					sb.append("}\n");
+
+
+					sb.append("#" + getId(t.getElement()) + "__button {");
+					sb.append("min-width:" + getFlexBasis(t.getElement()) + ";");						
+					sb.append("}\n");					
+					
+					return sb.toString();				
+				}, (t) -> ""));
+
+		
 	}
 	
 }
