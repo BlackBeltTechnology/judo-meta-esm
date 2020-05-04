@@ -158,9 +158,7 @@ public class CssTraverseProcessor extends HtmlTraverseProcessor {
 					StringBuffer sb = new StringBuffer();
 
 					sb.append("#" + getId(t.getElement()) + "{");
-					if (t.getElement().getPadding() == Padding.YES) {
-						sb.append("padding: 5px;");								
-					}
+
 					sb.append("display:flex;");
 					sb.append("flex-direction: column;");
 					if (t.getLast() != null && ((Container) t.getLast()).getEffectiveLayout() == Layout.HORIZONTAL) {
@@ -179,6 +177,9 @@ public class CssTraverseProcessor extends HtmlTraverseProcessor {
 
 					
 					sb.append("#" + getId(t.getElement()) + "-header {");
+					if (t.getElement().getPadding() == Padding.YES) {
+						sb.append("padding: 5px;");								
+					}
 					sb.append("display:flex;");
 					sb.append("flex-direction: row;");
 					sb.append("flex-grow: 0;");
@@ -188,7 +189,9 @@ public class CssTraverseProcessor extends HtmlTraverseProcessor {
 
 					
 					sb.append("#" + getId(t.getElement()) + "-container {");
-
+					if (t.getElement().getPadding() == Padding.YES) {
+						sb.append("padding: 5px;");								
+					}
 					sb.append("flex-grow: 1;");
 					sb.append("display:flex;");					
 					sb.append("flex-direction:" + getEffectiveLayout(t.getElement()) + ";");
@@ -205,7 +208,7 @@ public class CssTraverseProcessor extends HtmlTraverseProcessor {
 					StringBuffer sb = new StringBuffer();
 
 					sb.append("#" + getId(t.getElement()) + " {");
-					if (t.getElement().getEffectivePaddingSelf() == Padding.YES) {
+					if (t.getElement().getPadding() == Padding.YES) {
 						sb.append("padding: 5px;");								
 					}
 					
