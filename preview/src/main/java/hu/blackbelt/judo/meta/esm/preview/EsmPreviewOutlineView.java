@@ -266,7 +266,7 @@ public class EsmPreviewOutlineView extends ViewPart {
             
             sb.append(index_html.body_end);
             
-            // System.out.println(sb.toString());
+//            System.out.println(sb.toString());
                             
             
             browserIsReady = false;
@@ -408,19 +408,19 @@ public class EsmPreviewOutlineView extends ViewPart {
 
     public void resizePhone() {
     	// 360
-    	width = 360;
+    	width = 411;
     	renderTree(currentEditor);
     }
 
     public void resizeTablet() {
     	// 768
-    	width = 768;
+    	width = 800;
     	renderTree(currentEditor);
     }
 
     public void resizeScreen() {
     	// 1280
-    	width = 1280;
+    	width = 1366;
     	renderTree(currentEditor);
     }
 

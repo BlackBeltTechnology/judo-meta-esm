@@ -89,21 +89,20 @@ public class BodyTagTraverseProcessor extends HtmlTraverseProcessor {
 		renderers.put(DataField.class, new TagRenderer<DataField>(
 				(t) -> {
 					StringBuffer sb = new StringBuffer();
+					sb.append("<div id=\"" + getId(t.getElement()) + "\" class=\"input-field\">");					
 					DataType dataType = t.getElement().getDataFeature().getMember().getDataType();
 					sb.append(resolveRedererForClass(dataType.getClass()).getStartTag(new TagRendererParams(dataType, appendElement(t.getStack(), t.getElement()))));
-					sb.append(resolveRedererForClass(dataType.getClass()).getEndTag(new TagRendererParams(dataType, appendElement(t.getStack(), t.getElement()))));
+					sb.append(resolveRedererForClass(dataType.getClass()).getEndTag(new TagRendererParams(dataType, appendElement(t.getStack(), t.getElement()))));					
 					return sb.toString();
 				},
-				(t) -> ""));
+				(t) -> "</div>"));
 
 		renderers.put(NumericType.class, new TagRenderer<NumericType>(
 				(t) -> {
 					StringBuffer sb = new StringBuffer();
 					String id = getId(t.getLast()) + "__input";
-					sb.append("<div id=\"" + getId(t.getLast()) + "\" class=\"input-field col\">");
-					sb.append("<input class=\"NumericType\" type=\"number\" name=\"" + id + "\" id=\"" + id + "\" class=\"validate\">"); 
+					sb.append("<input class=\"NumericType\" type=\"number\" name=\"" + id + "\" id=\"" + id + "\" class=\"validate\"/>"); 
 					sb.append("<label for=\"" + id + "\" data-error=\"Invalid\">" + t.getLast().getLabel() + "</label>");
-					sb.append("</div>");
 					return sb.toString();
 				}, (t) -> ""));
 
@@ -111,10 +110,8 @@ public class BodyTagTraverseProcessor extends HtmlTraverseProcessor {
 				(t) -> {
 					StringBuffer sb = new StringBuffer();
 					String id = getId(t.getLast()) + "__input";
-					sb.append("<div id=\"" + getId(t.getLast()) + "\" class=\"input-field col\">");
-					sb.append("<input class=\"TimestampType\" type=\"text\" name=\"" + id + "\" id=\"" + id + "\" class=\"validate\">"); 
+					sb.append("<input class=\"TimestampType\" type=\"text\" name=\"" + id + "\" id=\"" + id + "\" class=\"validate\"/>"); 
 					sb.append("<label for=\"" + id + " \" data-error=\"Invalid\">" + t.getLast().getLabel() + "</label>");
-					sb.append("</div>");
 					return sb.toString();
 				}, (t) -> ""));
 
@@ -122,10 +119,8 @@ public class BodyTagTraverseProcessor extends HtmlTraverseProcessor {
 				(t) -> {
 					StringBuffer sb = new StringBuffer();
 					String id = getId(t.getLast()) + "__input";
-					sb.append("<div id=\"" + getId(t.getLast()) + "\" class=\"input-field col\">");
-					sb.append("<input class=\"DateType\" type=\"text\" name=\"" + id + "\" id=\"" + id + "\" class=\"validate\">"); 
+					sb.append("<input class=\"DateType\" type=\"text\" name=\"" + id + "\" id=\"" + id + "\" class=\"validate\"/>"); 
 					sb.append("<label for=\"" + id + " \" data-error=\"Invalid\">" + t.getLast().getLabel() + "</label>");
-					sb.append("</div>");
 					return sb.toString();
 				}, (t) -> ""));
 
@@ -134,10 +129,8 @@ public class BodyTagTraverseProcessor extends HtmlTraverseProcessor {
 				(t) -> {
 					StringBuffer sb = new StringBuffer();
 					String id = getId(t.getLast()) + "__input";
-					sb.append("<div id=\"" + getId(t.getLast()) + "\" class=\"input-field col\">");
-					sb.append("<input class=\"PasswordType\" type=\"text\" name=\"" + id + "\" id=\"" + id + "\" class=\"validate\">"); 
+					sb.append("<input class=\"PasswordType\" type=\"text\" name=\"" + id + "\" id=\"" + id + "\" class=\"validate\"/>"); 
 					sb.append("<label for=\"" + id + "\" data-error=\"Invalid\">" + t.getLast().getLabel() + "</label>");
-					sb.append("</div>");
 					return sb.toString();
 				}, (t) -> ""));
 
@@ -145,11 +138,8 @@ public class BodyTagTraverseProcessor extends HtmlTraverseProcessor {
 				(t) -> {
 					StringBuffer sb = new StringBuffer();
 					String id = getId(t.getLast()) + "__input";
-					sb.append("<div id=\"" + getId(t.getLast()) + "\" class=\"input-field col\">");
-					// if (t.getStack().get(t.getStack().size() - 1)))
-					sb.append("<input class=\"StringType\" type=\"text\" name=\"" + id + "\" id=\"" + id + "\" class=\"validate\""+ "\">"); // "data-length=\"" + t.getElement().getMaxLength()  
+					sb.append("<input class=\"StringType\" type=\"text\" name=\"" + id + "\" id=\"" + id + "\" class=\"validate\""+ "\"/>"); // "data-length=\"" + t.getElement().getMaxLength()  
 					sb.append("<label for=\"" + id + "\" data-error=\"Invalid\">" + t.getLast().getLabel() + "</label>");
-					sb.append("</div>");
 					return sb.toString();
 				}, (t) -> ""));
 
@@ -158,10 +148,8 @@ public class BodyTagTraverseProcessor extends HtmlTraverseProcessor {
 				(t) -> {
 					StringBuffer sb = new StringBuffer();
 					String id = getId(t.getLast()) + "__input";
-					sb.append("<div id=\"" + getId(t.getLast()) + "\" class=\"input-field col\">");
-					sb.append("<input class=\"BooleanType\" type=\"text\" name=\"" + id + "\" id=\"" + id + "\" class=\"validate\">"); 
+					sb.append("<input class=\"BooleanType\" type=\"text\" name=\"" + id + "\" id=\"" + id + "\" class=\"validate\"/>"); 
 					sb.append("<label for=\"" + id + "\" data-error=\"Invalid\">" + t.getLast().getLabel() + "</label>");
-					sb.append("</div>");
 					return sb.toString();
 				}, (t) -> ""));
 
