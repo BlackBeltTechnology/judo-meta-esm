@@ -4398,10 +4398,10 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="Component::PropertiesGroup::Padding" labelExpression="Padding:" helpExpression="The visual element's padding is the space between its content and its border." valueExpression="aql:self.paddingSelf" candidatesExpression="aql:Sequence{ui::Padding::DEFAULT, ui::Padding::YES, ui::Padding::NO}" candidateDisplayExpression="aql:if candidate = ui::Padding::DEFAULT then 'Container: (' + self.eContainer().getEffectivePadding() + ')' else candidate.toString() endif">
+        <controls xsi:type="properties:RadioDescription" name="Component::PropertiesGroup::Padding" labelExpression="Padding:" helpExpression="The visual element's padding is the space between its content and its border." valueExpression="aql:self.padding" candidatesExpression="aql:Sequence{ui::Padding::YES, ui::Padding::NO}" candidateDisplayExpression="aql:candidate.toString()">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-              <subModelOperations xsi:type="tool_1:SetValue" featureName="paddingSelf" valueExpression="var:newValue"/>
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="padding" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
           <style>
@@ -4419,7 +4419,7 @@
       </groups>
     </categories>
     <categories name="Group">
-      <pages name="GroupMain" labelExpression="Group" domainClass="ui::Group" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.2/@groups.0 //@extensions.7/@categories.1/@groups.3"/>
+      <pages name="GroupMain" labelExpression="Group" domainClass="ui::Group" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.2/@groups.0 //@extensions.7/@categories.1/@groups.3 //@extensions.7/@categories.2/@groups.1"/>
       <pages name="GroupContained" labelExpression="Contained" domainClass="ui::Group" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.2/@groups.1"/>
       <groups name="Group::PropertiesGroup" labelExpression="aql:'Properties of ' + self.getFQName()" domainClass="ui::Group" semanticCandidateExpression="var:self" extends="//@extensions.7/@categories.0/@groups.0"/>
       <groups name="Group::ContainedVisualGroup" labelExpression="Contained elements visual properties" domainClass="ui::Container" semanticCandidateExpression="var:self">
@@ -4460,15 +4460,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="Group::PropertiesGroup::Padding" labelExpression="Padding:" valueExpression="aql:self.padding" candidatesExpression="aql:Sequence{ui::Padding::YES, ui::Padding::NO}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="padding" valueExpression="aql:newValue"/>
-          </initialOperation>
-          <style>
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
-        <controls xsi:type="properties:RadioDescription" name="Group::ContainedGroup::Horizontal" labelExpression="Horizontal:" helpExpression="This defines the alignment along the main axis (vertical or horizontal as it is set). It helps distribute extra free space leftover when between the contained visual elements." valueExpression="aql:self.horizontal" candidatesExpression="aql:Sequence{ui::Horizontal::LEFT, ui::Horizontal::RIGHT, ui::Horizontal::CENTER}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
+        <controls xsi:type="properties:RadioDescription" name="Group::ContainedGroup::Horizontal" labelExpression="Horizontal:" helpExpression="This defines the alignment along the main axis (vertical or horizontal as it is set). It helps distribute extra free space leftover when between the contained visual elements." valueExpression="aql:self.horizontal" candidatesExpression="aql:Sequence{ui::Horizontal::LEFT, ui::Horizontal::RIGHT, ui::Horizontal::CENTER, ui::Horizontal::SPACE_BETWEEN, ui::Horizontal::SPACE_AROUND}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="horizontal" valueExpression="aql:newValue"/>
           </initialOperation>
@@ -4476,7 +4468,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="Group::ContainedGroup::Vertical" labelExpression="Vertical:" helpExpression="This defines the alignment along the main axis (vertical or horizontal as it is set). It helps distribute extra free space leftover when between the contained visual elements." valueExpression="aql:self.vertical" candidatesExpression="aql:Sequence{ui::Vertical::TOP, ui::Vertical::BOTTOM, ui::Vertical::CENTER}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
+        <controls xsi:type="properties:RadioDescription" name="Group::ContainedGroup::Vertical" labelExpression="Vertical:" helpExpression="This defines the alignment along the main axis (vertical or horizontal as it is set). It helps distribute extra free space leftover when between the contained visual elements." valueExpression="aql:self.vertical" candidatesExpression="aql:Sequence{ui::Vertical::TOP, ui::Vertical::BOTTOM, ui::Vertical::CENTER, ui::Vertical::SPACE_BETWEEN, ui::Vertical::SPACE_AROUND}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="vertical" valueExpression="aql:newValue"/>
           </initialOperation>
@@ -4515,7 +4507,7 @@
       </groups>
     </categories>
     <categories name="TransferObjectView">
-      <pages name="TransferObjectViewMain" labelExpression="aql:if self.oclIsTypeOf(ui::TransferObjectView) then 'View' else 'Form' endif" domainClass="ui::Container" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(ui::TransferObjectView) or self.oclIsTypeOf(ui::TransferObjectForm)" groups="//@extensions.7/@categories.7/@groups.0"/>
+      <pages name="TransferObjectViewMain" labelExpression="aql:if self.oclIsTypeOf(ui::TransferObjectView) then 'View' else 'Form' endif" domainClass="ui::Container" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(ui::TransferObjectView) or self.oclIsTypeOf(ui::TransferObjectForm)" groups="//@extensions.7/@categories.7/@groups.0 //@extensions.7/@categories.2/@groups.1"/>
       <pages name="TransferObjectViewContained" labelExpression="Contained" domainClass="ui::Container" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(ui::TransferObjectView) or self.oclIsTypeOf(ui::TransferObjectForm)" groups="//@extensions.7/@categories.2/@groups.1"/>
       <groups name="TransferObjectView::PropertiesGroup" domainClass="ui::Container" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(ui::TransferObjectView) or self.oclIsTypeOf(ui::TransferObjectForm)" extends="//@extensions.7/@categories.2/@groups.0"/>
     </categories>
