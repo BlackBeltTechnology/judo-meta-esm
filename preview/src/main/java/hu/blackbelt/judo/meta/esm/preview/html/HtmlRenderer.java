@@ -7,22 +7,15 @@ import java.util.function.Function;
 
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.xmi.XMLResource;
-import org.eclipse.sirius.tree.DTreeItem;
 
-import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.NamedElement;
-import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
-import hu.blackbelt.judo.meta.esm.namespace.Package;
-import hu.blackbelt.judo.meta.esm.preview.ContainerTraverser;
-import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
-import hu.blackbelt.judo.meta.esm.ui.Container;
+import hu.blackbelt.judo.meta.esm.preview.processors.VisualElementRenderer;
 import hu.blackbelt.judo.meta.esm.ui.VisualElement;
-import hu.blackbelt.judo.meta.esm.ui.Widget;
 
-public abstract class HtmlTraverseProcessor implements ContainerTraverser.TraverseProcessor {
+public abstract class HtmlRenderer implements VisualElementRenderer {
 
 	
-	static class TagRendererParams<T> {
+	public static class TagRendererParams<T> {
 		T current;
 		List<VisualElement> stack;
 	
@@ -44,11 +37,11 @@ public abstract class HtmlTraverseProcessor implements ContainerTraverser.Traver
 		}
 	}
 
-	static class TagRenderer<T> {
+	public static class TagRenderer<T> {
 		Function<TagRendererParams<T>, String> start;
 		Function<TagRendererParams<T>, String> end;
 		
-		TagRenderer(Function<TagRendererParams<T>, String> start, Function<TagRendererParams<T>, String> end) {
+		public TagRenderer(Function<TagRendererParams<T>, String> start, Function<TagRendererParams<T>, String> end) {
 			this.start = start;
 			this.end = end;
 		}

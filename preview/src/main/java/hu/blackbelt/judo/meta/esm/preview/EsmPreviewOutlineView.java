@@ -2,6 +2,8 @@ package hu.blackbelt.judo.meta.esm.preview;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -16,6 +18,7 @@ import org.eclipse.emf.transaction.TransactionalEditingDomain;
 import org.eclipse.jface.viewers.ISelection;
 import org.eclipse.jface.viewers.ISelectionChangedListener;
 import org.eclipse.jface.viewers.IStructuredSelection;
+import org.eclipse.sirius.diagram.business.internal.sync.VisualIDMap;
 import org.eclipse.sirius.tree.DTreeItem;
 import org.eclipse.sirius.tree.business.internal.metamodel.spec.DTreeItemSpec;
 import org.eclipse.sirius.tree.business.internal.metamodel.spec.DTreeSpec;
@@ -43,10 +46,17 @@ import org.eclipse.ui.part.ViewPart;
 import hu.blackbelt.judo.meta.esm.preview.BrowserAccess.BrowserContentInitializer;
 import hu.blackbelt.judo.meta.esm.preview.content.index_html;
 import hu.blackbelt.judo.meta.esm.preview.content.materialize_css;
-import hu.blackbelt.judo.meta.esm.preview.html.BodyTagTraverseProcessor;
-import hu.blackbelt.judo.meta.esm.preview.html.CssTraverseProcessor;
-import hu.blackbelt.judo.meta.esm.preview.html.HtmlTraverseProcessor;
+import hu.blackbelt.judo.meta.esm.preview.html.BodyTagRenderer;
+import hu.blackbelt.judo.meta.esm.preview.html.CssRenderer;
+import hu.blackbelt.judo.meta.esm.preview.html.HtmlRenderer;
+import hu.blackbelt.judo.meta.esm.preview.html.HtmlRenderer.TagRendererParams;
+import hu.blackbelt.judo.meta.esm.preview.processors.ContainerProcessor;
+import hu.blackbelt.judo.meta.esm.preview.processors.TransferObjectTableProcessor;
+import hu.blackbelt.judo.meta.esm.preview.processors.VisualElementProcessor;
+import hu.blackbelt.judo.meta.esm.preview.processors.VisualElementRenderer;
+import hu.blackbelt.judo.meta.esm.type.DataType;
 import hu.blackbelt.judo.meta.esm.ui.Container;
+import hu.blackbelt.judo.meta.esm.ui.TransferObjectTable;
 
 
 public class EsmPreviewOutlineView extends ViewPart {
@@ -245,11 +255,9 @@ public class EsmPreviewOutlineView extends ViewPart {
             sb.append(index_html.default_styles_and_script);
 
             sb.append("		 <style>\n");
+
             for (DRepresentationElement item : root.getOwnedRepresentationElements()) {
-            	DTreeItem treeItem = (DTreeItem) item;
-            	HtmlTraverseProcessor cssHtmlTraverseProcessor = new CssTraverseProcessor();
-            	new ContainerTraverser((Container) treeItem.getTarget()).traverse(cssHtmlTraverseProcessor);
-            	sb.append(cssHtmlTraverseProcessor.toString());
+            	render(sb, (DTreeItem) item, new CssRenderer());
             }
     		sb.append("		 </style>\n");
 
@@ -258,10 +266,7 @@ public class EsmPreviewOutlineView extends ViewPart {
             sb.append(index_html.body_start);
 
             for (DRepresentationElement item : root.getOwnedRepresentationElements()) {
-            	DTreeItem treeItem = (DTreeItem) item;
-            	HtmlTraverseProcessor htmlTraverseProcessor = new BodyTagTraverseProcessor();
-            	new ContainerTraverser((Container) treeItem.getTarget()).traverse(htmlTraverseProcessor);
-            	sb.append(htmlTraverseProcessor.toString());
+            	render(sb, (DTreeItem) item, new BodyTagRenderer());
             }
             
             sb.append(index_html.body_end);
@@ -274,13 +279,27 @@ public class EsmPreviewOutlineView extends ViewPart {
             
         	
           
-            if (currentItem != null) {
+            if (editor != null && currentItem != null) {
             	setSelectedItem(editor, currentItem);
             }
             // Object o = browser.safeBrowserEvaluateJavascript("$(document).scrollTop()");
             // System.out.println(o);
 
         }
+    }
+    
+    private void render(StringBuffer sb, DTreeItem treeItem, VisualElementRenderer renderer) {
+    	VisualElementProcessor processor = null;
+
+    	if (treeItem.getTarget() instanceof Container) {
+    		processor = new ContainerProcessor((Container) treeItem.getTarget());
+    	} else if (treeItem.getTarget() instanceof TransferObjectTable) {
+    		processor = new TransferObjectTableProcessor((TransferObjectTable) treeItem.getTarget());
+    	}
+    	if (processor != null) {
+    		processor.process(renderer);
+    		sb.append(renderer.toString());
+    	}
     }
     
     public class BrowserIsReady extends BrowserFunction {
@@ -354,18 +373,18 @@ public class EsmPreviewOutlineView extends ViewPart {
     		editorChanged = false;
     	}
     	if (editorChanged) {
-    		renderTree(editor);
     		currentEditor = editor;
+			renderTree(editor);
     	}
 
     	if (browserIsReady) {
 	    	browser.safeBrowserExecuteJavascript("if ($('.selected-element').length) { $('.selected-element').removeClass('selected-element'); }");
 	    	if (selected != null) {
-	    		String id = HtmlTraverseProcessor.getId(selected.getTarget());
+	    		String id = HtmlRenderer.getId(selected.getTarget());
 	        	browser.safeBrowserExecuteJavascript("$('#" + id + "').addClass('selected-element');");   
-	        	browser.safeBrowserExecuteJavascript("$([document.documentElement, document.body]).animate({\n" + 
+	        	browser.safeBrowserExecuteJavascript("if ($(\"#" + id + "\").length) { $([document.documentElement, document.body]).animate({\n" + 
 	        			"        scrollTop: $(\"#" + id + "\").offset().top - 50\n" + 
-	        			"    }, 0);");
+	        			"    }, 0); }");
 	        	
 	    	}
     	}

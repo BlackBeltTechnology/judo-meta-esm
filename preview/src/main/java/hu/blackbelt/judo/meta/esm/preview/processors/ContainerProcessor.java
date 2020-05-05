@@ -1,4 +1,4 @@
-package hu.blackbelt.judo.meta.esm.preview;
+package hu.blackbelt.judo.meta.esm.preview.processors;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -6,29 +6,23 @@ import java.util.List;
 import hu.blackbelt.judo.meta.esm.ui.Container;
 import hu.blackbelt.judo.meta.esm.ui.VisualElement;
 
-public class ContainerTraverser {
+public class ContainerProcessor implements VisualElementProcessor {
 
-	public interface TraverseProcessor {
-		public void start(VisualElement item, List<VisualElement> stack);
-		public void end(VisualElement item, List<VisualElement> stack);		
-	}
-	
 	Container root;
 	
-	public ContainerTraverser(Container item) {
+	public ContainerProcessor(Container item) {
 		this.root = item;
 	}
 	
-	public void traverse(TraverseProcessor processor) {
-		traverse(root, new ArrayList<>(), processor);
+	public void process(VisualElementRenderer processor) {
+		process(root, new ArrayList<>(), processor);
 	}
-
 	
-    private void traverse(VisualElement item, List<VisualElement> stack, TraverseProcessor processor) {
+    private void process(VisualElement item, List<VisualElement> stack, VisualElementRenderer processor) {
     	processor.start(item, stack);
     	if (item instanceof Container) {
         	for (VisualElement subItem : ((Container) item).getComponents()) {
-        		traverse(subItem, appendElement(stack, item), processor);
+        		process(subItem, appendElement(stack, item), processor);
         	}    		
     	}
     	processor.end(item, stack);

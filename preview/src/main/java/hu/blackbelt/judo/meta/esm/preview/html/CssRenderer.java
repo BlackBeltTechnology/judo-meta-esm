@@ -1,23 +1,8 @@
 package hu.blackbelt.judo.meta.esm.preview.html;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
-import java.util.function.Function;
 
-import org.eclipse.emf.ecore.EObject;
-import org.eclipse.emf.ecore.resource.Resource;
-import org.eclipse.emf.ecore.xmi.XMLResource;
-import org.eclipse.sirius.tree.DTreeItem;
-
-import hu.blackbelt.judo.meta.esm.namespace.NamedElement;
-import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
-import hu.blackbelt.judo.meta.esm.preview.DTreeTraverser;
-import hu.blackbelt.judo.meta.esm.preview.DTreeTraverser.TraverseProcessor;
-import hu.blackbelt.judo.meta.esm.preview.html.HtmlTraverseProcessor.TagRenderer;
-import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.ui.Align;
 import hu.blackbelt.judo.meta.esm.ui.Component;
 import hu.blackbelt.judo.meta.esm.ui.Container;
@@ -27,17 +12,9 @@ import hu.blackbelt.judo.meta.esm.ui.Justify;
 import hu.blackbelt.judo.meta.esm.ui.Layout;
 import hu.blackbelt.judo.meta.esm.ui.OperationForm;
 import hu.blackbelt.judo.meta.esm.ui.Padding;
-import hu.blackbelt.judo.meta.esm.ui.ReferenceField;
-import hu.blackbelt.judo.meta.esm.ui.TransferObjectForm;
-import hu.blackbelt.judo.meta.esm.ui.TransferObjectTable;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectView;
-import hu.blackbelt.judo.meta.esm.ui.impl.DataFieldImpl;
-import hu.blackbelt.judo.meta.esm.ui.impl.ReferenceFieldImpl;
-import hu.blackbelt.judo.meta.esm.ui.impl.TransferObjectFormImpl;
-import hu.blackbelt.judo.meta.esm.ui.impl.TransferObjectTableImpl;
-import hu.blackbelt.judo.meta.esm.ui.impl.TransferObjectViewImpl;
 
-public class CssTraverseProcessor extends HtmlTraverseProcessor {
+public class CssRenderer extends HtmlRenderer {
 	@Override
 	Map<Class<?>, TagRenderer> getRenderds() {
 		return renderers;

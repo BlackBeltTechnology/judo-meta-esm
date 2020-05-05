@@ -21,6 +21,9 @@ public class index_html {
 				normalize_css.content +
 	"		 </style>\n" +
 	"		 <style>\n" +
+				material_icons_css.content +
+	"		 </style>\n" +
+	"		 <style>\n" +
 				materialize_css.content +
 	"		 </style>\n" +
 	"		 <style>\n" +
