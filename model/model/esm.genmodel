@@ -256,12 +256,15 @@
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/TransferObjectType/form"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/TransferObjectType/table"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/TransferObjectType/view"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/TransferObjectType/accesspoint"/>
         <genOperations ecoreOperation="esm.ecore#//structure/TransferObjectType/isMapped"
             body="return this.getMapping() != null;"/>
         <genOperations documentation="" ecoreOperation="esm.ecore#//structure/TransferObjectType/getOperationReferenceByName"
             body="for (Operation op : this.getOperations()) {&#xA;&#x9;if (op.getName().equalsIgnoreCase(name)) return op;&#xA;}&#xA;&#xA;for (hu.blackbelt.judo.meta.esm.structure.Class cls : this.getSuperClasses()) {&#xA;&#x9;OperationReference opRef = ((TransferObjectType)cls).getOperationReferenceByName(name);&#xA;&#xA;&#x9;if (opRef instanceof hu.blackbelt.judo.meta.esm.operation.InheritedOperationReference) return opRef;&#xA;&#x9;if (opRef instanceof Operation) return ((Operation)opRef).getInherited();&#xA;}&#xA;&#xA;return null;">
           <genParameters ecoreParameter="esm.ecore#//structure/TransferObjectType/getOperationReferenceByName/name"/>
         </genOperations>
+        <genOperations ecoreOperation="esm.ecore#//structure/TransferObjectType/isAccessPoint"
+            body="return this.getAccesspoint() != null;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/InvariantConstraint">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/InvariantConstraint/expression"/>
@@ -317,19 +320,7 @@
         extensibleProviderFactory="true" childCreationExtenders="true" fileExtensions="judo-meta-esm-accesspoint"
         ecorePackage="esm.ecore#//accesspoint">
       <genClasses ecoreClass="esm.ecore#//accesspoint/AccessPoint">
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//accesspoint/AccessPoint/exposedGraphs"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/AccessPoint/demo"/>
-      </genClasses>
-      <genClasses ecoreClass="esm.ecore#//accesspoint/ExposedGraph">
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ExposedGraph/deleteable"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ExposedGraph/createable"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ExposedGraph/updateable"/>
-        <genOperations ecoreOperation="esm.ecore#//accesspoint/ExposedGraph/getCRUDLabel"
-            body="String tmp = &quot;≪&quot;;&#xA;&#xA;if (this.isCreateable()) tmp += &quot;C&quot;;&#xA;tmp += &quot;R&quot;;&#xA;if (this.isUpdateable()) tmp += &quot;U&quot;;&#xA;if (this.isDeleteable()) tmp += &quot;D&quot;;&#xA;&#xA;tmp += &quot;≫&quot;; &#xA;&#xA;return tmp;"/>
-        <genOperations ecoreOperation="esm.ecore#//accesspoint/ExposedGraph/getDisplayLabel"
-            body="String tmp = &quot;&quot;;&#xA;&#xA;if (this.getTarget().isMapped()) tmp += this.getCRUDLabel() + &quot;  &quot;;&#xA;tmp += this.getName() + &quot; : &quot; + this.getTarget().getName();&#xA;if (this.getTarget().isMapped()) tmp += &quot; &quot; + this.getCardinalityLabel();&#xA;&#xA;return tmp;"/>
-        <genOperations ecoreOperation="esm.ecore#//accesspoint/ExposedGraph/getLineDisplayLabel"
-            body="String tmp = &quot;&quot;;&#xA;&#xA;if (this.getTarget().isMapped()) tmp += this.getCardinalityLabel() + System.lineSeparator();&#xA;tmp += this.getName();&#xA;if (this.getTarget().isMapped()) tmp += System.lineSeparator() + this.getCRUDLabel();&#xA;&#xA;return tmp;"/>
       </genClasses>
     </nestedGenPackages>
     <nestedGenPackages prefix="Gui" disposableProviderFactory="true" fileExtensions="judo-meta-esm-gui"
