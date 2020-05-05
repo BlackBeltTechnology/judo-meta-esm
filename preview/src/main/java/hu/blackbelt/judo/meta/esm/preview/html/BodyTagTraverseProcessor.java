@@ -22,6 +22,7 @@ import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.type.BooleanType;
 import hu.blackbelt.judo.meta.esm.type.DataType;
 import hu.blackbelt.judo.meta.esm.type.DateType;
+import hu.blackbelt.judo.meta.esm.type.EnumerationMember;
 import hu.blackbelt.judo.meta.esm.type.EnumerationType;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
 import hu.blackbelt.judo.meta.esm.type.PasswordType;
@@ -29,6 +30,7 @@ import hu.blackbelt.judo.meta.esm.type.StringType;
 import hu.blackbelt.judo.meta.esm.type.TimestampType;
 import hu.blackbelt.judo.meta.esm.ui.Container;
 import hu.blackbelt.judo.meta.esm.ui.DataField;
+import hu.blackbelt.judo.meta.esm.ui.EnumWidget;
 import hu.blackbelt.judo.meta.esm.ui.Group;
 import hu.blackbelt.judo.meta.esm.ui.Layout;
 import hu.blackbelt.judo.meta.esm.ui.OperationForm;
@@ -157,7 +159,35 @@ public class BodyTagTraverseProcessor extends HtmlTraverseProcessor {
 		renderers.put(EnumerationType.class, new TagRenderer<EnumerationType>(
 				(t) -> {
 					StringBuffer sb = new StringBuffer();
-					return "";
+					DataField d = (DataField) t.getLast();
+					EnumWidget e = d.getEnumWidget();
+					if (EnumWidget.COMBO.equals(e)) {
+						sb.append("<select>\\n\" + \n");
+					} else {						
+						sb.append("<h5>" +  d.getLabel() + "</h5>");
+					}
+
+					
+					for (EnumerationMember m : t.getElement().getMembers()) {
+						if (EnumWidget.RADIO.equals(e)) {
+							sb.append("    <p>\n" + 
+									"      <label>\n" + 
+									"        <input class=\"with-gap\" name=\"" + t.getElement().getFQName() + "\" type=\"radio\"  />\n" + 
+									"        <span>" + m.getName() + "</span>\n" + 
+									"      </label>\n" + 
+									"    </p>\n");														
+						} else {									
+							sb.append("<option value=\"" + m.getOrdinal() + "\">" + m.getName() +"</option>\n");
+						}
+					}					
+
+					
+					if (EnumWidget.COMBO.equals(e)) {
+						sb.append("</select>\n <label>" +  d.getLabel() + "</label>");
+					} else {						
+					}
+
+					return sb.toString();
 				}, (t) -> ""));
 
 		
