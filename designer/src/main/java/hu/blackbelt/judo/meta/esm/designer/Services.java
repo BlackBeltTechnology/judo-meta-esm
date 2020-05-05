@@ -283,22 +283,27 @@ public class Services {
     }
 	*/
     
-    public static AccessPoint getDemoAcccessPoint(Namespace self) {
-		return self.getElements().stream().filter(e -> e instanceof AccessPoint && ((AccessPoint)e).isDemo()).map(e -> (AccessPoint)e).findAny().get();
+    public static TransferObjectType getDemoAcccessPoint(Namespace self) {
+		return self.getElements().stream().filter(e -> e instanceof TransferObjectType && ((TransferObjectType)e).isAccessPoint() && ((TransferObjectType)e).getAccesspoint().isDemo()).map(e -> (TransferObjectType)e).findAny().get();
     }
 
     public static boolean hasDemoAcccessPoint(Namespace self) {
-		return self.getElements().stream().filter(e -> e instanceof AccessPoint && ((AccessPoint)e).isDemo()).findAny().isPresent();
+		return self.getElements().stream().filter(e -> e instanceof TransferObjectType && ((TransferObjectType)e).isAccessPoint() && ((TransferObjectType)e).getAccesspoint().isDemo()).map(e -> (TransferObjectType)e).findAny().isPresent();
     }
     
-    public static AccessPoint createDemoAcccessPoint(Namespace self) {
+    public static TransferObjectType createDemoAcccessPoint(Namespace self) {
     	if (!hasDemoAcccessPoint(self)) {
+    		TransferObjectType trObj = StructureFactory.eINSTANCE.createTransferObjectType();
+    		self.getElements().add(trObj);
+    		trObj.setName(getUniqueName(trObj, "demo_ap"));
+    		
     		AccessPoint defaultAP = AccesspointFactory.eINSTANCE.createAccessPoint();
-    		self.getElements().add(defaultAP);
-    		defaultAP.setName(getUniqueName(defaultAP, "demo_ap"));
     		defaultAP.setDemo(true);
+    		
+    		trObj.setAccesspoint(defaultAP);    		
     		updateDemoAcccessPoint(self);
-    		return defaultAP;
+    		
+    		return trObj;
     	}
 
     	return getDemoAcccessPoint(self);
@@ -312,9 +317,9 @@ public class Services {
     	return true;
     }
     
-    public static boolean updateDemoAcccessPointExposedGraphs(Namespace self) {
-    	AccessPoint defaultAP = getDemoAcccessPoint(self);
-    	defaultAP.getExposedGraphs().clear();
+    public static boolean updateDemoAcccessPointRelations(Namespace self) {
+    	TransferObjectType trObj = getDemoAcccessPoint(self);
+    	trObj.getRelations().clear();
     	
 		Iterator<EntityType> iter = self.getElements().stream()
 													.filter(e -> e instanceof EntityType)
@@ -323,16 +328,16 @@ public class Services {
 
     	while (iter.hasNext()) {
     		EntityType entityType = iter.next();
-    		ExposedGraph eg = AccesspointFactory.eINSTANCE.createExposedGraph();
-    		defaultAP.getExposedGraphs().add(eg);
+    		OneWayRelationMember relation = StructureFactory.eINSTANCE.createOneWayRelationMember();
+    		trObj.getRelations().add(relation);
     		
-    		eg.setName(entityType.getName());
-    		eg.setTarget(entityType);
-    		eg.setUpper(-1);
-    		eg.setGetterExpression(entityType.getFQName());
-    		if (!entityType.isAbstract()) eg.setCreateable(true);
-    		eg.setDeleteable(true);
-    		eg.setUpdateable(true);
+    		relation.setName(entityType.getName());
+    		relation.setTarget(entityType);
+    		relation.setUpper(-1);
+    		relation.setGetterExpression(entityType.getFQName());
+    		if (!entityType.isAbstract()) relation.setCreateable(true);
+    		relation.setDeleteable(true);
+    		relation.setUpdateable(true);
     	}
 
     	return true;
@@ -341,7 +346,7 @@ public class Services {
     public static boolean updateDemoAcccessPoint(Namespace self) {
     	if (self.isDemoAccessPoint()) {
     		createDemoAcccessPoint(self);
-    		updateDemoAcccessPointExposedGraphs(self);
+    		updateDemoAcccessPointRelations(self);
     	}
     	
     	return true;
@@ -542,7 +547,6 @@ public class Services {
 	    		EntityType entity = (EntityType)trObj.getMapping().getTarget();
 	    		
 	    		if (entity.isAbstract()) {
-	    			if (reference instanceof ExposedGraph) ((ExposedGraph)reference).setCreateable(false);
 	    			if (reference instanceof RelationFeature) ((RelationFeature)reference).setCreateable(false);
 	    		}
 	    	}
