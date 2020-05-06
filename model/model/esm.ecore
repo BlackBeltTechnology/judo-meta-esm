@@ -552,6 +552,7 @@
   <eSubpackages name="ui" nsURI="http://blackbelt.hu/judo/meta/esm/ui" nsPrefix="ui">
     <eClassifiers xsi:type="ecore:EClass" name="Group" eSuperTypes="#//ui/Container #//ui/Component">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eOperations name="getContainerLayout" lowerBound="1" eType="#//ui/Layout"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Container" abstract="true" eSuperTypes="#//ui/FormElement">
       <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
