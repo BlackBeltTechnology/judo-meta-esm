@@ -175,6 +175,7 @@ public class CssRenderer extends HtmlRenderer {
 					sb.append("flex-direction:" + getEffectiveLayout(t.getElement()) + ";");
 					sb.append("flex-wrap:" + getWrap(t.getElement()) + ";");
 					sb.append("align-items:" + getEffectiveAlignItems(t.getElement())+  ";");
+					sb.append("align-content: " + getEffectiveAlignContents(t.getElement()) + ";");
 					sb.append("justify-content: " + getEffectiveJustify(t.getElement()) + ";");
 					sb.append("}\n");
 
