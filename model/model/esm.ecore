@@ -732,5 +732,19 @@
       <eLiterals name="VERTICAL" value="2"/>
       <eLiterals name="BOTH" value="3"/>
     </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="TextField" eSuperTypes="#//ui/Widget">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="text" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="ActionButton" eSuperTypes="#//ui/Widget">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="action" lowerBound="1"
+          eType="#//ui/Action" defaultValueLiteral="SUBMIT"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="Action">
+      <eLiterals name="SUBMIT"/>
+      <eLiterals name="CANCEL" value="1"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Divider" eSuperTypes="#//ui/Widget"/>
+    <eClassifiers xsi:type="ecore:EClass" name="Placeholder" eSuperTypes="#//ui/Widget"/>
+    <eClassifiers xsi:type="ecore:EClass" name="Icon" eSuperTypes="#//ui/Widget"/>
   </eSubpackages>
 </ecore:EPackage>

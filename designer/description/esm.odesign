@@ -2362,7 +2362,7 @@
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//type"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//ui"/>
       <subItemMappings name="Component" domainClass="ui::FormElement" semanticCandidatesExpression="aql:if containerView.oclIsTypeOf(tree::DTree) then self else if self.oclIsKindOf(ui::Container) then self.oclAsType(ui::Container).components else if self.oclIsTypeOf(ui::TabBar) then self.oclAsType(ui::TabBar).tabs else null endif endif endif" reusedTreeItemMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='Component']">
-        <defaultStyle labelExpression="'No name'">
+        <defaultStyle labelExpression="aql:self.name">
           <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
           <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
         </defaultStyle>
@@ -2646,6 +2646,61 @@
                       </groups>
                     </subModelOperations>
                   </subModelOperations>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </menuItemDescriptions>
+          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="createTextField" label="Text field" precondition="aql:self.oclIsKindOf(ui::Container)">
+            <view name="views"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Container)">
+                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TextField" referenceName="components">
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:self.name"/>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </menuItemDescriptions>
+          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="createActionButton" label="Action button" precondition="aql:self.oclIsKindOf(ui::Container) and self.getRoot().oclIsTypeOf(ui::TransferObjectForm)">
+            <view name="views"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Container)">
+                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::ActionButton" referenceName="components">
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:self.name"/>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </menuItemDescriptions>
+          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="createDivider" label="Divider" precondition="aql:self.oclIsKindOf(ui::Container)">
+            <view name="views"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Container)">
+                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::Divider" referenceName="components">
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:self.name"/>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </menuItemDescriptions>
+          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="createIcon" label="Icon" precondition="aql:self.oclIsKindOf(ui::Container)">
+            <view name="views"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Container)">
+                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::Icon" referenceName="components">
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:self.name"/>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </menuItemDescriptions>
+          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="createPlaceholder" label="Placeholder" precondition="aql:self.oclIsKindOf(ui::Container)">
+            <view name="views"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Container)">
+                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::Placeholder" referenceName="components">
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:self.name"/>
                 </subModelOperations>
               </firstModelOperations>
             </initialOperation>
@@ -4460,7 +4515,7 @@
   <extensions xsi:type="properties:ViewExtensionDescription" name="UI Component Properties">
     <categories name="VisualElement">
       <groups name="VisualElement::PropertiesGroup" labelExpression="aql:'Properties of ' + self.getFQName()" domainClass="ui::VisualElement" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:TextDescription" name="name" labelExpression="Name:" valueExpression="aql:self.name">
+        <controls xsi:type="properties:TextDescription" name="name" labelExpression="Name:" isEnabledExpression="aql:not self.oclIsTypeOf(ui::DataField) and not self.oclIsKindOf(ui::ReferenceField) and not self.oclIsKindOf(ui::Column)" valueExpression="aql:self.name">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:newValue"/>
           </initialOperation>
@@ -4481,28 +4536,8 @@
       </groups>
     </categories>
     <categories name="Widget">
-      <pages name="Widget" labelExpression="Widget" domainClass="ui::Widget" semanticCandidateExpression="var:self" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.1/@groups.2 //@extensions.7/@categories.1/@groups.1 //@extensions.7/@categories.1/@groups.3"/>
-      <pages name="Column" labelExpression="Column" domainClass="ui::Column" semanticCandidateExpression="var:self" groups="//@extensions.7/@categories.1/@groups.0"/>
-      <groups name="VisualElement::PropertiesGroup" labelExpression="aql:'Properties of ' + self.getFQName()" domainClass="ui::VisualElement" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:TextDescription" name="name" labelExpression="Name:" isEnabledExpression="aql:false" valueExpression="aql:self.name">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:newValue"/>
-          </initialOperation>
-          <style>
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
-        <controls xsi:type="properties:TextDescription" name="label" labelExpression="Label:" valueExpression="aql:self.label">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="var:newValue"/>
-          </initialOperation>
-        </controls>
-        <controls xsi:type="properties:TextDescription" name="icon" labelExpression="Icon name:" helpExpression="Use icon names from http://material.io/resources/icons" valueExpression="aql:self.iconName">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="iconName" valueExpression="var:newValue"/>
-          </initialOperation>
-        </controls>
-      </groups>
+      <pages name="Widget" labelExpression="Widget" domainClass="ui::Widget" semanticCandidateExpression="var:self" groups="//@extensions.7/@categories.0/@groups.0 //@extensions.7/@categories.1/@groups.1 //@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.1/@groups.3 //@extensions.7/@categories.1/@groups.4 //@extensions.7/@categories.1/@groups.2"/>
+      <pages name="Column" labelExpression="Column" domainClass="ui::Column" semanticCandidateExpression="var:self" groups="//@extensions.7/@categories.0/@groups.0"/>
       <groups name="VisualElement::Enum" labelExpression="aql:'Enumeration widget properties'" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::EnumerationType)">
         <controls xsi:type="properties:RadioDescription" name="enumWidget" labelExpression="Widget type:" valueExpression="aql:self.enumWidget" candidatesExpression="aql:Sequence{ui::EnumWidget::RADIO, ui::EnumWidget::COMBO}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
           <initialOperation>
@@ -4513,7 +4548,7 @@
           </style>
         </controls>
       </groups>
-      <groups name="VisualElement::Text" labelExpression="aql:'Text widget properties'" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::StringType)">
+      <groups name="VisualElement::String" labelExpression="aql:'String widget properties'" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::StringType)">
         <controls xsi:type="properties:RadioDescription" name="multiLine" labelExpression="Multi-line:" valueExpression="aql:self.textMultiLine" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="textMultiLine" valueExpression="var:newValue"/>
@@ -4556,9 +4591,26 @@
           </style>
         </controls>
       </groups>
+      <groups name="VisualElement::Text" labelExpression="aql:'Text widget properties'" domainClass="ui::TextField" semanticCandidateExpression="var:self">
+        <controls xsi:type="properties:TextDescription" name="text" labelExpression="Text:" valueExpression="aql:self.text">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="text" valueExpression="var:newValue"/>
+          </initialOperation>
+        </controls>
+      </groups>
+      <groups name="VisualElement::ActionButton" labelExpression="aql:'Action button properties'" domainClass="ui::ActionButton" semanticCandidateExpression="var:self">
+        <controls xsi:type="properties:RadioDescription" name="action" labelExpression="Action:" valueExpression="aql:self.action" candidatesExpression="aql:Sequence{ui::Action::SUBMIT, ui::Action::CANCEL}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="action" valueExpression="aql:newValue"/>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+      </groups>
     </categories>
     <categories name="Group">
-      <pages name="GroupMain" labelExpression="Group" domainClass="ui::Group" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.0/@groups.0 //@extensions.7/@categories.1/@groups.3 //@extensions.7/@categories.2/@groups.0"/>
+      <pages name="GroupMain" labelExpression="Group" domainClass="ui::Group" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.0/@groups.0 //@extensions.7/@categories.1/@groups.2 //@extensions.7/@categories.2/@groups.0"/>
       <groups name="Group::ContainedVisualGroup" labelExpression="Contained elements visual properties" domainClass="ui::Container" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:RadioDescription" name="Group::PropertiesGroup::Layout" labelExpression="Layout:" helpExpression="This establishes the main-axis, thus defining the direction conatined visual elements are placed in the container. " valueExpression="aql:self.layout" candidatesExpression="aql:Sequence{ui::Layout::HORIZONTAL, ui::Layout::VERTICAL}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
           <initialOperation>
@@ -4634,7 +4686,7 @@
       <pages name="TransferRelation::ReferenceFieldCRUD" labelExpression="CRUD" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="aql:self.relationFeature" preconditionExpression="aql:self.relationFeature.getMember().eContainer().oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.2/@groups.2"/>
     </categories>
     <categories name="TabBar">
-      <pages name="TabBarMain" labelExpression="Tabs" domainClass="ui::TabBar" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.1/@groups.3"/>
+      <pages name="TabBarMain" labelExpression="Tabs" domainClass="ui::TabBar" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.0/@groups.0 //@extensions.7/@categories.1/@groups.2"/>
     </categories>
     <categories name="TransferObjectView">
       <pages name="TransferObjectViewMain" labelExpression="aql:if self.oclIsTypeOf(ui::TransferObjectView) then 'View' else 'Form' endif" domainClass="ui::Container" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(ui::TransferObjectView) or self.oclIsTypeOf(ui::TransferObjectForm)" groups="//@extensions.7/@categories.0/@groups.0 //@extensions.7/@categories.2/@groups.0"/>
