@@ -31,7 +31,6 @@ public class BodyTagRenderer extends HtmlRenderer {
 		renderers.put(TransferObjectTable.class, new TagRenderer<TransferObjectTable>(
 				(t) -> { StringBuilder sb = new StringBuilder();
 						sb.append("<div class=\"TransferObjectTable\" id=\"" + getId(t.getElement()) + "\">");
-						sb.append("<i class=\"large material-icons\">insert_chart</i>");
 						sb.append("\n" + 
 						"      <table class=\"highlight responsive-table\">\n" + 
 						"        <thead>\n" + 
@@ -80,7 +79,7 @@ public class BodyTagRenderer extends HtmlRenderer {
 						   "  <div id=\"" + getId(t.getElement()) + "-header\">" + 
 						   "    <span>" +
 							
-						   "<h5>" + (t.getElement().getIconName() != null && !"".equals(t.getElement().getIconName()) ?  "<i class=\"material-icons left prefix\">" + t.getElement().getIconName() + "</i>" : "") +
+						   "<h5>" + (t.getElement().getIconName() != null && !"".equals(t.getElement().getIconName()) ?  "<i class=\"material-icons left\" style=\"font-size: 2rem;\">" + t.getElement().getIconName() + "</i>" : "") +
 						   t.getElement().getLabel() + "</h5></span>" + 
 						   "  </div>") + 
 					   "  <div id=\"" + getId(t.getElement()) + "-container\">\n", 				
@@ -181,11 +180,19 @@ public class BodyTagRenderer extends HtmlRenderer {
 				(t) -> {
 					StringBuffer sb = new StringBuffer();
 					String id = getId(t.getLast()) + "__input";
-					if (t.getLast().getIconName() != null && !"".equals(t.getLast().getIconName())) {
-						sb.append("<i class=\"material-icons prefix\">" + t.getLast().getIconName() + "</i>");
-					}
-					sb.append("<input class=\"BooleanType\" type=\"text\" name=\"" + id + "\" id=\"" + id + "\" class=\"validate\"/>"); 
-					sb.append("<label for=\"" + id + "\" data-error=\"Invalid\">" + t.getLast().getLabel() + "</label>");
+					//if (t.getLast().getIconName() != null && !"".equals(t.getLast().getIconName())) {
+					//	sb.append("<i class=\"material-icons prefix\">" + t.getLast().getIconName() + "</i>");
+					//}
+					sb.append("  <!-- Switch -->\n" + 
+					"  <div class=\"switch\">\n" + 
+					"    <label>\n" + 
+					"      Off\n" + 
+					"      <input class=\"BooleanType\" type=\"checkbox\" name=\"" + id + "\" id=\"" + id + "\"/>" +
+					"      <span class=\"lever\"></span>\n" + 
+					"      On\n" + 
+					"    </label>\n" + 
+					"  </div>");
+					
 					return sb.toString();
 				}, (t) -> ""));
 
@@ -197,12 +204,12 @@ public class BodyTagRenderer extends HtmlRenderer {
 					EnumWidget e = d.getEnumWidget();
 					if (EnumWidget.COMBO.equals(e)) {
 						if (t.getLast().getIconName() != null && !"".equals(t.getLast().getIconName())) {
-							sb.append("<i class=\"material-icons prefix\">" + t.getLast().getIconName() + "</i>");
+							sb.append("<i class=\"material-icons\" style=\"font-size: 2rem\">" + t.getLast().getIconName() + "</i>");
 						}
 						sb.append("<select>\\n\" + \n");
 					} else {		
 						sb.append("<h5>"  +
-								(t.getLast().getIconName() != null && !"".equals(t.getLast().getIconName()) ?  "<i class=\"material-icons left\">" + t.getLast().getIconName() + "</i>" : "") +
+								(t.getLast().getIconName() != null && !"".equals(t.getLast().getIconName()) ?  "<i class=\"material-icons left\" style=\"font-size: 2rem\">" + t.getLast().getIconName() + "</i>" : "") +
 								d.getLabel() + "</h5>");
 					}
 

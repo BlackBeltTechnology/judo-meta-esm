@@ -271,7 +271,7 @@ public class EsmPreviewOutlineView extends ViewPart {
             
             sb.append(index_html.body_end);
             
-//            System.out.println(sb.toString());
+            // System.out.println(sb.toString());
                             
             
             browserIsReady = false;
