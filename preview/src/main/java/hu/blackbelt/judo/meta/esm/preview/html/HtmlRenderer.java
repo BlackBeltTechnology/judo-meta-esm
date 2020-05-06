@@ -10,6 +10,8 @@ import org.eclipse.emf.ecore.xmi.XMLResource;
 
 import hu.blackbelt.judo.meta.esm.namespace.NamedElement;
 import hu.blackbelt.judo.meta.esm.preview.processors.VisualElementRenderer;
+import hu.blackbelt.judo.meta.esm.ui.TransferObjectForm;
+import hu.blackbelt.judo.meta.esm.ui.TransferObjectView;
 import hu.blackbelt.judo.meta.esm.ui.VisualElement;
 
 public abstract class HtmlRenderer implements VisualElementRenderer {
@@ -35,6 +37,11 @@ public abstract class HtmlRenderer implements VisualElementRenderer {
 		public VisualElement getLast() {
 			return stack.get(stack.size() - 1);
 		}
+
+		public boolean isEditMode() {
+			return (stack.get(0) instanceof TransferObjectForm);
+		}
+
 	}
 
 	public static class TagRenderer<T> {
@@ -53,6 +60,7 @@ public abstract class HtmlRenderer implements VisualElementRenderer {
 		public String getEndTag(TagRendererParams<T> o) {			
 			return end.apply(o);
 		}
+
 	}
 
 	public static String getId(EObject t) {
@@ -84,7 +92,7 @@ public abstract class HtmlRenderer implements VisualElementRenderer {
         return fqName;
     }
 
-	abstract Map<Class<?>, TagRenderer> getRenderds();
+	abstract Map<Class<?>, TagRenderer> getRenderers();
 	
 	@Override
 	public void start(VisualElement item, List<VisualElement> stack) {
@@ -102,8 +110,8 @@ public abstract class HtmlRenderer implements VisualElementRenderer {
 		TagRenderer<? super T> ret = dummy;
 		if (clazz.getInterfaces().length > 0) {
 			Class iface = clazz.getInterfaces()[0];
-			if (getRenderds().containsKey(iface)) {
-				ret = getRenderds().get(iface);
+			if (getRenderers().containsKey(iface)) {
+				ret = getRenderers().get(iface);
 			}			
 		}
 		return ret;		
@@ -117,7 +125,7 @@ public abstract class HtmlRenderer implements VisualElementRenderer {
     	return sb.toString();
     }
 
-    protected static <D> List<D> appendElement(final List<D> list1, final D element) {
+    public static <D> List<D> appendElement(final List<D> list1, final D element) {
         final ArrayList<D> result = new ArrayList<D>(list1);
         result.add(element);
         return result;

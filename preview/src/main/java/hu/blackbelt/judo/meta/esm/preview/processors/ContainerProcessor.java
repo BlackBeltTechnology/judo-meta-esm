@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import hu.blackbelt.judo.meta.esm.ui.Container;
+import hu.blackbelt.judo.meta.esm.ui.TabBar;
 import hu.blackbelt.judo.meta.esm.ui.VisualElement;
 
 public class ContainerProcessor implements VisualElementProcessor {
@@ -21,10 +22,16 @@ public class ContainerProcessor implements VisualElementProcessor {
     private void process(VisualElement item, List<VisualElement> stack, VisualElementRenderer processor) {
     	processor.start(item, stack);
     	if (item instanceof Container) {
-        	for (VisualElement subItem : ((Container) item).getComponents()) {
-        		process(subItem, appendElement(stack, item), processor);
-        	}    		
+			for (VisualElement subItem : ((Container) item).getComponents()) {
+				process(subItem, appendElement(stack, item), processor);
+			}
     	}
+    	if (item instanceof TabBar) {
+			for (VisualElement subItem : ((TabBar) item).getTabs()) {
+				process(subItem, stack, processor);
+			}
+    	}
+
     	processor.end(item, stack);
     }
     

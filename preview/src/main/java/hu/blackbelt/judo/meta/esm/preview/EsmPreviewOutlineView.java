@@ -324,6 +324,7 @@ public class EsmPreviewOutlineView extends ViewPart {
     				"MaterialDateTimePicker.create($('.TimestampType'))\n" + 
     				"/* $('.StringType').characterCounter(); */\n" +
     				"$('.DateType').datepicker();\n" +
+    				"$('.tabs').tabs();" +
 					"var rulerHSvg = document.getElementById('svgH');\n" + 
     				"var rulerH = new Rulez({\n" + 
     				"    units: 'px',\n" + 
