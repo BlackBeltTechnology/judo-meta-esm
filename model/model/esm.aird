@@ -51,7 +51,7 @@
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="esm.ecore#//measure"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_rmVZYmYXEeqSXqchhvZMGg" name="components" repPath="#_rmS9IGYXEeqSXqchhvZMGg" changeId="1893d931-4b99-40e8-87cb-6ff281bc6039">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_rmVZYmYXEeqSXqchhvZMGg" name="components" repPath="#_rmS9IGYXEeqSXqchhvZMGg" changeId="67b3279b-7387-4e8c-a2cb-5467b1d35da1">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="esm.ecore#//ui"/>
       </ownedRepresentationDescriptors>
@@ -9835,6 +9835,10 @@
               <styles xmi:type="notation:FontStyle" xmi:id="_ezELIY-sEeqIAdUdeC3esg" fontName="Sans" fontHeight="8"/>
               <layoutConstraint xmi:type="notation:Location" xmi:id="_ezELIo-sEeqIAdUdeC3esg"/>
             </children>
+            <children xmi:type="notation:Node" xmi:id="_pfzoYI-xEeqIAdUdeC3esg" type="3010" element="_pfb08o-xEeqIAdUdeC3esg">
+              <styles xmi:type="notation:FontStyle" xmi:id="_pfzoYY-xEeqIAdUdeC3esg" fontName="Sans" fontHeight="8"/>
+              <layoutConstraint xmi:type="notation:Location" xmi:id="_pfzoYo-xEeqIAdUdeC3esg"/>
+            </children>
             <styles xmi:type="notation:SortingStyle" xmi:id="_WCox8mYYEeqSXqchhvZMGg"/>
             <styles xmi:type="notation:FilteringStyle" xmi:id="_WCox82YYEeqSXqchhvZMGg"/>
           </children>
@@ -9916,6 +9920,10 @@
             <children xmi:type="notation:Node" xmi:id="_UQHi4I0REeqSzIdhT8mmXw" type="3010" element="_UPvIYI0REeqSzIdhT8mmXw">
               <styles xmi:type="notation:FontStyle" xmi:id="_UQHi4Y0REeqSzIdhT8mmXw" fontName="Sans" fontHeight="8"/>
               <layoutConstraint xmi:type="notation:Location" xmi:id="_UQHi4o0REeqSzIdhT8mmXw"/>
+            </children>
+            <children xmi:type="notation:Node" xmi:id="_WKTzUI-xEeqIAdUdeC3esg" type="3010" element="_WJ6KsI-xEeqIAdUdeC3esg">
+              <styles xmi:type="notation:FontStyle" xmi:id="_WKTzUY-xEeqIAdUdeC3esg" fontName="Sans" fontHeight="8"/>
+              <layoutConstraint xmi:type="notation:Location" xmi:id="_WKTzUo-xEeqIAdUdeC3esg"/>
             </children>
             <children xmi:type="notation:Node" xmi:id="_YqIxEIk1EeqMZveiKxVqQA" type="3010" element="__BW18IZIEeqZHff6xK5n7g">
               <styles xmi:type="notation:FontStyle" xmi:id="_YqIxEYk1EeqMZveiKxVqQA" fontName="Sans" fontHeight="8" bold="true"/>
@@ -10835,6 +10843,14 @@
         </ownedStyle>
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']"/>
       </ownedElements>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_pfb08o-xEeqIAdUdeC3esg" name="getContainerAlign() : Align" tooltipText="getContainerAlign() : Align">
+        <target xmi:type="ecore:EOperation" href="esm.ecore#//ui/Group/getContainerAlign"/>
+        <semanticElements xmi:type="ecore:EOperation" href="esm.ecore#//ui/Group/getContainerAlign"/>
+        <ownedStyle xmi:type="diagram:BundledImage" uid="_pfb084-xEeqIAdUdeC3esg" labelAlignment="LEFT">
+          <description xmi:type="style:BundledImageDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']/@style"/>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']"/>
+      </ownedElements>
     </ownedDiagramElements>
     <ownedDiagramElements xmi:type="diagram:DNodeList" uid="_YzTtUGYZEeqSXqchhvZMGg" name="Container" tooltipText="" outgoingEdges="_GySFeG9wEeqqH6zZ_kJKbg _9WGPIImXEeqMZveiKxVqQA" incomingEdges="_08Y35mYZEeqSXqchhvZMGg" width="12" height="10">
       <target xmi:type="ecore:EClass" href="esm.ecore#//ui/Container"/>
@@ -10984,6 +11000,14 @@
         <target xmi:type="ecore:EOperation" href="esm.ecore#//ui/Component/getContainerLayout"/>
         <semanticElements xmi:type="ecore:EOperation" href="esm.ecore#//ui/Component/getContainerLayout"/>
         <ownedStyle xmi:type="diagram:BundledImage" uid="_UPvvcI0REeqSzIdhT8mmXw" labelAlignment="LEFT">
+          <description xmi:type="style:BundledImageDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']/@style"/>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']"/>
+      </ownedElements>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_WJ6KsI-xEeqIAdUdeC3esg" name="getContainerAlign() : Align" tooltipText="getContainerAlign() : Align">
+        <target xmi:type="ecore:EOperation" href="esm.ecore#//ui/Component/getContainerAlign"/>
+        <semanticElements xmi:type="ecore:EOperation" href="esm.ecore#//ui/Component/getContainerAlign"/>
+        <ownedStyle xmi:type="diagram:BundledImage" uid="_WJ6KsY-xEeqIAdUdeC3esg" labelAlignment="LEFT">
           <description xmi:type="style:BundledImageDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']/@style"/>
         </ownedStyle>
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']"/>

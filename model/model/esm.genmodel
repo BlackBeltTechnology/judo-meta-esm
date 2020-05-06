@@ -613,6 +613,7 @@
       <genClasses ecoreClass="esm.ecore#//ui/Group">
         <genOperations ecoreOperation="esm.ecore#//ui/Group/getDisplayLabel" body="String label = this.getName();&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL) label = label + &quot; (H)&quot;;&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.VERTICAL) label = label + &quot; (V)&quot;;&#xA;return label;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Group/getContainerLayout" body="if (this.eContainer() instanceof hu.blackbelt.judo.meta.esm.ui.Container) return ((hu.blackbelt.judo.meta.esm.ui.Container)this.eContainer()).getEffectiveLayout();&#xA;return hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL;"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/Group/getContainerAlign" body="if (this.eContainer() instanceof hu.blackbelt.judo.meta.esm.ui.Container) return ((hu.blackbelt.judo.meta.esm.ui.Container)this.eContainer()).getEffectiveAlign();&#xA;return hu.blackbelt.judo.meta.esm.ui.Align.STRETCH;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/Container">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Container/layout"/>
@@ -645,9 +646,11 @@
         <genOperations ecoreOperation="esm.ecore#//ui/Component/getEffectiveGrow"
             body="if (this.getContainerLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL) {&#xA;&#x9;if (this.getStretch() == hu.blackbelt.judo.meta.esm.ui.Stretch.HORIZONTAL) return true;&#xA;&#x9;if (this.getStretch() == hu.blackbelt.judo.meta.esm.ui.Stretch.BOTH) return true;&#xA;}&#xA;&#xA;if (this.getContainerLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.VERTICAL) {&#xA;&#x9;if (this.getStretch() == hu.blackbelt.judo.meta.esm.ui.Stretch.VERTICAL) return true;&#xA;&#x9;if (this.getStretch() == hu.blackbelt.judo.meta.esm.ui.Stretch.BOTH) return true;&#xA;}&#xA;&#xA;return false;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Component/getEffectiveAlignSelf"
-            body="if (this.getContainerLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL) {&#xA;&#x9;if (this.getStretch() == hu.blackbelt.judo.meta.esm.ui.Stretch.VERTICAL) return hu.blackbelt.judo.meta.esm.ui.Align.STRETCH;&#xA;&#x9;if (this.getStretch() == hu.blackbelt.judo.meta.esm.ui.Stretch.BOTH) return hu.blackbelt.judo.meta.esm.ui.Align.STRETCH;&#xA;}&#xA;&#xA;if (this.getContainerLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.VERTICAL) {&#xA;&#x9;if (this.getStretch() == hu.blackbelt.judo.meta.esm.ui.Stretch.HORIZONTAL) return hu.blackbelt.judo.meta.esm.ui.Align.STRETCH;&#xA;&#x9;if (this.getStretch() == hu.blackbelt.judo.meta.esm.ui.Stretch.BOTH) return hu.blackbelt.judo.meta.esm.ui.Align.STRETCH;&#xA;}&#xA;&#xA;return ((hu.blackbelt.judo.meta.esm.ui.Container)this.eContainer()).getEffectiveAlign();"/>
+            body="if (this.getContainerLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL) {&#xA;&#x9;if (this.getStretch() == hu.blackbelt.judo.meta.esm.ui.Stretch.VERTICAL) return hu.blackbelt.judo.meta.esm.ui.Align.STRETCH;&#xA;&#x9;if (this.getStretch() == hu.blackbelt.judo.meta.esm.ui.Stretch.BOTH) return hu.blackbelt.judo.meta.esm.ui.Align.STRETCH;&#xA;}&#xA;&#xA;if (this.getContainerLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.VERTICAL) {&#xA;&#x9;if (this.getStretch() == hu.blackbelt.judo.meta.esm.ui.Stretch.HORIZONTAL) return hu.blackbelt.judo.meta.esm.ui.Align.STRETCH;&#xA;&#x9;if (this.getStretch() == hu.blackbelt.judo.meta.esm.ui.Stretch.BOTH) return hu.blackbelt.judo.meta.esm.ui.Align.STRETCH;&#xA;}&#xA;&#xA;return this.getContainerAlign();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Component/getContainerLayout"
             body="return ((hu.blackbelt.judo.meta.esm.ui.Container)this.eContainer()).getEffectiveLayout();"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/Component/getContainerAlign"
+            body="return ((hu.blackbelt.judo.meta.esm.ui.Container)this.eContainer()).getEffectiveAlign();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/Widget"/>
       <genClasses ecoreClass="esm.ecore#//ui/DataField">

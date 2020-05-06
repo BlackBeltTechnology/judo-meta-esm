@@ -553,6 +553,7 @@
     <eClassifiers xsi:type="ecore:EClass" name="Group" eSuperTypes="#//ui/Container #//ui/Component">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="getContainerLayout" lowerBound="1" eType="#//ui/Layout"/>
+      <eOperations name="getContainerAlign" lowerBound="1" eType="#//ui/Align"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Container" abstract="true" eSuperTypes="#//ui/FormElement">
       <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
@@ -582,6 +583,7 @@
       <eOperations name="getEffectiveGrow" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="getEffectiveAlignSelf" lowerBound="1" eType="#//ui/Align"/>
       <eOperations name="getContainerLayout" lowerBound="1" eType="#//ui/Layout"/>
+      <eOperations name="getContainerAlign" lowerBound="1" eType="#//ui/Align"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="isVisible" eType="#//structure/DataFeature"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="basis" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" defaultValueLiteral="15"/>
