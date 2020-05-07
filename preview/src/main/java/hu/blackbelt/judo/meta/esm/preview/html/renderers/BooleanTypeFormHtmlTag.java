@@ -11,21 +11,23 @@ public class BooleanTypeFormHtmlTag extends TagRenderer<BooleanType> {
 				(t) -> {
 					StringBuffer sb = new StringBuffer();
 					String id = HtmlRenderer.getId(t.getLast()) + "__input";
-					//if (t.getLast().getIconName() != null && !"".equals(t.getLast().getIconName())) {
-					//	sb.append("<i class=\"material-icons prefix\">" + t.getLast().getIconName() + "</i>");
-					//}
+
 					if (t.isEditMode()) {
-						sb.append("  <!-- Switch -->\n" + 
-						"  <div class=\"switch\">\n" + 
-						"    <label>\n" + 
-						"      Off\n" + 
-						"      <input class=\"BooleanType\" type=\"checkbox\" name=\"" + id + "\" id=\"" + id + "\"/>" +
-						"      <span class=\"lever\"></span>\n" + 
-						"      On\n" + 
-						"    </label>\n" + 
-						"  </div>");
+						sb.append("<label class=\"mdl-switch mdl-js-switch mdl-js-ripple-effect\" for=\"" + id + "\">\n" + 
+								"  <span class=\"mdl-switch__label\">"+ t.getLast().getLabel() + "</span>\n" + 
+								"  <input type=\"checkbox\" id=\""+ id + "\" class=\"mdl-switch__input\">\n" + 
+						"</label>");
+
 					} else {
-						sb.append("<span>Yes</span>");
+						sb.append("<div class=\"mdl-textfield mdl-textfield--floating-label has-placeholder\">\n");
+						if (t.getLast().getIconName() != null && !"".equals(t.getLast().getIconName())) {
+								sb.append("  <i class=\"material-icons mdl-textfield__icon--leading\">" + t.getLast().getIconName() + "</i>");
+						}
+						sb.append("  <p class=\"mdl-textfield__input\" type=\"text\" id=\"" + id +"\">");						
+						sb.append("Yes");
+						sb.append("</p>");
+						sb.append("  <label class=\"mdl-textfield__label\" for=\"" + id + "\">" + t.getLast().getLabel() + "</label>\n"); 
+						sb.append("</div>");
 					}										
 					return sb.toString();
 				}, (t) -> "");

@@ -12,13 +12,25 @@ public class NumericTypeFormHtmlTag extends TagRenderer<NumericType> {
 					StringBuffer sb = new StringBuffer();
 					String id = HtmlRenderer.getId(t.getLast()) + "__input";
 					if (t.isEditMode()) {
+						sb.append("<div class=\"mdl-textfield mdl-js-textfield mdl-textfield--floating-label\">\n");
 						if (t.getLast().getIconName() != null && !"".equals(t.getLast().getIconName())) {
-							sb.append("<i class=\"material-icons prefix\">" + t.getLast().getIconName() + "</i>");
+								sb.append("  <i class=\"material-icons mdl-textfield__icon--leading\">" + t.getLast().getIconName() + "</i>");
 						}
-						sb.append("<input class=\"NumericType\" type=\"number\" name=\"" + id + "\" id=\"" + id + "\" class=\"validate\"/>"); 
-						sb.append("<label for=\"" + id + "\" data-error=\"Invalid\">" + t.getLast().getLabel() + "</label>");
+						sb.append("  <input class=\"mdl-textfield__input\" type=\"text\" id=\"" + id + "\" pattern=\"[A-Z,a-z, ]*\">\n" + 
+								"  <label class=\"mdl-textfield__label\" for=\"" + id + "\">" + t.getLast().getLabel() + "</label>\n" + 
+								"  <span class=\"mdl-textfield__error\">Letters and spaces only</span>\n" + 
+								"</div>");
+
 					} else {
-						sb.append("<span>0.00</span>");
+						sb.append("<div class=\"mdl-textfield mdl-textfield--floating-label has-placeholder\">\n");
+						if (t.getLast().getIconName() != null && !"".equals(t.getLast().getIconName())) {
+								sb.append("  <i class=\"material-icons mdl-textfield__icon--leading\">" + t.getLast().getIconName() + "</i>");
+						}
+						sb.append("  <p class=\"mdl-textfield__input\" type=\"text\" id=\"" + id +"\">");						
+						sb.append("123456789.00");
+						sb.append("</p>");
+						sb.append("  <label class=\"mdl-textfield__label\" for=\"" + id + "\">" + t.getLast().getLabel() + "</label>\n"); 
+						sb.append("</div>");
 					}
 					return sb.toString();
 				}, (t) -> "");

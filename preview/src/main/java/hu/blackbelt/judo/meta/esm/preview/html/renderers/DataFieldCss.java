@@ -25,15 +25,14 @@ public class DataFieldCss extends TagRenderer<DataField> {
 						sb.append("flex-grow:    " + CssRenderer.getFlexGrow(t.getElement()) + ";");
 						sb.append("flex-shrink:    " + CssRenderer.getFlexGrow(t.getElement()) + ";");
 					} else {
-//						sb.append("flex-basis:0;");
-//						sb.append("flex-grow:1;");
-						sb.append("flex-shrink:1;");						
+						sb.append("flex-shrink:1;");
 						sb.append("min-width:" + CssRenderer.getFlexBasis(t.getElement()) + ";");						
 					}
 
 					sb.append("align-self:    " + CssRenderer.getEffectiveAlignSelf(t.getElement()) + ";");
 
 					sb.append("}\n");
+
 					return sb.toString();				
 				}, (t) -> "");
 		}

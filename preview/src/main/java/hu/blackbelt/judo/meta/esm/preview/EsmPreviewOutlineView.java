@@ -45,7 +45,6 @@ import org.eclipse.ui.part.ViewPart;
 
 import hu.blackbelt.judo.meta.esm.preview.BrowserAccess.BrowserContentInitializer;
 import hu.blackbelt.judo.meta.esm.preview.content.index_html;
-import hu.blackbelt.judo.meta.esm.preview.content.materialize_css;
 import hu.blackbelt.judo.meta.esm.preview.html.BodyTagRenderer;
 import hu.blackbelt.judo.meta.esm.preview.html.CssRenderer;
 import hu.blackbelt.judo.meta.esm.preview.html.HtmlRenderer;
@@ -320,11 +319,11 @@ public class EsmPreviewOutlineView extends ViewPart {
 			
             browser.execute(
             		//"$('body').css('width', '1400px');\n" +
-            		"M.AutoInit();\n" + 
-    				"MaterialDateTimePicker.create($('.TimestampType'))\n" + 
-    				"/* $('.StringType').characterCounter(); */\n" +
-    				"$('.DateType').datepicker();\n" +
-    				"$('.tabs').tabs();" +
+//            		"M.AutoInit();\n" + 
+//    				"MaterialDateTimePicker.create($('.TimestampType'))\n" + 
+//    				"/* $('.StringType').characterCounter(); */\n" +
+//    				"$('.DateType').datepicker();\n" +
+//    				"$('.tabs').tabs();" +
 					"var rulerHSvg = document.getElementById('svgH');\n" + 
     				"var rulerH = new Rulez({\n" + 
     				"    units: 'px',\n" + 

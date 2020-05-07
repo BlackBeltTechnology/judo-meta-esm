@@ -39,6 +39,7 @@ public class GroupCss extends TagRenderer<Group> {
 					if (t.getElement().getPadding() == Padding.YES) {
 						sb.append("padding: 5px;");								
 					}
+					sb.append("padding-left: 16px;");								
 					sb.append("display:flex;");
 					sb.append("flex-direction: row;");
 					sb.append("flex-grow: 0;");

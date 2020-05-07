@@ -7,6 +7,7 @@ import hu.blackbelt.judo.meta.esm.preview.html.renderers.DataFieldCss;
 import hu.blackbelt.judo.meta.esm.preview.html.renderers.GroupCss;
 import hu.blackbelt.judo.meta.esm.preview.html.renderers.OperationFormCss;
 import hu.blackbelt.judo.meta.esm.preview.html.renderers.TabBarCss;
+import hu.blackbelt.judo.meta.esm.preview.html.renderers.TransferObjectFormCss;
 import hu.blackbelt.judo.meta.esm.preview.html.renderers.TransferObjectViewCss;
 import hu.blackbelt.judo.meta.esm.ui.Align;
 import hu.blackbelt.judo.meta.esm.ui.Component;
@@ -18,6 +19,7 @@ import hu.blackbelt.judo.meta.esm.ui.Layout;
 import hu.blackbelt.judo.meta.esm.ui.OperationForm;
 import hu.blackbelt.judo.meta.esm.ui.Padding;
 import hu.blackbelt.judo.meta.esm.ui.TabBar;
+import hu.blackbelt.judo.meta.esm.ui.TransferObjectForm;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectView;
 
 public class CssRenderer extends HtmlRenderer {
@@ -32,6 +34,8 @@ public class CssRenderer extends HtmlRenderer {
 	{
 
 		renderers.put(TransferObjectView.class, new TransferObjectViewCss());
+		renderers.put(TransferObjectForm.class, new TransferObjectFormCss());
+
 		renderers.put(Group.class, new GroupCss());
 
 		renderers.put(DataField.class, new DataFieldCss());

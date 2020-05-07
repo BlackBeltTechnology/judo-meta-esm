@@ -17,36 +17,38 @@ public class index_html {
 	
 	public static String default_styles_and_script =
 	
-	"		 <style>\n" +
-				normalize_css.content +
-	"		 </style>\n" +
+	"        <script>\n" + 
+				jquery_js.content +
+	"		 </script>\n" + 
+			
 	"		 <style>\n" +
 				material_icons_css.content +
 	"		 </style>\n" +
 	"		 <style>\n" +
-				materialize_css.content +
+				mdl_css.content +
 	"		 </style>\n" +
+	"        <script>\n" + 
+				mdl_js.content +
+	"		 </script>\n" +
+
+
+	"		 <style>\n" +
+				mdl_select_css.content +
+	"		 </style>\n" +
+	"        <script>\n" + 
+				mdl_select_js.content +
+	"		 </script>\n" +
+
+	
 	"		 <style>\n" +
 				rulez_css.content +
 	"		 </style>\n" +
-	"		 <style>\n" +
-				main_css.content +
-	"		 </style>\n" +
-	"		 <script>\n" +
-				modernizr_js.content +
-	"		 </script>\n" +
-	"        <script>\n" + 
-				jquery_js.content +
-	"		 </script>\n" + 
-	"        <script>\n" + 
-				materialize_js.content +
-	"		 </script>\n" +
-	"        <script>\n" + 
-				materialize_datetimepicker_js.content +
-	"		 </script>\n" +
 	"        <script>\n" + 
 				rulez_js.content +
-	"		 </script>\n";
+	"		 </script>\n" +
+	"		 <style>\n" +
+				main_css.content +
+	"		 </style>\n";
 
 		
 	public static String header_end =	
