@@ -564,6 +564,7 @@
       <eOperations name="getEffectiveJustify" lowerBound="1" eType="#//ui/Justify"/>
       <eOperations name="getEffectiveAlign" lowerBound="1" eType="#//ui/Align"/>
       <eOperations name="getEffectiveWrap" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="getEffectiveFrame" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="layout" lowerBound="1"
           eType="#//ui/Layout" defaultValueLiteral="HORIZONTAL"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="components" upperBound="-1"
@@ -575,6 +576,9 @@
           eType="#//ui/Horizontal" defaultValueLiteral="LEFT"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="vertical" lowerBound="1"
           eType="#//ui/Vertical" defaultValueLiteral="TOP"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="frame" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Component" abstract="true" eSuperTypes="#//ui/FormElement">
       <eOperations name="moveUp"/>
@@ -588,7 +592,7 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="basis" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" defaultValueLiteral="15"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="stretch" lowerBound="1"
-          eType="#//ui/Stretch" defaultValueLiteral="NONE"/>
+          eType="#//ui/Stretch" defaultValueLiteral="BOTH"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="Layout">
       <eLiterals name="HORIZONTAL"/>
@@ -664,7 +668,7 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxVisibleElements" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
           defaultValueLiteral="5"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="TabBar" eSuperTypes="#//ui/Component">
+    <eClassifiers xsi:type="ecore:EClass" name="SwitchView" abstract="true" eSuperTypes="#//ui/Component">
       <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
         <eParameters name="element" eType="#//namespace/Element"/>
       </eOperations>
@@ -708,10 +712,7 @@
       <eLiterals name="COMBO"/>
       <eLiterals name="RADIO" value="1"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="FormElement" abstract="true" eSuperTypes="#//ui/VisualElement">
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="padding" lowerBound="1"
-          eType="#//ui/Padding" defaultValueLiteral="YES"/>
-    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="FormElement" abstract="true" eSuperTypes="#//ui/VisualElement"/>
     <eClassifiers xsi:type="ecore:EEnum" name="Horizontal">
       <eLiterals name="LEFT"/>
       <eLiterals name="RIGHT" value="1"/>
@@ -746,5 +747,7 @@
     <eClassifiers xsi:type="ecore:EClass" name="Divider" eSuperTypes="#//ui/Widget"/>
     <eClassifiers xsi:type="ecore:EClass" name="Placeholder" eSuperTypes="#//ui/Widget"/>
     <eClassifiers xsi:type="ecore:EClass" name="Icon" eSuperTypes="#//ui/Widget"/>
+    <eClassifiers xsi:type="ecore:EClass" name="TabBar" eSuperTypes="#//ui/SwitchView"/>
+    <eClassifiers xsi:type="ecore:EClass" name="Stepper" eSuperTypes="#//ui/SwitchView"/>
   </eSubpackages>
 </ecore:EPackage>

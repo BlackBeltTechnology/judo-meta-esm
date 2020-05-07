@@ -596,19 +596,43 @@ public class Services {
 		return dataColumn;
 	}
 
+	public static DataField setDefaultIcon(DataField self) {
+		System.out.println("setDefaultIcon 1");
+		if (self.getDataFeature().getMember().getDataType() instanceof StringType) {
+			self.setIconName("text_fields");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof NumericType) {
+			self.setIconName("dialpad");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof TimestampType) {
+			self.setIconName("schedule");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof DateType) {
+			self.setIconName("calendar_today");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof PasswordType) {
+			self.setIconName("vpn_key");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof BooleanType) {
+			self.setIconName("check_box");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof EnumerationType) {
+			self.setIconName("list");
+		}
+		System.out.println("setDefaultIcon 2");
+
+		return self;
+	}
+	
 	public static DataField addDataField(Container self, DataFeatureReference attrRef) {
 		TransferObjectType trObj = (TransferObjectType)self.getRoot().eContainer();	
 		DataField dataField = UiFactory.eINSTANCE.createDataField();
 
 		self.getComponents().add(dataField);
 		dataField.setLabel(attrRef.getMember().getName());
-		
+				
 		if (trObj.getAttributes().contains(attrRef.getMember())) {
 			dataField.setDataFeature(attrRef.getMember());
 		} else {
 			dataField.setDataFeature(attrRef.getMember().getInherited());
 		}
-		
+
+		setDefaultIcon(dataField);
+
 		return dataField;
 	}
 
