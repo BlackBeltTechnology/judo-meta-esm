@@ -1963,11 +1963,11 @@
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//script"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//structure"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//type"/>
-      <ownedLineMappings name="accesspoint" domainClass="namespace::NamedElement" semanticCandidatesExpression="aql:self.getAllInstancesOf(accesspoint::AccessPoint)->select(ap | not ap.oclAsType(accesspoint::AccessPoint).demo)" headerLabelExpression="aql:self.getFQName()">
+      <ownedLineMappings name="accesspoint" domainClass="namespace::NamedElement" semanticCandidatesExpression="aql:self.getAllInstancesOf(accesspoint::AccessPoint)->select(ap | not ap.oclAsType(accesspoint::AccessPoint).demo).eContainer()" headerLabelExpression="aql:self.getFQName()">
         <defaultForeground labelSize="10">
           <foreGroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
         </defaultForeground>
-        <ownedSubLines name="exposedGraph" domainClass="accesspoint::ExposedGraph" headerLabelExpression="aql:self.name">
+        <ownedSubLines name="exposedGraph" domainClass="structure::RelationFeatureReference" semanticCandidatesExpression="aql:self.oclAsType(structure::TransferObjectType).getAllRelationReferences().getMember()" headerLabelExpression="aql:self.name">
           <defaultForeground labelSize="10">
             <foreGroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
           </defaultForeground>
@@ -2031,13 +2031,13 @@
           </subModelOperations>
         </firstModelOperation>
       </ownedCreateLine>
-      <ownedColumnMappings name="targetName" headerLabelExpression="Target" initialWidth="200" canEdit="aql:false" featureName="name" labelExpression="aql:if self.oclIsTypeOf(accesspoint::ExposedGraph) then self.target.getFQName() else '' endif"/>
-      <ownedColumnMappings name="createable" headerLabelExpression="Create" initialWidth="60" featureName="createable" labelExpression="aql:if self.oclIsTypeOf(accesspoint::ExposedGraph) and self.target &lt;> null and self.target.isMapped() then self.createable else 'N/A' endif"/>
-      <ownedColumnMappings name="updateable" headerLabelExpression="Update" initialWidth="60" featureName="updateable" labelExpression="aql:if self.oclIsTypeOf(accesspoint::ExposedGraph) and self.target &lt;> null and self.target.isMapped() then self.updateable else 'N/A' endif"/>
-      <ownedColumnMappings name="deleteable" headerLabelExpression="Delete" initialWidth="60" featureName="deleteable" labelExpression="aql:if self.oclIsTypeOf(accesspoint::ExposedGraph) and self.target &lt;> null and self.target.isMapped() then self.deleteable else 'N/A' endif"/>
-      <ownedColumnMappings name="lower" headerLabelExpression="Lower" initialWidth="60" canEdit="aql:false" featureName="lower" labelExpression="aql:if self.oclIsTypeOf(accesspoint::ExposedGraph) and self.target &lt;> null and self.target.isMapped() then self.lower else 'N/A' endif"/>
-      <ownedColumnMappings name="upper" headerLabelExpression="Upper" initialWidth="60" canEdit="aql:false" featureName="upper" labelExpression="aql:if self.oclIsTypeOf(accesspoint::ExposedGraph) and self.target &lt;> null and self.target.isMapped() then (if self.upper = -1 then '*' else self.upper endif) else 'N/A' endif"/>
-      <ownedColumnMappings name="getter" headerLabelExpression="Getter" initialWidth="200" canEdit="aql:false" featureName="getterExpression" labelExpression="aql:if self.oclIsTypeOf(accesspoint::ExposedGraph) and self.target &lt;> null and self.target.isMapped() then self.getterExpression else 'N/A' endif"/>
+      <ownedColumnMappings name="targetName" headerLabelExpression="Target" initialWidth="200" canEdit="aql:false" featureName="name" labelExpression="aql:if self.oclIsKindOf(structure::RelationFeature) then self.target.getFQName() else '' endif"/>
+      <ownedColumnMappings name="createable" headerLabelExpression="Create" initialWidth="60" featureName="createable" labelExpression="aql:if self.oclIsKindOf(structure::RelationFeature) and self.target.isMapped() then self.createable else 'N/A' endif"/>
+      <ownedColumnMappings name="updateable" headerLabelExpression="Update" initialWidth="60" featureName="updateable" labelExpression="aql:if self.oclIsKindOf(structure::RelationFeature) and self.target.isMapped() then self.updateable else 'N/A' endif"/>
+      <ownedColumnMappings name="deleteable" headerLabelExpression="Delete" initialWidth="60" featureName="deleteable" labelExpression="aql:if self.oclIsKindOf(structure::RelationFeature) and self.target.isMapped() then self.deleteable else 'N/A' endif"/>
+      <ownedColumnMappings name="lower" headerLabelExpression="Lower" initialWidth="60" canEdit="aql:false" featureName="lower" labelExpression="aql:if self.oclIsKindOf(structure::RelationFeature) then self.getLowerLabel() else 'N/A' endif"/>
+      <ownedColumnMappings name="upper" headerLabelExpression="Upper" initialWidth="60" canEdit="aql:false" featureName="upper" labelExpression="aql:if self.oclIsKindOf(structure::RelationFeature) then self.getUpperLabel() else 'N/A' endif"/>
+      <ownedColumnMappings name="getter" headerLabelExpression="Getter" initialWidth="200" canEdit="aql:false" featureName="getterExpression" labelExpression="aql:if self.oclIsKindOf(structure::RelationFeature) and self.target.isMapped() then self.getterExpression else 'N/A' endif"/>
     </ownedRepresentations>
     <ownedRepresentations xsi:type="description_3:EditionTableDescription" name="DataTypeTable" titleExpression="Datatype Table" initialisation="true" preconditionExpression="aql:self.eInverse(table::DTable)->select(t | t.description.name = 'DataTypeTable')->size() = 0" domainClass="namespace::Model" initialHeaderColumnWidth="300">
       <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
