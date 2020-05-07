@@ -2553,12 +2553,12 @@
           <variables name="element" documentation="The currently edited element."/>
         </delete>
         <popupMenus name="SplitContainer" label="Split container..." precondition="aql:self.oclIsTypeOf(ui::Group)">
-          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="splitHorizontal" label="Horizontal">
+          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="splitHorizontal" label="Split horizontally">
             <view name="views"/>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:Let" variableName="components" valueExpression="aql:self.oclAsType(ui::Container).components->select(e | true)">
                 <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Group)">
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="layout" valueExpression="aql:ui::Layout::HORIZONTAL"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="layout" valueExpression="aql:ui::Layout::VERTICAL"/>
                   <subModelOperations xsi:type="tool_1:Unset" featureName="components" elementExpression="aql:self.components"/>
                   <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::Group" referenceName="components" variableName="leftGroup">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="Left"/>
@@ -2573,12 +2573,12 @@
               </firstModelOperations>
             </initialOperation>
           </menuItemDescriptions>
-          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="splitVertical" label="Vertical">
+          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="splitVertical" label="Split vertically">
             <view name="views"/>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:Let" variableName="components" valueExpression="aql:self.oclAsType(ui::Container).components->select(e | true)">
                 <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Group)">
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="layout" valueExpression="aql:ui::Layout::VERTICAL"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="layout" valueExpression="aql:ui::Layout::HORIZONTAL"/>
                   <subModelOperations xsi:type="tool_1:Unset" featureName="components" elementExpression="aql:self.components"/>
                   <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::Group" referenceName="components" variableName="topGroup">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="Top"/>
