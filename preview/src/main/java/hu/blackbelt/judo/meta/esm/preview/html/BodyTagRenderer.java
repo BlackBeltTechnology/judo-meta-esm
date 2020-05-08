@@ -16,6 +16,7 @@ import hu.blackbelt.judo.meta.esm.preview.html.renderers.PasswordTypeFormHtmlTag
 import hu.blackbelt.judo.meta.esm.preview.html.renderers.ReferenceFieldHtmlTag;
 import hu.blackbelt.judo.meta.esm.preview.html.renderers.StringTypeFormHtmlTag;
 import hu.blackbelt.judo.meta.esm.preview.html.renderers.TabBarHtmlTag;
+import hu.blackbelt.judo.meta.esm.preview.html.renderers.TextFieldHtmlTag;
 import hu.blackbelt.judo.meta.esm.preview.html.renderers.TimestampTypeFormHtmlTag;
 import hu.blackbelt.judo.meta.esm.preview.html.renderers.TransferObjectFormHtmlTag;
 import hu.blackbelt.judo.meta.esm.preview.html.renderers.TransferObjectTableHtmlTag;
@@ -36,6 +37,7 @@ import hu.blackbelt.judo.meta.esm.ui.Group;
 import hu.blackbelt.judo.meta.esm.ui.OperationForm;
 import hu.blackbelt.judo.meta.esm.ui.ReferenceField;
 import hu.blackbelt.judo.meta.esm.ui.TabBar;
+import hu.blackbelt.judo.meta.esm.ui.TextField;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectForm;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectTable;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectView;
@@ -65,6 +67,8 @@ public class BodyTagRenderer extends HtmlRenderer {
 		renderers.put(StringType.class, new StringTypeFormHtmlTag());
 		renderers.put(BooleanType.class, new BooleanTypeFormHtmlTag());		
 		renderers.put(EnumerationType.class, new EnumerationTypeHtmlFormTag());
+
+		renderers.put(TextField.class, new TextFieldHtmlTag());
 
 		
 		renderers.put(EObject.class, new TagRenderer<EObject>(
