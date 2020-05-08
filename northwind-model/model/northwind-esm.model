@@ -310,7 +310,7 @@
       <mapping xmi:id="_JYn4neq1EemUZMITjXqp8w" target="_JYnRrOq1EemUZMITjXqp8w" filter=""/>
       <operations name="ship" customImplementation="false" body="" stateful="true" modifier="ABSTRACT" binding="" bound="false" initializer="false"/>
       <operations name="shipAll" customImplementation="false" body="/* TODO */" stateful="true" modifier="STATIC" binding="" bound="false" initializer="false"/>
-      <operations name="changeShipment" customImplementation="false" stateful="true" binding="" bound="false" initializer="false">
+      <operations name="changeShipment" customImplementation="false" body="return northwind::services::OrderInfo!sort()!head()" stateful="true" binding="" bound="false" initializer="false">
         <input lower="1" upper="1" name="input" target="_s8Eh_f8MEem4dONaAfrVDg"/>
         <output lower="1" upper="1" name="output" target="_s8FI9f8MEem4dONaAfrVDg"/>
       </operations>
