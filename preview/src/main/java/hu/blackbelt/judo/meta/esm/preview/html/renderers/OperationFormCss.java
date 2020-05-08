@@ -16,9 +16,9 @@ public class OperationFormCss extends TagRenderer<OperationForm> {
 					StringBuffer sb = new StringBuffer();
 
 					sb.append("#" + HtmlRenderer.getId(t.getElement()) + " {");
-					if (t.getElement().getPadding() == Padding.YES) {
-						sb.append("padding: 5px;");								
-					}
+//					if (t.getElement().getPadding() == Padding.YES) {
+//						sb.append("padding: 5px;");								
+//					}
 					
 
 					if (t.getLast() != null && ((Container) t.getLast()).getEffectiveLayout() == Layout.HORIZONTAL) {

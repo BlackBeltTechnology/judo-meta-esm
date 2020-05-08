@@ -15,9 +15,9 @@ public class TransferObjectViewCss extends TagRenderer<TransferObjectView> {
 					StringBuffer sb = new StringBuffer();
 					sb.append("#" + HtmlRenderer.getId(t.getElement()) + " {");
 
-					if (t.getElement().getPadding() == Padding.YES) {
-						sb.append("padding: 5px;");								
-					}
+//					if (t.getElement().getPadding() == Padding.YES) {
+//						sb.append("padding: 5px;");								
+//					}
 					
 					sb.append("display:flex;");					
 					sb.append("flex-direction:" + CssRenderer.getEffectiveLayout(t.getElement()) + ";");

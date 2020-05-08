@@ -19,9 +19,9 @@ public class TextFieldCss extends TagRenderer<TextField> {
 					String id = HtmlRenderer.getId(t.getLast());
 
 					sb.append("#" + HtmlRenderer.getId(t.getElement()) + " {");
-					if (t.getElement().getPadding() == Padding.YES) {
-						sb.append("margin: 5px;");								
-					}
+//					if (t.getElement().getPadding() == Padding.YES) {
+//						sb.append("margin: 5px;");								
+//					}
 					sb.append("}");
 					
 					return sb.toString();

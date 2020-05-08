@@ -40,9 +40,9 @@ public class GroupCss extends TagRenderer<Group> {
 					sb.append("}\n");
 
 					sb.append("#" + HtmlRenderer.getId(t.getElement()) + "__header {");
-					if (t.getElement().getPadding() == Padding.YES) {
-						sb.append("padding: 5px;");								
-					}
+//					if (t.getElement().getPadding() == Padding.YES) {
+//						sb.append("padding: 5px;");								
+//					}
 					sb.append("padding-left: 16px;");								
 					sb.append("display:flex;");
 					sb.append("flex-direction: row;");
@@ -53,9 +53,9 @@ public class GroupCss extends TagRenderer<Group> {
 
 					
 					sb.append("#" + HtmlRenderer.getId(t.getElement()) + "__container {");
-					if (t.getElement().getPadding() == Padding.YES) {
-						sb.append("padding: 5px;");								
-					}
+//					if (t.getElement().getPadding() == Padding.YES) {
+//						sb.append("padding: 5px;");								
+//					}
 					sb.append("flex-grow: 1;");
 					sb.append("display:flex;");					
 					sb.append("flex-direction:" + CssRenderer.getEffectiveLayout(t.getElement()) + ";");
