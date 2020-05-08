@@ -33,6 +33,10 @@ public class GroupCss extends TagRenderer<Group> {
 					}
 
 					sb.append("align-self:    " + CssRenderer.getEffectiveAlignSelf(t.getElement()) + ";");
+					if (!("".equals(t.getElement().getLabel()) || (t.getElement().eContainer() instanceof TabBar))) {
+						sb.append("margin-right:5px;");						
+						sb.append("margin-bottom:5px;");						
+					}
 					sb.append("}\n");
 
 					sb.append("#" + HtmlRenderer.getId(t.getElement()) + "__header {");
