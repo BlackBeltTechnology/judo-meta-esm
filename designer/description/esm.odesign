@@ -3879,8 +3879,8 @@
           </initialOperation>
         </actions>
       </pages>
-      <groups name="EntityAttribute::BasicGroup" labelExpression="aql:'Properties of ' + self.getMember().getFQName()" domainClass="structure::DataFeatureReference" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:TextDescription" name="EntityAttribute::BasicGroup::Name" labelExpression="Name:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().name">
+      <groups name="EntityAttribute::BasicGroup" labelExpression="aql:'Basic properties of ' + self.getMember().getFQName()" domainClass="structure::DataFeatureReference" semanticCandidateExpression="var:self">
+        <controls xsi:type="properties:TextDescription" name="EntityAttribute::BasicGroup::Name" labelExpression="Name:" helpExpression="The name is used for identification of the attribute within its container." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().name">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:newValue"/>
@@ -3892,7 +3892,7 @@
             <fontFormat>bold</fontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:SelectDescription" name="EntityAttribute::BasicGroup::DataType" labelExpression="Datatype:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().dataType" candidatesExpression="aql:self.getAllInstancesOf(type::Primitive)->sortedBy(t | t.oclAsType(namespace::NamedElement).getFQName())" candidateDisplayExpression="aql:candidate.oclAsType(namespace::NamedElement).getFQName()">
+        <controls xsi:type="properties:SelectDescription" name="EntityAttribute::BasicGroup::DataType" labelExpression="Datatype:" helpExpression="The qualified name of the type of the attribute." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().dataType" candidatesExpression="aql:self.getAllInstancesOf(type::Primitive)->sortedBy(t | t.oclAsType(namespace::NamedElement).getFQName())" candidateDisplayExpression="aql:candidate.oclAsType(namespace::NamedElement).getFQName()">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="dataType" valueExpression="var:newValue"/>
@@ -3902,15 +3902,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="EntityAttribute::BasicGroup::ReadOnly" labelExpression="Read-only:" isEnabledExpression="aql:false" valueExpression="aql:self.getMember().isReadOnly()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember()"/>
-          </initialOperation>
-          <style>
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
-        <controls xsi:type="properties:RadioDescription" name="EntityAttribute::BasicGroup::Required" labelExpression="Required:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().required" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="EntityAttribute::BasicGroup::Required" labelExpression="Required:" helpExpression="If an attribute is required its value is not allowed to be UNDEFINED. A newly created entity instance must have this attribute set." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().required" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="required" valueExpression="var:newValue"/>
@@ -3920,7 +3912,17 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="EntityAttribute::BasicGroup::MemberType" labelExpression="Attribute type:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().memberType" candidatesExpression="aql:Sequence{structure::MemberType::STORED, structure::MemberType::DERIVED}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
+        <controls xsi:type="properties:RadioDescription" name="EntityAttribute::BasicGroup::Identifier" labelExpression="Identifier:" helpExpression="If an attribute is an identifier, it is ensured that all values in that attribute of entity instances are different (unique)." isEnabledExpression="aql:self.isEnabled() and self.getMember().memberType = structure::MemberType::STORED" valueExpression="aql:if self.getMember().memberType = structure::MemberType::STORED then self.getMember().identifier else false endif" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember()">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="identifier" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="EntityAttribute::BasicGroup::MemberType" labelExpression="Attribute type:" helpExpression="An attribute can be a simple stored attribute or it can be a derived attribute. The value of the derived attributes are not allowed to set. Derived attributes can be used as if they are ordinary attributes, but they have a special expressions called getter expression." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().memberType" candidatesExpression="aql:Sequence{structure::MemberType::STORED, structure::MemberType::DERIVED}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()" numberOfColumns="0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="memberType" valueExpression="aql:newValue"/>
@@ -3934,8 +3936,8 @@
           </style>
         </controls>
       </groups>
-      <groups name="EntityAttribute::DerivedGroup" labelExpression="aql:self.getMember().memberType.toString()" domainClass="structure::DataFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().memberType = structure::MemberType::DERIVED">
-        <controls xsi:type="properties:CustomDescription" name="EntityAttribute::DerivedGroup::GetterExpression" labelExpression="Getter expression:" isEnabledExpression="aql:self.isEnabled()">
+      <groups name="EntityAttribute::DerivedGroup" labelExpression="aql:self.getMember().memberType.toString().toLower().toUpperFirst() + ' properties'" domainClass="structure::DataFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().memberType = structure::MemberType::DERIVED">
+        <controls xsi:type="properties:CustomDescription" name="EntityAttribute::DerivedGroup::GetterExpression" labelExpression="Getter expression:" helpExpression="This field is available only if the attribute is derived. The getter expression is used to return the attribute's value." isEnabledExpression="aql:self.isEnabled()">
           <customExpressions name="value" customExpression="aql:self.getMember().getterExpression"/>
           <customOperations name="setValue">
             <initialOperation>
@@ -3949,18 +3951,8 @@
           </style>
         </controls>
       </groups>
-      <groups name="EntityAttribute::StoredGroup" labelExpression="aql:self.getMember().memberType.toString()" domainClass="structure::DataFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().memberType = structure::MemberType::STORED">
-        <controls xsi:type="properties:RadioDescription" name="EntityAttribute::StoredGroup::Identifier" labelExpression="Identifier:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().identifier" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember()">
-              <subModelOperations xsi:type="tool_1:SetValue" featureName="identifier" valueExpression="var:newValue"/>
-            </firstModelOperations>
-          </initialOperation>
-          <style>
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
-        <controls xsi:type="properties:CustomDescription" name="EntityAttribute::StoredGroup::DefaultExpression" labelExpression="Default expression:" isEnabledExpression="aql:self.isEnabled()">
+      <groups name="EntityAttribute::StoredGroup" labelExpression="aql:self.getMember().memberType.toString().toLower().toUpperFirst() + ' properties'" domainClass="structure::DataFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().memberType = structure::MemberType::STORED">
+        <controls xsi:type="properties:CustomDescription" name="EntityAttribute::StoredGroup::DefaultExpression" labelExpression="Default expression:" helpExpression="The default expression is used to set the value of the attribute when it is created." isEnabledExpression="aql:self.isEnabled()">
           <customExpressions name="value" customExpression="aql:self.getMember().defaultExpression"/>
           <customOperations name="setValue">
             <initialOperation>
@@ -4249,17 +4241,13 @@
       <groups name="TransferObjectAttribute::BasicGroup" labelExpression="aql:'Properties of ' + self.getFQName()" domainClass="structure::DataFeatureReference" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:TextDescription" name="TransferObjectAttribute::BasicGroup::Name" extends="//@extensions.4/@categories.1/@groups.0/@controls.0"/>
         <controls xsi:type="properties:SelectDescription" name="TransferObjectAttribute::BasicGroup::DataType" extends="//@extensions.4/@categories.1/@groups.0/@controls.1"/>
-        <controls xsi:type="properties:RadioDescription" name="TransferObjectAttribute::BasicGroup::ReadOnly" extends="//@extensions.4/@categories.1/@groups.0/@controls.2"/>
-        <controls xsi:type="properties:RadioDescription" name="TransferObjectAttribute::BasicGroup::Required" extends="//@extensions.4/@categories.1/@groups.0/@controls.3"/>
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectAttribute::BasicGroup::Required" extends="//@extensions.4/@categories.1/@groups.0/@controls.2"/>
         <controls xsi:type="properties:RadioDescription" name="TransferObjectAttribute::BasicGroup::MemberType" candidatesExpression="aql:if self.getMember().eContainer().isMapped() then Sequence{structure::MemberType::STORED, structure::MemberType::DERIVED, structure::MemberType::BOUND} else Sequence{structure::MemberType::STORED} endif" numberOfColumns="0" extends="//@extensions.4/@categories.1/@groups.0/@controls.4"/>
       </groups>
       <groups name="TransferObjectAttribute::DerivedGroup" extends="//@extensions.4/@categories.1/@groups.1"/>
-      <groups name="TransferObjectAttribute::StoredGroup" labelExpression="aql:self.getMember().memberType.toString()" domainClass="structure::DataFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().memberType = structure::MemberType::STORED">
-        <controls xsi:type="properties:CustomDescription" name="TransferObjectAttribute::StoredGroup::DefaultExpression" extends="//@extensions.4/@categories.1/@groups.2/@controls.1"/>
-        <style expandedByDefault="true"/>
-      </groups>
-      <groups name="TransferObjectAttribute::BoundGroup" labelExpression="aql:self.getMember().memberType.toString()" domainClass="structure::DataFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().memberType = structure::MemberType::BOUND and self.getMember().isReadOnly()">
-        <controls xsi:type="properties:SelectDescription" name="TransferObjectAttribute::BoundGroup::Binding" labelExpression="Member:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().binding" candidatesExpression="aql:self.getMember().eContainer().oclAsType(structure::TransferObjectType).mapping.target.getAllAttributes()->select(e | e.oclAsType(structure::DataMember).dataType = self.getMember().dataType)->sortedBy(e | e.name)->excluding(self.getMember().binding)->prepend(self.getMember().binding)" candidateDisplayExpression="aql:candidate.getFQName()">
+      <groups name="TransferObjectAttribute::StoredGroup" extends="//@extensions.4/@categories.1/@groups.2"/>
+      <groups name="TransferObjectAttribute::BoundGroup" labelExpression="aql:self.getMember().memberType.toString().toLower().toUpperFirst() + ' properties'" domainClass="structure::DataFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().memberType = structure::MemberType::BOUND and self.getMember().isReadOnly()">
+        <controls xsi:type="properties:SelectDescription" name="TransferObjectAttribute::BoundGroup::Binding" labelExpression="Member:" helpExpression="The attribute member of the entity to which the transfer attribute is bound." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().binding" candidatesExpression="aql:self.getMember().eContainer().oclAsType(structure::TransferObjectType).mapping.target.getAllAttributes()->select(e | e.oclAsType(structure::DataMember).dataType = self.getMember().dataType)->sortedBy(e | e.name)->excluding(self.getMember().binding)->prepend(self.getMember().binding)" candidateDisplayExpression="aql:candidate.getFQName()">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="var:newValue"/>
@@ -4272,7 +4260,7 @@
         <style expandedByDefault="true"/>
       </groups>
       <groups name="TransferObjectAttribute::BoundWithDefaultGroup" domainClass="structure::DataFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().memberType = structure::MemberType::BOUND and not self.getMember().isReadOnly()" extends="//@extensions.5/@categories.1/@groups.3">
-        <controls xsi:type="properties:CustomDescription" name="TransferObjectAttribute::BoundWithDefaultGroup::DefaultExpression" labelExpression="Default expression:" isEnabledExpression="aql:self.isEnabled()" extends="//@extensions.4/@categories.2/@groups.4/@controls.0"/>
+        <controls xsi:type="properties:CustomDescription" name="TransferObjectAttribute::BoundWithDefaultGroup::DefaultExpression" extends="//@extensions.4/@categories.1/@groups.2/@controls.0"/>
         <style expandedByDefault="true"/>
       </groups>
     </categories>
