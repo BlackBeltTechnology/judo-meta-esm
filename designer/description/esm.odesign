@@ -21,7 +21,7 @@
       <filters xsi:type="filter:CompositeFilterDescription" name="HideInheritedAssociations" label="Hide inherited association edges">
         <filters xsi:type="filter:MappingFilter" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='InheritedRelation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='InheritedTransferRelation']"/>
       </filters>
-      <filters xsi:type="filter:CompositeFilterDescription" name="HideOperationLine" label="Hide function edges">
+      <filters xsi:type="filter:CompositeFilterDescription" name="HideOperationLine" label="Hide function output edges">
         <filters xsi:type="filter:MappingFilter" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@edgeMappings[name='OperationRelation']"/>
       </filters>
       <filters xsi:type="filter:CompositeFilterDescription" name="HideInheritedOperationLines" label="Hide inherited function edges">
@@ -29,6 +29,18 @@
       </filters>
       <filters xsi:type="filter:CompositeFilterDescription" name="HideMappingLines" label="Hide mapping edges">
         <filters xsi:type="filter:MappingFilter" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferObjectMapping']"/>
+      </filters>
+      <filters xsi:type="filter:CompositeFilterDescription" name="HideTransferObjects" label="Hide transfer objects">
+        <filters xsi:type="filter:MappingFilter" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']"/>
+      </filters>
+      <filters xsi:type="filter:CompositeFilterDescription" name="HideEntities" label="Hide entities">
+        <filters xsi:type="filter:MappingFilter" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']"/>
+      </filters>
+      <filters xsi:type="filter:CompositeFilterDescription" name="HideInheritenaces" label="Hide inheritance relations">
+        <filters xsi:type="filter:MappingFilter" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='Inheritance']"/>
+      </filters>
+      <filters xsi:type="filter:CompositeFilterDescription" name="HideMixins" label="Hide mixin relations">
+        <filters xsi:type="filter:MappingFilter" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='Mixin']"/>
       </filters>
       <concerns>
         <ownedConcernDescriptions name="defaultFilterConcern" filters="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@filters[name='HideRelationCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@filters[name='HideInheritedAssociations'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@filters[name='HideInheritedOperationLines']"/>
