@@ -284,11 +284,11 @@ public class Services {
 	*/
     
     public static TransferObjectType getDemoAcccessPoint(Namespace self) {
-		return self.getElements().stream().filter(e -> e instanceof TransferObjectType && ((TransferObjectType)e).isAccessPoint() && ((TransferObjectType)e).getAccesspoint().isDemo()).map(e -> (TransferObjectType)e).findAny().get();
+		return self.getElements().stream().filter(e -> e instanceof TransferObjectType && ((TransferObjectType)e).isAccesspoint() && ((TransferObjectType)e).getAccesspoint().isDemo()).map(e -> (TransferObjectType)e).findAny().get();
     }
 
     public static boolean hasDemoAcccessPoint(Namespace self) {
-		return self.getElements().stream().filter(e -> e instanceof TransferObjectType && ((TransferObjectType)e).isAccessPoint() && ((TransferObjectType)e).getAccesspoint().isDemo()).map(e -> (TransferObjectType)e).findAny().isPresent();
+		return self.getElements().stream().filter(e -> e instanceof TransferObjectType && ((TransferObjectType)e).isAccesspoint() && ((TransferObjectType)e).getAccesspoint().isDemo()).map(e -> (TransferObjectType)e).findAny().isPresent();
     }
     
     public static TransferObjectType createDemoAcccessPoint(Namespace self) {
@@ -351,7 +351,7 @@ public class Services {
     	
     	return true;
     }
-
+    
     public static boolean setNamespace(NamespaceElement self, Namespace target) {
     	Namespace source = (Namespace)self.eContainer();
     	source.getElements().remove(self);
@@ -600,19 +600,43 @@ public class Services {
 		return dataColumn;
 	}
 
+	public static DataField setDefaultIcon(DataField self) {
+		System.out.println("setDefaultIcon 1");
+		if (self.getDataFeature().getMember().getDataType() instanceof StringType) {
+			self.setIconName("text_fields");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof NumericType) {
+			self.setIconName("dialpad");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof TimestampType) {
+			self.setIconName("schedule");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof DateType) {
+			self.setIconName("calendar_today");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof PasswordType) {
+			self.setIconName("vpn_key");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof BooleanType) {
+			self.setIconName("check_box");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof EnumerationType) {
+			self.setIconName("list");
+		}
+		System.out.println("setDefaultIcon 2");
+
+		return self;
+	}
+	
 	public static DataField addDataField(Container self, DataFeatureReference attrRef) {
 		TransferObjectType trObj = (TransferObjectType)self.getRoot().eContainer();	
 		DataField dataField = UiFactory.eINSTANCE.createDataField();
 
 		self.getComponents().add(dataField);
 		dataField.setLabel(attrRef.getMember().getName());
-		
+				
 		if (trObj.getAttributes().contains(attrRef.getMember())) {
 			dataField.setDataFeature(attrRef.getMember());
 		} else {
 			dataField.setDataFeature(attrRef.getMember().getInherited());
 		}
-		
+
+		setDefaultIcon(dataField);
+
 		return dataField;
 	}
 
@@ -672,7 +696,7 @@ public class Services {
 		op.setBody("");
 		
 		if (!(self instanceof EntityType)) {
-			op.setModifier(OperationModifier.STATIC);
+			op.setBound(true);
 		}
 		
 		op.setInherited(OperationFactory.eINSTANCE.createInheritedOperationReference());
