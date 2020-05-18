@@ -106,7 +106,7 @@ public class CssTraverseProcessor extends HtmlTraverseProcessor {
 	}
 
 	private String getFlexGrow(Component c) {
-		if (c.isGrow()) {
+		if (c.getEffectiveGrow()) {
 			return "1";
 		}
 		return "0";
@@ -137,9 +137,11 @@ public class CssTraverseProcessor extends HtmlTraverseProcessor {
 					StringBuffer sb = new StringBuffer();
 					sb.append("#" + getId(t.getElement()) + " {");
 
+					/*
 					if (t.getElement().getPadding() == Padding.YES) {
 						sb.append("padding: 5px;");								
 					}
+					*/
 					
 					sb.append("display:flex;");					
 					sb.append("flex-direction:" + getEffectiveLayout(t.getElement()) + ";");
@@ -158,9 +160,11 @@ public class CssTraverseProcessor extends HtmlTraverseProcessor {
 					StringBuffer sb = new StringBuffer();
 
 					sb.append("#" + getId(t.getElement()) + "{");
+					/*
 					if (t.getElement().getPadding() == Padding.YES) {
 						sb.append("padding: 5px;");								
 					}
+					*/
 					sb.append("display:flex;");
 					sb.append("flex-direction: column;");
 					sb.append("flex-basis:    " + getFlexBasis(t.getElement()) + ";");
@@ -195,9 +199,11 @@ public class CssTraverseProcessor extends HtmlTraverseProcessor {
 					StringBuffer sb = new StringBuffer();
 
 					sb.append("#" + getId(t.getElement()) + " {");
+					/*
 					if (t.getElement().getEffectivePaddingSelf() == Padding.YES) {
 						sb.append("padding: 5px;");								
 					}
+					*/
 					
 					if (t.getLast() != null && ((Container) t.getLast()).getEffectiveLayout() == Layout.HORIZONTAL) {
 						sb.append("flex-basis:    " + getFlexBasis(t.getElement()) + ";");
