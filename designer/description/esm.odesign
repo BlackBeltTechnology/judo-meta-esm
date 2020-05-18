@@ -708,7 +708,7 @@
         </customization>
       </defaultLayer>
       <additionalLayers name="EntityLayer" activeByDefault="true" optional="false">
-        <edgeMappings name="Relation" preconditionExpression="aql:self.isEnabled() and self.getMember().isVisible()" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.2/@ownedTools[name='deleteRelation']" semanticElements="aql:if self.getMember().oclIsTypeOf(structure::TwoWayRelationMember) then Sequence{self, self.getMember().oclAsType(structure::TwoWayRelationMember).partner} else self endif" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" targetFinderExpression="aql:self.getMember().target" sourceFinderExpression="aql:self.getMember().eContainer()" domainClass="structure::RelationFeatureReference" useDomainElement="true" reconnections="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.3/@ownedTools[name='reconnectTargetOneWayRelation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.3/@ownedTools[name='reconnectSourceOneWayRelation']">
+        <edgeMappings name="Relation" preconditionExpression="aql:self.isEnabled() and self.getMember().isVisible()" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.2/@ownedTools[name='deleteRelation']" semanticElements="aql:if self.getMember().oclIsTypeOf(structure::TwoWayRelationMember) then Sequence{self, self.getMember().oclAsType(structure::TwoWayRelationMember).partner} else self endif" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" targetFinderExpression="aql:self.getMember().target" sourceFinderExpression="aql:self.getMember().eContainer()" domainClass="structure::RelationFeatureReference" useDomainElement="true" reconnections="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.3/@ownedTools[name='reconnectTargetOneWayRelation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.3/@ownedTools[name='reconnectSourceOneWayRelation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.3/@ownedTools[name='reconnectTargetTwoWayRelation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.3/@ownedTools[name='reconnectSourceTwoWayRelation']">
           <style sizeComputationExpression="2" routingStyle="manhattan">
             <strokeColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
             <beginLabelStyleDescription showIcon="false" labelExpression="aql:if self.getMember().oclIsTypeOf(structure::TwoWayRelationMember) then self.getMember().oclAsType(structure::TwoWayRelationMember).partner.getLineDisplayLabel() else null endif">
@@ -1105,7 +1105,7 @@
           </ownedTools>
         </toolSections>
         <toolSections name="reconnectRelations">
-          <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectTargetOneWayRelation">
+          <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectTargetOneWayRelation" precondition="aql:self.oclIsTypeOf(structure::OneWayRelationMember)">
             <source name="sourceEntityType"/>
             <target name="targetEntityType"/>
             <sourceView name="sourceView"/>
@@ -1119,7 +1119,7 @@
             </initialOperation>
             <edgeView name="edgeView"/>
           </ownedTools>
-          <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectSourceOneWayRelation" reconnectionKind="RECONNECT_SOURCE">
+          <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectSourceOneWayRelation" precondition="aql:self.oclIsTypeOf(structure::OneWayRelationMember)" reconnectionKind="RECONNECT_SOURCE">
             <source name="sourceEntityType"/>
             <target name="targetEntityType"/>
             <sourceView name="sourceView"/>
@@ -1133,7 +1133,7 @@
             </initialOperation>
             <edgeView name="edgeView"/>
           </ownedTools>
-          <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectTargetTwoWayRelation">
+          <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectTargetTwoWayRelation" precondition="aql:self.oclIsTypeOf(structure::TwoWayRelationMember)">
             <source name="sourceEntityType"/>
             <target name="targetEntityType"/>
             <sourceView name="sourceView"/>
@@ -1151,7 +1151,7 @@
             </initialOperation>
             <edgeView name="edgeView"/>
           </ownedTools>
-          <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectSourceTwoWayRelation" reconnectionKind="RECONNECT_SOURCE">
+          <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectSourceTwoWayRelation" precondition="aql:self.oclIsTypeOf(structure::TwoWayRelationMember)" reconnectionKind="RECONNECT_SOURCE">
             <source name="sourceEntityType"/>
             <target name="targetEntityType"/>
             <sourceView name="sourceView"/>
