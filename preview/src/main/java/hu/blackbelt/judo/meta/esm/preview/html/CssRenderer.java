@@ -3,13 +3,13 @@ package hu.blackbelt.judo.meta.esm.preview.html;
 import java.util.HashMap;
 import java.util.Map;
 
-import hu.blackbelt.judo.meta.esm.preview.html.renderers.DataFieldCss;
-import hu.blackbelt.judo.meta.esm.preview.html.renderers.GroupCss;
-import hu.blackbelt.judo.meta.esm.preview.html.renderers.OperationFormCss;
-import hu.blackbelt.judo.meta.esm.preview.html.renderers.TabBarCss;
-import hu.blackbelt.judo.meta.esm.preview.html.renderers.TextFieldCss;
 import hu.blackbelt.judo.meta.esm.preview.html.renderers.TransferObjectFormCss;
 import hu.blackbelt.judo.meta.esm.preview.html.renderers.TransferObjectViewCss;
+import hu.blackbelt.judo.meta.esm.preview.html.renderers.old.OperationFormCss;
+import hu.blackbelt.judo.meta.esm.preview.html.renderers.old.TabBarCss;
+import hu.blackbelt.judo.meta.esm.preview.html.renderers.DataFieldCss;
+import hu.blackbelt.judo.meta.esm.preview.html.renderers.GroupCss;
+import hu.blackbelt.judo.meta.esm.preview.html.renderers.TextFieldCss;
 import hu.blackbelt.judo.meta.esm.ui.Align;
 import hu.blackbelt.judo.meta.esm.ui.Component;
 import hu.blackbelt.judo.meta.esm.ui.Container;
@@ -18,7 +18,6 @@ import hu.blackbelt.judo.meta.esm.ui.Group;
 import hu.blackbelt.judo.meta.esm.ui.Justify;
 import hu.blackbelt.judo.meta.esm.ui.Layout;
 import hu.blackbelt.judo.meta.esm.ui.OperationForm;
-import hu.blackbelt.judo.meta.esm.ui.Padding;
 import hu.blackbelt.judo.meta.esm.ui.TabBar;
 import hu.blackbelt.judo.meta.esm.ui.TextField;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectForm;
@@ -26,13 +25,13 @@ import hu.blackbelt.judo.meta.esm.ui.TransferObjectView;
 
 public class CssRenderer extends HtmlRenderer {
 	@Override
-	Map<Class<?>, TagRenderer> getRenderers() {
+	Map<Class<?>, TagRenderer<?>> getRenderers() {
 		return renderers;
 	}
 	// https://demos.scotch.io/visual-guide-to-css3-flexbox-flexbox-playground/demos/
 	// https://css-tricks.com/snippets/css/a-guide-to-flexbox/
 
-	private static Map<Class<?>, TagRenderer> renderers = new HashMap<>();
+	private static Map<Class<?>, TagRenderer<?>> renderers = new HashMap<>();
 	{
 
 		renderers.put(TransferObjectView.class, new TransferObjectViewCss());
@@ -105,7 +104,7 @@ public class CssRenderer extends HtmlRenderer {
 	}
 
 	public static String getFlexBasis(Component c) {
-		return c.getEffectiveBasis() + "rem";
+		return Integer.toString(c.getEffectiveBasis()); // + "rem";
 	}
 
 	public static String getFlexGrow(Component c) {

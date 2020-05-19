@@ -21,11 +21,13 @@ import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.eclipse.emf.ecore.xmi.XMLResource;
+import org.eclipse.emf.transaction.TransactionalEditingDomain;
 import org.eclipse.sirius.business.api.modelingproject.ModelingProject;
 import org.eclipse.sirius.business.api.session.Session;
 import org.eclipse.sirius.business.api.session.SessionStatus;
 import org.eclipse.sirius.diagram.ui.edit.api.part.ISiriusEditPart;
 import org.eclipse.sirius.ext.base.Option;
+import org.eclipse.sirius.tree.ui.tools.api.editor.DTreeEditor;
 import org.eclipse.sirius.ui.tools.api.views.common.item.CommonSessionItem;
 import org.eclipse.sirius.viewpoint.IdentifiedElement;
 import org.eclipse.ui.IEditorInput;
@@ -46,7 +48,17 @@ public class EsmModelResolver {
 	public EsmModelResolver(Object element) throws CoreException, IOException {
 				
 		// Wrapping types
-		if (element instanceof CommonSessionItem) {
+		if (element instanceof DTreeEditor) {
+			DTreeEditor dTreeEditor = (DTreeEditor) element;
+			
+			for (Resource resource : ((TransactionalEditingDomain) dTreeEditor.getEditingDomain()).getResourceSet().getResources()) {
+				esmModel = getEsmModelRoot(resource);
+				if (esmModel != null)  {
+					eObject = esmModel;
+					break;
+				}								
+			}
+		} else if (element instanceof CommonSessionItem) {
 			CommonSessionItem commonSessionItem = (CommonSessionItem) element;
 			Option<Session> session = commonSessionItem.getSession();
 			if (session != null  && session.get() != null) {

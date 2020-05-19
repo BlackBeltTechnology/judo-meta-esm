@@ -1,0 +1,346 @@
+:root {
+    --ruler-width:50px;
+    --ruler-height:50px;
+    --canvas-width: 640px;
+}
+
+
+html {
+	margin: 0px;
+	padding: 0px;
+}
+
+body {
+  margin: var(--body-margin);
+  width: 100%;
+  height: 100%;
+}
+
+.judo-card {
+  box-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 0, 0, 0.14), 0px 1px 10px 0px rgba(0, 0, 0, 0.12);
+  margin: var(--card-margin);
+  padding: var(--card-padding);
+  position: relative;
+  /*
+  flex-grow: 1;
+  justify-content: space-around;
+  align-self: stretch; */
+}
+
+.judo-card--with-title {
+  padding-top: var(--line-height);
+
+  > div h2 {
+    margin-block-start: calc(var(--card-padding) * 1);
+
+    /* var(--card-padding); /* calc((var(--line-height) - 28px - var(--vertical-field-space)) * 0.6666); */
+    margin-block-end: calc((var(--line-height) - 28px - var(--card-padding)) * 0.3333);
+    color: $mdc-theme-secondary;
+  }
+}
+
+.judo-card--with-icon {
+  margin-top: 0px;
+}
+
+.judo-card-title {
+  position: absolute;
+  top: 0px;
+  left: var(--card-padding);
+  height: calc(var(--line-height) - var(--vertical-field-space));
+  width: calc(100% - var(--card-padding) * 2 - var(--card-margin) - 56px);
+}
+
+.judo-card-icon {
+  position: absolute;
+  right: var(--card-padding);
+  top: var(--card-padding);
+  z-index: 1;
+}
+
+.judo-form-field {
+  height: calc(var(--line-height) - var(--vertical-field-space));
+  padding-right: calc(var(--horizontal-field-space) / 2);
+  padding-bottom: calc(var(--vertical-field-space) / 2);
+  padding-top: calc(var(--vertical-field-space) / 2);
+  padding-left: calc(var(--horizontal-field-space) / 2);
+
+}
+
+
+/* Float label */
+.mdc-floating-label, .mdc-text-field--focused:not(.mdc-text-field--disabled) .mdc-floating-label, .mdc-select:not(.mdc-select--disabled).mdc-select--focused .mdc-floating-label {
+  color: $mdc-theme-primary;
+}
+
+/* Text Field */
+
+/* Select box */
+
+/*
+.mdc-select--focused .mdc-select__dropdown-icon {
+    background: url(data:image/svg+xml,%3Csvg%20width%3D%2210px%22%20height%3D%225px%22%20viewBox%3D%227%2010%2010%205%22%20version%3D%221.1%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%3E%0A%20%20%20%20%3Cpolygon%20id%3D%22Shape%22%20stroke%3D%22none%22%20fill%3D%22%23f98b00%22%20fill-rule%3D%22evenodd%22%20opacity%3D%221%22%20points%3D%227%2010%2012%2015%2017%2010%22%3E%3C%2Fpolygon%3E%0A%3C%2Fsvg%3E) no-repeat center;
+}
+*/
+
+/*
+.mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    background-color: #fafafa;
+}
+
+.mdc-select:not(.mdc-select--disabled) .mdc-select__anchor  {
+    background-color: #fafafa;
+}
+*/
+
+/*
+Does not work on background image: https://stackoverflow.com/questions/13367868/modify-svg-fill-color-when-being-served-as-background-image
+.mdc-select--focused .mdc-select__dropdown-icon svg polygon {
+  fill: green !important;
+} */
+/* It cannot use RGB, it can saturate existing colors
+.mdc-select--focused .mdc-select__dropdown-icon {
+  -webkit-filter: hue-rotate(40deg) saturate(0.5) brightness(390%) saturate(4); 
+  filter: hue-rotate(40deg) saturate(0.5) brightness(390%) saturate(4); 
+}
+*/
+
+/* Custom containers */
+
+.judo-buttongroup {
+  position: relative;
+
+  /* padding: 14px 8px 14px 8px; */
+  padding-top: calc((var( --line-height) - 36px) / 2);
+  padding-right: 0px;
+  padding-bottom: calc((var( --line-height) - 36px) / 2);
+  padding-left: 0px;
+}
+
+/* Radio */
+
+.judo-radiogroup {
+  position: relative;
+  margin-top: 0px;
+  padding-top: 24px;
+
+  /* calc(var(--line-height) - 44px); */
+  padding-right: calc(var( --horizontal-field-space) - 8px);
+  padding-bottom: calc((var( --vertical-field-space)));
+
+  /* 4px; */
+  padding-left: 8px;
+  height: 32px;
+
+  > .mdc-floating-label {
+    left: 16px;
+    top: 18px;
+  }
+}
+
+/*
+.judo-radiogroup > .mdc-floating-label {
+  top: 20px;
+  left: 27px;
+} */
+
+/* Checkbox */
+
+.judo-checkboxgroup {
+  position: relative;
+  padding-top: 8px;
+
+  /* calc(var(--line-height) - (56px + var(--vertical-field-space))); */
+  padding-right: 0px;
+
+  /* calc(var( --horizontal-field-space)); */
+  padding-bottom: calc(var(--vertical-field-space) - 8px);
+
+  /* var(--vertical-field-space); /* calc(var(--line-height) - 48px) / 2; */
+  padding-left: 20px;
+  margin-right: -35px;
+
+  > .mdc-floating-label {
+    top: 18px;
+    left: 16px;
+  }
+}
+
+.judo-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.judo-column {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+}
+
+.judo-tab {
+  display: none;
+}
+
+.judo-tab--active {
+  display: block;
+}
+
+
+
+@media screen and (min-width: 980px) {
+  :root {
+    --body-margin: 0px;
+    --card-padding:32px;
+    --card-margin: 8px;
+    --horizontal-field-space: 16px;
+    --vertical-field-space: 24px;
+    --line-height:calc(56px + var(--vertical-field-space));
+
+    --judo-col-num:12;
+    --judo-col-size:calc(var(--canvas-width) / var(--judo-col-num));
+    @for $i from 1 through 12 {
+	    --judo-col-size-multiplier-#{$i}:calc(min(#{$i}, var(--judo-col-num)));
+    }
+    --judo-col-freespace-min:calc((var(--body-margin) * 2 + (var(--card-margin) + var(--card-padding)) * var(--judo-col-num)) / var(--judo-col-num));
+    --judo-col-freespace-max:calc((var(--body-margin) * 2) / var(--judo-col-num));
+    --judo-col-freespace-def:calc((var(--body-margin) * 2 + (var(--card-margin) + var(--card-padding) * 2)) / var(--judo-col-num));
+
+    @for $i from 1 through 12 {
+    	--col-size-min-#{$i}: calc(var( --judo-col-size) * var( --judo-col-size-multiplier-#{$i}) - var(--judo-col-freespace-min) * var( --judo-col-size-multiplier-#{$i}));
+    	--col-size-max-#{$i}: calc(var( --judo-col-size) * var( --judo-col-size-multiplier-#{$i}) - var(--judo-col-freespace-max) * var( --judo-col-size-multiplier-#{$i}));
+    	--col-size-def-#{$i}: calc(var( --judo-col-size) * var( --judo-col-size-multiplier-#{$i}) - var(--judo-col-freespace-def) * var( --judo-col-size-multiplier-#{$i}));
+    }
+  }
+}
+
+@media screen  and (min-width: 750px)  and (max-width: 979px) {
+  :root {
+    --body-margin: 0px;
+    --card-padding: 16px;
+    --card-margin: 4px;
+    --horizontal-field-space: 16px;
+    --vertical-field-space: 16px;
+    --line-height:calc(56px + var(--vertical-field-space));
+    --judo-col-num:8;
+    --judo-col-size:calc(var(--canvas-width)  / var(--judo-col-num));
+    @for $i from 1 through 12 {
+	    --judo-col-size-multiplier-#{$i}:calc(min(#{$i}, var(--judo-col-num)));
+    }
+    --judo-col-freespace-min:calc((var(--body-margin) * 2 + var(--ruler-width) + (var(--card-margin) + var(--card-padding)) * var(--judo-col-num)) / var(--judo-col-num));
+    --judo-col-freespace-max:calc((var(--body-margin) * 2 + var(--ruler-width)) / var(--judo-col-num));
+    --judo-col-freespace-def:calc((var(--body-margin) * 2 + var(--ruler-width) + (var(--card-margin) + var(--card-padding) * 2)) / var(--judo-col-num));
+
+    @for $i from 1 through 12 {
+    	--col-size-min-#{$i}: calc(var( --judo-col-size) * var( --judo-col-size-multiplier-#{$i}) - var(--judo-col-freespace-min) * var( --judo-col-size-multiplier-#{$i}));
+    	--col-size-max-#{$i}: calc(var( --judo-col-size) * var( --judo-col-size-multiplier-#{$i}) - var(--judo-col-freespace-max) * var( --judo-col-size-multiplier-#{$i}));
+    	--col-size-def-#{$i}: calc(var( --judo-col-size) * var( --judo-col-size-multiplier-#{$i}) - var(--judo-col-freespace-def) * var( --judo-col-size-multiplier-#{$i}));
+    }
+  }
+}
+
+@media screen and (min-width: 501px) and (max-width: 749px) {
+  :root {
+    --body-margin: 0px;
+    --card-padding: 8px;
+    --card-margin: 4px;
+    --horizontal-field-space: 16px;
+    --vertical-field-space: 16px;
+    --line-height:calc(56px + var(--vertical-field-space));
+    --judo-col-num:10;
+    --judo-col-size:calc(var(--canvas-width) / var(--judo-col-num));
+    @for $i from 1 through 12 {
+	    --judo-col-size-multiplier-#{$i}:calc(min(#{$i}, var(--judo-col-num)));
+    }
+    --judo-col-freespace-min:calc((var(--body-margin) * 2 + (var(--card-margin) + var(--card-padding)) * var(--judo-col-num)) / var(--judo-col-num));
+    --judo-col-freespace-max:calc((var(--body-margin) * 2) / var(--judo-col-num));
+    --judo-col-freespace-def:calc((var(--body-margin) * 2 + (var(--card-margin) + var(--card-padding) * 2)) / var(--judo-col-num));
+
+    @for $i from 1 through 12 {
+    	--col-size-min-#{$i}: calc(var( --judo-col-size) * var( --judo-col-size-multiplier-#{$i}) - var(--judo-col-freespace-min) * var( --judo-col-size-multiplier-#{$i}));
+    	--col-size-max-#{$i}: calc(var( --judo-col-size) * var( --judo-col-size-multiplier-#{$i}) - var(--judo-col-freespace-max) * var( --judo-col-size-multiplier-#{$i}));
+    	--col-size-def-#{$i}: calc(var( --judo-col-size) * var( --judo-col-size-multiplier-#{$i}) - var(--judo-col-freespace-def) * var( --judo-col-size-multiplier-#{$i}));
+    }
+  }
+}
+
+
+@media screen and (max-width: 500px) {
+  :root {
+    --body-margin: 0px;
+    --card-padding: 8px;
+    --card-margin: 4px;
+    --horizontal-field-space: 8px;
+    --vertical-field-space: 8px;
+    --line-height:calc(56px + var(--vertical-field-space));
+    --judo-col-num:4;
+
+    --judo-col-size:calc(var(--canvas-width) / var(--judo-col-num));
+    @for $i from 1 through 12 {
+	    --judo-col-size-multiplier-#{$i}:calc(min(#{$i}, var(--judo-col-num)));
+    }
+    --judo-col-freespace-min:calc((var(--body-margin) * 2 + (var(--card-margin) + var(--card-padding)) * var(--judo-col-num)) / var(--judo-col-num));
+    --judo-col-freespace-max:calc((var(--body-margin) * 2) / var(--judo-col-num));
+    --judo-col-freespace-def:calc((var(--body-margin) * 2 + (var(--card-margin) + var(--card-padding) * 2)) / var(--judo-col-num));
+
+    @for $i from 1 through 12 {
+    	--col-size-min-#{$i}: calc(var( --judo-col-size) * var( --judo-col-size-multiplier-#{$i}) - var(--judo-col-freespace-min) * var( --judo-col-size-multiplier-#{$i}));
+    	--col-size-max-#{$i}: calc(var( --judo-col-size) * var( --judo-col-size-multiplier-#{$i}) - var(--judo-col-freespace-max) * var( --judo-col-size-multiplier-#{$i}));
+    	--col-size-def-#{$i}: calc(var( --judo-col-size) * var( --judo-col-size-multiplier-#{$i}) - var(--judo-col-freespace-def) * var( --judo-col-size-multiplier-#{$i}));
+    }
+  }  
+}
+
+
+$class: judo-col-;
+
+  @for $i from 1 through 12 {
+
+	.#{$class}#{$i} {
+		min-width: calc(var( --col-size-min-#{$i}));
+		max-width: calc(var( --col-size-max-#{$i}));
+		width: calc(var( --col-size-def-#{$i}));
+	}
+
+	.#{$class}#{$i}.judo-form-field,
+	.#{$class}#{$i}.judo-form-field > label.mdc-text-field--filled > input.mdc-text-field__input,
+	.#{$class}#{$i}.mdc-data-table,
+	 {
+		min-width: calc(var( --col-size-min-#{$i}) - var(--horizontal-field-space));
+		max-width: calc(var( --col-size-max-#{$i}) - var(--horizontal-field-space));
+		width: calc(var( --col-size-def-#{$i}) - var(--horizontal-field-space));
+	}
+	.#{$class}#{$i} > div.mdc-select > div.mdc-select__anchor > input,
+	.#{$class}#{$i}.judo-form-field > label.mdc-text-field--filled.mdc-text-field--with-leading-icon > input.mdc-text-field__input {
+		min-width: calc(var( --col-size-min-#{$i}) - var(--horizontal-field-space) - 64px);
+		max-width: calc(var( --col-size-max-#{$i}) - var(--horizontal-field-space) - 64px);
+		width: calc(var( --col-size-def-#{$i}) - var(--horizontal-field-space) - 64px);
+	}
+
+	.#{$class}#{$i} > div.mdc-select.mdc-select--with-leading-icon > div.mdc-select__anchor > input {
+		min-width: calc(var( --col-size-min-#{$i}) - var(--horizontal-field-space) - 96px);
+		max-width: calc(var( --col-size-max-#{$i}) - var(--horizontal-field-space) - 96px);
+		width: calc(var( --col-size-def-#{$i}) - var(--horizontal-field-space) - 96px);
+	}
+
+	.#{$class}#{$i}.mdc-data-table {
+	    margin-left: 8px;
+	    margin-right: 8px;
+	}
+
+	.#{$class}#{$i}.mdc-data-table > table.mdc-data-table__table {
+		min-width: calc(var( --col-size-min-#{$i}) - var(--horizontal-field-space) - 16px);
+		max-width: calc(var( --col-size-max-#{$i}) - var(--horizontal-field-space) - 16px);
+		width: calc(var( --col-size-def-#{$i}) - var(--horizontal-field-space) - 16px);
+	}
+
+  }
+
+
+
+.judo-selected-element {
+  box-shadow: 0 0 0 1px red;
+}
+
+
+

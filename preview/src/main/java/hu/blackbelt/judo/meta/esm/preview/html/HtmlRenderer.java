@@ -6,12 +6,12 @@ import java.util.Map;
 import java.util.function.Function;
 
 import org.eclipse.emf.ecore.EObject;
-import org.eclipse.emf.ecore.xmi.XMLResource;
 
 import hu.blackbelt.judo.meta.esm.namespace.NamedElement;
 import hu.blackbelt.judo.meta.esm.preview.processors.VisualElementRenderer;
+import hu.blackbelt.judo.meta.esm.ui.Container;
+import hu.blackbelt.judo.meta.esm.ui.DataField;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectForm;
-import hu.blackbelt.judo.meta.esm.ui.TransferObjectView;
 import hu.blackbelt.judo.meta.esm.ui.VisualElement;
 
 public abstract class HtmlRenderer implements VisualElementRenderer {
@@ -36,6 +36,14 @@ public abstract class HtmlRenderer implements VisualElementRenderer {
 
 		public VisualElement getLast() {
 			return stack.get(stack.size() - 1);
+		}
+
+		public Container getLastAsContainer() {
+			return (Container) stack.get(stack.size() - 1);
+		}
+
+		public DataField getLastAsDataField() {
+			return (DataField) stack.get(stack.size() - 1);
 		}
 
 		public boolean isEditMode() {
@@ -65,7 +73,6 @@ public abstract class HtmlRenderer implements VisualElementRenderer {
 
 	public static String getId(EObject t) {
 		String id = "";
-		XMLResource resource = (XMLResource) t.eResource();
 		EObject current = t;
 		while (current != null) {
 			  if (current instanceof NamedElement) {
@@ -92,26 +99,29 @@ public abstract class HtmlRenderer implements VisualElementRenderer {
         return fqName;
     }
 
-	abstract Map<Class<?>, TagRenderer> getRenderers();
+	abstract Map<Class<?>, TagRenderer<?>> getRenderers();
 	
+	@SuppressWarnings({ "rawtypes", "unchecked" })
 	@Override
 	public void start(VisualElement item, List<VisualElement> stack) {
 		sb.append(resolveRedererForClass(item.getClass()).getStartTag(new TagRendererParams(item, stack)));		
 	}
 
+	@SuppressWarnings({ "rawtypes", "unchecked" })
 	@Override
 	public void end(VisualElement item, List<VisualElement> stack) {
 		sb.append(resolveRedererForClass(item.getClass()).getEndTag(new TagRendererParams(item, stack)));
 	}
 
-	static TagRenderer dummy = new TagRenderer((t) -> "", (t) -> "");
+	static TagRenderer<?> dummy = new TagRenderer<Object>((t) -> "", (t) -> "");
 	
-	public <T> TagRenderer resolveRedererForClass(Class<T> clazz) {
-		TagRenderer<? super T> ret = dummy;
+	@SuppressWarnings("unchecked")
+	public <T> TagRenderer<? super T> resolveRedererForClass(Class<T> clazz) {
+		TagRenderer<? super T> ret = (TagRenderer<? super T>) dummy;
 		if (clazz.getInterfaces().length > 0) {
-			Class iface = clazz.getInterfaces()[0];
+			Class<?> iface = clazz.getInterfaces()[0];
 			if (getRenderers().containsKey(iface)) {
-				ret = getRenderers().get(iface);
+				ret = (TagRenderer<? super T>) getRenderers().get(iface);
 			}			
 		}
 		return ret;		

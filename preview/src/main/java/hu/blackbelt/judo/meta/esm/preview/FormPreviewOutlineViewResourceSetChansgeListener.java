@@ -28,7 +28,7 @@ public final class FormPreviewOutlineViewResourceSetChansgeListener extends Reso
     	
     	boolean resourcecModified = false;
         
-    	for (Iterator iter = event.getNotifications().iterator(); iter.hasNext();) {
+    	for (Iterator<?> iter = event.getNotifications().iterator(); iter.hasNext();) {
             Notification next = (Notification) iter.next();
             
             
@@ -51,7 +51,8 @@ public final class FormPreviewOutlineViewResourceSetChansgeListener extends Reso
         }
     	
     	if (resourcecModified) {
-			this.formPreviewOutlineView.contentChanged();
+        	System.out.println(" Content changed: " + event.toString());
+    		this.formPreviewOutlineView.contentChanged();
     	}
     }
 }
