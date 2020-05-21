@@ -57,8 +57,7 @@ context ESM!TransferObjectType {
     
     constraint AllRequiredFeaturesHaveBindingIfCreatable {
     	guard: not self.isKindOf(ESM!EntityType)
-    		and	(ESM!OneWayRelationMember.all.exists(r | r.isCreateAllowed() and r.target == self) or
-    			ESM!ExposedGraph.all.exists(g | g.createable and g.target == self))
+    		and	(ESM!OneWayRelationMember.all.exists(r | r.isCreateAllowed() and r.target == self))
     		and esmUtils.getAllRelationFeatures(self).select(r | r.memberType == ESM!MemberType#BOUND)
     			.forAll(r | r.satisfies("BindingIsSetIfBound"))
     		and esmUtils.getAllDataMembers(self).select(d | d.memberType == ESM!MemberType#BOUND)

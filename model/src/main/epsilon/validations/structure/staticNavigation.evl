@@ -1,13 +1,11 @@
 context ESM!StaticNavigation {
 
     constraint StaticNavigationGetterCannotBeEmpty {
-        guard: not self.isKindOf(ESM!ExposedGraph)
         check: self.getterExpression.isDefined() and self.getterExpression.trim().length() > 0
         message: "Getter expression of static navigation: " + self.name + " cannot be empty."
     }
     
     constraint StaticNavigationTargetIsMappedTransferObejctType {
-        guard: not self.isKindOf(ESM!ExposedGraph)
         check: self.target.mapping.isDefined()
         message: "Target of static navigation: " + self.name + " must be mapped transfer object type."
     }

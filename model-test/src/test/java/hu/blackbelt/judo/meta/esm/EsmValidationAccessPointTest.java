@@ -1,13 +1,8 @@
 package hu.blackbelt.judo.meta.esm;
 
 import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newAccessPointBuilder;
-import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newExposedGraphBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newPackageBuilder;
-import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newEntityTypeBuilder;
-import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newMappingBuilder;
-import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newTransferObjectTypeBuilder;
-import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -24,14 +19,10 @@ import hu.blackbelt.epsilon.runtime.execution.api.Log;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
 import hu.blackbelt.judo.meta.esm.accesspoint.AccessPoint;
-import hu.blackbelt.judo.meta.esm.accesspoint.ExposedGraph;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
-import hu.blackbelt.judo.meta.esm.structure.EntityType;
-import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
-import hu.blackbelt.judo.meta.esm.type.StringType;
 
 public class EsmValidationAccessPointTest {
 
@@ -59,47 +50,5 @@ public class EsmValidationAccessPointTest {
 			logger.error("\u001B[33m - warnings not found: {}\u001B[0m", ex.getWarningsNotFound());
 			throw ex;
 		}
-	}
-
-	@Test
-	void testAccessPointNamesAreUnique() throws Exception {
-		log.info("Testing critique: AccessPointNamesAreUnique");
-
-		AccessPoint ap1 = newAccessPointBuilder().withName("ap").build();
-		AccessPoint ap2 = newAccessPointBuilder().withName("ap").build();
-
-		Package p1 = newPackageBuilder().withName("pkg1").withElements(ap1).build();
-		Package p2 = newPackageBuilder().withName("pkg2").withElements(ap2).build();
-
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(p1, p2)).build();
-
-		esmModel.addContent(m);
-		runEpsilon(Collections.emptyList(),
-				ImmutableList.of("AccessPointNamesAreUnique|There are two or more accesspoints of the same name: ap",
-						"AccessPointNamesAreUnique|There are two or more accesspoints of the same name: ap"));
-	}
-	
-	@Test
-	void testTargetIsNotAbstractIfCreateable() throws Exception {
-		log.info("Testing constraint: TargetIsNotAbstractIfCreateable");
-
-		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
-		AccessPoint ap = newAccessPointBuilder().withName("ap").build();
-		ExposedGraph eg = newExposedGraphBuilder().withName("eg").withGetterExpression("exp").withCreateable(true).build();
-		
-		EntityType entity = newEntityTypeBuilder().withName("entity").withAbstract_(true).build();
-		entity.setMapping(newMappingBuilder().withTarget(entity).build());
-		
-		TransferObjectType to = newTransferObjectTypeBuilder().withName("to").build();
-		to.setMapping(newMappingBuilder().withTarget(entity).build());
-		
-		ap.getExposedGraphs().add(eg);
-		eg.setTarget(to);
-
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(str,ap, entity,to)).build();
-
-		esmModel.addContent(m);
-		runEpsilon(ImmutableList.of("TargetIsNotAbstractIfCreateable|Creatable exposed graph's (eg) target must be mapped to non abstract entity type: entity"),
-				Collections.emptyList());
 	}
 }
