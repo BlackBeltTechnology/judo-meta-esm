@@ -141,16 +141,6 @@ public class Services {
     	return getUniqueName(self, namePrefix);
     }
 
-    // returns a unique name staring with the metaclass name
-    // in case of no collision it returns the metaclass name
-    // in case of collision it returns the metaclass name appended with an underscore and a number
-    public static String getUniqueName(AccessPoint self) {
-    	String namePrefix = self.eClass().getName();
-
-    	return getUniqueName(self, namePrefix);
-    }
-
-
     // returns true if the name is unique in its container in case insensitive manner
     // otherwise returns false
     public static boolean isUniqueName(NamedElement self) {
@@ -284,11 +274,11 @@ public class Services {
 	*/
     
     public static TransferObjectType getDemoAcccessPoint(Namespace self) {
-		return self.getElements().stream().filter(e -> e instanceof TransferObjectType && ((TransferObjectType)e).isAccesspoint() && ((TransferObjectType)e).getAccesspoint().isDemo()).map(e -> (TransferObjectType)e).findAny().get();
+		return self.getElements().stream().filter(e -> e instanceof TransferObjectType && ((TransferObjectType)e).isAccesspoint() && ((TransferObjectType)e).getActorType().isDemo()).map(e -> (TransferObjectType)e).findAny().get();
     }
 
     public static boolean hasDemoAcccessPoint(Namespace self) {
-		return self.getElements().stream().filter(e -> e instanceof TransferObjectType && ((TransferObjectType)e).isAccesspoint() && ((TransferObjectType)e).getAccesspoint().isDemo()).map(e -> (TransferObjectType)e).findAny().isPresent();
+		return self.getElements().stream().filter(e -> e instanceof TransferObjectType && ((TransferObjectType)e).isAccesspoint() && ((TransferObjectType)e).getActorType().isDemo()).map(e -> (TransferObjectType)e).findAny().isPresent();
     }
     
     public static TransferObjectType createDemoAcccessPoint(Namespace self) {
@@ -297,10 +287,10 @@ public class Services {
     		self.getElements().add(trObj);
     		trObj.setName(getUniqueName(trObj, "demo_ap"));
     		
-    		AccessPoint defaultAP = AccesspointFactory.eINSTANCE.createAccessPoint();
-    		defaultAP.setDemo(true);
+    		ActorType actorType = AccesspointFactory.eINSTANCE.createActorType();
+    		actorType.setDemo(true);
     		
-    		trObj.setAccesspoint(defaultAP);    		
+    		trObj.setActorType(actorType);    		
     		updateDemoAcccessPoint(self);
     		
     		return trObj;

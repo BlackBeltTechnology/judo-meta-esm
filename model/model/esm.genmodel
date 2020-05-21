@@ -256,7 +256,7 @@
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/TransferObjectType/form"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/TransferObjectType/table"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/TransferObjectType/view"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/TransferObjectType/accesspoint"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/TransferObjectType/actorType"/>
         <genOperations ecoreOperation="esm.ecore#//structure/TransferObjectType/isMapped"
             body="return this.getMapping() != null;"/>
         <genOperations documentation="" ecoreOperation="esm.ecore#//structure/TransferObjectType/getOperationReferenceByName"
@@ -264,7 +264,9 @@
           <genParameters ecoreParameter="esm.ecore#//structure/TransferObjectType/getOperationReferenceByName/name"/>
         </genOperations>
         <genOperations ecoreOperation="esm.ecore#//structure/TransferObjectType/isAccesspoint"
-            body="return this.getAccesspoint() != null;"/>
+            body="return this.getActorType() != null;"/>
+        <genOperations ecoreOperation="esm.ecore#//structure/TransferObjectType/isDemoAccesspoint"
+            body="return this.isAccesspoint() &amp;&amp; this.getActorType().isDemo();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/InvariantConstraint">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/InvariantConstraint/expression"/>
@@ -319,8 +321,14 @@
         resource="XMI" disposableProviderFactory="true" dataTypeConverters="true"
         extensibleProviderFactory="true" childCreationExtenders="true" fileExtensions="judo-meta-esm-accesspoint"
         ecorePackage="esm.ecore#//accesspoint">
-      <genClasses ecoreClass="esm.ecore#//accesspoint/AccessPoint">
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/AccessPoint/demo"/>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//accesspoint/Realm">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//accesspoint/Realm/PUBLIC"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//accesspoint/Realm/CUSTOM"/>
+      </genEnums>
+      <genClasses ecoreClass="esm.ecore#//accesspoint/ActorType">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/demo"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/realm"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/customRealm"/>
       </genClasses>
     </nestedGenPackages>
     <nestedGenPackages prefix="Gui" disposableProviderFactory="true" fileExtensions="judo-meta-esm-gui"

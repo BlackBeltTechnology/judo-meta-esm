@@ -228,6 +228,7 @@
         <eParameters name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       </eOperations>
       <eOperations name="isAccesspoint" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="isDemoAccesspoint" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="mapping" eType="#//structure/Mapping"
           containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="operations" upperBound="-1"
@@ -238,7 +239,7 @@
           containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="view" eType="#//ui/TransferObjectView"
           containment="true"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="accesspoint" eType="#//accesspoint/AccessPoint"
+      <eStructuralFeatures xsi:type="ecore:EReference" name="actorType" eType="#//accesspoint/ActorType"
           containment="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="InvariantConstraint" eSuperTypes="#//namespace/NamedElement">
@@ -296,10 +297,17 @@
   </eSubpackages>
   <eSubpackages name="accesspoint" nsURI="http://blackbelt.hu/judo/meta/esm/accesspoint"
       nsPrefix="accesspoint">
-    <eClassifiers xsi:type="ecore:EClass" name="AccessPoint" eSuperTypes="#//namespace/NamespaceElement">
+    <eClassifiers xsi:type="ecore:EClass" name="ActorType">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="demo" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="false"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="realm" lowerBound="1"
+          eType="#//accesspoint/Realm" defaultValueLiteral="PUBLIC"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="customRealm" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="Realm">
+      <eLiterals name="PUBLIC"/>
+      <eLiterals name="CUSTOM" value="1"/>
     </eClassifiers>
   </eSubpackages>
   <eSubpackages name="gui" nsURI="http://blackbelt.hu/judo/meta/esm/gui" nsPrefix="gui">
