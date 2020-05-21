@@ -18,7 +18,8 @@ class GroupHtmlTag extends TagRenderer<Group> {
 			            <div id="«element.id»" class="
 			            	«IF element.frame»judo-card«ENDIF» 
 			            	«IF element.frame && (element.label ?: '').length > 0 && !element.tabBar» judo-card--with-title«ENDIF» 
-			            	«IF element.frame && (element.iconName ?: '').length > 0 && !element.tabBar» judo-card--with-icon«ENDIF»">
+			            	«IF element.frame && (element.iconName ?: '').length > 0 && !element.tabBar» judo-card--with-icon«ENDIF»
+			            	">
 			            	
 			            	«IF (element.label ?: '').length > 0  && !element.tabBar»
 			            	<div id="«element.id»__label" class="judo-card-title">
