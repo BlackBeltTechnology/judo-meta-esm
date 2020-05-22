@@ -1,0 +1,78 @@
+
+.ruler-vertical {
+    position: fixed;
+    background-color: #FEF9E7;
+    top: 0;
+    z-index: 98;
+    width: 35px;
+    height: 100%;
+    padding-top: var(--ruler-width);
+    overflow: hidden; }
+
+.ruler-horizontal {
+    position: fixed;
+    background-color: #FEF9E7;
+    top: 0;
+    z-index: 99;
+    width: 100%;
+    height: 35px;
+    padding-left: var(--ruler-width);
+    overflow: hidden; 
+}
+
+#svgH {
+    width: 100%;
+    overflow: hidden; 
+}
+
+#svgV {
+    width: 100%;
+    overflow: hidden; 
+}
+
+.ruler-container {
+    margin-left: var(--ruler-width);
+    margin-top: var(--ruler-height);
+}
+
+
+
+.rulez-line {
+    stroke: grey;
+    stroke-width: 1;
+}
+
+.rulez-rect {
+    fill: grey;
+}
+
+.rulez-guide-vert {
+    fill: grey;
+    cursor: row-resize;
+}
+
+.rulez-guide-vert-global {
+    cursor: row-resize;
+}
+
+.rulez-guide-horiz {
+    fill: grey;
+    cursor: col-resize;
+}
+
+.rulez-guide-horiz-global {
+    cursor: col-resize;
+}
+
+.rulez-text {
+    font-size: 8px;
+    fill: lightgray;
+}
+
+.rulez-position-element {
+    position: absolute;
+    background-color: black;
+    color: grey;
+    font-size: 8px;
+}
+

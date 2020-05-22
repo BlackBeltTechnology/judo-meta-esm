@@ -56,6 +56,10 @@ public class BrowserAccess {
         safeBrowserExecuteJavascript("scroll(0,0)");
     }
 
+    public Browser getBrowser() {
+    	return browser;
+    }
+    
     public void dispose() {
         if (browser == null) {
             return;
@@ -133,7 +137,7 @@ public class BrowserAccess {
                 if (isBrowserNotAvailable()) {
                     return;
                 }
-                EsmLogAdapter.INSTANCE.logInfo("safeBrowserExecuteJavascript, sending javascript:" + javascript);
+                // EsmLogAdapter.INSTANCE.logInfo("safeBrowserExecuteJavascript, sending javascript:" + javascript);
                 try {
                     browser.evaluate(javascript);
                 } catch (RuntimeException e) {
