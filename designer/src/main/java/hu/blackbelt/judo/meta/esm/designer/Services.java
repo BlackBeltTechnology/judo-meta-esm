@@ -692,7 +692,7 @@ public class Services {
 		op.setBody("");
 		
 		if (!(self instanceof EntityType)) {
-			op.setModifier(OperationModifier.STATIC);
+			op.setBound(true);
 		}
 		
 		op.setInherited(OperationFactory.eINSTANCE.createInheritedOperationReference());
