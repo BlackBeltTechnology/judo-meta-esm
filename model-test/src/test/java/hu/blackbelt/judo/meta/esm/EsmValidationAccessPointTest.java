@@ -1,6 +1,6 @@
 package hu.blackbelt.judo.meta.esm;
 
-import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newAccessPointBuilder;
+import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newActorTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newPackageBuilder;
 
@@ -18,7 +18,7 @@ import com.google.common.collect.ImmutableList;
 import hu.blackbelt.epsilon.runtime.execution.api.Log;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
-import hu.blackbelt.judo.meta.esm.accesspoint.AccessPoint;
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
@@ -26,7 +26,7 @@ import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 
 public class EsmValidationAccessPointTest {
 
-	private static final Logger logger = LoggerFactory.getLogger(EsmValidationNamespaceTest.class);
+	private static final Logger logger = LoggerFactory.getLogger(EsmValidationAccessPointTest.class);
 	private final String createdSourceModelName = "urn:esm.judo-meta-esm";
 	private EsmModel esmModel;
 	private Log log = new Slf4jLog();
