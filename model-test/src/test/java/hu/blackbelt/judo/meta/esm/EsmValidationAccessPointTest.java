@@ -3,6 +3,10 @@ package hu.blackbelt.judo.meta.esm;
 import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newActorTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newPackageBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newEntityTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newGeneralizationBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newMappingBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newTransferObjectTypeBuilder;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -19,10 +23,13 @@ import hu.blackbelt.epsilon.runtime.execution.api.Log;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
+import hu.blackbelt.judo.meta.esm.accesspoint.Realm;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
+import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 
 public class EsmValidationAccessPointTest {
 
@@ -51,4 +58,35 @@ public class EsmValidationAccessPointTest {
 			throw ex;
 		}
 	}
+	
+    @Test
+    void testCustomRealmIsValid() throws Exception {
+        log.info("Testing constraint: CustomRealmIsValid");
+
+		EntityType E1 = newEntityTypeBuilder().withName("E1").build();
+		E1.setMapping(newMappingBuilder().withTarget(E1).build());
+		TransferObjectType T1 = newTransferObjectTypeBuilder().withName("T1").build();
+		T1.setMapping(newMappingBuilder().withTarget(E1).build());
+		
+		ActorType A1 = newActorTypeBuilder().withRealm(Realm.CUSTOM).withCustomRealm("").build();
+		T1.setActorType(A1);
+
+		EntityType E2 = newEntityTypeBuilder().withName("E2").build();
+		E2.setMapping(newMappingBuilder().withTarget(E2).build());
+		ActorType A2 = newActorTypeBuilder().withRealm(Realm.CUSTOM).withCustomRealm("").build();
+		E2.setActorType(A2);
+		
+		TransferObjectType T2 = newTransferObjectTypeBuilder().withName("T2").build();
+		ActorType A3 = newActorTypeBuilder().withRealm(Realm.CUSTOM).withCustomRealm("").build();
+		T2.setActorType(A3);
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(E1, E2, T1, T2)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of(
+				"CustomRealmIsValid|Realm name must be defined if realm is CUSTOM of Transfer Object Type: T1",
+				"CustomRealmIsValid|Realm name must be defined if realm is CUSTOM of Transfer Object Type: E2",
+				"CustomRealmIsValid|Realm name must be defined if realm is CUSTOM of Transfer Object Type: T2"),
+				Collections.emptyList());
+    }
 }
