@@ -705,23 +705,23 @@
       </attributes>
       <mapping xmi:id="_s8FwA_8MEem4dONaAfrVDg" target="_JYn4nuq1EemUZMITjXqp8w" filter=""/>
     </elements>
-    <elements xsi:type="structure:TransferObjectType" name="InternalAP">
-      <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="allInternationalOrders" target="_s8DTzP8MEem4dONaAfrVDg" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::InternationalOrder">
-        <inherited/>
-      </relations>
-      <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="allShippers" target="_s8EiBv8MEem4dONaAfrVDg" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Shipper">
-        <inherited/>
-      </relations>
-      <actorType demo="false" realm="PUBLIC"/>
-    </elements>
-    <elements xsi:type="structure:TransferObjectType" name="ExternalAp">
-      <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="allProducts" target="_s8D6-P8MEem4dONaAfrVDg" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Product">
-        <inherited/>
-      </relations>
-      <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="allCategories" target="_JYpGxeq1EemUZMITjXqp8w" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Category">
-        <inherited/>
-      </relations>
-      <actorType demo="false" realm="PUBLIC"/>
-    </elements>
+  </elements>
+  <elements xsi:type="structure:TransferObjectType" name="ExternalAp">
+    <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="allProducts" target="_s8D6-P8MEem4dONaAfrVDg" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Product">
+      <inherited/>
+    </relations>
+    <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="allCategories" target="_JYpGxeq1EemUZMITjXqp8w" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Category">
+      <inherited/>
+    </relations>
+    <actorType demo="false" realm="PUBLIC"/>
+  </elements>
+  <elements xsi:type="structure:TransferObjectType" name="InternalAP">
+    <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="allInternationalOrders" target="_s8DTzP8MEem4dONaAfrVDg" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::InternationalOrder">
+      <inherited/>
+    </relations>
+    <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="allShippers" target="_s8EiBv8MEem4dONaAfrVDg" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Shipper">
+      <inherited/>
+    </relations>
+    <actorType demo="false" realm="PUBLIC"/>
   </elements>
 </namespace:Model>

@@ -48,7 +48,7 @@
         <description xmi:type="description_2:DiagramDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']"/>
         <target xmi:type="namespace:Package" href="northwind-esm.model#_JYmDYOq1EemUZMITjXqp8w"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_SqQT4T0mEeqIVaQvnDI9DA" name="services" repPath="#_SqKNQD0mEeqIVaQvnDI9DA" changeId="becb4f3a-99fe-468d-ad04-9c7f81e253cc">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_SqQT4T0mEeqIVaQvnDI9DA" name="services" repPath="#_SqKNQD0mEeqIVaQvnDI9DA" changeId="d7ce7fe8-5eda-40df-974a-b925c7cb244a">
         <description xmi:type="description_2:DiagramDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']"/>
         <target xmi:type="namespace:Package" href="northwind-esm.model#_JYpGxOq1EemUZMITjXqp8w"/>
       </ownedRepresentationDescriptors>
@@ -64,7 +64,7 @@
         <description xmi:type="description_1:EditionTableDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='DataTypeTable']"/>
         <target xmi:type="namespace:Model" href="northwind-esm.model#_JYjAEOq1EemUZMITjXqp8w"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_uyBC4J6ZEeqvRpofA4Qh5g" name="Accesspoint Table" repPath="#_uxvWEJ6ZEeqvRpofA4Qh5g" changeId="db10580f-06b9-49b8-87b4-35256570bd32">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_uyBC4J6ZEeqvRpofA4Qh5g" name="Accesspoint Table" repPath="#_uxvWEJ6ZEeqvRpofA4Qh5g" changeId="cc408874-a932-4580-91c2-e0bc939fe0bd">
         <description xmi:type="description_1:EditionTableDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='Accesspoint%20Table']"/>
         <target xmi:type="namespace:Model" href="northwind-esm.model#_JYjAEOq1EemUZMITjXqp8w"/>
       </ownedRepresentationDescriptors>
@@ -11314,6 +11314,23 @@
             <labelColor xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
           </endLabelStyleDescription>
         </computedStyleDescriptions>
+        <computedStyleDescriptions xmi:type="style:FlatContainerStyleDescription" xmi:id="__2qa0KWYEeqcycT6TS_TZw" borderSizeComputationExpression="2" labelSize="10" labelExpression="aql:if view.eContainer().oclAsType(viewpoint::DSemanticDecorator).target &lt;> self.eContainer() then ' (...)::' + self.name else self.name endif" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/unmappedtransferobject.png" tooltipExpression="aql:self.oclAsType(namespace::NamedElement).getFQName()" roundedCorner="true" widthComputationExpression="15">
+          <borderColor xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+          <labelColor xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+          <backgroundColor xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='light_green']"/>
+          <foregroundColor xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='light_yellow']"/>
+        </computedStyleDescriptions>
+        <computedStyleDescriptions xmi:type="style:SquareDescription" xmi:id="__3aowKWYEeqcycT6TS_TZw" labelExpression="aql:self.getMember().getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/derived-aggregation.png" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
+          <borderColor xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+          <labelColor xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+          <color xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+        </computedStyleDescriptions>
+        <computedStyleDescriptions xmi:type="style:EdgeStyleDescription" xmi:id="__31fgaWYEeqcycT6TS_TZw" lineStyle="dash" sourceArrow="Diamond" sizeComputationExpression="2" routingStyle="manhattan">
+          <strokeColor xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+          <endLabelStyleDescription xmi:type="style:EndLabelStyleDescription" xmi:id="__31fgqWYEeqcycT6TS_TZw" showIcon="false" labelExpression="aql:self.getMember().getLineDisplayLabel()">
+            <labelColor xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+          </endLabelStyleDescription>
+        </computedStyleDescriptions>
       </data>
     </ownedAnnotationEntries>
     <ownedAnnotationEntries xmi:type="description:AnnotationEntry" uid="_SqQT4j0mEeqIVaQvnDI9DA" source="GMF_DIAGRAMS">
@@ -12799,7 +12816,7 @@
     <ownedDiagramElements xmi:type="diagram:DEdge" uid="_32C28FSREeq5bKwg1FlTZw" visible="false" sourceNode="_yWCeQD0oEeqIVaQvnDI9DA" targetNode="_yWCeQD0oEeqIVaQvnDI9DA" endLabel="[1..1]&#xA;changeShipment(ShipmentChange[1..1])">
       <target xmi:type="operation:Operation" href="northwind-esm.model#//@elements.3/@elements.6/@operations.1"/>
       <semanticElements xmi:type="operation:Operation" href="northwind-esm.model#//@elements.3/@elements.6/@operations.1"/>
-      <graphicalFilters xmi:type="diagram:AppliedCompositeFilters" uid="_CJ59QJ6dEeqvRpofA4Qh5g">
+      <graphicalFilters xmi:type="diagram:AppliedCompositeFilters" uid="_yOxo0KWYEeqcycT6TS_TZw">
         <compositeFilterDescriptions xmi:type="filter:CompositeFilterDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@filters[name='HideOperationLine']"/>
       </graphicalFilters>
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="_32EFEFSREeq5bKwg1FlTZw" lineStyle="dash" size="2" routingStyle="manhattan">
@@ -12875,10 +12892,10 @@
       <actualMapping xmi:type="description_2:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@edgeMappings[name='InheritedOperationRelation']"/>
     </ownedDiagramElements>
     <description xmi:type="description_2:DiagramDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']"/>
-    <activatedFilters xmi:type="filter:CompositeFilterDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@filters[name='HideOperationLine']"/>
     <activatedFilters xmi:type="filter:CompositeFilterDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@filters[name='HideInheritedAssociations']"/>
-    <activatedFilters xmi:type="filter:CompositeFilterDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@filters[name='HideInheritedOperationLines']"/>
+    <activatedFilters xmi:type="filter:CompositeFilterDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@filters[name='HideOperationLine']"/>
     <activatedFilters xmi:type="filter:CompositeFilterDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@filters[name='HideRelationCompartment']"/>
+    <activatedFilters xmi:type="filter:CompositeFilterDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@filters[name='HideInheritedOperationLines']"/>
     <filterVariableHistory xmi:type="diagram:FilterVariableHistory" uid="_SqKNQT0mEeqIVaQvnDI9DA"/>
     <activatedLayers xmi:type="description_2:Layer" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer"/>
     <activatedLayers xmi:type="description_2:AdditionalLayer" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']"/>
@@ -13466,145 +13483,145 @@
   </table:DTable>
   <table:DTable uid="_uxvWEJ6ZEeqvRpofA4Qh5g" headerColumnWidth="300">
     <target xmi:type="namespace:Model" href="northwind-esm.model#_JYjAEOq1EemUZMITjXqp8w"/>
-    <lines xmi:type="table:DLine" uid="_ux1csJ6ZEeqvRpofA4Qh5g" label="northwind::services::InternalAP">
-      <target xmi:type="structure:TransferObjectType" href="northwind-esm.model#//@elements.3/@elements.8"/>
-      <lines xmi:type="table:DLine" uid="_ux3R4J6ZEeqvRpofA4Qh5g" label="allInternationalOrders">
-        <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.0"/>
-        <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.0"/>
-        <originMapping xmi:type="description_1:LineMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='Accesspoint%20Table']/@ownedLineMappings[name='Accesspoint']/@ownedSubLines[name='Relation']"/>
-        <cells xmi:type="table:DCell" uid="_ux8KZp6ZEeqvRpofA4Qh5g" label="northwind::services::InternationalOrderInfo" column="_ux348J6ZEeqvRpofA4Qh5g">
-          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.0"/>
-          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.0"/>
-        </cells>
-        <cells xmi:type="table:DCell" uid="_ux8KaJ6ZEeqvRpofA4Qh5g" label="true" column="_ux348p6ZEeqvRpofA4Qh5g">
-          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.0"/>
-          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.0"/>
-        </cells>
-        <cells xmi:type="table:DCell" uid="_ux8Kap6ZEeqvRpofA4Qh5g" label="true" column="_ux349J6ZEeqvRpofA4Qh5g">
-          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.0"/>
-          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.0"/>
-        </cells>
-        <cells xmi:type="table:DCell" uid="_ux8xcZ6ZEeqvRpofA4Qh5g" label="true" column="_ux349p6ZEeqvRpofA4Qh5g">
-          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.0"/>
-          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.0"/>
-        </cells>
-        <cells xmi:type="table:DCell" uid="_ux8xc56ZEeqvRpofA4Qh5g" label="0" column="_ux34-J6ZEeqvRpofA4Qh5g">
-          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.0"/>
-          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.0"/>
-        </cells>
-        <cells xmi:type="table:DCell" uid="_ux8xdZ6ZEeqvRpofA4Qh5g" label="*" column="_ux4gAJ6ZEeqvRpofA4Qh5g">
-          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.0"/>
-          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.0"/>
-        </cells>
-        <currentStyle xmi:type="table:DTableElementStyle" uid="_ux3R4Z6ZEeqvRpofA4Qh5g" labelSize="10" defaultForegroundStyle="true"/>
-      </lines>
-      <lines xmi:type="table:DLine" uid="_ux3R4p6ZEeqvRpofA4Qh5g" label="allShippers">
-        <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.1"/>
-        <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.1"/>
-        <originMapping xmi:type="description_1:LineMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='Accesspoint%20Table']/@ownedLineMappings[name='Accesspoint']/@ownedSubLines[name='Relation']"/>
-        <cells xmi:type="table:DCell" uid="_ux8xd56ZEeqvRpofA4Qh5g" label="northwind::services::ShipperInfo" column="_ux348J6ZEeqvRpofA4Qh5g">
-          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.1"/>
-          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.1"/>
-        </cells>
-        <cells xmi:type="table:DCell" uid="_ux8xeZ6ZEeqvRpofA4Qh5g" label="true" column="_ux348p6ZEeqvRpofA4Qh5g">
-          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.1"/>
-          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.1"/>
-        </cells>
-        <cells xmi:type="table:DCell" uid="_ux8xe56ZEeqvRpofA4Qh5g" label="true" column="_ux349J6ZEeqvRpofA4Qh5g">
-          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.1"/>
-          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.1"/>
-        </cells>
-        <cells xmi:type="table:DCell" uid="_ux8xfZ6ZEeqvRpofA4Qh5g" label="true" column="_ux349p6ZEeqvRpofA4Qh5g">
-          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.1"/>
-          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.1"/>
-        </cells>
-        <cells xmi:type="table:DCell" uid="_ux8xf56ZEeqvRpofA4Qh5g" label="0" column="_ux34-J6ZEeqvRpofA4Qh5g">
-          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.1"/>
-          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.1"/>
-        </cells>
-        <cells xmi:type="table:DCell" uid="_ux8xgZ6ZEeqvRpofA4Qh5g" label="*" column="_ux4gAJ6ZEeqvRpofA4Qh5g">
-          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.1"/>
-          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.8/@relations.1"/>
-        </cells>
-        <currentStyle xmi:type="table:DTableElementStyle" uid="_ux3R456ZEeqvRpofA4Qh5g" labelSize="10" defaultForegroundStyle="true"/>
-      </lines>
-      <semanticElements xmi:type="structure:TransferObjectType" href="northwind-esm.model#//@elements.3/@elements.8"/>
-      <originMapping xmi:type="description_1:LineMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='Accesspoint%20Table']/@ownedLineMappings[name='Accesspoint']"/>
-      <cells xmi:type="table:DCell" uid="_ux5HEJ6ZEeqvRpofA4Qh5g" label="" column="_ux348J6ZEeqvRpofA4Qh5g">
-        <target xmi:type="structure:TransferObjectType" href="northwind-esm.model#//@elements.3/@elements.8"/>
-        <semanticElements xmi:type="structure:TransferObjectType" href="northwind-esm.model#//@elements.3/@elements.8"/>
-      </cells>
-      <currentStyle xmi:type="table:DTableElementStyle" uid="_ux1csZ6ZEeqvRpofA4Qh5g" labelSize="10" defaultForegroundStyle="true"/>
-    </lines>
-    <lines xmi:type="table:DLine" uid="_ux2q0J6ZEeqvRpofA4Qh5g" label="northwind::services::ExternalAp">
-      <target xmi:type="structure:TransferObjectType" href="northwind-esm.model#//@elements.3/@elements.9"/>
+    <lines xmi:type="table:DLine" uid="_ux2q0J6ZEeqvRpofA4Qh5g" label="northwind::ExternalAp">
+      <target xmi:type="structure:TransferObjectType" href="northwind-esm.model#//@elements.4"/>
       <lines xmi:type="table:DLine" uid="_-OLO4J6ZEeqvRpofA4Qh5g" label="allProducts">
-        <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.0"/>
-        <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.0"/>
+        <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.0"/>
+        <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.0"/>
         <originMapping xmi:type="description_1:LineMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='Accesspoint%20Table']/@ownedLineMappings[name='Accesspoint']/@ownedSubLines[name='Relation']"/>
         <cells xmi:type="table:DCell" uid="_-OMdBp6ZEeqvRpofA4Qh5g" label="northwind::services::ProductInfo" column="_ux348J6ZEeqvRpofA4Qh5g">
-          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.0"/>
-          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.0"/>
+          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.0"/>
+          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.0"/>
         </cells>
         <cells xmi:type="table:DCell" uid="_-OMdCJ6ZEeqvRpofA4Qh5g" label="true" column="_ux348p6ZEeqvRpofA4Qh5g">
-          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.0"/>
-          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.0"/>
+          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.0"/>
+          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.0"/>
         </cells>
         <cells xmi:type="table:DCell" uid="_-OMdCp6ZEeqvRpofA4Qh5g" label="true" column="_ux349J6ZEeqvRpofA4Qh5g">
-          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.0"/>
-          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.0"/>
+          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.0"/>
+          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.0"/>
         </cells>
         <cells xmi:type="table:DCell" uid="_-OMdDJ6ZEeqvRpofA4Qh5g" label="true" column="_ux349p6ZEeqvRpofA4Qh5g">
-          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.0"/>
-          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.0"/>
+          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.0"/>
+          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.0"/>
         </cells>
         <cells xmi:type="table:DCell" uid="_-OMdDp6ZEeqvRpofA4Qh5g" label="0" column="_ux34-J6ZEeqvRpofA4Qh5g">
-          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.0"/>
-          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.0"/>
+          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.0"/>
+          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.0"/>
         </cells>
         <cells xmi:type="table:DCell" uid="_-OMdEJ6ZEeqvRpofA4Qh5g" label="*" column="_ux4gAJ6ZEeqvRpofA4Qh5g">
-          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.0"/>
-          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.0"/>
+          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.0"/>
+          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.0"/>
         </cells>
         <currentStyle xmi:type="table:DTableElementStyle" uid="_-OL18J6ZEeqvRpofA4Qh5g" labelSize="10" defaultForegroundStyle="true"/>
       </lines>
       <lines xmi:type="table:DLine" uid="_BhxtoJ6aEeqvRpofA4Qh5g" label="allCategories">
-        <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.1"/>
-        <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.1"/>
+        <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.1"/>
+        <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.1"/>
         <originMapping xmi:type="description_1:LineMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='Accesspoint%20Table']/@ownedLineMappings[name='Accesspoint']/@ownedSubLines[name='Relation']"/>
         <cells xmi:type="table:DCell" uid="_BhyUsp6aEeqvRpofA4Qh5g" label="northwind::services::CategoryInfo" column="_ux348J6ZEeqvRpofA4Qh5g">
-          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.1"/>
-          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.1"/>
+          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.1"/>
+          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.1"/>
         </cells>
         <cells xmi:type="table:DCell" uid="_BhyUtJ6aEeqvRpofA4Qh5g" label="true" column="_ux348p6ZEeqvRpofA4Qh5g">
-          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.1"/>
-          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.1"/>
+          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.1"/>
+          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.1"/>
         </cells>
         <cells xmi:type="table:DCell" uid="_BhyUtp6aEeqvRpofA4Qh5g" label="true" column="_ux349J6ZEeqvRpofA4Qh5g">
-          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.1"/>
-          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.1"/>
+          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.1"/>
+          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.1"/>
         </cells>
         <cells xmi:type="table:DCell" uid="_BhyUuJ6aEeqvRpofA4Qh5g" label="true" column="_ux349p6ZEeqvRpofA4Qh5g">
-          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.1"/>
-          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.1"/>
+          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.1"/>
+          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.1"/>
         </cells>
         <cells xmi:type="table:DCell" uid="_BhyUup6aEeqvRpofA4Qh5g" label="0" column="_ux34-J6ZEeqvRpofA4Qh5g">
-          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.1"/>
-          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.1"/>
+          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.1"/>
+          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.1"/>
         </cells>
         <cells xmi:type="table:DCell" uid="_BhyUvJ6aEeqvRpofA4Qh5g" label="*" column="_ux4gAJ6ZEeqvRpofA4Qh5g">
-          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.1"/>
-          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.3/@elements.9/@relations.1"/>
+          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.1"/>
+          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.4/@relations.1"/>
         </cells>
         <currentStyle xmi:type="table:DTableElementStyle" uid="_BhxtoZ6aEeqvRpofA4Qh5g" labelSize="10" defaultForegroundStyle="true"/>
       </lines>
-      <semanticElements xmi:type="structure:TransferObjectType" href="northwind-esm.model#//@elements.3/@elements.9"/>
+      <semanticElements xmi:type="structure:TransferObjectType" href="northwind-esm.model#//@elements.4"/>
       <originMapping xmi:type="description_1:LineMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='Accesspoint%20Table']/@ownedLineMappings[name='Accesspoint']"/>
       <cells xmi:type="table:DCell" uid="_ux9YgZ6ZEeqvRpofA4Qh5g" label="" column="_ux348J6ZEeqvRpofA4Qh5g">
-        <target xmi:type="structure:TransferObjectType" href="northwind-esm.model#//@elements.3/@elements.9"/>
-        <semanticElements xmi:type="structure:TransferObjectType" href="northwind-esm.model#//@elements.3/@elements.9"/>
+        <target xmi:type="structure:TransferObjectType" href="northwind-esm.model#//@elements.4"/>
+        <semanticElements xmi:type="structure:TransferObjectType" href="northwind-esm.model#//@elements.4"/>
       </cells>
       <currentStyle xmi:type="table:DTableElementStyle" uid="_ux2q0Z6ZEeqvRpofA4Qh5g" labelSize="10" defaultForegroundStyle="true"/>
+    </lines>
+    <lines xmi:type="table:DLine" uid="_ux1csJ6ZEeqvRpofA4Qh5g" label="northwind::InternalAP">
+      <target xmi:type="structure:TransferObjectType" href="northwind-esm.model#//@elements.5"/>
+      <lines xmi:type="table:DLine" uid="_ux3R4J6ZEeqvRpofA4Qh5g" label="allInternationalOrders">
+        <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.0"/>
+        <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.0"/>
+        <originMapping xmi:type="description_1:LineMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='Accesspoint%20Table']/@ownedLineMappings[name='Accesspoint']/@ownedSubLines[name='Relation']"/>
+        <cells xmi:type="table:DCell" uid="_ux8KZp6ZEeqvRpofA4Qh5g" label="northwind::services::InternationalOrderInfo" column="_ux348J6ZEeqvRpofA4Qh5g">
+          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.0"/>
+          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.0"/>
+        </cells>
+        <cells xmi:type="table:DCell" uid="_ux8KaJ6ZEeqvRpofA4Qh5g" label="true" column="_ux348p6ZEeqvRpofA4Qh5g">
+          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.0"/>
+          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.0"/>
+        </cells>
+        <cells xmi:type="table:DCell" uid="_ux8Kap6ZEeqvRpofA4Qh5g" label="true" column="_ux349J6ZEeqvRpofA4Qh5g">
+          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.0"/>
+          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.0"/>
+        </cells>
+        <cells xmi:type="table:DCell" uid="_ux8xcZ6ZEeqvRpofA4Qh5g" label="true" column="_ux349p6ZEeqvRpofA4Qh5g">
+          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.0"/>
+          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.0"/>
+        </cells>
+        <cells xmi:type="table:DCell" uid="_ux8xc56ZEeqvRpofA4Qh5g" label="0" column="_ux34-J6ZEeqvRpofA4Qh5g">
+          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.0"/>
+          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.0"/>
+        </cells>
+        <cells xmi:type="table:DCell" uid="_ux8xdZ6ZEeqvRpofA4Qh5g" label="*" column="_ux4gAJ6ZEeqvRpofA4Qh5g">
+          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.0"/>
+          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.0"/>
+        </cells>
+        <currentStyle xmi:type="table:DTableElementStyle" uid="_ux3R4Z6ZEeqvRpofA4Qh5g" labelSize="10" defaultForegroundStyle="true"/>
+      </lines>
+      <lines xmi:type="table:DLine" uid="_ux3R4p6ZEeqvRpofA4Qh5g" label="allShippers">
+        <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.1"/>
+        <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.1"/>
+        <originMapping xmi:type="description_1:LineMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='Accesspoint%20Table']/@ownedLineMappings[name='Accesspoint']/@ownedSubLines[name='Relation']"/>
+        <cells xmi:type="table:DCell" uid="_ux8xd56ZEeqvRpofA4Qh5g" label="northwind::services::ShipperInfo" column="_ux348J6ZEeqvRpofA4Qh5g">
+          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.1"/>
+          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.1"/>
+        </cells>
+        <cells xmi:type="table:DCell" uid="_ux8xeZ6ZEeqvRpofA4Qh5g" label="true" column="_ux348p6ZEeqvRpofA4Qh5g">
+          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.1"/>
+          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.1"/>
+        </cells>
+        <cells xmi:type="table:DCell" uid="_ux8xe56ZEeqvRpofA4Qh5g" label="true" column="_ux349J6ZEeqvRpofA4Qh5g">
+          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.1"/>
+          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.1"/>
+        </cells>
+        <cells xmi:type="table:DCell" uid="_ux8xfZ6ZEeqvRpofA4Qh5g" label="true" column="_ux349p6ZEeqvRpofA4Qh5g">
+          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.1"/>
+          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.1"/>
+        </cells>
+        <cells xmi:type="table:DCell" uid="_ux8xf56ZEeqvRpofA4Qh5g" label="0" column="_ux34-J6ZEeqvRpofA4Qh5g">
+          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.1"/>
+          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.1"/>
+        </cells>
+        <cells xmi:type="table:DCell" uid="_ux8xgZ6ZEeqvRpofA4Qh5g" label="*" column="_ux4gAJ6ZEeqvRpofA4Qh5g">
+          <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.1"/>
+          <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#//@elements.5/@relations.1"/>
+        </cells>
+        <currentStyle xmi:type="table:DTableElementStyle" uid="_ux3R456ZEeqvRpofA4Qh5g" labelSize="10" defaultForegroundStyle="true"/>
+      </lines>
+      <semanticElements xmi:type="structure:TransferObjectType" href="northwind-esm.model#//@elements.5"/>
+      <originMapping xmi:type="description_1:LineMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='Accesspoint%20Table']/@ownedLineMappings[name='Accesspoint']"/>
+      <cells xmi:type="table:DCell" uid="_ux5HEJ6ZEeqvRpofA4Qh5g" label="" column="_ux348J6ZEeqvRpofA4Qh5g">
+        <target xmi:type="structure:TransferObjectType" href="northwind-esm.model#//@elements.5"/>
+        <semanticElements xmi:type="structure:TransferObjectType" href="northwind-esm.model#//@elements.5"/>
+      </cells>
+      <currentStyle xmi:type="table:DTableElementStyle" uid="_ux1csZ6ZEeqvRpofA4Qh5g" labelSize="10" defaultForegroundStyle="true"/>
     </lines>
     <columns xmi:type="table:DFeatureColumn" uid="_ux348J6ZEeqvRpofA4Qh5g" label="Target" cells="_ux5HEJ6ZEeqvRpofA4Qh5g _ux8KZp6ZEeqvRpofA4Qh5g _ux8xd56ZEeqvRpofA4Qh5g _ux9YgZ6ZEeqvRpofA4Qh5g _-OMdBp6ZEeqvRpofA4Qh5g _BhyUsp6aEeqvRpofA4Qh5g" width="200" featureName="name">
       <originMapping xmi:type="description_1:FeatureColumnMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='Accesspoint%20Table']/@ownedColumnMappings[name='targetName']"/>
