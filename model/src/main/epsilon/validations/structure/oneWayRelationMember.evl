@@ -40,12 +40,6 @@ context ESM!OneWayRelationMember {
 //no constraint on updateable and deleteable
 
 //constraint on owner and target:
-
-    //owner must have mapping
-    constraint ContainerHasMappingIfDerivedAndOwnerIsTransferObjectType {
-        check: self.eContainer.mapping.isDefined()
-        message: "Container: " + self.eContainer.name + " of derived one way relation: " + self.name + " must have mapping."
-    }
     
     //target must have mapping is type is property
     constraint TargetHasMappingIfDerived {
