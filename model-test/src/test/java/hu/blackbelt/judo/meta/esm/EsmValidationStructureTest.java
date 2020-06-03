@@ -1172,30 +1172,30 @@ public class EsmValidationStructureTest {
 				+ "Derived one way relation: relation (in entity type: entityType) must bind itself."));
 	}
 
-	@Test
-	void testContainerHasMappingIfDerivedAndOwnerIsTransferObjectType() throws Exception {
-		log.info("Testing constraint: ContainerHasMappingIfDerivedAndOwnerIsTransferObjectType");
-
-		TransferObjectType target = newTransferObjectTypeBuilder().withName("target").build();
-		EntityType entityType = newEntityTypeBuilder().withName("entityType").build();
-		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
-		target.setMapping(newMappingBuilder().withTarget(entityType).build());
-
-		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
-				.withMemberType(MemberType.DERIVED)
-				.withGetterExpression("exp").withTarget(target).withCreateable(false)
-				.withDeleteable(false).withUpdateable(false).build();
-
-		TransferObjectType transferObjectType = newTransferObjectTypeBuilder().withName("transferObjectType")
-				.withRelations(ImmutableList.of(relation)).build();
-
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObjectType, target, entityType)).build();
-
-		esmModel.addContent(m);
-		runEpsilon(ImmutableList.of("ContainerHasMappingIfDerivedAndOwnerIsTransferObjectType|"
-				+ "Container: transferObjectType of derived one way relation: relation must have mapping."),
-				Collections.emptyList());
-	}
+//	@Test
+//	void testContainerHasMappingIfDerivedAndOwnerIsTransferObjectType() throws Exception {
+//		log.info("Testing constraint: ContainerHasMappingIfDerivedAndOwnerIsTransferObjectType");
+//
+//		TransferObjectType target = newTransferObjectTypeBuilder().withName("target").build();
+//		EntityType entityType = newEntityTypeBuilder().withName("entityType").build();
+//		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+//		target.setMapping(newMappingBuilder().withTarget(entityType).build());
+//
+//		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
+//				.withMemberType(MemberType.DERIVED)
+//				.withGetterExpression("exp").withTarget(target).withCreateable(false)
+//				.withDeleteable(false).withUpdateable(false).build();
+//
+//		TransferObjectType transferObjectType = newTransferObjectTypeBuilder().withName("transferObjectType")
+//				.withRelations(ImmutableList.of(relation)).build();
+//
+//		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObjectType, target, entityType)).build();
+//
+//		esmModel.addContent(m);
+//		runEpsilon(ImmutableList.of("ContainerHasMappingIfDerivedAndOwnerIsTransferObjectType|"
+//				+ "Container: transferObjectType of derived one way relation: relation must have mapping."),
+//				Collections.emptyList());
+//	}
 
 	// oneWayRelationMember.evl: kind = relation
 

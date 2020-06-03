@@ -1,13 +1,12 @@
 package hu.blackbelt.judo.meta.esm;
 
-import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newAccessPointBuilder;
-import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newExposedGraphBuilder;
+import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newActorTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newPackageBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newEntityTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newGeneralizationBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newMappingBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newTransferObjectTypeBuilder;
-import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -23,19 +22,18 @@ import com.google.common.collect.ImmutableList;
 import hu.blackbelt.epsilon.runtime.execution.api.Log;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
-import hu.blackbelt.judo.meta.esm.accesspoint.AccessPoint;
-import hu.blackbelt.judo.meta.esm.accesspoint.ExposedGraph;
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
+import hu.blackbelt.judo.meta.esm.accesspoint.Realm;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
-import hu.blackbelt.judo.meta.esm.type.StringType;
 
 public class EsmValidationAccessPointTest {
 
-	private static final Logger logger = LoggerFactory.getLogger(EsmValidationNamespaceTest.class);
+	private static final Logger logger = LoggerFactory.getLogger(EsmValidationAccessPointTest.class);
 	private final String createdSourceModelName = "urn:esm.judo-meta-esm";
 	private EsmModel esmModel;
 	private Log log = new Slf4jLog();
@@ -60,46 +58,35 @@ public class EsmValidationAccessPointTest {
 			throw ex;
 		}
 	}
-
-	@Test
-	void testAccessPointNamesAreUnique() throws Exception {
-		log.info("Testing critique: AccessPointNamesAreUnique");
-
-		AccessPoint ap1 = newAccessPointBuilder().withName("ap").build();
-		AccessPoint ap2 = newAccessPointBuilder().withName("ap").build();
-
-		Package p1 = newPackageBuilder().withName("pkg1").withElements(ap1).build();
-		Package p2 = newPackageBuilder().withName("pkg2").withElements(ap2).build();
-
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(p1, p2)).build();
-
-		esmModel.addContent(m);
-		runEpsilon(Collections.emptyList(),
-				ImmutableList.of("AccessPointNamesAreUnique|There are two or more accesspoints of the same name: ap",
-						"AccessPointNamesAreUnique|There are two or more accesspoints of the same name: ap"));
-	}
 	
-	@Test
-	void testTargetIsNotAbstractIfCreateable() throws Exception {
-		log.info("Testing constraint: TargetIsNotAbstractIfCreateable");
+    @Test
+    void testCustomRealmIsValid() throws Exception {
+        log.info("Testing constraint: CustomRealmIsValid");
 
-		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
-		AccessPoint ap = newAccessPointBuilder().withName("ap").build();
-		ExposedGraph eg = newExposedGraphBuilder().withName("eg").withGetterExpression("exp").withCreateable(true).build();
+		EntityType E1 = newEntityTypeBuilder().withName("E1").build();
+		E1.setMapping(newMappingBuilder().withTarget(E1).build());
+		TransferObjectType T1 = newTransferObjectTypeBuilder().withName("T1").build();
+		T1.setMapping(newMappingBuilder().withTarget(E1).build());
 		
-		EntityType entity = newEntityTypeBuilder().withName("entity").withAbstract_(true).build();
-		entity.setMapping(newMappingBuilder().withTarget(entity).build());
-		
-		TransferObjectType to = newTransferObjectTypeBuilder().withName("to").build();
-		to.setMapping(newMappingBuilder().withTarget(entity).build());
-		
-		ap.getExposedGraphs().add(eg);
-		eg.setTarget(to);
+		ActorType A1 = newActorTypeBuilder().withRealm(Realm.CUSTOM).withCustomRealm("").build();
+		T1.setActorType(A1);
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(str,ap, entity,to)).build();
+		EntityType E2 = newEntityTypeBuilder().withName("E2").build();
+		E2.setMapping(newMappingBuilder().withTarget(E2).build());
+		ActorType A2 = newActorTypeBuilder().withRealm(Realm.CUSTOM).withCustomRealm("").build();
+		E2.setActorType(A2);
+		
+		TransferObjectType T2 = newTransferObjectTypeBuilder().withName("T2").build();
+		ActorType A3 = newActorTypeBuilder().withRealm(Realm.CUSTOM).withCustomRealm("").build();
+		T2.setActorType(A3);
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(E1, E2, T1, T2)).build();
 
 		esmModel.addContent(m);
-		runEpsilon(ImmutableList.of("TargetIsNotAbstractIfCreateable|Creatable exposed graph's (eg) target must be mapped to non abstract entity type: entity"),
+		runEpsilon(ImmutableList.of(
+				"CustomRealmIsValid|Realm name must be defined if realm is CUSTOM of Transfer Object Type: T1",
+				"CustomRealmIsValid|Realm name must be defined if realm is CUSTOM of Transfer Object Type: E2",
+				"CustomRealmIsValid|Realm name must be defined if realm is CUSTOM of Transfer Object Type: T2"),
 				Collections.emptyList());
-	}
+    }
 }

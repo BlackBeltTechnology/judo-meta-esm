@@ -160,8 +160,8 @@
       <eOperations name="isUpdateAllowed" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isDeleteAllowed" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isReadOnly" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
-      <eOperations name="moveDown"/>
-      <eOperations name="moveUp"/>
+      <eOperations name="moveDown" lowerBound="1" eType="#//structure/RelationFeature"/>
+      <eOperations name="moveUp" lowerBound="1" eType="#//structure/RelationFeature"/>
       <eOperations name="getSimpleDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="isVisible" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="getMember" lowerBound="1" eType="#//structure/RelationFeature"/>
@@ -192,8 +192,8 @@
     <eClassifiers xsi:type="ecore:EClass" name="DataFeature" abstract="true" eSuperTypes="#//structure/PrimitiveTypedElement #//structure/DataFeatureReference">
       <eOperations name="getSeparator" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="isReadOnly" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
-      <eOperations name="moveDown"/>
-      <eOperations name="moveUp"/>
+      <eOperations name="moveDown" lowerBound="1" eType="#//structure/DataFeature"/>
+      <eOperations name="moveUp" lowerBound="1" eType="#//structure/DataFeature"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="defaultExpression" eType="#//expression/DataExpression"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="inherited" eType="#//structure/InheritedDataFeatureReference"
           containment="true"/>
@@ -227,6 +227,8 @@
       <eOperations name="getOperationReferenceByName" eType="#//operation/OperationReference">
         <eParameters name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       </eOperations>
+      <eOperations name="isAccesspoint" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="isDemoAccesspoint" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="mapping" eType="#//structure/Mapping"
           containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="operations" upperBound="-1"
@@ -236,6 +238,8 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="table" eType="#//ui/TransferObjectTable"
           containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="view" eType="#//ui/TransferObjectView"
+          containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="actorType" eType="#//accesspoint/ActorType"
           containment="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="InvariantConstraint" eSuperTypes="#//namespace/NamedElement">
@@ -293,26 +297,17 @@
   </eSubpackages>
   <eSubpackages name="accesspoint" nsURI="http://blackbelt.hu/judo/meta/esm/accesspoint"
       nsPrefix="accesspoint">
-    <eClassifiers xsi:type="ecore:EClass" name="AccessPoint" eSuperTypes="#//namespace/NamespaceElement">
-      <eStructuralFeatures xsi:type="ecore:EReference" name="exposedGraphs" upperBound="-1"
-          eType="#//accesspoint/ExposedGraph" containment="true"/>
+    <eClassifiers xsi:type="ecore:EClass" name="ActorType">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="demo" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="false"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="realm" lowerBound="1"
+          eType="#//accesspoint/Realm" defaultValueLiteral="PUBLIC"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="customRealm" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="ExposedGraph" eSuperTypes="#//structure/StaticNavigation">
-      <eOperations name="getCRUDLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-      <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-      <eOperations name="getLineDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="deleteable" lowerBound="1"
-          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
-          defaultValueLiteral="false"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="createable" lowerBound="1"
-          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
-          defaultValueLiteral="false"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="updateable" lowerBound="1"
-          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
-          defaultValueLiteral="false"/>
+    <eClassifiers xsi:type="ecore:EEnum" name="Realm">
+      <eLiterals name="PUBLIC"/>
+      <eLiterals name="CUSTOM" value="1"/>
     </eClassifiers>
   </eSubpackages>
   <eSubpackages name="gui" nsURI="http://blackbelt.hu/judo/meta/esm/gui" nsPrefix="gui">
@@ -506,8 +501,8 @@
       <eOperations name="getSeparator" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="getLineDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="getInputDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-      <eOperations name="moveDown"/>
-      <eOperations name="moveUp"/>
+      <eOperations name="moveDown" lowerBound="1" eType="#//operation/Operation"/>
+      <eOperations name="moveUp" lowerBound="1" eType="#//operation/Operation"/>
       <eOperations name="getMember" lowerBound="1" eType="#//operation/Operation"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="faults" upperBound="-1"
           eType="#//operation/Parameter" containment="true"/>
@@ -581,8 +576,8 @@
           defaultValueLiteral="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Component" abstract="true" eSuperTypes="#//ui/FormElement">
-      <eOperations name="moveUp"/>
-      <eOperations name="moveDown"/>
+      <eOperations name="moveUp" lowerBound="1" eType="#//ui/Component"/>
+      <eOperations name="moveDown" lowerBound="1" eType="#//ui/Component"/>
       <eOperations name="getEffectiveBasis" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
       <eOperations name="getEffectiveGrow" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="getEffectiveAlignSelf" lowerBound="1" eType="#//ui/Align"/>
@@ -632,8 +627,8 @@
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Column" abstract="true" eSuperTypes="#//ui/VisualElement">
-      <eOperations name="moveDown"/>
-      <eOperations name="moveUp"/>
+      <eOperations name="moveDown" lowerBound="1" eType="#//ui/Column"/>
+      <eOperations name="moveUp" lowerBound="1" eType="#//ui/Column"/>
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="visible" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
