@@ -460,20 +460,12 @@ public class Services {
     public static Boolean deleteReference(ClassReference self) {
     	if (self instanceof Mapping) {
     		Class owner = (Class)self.eContainer();
-    		Iterator<DataFeature> dataFeatureIter = owner.getAttributes().iterator();
-    		
-        	while (dataFeatureIter.hasNext()) {
-        		DataMember attr = (DataMember)dataFeatureIter.next();
-        		attr.setMemberType(MemberType.STORED);
-        	}
-
     		Iterator<RelationFeature> relationFeatureIter = owner.getRelations().iterator();
 
     		while (relationFeatureIter.hasNext()) {
         		RelationFeature relation = relationFeatureIter.next();
 
-        		if (relation instanceof OneWayRelationMember) {
-        			((OneWayRelationMember)relation).setMemberType(MemberType.STORED);
+        		if (relation instanceof OneWayRelationMember && relation.getMemberType() == MemberType.STORED) {
         			((OneWayRelationMember)relation).setRelationKind(RelationKind.AGGREGATION);
         		}
         	}
