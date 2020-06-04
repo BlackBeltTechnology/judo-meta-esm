@@ -836,7 +836,10 @@ public class Services {
 		
 		if (self instanceof EntityType)
 			rel.setBinding(rel);
-	
+		
+		if (!self.isMapped())
+			rel.setRelationKind(RelationKind.AGGREGATION);
+		
 		rel.setInherited(StructureFactory.eINSTANCE.createInheritedRelationFeatureReference());
 		
 		return rel;
