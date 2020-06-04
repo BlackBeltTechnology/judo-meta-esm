@@ -465,8 +465,11 @@ public class Services {
     		while (relationFeatureIter.hasNext()) {
         		RelationFeature relation = relationFeatureIter.next();
 
-        		if (relation instanceof OneWayRelationMember && relation.getMemberType() == MemberType.STORED) {
-        			((OneWayRelationMember)relation).setRelationKind(RelationKind.AGGREGATION);
+        		if (relation instanceof OneWayRelationMember) {
+        			if (relation.getMemberType() == MemberType.BOUND)
+        				((OneWayRelationMember)relation).setMemberType(MemberType.STORED);
+        			if (relation.getMemberType() == MemberType.STORED)
+        				((OneWayRelationMember)relation).setRelationKind(RelationKind.AGGREGATION);
         		}
         	}
 
@@ -488,7 +491,7 @@ public class Services {
     	}
     	
 		EcoreUtil.remove(self);
-    	    	
+    	
     	return true;
     }
     
