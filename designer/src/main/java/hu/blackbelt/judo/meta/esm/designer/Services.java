@@ -477,9 +477,14 @@ public class Services {
         		OneWayRelationMember relation = (OneWayRelationMember)oneWayRelationIter.next();
         		
         		if (relation.getTarget() == owner) {
-        			relation.setMemberType(MemberType.STORED);
+            		Class source = (Class)relation.eContainer();
+            		
+        			relation.setMemberType(MemberType.STORED);        
+        			
+        			if (!source.isMapped())
+        				relation.setRelationKind(RelationKind.AGGREGATION);
         		}
-        	}    	
+        	}
     	}
     	
 		EcoreUtil.remove(self);
