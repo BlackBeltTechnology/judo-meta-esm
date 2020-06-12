@@ -180,9 +180,9 @@ public class EsmUtils {
     			.map(r -> r.getName());
     	
     	Set<OneWayRelationMember> boundRelations = getAllOneWayRelationMembers(transferObject).stream()
-    			.filter(r -> r.getMemberType() == MemberType.BOUND).collect(Collectors.toSet());
+    			.filter(r -> r.getMemberType() == MemberType.MAPPED).collect(Collectors.toSet());
     	Set<DataMember> boundAttributes = getAllDataMembers(transferObject).stream()
-    			.filter(a -> a.getMemberType() == MemberType.BOUND).collect(Collectors.toSet());
+    			.filter(a -> a.getMemberType() == MemberType.MAPPED).collect(Collectors.toSet());
     	
     	Set<String> names = Stream.concat(rNames, aNames).collect(Collectors.toSet());
     	

@@ -361,7 +361,7 @@ public class Services {
     	attr.setName(dataFeature.getName());
     	attr.setDataType(dataFeature.getDataType());
     	attr.setRequired(dataFeature.isRequired());
-    	attr.setMemberType(MemberType.BOUND);
+    	attr.setMemberType(MemberType.MAPPED);
     	attr.setBinding(dataFeature);
     	attr.setGetterExpression("");
     	attr.setDefaultExpression("");
@@ -378,7 +378,7 @@ public class Services {
     	rel.setTarget(relationFeature.getTarget());
     	rel.setLower(relationFeature.getLower());
     	rel.setUpper(relationFeature.getUpper());
-    	rel.setMemberType(MemberType.BOUND);
+    	rel.setMemberType(MemberType.MAPPED);
     	rel.setBinding(relationFeature);
     	rel.setGetterExpression("");
     	rel.setDefaultExpression("");
@@ -466,11 +466,24 @@ public class Services {
         		RelationFeature relation = relationFeatureIter.next();
 
         		if (relation instanceof OneWayRelationMember) {
-        			if (relation.getMemberType() == MemberType.BOUND)
-        				((OneWayRelationMember)relation).setMemberType(MemberType.STORED);
-        			if (relation.getMemberType() == MemberType.STORED)
+        			if (relation.getMemberType() == MemberType.MAPPED) {
+        				((OneWayRelationMember)relation).setMemberType(MemberType.TRANSIENT);
+        				((OneWayRelationMember)relation).setBinding(null);
+        			}
+        			if (relation.getMemberType() == MemberType.TRANSIENT)
         				((OneWayRelationMember)relation).setRelationKind(RelationKind.AGGREGATION);
         		}
+        	}
+
+    		Iterator<DataFeature> dataFeatureIter = owner.getAttributes().iterator();
+
+    		while (dataFeatureIter.hasNext()) {
+        		DataMember attr = (DataMember)dataFeatureIter.next();
+
+    			if (attr.getMemberType() == MemberType.MAPPED) {
+    				attr.setMemberType(MemberType.TRANSIENT);
+    				attr.setBinding(null);
+    			}
         	}
 
     		EList<EObject> relations = getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("OneWayRelationMember"));
@@ -480,12 +493,8 @@ public class Services {
         		OneWayRelationMember relation = (OneWayRelationMember)oneWayRelationIter.next();
         		
         		if (relation.getTarget() == owner) {
-            		Class source = (Class)relation.eContainer();
-            		
-        			relation.setMemberType(MemberType.STORED);        
-        			
-        			if (!source.isMapped())
-        				relation.setRelationKind(RelationKind.AGGREGATION);
+        			relation.setMemberType(MemberType.TRANSIENT);        
+       				relation.setRelationKind(RelationKind.AGGREGATION);
         		}
         	}
     	}
@@ -711,9 +720,12 @@ public class Services {
 		attr.setDefaultExpression("");
 		attr.setGetterExpression("");
 		
-		if (self instanceof EntityType)
+		if (self instanceof EntityType) {
 			attr.setBinding(attr);
-	
+		} else {
+			attr.setMemberType(MemberType.TRANSIENT);
+		}
+		
 		attr.setInherited(StructureFactory.eINSTANCE.createInheritedDataFeatureReference());
 		
 		return attr;
@@ -834,11 +846,12 @@ public class Services {
 		rel.setGetterExpression("");
 		rel.setRangeExpression("");
 		
-		if (self instanceof EntityType)
+		if (self instanceof EntityType) {
 			rel.setBinding(rel);
-		
-		if (!self.isMapped())
+		} else {
+			rel.setMemberType(MemberType.TRANSIENT);
 			rel.setRelationKind(RelationKind.AGGREGATION);
+		}
 		
 		rel.setInherited(StructureFactory.eINSTANCE.createInheritedRelationFeatureReference());
 		

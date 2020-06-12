@@ -168,6 +168,7 @@
       <eOperations name="isComposition" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isAggregation" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isAssociation" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="isCRUDAllowed" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="reverseCascadeDelete"
           lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="false"/>
@@ -229,6 +230,7 @@
       </eOperations>
       <eOperations name="isAccesspoint" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isDemoAccesspoint" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="isAbstract" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="mapping" eType="#//structure/Mapping"
           containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="operations" upperBound="-1"
@@ -261,7 +263,8 @@
     <eClassifiers xsi:type="ecore:EEnum" name="MemberType">
       <eLiterals name="STORED"/>
       <eLiterals name="DERIVED" value="1"/>
-      <eLiterals name="BOUND" value="2"/>
+      <eLiterals name="MAPPED" value="2"/>
+      <eLiterals name="TRANSIENT" value="3"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="RelationKind">
       <eLiterals name="ASSOCIATION"/>
