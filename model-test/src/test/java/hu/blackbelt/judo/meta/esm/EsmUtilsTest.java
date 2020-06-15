@@ -28,12 +28,10 @@ import hu.blackbelt.judo.meta.esm.operation.OperationModifier;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
-//import hu.blackbelt.judo.meta.esm.structure.DataMemberType;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.RelationKind;
-//import hu.blackbelt.judo.meta.esm.structure.RelationMemberType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
 import lombok.extern.slf4j.Slf4j;
@@ -157,19 +155,19 @@ public class EsmUtilsTest {
     	
     	
     	DataMember boundUnitPrice = newDataMemberBuilder().withName("boundUnitPrice")
-    			.withMemberType(MemberType.BOUND)
+    			.withMemberType(MemberType.MAPPED)
     			.withBinding(unitPrice)
     			.withDataType(numeric).withRequired(true).build();
     	orderItem.getAttributes().add(boundUnitPrice);
     	
     	DataMember boundQuantity = newDataMemberBuilder().withName("boundQuantity")
-    			.withMemberType(MemberType.BOUND)
+    			.withMemberType(MemberType.MAPPED)
     			.withBinding(quantity)
     			.withDataType(numeric).withRequired(true).build();
     	orderItem.getAttributes().add(boundQuantity);
     	
     	OneWayRelationMember productInfos = newOneWayRelationMemberBuilder().withName("products").withTarget(productInfo)
-    			.withMemberType(MemberType.BOUND)
+    			.withMemberType(MemberType.MAPPED)
     			.withBinding(products)
     			.withLower(1).withUpper(1).build();
     	orderItem.getRelations().add(productInfos);

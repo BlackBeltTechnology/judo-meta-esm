@@ -33,6 +33,7 @@ import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.type.StringType;
@@ -569,7 +570,7 @@ public class EsmValidationOperationTest {
 				.withBound(true).withBinding("binding")
 				.build();
 		
-		DataMember attribute = newDataMemberBuilder().withName("static").withDataType(str).build();
+		DataMember attribute = newDataMemberBuilder().withName("static").withDataType(str).withMemberType(MemberType.TRANSIENT).build();
 		
 		Operation staticOp1 = newOperationBuilder().withName("static").withModifier(OperationModifier.STATIC)
 				.withBinding(staticBinding.getFQName())
