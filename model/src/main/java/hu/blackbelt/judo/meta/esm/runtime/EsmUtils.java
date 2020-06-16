@@ -29,7 +29,7 @@ import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
-import hu.blackbelt.judo.meta.esm.operation.OperationModifier;
+import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
@@ -226,7 +226,7 @@ public class EsmUtils {
     public static Set<String> getInheritedStaticOperationNames(final hu.blackbelt.judo.meta.esm.structure.Class type) {
         return getAllSuperTypes(type).stream()
         		.flatMap(e -> ((TransferObjectType) e).getOperations().stream())
-        		.filter(o -> o.getModifier() == OperationModifier.STATIC)
+        		.filter(o -> o.getOperationType() == OperationType.STATIC)
                 .map(r -> r.getName())
                 .collect(Collectors.toSet());
     }
@@ -240,7 +240,7 @@ public class EsmUtils {
     public static Set<String> getInheritedNonStaticOperationNames(final hu.blackbelt.judo.meta.esm.structure.Class type) {
         return getAllSuperTypes(type).stream()
         		.flatMap(e -> ((TransferObjectType) e).getOperations().stream())
-        		.filter(o -> o.getModifier() != OperationModifier.STATIC)
+        		.filter(o -> o.getOperationType() != OperationType.STATIC)
                 .map(n -> n.getName())
                 .collect(Collectors.toSet());
     }
@@ -334,7 +334,7 @@ public class EsmUtils {
         type.getGeneralizations().stream()
                 .forEach(s -> {
                     final Optional<Operation> operation = ((TransferObjectType)s.getTarget()).getOperations().stream()
-                            .filter(o -> o.getName().equalsIgnoreCase(name) && o.getModifier() == OperationModifier.NONE).findAny();
+                            .filter(o -> o.getName().equalsIgnoreCase(name) && o.getOperationType() == OperationType.INSTANCE).findAny();
                     if (operation.isPresent()) implementations.add(operation.get());
                     else implementations.addAll(getInheritedNonAbstractOperationsByName(s.getTarget(), name));
                 });
@@ -347,7 +347,7 @@ public class EsmUtils {
         type.getGeneralizations().stream()
                 .forEach(s -> {
                     final Optional<Operation> operation = ((TransferObjectType)s.getTarget()).getOperations().stream()
-                            .filter(o -> o.getName().equalsIgnoreCase(name) && o.getModifier() == OperationModifier.STATIC).findAny();
+                            .filter(o -> o.getName().equalsIgnoreCase(name) && o.getOperationType() == OperationType.STATIC).findAny();
                     if (operation.isPresent()) implementations.add(operation.get());
                     else implementations.addAll(getInheritedStaticOperationsByName(s.getTarget(), name));
                 });
@@ -376,7 +376,7 @@ public class EsmUtils {
 
     public static EList<Operation> getAllOperationsOfEntityType(final EntityType entityType, final boolean staticOperation, final boolean withImplementation) {
         final EList<Operation> newOperations = ECollections.asEList(entityType.getOperations().stream()
-                .filter(op -> staticOperation ? op.getModifier() == OperationModifier.STATIC : op.getModifier() != OperationModifier.STATIC)
+                .filter(op -> staticOperation ? op.getOperationType() == OperationType.STATIC : op.getOperationType() != OperationType.STATIC)
                 .collect(Collectors.toList()));
         final EList<EntityType> visited = new BasicEList<>();
         visited.add(entityType);
@@ -385,8 +385,8 @@ public class EsmUtils {
 
     private static EList<Operation> collectAllOperationsOfSuperEntityTypes(final EntityType entityType, final EList<Operation> operationsCollected, final boolean staticOperation, final boolean withImplementation, final EList<EntityType> visited) {
         final List<Operation> newOperations = entityType.getOperations().stream()
-                .filter(op -> staticOperation ? op.getModifier() == OperationModifier.STATIC : op.getModifier() != OperationModifier.STATIC)
-                .filter(op -> withImplementation ? op.getModifier() != OperationModifier.ABSTRACT : true)
+                .filter(op -> staticOperation ? op.getOperationType() == OperationType.STATIC : op.getOperationType() != OperationType.STATIC)
+                .filter(op -> withImplementation ? op.getOperationType() != OperationType.ABSTRACT : true)
                 .filter(op -> !operationsCollected.stream().anyMatch(oc -> Objects.equals(oc.getName(), op.getName())))
                 .collect(Collectors.toList());
 
@@ -407,7 +407,7 @@ public class EsmUtils {
 
     public static EList<Operation> getAllOperationsOfTransferObjectType(final TransferObjectType transferObjectType, final boolean staticOperation, final boolean withImplementation) {
         final EList<Operation> newOperations = ECollections.asEList(transferObjectType.getOperations().stream()
-                .filter(op -> staticOperation ? op.getModifier() == OperationModifier.STATIC : op.getModifier() != OperationModifier.STATIC)
+                .filter(op -> staticOperation ? op.getOperationType() == OperationType.STATIC : op.getOperationType() != OperationType.STATIC)
                 .collect(Collectors.toList()));
         final EList<TransferObjectType> visited = new BasicEList<>();
         visited.add(transferObjectType);
@@ -416,7 +416,7 @@ public class EsmUtils {
 
     private static EList<Operation> collectAllOperationsOfSuperTransferObjectTypes(final TransferObjectType transferObjectType, final EList<Operation> operationsCollected, final boolean staticOperation, final boolean withImplementation, final EList<TransferObjectType> visited) {
         final List<Operation> newOperations = transferObjectType.getOperations().stream()
-                .filter(op -> staticOperation ? op.getModifier() == OperationModifier.STATIC : op.getModifier() != OperationModifier.STATIC)
+                .filter(op -> staticOperation ? op.getOperationType() == OperationType.STATIC : op.getOperationType() != OperationType.STATIC)
                 .filter(op -> !operationsCollected.stream().anyMatch(oc -> Objects.equals(oc.getName(), op.getName())))
                 .collect(Collectors.toList());
 
@@ -473,11 +473,11 @@ public class EsmUtils {
     }
 
     public static Optional<Operation> resolveBindingOfOperation(final TransferObjectType transferObjectType, final Operation transferOperation) {
-        if (!transferOperation.isBound()) {
+        if (transferOperation.getOperationType() != OperationType.MAPPED) {
             return Optional.empty();
         }
 
-        if (transferOperation.getModifier() == OperationModifier.STATIC) {
+        if (transferOperation.getOperationType() == OperationType.STATIC) {
             return getAllContents(transferObjectType, Operation.class)
                     .filter(op -> Objects.equals(getTransferOperationFQName(op), transferOperation.getBinding()))
                     .findAny();
