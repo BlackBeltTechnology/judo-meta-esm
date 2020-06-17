@@ -1069,29 +1069,35 @@ public class Services {
     	return result;
     }
 
-    // returns true if two operations are compatible
-    public static boolean isOperationCompatible(Operation self, Operation operation) {
-    	if (!areParametersCompatible(self, operation)) return false;
+    // returns true if two operations are identical
+    public static boolean isOperationIdentical(Operation self, Operation operation) {
+    	if (!isOperationCompatible(self, operation)) return false;
 
     	return self.getName().equalsIgnoreCase(operation.getName());
     }
+
+    // returns true if two operations are compatible
+    public static boolean isOperationCompatible(Operation self, Operation operation) {
+    	if (self.getOperationType() == OperationType.STATIC ^ operation.getOperationType() == OperationType.STATIC) return false;
+    	if (!areParametersCompatible(self, operation)) return false;
+
+    	return true;
+    }
     
     // returns true if two operations are compatible from static and parameters point of view
-    public static boolean areParametersCompatible(Operation self, Operation operation) {
-    	if (self.getOperationType() == OperationType.STATIC ^ operation.getOperationType() == OperationType.STATIC) return false;
-    	
+    public static boolean areParametersCompatible(Operation self, Operation operation) {    	
 		if (self.getInput() != null ^ operation.getInput() != null) return false;
     	if (self.getInput() != null && operation.getInput() != null) {
-    		if (!self.getInput().getTarget().equals(operation.getInput().getTarget())) return false;
     		if (self.getInput().getLower() != operation.getInput().getLower()) return false;
     		if (self.getInput().getUpper() != operation.getInput().getUpper()) return false;
+   			if (!self.getInput().getTarget().equals(operation.getInput().getTarget())) return false;
     	}
     	
 		if (self.getOutput() != null ^ operation.getOutput() != null) return false;
     	if (self.getOutput() != null && operation.getOutput() != null) {
-    		if (!self.getOutput().getTarget().equals(operation.getOutput().getTarget())) return false;
     		if (self.getOutput().getLower() != operation.getOutput().getLower()) return false;
     		if (self.getOutput().getUpper() != operation.getOutput().getUpper()) return false;
+    		if (!self.getOutput().getTarget().equals(operation.getOutput().getTarget())) return false;
     	}
 
     	return true;
@@ -1114,15 +1120,15 @@ public class Services {
     	getInheritedOperations(self).stream()
     		.filter(inheritedOperation -> inheritedOperation.getOperationType() != OperationType.ABSTRACT)
 	    	.filter(inheritedOperation -> self.getOperations().stream()
-	    			.noneMatch(localOperation -> isOperationCompatible(localOperation, inheritedOperation)))
+	    			.noneMatch(localOperation -> isOperationIdentical(localOperation, inheritedOperation)))
 			.forEach(result::add);
     	
     	getInheritedOperations(self).stream()
 			.filter(inheritedOperation -> inheritedOperation.getOperationType() == OperationType.ABSTRACT)
     		.filter(inheritedOperation -> self.getOperations().stream()
-    				.noneMatch(localOperation -> isOperationCompatible(localOperation, inheritedOperation)))
+    				.noneMatch(localOperation -> isOperationIdentical(localOperation, inheritedOperation)))
     		.filter(inheritedOperation -> result.stream()
-    				.noneMatch(localOperation -> isOperationCompatible(localOperation, inheritedOperation)))
+    				.noneMatch(localOperation -> isOperationIdentical(localOperation, inheritedOperation)))
     		.forEach(result::add);
     	
     	return result;
@@ -1133,7 +1139,9 @@ public class Services {
     	
     	for (Class cls : self.getSuperClasses()) {
     		if (cls instanceof TransferObjectType) {
-    			result.addAll(getAllOperations((TransferObjectType)cls));
+    			getAllOperations((TransferObjectType)cls).stream()
+    			.filter(op -> op.getOperationType() != OperationType.STATIC)
+    			.forEach(result::add);
     		}
     	}
 
