@@ -242,14 +242,14 @@
         <genOperations ecoreOperation="esm.ecore#//structure/DataMember/getMember"
             body="return this;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/DataMember/isValidMapping"
-            body="hu.blackbelt.judo.meta.esm.structure.TransferObjectType owner = (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.eContainer();&#xA;&#xA;return this.getBinding() != null &amp;&amp; owner.isMapped() &amp;&amp; owner.getMapping().getTarget().getAllAttributes().contains(this.getBinding()) &amp;&amp; this.getDataType() == this.getBinding().getDataType();"/>
+            body="hu.blackbelt.judo.meta.esm.structure.TransferObjectType owner = (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.eContainer();&#xA;&#xA;return this.getBinding() != null &amp;&amp; owner.isMapped() &amp;&amp; owner.getMapping().getTarget().getAllAttributes().contains(this.getBinding()) &amp;&amp; this.getDataType() == this.getBinding().getDataType() &amp;&amp; this.isRequired() == this.getBinding().isRequired();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/OneWayRelationMember">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//structure/OneWayRelationMember/binding"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/OneWayRelationMember/getterExpression"/>
         <genOperations ecoreOperation="esm.ecore#//structure/OneWayRelationMember/isValidMapping"
-            body="hu.blackbelt.judo.meta.esm.structure.TransferObjectType source = (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.eContainer();&#xA;hu.blackbelt.judo.meta.esm.structure.TransferObjectType target = (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.getTarget();&#xA;&#xA;return this.getBinding() != null &amp;&amp; target.isMapped() &amp;&amp; source.isMapped() &amp;&amp; source.getMapping().getTarget().getAllRelations().contains(this.getBinding()) &amp;&amp; this.getBinding().getTarget() == target.getMapping().getTarget();"/>
+            body="hu.blackbelt.judo.meta.esm.structure.TransferObjectType source = (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.eContainer();&#xA;hu.blackbelt.judo.meta.esm.structure.TransferObjectType target = (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.getTarget();&#xA;&#xA;return this.getBinding() != null &amp;&amp; target.isMapped() &amp;&amp; source.isMapped() &amp;&amp; source.getMapping().getTarget().getAllRelations().contains(this.getBinding()) &amp;&amp; this.getBinding().getTarget() == target.getMapping().getTarget() &amp;&amp; this.getLower() == this.getBinding().getLower() &amp;&amp; this.getUpper() == this.getBinding().getUpper();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/Generalization"/>
       <genClasses ecoreClass="esm.ecore#//structure/ClassReference">
