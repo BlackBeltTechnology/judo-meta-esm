@@ -511,6 +511,15 @@
       <eOperations name="moveUp" lowerBound="1" eType="#//operation/Operation"/>
       <eOperations name="getMember" lowerBound="1" eType="#//operation/Operation"/>
       <eOperations name="isValidMapping" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="areParametersIdentical" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+        <eParameters name="operation" eType="#//operation/Operation"/>
+      </eOperations>
+      <eOperations name="isOperationCompatible" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+        <eParameters name="operation" eType="#//operation/Operation"/>
+      </eOperations>
+      <eOperations name="isOperationIdentical" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+        <eParameters name="operation" eType="#//operation/Operation"/>
+      </eOperations>
       <eStructuralFeatures xsi:type="ecore:EReference" name="faults" upperBound="-1"
           eType="#//operation/Parameter" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="input" eType="#//operation/Parameter"
