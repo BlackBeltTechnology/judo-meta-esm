@@ -13,16 +13,16 @@ context ESM!TransferObjectType {
         message: "Target of transfer object type (" + self.name + ") mapping must be entity type"
     }
     
-    constraint InheritedStaticOperationParametersAreValid {
-    	check: esmUtils.getAllSuperTypes(self).collect(s | s.operations).flatten().select(o | o.modifier == ESM!OperationModifier#STATIC)
-    		.forAll(o | esmUtils.getAllSuperTypes(self).collect(s | s.operations).flatten().select(o | o.modifier == ESM!OperationModifier#STATIC)
+  	constraint InheritedStaticOperationParametersAreValid {
+    	check: esmUtils.getAllSuperTypes(self).collect(s | s.operations).flatten().select(o | o.operationType == ESM!OperationType#STATIC)
+    		.forAll(o | esmUtils.getAllSuperTypes(self).collect(s | s.operations).flatten().select(o | o.operationType == ESM!OperationType#STATIC)
     			.forAll(other | o.name.toLowerCase() == other.name.toLowerCase() implies esmUtils.parametersAreCompatible(o,other)))
     	message: "Inherited static operations of " + self.name + " must have the same parameters."
     }
     
     constraint InheritedNonStaticOperationParametersAreValid {
-    	check: esmUtils.getAllSuperTypes(self).collect(s | s.operations).flatten().select(o | o.modifier <> ESM!OperationModifier#STATIC)
-    		.forAll(o | esmUtils.getAllSuperTypes(self).collect(s | s.operations).flatten().select(o | o.modifier <> ESM!OperationModifier#STATIC)
+    	check: esmUtils.getAllSuperTypes(self).collect(s | s.operations).flatten().select(o | o.operationType <> ESM!OperationType#STATIC)
+    		.forAll(o | esmUtils.getAllSuperTypes(self).collect(s | s.operations).flatten().select(o | o.operationType <> ESM!OperationType#STATIC)
     			.forAll(other | o.name.toLowerCase() == other.name.toLowerCase() implies esmUtils.parametersAreCompatible(o,other)))
     	message: "Inherited operations of " + self.name + " must have the same parameters."
     }
@@ -38,9 +38,9 @@ context ESM!TransferObjectType {
         check: esmUtils.getAllSuperTypes(self)
         	.select(s | s.isKindOf(ESM!TransferObjectType))
         	.collect(s | s.operations).flatten()
-        	.select(o | o.modifier <> ESM!OperationModifier#STATIC).collect(o | o.name.toLowerCase())
+        	.select(o | o.operationType <> ESM!OperationType#STATIC).collect(o | o.name.toLowerCase())
         	.forAll(opName | esmUtils.getInheritedNonAbstractOperationsByName(self,opName).size() > 1 implies
-        		self.operations.exists(o | o.name.toLowerCase() == opName.toLowerCase() and o.modifier == ESM!OperationModifier#NONE))
+        		self.operations.exists(o | o.name.toLowerCase() == opName.toLowerCase() and o.operationType <> ESM!OperationType#STATIC))
         message: "Operations in " + self.name + " must be implemented, because more than one implementations of the same operations are inherited"
     }
     
@@ -49,9 +49,9 @@ context ESM!TransferObjectType {
         check: esmUtils.getAllSuperTypes(self)
         	.select(s | s.isKindOf(ESM!TransferObjectType))
         	.collect(s | s.operations).flatten()
-        	.select(o | o.modifier == ESM!OperationModifier#STATIC).collect(o | o.name.toLowerCase())
+        	.select(o | o.operationType == ESM!OperationType#STATIC).collect(o | o.name.toLowerCase())
         	.forAll(opName | esmUtils.getInheritedStaticOperationsByName(self,opName).size() > 1 implies
-        		self.operations.exists(o | o.name.toLowerCase() == opName.toLowerCase() and o.modifier == ESM!OperationModifier#STATIC))
+        		self.operations.exists(o | o.name.toLowerCase() == opName.toLowerCase() and o.operationType == ESM!OperationType#STATIC))
         message: "Static operations in " + self.name + " must be implemented, because more than one implementations of the same operations are inherited"
     }
     

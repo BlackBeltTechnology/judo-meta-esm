@@ -11,4 +11,9 @@ context ESM!EntityType {
         check: self.mapping.isDefined() and self.mapping.target = self
         message: "Entity type: " + self.name + " must have mapping with a target pointing to the entity type"
 	}
+	
+	constraint EntityTypeMustBeAbstractIfAnOperationIsAbstract {
+		check: esmUtils.getAllAbstractOperationsWithoutImplementation(self).size() > 0 implies self.abstract
+		message: "Entity type: " + self.name + " must be abstract if it has abstract operations: " + esmUtils.getAllAbstractOperationsWithoutImplementation(self).concat(",")
+	}
 }

@@ -21,8 +21,8 @@ import java.util.Collection;
 import java.util.Collections;
 
 import org.eclipse.emf.common.util.URI;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -34,7 +34,7 @@ import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionExcep
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
-import hu.blackbelt.judo.meta.esm.operation.OperationModifier;
+import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
@@ -67,6 +67,7 @@ public class EsmValidationUITest {
 
 	private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
 		try {
+			Assertions.assertTrue(esmModel.isValid());
 			EsmEpsilonValidator.validateEsm(log, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
 					expectedErrors, expectedWarnings);
 		} catch (EvlScriptExecutionException ex) {
@@ -124,18 +125,18 @@ public class EsmValidationUITest {
 		relation3.setBinding(relation3);
 		other.getRelations().add(relation3);
 
-		Operation operation1 = newOperationBuilder().withName("operation1").withModifier(OperationModifier.NONE)
+		Operation operation1 = newOperationBuilder().withName("operation1").withOperationType(OperationType.INSTANCE)
 				.withCustomImplementation(false).withBinding("").withBody("// to do").build();
 
-		Operation operation2 = newOperationBuilder().withName("operation2").withModifier(OperationModifier.NONE)
+		Operation operation2 = newOperationBuilder().withName("operation2").withOperationType(OperationType.INSTANCE)
 				.withCustomImplementation(false).withBinding("").withBody("// to do").build();
 
 		entityType.getOperations().addAll(ImmutableList.of(operation1, operation2));
 
-		Operation operation3 = newOperationBuilder().withName("operation3").withModifier(OperationModifier.NONE)
+		Operation operation3 = newOperationBuilder().withName("operation3").withOperationType(OperationType.INSTANCE)
 				.withCustomImplementation(false).withBinding("").withBody("// to do").build();
 
-		Operation operation4 = newOperationBuilder().withName("operation4").withModifier(OperationModifier.NONE)
+		Operation operation4 = newOperationBuilder().withName("operation4").withOperationType(OperationType.INSTANCE)
 				.withCustomImplementation(false).withBinding("").withBody("// to do").build();
 
 		other.getOperations().addAll(ImmutableList.of(operation3, operation4));

@@ -23,7 +23,7 @@ context ESM!RelationFeature {
 //if reverse cascade delete is true, upper cardinality must be 1
     constraint ReverseCascadeDeleteCardinalityIsValid {
         guard: self.reverseCascadeDelete
-        check : self.upper == 1
+        check: self.upper == 1
         message: "Cascade delete behavior only allowed on endpoints if their upper cardinality is 1: " + self.name
     }
     

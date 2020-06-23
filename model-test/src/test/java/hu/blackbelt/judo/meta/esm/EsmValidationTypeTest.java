@@ -1,32 +1,29 @@
 package hu.blackbelt.judo.meta.esm;
 
-import static hu.blackbelt.epsilon.runtime.execution.ExecutionContext.executionContextBuilder;
-import static hu.blackbelt.epsilon.runtime.execution.contexts.EvlExecutionContext.evlExecutionContextBuilder;
-import static hu.blackbelt.epsilon.runtime.execution.model.emf.WrappedEmfModelContext.wrappedEmfModelContextBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
-import static hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport.esmModelResourceSupportBuilder;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newEnumerationMemberBuilder;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newTimestampTypeBuilder;
 
-import java.io.File;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 
 import org.eclipse.emf.common.util.URI;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.google.common.collect.ImmutableList;
-import com.google.common.collect.ImmutableMap;
 
-import hu.blackbelt.epsilon.runtime.execution.ExecutionContext;
 import hu.blackbelt.epsilon.runtime.execution.api.Log;
+import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
 import hu.blackbelt.judo.meta.esm.measure.DurationType;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
-import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
-import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
+import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
+import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.type.EnumerationMember;
 import hu.blackbelt.judo.meta.esm.type.EnumerationType;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
@@ -36,36 +33,32 @@ import hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders;
 
 public class EsmValidationTypeTest {
 	
-	 private final String createdSourceModelName = "urn:esm.judo-meta-esm";
-	 private ExecutionContext executionContext;
-	 EsmModelResourceSupport esmResourceSupport;
-	
+	private static final Logger logger = LoggerFactory.getLogger(EsmValidationTypeTest.class);
+	private final String createdSourceModelName = "urn:esm.judo-meta-esm";
+	private EsmModel esmModel;
+	private Log log = new Slf4jLog();
+
 	@BeforeEach
 	void setUp() {
+		esmModel = EsmModel.buildEsmModel().uri(URI.createURI(createdSourceModelName)).name("test").build();
+	}
 
-        esmResourceSupport = esmModelResourceSupportBuilder()
-                .uri(URI.createURI(createdSourceModelName))
-                .build();
-
-        Log log = new Slf4jLog();
-
-        EsmUtils esmUtils = new EsmUtils();
-
-        // Execution context
-        executionContext = executionContextBuilder()
-                .log(log)
-                .resourceSet(esmResourceSupport.getResourceSet())
-                .metaModels(ImmutableList.of())
-                .modelContexts(ImmutableList.of(
-                        wrappedEmfModelContextBuilder()
-                                .log(log)
-                                .name("ESM")
-                                .resource(esmResourceSupport.getResource())
-                                .validateModel(false)
-                                .build()))
-                .injectContexts(ImmutableMap.of("esmUtils", esmUtils))
-                .build();
-    }
+	private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
+		try {
+			Assertions.assertTrue(esmModel.isValid());
+			EsmEpsilonValidator.validateEsm(log, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
+					expectedErrors, expectedWarnings);
+		} catch (EvlScriptExecutionException ex) {
+			logger.error("EVL failed", ex);
+			logger.error("\u001B[31m - expected errors: {}\u001B[0m", expectedErrors);
+			logger.error("\u001B[31m - unexpected errors: {}\u001B[0m", ex.getUnexpectedErrors());
+			logger.error("\u001B[31m - errors not found: {}\u001B[0m", ex.getErrorsNotFound());
+			logger.error("\u001B[33m - expected warnings: {}\u001B[0m", expectedWarnings);
+			logger.error("\u001B[33m - unexpected warnings: {}\u001B[0m", ex.getUnexpectedWarnings());
+			logger.error("\u001B[33m - warnings not found: {}\u001B[0m", ex.getWarningsNotFound());
+			throw ex;
+		}
+	}
 	
 	@Test
 	public void testValidMaxLength() throws Exception
@@ -81,7 +74,7 @@ public class EsmValidationTypeTest {
                 .withElements(ImmutableList.of(str))
                 .build();
 		
-		esmResourceSupport.addContent(model);
+		esmModel.addContent(model);
         
         runEpsilon(ImmutableList.of("ValidMaxLength|MaxLength must be greater than 0: " + str.getName()),Collections.emptyList());
 	}
@@ -100,7 +93,7 @@ public class EsmValidationTypeTest {
                 .withElements(ImmutableList.of(str))
                 .build();
 		
-		esmResourceSupport.addContent(model);
+		esmModel.addContent(model);
         
         runEpsilon(ImmutableList.of("MaxLengthIsNotTooLarge|MaxLength must be less than/equals to 4000: " + str.getName()),Collections.emptyList());
 	}
@@ -125,7 +118,7 @@ public class EsmValidationTypeTest {
                 .withElements(ImmutableList.of(invalidStringType,stringType))
                 .build();
 		
-		esmResourceSupport.addContent(model);
+		esmModel.addContent(model);
         
         runEpsilon(ImmutableList.of("ValidRegex|Invalid regular expression of " + invalidStringType.getName()),Collections.emptyList());
 	}
@@ -145,7 +138,7 @@ public class EsmValidationTypeTest {
                 .withElements(ImmutableList.of(n))
                 .build();
 		
-		esmResourceSupport.addContent(model);
+		esmModel.addContent(model);
         
         runEpsilon(ImmutableList.of("ScaleIsLowerThanPrecision|Scale (" + n.getScale() + ") must be less than precision (" + n.getPrecision() + ")"
         		),Collections.emptyList());
@@ -166,7 +159,7 @@ public class EsmValidationTypeTest {
                 .withElements(ImmutableList.of(n))
                 .build();
 		
-		esmResourceSupport.addContent(model);
+		esmModel.addContent(model);
         
         runEpsilon(ImmutableList.of("ValidScale|Scale (" + n.getScale() + ") must be at least 0"),Collections.emptyList());
 	}
@@ -195,7 +188,7 @@ public class EsmValidationTypeTest {
                 .withElements(ImmutableList.of(enumeration))
                 .build();
 		
-		esmResourceSupport.addContent(model);
+		esmModel.addContent(model);
         
         runEpsilon(ImmutableList.of("NamedElementIsUniqueInItsContainer|Named element " + enumMember1.getName() + " is not unique in its container",
         		"NamedElementIsUniqueInItsContainer|Named element " + enumMember2.getName() + " is not unique in its container"),Collections.emptyList());
@@ -225,7 +218,7 @@ public class EsmValidationTypeTest {
                 .withElements(ImmutableList.of(enumeration))
                 .build();
 		
-		esmResourceSupport.addContent(model);
+		esmModel.addContent(model);
         
         runEpsilon(ImmutableList.of("EnumerationMemberValueIsUnique|Enum member numbers are not unique, conflicting ordinal number: " + enumMember1.getOrdinal(),
         		"EnumerationMemberValueIsUnique|Enum member numbers are not unique, conflicting ordinal number: " + enumMember2.getOrdinal()),Collections.emptyList());        
@@ -247,7 +240,7 @@ public class EsmValidationTypeTest {
                 .withElements(ImmutableList.of(enumeration))
                 .build();
 		
-		esmResourceSupport.addContent(model);
+		esmModel.addContent(model);
         
         runEpsilon(Collections.emptyList(),
         		ImmutableList.of("EnumerationContainsAtLeastTwoMembers|Enum enumeration shall have more than one members"));
@@ -262,7 +255,7 @@ public class EsmValidationTypeTest {
 				.withOrdinal(6)
 				.build();
 		
-		esmResourceSupport.addContent(enumMemberBad);
+		esmModel.addContent(enumMemberBad);
         
         runEpsilon(ImmutableList.of("NamedElementHasContainer|Named element enumMemberBad has no container"),Collections.emptyList());
       
@@ -275,26 +268,10 @@ public class EsmValidationTypeTest {
                 
         Model model = newModelBuilder().withName("M").withElements(ImmutableList.of(weekTimestamp)).build();
 
-        esmResourceSupport.addContent(model);
+        esmModel.addContent(model);
         
         runEpsilon(ImmutableList.of(
         		"TimeStampBaseUnitIsValid|Base unit of timestamp type: weekTimestamp is invalid."),
         		Collections.emptyList());
 	}
-    
-    private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
-        // run the model / metadata loading
-        executionContext.load();
-
-        // Transformation script
-        executionContext.executeProgram(
-                evlExecutionContextBuilder()
-                        .source(new File("../model/src/main/epsilon/validations/esm.evl").toURI())
-                        .expectedErrors(expectedErrors)
-                        .expectedWarnings(expectedWarnings)
-                        .build());
-
-        executionContext.commit();
-        executionContext.close();
-    }
 }
