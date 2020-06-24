@@ -35,13 +35,9 @@ context ESM!TransferObjectType {
     
     constraint NeedToOverrideMultipleNonStaticOperationImplementations {
         guard: self.satisfiesAll("InheritanceIsNotRecursive") and esmUtils.getAllSuperTypes(self).excluding(self).forAll(s | s.satisfies("NeedToOverrideMultipleNonStaticOperationImplementations"))
-        check: esmUtils.getAllSuperTypes(self)
-        	.select(s | s.isKindOf(ESM!TransferObjectType))
-        	.collect(s | s.operations).flatten()
-        	.select(o | o.operationType <> ESM!OperationType#STATIC).collect(o | o.name.toLowerCase())
-        	.forAll(opName | esmUtils.getInheritedNonAbstractOperationsByName(self,opName).size() > 1 implies
-        		self.operations.exists(o | o.name.toLowerCase() == opName.toLowerCase() and o.operationType <> ESM!OperationType#STATIC))
-        message: "Operations in " + self.name + " must be implemented, because more than one implementations of the same operations are inherited"
+        check: esmUtils.getAllMultipleInheritedOperationsWithoutImplementation(self).isEmpty()
+        message: "Operations in " + self.name + " must be implemented, because more than one implementations of the same operations are inherited: " + 
+        esmUtils.getAllMultipleInheritedOperationsWithoutImplementation(self).concat(", ")
     }
     
     constraint NeedToOverrideMultipleStaticOperationImplementations {

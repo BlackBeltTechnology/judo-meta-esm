@@ -329,7 +329,7 @@ public class EsmUtils {
     }
 
     public static EList<Operation> getInheritedNonAbstractOperationsByName(final hu.blackbelt.judo.meta.esm.structure.Class type, final String name) {
-        EList<Operation> operations = new BasicEList<>();
+        EList<Operation> operations = new UniqueEList<>();
 
         type.getGeneralizations().stream()
                 .forEach(s -> {
@@ -342,7 +342,7 @@ public class EsmUtils {
     }
     
     public static EList<Operation> getInheritedAbstractOperationsByName(final hu.blackbelt.judo.meta.esm.structure.Class type, final String name) {
-        EList<Operation> operations = new BasicEList<>();
+        EList<Operation> operations = new UniqueEList<>();
 
         type.getGeneralizations().stream()
                 .forEach(s -> {
@@ -355,7 +355,7 @@ public class EsmUtils {
     }
     
     public static EList<Operation> getInheritedStaticOperationsByName(final hu.blackbelt.judo.meta.esm.structure.Class type, final String name) {
-        EList<Operation> operations = new BasicEList<>();
+        EList<Operation> operations = new UniqueEList<>();
 
         type.getGeneralizations().stream()
                 .forEach(s -> {
@@ -368,7 +368,7 @@ public class EsmUtils {
     }
     
     public static EList<Operation> getInheritedNonStaticOperationsByName(final hu.blackbelt.judo.meta.esm.structure.Class type, final String name) {
-        EList<Operation> operations = new BasicEList<>();
+        EList<Operation> operations = new UniqueEList<>();
 
         type.getGeneralizations().stream()
                 .forEach(s -> {
@@ -384,6 +384,11 @@ public class EsmUtils {
     	final List<String> nonAbstractOperations = getAllOperationsOfEntityType(entityType,false,true).stream().map(op -> op.getName()).collect(Collectors.toList());
         final List<String> abstractOperations = getAllOperationsOfEntityType(entityType,false,false).stream().map(op -> op.getName()).collect(Collectors.toList());
         return abstractOperations.stream().filter(op -> !nonAbstractOperations.contains(op)).collect(Collectors.toList());
+    }
+    
+    public static List<String> getAllMultipleInheritedOperationsWithoutImplementation(final TransferObjectType transferObjectType) {    	
+    	return getInheritedNonStaticOperationNames(transferObjectType).stream().filter(n -> getInheritedNonStaticOperationsByName(transferObjectType,n).size() > 1 &&
+    			!transferObjectType.getOperations().stream().filter(o -> o.getName().equals(n) && !o.getOperationType().equals(OperationType.STATIC)).findAny().isPresent() ).collect(Collectors.toList());
     }
 
     /**
