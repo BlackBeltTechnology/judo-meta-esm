@@ -1963,7 +1963,7 @@ public class EsmValidationStructureTest {
 		runEpsilon(ImmutableList.of("InheritedStaticOperationParametersAreValid|Inherited static operations of child2 must have the same parameters.",
 				"InheritedNonStaticOperationParametersAreValid|Inherited operations of child2 must have the same parameters.",
 				"InheritedStaticAndNonStaticOperationNamesAreUnique|child2 is inheriting static and non static operations of the same name.",
-				"NeedToOverrideMultipleNonStaticOperationImplementations|Operations in child2 must be implemented, because more than one implementations of the same operations are inherited",
+				"NeedToOverrideMultipleNonStaticOperationImplementations|Operations in child2 must be implemented, because more than one implementations of the same operations are inherited: operationToOverride, operation",
 				"NeedToOverrideMultipleStaticOperationImplementations|Static operations in child2 must be implemented, because more than one implementations of the same operations are inherited"),
 				Collections.emptyList());
 	}
@@ -2220,7 +2220,7 @@ public class EsmValidationStructureTest {
 		runEpsilon(ImmutableList.of("InheritedStaticOperationParametersAreValid|Inherited static operations of childTO2 must have the same parameters.",
 				"InheritedNonStaticOperationParametersAreValid|Inherited operations of childTO2 must have the same parameters.",
 				"InheritedStaticAndNonStaticOperationNamesAreUnique|childTO2 is inheriting static and non static operations of the same name.",
-				"NeedToOverrideMultipleNonStaticOperationImplementations|Operations in childTO2 must be implemented, because more than one implementations of the same operations are inherited",
+				"NeedToOverrideMultipleNonStaticOperationImplementations|Operations in childTO2 must be implemented, because more than one implementations of the same operations are inherited: operationToOverride, operation",
 				"NeedToOverrideMultipleStaticOperationImplementations|Static operations in childTO2 must be implemented, because more than one implementations of the same operations are inherited",
 				"MappedOperationIsValid|Mapped operation: parentTO1.direct cannot override inherited operations."),
 				ImmutableList.of("MappedOperationShouldNotHaveImplementation|Mapped operation: parentTO1.direct should not have implementation.",
