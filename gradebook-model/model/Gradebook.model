@@ -300,6 +300,9 @@
     <relations xsi:type="structure:TwoWayRelationMember" name="attendances" target="//@elements.4" partner="//@elements.4/@relations.2" primary="true">
       <inherited/>
     </relations>
+    <relations xsi:type="structure:OneWayRelationMember" name="teacher" target="//@elements.10" defaultExpression="" rangeExpression="" memberType="DERIVED" binding="//@elements.9/@relations.1" getterExpression="">
+      <inherited/>
+    </relations>
     <generalizations target="//@elements.2"/>
     <mapping target="//@elements.9"/>
   </elements>

@@ -490,7 +490,7 @@ public class Services {
 		return true;
 	}
 
-	public static Boolean setAbstract(EntityType self, Boolean value) {
+	public static Boolean setEntityAbstract(EntityType self, Boolean value) {
 		self.setAbstract(value);
 
 		if (value) {
@@ -500,14 +500,17 @@ public class Services {
 	    	while (iter.hasNext()) {
 	    		ReferenceTypedElement reference = (ReferenceTypedElement)iter.next();
 	    		TransferObjectType trObj = (TransferObjectType)reference.getTarget();
-	    		EntityType entity = (EntityType)trObj.getMapping().getTarget();
 	    		
-	    		if (entity.isAbstract()) {
-	    			if (reference instanceof RelationFeature) ((RelationFeature)reference).setCreateable(false);
+	    		if (trObj.isMapped()) {
+	    			EntityType entity = (EntityType)trObj.getMapping().getTarget();
+	    		
+	    			if (entity.isAbstract()) {
+	    				if (reference instanceof RelationFeature) ((RelationFeature)reference).setCreateable(false);
+	    			}
 	    		}
 	    	}
     	}
- 
+
 		return value;
 	}
 	
