@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type" xmi:id="_-tKrcJ6uEeqqgIOyVU58vg" name="Gradebook">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type" xmi:id="_-tKrcJ6uEeqqgIOyVU58vg" demoAccessPoint="true" name="Gradebook">
   <elements xsi:type="namespace:Package" xmi:id="_-tKrcZ6uEeqqgIOyVU58vg" name="types">
     <elements xsi:type="type:StringType" xmi:id="_-tKrcp6uEeqqgIOyVU58vg" name="String" maxLength="255"/>
     <elements xsi:type="type:NumericType" xmi:id="_-tKrc56uEeqqgIOyVU58vg" name="Long" precision="18"/>
@@ -312,5 +312,15 @@
     </relations>
     <generalizations target="//@elements.2"/>
     <mapping target="//@elements.10"/>
+  </elements>
+  <elements xsi:type="structure:TransferObjectType" name="demo_ap">
+    <relations xsi:type="structure:OneWayRelationMember" name="Person" target="//@elements.2" createable="true" updateable="true" deleteable="true" memberType="DERIVED" getterExpression="Gradebook::Person"/>
+    <relations xsi:type="structure:OneWayRelationMember" name="Course" target="//@elements.3" createable="true" updateable="true" deleteable="true" memberType="DERIVED" getterExpression="Gradebook::Course"/>
+    <relations xsi:type="structure:OneWayRelationMember" name="Attendance" target="//@elements.4" createable="true" updateable="true" deleteable="true" memberType="DERIVED" getterExpression="Gradebook::Attendance"/>
+    <relations xsi:type="structure:OneWayRelationMember" name="Grade" target="//@elements.5" createable="true" updateable="true" deleteable="true" memberType="DERIVED" getterExpression="Gradebook::Grade"/>
+    <relations xsi:type="structure:OneWayRelationMember" name="Gradebook" target="//@elements.6" createable="true" updateable="true" deleteable="true" memberType="DERIVED" getterExpression="Gradebook::Gradebook"/>
+    <relations xsi:type="structure:OneWayRelationMember" name="Student" target="//@elements.9" createable="true" updateable="true" deleteable="true" memberType="DERIVED" getterExpression="Gradebook::Student"/>
+    <relations xsi:type="structure:OneWayRelationMember" name="Teacher" target="//@elements.10" createable="true" updateable="true" deleteable="true" memberType="DERIVED" getterExpression="Gradebook::Teacher"/>
+    <actorType demo="true"/>
   </elements>
 </namespace:Model>

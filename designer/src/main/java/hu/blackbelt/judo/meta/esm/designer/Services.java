@@ -323,6 +323,8 @@ public class Services {
     		relation.setName(entityType.getName());
     		relation.setTarget(entityType);
     		relation.setUpper(-1);
+    		relation.setMemberType(MemberType.DERIVED);
+    		relation.setRelationKind(RelationKind.ASSOCIATION);
     		relation.setGetterExpression(entityType.getFQName());
     		if (!entityType.isAbstract()) relation.setCreateable(true);
     		relation.setDeleteable(true);
