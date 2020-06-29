@@ -1,26 +1,5 @@
 package hu.blackbelt.judo.meta.esm.runtime;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.Set;
-import java.util.regex.Pattern;
-import java.util.regex.PatternSyntaxException;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
-import java.util.stream.StreamSupport;
-
-import org.eclipse.emf.common.notify.Notifier;
-import org.eclipse.emf.common.util.BasicEList;
-import org.eclipse.emf.common.util.ECollections;
-import org.eclipse.emf.common.util.EList;
-import org.eclipse.emf.common.util.UniqueEList;
-import org.eclipse.emf.ecore.EObject;
-import org.eclipse.emf.ecore.resource.ResourceSet;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import hu.blackbelt.judo.meta.esm.measure.DurationType;
 import hu.blackbelt.judo.meta.esm.measure.DurationUnit;
 import hu.blackbelt.judo.meta.esm.measure.Measure;
@@ -30,12 +9,25 @@ import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationModifier;
-import hu.blackbelt.judo.meta.esm.structure.DataMember;
-import hu.blackbelt.judo.meta.esm.structure.EntityType;
-import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
-import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
-import hu.blackbelt.judo.meta.esm.structure.MemberType;
-import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
+import hu.blackbelt.judo.meta.esm.structure.*;
+import org.eclipse.emf.common.notify.Notifier;
+import org.eclipse.emf.common.util.BasicEList;
+import org.eclipse.emf.common.util.ECollections;
+import org.eclipse.emf.common.util.EList;
+import org.eclipse.emf.common.util.UniqueEList;
+import org.eclipse.emf.ecore.EObject;
+import org.eclipse.emf.ecore.resource.Resource;
+import org.eclipse.emf.ecore.resource.ResourceSet;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.lang.Class;
+import java.util.*;
+import java.util.regex.Pattern;
+import java.util.regex.PatternSyntaxException;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+import java.util.stream.StreamSupport;
 
 public class EsmUtils {
 
@@ -45,9 +37,15 @@ public class EsmUtils {
     public static final String OPERATION_SEPARATOR = ".";
     public static final String FEATURE_SEPARATOR = ".";
 
+    private Resource esmModelResource;
+
     public EsmUtils() {
         // Dummy constructor for eclipse. It has to be defined in plugin.xml to be able to access the class itself,
         // but the working instance is created by the esm-plugin-validator.evl
+    }
+
+    public EsmUtils(EsmModel esmModel) {
+        esmModelResource = esmModel.getResource();
     }
 
     /**
@@ -89,13 +87,13 @@ public class EsmUtils {
     public static String getTransferOperationFQName(Operation operation) {
         return getNamespaceElementFQName((NamespaceElement) operation.eContainer()) + OPERATION_SEPARATOR + operation.getName();
     }
-    
+
     public static String getOneWayRelationFQName(OneWayRelationMember relation) {
-    	return getNamespaceElementFQName((NamespaceElement) relation.eContainer()) + FEATURE_SEPARATOR + relation.getName();
+        return getNamespaceElementFQName((NamespaceElement) relation.eContainer()) + FEATURE_SEPARATOR + relation.getName();
     }
-    
+
     public static String getDataMemberFQName(DataMember attribute) {
-    	return getNamespaceElementFQName((NamespaceElement) attribute.eContainer()) + FEATURE_SEPARATOR + attribute.getName();
+        return getNamespaceElementFQName((NamespaceElement) attribute.eContainer()) + FEATURE_SEPARATOR + attribute.getName();
     }
 
     /**
@@ -126,69 +124,69 @@ public class EsmUtils {
         foundSuperTypes.addAll(newSuperTypes);
         newSuperTypes.forEach(s -> addSuperTypes(s, foundSuperTypes));
     }
-    
+
     public static EList<DataMember> getAllDataMembers(final hu.blackbelt.judo.meta.esm.structure.Class type) {
-    	EList<DataMember> dataMembers = new UniqueEList<>();
-    	dataMembers.addAll(type.getAttributes().stream()
-    			.filter(a -> a instanceof DataMember )
-    			.map(a -> (DataMember)a)
-    			.collect(Collectors.toSet()));
-    	dataMembers.addAll(getAllSuperTypes(type).stream()
-                .flatMap(e -> e.getAttributes().stream())
-    			.filter(a -> a instanceof DataMember )
-    			.map(a -> (DataMember)a)
+        EList<DataMember> dataMembers = new UniqueEList<>();
+        dataMembers.addAll(type.getAttributes().stream()
+                .filter(a -> a instanceof DataMember)
+                .map(a -> (DataMember) a)
                 .collect(Collectors.toSet()));
-    	return dataMembers;
+        dataMembers.addAll(getAllSuperTypes(type).stream()
+                .flatMap(e -> e.getAttributes().stream())
+                .filter(a -> a instanceof DataMember)
+                .map(a -> (DataMember) a)
+                .collect(Collectors.toSet()));
+        return dataMembers;
     }
-    
+
     public static EList<RelationFeature> getAllRelationFeatures(final hu.blackbelt.judo.meta.esm.structure.Class type) {
-    	EList<RelationFeature> relationFeatures = new UniqueEList<>();
-    	relationFeatures.addAll(type.getRelations());
-    	relationFeatures.addAll(getAllSuperTypes(type).stream()
+        EList<RelationFeature> relationFeatures = new UniqueEList<>();
+        relationFeatures.addAll(type.getRelations());
+        relationFeatures.addAll(getAllSuperTypes(type).stream()
                 .flatMap(e -> e.getRelations().stream())
                 .collect(Collectors.toSet()));
-    	return relationFeatures;
+        return relationFeatures;
     }
 
     public static List<String> getAllDataMemberAndRelationFeatureNames(final hu.blackbelt.judo.meta.esm.structure.Class type) {
-    	return Stream.concat(getAllDataMembers(type).stream(),getAllRelationFeatures(type).stream()).map(m -> m.getName()).collect(Collectors.toList());
+        return Stream.concat(getAllDataMembers(type).stream(), getAllRelationFeatures(type).stream()).map(m -> m.getName()).collect(Collectors.toList());
     }
-    
+
     public static EList<OneWayRelationMember> getAllOneWayRelationMembers(final hu.blackbelt.judo.meta.esm.structure.Class type) {
-    	EList<OneWayRelationMember> oneWayRelationMembers = new UniqueEList<>();
-    	oneWayRelationMembers.addAll(type.getRelations().stream()
-    			.filter(r -> r instanceof OneWayRelationMember)
-    			.map(r -> (OneWayRelationMember)r)
-    			.collect(Collectors.toSet()));
-    	
-    	oneWayRelationMembers.addAll(getAllSuperTypes(type).stream()
+        EList<OneWayRelationMember> oneWayRelationMembers = new UniqueEList<>();
+        oneWayRelationMembers.addAll(type.getRelations().stream()
+                .filter(r -> r instanceof OneWayRelationMember)
+                .map(r -> (OneWayRelationMember) r)
+                .collect(Collectors.toSet()));
+
+        oneWayRelationMembers.addAll(getAllSuperTypes(type).stream()
                 .flatMap(e -> e.getRelations().stream())
                 .filter(r -> r instanceof OneWayRelationMember)
-    			.map(r -> (OneWayRelationMember)r)
+                .map(r -> (OneWayRelationMember) r)
                 .collect(Collectors.toSet()));
-    	return oneWayRelationMembers;
+        return oneWayRelationMembers;
     }
-    
+
     public static Set<String> getUnboundRequiredFeaturesOfMappingTarget(final TransferObjectType transferObject) {
-    	if (transferObject instanceof EntityType || !transferObject.isMapped()) return new HashSet<String>();
-    	
-    	Stream<String> rNames = getAllRelationFeatures(transferObject.getMapping().getTarget()).stream()
-    			.filter(r -> r.getLower() > 0)
-    			.map(r -> r.getName());
-    	Stream<String> aNames = getAllDataMembers(transferObject.getMapping().getTarget()).stream()
-    			.filter(a -> a.isRequired())
-    			.map(r -> r.getName());
-    	
-    	Set<OneWayRelationMember> boundRelations = getAllOneWayRelationMembers(transferObject).stream()
-    			.filter(r -> r.getMemberType() == MemberType.BOUND).collect(Collectors.toSet());
-    	Set<DataMember> boundAttributes = getAllDataMembers(transferObject).stream()
-    			.filter(a -> a.getMemberType() == MemberType.BOUND).collect(Collectors.toSet());
-    	
-    	Set<String> names = Stream.concat(rNames, aNames).collect(Collectors.toSet());
-    	
-    	names.removeIf(n -> boundRelations.stream().anyMatch(r -> r.getBinding() != null && r.getBinding().getName().equalsIgnoreCase(n)) || 
-    						boundAttributes.stream().anyMatch(a -> a.getBinding() != null && a.getBinding().getName().equalsIgnoreCase(n)));
-    	return names;
+        if (transferObject instanceof EntityType || !transferObject.isMapped()) return new HashSet<String>();
+
+        Stream<String> rNames = getAllRelationFeatures(transferObject.getMapping().getTarget()).stream()
+                .filter(r -> r.getLower() > 0)
+                .map(r -> r.getName());
+        Stream<String> aNames = getAllDataMembers(transferObject.getMapping().getTarget()).stream()
+                .filter(a -> a.isRequired())
+                .map(r -> r.getName());
+
+        Set<OneWayRelationMember> boundRelations = getAllOneWayRelationMembers(transferObject).stream()
+                .filter(r -> r.getMemberType() == MemberType.BOUND).collect(Collectors.toSet());
+        Set<DataMember> boundAttributes = getAllDataMembers(transferObject).stream()
+                .filter(a -> a.getMemberType() == MemberType.BOUND).collect(Collectors.toSet());
+
+        Set<String> names = Stream.concat(rNames, aNames).collect(Collectors.toSet());
+
+        names.removeIf(n -> boundRelations.stream().anyMatch(r -> r.getBinding() != null && r.getBinding().getName().equalsIgnoreCase(n)) ||
+                boundAttributes.stream().anyMatch(a -> a.getBinding() != null && a.getBinding().getName().equalsIgnoreCase(n)));
+        return names;
     }
 
     /**
@@ -216,7 +214,7 @@ public class EsmUtils {
                 .map(r -> r.getName())
                 .collect(Collectors.toSet());
     }
-    
+
     /**
      * Get set of all inherited static operation names of a given type.
      *
@@ -225,12 +223,12 @@ public class EsmUtils {
      */
     public static Set<String> getInheritedStaticOperationNames(final hu.blackbelt.judo.meta.esm.structure.Class type) {
         return getAllSuperTypes(type).stream()
-        		.flatMap(e -> ((TransferObjectType) e).getOperations().stream())
-        		.filter(o -> o.getModifier() == OperationModifier.STATIC)
+                .flatMap(e -> ((TransferObjectType) e).getOperations().stream())
+                .filter(o -> o.getModifier() == OperationModifier.STATIC)
                 .map(r -> r.getName())
                 .collect(Collectors.toSet());
     }
-    
+
     /**
      * Get set of all inherited non static operation names of a given type.
      *
@@ -239,12 +237,12 @@ public class EsmUtils {
      */
     public static Set<String> getInheritedNonStaticOperationNames(final hu.blackbelt.judo.meta.esm.structure.Class type) {
         return getAllSuperTypes(type).stream()
-        		.flatMap(e -> ((TransferObjectType) e).getOperations().stream())
-        		.filter(o -> o.getModifier() != OperationModifier.STATIC)
+                .flatMap(e -> ((TransferObjectType) e).getOperations().stream())
+                .filter(o -> o.getModifier() != OperationModifier.STATIC)
                 .map(n -> n.getName())
                 .collect(Collectors.toSet());
     }
-    
+
     /**
      * Get set of all inherited operation names of a given type.
      *
@@ -253,7 +251,7 @@ public class EsmUtils {
      */
     public static Set<String> getInheritedOperationNames(final hu.blackbelt.judo.meta.esm.structure.Class type) {
         return getAllSuperTypes(type).stream()
-        		.flatMap(e -> ((TransferObjectType) e).getOperations().stream())
+                .flatMap(e -> ((TransferObjectType) e).getOperations().stream())
                 .map(n -> n.getName())
                 .collect(Collectors.toSet());
     }
@@ -285,7 +283,7 @@ public class EsmUtils {
                 .map(n -> n.getName())
                 .collect(Collectors.toSet());
     }
-    
+
     /**
      * Get set of all inherited named element names of a given type.
      *
@@ -293,19 +291,19 @@ public class EsmUtils {
      * @return set of the names of inherited named elements excluding operation names
      */
     public static Set<String> getInheritedNamedElementNamesWithoutOperations(final hu.blackbelt.judo.meta.esm.structure.Class type) {
-       if (type instanceof EntityType) 
-    	    	return Stream.of(getInheritedAttributeNames(type),
-                getInheritedRelationNames(type),
-                getInheritedSequenceNames((EntityType)type),
-                getInheritedConstraintNames((EntityType)type))
+        if (type instanceof EntityType)
+            return Stream.of(getInheritedAttributeNames(type),
+                    getInheritedRelationNames(type),
+                    getInheritedSequenceNames((EntityType) type),
+                    getInheritedConstraintNames((EntityType) type))
+                    .flatMap(s -> s.stream())
+                    .collect(Collectors.toSet());
+        else return Stream.of(getInheritedAttributeNames(type),
+                getInheritedRelationNames(type))
                 .flatMap(s -> s.stream())
                 .collect(Collectors.toSet());
-       else return Stream.of(getInheritedAttributeNames(type),
-               getInheritedRelationNames(type))
-               .flatMap(s -> s.stream())
-               .collect(Collectors.toSet());
     }
-    
+
     /**
      * Get set of all inherited named element names of a given type.
      *
@@ -313,19 +311,19 @@ public class EsmUtils {
      * @return set of the names of inherited named elements including operation names
      */
     public static Set<String> getInheritedNamedElementNamesWithOperations(final hu.blackbelt.judo.meta.esm.structure.Class type) {
-       if (type instanceof EntityType) 
-    	    	return Stream.of(getInheritedAttributeNames(type),
+        if (type instanceof EntityType)
+            return Stream.of(getInheritedAttributeNames(type),
+                    getInheritedRelationNames(type),
+                    getInheritedSequenceNames((EntityType) type),
+                    getInheritedConstraintNames((EntityType) type),
+                    getInheritedOperationNames(type))
+                    .flatMap(s -> s.stream())
+                    .collect(Collectors.toSet());
+        else return Stream.of(getInheritedAttributeNames(type),
                 getInheritedRelationNames(type),
-                getInheritedSequenceNames((EntityType)type),
-                getInheritedConstraintNames((EntityType)type),
                 getInheritedOperationNames(type))
                 .flatMap(s -> s.stream())
                 .collect(Collectors.toSet());
-       else return Stream.of(getInheritedAttributeNames(type),
-               getInheritedRelationNames(type),
-               getInheritedOperationNames(type))
-               .flatMap(s -> s.stream())
-               .collect(Collectors.toSet());
     }
 
     public static EList<Operation> getInheritedNonAbstractOperationsByName(final hu.blackbelt.judo.meta.esm.structure.Class type, final String name) {
@@ -333,20 +331,20 @@ public class EsmUtils {
 
         type.getGeneralizations().stream()
                 .forEach(s -> {
-                    final Optional<Operation> operation = ((TransferObjectType)s.getTarget()).getOperations().stream()
+                    final Optional<Operation> operation = ((TransferObjectType) s.getTarget()).getOperations().stream()
                             .filter(o -> o.getName().equalsIgnoreCase(name) && o.getModifier() == OperationModifier.NONE).findAny();
                     if (operation.isPresent()) implementations.add(operation.get());
                     else implementations.addAll(getInheritedNonAbstractOperationsByName(s.getTarget(), name));
                 });
         return implementations;
     }
-    
+
     public static EList<Operation> getInheritedStaticOperationsByName(final hu.blackbelt.judo.meta.esm.structure.Class type, final String name) {
         EList<Operation> implementations = new UniqueEList<>();
 
         type.getGeneralizations().stream()
                 .forEach(s -> {
-                    final Optional<Operation> operation = ((TransferObjectType)s.getTarget()).getOperations().stream()
+                    final Optional<Operation> operation = ((TransferObjectType) s.getTarget()).getOperations().stream()
                             .filter(o -> o.getName().equalsIgnoreCase(name) && o.getModifier() == OperationModifier.STATIC).findAny();
                     if (operation.isPresent()) implementations.add(operation.get());
                     else implementations.addAll(getInheritedStaticOperationsByName(s.getTarget(), name));
@@ -434,14 +432,14 @@ public class EsmUtils {
 
         return operationsCollected;
     }
-    
+
     public static EList<Operation> getAllOperations(final TransferObjectType transferObjectType) {
         final EList<Operation> newOperations = transferObjectType.getOperations();
         final EList<TransferObjectType> visited = new BasicEList<>();
         visited.add(transferObjectType);
         return collectInheritedOperations(transferObjectType, newOperations, visited);
     }
-    
+
     private static EList<Operation> collectInheritedOperations(final TransferObjectType transferObjectType, final EList<Operation> operationsCollected, final EList<TransferObjectType> visited) {
         final List<Operation> newOperations = transferObjectType.getOperations().stream()
                 .filter(op -> !operationsCollected.stream().anyMatch(oc -> Objects.equals(oc.getName(), op.getName())))
@@ -489,53 +487,51 @@ public class EsmUtils {
             return Optional.empty();
         }
     }
-    
+
     public static boolean bindingParametersAreCompatible(final TransferObjectType transferObjectType, final Operation transferOperation) {
-    	Optional<Operation> op = resolveBindingOfOperation(transferObjectType,transferOperation);
-    	if (!op.isPresent()) {
+        Optional<Operation> op = resolveBindingOfOperation(transferObjectType, transferOperation);
+        if (!op.isPresent()) {
             return false;
         } else {
-        	return parametersAreCompatible(transferOperation, op.get());
+            return parametersAreCompatible(transferOperation, op.get());
         }
     }
-    
+
     /**
-     * Compares input, output and fault parameters of two operations. 
+     * Compares input, output and fault parameters of two operations.
      *
-     * @param op1 	operation, op2	operation
-     * @return true if the input, output and fault types and cardinalities are the same for both operations 
+     * @param op1 operation, op2	operation
+     * @return true if the input, output and fault types and cardinalities are the same for both operations
      */
     public static boolean parametersAreCompatible(final Operation op1, final Operation op2) {
-    	if (op1.getInput() != null)
-    	{ 
-    		if (op2.getInput() == null) return false;
-    		if (!op1.getInput().getTarget().equals(op2.getInput().getTarget())) return false;
-    		if (op1.getInput().getLower() != op2.getInput().getLower() || 
-        			op1.getInput().getUpper() != op2.getInput().getUpper() ) return false;
-    	} else if (op2.getInput() != null) return false;
-    	
-    	if (op1.getOutput() != null)
-    	{ 
-    		if (op2.getOutput() == null) return false;
-    		if (!op1.getOutput().getTarget().equals(op2.getOutput().getTarget())) return false;
-    		if (op1.getOutput().getLower() != op2.getOutput().getLower() || 
-    			op1.getOutput().getUpper() != op2.getOutput().getUpper() ) return false;
-    	} else if (op2.getOutput() != null) return false;
-    		
-    	if (op1.getFaults().size() != op2.getFaults().size()) return false;
-    	else if (op1.getFaults().isEmpty() && op2.getFaults().isEmpty()) return true;
-    	
-    	return op1.getFaults().stream()
-    			.allMatch( f -> op2.getFaults().stream()
-    								.anyMatch(f2 -> f.getTarget().equals(f2.getTarget()) &&
-    												f.getLower() == f2.getLower() &&
-    												f.getUpper() == f2.getUpper()))
-    			&&
-    			op2.getFaults().stream()
-    			.allMatch( f -> op1.getFaults().stream()
-    							.anyMatch(f1 -> f.getTarget().equals(f1.getTarget()) &&
-    											f.getLower() == f1.getLower() &&
-    											f.getUpper() == f1.getUpper())); 
+        if (op1.getInput() != null) {
+            if (op2.getInput() == null) return false;
+            if (!op1.getInput().getTarget().equals(op2.getInput().getTarget())) return false;
+            if (op1.getInput().getLower() != op2.getInput().getLower() ||
+                    op1.getInput().getUpper() != op2.getInput().getUpper()) return false;
+        } else if (op2.getInput() != null) return false;
+
+        if (op1.getOutput() != null) {
+            if (op2.getOutput() == null) return false;
+            if (!op1.getOutput().getTarget().equals(op2.getOutput().getTarget())) return false;
+            if (op1.getOutput().getLower() != op2.getOutput().getLower() ||
+                    op1.getOutput().getUpper() != op2.getOutput().getUpper()) return false;
+        } else if (op2.getOutput() != null) return false;
+
+        if (op1.getFaults().size() != op2.getFaults().size()) return false;
+        else if (op1.getFaults().isEmpty() && op2.getFaults().isEmpty()) return true;
+
+        return op1.getFaults().stream()
+                .allMatch(f -> op2.getFaults().stream()
+                        .anyMatch(f2 -> f.getTarget().equals(f2.getTarget()) &&
+                                f.getLower() == f2.getLower() &&
+                                f.getUpper() == f2.getUpper()))
+                &&
+                op2.getFaults().stream()
+                        .allMatch(f -> op1.getFaults().stream()
+                                .anyMatch(f1 -> f.getTarget().equals(f1.getTarget()) &&
+                                        f.getLower() == f1.getLower() &&
+                                        f.getUpper() == f1.getUpper()));
     }
 
     /**
@@ -598,6 +594,51 @@ public class EsmUtils {
         final Iterable<Notifier> esmContents = resourceSet::getAllContents;
         return StreamSupport.stream(esmContents.spliterator(), true).filter(e -> clazz.isAssignableFrom(e.getClass()))
                 .map(e -> (T) e);
+    }
+
+    /**
+     * Get Model with given name
+     *
+     * @param name Model name
+     * @return Model if present
+     */
+    public Optional<Model> getModel(String name) {
+        return esmModelResource.getContents().stream()
+                .filter(e -> e instanceof Model && ((Model) e).getName().equals(name))
+                .findFirst()
+                .map(e -> (Model) e);
+    }
+
+    /**
+     * Get EntityType from Model with given names
+     *
+     * @param modelName  Model name
+     * @param entityName EntityType name
+     * @return EntityType in Model if present
+     */
+    public Optional<EntityType> getEntityType(String modelName, String entityName) {
+        return getModel(modelName).isPresent()
+               ? getModel(modelName).get().getElements().stream()
+                       .filter(e -> e instanceof EntityType && e.getName().equals(entityName))
+                       .findFirst()
+                       .map(e -> (EntityType) e)
+               : Optional.empty();
+    }
+
+    /**
+     * Get TransferObjectType from Model with given names
+     *
+     * @param modelName          Model name
+     * @param transferObjectName TransferObjectType name
+     * @return TransferObjectType in Model if present
+     */
+    public Optional<TransferObjectType> getTransferObjectType(String modelName, String transferObjectName) {
+        return getModel(modelName).isPresent()
+               ? getModel(modelName).get().getElements().stream()
+                       .filter(e -> e instanceof TransferObjectType && e.getName().equals(transferObjectName))
+                       .findFirst()
+                       .map(e -> (TransferObjectType) e)
+               : Optional.empty();
     }
 
     /**
