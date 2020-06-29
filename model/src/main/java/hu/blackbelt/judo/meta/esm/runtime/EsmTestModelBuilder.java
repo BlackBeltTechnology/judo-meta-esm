@@ -15,6 +15,9 @@ import hu.blackbelt.judo.meta.esm.type.util.builder.StringTypeBuilder;
 
 import java.util.*;
 
+// TODO add accespoint
+// TODO add relations
+// TODO add operations
 public class EsmTestModelBuilder {
 
     private final String modelName;
@@ -84,6 +87,15 @@ public class EsmTestModelBuilder {
                 .map(e -> (EsmTestUnmappedTransferObjectBuilder) e);
     }
 
+    private static class PropertyDefinition {
+        private final String type;
+        private final String expression;
+
+        private PropertyDefinition(String type, String expression) {
+            this.type = type;
+            this.expression = expression;
+        }
+    }
 
     public interface EsmTestBuilder {
     }
@@ -91,14 +103,19 @@ public class EsmTestModelBuilder {
     public class EsmTestEntityBuilder implements EsmTestBuilder {
         private final String name;
         private final Map<String, String> attributes = new HashMap<>();
+        private final Map<String, PropertyDefinition> properties = new HashMap<>();
 
         private EsmTestEntityBuilder(String name) {
             this.name = name;
         }
 
-        // TODO derived
         public EsmTestEntityBuilder withAttribute(String name, String type) {
             attributes.put(name, type);
+            return this;
+        }
+
+        public EsmTestEntityBuilder withProperty(String name, String type, String expression) {
+            properties.put(name, new PropertyDefinition(type, expression));
             return this;
         }
 
@@ -120,6 +137,14 @@ public class EsmTestModelBuilder {
                         .build());
             });
 
+            properties.forEach((key, value) -> {
+                builder.withAttributes(DataMemberBuilder.create()
+                        .withName(key)
+                        .withDataType(dataTypes.get(value.type))
+                        .withGetterExpression(value.expression)
+                        .build());
+            });
+
             return builder.build();
         }
     }
@@ -129,6 +154,7 @@ public class EsmTestModelBuilder {
         private final String entityName;
 
         private final Map<String, String> attributes = new HashMap<>();
+        private final Map<String, PropertyDefinition> properties = new HashMap<>();
 
         private EsmTestMappedTransferObjectBuilder(String name, String entityName) {
             this.name = name;
@@ -137,6 +163,11 @@ public class EsmTestModelBuilder {
 
         public EsmTestMappedTransferObjectBuilder withAttribute(String name, String type) {
             attributes.put(name, type);
+            return this;
+        }
+
+        public EsmTestMappedTransferObjectBuilder withProperty(String name, String type, String expression) {
+            properties.put(name, new PropertyDefinition(type, expression));
             return this;
         }
 
@@ -159,6 +190,14 @@ public class EsmTestModelBuilder {
                         .build());
             });
 
+            properties.forEach((key, value) -> {
+                builder.withAttributes(DataMemberBuilder.create()
+                        .withName(key)
+                        .withDataType(dataTypes.get(value.type))
+                        .withGetterExpression(value.expression)
+                        .build());
+            });
+
             return builder.build();
         }
 
@@ -168,6 +207,7 @@ public class EsmTestModelBuilder {
         private final String name;
 
         private final Map<String, String> attributes = new HashMap<>();
+        private final Map<String, PropertyDefinition> properties = new HashMap<>();
 
         private EsmTestUnmappedTransferObjectBuilder(String name) {
             this.name = name;
@@ -175,6 +215,11 @@ public class EsmTestModelBuilder {
 
         public EsmTestUnmappedTransferObjectBuilder withAttribute(String name, String type) {
             attributes.put(name, type);
+            return this;
+        }
+
+        public EsmTestUnmappedTransferObjectBuilder withProperty(String name, String type, String expression) {
+            properties.put(name, new PropertyDefinition(type, expression));
             return this;
         }
 
@@ -193,6 +238,14 @@ public class EsmTestModelBuilder {
                 builder.withAttributes(DataMemberBuilder.create()
                         .withName(key)
                         .withDataType(dataTypes.get(value))
+                        .build());
+            });
+
+            properties.forEach((key, value) -> {
+                builder.withAttributes(DataMemberBuilder.create()
+                        .withName(key)
+                        .withDataType(dataTypes.get(value.type))
+                        .withGetterExpression(value.expression)
                         .build());
             });
 

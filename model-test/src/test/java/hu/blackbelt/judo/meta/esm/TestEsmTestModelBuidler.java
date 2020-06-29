@@ -1,19 +1,32 @@
-package hu.blackbelt.judo.meta.esm.runtime;
+package hu.blackbelt.judo.meta.esm;
 
+import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
+import hu.blackbelt.judo.meta.esm.runtime.EsmTestModelBuilder;
+import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.stream.Stream;
 
 import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.SaveArguments.esmSaveArgumentsBuilder;
 import static org.junit.jupiter.api.Assertions.*;
 
+@Slf4j
 public class TestEsmTestModelBuidler {
 
     private static final String TARGET_TEST_CLASSES = "target/test-classes";
+
+    private static final String STRING = "String";
+    private static final String INTEGER = "Integer";
+    private static final String DOUBLE = "Double";
+    private static final String BOOLEAN = "Boolean";
+
     private EsmModel esmModel;
     private EsmUtils esmUtils;
 
@@ -23,7 +36,7 @@ public class TestEsmTestModelBuidler {
                     .file(new File(TARGET_TEST_CLASSES, esmModel.getName() + "-esm.model"))
                     .build());
         } catch (IOException e) {
-            fail("Unable to save model");
+            log.warn("Unable to save model");
         } catch (EsmModel.EsmValidationException e) {
             fail("Esm model not valid", e);
         }
@@ -68,7 +81,7 @@ public class TestEsmTestModelBuidler {
     }
 
     private static Stream<String> testAttributesParameters() {
-        return Stream.of("String", "Integer", "Double", "Boolean");
+        return Stream.of(STRING, INTEGER, DOUBLE, BOOLEAN);
     }
 
     @ParameterizedTest
@@ -107,6 +120,64 @@ public class TestEsmTestModelBuidler {
         assertTrue(esmUtils.getAttribute(MODEL_NAME, MAPPED_TO_NAME, ATTRIBUTE_NAME).isPresent());
         assertTrue(esmUtils.getAttribute(MODEL_NAME, UNMAPPED_TO_NAME, ATTRIBUTE_NAME).isPresent());
 
+    }
+
+    private static Stream<Map.Entry<String, String>> testPropertiesParameter() {
+        Map<String, String> properties = new HashMap<>();
+        properties.put(STRING, "'apple'");
+        properties.put(INTEGER, "3");
+        properties.put(DOUBLE, "3.14");
+        properties.put(BOOLEAN, "true");
+        return properties.entrySet().stream();
+    }
+
+    @ParameterizedTest
+    @MethodSource("testPropertiesParameter")
+    public void testProperties(final Map.Entry<String, String> property) {
+
+        final String ESM_MODEL_NAME = "testProperties-" + property.getKey();
+        final String MODEL_NAME = "TestModel";
+        final String ENTITY_NAME = "TestEntity";
+        final String ENTITY_NAME1 = "TestEntity1";
+        final String MAPPED_TO_NAME = "TestMappedTO";
+        final String UNMAPPED_TO_NAME = "TestUnmappedTO";
+        final String PROPERTY_NAME = property.getKey() + "Property";
+
+        EsmTestModelBuilder esmTestModelBuilder = new EsmTestModelBuilder(MODEL_NAME);
+
+        esmTestModelBuilder.addEntity(ENTITY_NAME)
+                .withProperty(PROPERTY_NAME, property.getKey(), property.getValue());
+
+        esmTestModelBuilder.addEntity(ENTITY_NAME1)
+                .withProperty(PROPERTY_NAME, property.getKey(), property.getValue());
+        esmTestModelBuilder.addMappedTransferObject(MAPPED_TO_NAME, ENTITY_NAME1)
+                .withProperty(PROPERTY_NAME, property.getKey(), property.getValue());
+
+        esmTestModelBuilder.addUnmappedTransferObject(UNMAPPED_TO_NAME)
+                .withProperty(PROPERTY_NAME, property.getKey(), property.getValue());
+
+        esmModel = EsmModel.buildEsmModel()
+                .name(ESM_MODEL_NAME)
+                .build();
+        esmModel.addContent(esmTestModelBuilder.build());
+
+        saveModel();
+
+        assertTrue(esmUtils.getAttribute(MODEL_NAME, ENTITY_NAME, PROPERTY_NAME).isPresent());
+        assertEquals(property.getValue(),
+                esmUtils.getAttribute(MODEL_NAME, ENTITY_NAME, PROPERTY_NAME).get().getGetterExpression());
+
+        assertTrue(esmUtils.getAttribute(MODEL_NAME, ENTITY_NAME1, PROPERTY_NAME).isPresent());
+        assertEquals(property.getValue(),
+                esmUtils.getAttribute(MODEL_NAME, ENTITY_NAME1, PROPERTY_NAME).get().getGetterExpression());
+
+        assertTrue(esmUtils.getAttribute(MODEL_NAME, MAPPED_TO_NAME, PROPERTY_NAME).isPresent());
+        assertEquals(property.getValue(),
+                esmUtils.getAttribute(MODEL_NAME, MAPPED_TO_NAME, PROPERTY_NAME).get().getGetterExpression());
+
+        assertTrue(esmUtils.getAttribute(MODEL_NAME, UNMAPPED_TO_NAME, PROPERTY_NAME).isPresent());
+        assertEquals(property.getValue(),
+                esmUtils.getAttribute(MODEL_NAME, UNMAPPED_TO_NAME, PROPERTY_NAME).get().getGetterExpression());
     }
 
 }
