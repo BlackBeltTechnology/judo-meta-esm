@@ -596,6 +596,9 @@ public class EsmUtils {
                 .map(e -> (T) e);
     }
 
+    //////////////////////////////////////////////////
+    // JNG-1490 //////////////////////////////////////
+
     /**
      * Get Model with given name
      *
@@ -640,6 +643,26 @@ public class EsmUtils {
                        .map(e -> (TransferObjectType) e)
                : Optional.empty();
     }
+
+    /**
+     * Get attribute with given name from given transfer object
+     *
+     * @param modelName          Model name
+     * @param transferObjectName TransferObject's name
+     * @param attributeName      Attrubute's name
+     * @return Attribute if present
+     */
+    public Optional<DataMember> getAttribute(String modelName, String transferObjectName, String attributeName) {
+        return getTransferObjectType(modelName, transferObjectName).isPresent()
+               ? getTransferObjectType(modelName, transferObjectName).get().eContents().stream()
+                       .filter(e -> e instanceof DataMember && ((DataMember) e).getName().equals(attributeName))
+                       .findFirst()
+                       .map(e -> (DataMember) e)
+               : Optional.empty();
+    }
+
+    // JNG-1490 //////////////////////////////////////
+    //////////////////////////////////////////////////
 
     /**
      * Rate of two doubles. Used to check consistency of duration units.
