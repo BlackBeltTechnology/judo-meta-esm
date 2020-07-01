@@ -424,15 +424,9 @@
       <operations name="ship" customImplementation="false" body="/* TODO */" binding="">
         <inherited/>
       </operations>
-      <operations name="shipAll" customImplementation="false" body="/* TODO */" binding="">
-        <inherited/>
-      </operations>
       <operations name="changeShipment" customImplementation="false" body="return northwind::services::OrderInfo!sort()!head()" binding="">
         <input lower="1" upper="1" name="input" target="_s8Eh_f8MEem4dONaAfrVDg"/>
         <output lower="1" upper="1" name="output" target="_s8FI9f8MEem4dONaAfrVDg"/>
-        <inherited/>
-      </operations>
-      <operations name="deleteAllCancelled" body="" binding="">
         <inherited/>
       </operations>
     </elements>
@@ -610,10 +604,10 @@
       </attributes>
       <generalizations target="_s8FI9f8MEem4dONaAfrVDg"/>
       <mapping xmi:id="_s8DT5_8MEem4dONaAfrVDg" target="_JYnRjeq1EemUZMITjXqp8w" filter=""/>
-      <operations name="shipAll" operationType="MAPPED" binding="shipAll">
+      <operations name="shipAll" customImplementation="true" stateful="true" operationType="STATIC" binding="" initializer="false">
         <inherited/>
       </operations>
-      <operations name="deleteAllCancelled" customImplementation="false" body="/* TODO */" operationType="MAPPED" binding="deleteAllCancelled">
+      <operations name="deleteAllCancelled" customImplementation="false" body="/* TODO */" stateful="true" operationType="STATIC" binding="" initializer="false">
         <inherited/>
       </operations>
     </elements>
