@@ -1,29 +1,26 @@
 package hu.blackbelt.judo.meta.esm;
 
-import static hu.blackbelt.epsilon.runtime.execution.ExecutionContext.executionContextBuilder;
-import static hu.blackbelt.epsilon.runtime.execution.contexts.EvlExecutionContext.evlExecutionContextBuilder;
-import static hu.blackbelt.epsilon.runtime.execution.model.emf.WrappedEmfModelContext.wrappedEmfModelContextBuilder;
 import static hu.blackbelt.judo.meta.esm.measure.util.builder.MeasureBuilders.newDurationUnitBuilder;
 import static hu.blackbelt.judo.meta.esm.measure.util.builder.MeasureBuilders.newMeasureBuilder;
 import static hu.blackbelt.judo.meta.esm.measure.util.builder.MeasureBuilders.newMeasureDefinitionTermBuilder;
 import static hu.blackbelt.judo.meta.esm.measure.util.builder.MeasureBuilders.newUnitBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newPackageBuilder;
-import static hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport.esmModelResourceSupportBuilder;
 
-import java.io.File;
 import java.util.Collection;
 import java.util.Collections;
 
 import org.eclipse.emf.common.util.URI;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.google.common.collect.ImmutableList;
-import com.google.common.collect.ImmutableMap;
 
-import hu.blackbelt.epsilon.runtime.execution.ExecutionContext;
 import hu.blackbelt.epsilon.runtime.execution.api.Log;
+import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
 import hu.blackbelt.judo.meta.esm.measure.DurationType;
 import hu.blackbelt.judo.meta.esm.measure.DurationUnit;
@@ -32,47 +29,37 @@ import hu.blackbelt.judo.meta.esm.measure.MeasureDefinitionTerm;
 import hu.blackbelt.judo.meta.esm.measure.Unit;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
-import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
-import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
+import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
+import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 
 public class EsmValidationMeasureTest {
 
+	private static final Logger logger = LoggerFactory.getLogger(EsmValidationMeasureTest.class);
 	private final String createdSourceModelName = "urn:esm.judo-meta-esm";
-	private ExecutionContext executionContext;
-	EsmModelResourceSupport esmResourceSupport;
+	private EsmModel esmModel;
+	private Log log = new Slf4jLog();
 
 	@BeforeEach
 	void setUp() {
-
-		esmResourceSupport = esmModelResourceSupportBuilder().uri(URI.createURI(createdSourceModelName)).build();
-
-		Log log = new Slf4jLog();
-
-		EsmUtils esmUtils = new EsmUtils();
-
-		// Execution context
-		executionContext = executionContextBuilder().log(log).resourceSet(esmResourceSupport.getResourceSet())
-				.metaModels(ImmutableList.of())
-				.modelContexts(ImmutableList.of(wrappedEmfModelContextBuilder().log(log).name("ESM")
-						.resource(esmResourceSupport.getResource()).validateModel(false).build()))
-				.injectContexts(ImmutableMap.of("esmUtils", esmUtils)).build();
+		esmModel = EsmModel.buildEsmModel().uri(URI.createURI(createdSourceModelName)).name("test").build();
 	}
-	
-    private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
-        // run the model / metadata loading
-        executionContext.load();
 
-        // Transformation script
-        executionContext.executeProgram(
-                evlExecutionContextBuilder()
-                        .source(new File("../model/src/main/epsilon/validations/esm.evl").toURI())
-                        .expectedErrors(expectedErrors)
-                        .expectedWarnings(expectedWarnings)
-                        .build());
-
-        executionContext.commit();
-        executionContext.close();
-    }
+	private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
+		try {
+			Assertions.assertTrue(esmModel.isValid());
+			EsmEpsilonValidator.validateEsm(log, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
+					expectedErrors, expectedWarnings);
+		} catch (EvlScriptExecutionException ex) {
+			logger.error("EVL failed", ex);
+			logger.error("\u001B[31m - expected errors: {}\u001B[0m", expectedErrors);
+			logger.error("\u001B[31m - unexpected errors: {}\u001B[0m", ex.getUnexpectedErrors());
+			logger.error("\u001B[31m - errors not found: {}\u001B[0m", ex.getErrorsNotFound());
+			logger.error("\u001B[33m - expected warnings: {}\u001B[0m", expectedWarnings);
+			logger.error("\u001B[33m - unexpected warnings: {}\u001B[0m", ex.getUnexpectedWarnings());
+			logger.error("\u001B[33m - warnings not found: {}\u001B[0m", ex.getWarningsNotFound());
+			throw ex;
+		}
+	}
     
     //measure.evl
 	@Test
@@ -84,7 +71,7 @@ public class EsmValidationMeasureTest {
 		
 		final Model model = newModelBuilder().withName("Model").withElements(ImmutableList.of(measure)).build();
 
-		esmResourceSupport.addContent(model);
+		esmModel.addContent(model);
 
 		runEpsilon(ImmutableList.of("NoCircularReferencesOfMeasureWithTerms|Derived measure definition m is recursive"),
 				Collections.emptyList());
@@ -98,7 +85,7 @@ public class EsmValidationMeasureTest {
 		
 		final Model model = newModelBuilder().withName("Model").withElements(ImmutableList.of(measure)).build();
 
-		esmResourceSupport.addContent(model);
+		esmModel.addContent(model);
 
 		runEpsilon(Collections.emptyList(),
 				ImmutableList.of("BaseUnitShouldBeDefined|No base unit is defined for measure: m"));
@@ -117,7 +104,7 @@ public class EsmValidationMeasureTest {
 		
 		final Model model = newModelBuilder().withName("Model").withElements(ImmutableList.of(p1,p2)).build();
 
-		esmResourceSupport.addContent(model);
+		esmModel.addContent(model);
 
 		runEpsilon(Collections.emptyList(),
 				ImmutableList.of("MeasureNameIsUnique|There are two or more measures of the same name: m",
@@ -134,7 +121,7 @@ public class EsmValidationMeasureTest {
 		
 		final Model model = newModelBuilder().withName("Model").withElements(ImmutableList.of(measure1,measure2)).build();
 
-		esmResourceSupport.addContent(model);
+		esmModel.addContent(model);
 
 		runEpsilon(ImmutableList.of("MeasureSymbolIsUnique|Measure symbol is not unique: m (measure: m1)",
 				"MeasureSymbolIsUnique|Measure symbol is not unique: m (measure: m2)"),
@@ -153,7 +140,7 @@ public class EsmValidationMeasureTest {
 		
 		final Model model = newModelBuilder().withName("Model").withElements(ImmutableList.of(measure1,measure2)).build();
 
-		esmResourceSupport.addContent(model);
+		esmModel.addContent(model);
 
 		runEpsilon(Collections.emptyList(),
 				ImmutableList.of("UnitNameIsUnique|There are two or more units of the same name: unit",
@@ -170,7 +157,7 @@ public class EsmValidationMeasureTest {
 		
 		final Model model = newModelBuilder().withName("Model").withElements(ImmutableList.of(measure1,measure2)).build();
 
-		esmResourceSupport.addContent(model);
+		esmModel.addContent(model);
 
 		runEpsilon(Collections.emptyList(),
 				ImmutableList.of("UnitSymbolIsUnique|There are two or more units that have the same symbol: u",
@@ -186,7 +173,7 @@ public class EsmValidationMeasureTest {
 		
 		final Model model = newModelBuilder().withName("Model").withElements(ImmutableList.of(measure)).build();
 
-		esmResourceSupport.addContent(model);
+		esmModel.addContent(model);
 
 		runEpsilon(ImmutableList.of("UnitSymbolIsUniqueInMeasure|Unit symbol: u of unit: unit1 of measure: m is not unique",
 				"UnitSymbolIsUniqueInMeasure|Unit symbol: u of unit: unit2 of measure: m is not unique"),
@@ -204,7 +191,7 @@ public class EsmValidationMeasureTest {
 		
 		final Model model = newModelBuilder().withName("Model").withElements(ImmutableList.of(measure)).build();
 
-		esmResourceSupport.addContent(model);
+		esmModel.addContent(model);
 
 		runEpsilon(ImmutableList.of("MicrosecondRateIsValid|Rate of microsecond (micro) temporal measure unit is invalid"),
 				Collections.emptyList());
@@ -220,7 +207,7 @@ public class EsmValidationMeasureTest {
 		
 		final Model model = newModelBuilder().withName("Model").withElements(ImmutableList.of(measure)).build();
 
-		esmResourceSupport.addContent(model);
+		esmModel.addContent(model);
 
 		runEpsilon(ImmutableList.of("MillisecondRateIsValid|Rate of millisecond (milli) temporal measure unit is invalid"),
 				Collections.emptyList());
@@ -237,7 +224,7 @@ public class EsmValidationMeasureTest {
 		
 		final Model model = newModelBuilder().withName("Model").withElements(ImmutableList.of(measure)).build();
 
-		esmResourceSupport.addContent(model);
+		esmModel.addContent(model);
 
 		runEpsilon(ImmutableList.of("SecondRateIsValid|Rate of second (second) temporal measure unit is invalid"),
 				Collections.emptyList());
@@ -255,7 +242,7 @@ public class EsmValidationMeasureTest {
 		
 		final Model model = newModelBuilder().withName("Model").withElements(ImmutableList.of(measure)).build();
 
-		esmResourceSupport.addContent(model);
+		esmModel.addContent(model);
 
 		runEpsilon(ImmutableList.of("MinuteRateIsValid|Rate of minute (minute) temporal measure unit is invalid"),
 				Collections.emptyList());
@@ -274,7 +261,7 @@ public class EsmValidationMeasureTest {
 		
 		final Model model = newModelBuilder().withName("Model").withElements(ImmutableList.of(measure)).build();
 
-		esmResourceSupport.addContent(model);
+		esmModel.addContent(model);
 
 		runEpsilon(ImmutableList.of("HourRateIsValid|Rate of hour (hour) temporal measure unit is invalid"),
 				Collections.emptyList());
@@ -289,7 +276,7 @@ public class EsmValidationMeasureTest {
 		
 		final Model model = newModelBuilder().withName("Model").withElements(ImmutableList.of(measure)).build();
 
-		esmResourceSupport.addContent(model);
+		esmModel.addContent(model);
 
 		runEpsilon(ImmutableList.of("DayRateIsValid|Rate of day (day) temporal measure unit is invalid"),
 				Collections.emptyList());
@@ -305,10 +292,9 @@ public class EsmValidationMeasureTest {
 		
 		final Model model = newModelBuilder().withName("Model").withElements(ImmutableList.of(measure)).build();
 
-		esmResourceSupport.addContent(model);
+		esmModel.addContent(model);
 
 		runEpsilon(ImmutableList.of("WeekRateIsValid|Rate of week (week) temporal measure unit is invalid"),
 				Collections.emptyList());
 	}
-	
 }

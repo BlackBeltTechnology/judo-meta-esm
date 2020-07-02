@@ -17,6 +17,7 @@ import java.util.Set;
 
 import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.common.util.URI;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -24,16 +25,14 @@ import com.google.common.collect.ImmutableList;
 
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
-import hu.blackbelt.judo.meta.esm.operation.OperationModifier;
+import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
-//import hu.blackbelt.judo.meta.esm.structure.DataMemberType;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.RelationKind;
-//import hu.blackbelt.judo.meta.esm.structure.RelationMemberType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
 import lombok.extern.slf4j.Slf4j;
@@ -57,19 +56,30 @@ public class EsmUtilsTest {
         final String operationName = "operation";
 
         Operation operation0 = newOperationBuilder().withName(operationName)
-                .withModifier(OperationModifier.ABSTRACT)
+                .withOperationType(OperationType.ABSTRACT)
+                .withBinding("")
+                .withBody("")
+                .withCustomImplementation(false)
                 .build();
-        EntityType baseMapping = newEntityTypeBuilder().withName("baseMapping").withOperations(operation0).build();
+        EntityType baseMapping = newEntityTypeBuilder().withName("baseMapping")
+        		.withOperations(operation0)
+        		.build();
         baseMapping.setMapping(newMappingBuilder().withTarget(baseMapping).build());
 
         Operation operation1 = newOperationBuilder().withName(operationName)
-                .withBody("implementation")
+                .withBody("//todo")
+                .withOperationType(OperationType.INSTANCE)
+                .withBinding("")
+                .withCustomImplementation(false)
                 .build();
         EntityType parentMapping1 = newEntityTypeBuilder().withName("parentMapping1").withOperations(operation1).build();
         parentMapping1.setMapping(newMappingBuilder().withTarget(parentMapping1).build());
 
         Operation operation2 = newOperationBuilder().withName(operationName)
-                .withBody("implementation")
+        		.withBody("//todo")
+                .withOperationType(OperationType.INSTANCE)
+                .withBinding("")
+                .withCustomImplementation(false)
                 .build();
         EntityType parentMapping2 = newEntityTypeBuilder().withName("parentMapping2").withOperations(operation2).build();
         parentMapping2.setMapping(newMappingBuilder().withTarget(parentMapping2).build());
@@ -83,30 +93,56 @@ public class EsmUtilsTest {
         mapping.getGeneralizations().add(newGeneralizationBuilder().withTarget(parentMapping1).build());
         mapping.getGeneralizations().add(newGeneralizationBuilder().withTarget(parentMapping2).build());
 
-        TransferObjectType base = newTransferObjectTypeBuilder().withName("base").withOperations(newOperationBuilder().withName(operationName).withBound(true).withBinding(operationName))
-                .withMapping(newMappingBuilder().withTarget(baseMapping).build()).build();
+        TransferObjectType base = newTransferObjectTypeBuilder().withName("base").withOperations(
+        			newOperationBuilder().withName(operationName)
+        				.withOperationType(OperationType.MAPPED)
+        				.withBinding(operationName)
+        				.withBody("")
+        				.withCustomImplementation(false)
+        				.build())
+                .withMapping(newMappingBuilder().withTarget(baseMapping).build())
+                .build();
 
-        TransferObjectType parent1 = newTransferObjectTypeBuilder().withName("parent1").withOperations(newOperationBuilder().withName(operationName).withBound(true).withBinding(operationName))
+        TransferObjectType parent1 = newTransferObjectTypeBuilder().withName("parent1").withOperations(
+        			newOperationBuilder().withName(operationName)
+        				.withOperationType(OperationType.MAPPED)
+        				.withBinding(operationName)
+        				.withBody("")
+        				.withCustomImplementation(false)
+        				.build())
                 .withMapping(newMappingBuilder().withTarget(parentMapping1).build())
                 .build();
 
-        TransferObjectType parent2 = newTransferObjectTypeBuilder().withName("parent2").withOperations(newOperationBuilder().withName(operationName).withBound(true).withBinding(operationName))
+        TransferObjectType parent2 = newTransferObjectTypeBuilder().withName("parent2").withOperations(
+        			newOperationBuilder().withName(operationName)
+        				.withOperationType(OperationType.MAPPED)
+        				.withBinding(operationName)
+        				.withBody("")
+        				.withCustomImplementation(false)
+        				.build())
                 .withMapping(newMappingBuilder().withTarget(parentMapping2).build())
                 .build();
         parent1.getGeneralizations().add(newGeneralizationBuilder().withTarget(base).build());
         parent2.getGeneralizations().add(newGeneralizationBuilder().withTarget(base).build());
 
-        TransferObjectType child = newTransferObjectTypeBuilder().withName("child").withOperations(newOperationBuilder().withName(operationName).withBound(true).withBinding(operationName))
+        TransferObjectType child = newTransferObjectTypeBuilder().withName("child").withOperations(
+        			newOperationBuilder().withName(operationName)
+        				.withOperationType(OperationType.MAPPED)
+        				.withBinding(operationName)
+        				.withBody("")
+        				.withCustomImplementation(false)
+        				.build())
                 .withMapping(newMappingBuilder().withTarget(mapping).build())
                 .build();
 
         child.getGeneralizations().add(newGeneralizationBuilder().withTarget(parent1).build());
         child.getGeneralizations().add(newGeneralizationBuilder().withTarget(parent2).build());
-
-        Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(base, parent1, parent2, child, mapping, parentMapping1, parentMapping2)).build();
+        
+        Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(base, parent1, parent2, child, baseMapping, mapping, parentMapping1, parentMapping2)).build();
 
         esmModel.addContent(m);
         
+        Assertions.assertTrue(esmModel.isValid());
         EList<Operation> inheritedNonAbstractOperationsByName = EsmUtils.getInheritedNonAbstractOperationsByName(child, operationName);
         assertEquals(2, inheritedNonAbstractOperationsByName.size());
     }
@@ -157,19 +193,19 @@ public class EsmUtilsTest {
     	
     	
     	DataMember boundUnitPrice = newDataMemberBuilder().withName("boundUnitPrice")
-    			.withMemberType(MemberType.BOUND)
+    			.withMemberType(MemberType.MAPPED)
     			.withBinding(unitPrice)
     			.withDataType(numeric).withRequired(true).build();
     	orderItem.getAttributes().add(boundUnitPrice);
     	
     	DataMember boundQuantity = newDataMemberBuilder().withName("boundQuantity")
-    			.withMemberType(MemberType.BOUND)
+    			.withMemberType(MemberType.MAPPED)
     			.withBinding(quantity)
     			.withDataType(numeric).withRequired(true).build();
     	orderItem.getAttributes().add(boundQuantity);
     	
     	OneWayRelationMember productInfos = newOneWayRelationMemberBuilder().withName("products").withTarget(productInfo)
-    			.withMemberType(MemberType.BOUND)
+    			.withMemberType(MemberType.MAPPED)
     			.withBinding(products)
     			.withLower(1).withUpper(1).build();
     	orderItem.getRelations().add(productInfos);
@@ -181,6 +217,7 @@ public class EsmUtilsTest {
     	
     	esmModel.addContent(m);
     	
+    	Assertions.assertTrue(esmModel.isValid());
     	Set<String> actual = EsmUtils.getUnboundRequiredFeaturesOfMappingTarget(orderItem);
     	Set<String> expected = new HashSet<>();
     	assertTrue(actual.isEmpty());

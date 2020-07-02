@@ -17,10 +17,12 @@ import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilder
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newTwoWayRelationMemberBuilder;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newNumericTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.Collection;
 import java.util.Collections;
 
+import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.common.util.URI;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -36,20 +38,18 @@ import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
-import hu.blackbelt.judo.meta.esm.operation.OperationModifier;
+import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
+import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
-//import hu.blackbelt.judo.meta.esm.structure.DataMemberType;
 import hu.blackbelt.judo.meta.esm.structure.EntitySequence;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.Generalization;
 import hu.blackbelt.judo.meta.esm.structure.InvariantConstraint;
-import hu.blackbelt.judo.meta.esm.structure.Mapping;
 import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.RelationKind;
-//import hu.blackbelt.judo.meta.esm.structure.RelationMemberType;
 import hu.blackbelt.judo.meta.esm.structure.StaticData;
 import hu.blackbelt.judo.meta.esm.structure.StaticNavigation;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
@@ -164,6 +164,37 @@ public class EsmValidationStructureTest {
 		runEpsilon(
 				ImmutableList.of("EntityTypeHasMapping|"
 						+ "Entity type: entityType must have mapping with a target pointing to the entity type"),
+				Collections.emptyList());
+	}
+	
+	@Test
+	void testEntityTypeMustBeAbstractIfAnOperationIsAbstract() throws Exception {
+		log.info("Testing constraint: EntityTypeMustBeAbstractIfAnOperationIsAbstract");
+
+		EntityType entityType1 = newEntityTypeBuilder().withName("entityType1").withAbstract_(true).build();
+		entityType1.setMapping(newMappingBuilder().withTarget(entityType1).build());
+		EntityType entityType2 = newEntityTypeBuilder().withName("entityType2").build();
+		entityType2.setMapping(newMappingBuilder().withTarget(entityType2).build());
+		EntityType entityType3 = newEntityTypeBuilder().withName("entityType3").build();
+		entityType3.setMapping(newMappingBuilder().withTarget(entityType3).build());
+		
+		entityType3.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType2).build());
+		entityType2.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType1).build());
+		
+		Operation abstractOp = newOperationBuilder().withName("operation")
+				.withOperationType(OperationType.ABSTRACT)
+				.withCustomImplementation(false)
+				.withBinding("")
+				.withBody("").build();
+		entityType1.getOperations().add(abstractOp);
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType1, entityType2, entityType3)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(
+				ImmutableList.of("EntityTypeMustBeAbstractIfAnOperationIsAbstract|"
+						+ "Entity type: entityType2 must be abstract if it has abstract operations: operation",
+						"EntityTypeMustBeAbstractIfAnOperationIsAbstract|Entity type: entityType3 must be abstract if it has abstract operations: operation"),
 				Collections.emptyList());
 	}
 
@@ -369,8 +400,7 @@ public class EsmValidationStructureTest {
 		log.info("Testing constraint: InheritingNamedElementsOfTheSameNameIsNotAllowed");
 
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
-		DataMember property1 = newDataMemberBuilder().withName("member").withDataType(str)
-				.build();
+		DataMember property1 = newDataMemberBuilder().withName("member").withDataType(str).withMemberType(MemberType.TRANSIENT).build();
 		TransferObjectType parent1 = newTransferObjectTypeBuilder().withName("parent1").withAttributes(property1)
 				.build();
 
@@ -381,6 +411,8 @@ public class EsmValidationStructureTest {
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("member")
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
+				.withMemberType(MemberType.TRANSIENT)
+				.withRelationKind(RelationKind.AGGREGATION)
 				.withTarget(target).build();
 
 		TransferObjectType parent2 = newTransferObjectTypeBuilder().withName("parent2").withRelations(relation).build();
@@ -523,27 +555,6 @@ public class EsmValidationStructureTest {
 				"BindingIsSelfIfDerivedAndOwnerIsEntityType|Derived data member: member2 (in entity type: entityType) must bind itself."));
 	}
 
-	@Test
-	void testContainerHasMappingIfTypeIsProperty() throws Exception {
-		log.info("Testing constraint: ContainerHasMappingIfTypeIsProperty");
-
-		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
-
-		DataMember member = newDataMemberBuilder().withName("member").withDataType(str)
-				.withMemberType(MemberType.DERIVED).withGetterExpression("getter")
-				.build();
-
-		TransferObjectType transferObjectType = newTransferObjectTypeBuilder().withName("transferObjectType")
-				.withAttributes(member).build();
-
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObjectType, str)).build();
-
-		esmModel.addContent(m);
-		runEpsilon(ImmutableList.of(
-				"ContainerHasMappingIfDerived|Container: transferObjectType of derived data member: member must have mapping."),
-				Collections.emptyList());
-	}
-
 	// dataMember.evl: kind = bound
 	@Test
 	void testContainerIsNotEntityTypeIfTypeIsBound() throws Exception {
@@ -552,7 +563,7 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember bound = newDataMemberBuilder().withName("bound").withDataType(str)
-				.withMemberType(MemberType.BOUND).build();
+				.withMemberType(MemberType.MAPPED).build();
 
 		DataMember attribute = newDataMemberBuilder().withName("attribute").withDataType(str)
 				.withMemberType(MemberType.STORED)
@@ -573,7 +584,7 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"ContainerIsNotEntityTypeIfBound|Entity type cannot contain bound data member: bound (in: entityType)."),
+				"ContainerIsNotEntityTypeIfMapped|Entity type cannot contain mapped data member: bound (in: entityType)."),
 				Collections.emptyList());
 	}
 
@@ -584,7 +595,7 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember member1 = newDataMemberBuilder().withName("member1").withDataType(str)
-				.withMemberType(MemberType.BOUND).withIdentifier(true)
+				.withMemberType(MemberType.MAPPED).withIdentifier(true)
 				.withGetterExpression("exp").build();
 		member1.setBinding(member1);
 
@@ -608,7 +619,7 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember bound = newDataMemberBuilder().withName("bound").withDataType(str)
-				.withMemberType(MemberType.BOUND).build();
+				.withMemberType(MemberType.MAPPED).build();
 
 		TransferObjectType transferObjectType = newTransferObjectTypeBuilder().withName("transferObjectType")
 				.withAttributes(bound).build();
@@ -651,7 +662,7 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(Collections.emptyList(), ImmutableList.of(
-				"BindingIsSelfIfStoredAndOwnedByEntityType|Stored data member: attribute1 (in: entityType) should bind itself."));
+				"BindingIsSelfIfStored|Stored data member: attribute1 (in: entityType) should bind itself."));
 	}
 
 	@Test
@@ -669,8 +680,9 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(type, str)).build();
 
 		esmModel.addContent(m);
-		runEpsilon(Collections.emptyList(), ImmutableList.of(
-				"ContainerIsEntityTypeIfStoredIdentifier|Stored identifier data member: attribute should be in entity type."));
+		runEpsilon(ImmutableList.of(
+				"ContainerIsEntityTypeIfStored|Container of stored data member: attribute must be in entity type."),
+				Collections.emptyList());
 	}
 
 	// dataMember.evl: binding is defined
@@ -681,7 +693,7 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember bound = newDataMemberBuilder().withName("bound").withDataType(str)
-				.withMemberType(MemberType.BOUND).build();
+				.withMemberType(MemberType.MAPPED).build();
 
 		bound.setBinding(bound);
 
@@ -692,7 +704,7 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"ContainerHasMappingIfBound|Container of bound data member: bound (in: transferObjectType) must have mapping."),
+				"ContainerHasMappingIfMapped|Container of mapped data member: bound (in: transferObjectType) must have mapping."),
 				Collections.emptyList());
 	}
 
@@ -703,7 +715,7 @@ public class EsmValidationStructureTest {
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
 		DataMember bound = newDataMemberBuilder().withName("bound").withDataType(str)
-				.withMemberType(MemberType.BOUND).build();
+				.withMemberType(MemberType.MAPPED).build();
 
 		DataMember attribute = newDataMemberBuilder().withName("attribute").withDataType(str)
 				.withMemberType(MemberType.STORED)
@@ -739,7 +751,7 @@ public class EsmValidationStructureTest {
 		StringType str2 = newStringTypeBuilder().withName("str2").withMaxLength(128).build();
 
 		DataMember bound = newDataMemberBuilder().withName("bound").withDataType(str1)
-				.withMemberType(MemberType.BOUND).build();
+				.withMemberType(MemberType.MAPPED).build();
 
 		DataMember attribute = newDataMemberBuilder().withName("attribute").withDataType(str2)
 				.withMemberType(MemberType.STORED)
@@ -749,7 +761,7 @@ public class EsmValidationStructureTest {
 		bound.setBinding(attribute);
 		
 		DataMember boundRequired = newDataMemberBuilder().withName("boundRequired").withDataType(str1)
-				.withMemberType(MemberType.BOUND).build();
+				.withMemberType(MemberType.MAPPED).build();
 
 		DataMember attributeRequired = newDataMemberBuilder().withName("attributeRequired").withDataType(str1)
 				.withRequired(true)
@@ -770,7 +782,7 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of("BindingDataTypeIsValid|Data type of data member: bound (in: transferObject) must match the data type of its binding: attribute",
-				"BindingIsRequiredIfBoundAttributeIsRequired|Data member: boundRequired (in: transferObject) must be required if bound attribute is required"),
+				"BindingIsRequiredIfMappedAttributeIsRequired|Data member: boundRequired (in: transferObject) must be required if mapped attribute is required"),
 				Collections.emptyList());
 	}
 
@@ -1013,8 +1025,8 @@ public class EsmValidationStructureTest {
 		EntityType entityType = newEntityTypeBuilder().withName("entityType").withRelations(relation).build();
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 		
-		OneWayRelationMember relation2 = newOneWayRelationMemberBuilder().withName("relation")
-				.withTarget(entityType).build();
+		OneWayRelationMember relation2 = newOneWayRelationMemberBuilder().withName("relation").withMemberType(MemberType.TRANSIENT)
+				.withRelationKind(RelationKind.AGGREGATION).withTarget(entityType).build();
 		target.getRelations().add(relation2);
 
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target, mapping)).build();
@@ -1057,7 +1069,8 @@ public class EsmValidationStructureTest {
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 
 		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
-				.withMemberType(MemberType.STORED).withReverseCascadeDelete(true)
+				.withMemberType(MemberType.TRANSIENT).withReverseCascadeDelete(true)
+				.withRelationKind(RelationKind.AGGREGATION)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withLower(0).withUpper(1)
 				.withTarget(target).build();
@@ -1097,7 +1110,7 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"NotReverseCascadeDeleteIfDerived|Derived one way relation: relation (in: entityType) cannot be reverse cascade delete."),
+				"NotReverseCascadeDeleteIfDerived|Derived relation: relation (in: entityType) cannot be reverse cascade delete."),
 				Collections.emptyList());
 	}
 
@@ -1172,62 +1185,6 @@ public class EsmValidationStructureTest {
 				+ "Derived one way relation: relation (in entity type: entityType) must bind itself."));
 	}
 
-//	@Test
-//	void testContainerHasMappingIfDerivedAndOwnerIsTransferObjectType() throws Exception {
-//		log.info("Testing constraint: ContainerHasMappingIfDerivedAndOwnerIsTransferObjectType");
-//
-//		TransferObjectType target = newTransferObjectTypeBuilder().withName("target").build();
-//		EntityType entityType = newEntityTypeBuilder().withName("entityType").build();
-//		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
-//		target.setMapping(newMappingBuilder().withTarget(entityType).build());
-//
-//		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
-//				.withMemberType(MemberType.DERIVED)
-//				.withGetterExpression("exp").withTarget(target).withCreateable(false)
-//				.withDeleteable(false).withUpdateable(false).build();
-//
-//		TransferObjectType transferObjectType = newTransferObjectTypeBuilder().withName("transferObjectType")
-//				.withRelations(ImmutableList.of(relation)).build();
-//
-//		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObjectType, target, entityType)).build();
-//
-//		esmModel.addContent(m);
-//		runEpsilon(ImmutableList.of("ContainerHasMappingIfDerivedAndOwnerIsTransferObjectType|"
-//				+ "Container: transferObjectType of derived one way relation: relation must have mapping."),
-//				Collections.emptyList());
-//	}
-
-	// oneWayRelationMember.evl: kind = relation
-
-	@Test
-	void testOwnerIsMappedIfNotAggregation() throws Exception {
-		log.info("Testing constraint: OwnerIsMappedIfNotAggregation");
-
-		TransferObjectType target = newTransferObjectTypeBuilder().withName("target").build();
-
-		EntityType targetOfTarget = newEntityTypeBuilder().withName("targetOfTarget").build();
-		targetOfTarget.setMapping(newMappingBuilder().withTarget(targetOfTarget).build());
-
-		target.setMapping(newMappingBuilder().withTarget(targetOfTarget).build());
-
-		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation").withRelationKind(RelationKind.ASSOCIATION)
-				.withMemberType(MemberType.STORED)
-				.withTarget(target).withCreateable(false).withDeleteable(false)
-				.withUpdateable(false).build();
-
-		TransferObjectType transferObjectType = newTransferObjectTypeBuilder().withName("transferObjectType")
-				.withRelations(ImmutableList.of(relation)).build();
-
-		Model m = newModelBuilder().withName("M")
-				.withElements(ImmutableList.of(transferObjectType, target, targetOfTarget)).build();
-
-		esmModel.addContent(m);
-		runEpsilon(ImmutableList.of(
-				"OwnerIsMappedIfNotAggregation|"
-				+ "Owner of one way relation that is not aggregation: relation (in: transferObjectType) must be mapped."),
-				Collections.emptyList());
-	}
-
 	@Test
 	void testBindingIsSelfIfStoredAndOwnerIsEntityType() throws Exception {
 		log.info("Testing constraint: BindingIsSelfIfStoredAndOwnerIsEntityType");
@@ -1247,7 +1204,7 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(Collections.emptyList(),
-				ImmutableList.of("BindingIsSelfIfStoredAndOwnerIsEntityType|Stored one way relation: relation (in entity type: entityType) must bind itself."));
+				ImmutableList.of("BindingIsSelfIfStored|Stored one way relation: relation (in entity type: entityType) must bind itself."));
 	}
 
 	// oneWayRelationMember.evl: kind = bound
@@ -1259,7 +1216,7 @@ public class EsmValidationStructureTest {
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 
 		OneWayRelationMember bound = newOneWayRelationMemberBuilder().withName("bound")
-				.withMemberType(MemberType.BOUND)
+				.withMemberType(MemberType.MAPPED)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
 
@@ -1271,7 +1228,7 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(
-				ImmutableList.of("BindingIsSetIfBound|Binding of bound one way relation: bound (in: transferObjectType) must be set."),
+				ImmutableList.of("BindingIsSetIfMapped|Binding of mapped one way relation: bound (in: transferObjectType) must be set."),
 				Collections.emptyList());
 	}
 
@@ -1294,7 +1251,7 @@ public class EsmValidationStructureTest {
 		entityType.getRelations().add(binding);
 
 		OneWayRelationMember bound = newOneWayRelationMemberBuilder().withName("bound")
-				.withMemberType(MemberType.BOUND)
+				.withMemberType(MemberType.MAPPED)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
 
@@ -1307,7 +1264,7 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"ContainerHasMappingIfBound|Container of bound one way relation: bound (in: transferObject) must have mapping."),
+				"ContainerHasMappingIfMapped|Container of mapped one way relation: bound (in: transferObject) must have mapping."),
 				Collections.emptyList());
 	}
 
@@ -1333,7 +1290,7 @@ public class EsmValidationStructureTest {
 		wrongTarget.getRelations().add(binding);
 
 		OneWayRelationMember bound = newOneWayRelationMemberBuilder().withName("bound")
-				.withMemberType(MemberType.BOUND)
+				.withMemberType(MemberType.MAPPED)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
 
@@ -1371,7 +1328,7 @@ public class EsmValidationStructureTest {
 		wrongTarget.setMapping(newMappingBuilder().withTarget(wrongTarget).build());
 
 		OneWayRelationMember bound = newOneWayRelationMemberBuilder().withName("bound")
-				.withMemberType(MemberType.BOUND)
+				.withMemberType(MemberType.MAPPED)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(wrongTarget).build();
 
@@ -1407,7 +1364,7 @@ public class EsmValidationStructureTest {
 				.withTarget(targetMapping).build();
 
 		OneWayRelationMember transferRelation = newOneWayRelationMemberBuilder().withName("binding")
-				.withMemberType(MemberType.BOUND)
+				.withMemberType(MemberType.MAPPED)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withUpper(6)
 				.withLower(2)
@@ -1423,7 +1380,7 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"CardinalityMatchesBindingCardinality|Cardinality of bound one way relation: binding (in: transferObject) must match the cardinality of its binding."),
+				"CardinalityMatchesBindingCardinality|Cardinality of mapped one way relation: binding (in: transferObject) must match the cardinality of its binding."),
 				Collections.emptyList());
 	}
 
@@ -1445,7 +1402,7 @@ public class EsmValidationStructureTest {
 		entityType.getRelations().add(binding);
 
 		OneWayRelationMember bound = newOneWayRelationMemberBuilder().withName("bound")
-				.withMemberType(MemberType.BOUND)
+				.withMemberType(MemberType.MAPPED)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
 
@@ -1456,7 +1413,7 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"ContainerIsNotEntityTypeIfBound|One way relation: bound (in entity type: entityType) cannot be bound."),
+				"ContainerIsNotEntityTypeIfMapped|One way relation: bound (in entity type: entityType) cannot be mapped."),
 				Collections.emptyList());
 	}
 
@@ -1887,85 +1844,85 @@ public class EsmValidationStructureTest {
 		TransferObjectType targetType = newTransferObjectTypeBuilder().withName("targetType").build();
 		
 		Operation static1 = newOperationBuilder().withName("static")
-				.withModifier(OperationModifier.STATIC)
+				.withOperationType(OperationType.STATIC)
 				.withBinding("")
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
 
 		Operation static2 = newOperationBuilder().withName("static")
-				.withModifier(OperationModifier.STATIC)
+				.withOperationType(OperationType.STATIC)
 				.withBinding("")
 				.withOutput(newParameterBuilder().withName("output").withTarget(targetType).build())
 				.build();
 		
 		Operation operation1 = newOperationBuilder().withName("operation")
-				.withModifier(OperationModifier.NONE)
+				.withOperationType(OperationType.INSTANCE)
 				.withBinding("")
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
 
 		Operation operation2 = newOperationBuilder().withName("operation")
-				.withModifier(OperationModifier.NONE)
+				.withOperationType(OperationType.INSTANCE)
 				.withBinding("")
 				.withOutput(newParameterBuilder().withName("output").withTarget(targetType).build())
 				.build();
 		
 		Operation static3 = newOperationBuilder().withName("unique")
-				.withModifier(OperationModifier.STATIC)
+				.withOperationType(OperationType.STATIC)
 				.withBinding("")
 				.withOutput(newParameterBuilder().withName("output").withTarget(targetType).build())
 				.build();
 		
 		Operation operation3 = newOperationBuilder().withName("unique")
-				.withModifier(OperationModifier.NONE)
+				.withOperationType(OperationType.INSTANCE)
 				.withBinding("")
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
 		
 		Operation staticToOverride1 = newOperationBuilder().withName("staticToOverride")
-				.withModifier(OperationModifier.STATIC)
+				.withOperationType(OperationType.STATIC)
 				.withBinding("")
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
 
 		Operation staticToOverride2 = newOperationBuilder().withName("staticToOverride")
-				.withModifier(OperationModifier.STATIC)
+				.withOperationType(OperationType.STATIC)
 				.withBinding("")
 				.withInput(newParameterBuilder().withName("output").withTarget(targetType).build())
 				.build();
 		
 		Operation operationToOverride1 = newOperationBuilder().withName("operationToOverride")
-				.withModifier(OperationModifier.NONE)
+				.withOperationType(OperationType.INSTANCE)
 				.withBinding("")
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
 
 		Operation operationToOverride2 = newOperationBuilder().withName("operationToOverride")
-				.withModifier(OperationModifier.NONE)
+				.withOperationType(OperationType.INSTANCE)
 				.withBinding("")
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
 		
 		Operation directOperation1 = newOperationBuilder().withName("direct")
-				.withModifier(OperationModifier.NONE)
+				.withOperationType(OperationType.INSTANCE)
 				.withBinding("")
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
 
 		Operation directOperation2 = newOperationBuilder().withName("direct")
-				.withModifier(OperationModifier.NONE)
+				.withOperationType(OperationType.INSTANCE)
 				.withBinding("")
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
 		
 		Operation staticDirect1 = newOperationBuilder().withName("staticDirect")
-				.withModifier(OperationModifier.STATIC)
+				.withOperationType(OperationType.STATIC)
 				.withBinding("")
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
 
 		Operation staticDirect2 = newOperationBuilder().withName("staticDirect")
-				.withModifier(OperationModifier.STATIC)
+				.withOperationType(OperationType.STATIC)
 				.withBinding("")
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
@@ -2006,158 +1963,195 @@ public class EsmValidationStructureTest {
 		runEpsilon(ImmutableList.of("InheritedStaticOperationParametersAreValid|Inherited static operations of child2 must have the same parameters.",
 				"InheritedNonStaticOperationParametersAreValid|Inherited operations of child2 must have the same parameters.",
 				"InheritedStaticAndNonStaticOperationNamesAreUnique|child2 is inheriting static and non static operations of the same name.",
-				"NeedToOverrideMultipleNonStaticOperationImplementations|Operations in child2 must be implemented, because more than one implementations of the same operations are inherited",
+				"NeedToOverrideMultipleNonStaticOperationImplementations|Operations in child2 must be implemented, because more than one implementations of the same operations are inherited: operationToOverride, operation",
 				"NeedToOverrideMultipleStaticOperationImplementations|Static operations in child2 must be implemented, because more than one implementations of the same operations are inherited"),
 				Collections.emptyList());
 	}
 
 	@Test
 	void testOperationInheritanceInTransferObjectType() throws Exception {
-		log.info("Testing constraint: InheritedStaticOperationParametersAreValid,"
-				+ "InheritedNonStaticOperationParametersAreValid,"
-				+ "InheritedStaticAndNonStaticOperationNamesAreUnique,"
-				+ "NeedToOverrideMultipleNonStaticOperationImplementations,"
-				+ "NeedToOverrideMultipleStaticOperationImplementations");
+		log.info("Testing constraint: InheritedStaticOperationParametersAreValid, "
+				+ "InheritedNonStaticOperationParametersAreValid, "
+				+ "InheritedStaticAndNonStaticOperationNamesAreUnique, "
+				+ "NeedToOverrideMultipleNonStaticOperationImplementations, "
+				+ "NeedToOverrideMultipleStaticOperationImplementations, "
+				+ "MappedOperationShouldNotHaveImplementation, "
+				+ "MappedOperationIsValid");
 
 		TransferObjectType targetType = newTransferObjectTypeBuilder().withName("targetType").build();
 		
 		Operation static1 = newOperationBuilder().withName("static")
-				.withModifier(OperationModifier.STATIC)
+				.withOperationType(OperationType.STATIC)
 				.withBinding("")
+				.withBody("")
+				.withCustomImplementation(true)
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
 
 		Operation static2 = newOperationBuilder().withName("static")
-				.withModifier(OperationModifier.STATIC)
+				.withOperationType(OperationType.STATIC)
 				.withBinding("")
+				.withBody("")
+				.withCustomImplementation(true)
 				.withOutput(newParameterBuilder().withName("output").withTarget(targetType).build())
 				.build();
 		
 		Operation operation1 = newOperationBuilder().withName("operation")
-				.withModifier(OperationModifier.NONE)
-				.withBound(true)
+				.withOperationType(OperationType.MAPPED)
+				.withBody("")
+				.withCustomImplementation(false)
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
 		
 		Operation operation1binding = newOperationBuilder().withName("operation1binding")
-				.withModifier(OperationModifier.NONE)
+				.withOperationType(OperationType.INSTANCE)
 				.withBinding("")
+				.withBody("")
+				.withCustomImplementation(true)
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
 		
 		operation1.setBinding(operation1binding.getFQName());
 		
 		Operation operation2 = newOperationBuilder().withName("operation")
-				.withModifier(OperationModifier.NONE)
-				.withBound(true)
+				.withOperationType(OperationType.MAPPED)
+				.withBody("")
+				.withCustomImplementation(false)
 				.withOutput(newParameterBuilder().withName("output").withTarget(targetType).build())
 				.build();
 		
 		Operation operation2binding = newOperationBuilder().withName("operation2binding")
-				.withModifier(OperationModifier.NONE)
+				.withOperationType(OperationType.INSTANCE)
 				.withBinding("")
+				.withBody("")
+				.withCustomImplementation(true)
 				.withOutput(newParameterBuilder().withName("output").withTarget(targetType).build())
 				.build();
 		
 		operation2.setBinding(operation2binding.getFQName());
 		
 		Operation static3 = newOperationBuilder().withName("unique")
-				.withModifier(OperationModifier.STATIC)
+				.withOperationType(OperationType.STATIC)
 				.withBinding("")
+				.withBody("")
+				.withCustomImplementation(true)
 				.withOutput(newParameterBuilder().withName("output").withTarget(targetType).build())
 				.build();
 		
 		Operation operation3 = newOperationBuilder().withName("unique")
-				.withModifier(OperationModifier.NONE)
-				.withBound(true)
+				.withOperationType(OperationType.MAPPED)
+				.withBody("")
+				.withCustomImplementation(false)
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
 		
 		Operation operation3binding = newOperationBuilder().withName("operation3binding")
-				.withModifier(OperationModifier.NONE)
+				.withOperationType(OperationType.INSTANCE)
 				.withBinding("")
+				.withBody("")
+				.withCustomImplementation(true)
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
 		
 		operation3.setBinding(operation3binding.getFQName());
 		
 		Operation staticToOverride1 = newOperationBuilder().withName("staticToOverride")
-				.withModifier(OperationModifier.STATIC)
+				.withOperationType(OperationType.STATIC)
 				.withBinding("")
+				.withBody("")
+				.withCustomImplementation(true)
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
 
 		Operation staticToOverride2 = newOperationBuilder().withName("staticToOverride")
-				.withModifier(OperationModifier.STATIC)
+				.withOperationType(OperationType.STATIC)
 				.withBinding("")
+				.withBody("")
+				.withCustomImplementation(true)
 				.withInput(newParameterBuilder().withName("output").withTarget(targetType).build())
 				.build();
 		
 		Operation operationToOverride1 = newOperationBuilder().withName("operationToOverride")
-				.withModifier(OperationModifier.NONE)
-				.withBound(true)
+				.withOperationType(OperationType.MAPPED)
+				.withBody("")
+				.withCustomImplementation(false)
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
 		
 		Operation operationToOverride1binding = newOperationBuilder().withName("operationToOverride1binding")
-				.withModifier(OperationModifier.NONE)
+				.withOperationType(OperationType.INSTANCE)
 				.withBinding("")
+				.withBody("")
+				.withCustomImplementation(true)
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
 		
 		operationToOverride1.setBinding(operationToOverride1binding.getFQName());
 
 		Operation operationToOverride2 = newOperationBuilder().withName("operationToOverride")
-				.withModifier(OperationModifier.NONE)
-				.withBound(true)
+				.withOperationType(OperationType.MAPPED)
+				.withBody("")
+				.withCustomImplementation(false)
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
 		
 		Operation operationToOverride2binding = newOperationBuilder().withName("operationToOverride2binding")
-				.withModifier(OperationModifier.NONE)
+				.withOperationType(OperationType.INSTANCE)
 				.withBinding("")
+				.withBody("")
+				.withCustomImplementation(true)
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
 		
 		operationToOverride2.setBinding(operationToOverride2binding.getFQName());
 		
 		Operation directOperation1 = newOperationBuilder().withName("direct")
-				.withModifier(OperationModifier.NONE)
-				.withBound(true)
+				.withOperationType(OperationType.MAPPED)
+				.withBody("//todo")
+				.withCustomImplementation(false)
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
 		
 		Operation directOperation1binding = newOperationBuilder().withName("directOperation1binding")
-				.withModifier(OperationModifier.NONE)
+				.withOperationType(OperationType.INSTANCE)
 				.withBinding("")
+				.withBody("")
+				.withCustomImplementation(true)
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
 		
 		directOperation1.setBinding(directOperation1binding.getFQName());
 		
 		Operation directOperation2 = newOperationBuilder().withName("direct")
-				.withModifier(OperationModifier.NONE)
-				.withBound(true)
+				.withOperationType(OperationType.MAPPED)
+				.withBody("")
+				.withCustomImplementation(true)
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
 		
 		Operation directOperation2binding = newOperationBuilder().withName("directOperation2binding")
-				.withModifier(OperationModifier.NONE)
+				.withOperationType(OperationType.INSTANCE)
 				.withBinding("")
+				.withBody("")
+				.withCustomImplementation(true)
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
 		
 		directOperation2.setBinding(directOperation2binding.getFQName());
 		
 		Operation staticDirect1 = newOperationBuilder().withName("staticDirect")
-				.withModifier(OperationModifier.STATIC)
+				.withOperationType(OperationType.STATIC)
 				.withBinding("")
+				.withBody("")
+				.withCustomImplementation(true)
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
 
 		Operation staticDirect2 = newOperationBuilder().withName("staticDirect")
-				.withModifier(OperationModifier.STATIC)
+				.withOperationType(OperationType.STATIC)
 				.withBinding("")
+				.withBody("")
+				.withCustomImplementation(true)
 				.withInput(newParameterBuilder().withName("input").withTarget(targetType).build())
 				.build();
 
@@ -2226,9 +2220,11 @@ public class EsmValidationStructureTest {
 		runEpsilon(ImmutableList.of("InheritedStaticOperationParametersAreValid|Inherited static operations of childTO2 must have the same parameters.",
 				"InheritedNonStaticOperationParametersAreValid|Inherited operations of childTO2 must have the same parameters.",
 				"InheritedStaticAndNonStaticOperationNamesAreUnique|childTO2 is inheriting static and non static operations of the same name.",
-				"NeedToOverrideMultipleNonStaticOperationImplementations|Operations in childTO2 must be implemented, because more than one implementations of the same operations are inherited",
-				"NeedToOverrideMultipleStaticOperationImplementations|Static operations in childTO2 must be implemented, because more than one implementations of the same operations are inherited"),
-				Collections.emptyList());
+				"NeedToOverrideMultipleNonStaticOperationImplementations|Operations in childTO2 must be implemented, because more than one implementations of the same operations are inherited: operationToOverride, operation",
+				"NeedToOverrideMultipleStaticOperationImplementations|Static operations in childTO2 must be implemented, because more than one implementations of the same operations are inherited",
+				"MappedOperationIsValid|Mapped operation: parentTO1.direct cannot override inherited operations."),
+				ImmutableList.of("MappedOperationShouldNotHaveImplementation|Mapped operation: parentTO1.direct should not have implementation.",
+						"MappedOperationShouldNotHaveImplementation|Mapped operation: grandParentTO1.direct should not have implementation."));
 	}
 	
 	@Test
@@ -2285,7 +2281,7 @@ public class EsmValidationStructureTest {
 		
 		OneWayRelationMember items = newOneWayRelationMemberBuilder().withName("items").withTarget(orderItem1)
 				.withRelationKind(RelationKind.AGGREGATION)
-				.withMemberType(MemberType.BOUND)
+				.withMemberType(MemberType.MAPPED)
 				.withCreateable(true)
 				.build();
 		items.setBinding(details);
@@ -2293,7 +2289,7 @@ public class EsmValidationStructureTest {
 		
 		OneWayRelationMember items2 = newOneWayRelationMemberBuilder().withName("items2").withTarget(orderItem2)
 				.withRelationKind(RelationKind.AGGREGATION)
-				.withMemberType(MemberType.BOUND)
+				.withMemberType(MemberType.MAPPED)
 				.withCreateable(true)
 				.build();
 		items2.setBinding(details);
@@ -2301,7 +2297,7 @@ public class EsmValidationStructureTest {
 		
 		DataMember q = newDataMemberBuilder().withName("quantity").withDataType(numeric)
 				.withRequired(true)
-				.withMemberType(MemberType.BOUND)
+				.withMemberType(MemberType.MAPPED)
 				.build();
 		orderItem2.getAttributes().add(q);
 	
@@ -2312,7 +2308,7 @@ public class EsmValidationStructureTest {
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
 				"AllRequiredFeaturesHaveBindingIfCreatable|orderItem1 is used by create operation and excludes required features: unitPrice, quantity, products",
-				"BindingIsDefinedIfBound|Bound data member: quantity (in: orderItem2) must have binding."),
+				"BindingIsDefinedIfMapped|Mapped data member: quantity (in: orderItem2) must have binding."),
 				Collections.emptyList());
 	}
 	
@@ -2347,7 +2343,7 @@ public class EsmValidationStructureTest {
 				.withRelationKind(RelationKind.AGGREGATION)
 				.withBinding(thisRelation)
 				.withTarget(thatTransfer)
-				.withMemberType(MemberType.BOUND)
+				.withMemberType(MemberType.MAPPED)
 				.build();
 		thisTransfer.getRelations().add(thisBound);
 		
@@ -2355,7 +2351,7 @@ public class EsmValidationStructureTest {
 				.withRelationKind(RelationKind.AGGREGATION)
 				.withBinding(thatRelation)
 				.withTarget(thisTransfer)
-				.withMemberType(MemberType.BOUND)
+				.withMemberType(MemberType.MAPPED)
 				.build();
 		thatTransfer.getRelations().add(thatBound);
 		
@@ -2372,27 +2368,21 @@ public class EsmValidationStructureTest {
 	@Test
 	void testTargetIsNotAbstractIfCreateable() throws Exception {
 		log.info("Testing constraint: TargetIsNotAbstractIfCreateable");
-	
-		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
 		
 		EntityType order = newEntityTypeBuilder().withName("order").build();
-		Mapping m1 = newMappingBuilder().withTarget(order).build();
-		order.setMapping(m1);
+		order.setMapping(newMappingBuilder().withTarget(order).build());
 		
 		EntityType orderDetail = newEntityTypeBuilder().withName("orderDetail").withAbstract_(true).build();
-		Mapping m3 = newMappingBuilder().withTarget(orderDetail).build();
-		orderDetail.setMapping(m3);
-		
-		Mapping m5 = newMappingBuilder().withTarget(order).build();
+		orderDetail.setMapping(newMappingBuilder().withTarget(orderDetail).build());
+
 		TransferObjectType orderInfo = newTransferObjectTypeBuilder()
 				.withName("orderInfo")
-				.withMapping(m5)
+				.withMapping(newMappingBuilder().withTarget(order).build())
 				.build();
 		
-		Mapping m7 = newMappingBuilder().withTarget(orderDetail).build();
 		TransferObjectType orderItem = newTransferObjectTypeBuilder()
 				.withName("orderItem")
-				.withMapping(m7)
+				.withMapping(newMappingBuilder().withTarget(orderDetail).build())
 				.build();
 		
 		OneWayRelationMember details = newOneWayRelationMemberBuilder().withName("details").withTarget(orderDetail)
@@ -2402,14 +2392,14 @@ public class EsmValidationStructureTest {
 		
 		OneWayRelationMember items = newOneWayRelationMemberBuilder().withName("items").withTarget(orderItem)
 				.withRelationKind(RelationKind.AGGREGATION)
-				.withMemberType(MemberType.BOUND)
+				.withMemberType(MemberType.MAPPED)
 				.withCreateable(true)
 				.build();
 		items.setBinding(details);
 		orderInfo.getRelations().add(items);
 		
     	Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(
-    			numeric, order, orderDetail, orderInfo, orderItem)).build();
+    			order, orderDetail, orderInfo, orderItem)).build();
     	
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(

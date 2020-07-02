@@ -69,7 +69,7 @@ public class Services {
     
     // returns all model element of a given type
     // parameter self is needed just for convention 
-    public static EList<EObject> getAllInstancesOf(EObject self, EClassifier classifier) {
+    public static UniqueEList<EObject> getAllInstancesOf(EObject self, EClassifier classifier) {
     	UniqueEList<EObject> elist = new UniqueEList<EObject>();
     	Model model = getModel(self);
 
@@ -102,10 +102,9 @@ public class Services {
     		name = candidate;
     		number = number + 1;
 
-    		collidingEObject = self.eContainer().eContents().stream()
-    								.filter(eobj -> eobj instanceof NamedElement && candidate.equalsIgnoreCase( ((NamedElement) eobj).getName() ))
-    								.findAny();
-
+			collidingEObject = self.eContainer().eContents().stream()
+								.filter(eobj -> eobj instanceof NamedElement && candidate.equalsIgnoreCase( ((NamedElement) eobj).getName() ))
+								.findAny();
     	} while (collidingEObject.isPresent());
     	
     	return name;
@@ -324,6 +323,8 @@ public class Services {
     		relation.setName(entityType.getName());
     		relation.setTarget(entityType);
     		relation.setUpper(-1);
+    		relation.setMemberType(MemberType.DERIVED);
+    		relation.setRelationKind(RelationKind.ASSOCIATION);
     		relation.setGetterExpression(entityType.getFQName());
     		if (!entityType.isAbstract()) relation.setCreateable(true);
     		relation.setDeleteable(true);
@@ -361,7 +362,7 @@ public class Services {
     	attr.setName(dataFeature.getName());
     	attr.setDataType(dataFeature.getDataType());
     	attr.setRequired(dataFeature.isRequired());
-    	attr.setMemberType(MemberType.BOUND);
+    	attr.setMemberType(MemberType.MAPPED);
     	attr.setBinding(dataFeature);
     	attr.setGetterExpression("");
     	attr.setDefaultExpression("");
@@ -378,7 +379,7 @@ public class Services {
     	rel.setTarget(relationFeature.getTarget());
     	rel.setLower(relationFeature.getLower());
     	rel.setUpper(relationFeature.getUpper());
-    	rel.setMemberType(MemberType.BOUND);
+    	rel.setMemberType(MemberType.MAPPED);
     	rel.setBinding(relationFeature);
     	rel.setGetterExpression("");
     	rel.setDefaultExpression("");
@@ -393,16 +394,9 @@ public class Services {
     	Operation op = OperationFactory.eINSTANCE.createOperation();
     	
     	op.setName(operation.getName());
-    	op.setBound(true);
+    	op.setOperationType(OperationType.MAPPED);
     	op.setBody("");
-    	
-    	if (operation.getModifier() == OperationModifier.STATIC) {
-    		op.setModifier(OperationModifier.STATIC);
-    		op.setBinding(operation.getFQName());
-    	} else {
-    		op.setModifier(OperationModifier.NONE);
-    		op.setBinding(operation.getName());
-    	}
+   		op.setBinding(operation.getName());
     	
     	if (operation.getInput() != null) {
     		Parameter param = OperationFactory.eINSTANCE.createParameter();
@@ -459,45 +453,19 @@ public class Services {
     
     public static Boolean deleteReference(ClassReference self) {
     	if (self instanceof Mapping) {
-    		Class owner = (Class)self.eContainer();
-    		Iterator<RelationFeature> relationFeatureIter = owner.getRelations().iterator();
-
-    		while (relationFeatureIter.hasNext()) {
-        		RelationFeature relation = relationFeatureIter.next();
-
-        		if (relation instanceof OneWayRelationMember) {
-        			if (relation.getMemberType() == MemberType.BOUND)
-        				((OneWayRelationMember)relation).setMemberType(MemberType.STORED);
-        			if (relation.getMemberType() == MemberType.STORED)
-        				((OneWayRelationMember)relation).setRelationKind(RelationKind.AGGREGATION);
-        		}
-        	}
-
-    		EList<EObject> relations = getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("OneWayRelationMember"));
-        	Iterator<EObject> oneWayRelationIter = relations.iterator();
-    		
-        	while (oneWayRelationIter.hasNext()) {
-        		OneWayRelationMember relation = (OneWayRelationMember)oneWayRelationIter.next();
-        		
-        		if (relation.getTarget() == owner) {
-            		Class source = (Class)relation.eContainer();
-            		
-        			relation.setMemberType(MemberType.STORED);        
-        			
-        			if (!source.isMapped())
-        				relation.setRelationKind(RelationKind.AGGREGATION);
-        		}
-        	}
+    		TransferObjectType owner = (TransferObjectType)self.eContainer();
+    		EcoreUtil.remove(self);
+    		purifyTransferObject(owner);
+    	} else {
+    		EcoreUtil.remove(self);
     	}
-    	
-		EcoreUtil.remove(self);
-    	
+    		
     	return true;
     }
     
     // deletes the class and all of the references that designate the class
 	public static Boolean deleteClass(Class self) {
-		EList<Class> superClasses = getAllSupertypes(self);
+		UniqueEList<Class> superClasses = getAllSupertypes(self);
 		
     	for (EObject obj : getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("ClassReference"))) {
     		ClassReference reference = (ClassReference)obj;
@@ -524,24 +492,27 @@ public class Services {
 		return true;
 	}
 
-	public static Boolean setAbstract(EntityType self, Boolean value) {
+	public static Boolean setEntityAbstract(EntityType self, Boolean value) {
 		self.setAbstract(value);
 
 		if (value) {
-			EList<EObject> relations = getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("ReferenceTypedElement"));
+			UniqueEList<EObject> relations = getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("ReferenceTypedElement"));
 	    	Iterator<EObject> iter = relations.iterator();
 			
 	    	while (iter.hasNext()) {
 	    		ReferenceTypedElement reference = (ReferenceTypedElement)iter.next();
 	    		TransferObjectType trObj = (TransferObjectType)reference.getTarget();
-	    		EntityType entity = (EntityType)trObj.getMapping().getTarget();
 	    		
-	    		if (entity.isAbstract()) {
-	    			if (reference instanceof RelationFeature) ((RelationFeature)reference).setCreateable(false);
+	    		if (trObj.isMapped()) {
+	    			EntityType entity = (EntityType)trObj.getMapping().getTarget();
+	    		
+	    			if (entity.isAbstract()) {
+	    				if (reference instanceof RelationFeature) ((RelationFeature)reference).setCreateable(false);
+	    			}
 	    		}
 	    	}
     	}
- 
+
 		return value;
 	}
 	
@@ -686,7 +657,7 @@ public class Services {
 		op.setBody("");
 		
 		if (!(self instanceof EntityType)) {
-			op.setBound(true);
+			op.setOperationType(OperationType.STATIC);
 		}
 		
 		op.setInherited(OperationFactory.eINSTANCE.createInheritedOperationReference());
@@ -711,9 +682,12 @@ public class Services {
 		attr.setDefaultExpression("");
 		attr.setGetterExpression("");
 		
-		if (self instanceof EntityType)
+		if (self instanceof EntityType) {
 			attr.setBinding(attr);
-	
+		} else {
+			attr.setMemberType(MemberType.TRANSIENT);
+		}
+		
 		attr.setInherited(StructureFactory.eINSTANCE.createInheritedDataFeatureReference());
 		
 		return attr;
@@ -735,11 +709,37 @@ public class Services {
     	return true;
     }
     
+    public static DataMember fixAttributeProperties(DataMember self) {
+		TransferObjectType owner = (TransferObjectType)self.eContainer();
+
+		if (self.getMemberType() == MemberType.MAPPED && !owner.isMapped()) {
+			self.setMemberType(MemberType.TRANSIENT);
+			self.setBinding(null);
+		}
+		
+		if (self.getMemberType() == MemberType.MAPPED && self.getBinding() != null) {		
+			if (!owner.getMapping().getTarget().getAllAttributes().contains(self.getBinding())) {
+				// || self.getDataType() != self.getBinding().getDataType()) {
+				self.setBinding(null);
+			}
+		}
+    			
+    	return self;
+    }
+
     public static DataFeature purifyAttribute(DataFeature self) {
+    	fixAttributeProperties((DataMember)self);
+    	
     	Collection<EStructuralFeature.Setting> usages = EcoreUtil.UsageCrossReferencer.find(self, self.eResource());
     	usages.addAll(EcoreUtil.UsageCrossReferencer.find(self.getInherited(), self.eResource()));
 
     	for (EStructuralFeature.Setting use : usages) {
+    		if (use.getEObject() instanceof DataMember) {
+    			if (((DataMember) use.getEObject()).getBinding() == self) {
+    				fixAttributeProperties((DataMember) use.getEObject());
+    			}
+    		}
+    		
     		if (use.getEObject() instanceof DataField) {
     			DataField dataField = (DataField) use.getEObject();
     			Class owner = (Class)dataField.getRoot().eContainer();
@@ -774,11 +774,49 @@ public class Services {
     	return self;
     }
 
+    public static RelationFeature fixRelationProperties(RelationFeature self) {
+		if (!(self instanceof OneWayRelationMember)) return self;
+
+		OneWayRelationMember relation = (OneWayRelationMember)self;
+		TransferObjectType source = (TransferObjectType)self.eContainer();
+		TransferObjectType target = (TransferObjectType)self.getTarget();
+		
+		if (!target.isMapped()) {
+			relation.setMemberType(MemberType.TRANSIENT);
+			relation.setRelationKind(RelationKind.AGGREGATION);
+			relation.setBinding(null);
+		}
+
+		if (!source.isMapped() && relation.getMemberType() == MemberType.MAPPED) {
+			relation.setMemberType(MemberType.TRANSIENT);
+			relation.setRelationKind(RelationKind.AGGREGATION);
+			relation.setBinding(null);
+		}
+
+		if (relation.getMemberType() == MemberType.MAPPED && relation.getBinding() != null) {
+			if (!source.getMapping().getTarget().getAllRelations().contains(relation.getBinding())) {		
+				// || relation.getBinding().getTarget() != target.getMapping().getTarget()) {
+
+				relation.setBinding(null);
+			}
+		}
+    			
+    	return self;
+    }
+
     public static RelationFeature purifyRelation(RelationFeature self) {
+    	fixRelationProperties(self);
+    	
     	Collection<EStructuralFeature.Setting> usages = EcoreUtil.UsageCrossReferencer.find(self, self.eResource());
     	usages.addAll(EcoreUtil.UsageCrossReferencer.find(self.getInherited(), self.eResource()));
 
     	for (EStructuralFeature.Setting use : usages) {
+    		if (use.getEObject() instanceof OneWayRelationMember) {
+    			if (((OneWayRelationMember) use.getEObject()).getBinding() == self) {
+    		    	fixRelationProperties((RelationFeature) use.getEObject());
+    			}
+    		}
+
     		if (use.getEObject() instanceof TabularReferenceField) {
     			TabularReferenceField referenceField = (TabularReferenceField) use.getEObject();
     			Class columnsOwner = referenceField.getColumnsOwner();
@@ -793,7 +831,7 @@ public class Services {
     					referenceField.setRelationFeature(self.getInherited());
     				}
  
-    				EList<EObject> toRemove = new UniqueEList<>();
+    				UniqueEList<EObject> toRemove = new UniqueEList<>();
     				for (Column column : referenceField.getColumns()) {
     					DataColumn dataColumn = (DataColumn)column;
     	    			
@@ -813,14 +851,21 @@ public class Services {
     }
 
     public static TransferObjectType purifyTransferObject(TransferObjectType self) {
-    	for (RelationFeature relation : self.getAllRelations()) {
-    		purifyRelation(relation);
-    	}
-
     	for (DataFeature attr : self.getAllAttributes()) {
     		purifyAttribute(attr);
     	}
     	
+    	for (RelationFeature relation : self.getAllRelations()) {
+    		purifyRelation(relation);
+    	}
+
+    	Collection<EStructuralFeature.Setting> usages = EcoreUtil.UsageCrossReferencer.find(self, self.eResource());
+    	for (EStructuralFeature.Setting use : usages) {
+    		if (use.getEObject() instanceof RelationFeature) {
+        		purifyRelation((RelationFeature) use.getEObject());
+    		}
+    	}
+    		
     	return self;
     }
 
@@ -834,11 +879,12 @@ public class Services {
 		rel.setGetterExpression("");
 		rel.setRangeExpression("");
 		
-		if (self instanceof EntityType)
+		if (self instanceof EntityType) {
 			rel.setBinding(rel);
-		
-		if (!self.isMapped())
+		} else {
+			rel.setMemberType(MemberType.TRANSIENT);
 			rel.setRelationKind(RelationKind.AGGREGATION);
+		}
 		
 		rel.setInherited(StructureFactory.eINSTANCE.createInheritedRelationFeatureReference());
 		
@@ -900,7 +946,7 @@ public class Services {
 
 	// deletes the unit and all of the definition terms that designate the unit
 	public static Boolean deleteUnit(Unit self) {
-		EList<EObject> terms = getAllInstancesOf(self, MeasurePackage.eINSTANCE.getEClassifier("MeasureDefinitionTerm"));
+		UniqueEList<EObject> terms = getAllInstancesOf(self, MeasurePackage.eINSTANCE.getEClassifier("MeasureDefinitionTerm"));
     	Iterator<EObject> iter = terms.iterator();
 		
     	while (iter.hasNext()) {
@@ -934,7 +980,7 @@ public class Services {
 	// returns true if there is at least one PrimitiveTypedElement referring to the Primitive
 	// returns false otherwise
 	public static Boolean isReferred(Primitive self) {
-		EList<EObject> references = getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("PrimitiveTypedElement"));
+		UniqueEList<EObject> references = getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("PrimitiveTypedElement"));
     	Iterator<EObject> iter = references.iterator();
 		
     	while (iter.hasNext()) {
@@ -951,7 +997,7 @@ public class Services {
 	// returns true if there is at least one MeasuredType referring to the Unit
 	// returns false otherwise
 	public static Boolean isReferred(Unit self) {
-		EList<EObject> references = getAllInstancesOf(self, MeasurePackage.eINSTANCE.getEClassifier("MeasuredType"));
+		UniqueEList<EObject> references = getAllInstancesOf(self, MeasurePackage.eINSTANCE.getEClassifier("MeasuredType"));
     	Iterator<EObject> iter = references.iterator();
 		
     	while (iter.hasNext()) {
@@ -989,7 +1035,7 @@ public class Services {
     }
 
     /*
-    public static EList<Class> getSuperClasses(Class self) {
+    public static UniqueEList<Class> getSuperClasses(Class self) {
     	UniqueEList<Class> result = new UniqueEList<>();
     	
     	for (Generalization gen : self.getGeneralizations()) {
@@ -999,38 +1045,37 @@ public class Services {
     	return result;
     }
     */
-
-    // returns true if two operations are compatible
-    public static boolean isOperationCompatible(Operation self, Operation operation) {
-    	if (!areParametersCompatible(self, operation)) return false;
-
-    	return self.getName().equalsIgnoreCase(operation.getName());
-    }
     
-    // returns true if two operations are compatible from static and parameters point of view
-    public static boolean areParametersCompatible(Operation self, Operation operation) {
-    	if (self.getModifier() == OperationModifier.STATIC ^ operation.getModifier() == OperationModifier.STATIC) return false;
+    public static UniqueEList<TransferObjectType> getCompatibleTransferObjects(TransferObjectType self) {
+    	UniqueEList<TransferObjectType> result = new UniqueEList<>();
     	
-		if (self.getInput() != null ^ operation.getInput() != null) return false;
-    	if (self.getInput() != null && operation.getInput() != null) {
-    		if (!self.getInput().getTarget().equals(operation.getInput().getTarget())) return false;
-    		if (self.getInput().getLower() != operation.getInput().getLower()) return false;
-    		if (self.getInput().getUpper() != operation.getInput().getUpper()) return false;
+    	result.add(self);
+    	
+    	if (self.isMapped()) {
+        	for (Class cls : getSelfAndAllSubtypes(self.getMapping().getTarget())) {
+        		EntityType entity = (EntityType) cls;
+
+        		result.add(entity);
+
+            	Collection<EStructuralFeature.Setting> usages = EcoreUtil.UsageCrossReferencer.find(self, self.eResource());
+
+            	for (EStructuralFeature.Setting use : usages) {
+            		if (use.getEObject() instanceof TransferObjectType) {
+            			TransferObjectType obj = (TransferObjectType) use.getEObject();
+            			
+            			if (obj.isMapped() && obj.getMapping().getTarget() == entity) {
+            				result.add(obj);
+            			}
+            		}
+            	}
+        	}
     	}
     	
-		if (self.getOutput() != null ^ operation.getOutput() != null) return false;
-    	if (self.getOutput() != null && operation.getOutput() != null) {
-    		if (!self.getOutput().getTarget().equals(operation.getOutput().getTarget())) return false;
-    		if (self.getOutput().getLower() != operation.getOutput().getLower()) return false;
-    		if (self.getOutput().getUpper() != operation.getOutput().getUpper()) return false;
-    	}
-
-    	return true;
+    	return result;
     }
-    
 
     
-    public static EList<Operation> getAllOperations(TransferObjectType self) {
+    public static UniqueEList<Operation> getAllOperations(TransferObjectType self) {
     	UniqueEList<Operation> result = new UniqueEList<>();
     	
     	result.addAll(getVisibleInheritedOperations(self));
@@ -1039,46 +1084,48 @@ public class Services {
     	return result;
     }
 
-    public static EList<Operation> getVisibleInheritedOperations(TransferObjectType self) {
+    public static UniqueEList<Operation> getVisibleInheritedOperations(TransferObjectType self) {
     	UniqueEList<Operation> result = new UniqueEList<>();
 
     	getInheritedOperations(self).stream()
-    		.filter(inheritedOperation -> inheritedOperation.getModifier() != OperationModifier.ABSTRACT)
+    		.filter(inheritedOperation -> inheritedOperation.getOperationType() != OperationType.ABSTRACT)
 	    	.filter(inheritedOperation -> self.getOperations().stream()
-	    			.noneMatch(localOperation -> isOperationCompatible(localOperation, inheritedOperation)))
+	    			.noneMatch(localOperation -> localOperation.isOperationIdentical(inheritedOperation)))
 			.forEach(result::add);
     	
     	getInheritedOperations(self).stream()
-			.filter(inheritedOperation -> inheritedOperation.getModifier() == OperationModifier.ABSTRACT)
+			.filter(inheritedOperation -> inheritedOperation.getOperationType() == OperationType.ABSTRACT)
     		.filter(inheritedOperation -> self.getOperations().stream()
-    				.noneMatch(localOperation -> isOperationCompatible(localOperation, inheritedOperation)))
+    				.noneMatch(localOperation -> localOperation.isOperationIdentical(inheritedOperation)))
     		.filter(inheritedOperation -> result.stream()
-    				.noneMatch(localOperation -> isOperationCompatible(localOperation, inheritedOperation)))
+    				.noneMatch(localOperation -> localOperation.isOperationIdentical(inheritedOperation)))
     		.forEach(result::add);
     	
     	return result;
     }
     
-    public static EList<Operation> getInheritedOperations(TransferObjectType self) {
+    public static UniqueEList<Operation> getInheritedOperations(TransferObjectType self) {
     	UniqueEList<Operation> result = new UniqueEList<>();
     	
     	for (Class cls : self.getSuperClasses()) {
     		if (cls instanceof TransferObjectType) {
-    			result.addAll(getAllOperations((TransferObjectType)cls));
+    			getAllOperations((TransferObjectType)cls).stream()
+    			.filter(op -> op.getOperationType() != OperationType.STATIC)
+    			.forEach(result::add);
     		}
     	}
 
     	return result;
     }
 
-    public static EList<OperationReference> getVisibleInheritedOperationReferences(TransferObjectType self) {
+    public static UniqueEList<OperationReference> getVisibleInheritedOperationReferences(TransferObjectType self) {
     	UniqueEList<OperationReference> tmp = new UniqueEList<>();
     	for (Operation op : getVisibleInheritedOperations(self)) tmp.add(op.getInherited());
     	return tmp;
     }
 
     /*
-    public static EList<DataFeature> getAllAttributes(Class self) {
+    public static UniqueEList<DataFeature> getAllAttributes(Class self) {
     	UniqueEList<DataFeature> tmp = new UniqueEList<>();
 
     	tmp.addAll(self.getAttributes());
@@ -1087,7 +1134,7 @@ public class Services {
     	return tmp;
     }
 
-    public static EList<DataFeature> getInheritedAttributes(Class self) {
+    public static UniqueEList<DataFeature> getInheritedAttributes(Class self) {
     	UniqueEList<DataFeature> tmp = new UniqueEList<>();
     	
     	for (Class cls : self.getSuperClasses()) {
@@ -1097,7 +1144,7 @@ public class Services {
     	return tmp;
     }
 
-    public static EList<RelationFeature> getAllRelations(Class self) {
+    public static UniqueEList<RelationFeature> getAllRelations(Class self) {
     	UniqueEList<RelationFeature> tmp = new UniqueEList<>();
     	
     	tmp.addAll(self.getRelations());
@@ -1106,7 +1153,7 @@ public class Services {
     	return tmp;
     }
 
-    public static EList<RelationFeature> getInheritedRelations(Class self) {
+    public static UniqueEList<RelationFeature> getInheritedRelations(Class self) {
     	UniqueEList<RelationFeature> tmp = new UniqueEList<>();
     	
     	for (Class cls : self.getSuperClasses()) {
@@ -1118,7 +1165,7 @@ public class Services {
     */
     
     // returns all supertypes of a class recursively
-    public static EList<Class> getAllSupertypes(Class self) {
+    public static UniqueEList<Class> getAllSupertypes(Class self) {
     	UniqueEList<Class> tmp = new UniqueEList<>();
     	
     	tmp.addAll(self.getSuperClasses());
@@ -1131,7 +1178,7 @@ public class Services {
     }
 
     // returns self and all supertypes of a class recursively
-    public static EList<Class> getSelfAndAllSupertypes(Class self) {
+    public static UniqueEList<Class> getSelfAndAllSupertypes(Class self) {
     	UniqueEList<Class> tmp = new UniqueEList<>();
     	
     	tmp.add(self);
@@ -1141,7 +1188,7 @@ public class Services {
     }
 
     // returns all direct subtypes of a class
-    public static EList<Class> getSubtypes(Class self) {
+    public static UniqueEList<Class> getSubtypes(Class self) {
     	return getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("Class")).stream()
 					.map(e -> (Class)e)
 					.filter(e -> e.getSuperClasses().stream()
@@ -1150,7 +1197,7 @@ public class Services {
     }
     
     // returns all subtypes of a class recursively
-    public static EList<Class> getAllSubtypes(Class self) {
+    public static UniqueEList<Class> getAllSubtypes(Class self) {
     	UniqueEList<Class> tmp = new UniqueEList<>();
 
     	tmp.addAll(getSubtypes(self));
@@ -1163,7 +1210,7 @@ public class Services {
     }
 
     // returns self and all subtypes of a class recursively
-    public static EList<Class> getSelfAndAllSubtypes(Class self) {
+    public static UniqueEList<Class> getSelfAndAllSubtypes(Class self) {
     	UniqueEList<Class> tmp = new UniqueEList<>();
     	
     	tmp.add(self);

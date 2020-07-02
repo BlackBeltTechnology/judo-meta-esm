@@ -13,16 +13,16 @@ context ESM!TransferObjectType {
         message: "Target of transfer object type (" + self.name + ") mapping must be entity type"
     }
     
-    constraint InheritedStaticOperationParametersAreValid {
-    	check: esmUtils.getAllSuperTypes(self).collect(s | s.operations).flatten().select(o | o.modifier == ESM!OperationModifier#STATIC)
-    		.forAll(o | esmUtils.getAllSuperTypes(self).collect(s | s.operations).flatten().select(o | o.modifier == ESM!OperationModifier#STATIC)
+  	constraint InheritedStaticOperationParametersAreValid {
+    	check: esmUtils.getAllSuperTypes(self).collect(s | s.operations).flatten().select(o | o.operationType == ESM!OperationType#STATIC)
+    		.forAll(o | esmUtils.getAllSuperTypes(self).collect(s | s.operations).flatten().select(o | o.operationType == ESM!OperationType#STATIC)
     			.forAll(other | o.name.toLowerCase() == other.name.toLowerCase() implies esmUtils.parametersAreCompatible(o,other)))
     	message: "Inherited static operations of " + self.name + " must have the same parameters."
     }
     
     constraint InheritedNonStaticOperationParametersAreValid {
-    	check: esmUtils.getAllSuperTypes(self).collect(s | s.operations).flatten().select(o | o.modifier <> ESM!OperationModifier#STATIC)
-    		.forAll(o | esmUtils.getAllSuperTypes(self).collect(s | s.operations).flatten().select(o | o.modifier <> ESM!OperationModifier#STATIC)
+    	check: esmUtils.getAllSuperTypes(self).collect(s | s.operations).flatten().select(o | o.operationType <> ESM!OperationType#STATIC)
+    		.forAll(o | esmUtils.getAllSuperTypes(self).collect(s | s.operations).flatten().select(o | o.operationType <> ESM!OperationType#STATIC)
     			.forAll(other | o.name.toLowerCase() == other.name.toLowerCase() implies esmUtils.parametersAreCompatible(o,other)))
     	message: "Inherited operations of " + self.name + " must have the same parameters."
     }
@@ -35,13 +35,9 @@ context ESM!TransferObjectType {
     
     constraint NeedToOverrideMultipleNonStaticOperationImplementations {
         guard: self.satisfiesAll("InheritanceIsNotRecursive") and esmUtils.getAllSuperTypes(self).excluding(self).forAll(s | s.satisfies("NeedToOverrideMultipleNonStaticOperationImplementations"))
-        check: esmUtils.getAllSuperTypes(self)
-        	.select(s | s.isKindOf(ESM!TransferObjectType))
-        	.collect(s | s.operations).flatten()
-        	.select(o | o.modifier <> ESM!OperationModifier#STATIC).collect(o | o.name.toLowerCase())
-        	.forAll(opName | esmUtils.getInheritedNonAbstractOperationsByName(self,opName).size() > 1 implies
-        		self.operations.exists(o | o.name.toLowerCase() == opName.toLowerCase() and o.modifier == ESM!OperationModifier#NONE))
-        message: "Operations in " + self.name + " must be implemented, because more than one implementations of the same operations are inherited"
+        check: esmUtils.getAllMultipleInheritedOperationsWithoutImplementation(self).isEmpty()
+        message: "Operations in " + self.name + " must be implemented, because more than one implementations of the same operations are inherited: " + 
+        esmUtils.getAllMultipleInheritedOperationsWithoutImplementation(self).concat(", ")
     }
     
     constraint NeedToOverrideMultipleStaticOperationImplementations {
@@ -49,19 +45,19 @@ context ESM!TransferObjectType {
         check: esmUtils.getAllSuperTypes(self)
         	.select(s | s.isKindOf(ESM!TransferObjectType))
         	.collect(s | s.operations).flatten()
-        	.select(o | o.modifier == ESM!OperationModifier#STATIC).collect(o | o.name.toLowerCase())
+        	.select(o | o.operationType == ESM!OperationType#STATIC).collect(o | o.name.toLowerCase())
         	.forAll(opName | esmUtils.getInheritedStaticOperationsByName(self,opName).size() > 1 implies
-        		self.operations.exists(o | o.name.toLowerCase() == opName.toLowerCase() and o.modifier == ESM!OperationModifier#STATIC))
+        		self.operations.exists(o | o.name.toLowerCase() == opName.toLowerCase() and o.operationType == ESM!OperationType#STATIC))
         message: "Static operations in " + self.name + " must be implemented, because more than one implementations of the same operations are inherited"
     }
     
     constraint AllRequiredFeaturesHaveBindingIfCreatable {
     	guard: not self.isKindOf(ESM!EntityType)
     		and	(ESM!OneWayRelationMember.all.exists(r | r.isCreateAllowed() and r.target == self))
-    		and esmUtils.getAllRelationFeatures(self).select(r | r.memberType == ESM!MemberType#BOUND)
-    			.forAll(r | r.satisfies("BindingIsSetIfBound"))
-    		and esmUtils.getAllDataMembers(self).select(d | d.memberType == ESM!MemberType#BOUND)
-    			.forAll(d | d.satisfies("BindingIsDefinedIfBound"))
+    		and esmUtils.getAllRelationFeatures(self).select(r | r.memberType == ESM!MemberType#MAPPED)
+    			.forAll(r | r.satisfies("BindingIsSetIfMapped"))
+    		and esmUtils.getAllDataMembers(self).select(d | d.memberType == ESM!MemberType#MAPPED)
+    			.forAll(d | d.satisfies("BindingIsDefinedIfMapped"))
     			
     	check: esmUtils.getUnboundRequiredFeaturesOfMappingTarget(self).isEmpty()
     	

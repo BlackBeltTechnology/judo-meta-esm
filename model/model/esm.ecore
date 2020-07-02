@@ -168,6 +168,8 @@
       <eOperations name="isComposition" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isAggregation" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isAssociation" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="isCRUDAllowed" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="isValidMapping" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="reverseCascadeDelete"
           lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="false"/>
@@ -202,6 +204,7 @@
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="isReadOnly" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="getMember" lowerBound="1" eType="#//structure/DataMember"/>
+      <eOperations name="isValidMapping" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="binding" eType="#//structure/DataFeature"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="getterExpression" eType="#//expression/DataExpression"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="identifier" lowerBound="1"
@@ -211,6 +214,7 @@
           eType="#//structure/MemberType" defaultValueLiteral="STORED"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="OneWayRelationMember" eSuperTypes="#//structure/RelationFeature">
+      <eOperations name="isValidMapping" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="binding" eType="#//structure/RelationFeature"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="getterExpression" eType="#//expression/ReferenceExpression"/>
     </eClassifiers>
@@ -229,6 +233,7 @@
       </eOperations>
       <eOperations name="isAccesspoint" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isDemoAccesspoint" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="isAbstract" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="mapping" eType="#//structure/Mapping"
           containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="operations" upperBound="-1"
@@ -261,7 +266,8 @@
     <eClassifiers xsi:type="ecore:EEnum" name="MemberType">
       <eLiterals name="STORED"/>
       <eLiterals name="DERIVED" value="1"/>
-      <eLiterals name="BOUND" value="2"/>
+      <eLiterals name="MAPPED" value="2"/>
+      <eLiterals name="TRANSIENT" value="3"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="RelationKind">
       <eLiterals name="ASSOCIATION"/>
@@ -504,6 +510,16 @@
       <eOperations name="moveDown" lowerBound="1" eType="#//operation/Operation"/>
       <eOperations name="moveUp" lowerBound="1" eType="#//operation/Operation"/>
       <eOperations name="getMember" lowerBound="1" eType="#//operation/Operation"/>
+      <eOperations name="isValidMapping" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="areParametersIdentical" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+        <eParameters name="operation" eType="#//operation/Operation"/>
+      </eOperations>
+      <eOperations name="isOperationCompatible" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+        <eParameters name="operation" eType="#//operation/Operation"/>
+      </eOperations>
+      <eOperations name="isOperationIdentical" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+        <eParameters name="operation" eType="#//operation/Operation"/>
+      </eOperations>
       <eStructuralFeatures xsi:type="ecore:EReference" name="faults" upperBound="-1"
           eType="#//operation/Parameter" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="input" eType="#//operation/Parameter"
@@ -517,23 +533,21 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="stateful" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="true"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="modifier" lowerBound="1"
-          eType="#//operation/OperationModifier"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="operationType" lowerBound="1"
+          eType="#//operation/OperationType" defaultValueLiteral="INSTANCE"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="binding" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="bound" lowerBound="1"
-          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
-          defaultValueLiteral="false"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="initializer" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="false"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="inherited" eType="#//operation/InheritedOperationReference"
           containment="true"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EEnum" name="OperationModifier">
-      <eLiterals name="NONE"/>
+    <eClassifiers xsi:type="ecore:EEnum" name="OperationType">
+      <eLiterals name="INSTANCE"/>
       <eLiterals name="ABSTRACT" value="1"/>
-      <eLiterals name="STATIC" value="2"/>
+      <eLiterals name="MAPPED" value="2"/>
+      <eLiterals name="STATIC" value="3"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="OperationReference" abstract="true">
       <eOperations name="getMember" lowerBound="1" eType="#//operation/Operation"/>
