@@ -177,44 +177,6 @@
    <extension point="org.eclipse.emf.ecore.generated_package">
       <!-- @generated esm -->
       <package
-            uri="http://blackbelt.hu/judo/meta/esm/gui"
-            class="hu.blackbelt.judo.meta.esm.gui.GuiPackage"
-            genModel="model/esm.genmodel"/>
-   </extension>
-
-   <extension point="org.eclipse.emf.ecore.generated_package">
-      <!-- @generated esm -->
-      <package
-            uri="http://blackbelt.hu/judo/meta/esm/authentication"
-            class="hu.blackbelt.judo.meta.esm.authentication.AuthenticationPackage"
-            genModel="model/esm.genmodel"/>
-   </extension>
-
-   <extension point="org.eclipse.emf.ecore.extension_parser">
-      <!-- @generated esm -->
-      <parser
-            type="judo-meta-esm-authentication"
-            class="hu.blackbelt.judo.meta.esm.authentication.util.AuthenticationResourceFactoryImpl"/>
-   </extension>
-
-   <extension point="org.eclipse.emf.ecore.generated_package">
-      <!-- @generated esm -->
-      <package
-            uri="http://blackbelt.hu/judo/meta/esm/authorization"
-            class="hu.blackbelt.judo.meta.esm.authorization.AuthorizationPackage"
-            genModel="model/esm.genmodel"/>
-   </extension>
-
-   <extension point="org.eclipse.emf.ecore.extension_parser">
-      <!-- @generated esm -->
-      <parser
-            type="judo-meta-esm-authorization"
-            class="hu.blackbelt.judo.meta.esm.authorization.util.AuthorizationResourceFactoryImpl"/>
-   </extension>
-
-   <extension point="org.eclipse.emf.ecore.generated_package">
-      <!-- @generated esm -->
-      <package
             uri="http://blackbelt.hu/judo/meta/esm/measure"
             class="hu.blackbelt.judo.meta.esm.measure.MeasurePackage"
             genModel="model/esm.genmodel"/>
