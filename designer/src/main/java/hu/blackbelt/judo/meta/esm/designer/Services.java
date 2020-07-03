@@ -348,7 +348,7 @@ public class Services {
     	source.getElements().remove(self);
     	target.getElements().add(self);
     	
-    	if (self instanceof EntityType || self instanceof Operation) {
+    	if (self instanceof EntityType) {
     		if (hasDemoAcccessPoint(source)) updateDemoAcccessPoint(source);
     		if (hasDemoAcccessPoint(target)) updateDemoAcccessPoint(target);
     	}
