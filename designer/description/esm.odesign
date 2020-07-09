@@ -113,7 +113,7 @@
         <toolSections name="createEntities" label="Entity"/>
         <toolSections name="createTransferObjects" label="Transfer object"/>
         <toolSections name="createFeatures" label="Structure">
-          <ownedTools xsi:type="tool:NodeCreationDescription" name="createAttribute" label="Attribute" nodeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeCompartment']/@subNodeMappings[name='Attribute'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment']/@subNodeMappings[name='TransferAttribute']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png" extraMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='OperationCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferOperationCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']">
+          <ownedTools xsi:type="tool:NodeCreationDescription" documentation="An entity or a transfer object may contain data field descriptions called attributes." name="createAttribute" label="Attribute" nodeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeCompartment']/@subNodeMappings[name='Attribute'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment']/@subNodeMappings[name='TransferAttribute']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png" extraMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='OperationCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferOperationCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']">
             <variable name="container"/>
             <viewVariable name="containerView"/>
             <initialOperation>
@@ -145,7 +145,7 @@
             </initialOperation>
           </ownedTools>
           <ownedTools xsi:type="tool:ToolGroup" name="UnidirectionalAssociations">
-            <tools xsi:type="tool:EdgeCreationDescription" name="createOneWayAssociation" label="Unidirectional association" precondition="aql:preSource.oclIsTypeOf(structure::EntityType) implies preTarget.oclIsTypeOf(structure::EntityType)" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='Relation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png">
+            <tools xsi:type="tool:EdgeCreationDescription" documentation="An unidirectional association is navigable to only one direction: from the referring side to the target of the association." name="createOneWayAssociation" label="Unidirectional association" precondition="aql:preSource.oclIsTypeOf(structure::EntityType) implies preTarget.oclIsTypeOf(structure::EntityType)" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='Relation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png">
               <sourceVariable name="source"/>
               <targetVariable name="target"/>
               <sourceViewVariable name="sourceView"/>
@@ -178,7 +178,7 @@
                 </firstModelOperations>
               </initialOperation>
             </tools>
-            <tools xsi:type="tool:EdgeCreationDescription" name="createComposition" label="Composition" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='Relation']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/containment.png">
+            <tools xsi:type="tool:EdgeCreationDescription" documentation="A composition models the notion of one object &quot;is part of&quot; another and thus the containing object is responsible for the creation and destruction of the linked object." name="createComposition" label="Composition" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='Relation']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/containment.png">
               <sourceVariable name="source"/>
               <targetVariable name="target"/>
               <sourceViewVariable name="sourceView"/>
@@ -212,7 +212,7 @@
                 </firstModelOperations>
               </initialOperation>
             </tools>
-            <tools xsi:type="tool:EdgeCreationDescription" name="createAggregation" label="Aggregation" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png">
+            <tools xsi:type="tool:EdgeCreationDescription" documentation="An aggregation models the notion that one object owns another object without being responsible for the creation and destruction of the linked object." name="createAggregation" label="Aggregation" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png">
               <sourceVariable name="source"/>
               <targetVariable name="target"/>
               <sourceViewVariable name="sourceView"/>
@@ -247,7 +247,7 @@
               </initialOperation>
             </tools>
           </ownedTools>
-          <ownedTools xsi:type="tool:EdgeCreationDescription" name="createTwoWayAssociation" label="Bidirectional association" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='Relation']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-2-dir.png">
+          <ownedTools xsi:type="tool:EdgeCreationDescription" documentation="A bidirectional association is navigable to both directions." name="createTwoWayAssociation" label="Bidirectional association" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='Relation']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-2-dir.png">
             <sourceVariable name="source"/>
             <targetVariable name="target"/>
             <sourceViewVariable name="sourceView"/>
@@ -283,7 +283,7 @@
           </ownedTools>
         </toolSections>
         <toolSections name="createOperations" label="Operation">
-          <ownedTools xsi:type="tool:NodeCreationDescription" name="createAction" label="Action" nodeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='OperationCompartment']/@subNodeMappings[name='Operation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferOperationCompartment']/@subNodeMappings[name='TransferOperation']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/action.png" extraMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']">
+          <ownedTools xsi:type="tool:NodeCreationDescription" documentation="An operation that has no output value is called an action.&#xA;&#xA;The operation is a piece of code (script) that is executed when the operation is invoked." name="createAction" label="Action" nodeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='OperationCompartment']/@subNodeMappings[name='Operation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferOperationCompartment']/@subNodeMappings[name='TransferOperation']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/action.png" extraMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']">
             <variable name="container"/>
             <viewVariable name="containerView"/>
             <initialOperation>
@@ -314,7 +314,7 @@
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
-          <ownedTools xsi:type="tool:EdgeCreationDescription" name="createFunction" label="Function" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@edgeMappings[name='OperationRelation']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/function.png">
+          <ownedTools xsi:type="tool:EdgeCreationDescription" documentation="An operation that has an output value is called a function.&#xA;&#xA;The operation is a piece of code (script) that is executed when the operation is invoked." name="createFunction" label="Function" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@edgeMappings[name='OperationRelation']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/function.png">
             <sourceVariable name="source"/>
             <targetVariable name="target"/>
             <sourceViewVariable name="sourceView"/>
@@ -1171,7 +1171,7 @@
           </ownedTools>
         </toolSections>
         <toolSections name="createEnumeration" label="Enumeration">
-          <ownedTools xsi:type="tool:ContainerCreationDescription" name="createEnumeration" label="Enumeration" forceRefresh="true" containerMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='Enumeration']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/enum.gif">
+          <ownedTools xsi:type="tool:ContainerCreationDescription" documentation="An enumeration is a primitive data type whose values are called enumeration members." name="createEnumeration" label="Enumeration" forceRefresh="true" containerMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='Enumeration']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/enum.gif">
             <variable name="containerNamespace"/>
             <viewVariable name="containerView"/>
             <initialOperation>
@@ -1205,7 +1205,7 @@
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
-          <ownedTools xsi:type="tool:NodeCreationDescription" name="createEnumerationMember" label="Literal" nodeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='Enumeration']/@subContainerMappings[name='MemberCompartment']/@subNodeMappings[name='EnumerationMember']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/literal.gif">
+          <ownedTools xsi:type="tool:NodeCreationDescription" documentation="Enumeration members are enumerated as a pair of a literal (the name) and an integer (the ordinal)." name="createEnumerationMember" label="Literal" nodeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='Enumeration']/@subContainerMappings[name='MemberCompartment']/@subNodeMappings[name='EnumerationMember']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/literal.gif">
             <variable name="container"/>
             <viewVariable name="containerView"/>
             <initialOperation>
@@ -1645,7 +1645,7 @@
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
-          <ownedTools xsi:type="tool:EdgeCreationDescription" name="createMixin" label="Mixin" precondition="aql:preSource.getSelfAndAllSubtypes()->excludes(preTarget) and preSource.getSuperClasses()->excludes(preTarget) and (preTarget.isMapped() implies (preSource.isMapped() and preSource.mapping.target.getSelfAndAllSupertypes()->includes(preTarget.mapping.target))" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='Mixin']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/mixin.png">
+          <ownedTools xsi:type="tool:EdgeCreationDescription" documentation="Inheritance between transfer objects is not allowed. Instead of inheritance the concept of mixins are supported between transfer objects.&#xA;&#xA;Mixin is a concept that allows a designers to inject attributes, association or operations into a transfer object. Mixin is a style of design, in which members are created in a transfer object and then mixed in with other transfer objects." name="createMixin" label="Mixin" precondition="aql:preSource.getSelfAndAllSubtypes()->excludes(preTarget) and preSource.getSuperClasses()->excludes(preTarget) and (preTarget.isMapped() implies (preSource.isMapped() and preSource.mapping.target.getSelfAndAllSupertypes()->includes(preTarget.mapping.target))" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='Mixin']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/mixin.png">
             <sourceVariable name="source"/>
             <targetVariable name="target"/>
             <sourceViewVariable name="sourceView"/>
@@ -3122,7 +3122,7 @@
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//type"/>
     <categories name="Generic">
       <groups name="Generic::NamedElementGroup" labelExpression="aql:'Properties of ' + self.getFQName()" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:TextDescription" name="name" labelExpression="Name:" valueExpression="aql:self.name">
+        <controls xsi:type="properties:TextDescription" name="name" labelExpression="Name:" helpExpression="The name is used for identification of the element within its container." valueExpression="aql:self.name">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:newValue"/>
@@ -3139,7 +3139,7 @@
         </controls>
       </groups>
       <groups name="Generic::NamespaceElementGroup" domainClass="namespace::NamespaceElement" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
-        <controls xsi:type="properties:SelectDescription" name="package" labelExpression="Package" valueExpression="aql:self.eContainer()" candidatesExpression="aql:self.getAllInstancesOf(namespace::Namespace)->excluding(self)->select(i | self.eAllContents()->excludes(i))->sortedBy(i | i.oclAsType(namespace::NamedElement).getFQName())" candidateDisplayExpression="aql:candidate.oclAsType(namespace::NamedElement).getFQName()">
+        <controls xsi:type="properties:SelectDescription" name="package" labelExpression="Package:" helpExpression="The qualified name of the package where the element can be found. To move the element into an other container package select the new container package in the combo box." valueExpression="aql:self.eContainer()" candidatesExpression="aql:self.getAllInstancesOf(namespace::Namespace)->excluding(self)->select(i | self.eAllContents()->excludes(i))->sortedBy(i | i.oclAsType(namespace::NamedElement).getFQName())" candidateDisplayExpression="aql:candidate.oclAsType(namespace::NamedElement).getFQName()">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(namespace::NamespaceElement)">
               <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.setNamespace(newValue.oclAsType(namespace::Namespace))"/>
@@ -3151,7 +3151,7 @@
         </controls>
       </groups>
       <groups name="Generic::PrimitiveTypedElementGroup" labelExpression="aql:'Properties of ' + self.getFQName()" domainClass="structure::PrimitiveTypedElement" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
-        <controls xsi:type="properties:SelectDescription" name="dataType" labelExpression="Datatype:" valueExpression="aql:self.dataType" candidatesExpression="aql:self.getAllInstancesOf(type::Primitive)->sortedBy(t | t.oclAsType(namespace::NamedElement).getFQName())" candidateDisplayExpression="aql:candidate.oclAsType(namespace::NamedElement).getFQName()">
+        <controls xsi:type="properties:SelectDescription" name="dataType" labelExpression="Datatype:" helpExpression="The qualified name of the type of the attribute." valueExpression="aql:self.dataType" candidatesExpression="aql:self.getAllInstancesOf(type::Primitive)->sortedBy(t | t.oclAsType(namespace::NamedElement).getFQName())" candidateDisplayExpression="aql:candidate.oclAsType(namespace::NamedElement).getFQName()">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="dataType" valueExpression="var:newValue"/>
           </initialOperation>
@@ -3206,7 +3206,7 @@
     <categories name="Namespace">
       <pages name="PackageMain" labelExpression="Package" domainClass="namespace::Package" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.0/@groups.0"/>
       <groups name="Package::PropertiesGroup" domainClass="namespace::Package" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.1">
-        <controls xsi:type="properties:RadioDescription" name="demoAccessPoint" labelExpression="Demo accesspoint:" isEnabledExpression="aql:self.eClass().getEStructuralFeature('demotAccessPoint').changeable" valueExpression="aql:self.demoAccessPoint" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="demoAccessPoint" labelExpression="Demo accesspoint:" helpExpression="If this field is set to yes, an accesspoint is generated automatically into the package." isEnabledExpression="aql:self.eClass().getEStructuralFeature('demotAccessPoint').changeable" valueExpression="aql:self.demoAccessPoint" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(namespace::Namespace)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="demoAccessPoint" valueExpression="var:newValue"/>
@@ -3263,7 +3263,7 @@
       </pages>
       <pages name="OperationFaultsPage" labelExpression="Faults" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:false" groups="//@extensions.1/@categories.1/@groups.3" indented="true"/>
       <groups name="Operation::EntityPropertiesGroup" labelExpression="aql:'Properties of ' + self.getMember().getDisplayLabel()" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType)">
-        <controls xsi:type="properties:TextDescription" name="Operation::EntityPropertiesGroup::Name" labelExpression="Name:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().name">
+        <controls xsi:type="properties:TextDescription" name="Operation::EntityPropertiesGroup::Name" labelExpression="Name:" helpExpression="The name is used for identification of the element within its container." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().name">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:newValue"/>
@@ -3273,7 +3273,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="Operation::EntityPropertiesGroup::OperationType" labelExpression="Operation type:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().operationType" candidatesExpression="aql:Sequence{operation::OperationType::INSTANCE, operation::OperationType::ABSTRACT, operation::OperationType::STATIC}" candidateDisplayExpression="aql:candidate.toString()">
+        <controls xsi:type="properties:RadioDescription" name="Operation::EntityPropertiesGroup::OperationType" labelExpression="Operation type:" helpExpression="aql:'INSTANCE - Instance based operations require an instance of its entity to be created before they can be invoked.\nABSTRACT - Abstract operations have no body. Abstract operations are used for defining interface. Abstract operations are only allowed within an abstract entity.\nSTATIC - Static operations are meant to be relevant to all the instances of an entity rather than to any specific instance.'" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().operationType" candidatesExpression="aql:Sequence{operation::OperationType::INSTANCE, operation::OperationType::ABSTRACT, operation::OperationType::STATIC}" candidateDisplayExpression="aql:candidate.toString()">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="operationType" valueExpression="aql:newValue"/>
@@ -3286,7 +3286,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="Operation::EntityPropertiesGroup::Initializer" labelExpression="Initializer:" isEnabledExpression="aql:self.isEnabled() and self.getMember().operationType = operation::OperationType::STATIC" valueExpression="aql:self.getMember().initializer" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="Operation::EntityPropertiesGroup::Initializer" labelExpression="Initializer:" helpExpression="If the initializer flag for the operation is set to yes, the operation is called immediately after the application starts. Initializer flag can be set to yes only for static operations." isEnabledExpression="aql:self.isEnabled() and self.getMember().operationType = operation::OperationType::STATIC" valueExpression="aql:self.getMember().initializer" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="initializer" valueExpression="var:newValue"/>
@@ -3298,12 +3298,12 @@
         </controls>
       </groups>
       <groups name="Operation::InputGroup" labelExpression="Input parameter" domainClass="operation::OperationReference" semanticCandidateExpression="aql:self" preconditionExpression="aql:self.getMember().input &lt;> null">
-        <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="Operation::InputGroup::Target" labelExpression="Target:" isEnabledExpression="aql:self.oclAsType(operation::OperationReference).isEnabled()" referenceNameExpression="target" referenceOwnerExpression="aql:self.oclAsType(operation::OperationReference).getMember().input">
+        <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="Operation::InputGroup::Target" labelExpression="Target:" helpExpression="It is the type of the input parameter. The input parameter is accessible in the operation body as 'input'." isEnabledExpression="aql:self.oclAsType(operation::OperationReference).isEnabled()" referenceNameExpression="target" referenceOwnerExpression="aql:self.oclAsType(operation::OperationReference).getMember().input">
           <style>
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:SelectDescription" name="Operation::InputGroup::Cardinality" labelExpression="Cardinality:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:if self.getMember().input.upper &lt;> 1 then '0..*' else if self.getMember().input.lower = 0 then '0..1' else '1..1' endif endif" candidatesExpression="aql:Sequence{'0..1', '1..1', '0..*'}" candidateDisplayExpression="aql:candidate">
+        <controls xsi:type="properties:SelectDescription" name="Operation::InputGroup::Cardinality" labelExpression="Cardinality:" helpExpression="It is the cardinality of the input parameter." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:if self.getMember().input.upper &lt;> 1 then '0..*' else if self.getMember().input.lower = 0 then '0..1' else '1..1' endif endif" candidatesExpression="aql:Sequence{'0..1', '1..1', '0..*'}" candidateDisplayExpression="aql:candidate">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember().input">
               <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue = '0..1'">
@@ -3324,7 +3324,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:ButtonDescription" name="Operation::InputGroup::RemoveButton" isEnabledExpression="aql:self.isEnabled()" buttonLabelExpression="Remove">
+        <controls xsi:type="properties:ButtonDescription" name="Operation::InputGroup::RemoveButton" helpExpression="Press the 'Remove' button to remove input." isEnabledExpression="aql:self.isEnabled()" buttonLabelExpression="Remove">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::Operation).getMember().input">
               <subModelOperations xsi:type="tool_1:RemoveElement"/>
@@ -3333,12 +3333,12 @@
         </controls>
       </groups>
       <groups name="Operation::OutputGroup" labelExpression="Output parameter" domainClass="operation::OperationReference" semanticCandidateExpression="aql:self" preconditionExpression="aql:self.getMember().output &lt;> null">
-        <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="Operation::OutputGroup::Target" labelExpression="Target:" isEnabledExpression="aql:self.oclAsType(operation::OperationReference).isEnabled()" referenceNameExpression="target" referenceOwnerExpression="aql:self.oclAsType(operation::OperationReference).getMember().output">
+        <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="Operation::OutputGroup::Target" labelExpression="Target:" helpExpression="It is the type of the output parameter." isEnabledExpression="aql:self.oclAsType(operation::OperationReference).isEnabled()" referenceNameExpression="target" referenceOwnerExpression="aql:self.oclAsType(operation::OperationReference).getMember().output">
           <style>
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:SelectDescription" name="Operation::OutputGroup::Cardinality" labelExpression="Cardinality:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:if self.getMember().output.upper &lt;> 1 then '0..*' else if self.getMember().output.lower = 0 then '0..1' else '1..1' endif endif" candidatesExpression="aql:Sequence{'0..1', '1..1', '0..*'}" candidateDisplayExpression="aql:candidate">
+        <controls xsi:type="properties:SelectDescription" name="Operation::OutputGroup::Cardinality" labelExpression="Cardinality:" helpExpression="It is the cardinality of the output parameter." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:if self.getMember().output.upper &lt;> 1 then '0..*' else if self.getMember().output.lower = 0 then '0..1' else '1..1' endif endif" candidatesExpression="aql:Sequence{'0..1', '1..1', '0..*'}" candidateDisplayExpression="aql:candidate">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember().output">
               <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue = '0..1'">
@@ -3359,7 +3359,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:ButtonDescription" name="Operation::OutputGroup::RemoveButton" isEnabledExpression="aql:self.isEnabled()" buttonLabelExpression="Remove">
+        <controls xsi:type="properties:ButtonDescription" name="Operation::OutputGroup::RemoveButton" helpExpression="Press the 'Remove' button to remove output." isEnabledExpression="aql:self.isEnabled()" buttonLabelExpression="Remove">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::Operation).getMember().output">
               <subModelOperations xsi:type="tool_1:RemoveElement"/>
@@ -3463,7 +3463,7 @@
         </controls>
       </groups>
       <groups name="Operation::BodyGroup" labelExpression="aql:'Implementation of ' + self.getMember().getDisplayLabel()" domainClass="operation::OperationReference" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:RadioDescription" name="stateful" labelExpression="Stateful:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().stateful" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="stateful" labelExpression="Stateful:" helpExpression="Stateful flag set to false indicates that the operation does not change, create or delete any entity instance. This flag helps the JUDO architecture to provide better performing application." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().stateful" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="stateful" valueExpression="var:newValue"/>
@@ -3473,7 +3473,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="customImplementation" labelExpression="Custom implementation:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().customImplementation" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="customImplementation" labelExpression="Custom implementation:" helpExpression="If custom implementation is set to yes, the operation body is required to be implemented in Java. If custom implementation is set to no, the operation is implemented as JCL in the Body property of the operation." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().customImplementation" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="customImplementation" valueExpression="var:newValue"/>
@@ -3483,7 +3483,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:CustomDescription" name="operationBody" labelExpression="Body:" isEnabledExpression="aql:self.isEnabled() and not self.getMember().customImplementation">
+        <controls xsi:type="properties:CustomDescription" name="operationBody" labelExpression="Body:" helpExpression="The body of the operation which shall contain a JUDO script called JCL." isEnabledExpression="aql:self.isEnabled() and not self.getMember().customImplementation">
           <customExpressions name="value" customExpression="aql:self.getMember().body"/>
           <customOperations name="setBody">
             <initialOperation>
@@ -3505,7 +3505,7 @@
             </firstModelOperations>
           </initialOperation>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="Operation::TransferObjectPropertiesGroup::Modifier" candidatesExpression="aql:if self.getMember().eContainer().isMapped() then Sequence{operation::OperationType::MAPPED, operation::OperationType::STATIC} else Sequence{operation::OperationType::STATIC} endif" extends="//@extensions.1/@categories.1/@groups.0/@controls.1">
+        <controls xsi:type="properties:RadioDescription" name="Operation::TransferObjectPropertiesGroup::Modifier" helpExpression="aql:'MAPPED - Mapped operation has a direct binding to one of the compatible operations of the mapped entity. Binding means that once the operation is called the operation defined in the mapped entity is invoked immediately. You can also interpret that instead of the body of this operation, the body of the referenced operation is used.\nSTATIC - Static operations are meant to be relevant to all the instances of an entity rather than to any specific instance.'" candidatesExpression="aql:if self.getMember().eContainer().isMapped() then Sequence{operation::OperationType::MAPPED, operation::OperationType::STATIC} else Sequence{operation::OperationType::STATIC} endif" extends="//@extensions.1/@categories.1/@groups.0/@controls.1">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="operationType" valueExpression="aql:newValue"/>
@@ -3514,7 +3514,7 @@
         </controls>
       </groups>
       <groups name="Operation::TransferObjectMappedGroup" labelExpression="aql:'Mapped properties'" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getMember().operationType = operation::OperationType::MAPPED">
-        <controls xsi:type="properties:SelectDescription" name="Operation::TransferObjectPropertiesGroup::MappedOperation" labelExpression="Mapped operation:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().binding" candidatesExpression="aql:self.getMember().eContainer().oclAsType(structure::TransferObjectType).mapping.target.oclAsType(structure::EntityType).getAllOperations()->select(o | o.isOperationCompatible(self.getMember()))->sortedBy(o | o.name).name->excluding(self.getMember().binding)->prepend(self.getMember().binding)" candidateDisplayExpression="aql:if self.getMember().eContainer().mapping.target.oclAsType(structure::EntityType).getOperationReferenceByName(candidate) &lt;> null then self.getMember().eContainer().mapping.target.oclAsType(structure::EntityType).getOperationReferenceByName(candidate).getMember().getDisplayLabel() else candidate endif">
+        <controls xsi:type="properties:SelectDescription" name="Operation::TransferObjectPropertiesGroup::MappedOperation" labelExpression="Mapped operation:" helpExpression="The name of the operation in the entity to be mapped." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().binding" candidatesExpression="aql:self.getMember().eContainer().oclAsType(structure::TransferObjectType).mapping.target.oclAsType(structure::EntityType).getAllOperations()->select(o | o.isOperationCompatible(self.getMember()))->sortedBy(o | o.name).name->excluding(self.getMember().binding)->prepend(self.getMember().binding)" candidateDisplayExpression="aql:if self.getMember().eContainer().mapping.target.oclAsType(structure::EntityType).getOperationReferenceByName(candidate) &lt;> null then self.getMember().eContainer().mapping.target.oclAsType(structure::EntityType).getOperationReferenceByName(candidate).getMember().getDisplayLabel() else candidate endif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="aql:newValue"/>
@@ -3593,7 +3593,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="demoAccessPoint" labelExpression="Demo accesspoint:" isEnabledExpression="aql:self.eClass().getEStructuralFeature('demotAccessPoint').changeable" valueExpression="aql:self.demoAccessPoint" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="demoAccessPoint" labelExpression="Demo accesspoint:" helpExpression="If this field is set to yes, an accesspoint is generated automatically into the root package." isEnabledExpression="aql:self.eClass().getEStructuralFeature('demotAccessPoint').changeable" valueExpression="aql:self.demoAccessPoint" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(namespace::Namespace)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="demoAccessPoint" valueExpression="var:newValue"/>
@@ -3628,13 +3628,13 @@
     <categories name="MeasuredType">
       <pages name="MeasuredTypeMain" labelExpression="Main" domainClass="measure::MeasuredType" semanticCandidateExpression="aql:self" groups="//@extensions.2/@categories.0/@groups.0"/>
       <groups name="MeasuredType::PropertiesGroup" domainClass="measure::MeasuredType" extends="//@extensions.2/@categories.1/@groups.0">
-        <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="measure::MeasuredType storeUnit" referenceNameExpression="aql:'storeUnit'"/>
+        <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="measure::MeasuredType storeUnit" helpExpression="The unit to which the value is converted for storage." referenceNameExpression="aql:'storeUnit'"/>
       </groups>
     </categories>
     <categories name="NumericType">
       <pages name="NumericTypeMain" labelExpression="Main" domainClass="type::NumericType" semanticCandidateExpression="aql:self" preconditionExpression="aql:self.oclIsTypeOf(type::NumericType)" groups="//@extensions.2/@categories.1/@groups.0"/>
       <groups name="NumericType::PropertiesGroup" domainClass="type::NumericType" extends="//@extensions.0/@categories.0/@groups.1">
-        <controls xsi:type="properties:TextDescription" name="type::NumericType precision" labelExpression="Precision:" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('precision'))" isEnabledExpression="aql:self.eClass().getEStructuralFeature('precision').changeable" valueExpression="aql:self.precision">
+        <controls xsi:type="properties:TextDescription" name="type::NumericType precision" labelExpression="Precision:" helpExpression="Precision is the maximum total number of decimal digits that will be stored, both to the left and to the right of the decimal point." isEnabledExpression="aql:self.eClass().getEStructuralFeature('precision').changeable" valueExpression="aql:self.precision">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="precision" valueExpression="var:newValue"/>
           </initialOperation>
@@ -3644,7 +3644,7 @@
             </style>
           </conditionalStyles>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="type::NumericType scale" labelExpression="Scale:" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('scale'))" isEnabledExpression="aql:self.eClass().getEStructuralFeature('scale').changeable" valueExpression="aql:self.scale">
+        <controls xsi:type="properties:TextDescription" name="type::NumericType scale" labelExpression="Scale:" helpExpression="Scale is the number of decimal digits that will be stored to the right of the decimal point (fraction). This number is subtracted from precision to determine the maximum number of digits to the left of the decimal point." isEnabledExpression="aql:self.eClass().getEStructuralFeature('scale').changeable" valueExpression="aql:self.scale">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="scale" valueExpression="var:newValue"/>
           </initialOperation>
@@ -3659,7 +3659,7 @@
     <categories name="StringType">
       <pages name="StringTypeMain" labelExpression="Main" domainClass="type::StringType" semanticCandidateExpression="aql:self" groups="//@extensions.2/@categories.2/@groups.0"/>
       <groups name="StringType::PropertiesGroup" domainClass="type::StringType" extends="//@extensions.0/@categories.0/@groups.1">
-        <controls xsi:type="properties:TextDescription" name="type::StringType maxLength" labelExpression="Maximum length:" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('maxLength'))" isEnabledExpression="aql:self.eClass().getEStructuralFeature('maxLength').changeable" valueExpression="aql:self.maxLength">
+        <controls xsi:type="properties:TextDescription" name="type::StringType maxLength" labelExpression="Maximum length:" helpExpression="The maximum allowed length of the string." isEnabledExpression="aql:self.eClass().getEStructuralFeature('maxLength').changeable" valueExpression="aql:self.maxLength">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="maxLength" valueExpression="var:newValue"/>
           </initialOperation>
@@ -3669,7 +3669,7 @@
             </style>
           </conditionalStyles>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="type::StringType regExp" labelExpression="Regular expression:" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('regExp'))" isEnabledExpression="aql:self.eClass().getEStructuralFeature('regExp').changeable" valueExpression="aql:self.regExp">
+        <controls xsi:type="properties:TextDescription" name="type::StringType regExp" labelExpression="Regular expression:" helpExpression="The regular expression that validates the string." isEnabledExpression="aql:self.eClass().getEStructuralFeature('regExp').changeable" valueExpression="aql:self.regExp">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="regExp" valueExpression="var:newValue"/>
           </initialOperation>
@@ -3708,7 +3708,7 @@
     <categories name="Enumeration">
       <pages name="EnumerationMain" labelExpression="Main" domainClass="type::EnumerationType" semanticCandidateExpression="var:self" groups="//@extensions.2/@categories.5/@groups.0"/>
       <groups name="Enumeration::PropertiesGroup" domainClass="type::EnumerationType" extends="//@extensions.0/@categories.0/@groups.1">
-        <controls xsi:type="properties:ListDescription" name="members" labelExpression="Members:" valueExpression="aql:self.members" displayExpression="aql:value.getDisplayLabel()">
+        <controls xsi:type="properties:ListDescription" name="members" labelExpression="Members:" helpExpression="Enumeration members are enumerated as a pair of a literal (the name) and an integer (the ordinal)." valueExpression="aql:self.members" displayExpression="aql:value.getDisplayLabel()">
           <actions labelExpression="New">
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
@@ -3807,7 +3807,7 @@
     <categories name="EnumerationMember">
       <pages name="EnumerationMemberMain" labelExpression="Main" domainClass="type::EnumerationMember" semanticCandidateExpression="var:self" groups="//@extensions.2/@categories.6/@groups.0"/>
       <groups name="EnumerationMember::PropertiesGroup" domainClass="type::EnumerationMember" extends="//@extensions.0/@categories.0/@groups.0">
-        <controls xsi:type="properties:TextDescription" name="type::EnumerationMember ordinal" labelExpression="Ordinal:" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('ordinal'))" isEnabledExpression="aql:self.eClass().getEStructuralFeature('ordinal').changeable" valueExpression="aql:self.ordinal">
+        <controls xsi:type="properties:TextDescription" name="type::EnumerationMember ordinal" labelExpression="Ordinal:" helpExpression="The integer part of the enumeration member." isEnabledExpression="aql:self.eClass().getEStructuralFeature('ordinal').changeable" valueExpression="aql:self.ordinal">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="ordinal" valueExpression="var:newValue"/>
           </initialOperation>
@@ -3937,7 +3937,7 @@
       <pages name="EntityType::Main" labelExpression="Entity" domainClass="structure::EntityType" semanticCandidateExpression="aql:self" groups="//@extensions.4/@categories.0/@groups.0 //@extensions.5/@categories.0/@groups.2"/>
       <pages name="EntityType::SuperTypes" labelExpression="Supertypes" domainClass="structure::EntityType" semanticCandidateExpression="aql:self" groups="//@extensions.4/@categories.0/@groups.1"/>
       <groups name="EntityType::PropertiesGroup" domainClass="structure::EntityType" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.1">
-        <controls xsi:type="properties:RadioDescription" name="EntityType::PropertiesGroup::Abstract" labelExpression="Abstract:" valueExpression="aql:self.abstract" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="EntityType::PropertiesGroup::Abstract" labelExpression="Abstract:" helpExpression="An entity can be defined as abstract. An abstract entity can not be instantiated, it is intended to be inherited by other entities." valueExpression="aql:self.abstract" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
               <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::EntityType).setEntityAbstract(newValue)"/>
@@ -3948,7 +3948,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="EntityType::PropertiesGroup::AccessPoint" labelExpression="Accesspoint:" isEnabledExpression="aql:self.actorType = null or not self.actorType.demo" valueExpression="aql:self.isAccesspoint()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="EntityType::PropertiesGroup::AccessPoint" labelExpression="Accesspoint:" helpExpression="Accesspoints are the gates for the external clients to access the services provided by your application. That is, an accesspoint exposes services to the outside world. We can consider the accesspoints as the embodiments of external clients within the application." isEnabledExpression="aql:self.actorType = null or not self.actorType.demo" valueExpression="aql:self.isAccesspoint()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::TransferObjectType)">
               <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue">
@@ -3967,7 +3967,7 @@
         </controls>
       </groups>
       <groups name="EntityType::SupertypesGroup" labelExpression="aql:'Supertypes of ' + self.getFQName()" domainClass="structure::EntityType" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:ListDescription" name="EntityType::SupertypesGroup::SuperTypes" labelExpression="Supertypes:" valueExpression="aql:self.getSuperClasses()" displayExpression="aql:value.getFQName()"/>
+        <controls xsi:type="properties:ListDescription" name="EntityType::SupertypesGroup::SuperTypes" labelExpression="Supertypes:" helpExpression="The list of parent entities from which the entity inherits attributes and relations." valueExpression="aql:self.getSuperClasses()" displayExpression="aql:value.getFQName()"/>
       </groups>
     </categories>
     <categories name="EntityAttribute">
@@ -3984,7 +3984,7 @@
         </actions>
       </pages>
       <groups name="EntityAttribute::BasicGroup" labelExpression="aql:'Properties of ' + self.getMember().getFQName()" domainClass="structure::DataFeatureReference" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:TextDescription" name="EntityAttribute::BasicGroup::Name" labelExpression="Name:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().name">
+        <controls xsi:type="properties:TextDescription" name="EntityAttribute::BasicGroup::Name" labelExpression="Name:" helpExpression="The name is used for identification of the attribute within the entity." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().name">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:newValue"/>
@@ -3995,7 +3995,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:SelectDescription" name="EntityAttribute::BasicGroup::DataType" labelExpression="Datatype:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().dataType" candidatesExpression="aql:self.getAllInstancesOf(type::Primitive)->sortedBy(t | t.oclAsType(namespace::NamedElement).getFQName())" candidateDisplayExpression="aql:candidate.oclAsType(namespace::NamedElement).getFQName()">
+        <controls xsi:type="properties:SelectDescription" name="EntityAttribute::BasicGroup::DataType" labelExpression="Datatype:" helpExpression="The qualified name of the type of the attribute." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().dataType" candidatesExpression="aql:self.getAllInstancesOf(type::Primitive)->sortedBy(t | t.oclAsType(namespace::NamedElement).getFQName())" candidateDisplayExpression="aql:candidate.oclAsType(namespace::NamedElement).getFQName()">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="dataType" valueExpression="var:newValue"/>
@@ -4006,7 +4006,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="EntityAttribute::BasicGroup::MemberType" labelExpression="Attribute type:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().memberType" candidatesExpression="aql:Sequence{structure::MemberType::STORED, structure::MemberType::DERIVED}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()" numberOfColumns="0">
+        <controls xsi:type="properties:RadioDescription" name="EntityAttribute::BasicGroup::MemberType" labelExpression="Attribute type:" helpExpression="aql:'STORED - The value of the stored attributes are persisted in the database.\nDERIVED - A derived attribute is a kind of attribute that provides a flexible mechanism to read its value. The value of the derived attributes are not allowed to set. Derived attributes can be used as if they are ordinary attributes, but they have a special expressions called getter expression to return their value.'" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().memberType" candidatesExpression="aql:Sequence{structure::MemberType::STORED, structure::MemberType::DERIVED}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()" numberOfColumns="0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="memberType" valueExpression="aql:newValue"/>
@@ -4016,7 +4016,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="EntityAttribute::BasicGroup::Required" labelExpression="Required:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().required" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="EntityAttribute::BasicGroup::Required" labelExpression="Required:" helpExpression="If an attribute is required its value is not allowed to be UNDEFINED. A newly created entity instance must have this attribute set." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().required" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="required" valueExpression="var:newValue"/>
@@ -4028,7 +4028,7 @@
         </controls>
       </groups>
       <groups name="EntityAttribute::DerivedGroup" labelExpression="Derived properties" domainClass="structure::DataFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().memberType = structure::MemberType::DERIVED">
-        <controls xsi:type="properties:CustomDescription" name="EntityAttribute::DerivedGroup::GetterExpression" labelExpression="Getter expression:" isEnabledExpression="aql:self.isEnabled()">
+        <controls xsi:type="properties:CustomDescription" name="EntityAttribute::DerivedGroup::GetterExpression" labelExpression="Getter expression:" helpExpression="The getter expression is used to return the value of the derived attribute." isEnabledExpression="aql:self.isEnabled()">
           <customExpressions name="value" customExpression="aql:self.getMember().getterExpression"/>
           <customOperations name="setValue">
             <initialOperation>
@@ -4043,7 +4043,7 @@
         </controls>
       </groups>
       <groups name="EntityAttribute::StoredGroup" labelExpression="Stored properties" domainClass="structure::DataFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().memberType = structure::MemberType::STORED">
-        <controls xsi:type="properties:RadioDescription" name="EntityAttribute::StoredGroup::Identifier" labelExpression="Identifier:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().identifier" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="EntityAttribute::StoredGroup::Identifier" labelExpression="Identifier:" helpExpression="If an attribute is an identifier, it is ensured that all values in that attribute of entity instances are different (unique). The undefined value is considered different from any value." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().identifier" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="identifier" valueExpression="var:newValue"/>
@@ -4053,7 +4053,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:CustomDescription" name="EntityAttribute::StoredGroup::DefaultExpression" labelExpression="Default expression:" isEnabledExpression="aql:self.isEnabled()">
+        <controls xsi:type="properties:CustomDescription" name="EntityAttribute::StoredGroup::DefaultExpression" labelExpression="Default expression:" helpExpression="The default expression is used to specify the initial value of the attribute." isEnabledExpression="aql:self.isEnabled()">
           <customExpressions name="value" customExpression="aql:self.getMember().defaultExpression"/>
           <customOperations name="setValue">
             <initialOperation>
@@ -4091,7 +4091,7 @@
         </actions>
       </pages>
       <groups name="OneWayRelation::BasicGroup" labelExpression="aql:'Properties of ' + self.getMember().getFQName() + ' ' + self.getMember().getCRUDLabel()" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:TextDescription" name="OneWayRelation::BasicGroup::Name" labelExpression="Name:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().name">
+        <controls xsi:type="properties:TextDescription" name="OneWayRelation::BasicGroup::Name" labelExpression="Name:" helpExpression="The name is used for identification of the association within the entity. The name of the association is commonly referred to as role name." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().name">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:newValue"/>
@@ -4101,12 +4101,12 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:LabelDescription" name="OneWayRelation::BasicGroup::Target" labelExpression="Target:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().target.getFQName()">
+        <controls xsi:type="properties:LabelDescription" name="OneWayRelation::BasicGroup::Target" labelExpression="Target:" helpExpression="The qualified name of the target entity." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().target.getFQName()">
           <style>
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:SelectDescription" name="OneWayRelation::BasicGroup::Cardinality" labelExpression="Cardinality:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:if self.getMember().upper &lt;> 1 then '0..*' else if self.getMember().lower = 0 then '0..1' else '1..1' endif endif" candidatesExpression="aql:Sequence{'0..1', '1..1', '0..*'}" candidateDisplayExpression="aql:candidate">
+        <controls xsi:type="properties:SelectDescription" name="OneWayRelation::BasicGroup::Cardinality" labelExpression="Cardinality:" helpExpression="Association has a cardinality that provides an inclusive interval to specify the allowable number of instances." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:if self.getMember().upper &lt;> 1 then '0..*' else if self.getMember().lower = 0 then '0..1' else '1..1' endif endif" candidatesExpression="aql:Sequence{'0..1', '1..1', '0..*'}" candidateDisplayExpression="aql:candidate">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue = '0..1'">
@@ -4128,7 +4128,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::BasicGroup::MemberType" labelExpression="Relation type:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().memberType" candidatesExpression="aql:Sequence{structure::MemberType::STORED, structure::MemberType::DERIVED}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()" numberOfColumns="0">
+        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::BasicGroup::MemberType" labelExpression="Relation type:" helpExpression="aql:'STORED - The value of the stored associations are persisted in the database.\nDERIVED - A derived association is a kind of association that provides a flexible mechanism to read its value. The value of the derived associations are not allowed to set. Derived associations can be used as if they are ordinary associations, but they have a special expressions called getter expression to return their value.'" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().memberType" candidatesExpression="aql:Sequence{structure::MemberType::STORED, structure::MemberType::DERIVED}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()" numberOfColumns="0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="memberType" valueExpression="aql:newValue"/>
@@ -4142,7 +4142,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::BasicGroup::Composition" labelExpression="Composition:" isEnabledExpression="aql:self.isEnabled() and self.getMember().memberType = structure::MemberType::STORED" valueExpression="aql:self.getMember().isComposition()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::BasicGroup::Composition" labelExpression="Composition:" helpExpression="Composition is an association representing a whole/part relationship, where a containment (part) may be included in at most one container (whole) at a time. A containment is not allowed to be removed from its container. Deletion of the container is considered to cascade to its containments. With other words, the deletion of the container is always resulted in deletion of all its containments." isEnabledExpression="aql:self.isEnabled() and self.getMember().memberType = structure::MemberType::STORED" valueExpression="aql:self.getMember().isComposition()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue">
@@ -4161,7 +4161,7 @@
         </controls>
       </groups>
       <groups name="OneWayRelation::StoredGroup" labelExpression="Stored properties" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().memberType = structure::MemberType::STORED">
-        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::StoredGroup::ReverseCascadeDelete" labelExpression="Cascade delete:" isEnabledExpression="aql:self.isEnabled() and not self.getMember().isComposition() and self.getMember().upper = 1" valueExpression="aql:self.getMember().reverseCascadeDelete" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::StoredGroup::ReverseCascadeDelete" labelExpression="Cascade delete:" helpExpression="Cascade delete means that if the target end of an association is deleted, the referring end will be deleted. Cascade delete behavior are only allowed from endpoints having &quot;1&quot; in their upper bound." isEnabledExpression="aql:self.isEnabled() and not self.getMember().isComposition() and self.getMember().upper = 1" valueExpression="aql:self.getMember().reverseCascadeDelete" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember().oclAsType(structure::RelationFeature)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="reverseCascadeDelete" valueExpression="var:newValue"/>
@@ -4171,7 +4171,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:CustomDescription" name="OneWayRelation::StoredGroup::DefaultExpression" labelExpression="Default expression:" isEnabledExpression="aql:self.isEnabled()">
+        <controls xsi:type="properties:CustomDescription" name="OneWayRelation::StoredGroup::DefaultExpression" labelExpression="Default expression:" helpExpression="The default expression is used to specify the initial value of the association." isEnabledExpression="aql:self.isEnabled()">
           <customExpressions name="value" customExpression="aql:self.getMember().defaultExpression"/>
           <customOperations name="setValue">
             <initialOperation>
@@ -4181,7 +4181,7 @@
             </initialOperation>
           </customOperations>
         </controls>
-        <controls xsi:type="properties:CustomDescription" name="OneWayRelation::StoredGroup::RangeExpression" labelExpression="Range expression:" isEnabledExpression="aql:self.isEnabled()">
+        <controls xsi:type="properties:CustomDescription" name="OneWayRelation::StoredGroup::RangeExpression" labelExpression="Range expression:" helpExpression="The range expression is used to specify the possible values of the association." isEnabledExpression="aql:self.isEnabled()">
           <customExpressions name="value" customExpression="aql:self.getMember().rangeExpression"/>
           <customOperations name="setValue">
             <initialOperation>
@@ -4193,7 +4193,7 @@
         </controls>
       </groups>
       <groups name="OneWayRelation::DerivedGroup" labelExpression="Derived properties" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().memberType = structure::MemberType::DERIVED">
-        <controls xsi:type="properties:CustomDescription" name="OneWayRelation::DerivedGroup::GetterExpression" labelExpression="Getter expression:" isEnabledExpression="aql:self.isEnabled()">
+        <controls xsi:type="properties:CustomDescription" name="OneWayRelation::DerivedGroup::GetterExpression" labelExpression="Getter expression:" helpExpression="The getter expression is used to return the value of the derived association." isEnabledExpression="aql:self.isEnabled()">
           <customExpressions name="value" customExpression="aql:self.getMember().oclAsType(structure::OneWayRelationMember).getterExpression"/>
           <customOperations name="setValue">
             <initialOperation>
@@ -4208,7 +4208,7 @@
         </controls>
       </groups>
       <groups name="OneWayRelation::CRUDGroup" labelExpression="aql:'CRUD of ' + self.getMember().getFQName() + ' ' + self.getMember().getCRUDLabel()" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::CRUDGroup::Createable" labelExpression="Create is allowed:" isEnabledExpression="aql:self.isEnabled() and not self.getMember().target.isAbstract()" valueExpression="aql:self.getMember().createable" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::CRUDGroup::Createable" labelExpression="Create is allowed:" helpExpression="If create is allowed external clients are allowed to create instances in the association." isEnabledExpression="aql:self.isEnabled() and not self.getMember().target.isAbstract()" valueExpression="aql:self.getMember().createable" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="createable" valueExpression="var:newValue"/>
@@ -4218,7 +4218,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::CRUDGroup::Updateable" labelExpression="Update is allowed:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().isUpdateAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::CRUDGroup::Updateable" labelExpression="Update is allowed:" helpExpression="If update is allowed external clients are allowed to modify the attributes and associations of instances in the association." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().isUpdateAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="updateable" valueExpression="var:newValue"/>
@@ -4228,7 +4228,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::CRUDGroup::Deleteable" labelExpression="Delete is allowed:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().isDeleteAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::CRUDGroup::Deleteable" labelExpression="Delete is allowed:" helpExpression="If delete is allowed external clients are allowed to delete an instances from the association." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().isDeleteAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="deleteable" valueExpression="var:newValue"/>
@@ -4328,7 +4328,7 @@
       <pages name="TransferObjectType::Main" labelExpression="TransferObject" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.0/@groups.0 //@extensions.5/@categories.0/@groups.1 //@extensions.5/@categories.0/@groups.2"/>
       <pages name="TransferObjectType::Mixins" labelExpression="Mixins" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.0/@groups.3"/>
       <groups name="TransferObjectType::PropertiesGroup" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.1">
-        <controls xsi:type="properties:RadioDescription" name="TransferObjectType::PropertiesGroup::AccessPoint" labelExpression="Accesspoint:" isEnabledExpression="aql:not self.isDemoAccesspoint()" valueExpression="aql:self.isAccesspoint()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectType::PropertiesGroup::AccessPoint" labelExpression="Accesspoint:" helpExpression="Accesspoints are the gates for the external clients to access the services provided by your application. That is, an accesspoint exposes services to the outside world. We can consider the accesspoints as the embodiments of external clients within the application." isEnabledExpression="aql:not self.isDemoAccesspoint()" valueExpression="aql:self.isAccesspoint()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::TransferObjectType)">
               <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue">
@@ -4345,14 +4345,14 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:HyperlinkDescription" name="TransferObjectType::PropertiesGroup::EntityType" labelExpression="Mapped EntityType:" valueExpression="aql:self.mapping" displayExpression="aql:if (self.isMapped()) then self.mapping.target.getFQName() else '&lt;no value>' endif ">
+        <controls xsi:type="properties:HyperlinkDescription" name="TransferObjectType::PropertiesGroup::EntityType" labelExpression="Mapped EntityType:" helpExpression="The qualified name of the entity to which the transfer object is mapped." valueExpression="aql:self.mapping" displayExpression="aql:if (self.isMapped()) then self.mapping.target.getFQName() else '&lt;no value>' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
           </initialOperation>
         </controls>
       </groups>
       <groups name="TransferObjectType::FilterGroup" labelExpression="Filter expression" domainClass="structure::TransferObjectType" semanticCandidateExpression="aql:self" preconditionExpression="aql:self.isMapped()">
-        <controls xsi:type="properties:CustomDescription" name="filterExpression" labelExpression="Filter expression:">
+        <controls xsi:type="properties:CustomDescription" name="filterExpression" labelExpression="Filter expression:" helpExpression="A filter expression defines a logical expression to be used for filtering the returning entities.">
           <customExpressions name="value" customExpression="aql:self.mapping.filter"/>
           <customOperations name="setValue">
             <initialOperation>
@@ -4386,7 +4386,7 @@
         </controls>
       </groups>
       <groups name="TransferObjectType::MixinsGroup" labelExpression="aql:'Mixins of ' + self.getFQName()" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:ListDescription" name="TransferObjectType::MixinsGroup::Mixins" labelExpression="Mixins:" valueExpression="aql:self.getSuperClasses()" displayExpression="aql:value.getFQName()"/>
+        <controls xsi:type="properties:ListDescription" name="TransferObjectType::MixinsGroup::Mixins" labelExpression="Mixins:" helpExpression="The list of parent transfer objects from which the transfer object receives attributes and relations." valueExpression="aql:self.getSuperClasses()" displayExpression="aql:value.getFQName()"/>
       </groups>
     </categories>
     <categories name="TransferObjectAttribute">
@@ -4403,7 +4403,7 @@
         </actions>
       </pages>
       <groups name="TransferObjectAttribute::BasicGroup" labelExpression="aql:'Properties of ' + self.getMember().getFQName()" domainClass="structure::DataFeatureReference" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:TextDescription" name="TransferObjectAttribute::BasicGroup::Name" extends="//@extensions.4/@categories.1/@groups.0/@controls.0">
+        <controls xsi:type="properties:TextDescription" name="TransferObjectAttribute::BasicGroup::Name" helpExpression="The name is used for identification of the attribute within the transfer object." extends="//@extensions.4/@categories.1/@groups.0/@controls.0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:newValue"/>
@@ -4419,14 +4419,14 @@
             </firstModelOperations>
           </initialOperation>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="TransferObjectAttribute::BasicGroup::MemberType" candidatesExpression="aql:if self.getMember().eContainer().isMapped() then Sequence{structure::MemberType::TRANSIENT, structure::MemberType::DERIVED, structure::MemberType::MAPPED} else Sequence{structure::MemberType::TRANSIENT, structure::MemberType::DERIVED} endif" numberOfColumns="0" extends="//@extensions.4/@categories.1/@groups.0/@controls.2">
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectAttribute::BasicGroup::MemberType" helpExpression="aql:'TRANSIENT - The value of the transient attributes are not persisted in the database. \nDERIVED - A derived attribute is a kind of attribute that provides a flexible mechanism to read its value. The value of the derived attributes are not allowed to set. Derived attributes can be used as if they are ordinary attributes, but they have a special expressions called getter expression to return their value.\nMAPPED - A mapped attribute has a direct binding to one of the attributes of the mapped entity. Binding means that the value of the transfer attribute and the value of the entity’s attribute are always the same at run-time. Once the transfer attribute set, the attribute of the entity will also change to which it is bound.'" candidatesExpression="aql:if self.getMember().eContainer().isMapped() then Sequence{structure::MemberType::TRANSIENT, structure::MemberType::DERIVED, structure::MemberType::MAPPED} else Sequence{structure::MemberType::TRANSIENT, structure::MemberType::DERIVED} endif" numberOfColumns="0" extends="//@extensions.4/@categories.1/@groups.0/@controls.2">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="memberType" valueExpression="aql:newValue"/>
             </firstModelOperations>
           </initialOperation>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="TransferObjectAttribute::BasicGroup::Required" extends="//@extensions.4/@categories.1/@groups.0/@controls.3">
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectAttribute::BasicGroup::Required" helpExpression="If an attribute is required its value is not allowed to be UNDEFINED. A newly created transfer object instance must have this attribute set." extends="//@extensions.4/@categories.1/@groups.0/@controls.3">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="required" valueExpression="var:newValue"/>
@@ -4440,7 +4440,7 @@
         <style expandedByDefault="true"/>
       </groups>
       <groups name="TransferObjectAttribute::MappedGroup" labelExpression="Mapped properties" domainClass="structure::DataFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().memberType = structure::MemberType::MAPPED and self.getMember().isReadOnly()">
-        <controls xsi:type="properties:SelectDescription" name="TransferObjectAttribute::MappedGroup::Binding" labelExpression="Mapped to member:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().binding" candidatesExpression="aql:self.getMember().eContainer().oclAsType(structure::TransferObjectType).mapping.target.getAllAttributes()->select(e | e.oclAsType(structure::DataMember).dataType = self.getMember().dataType)->sortedBy(e | e.name)->excluding(self.getMember().binding)->prepend(self.getMember().binding)" candidateDisplayExpression="aql:if candidate.oclIsKindOf(structure::DataMember) then candidate.getDisplayLabel() else '' endif">
+        <controls xsi:type="properties:SelectDescription" name="TransferObjectAttribute::MappedGroup::Binding" labelExpression="Mapped to member:" helpExpression="The name of the attribute within the mapped entity to which the transfer attribute is mapped." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().binding" candidatesExpression="aql:self.getMember().eContainer().oclAsType(structure::TransferObjectType).mapping.target.getAllAttributes()->select(e | e.oclAsType(structure::DataMember).dataType = self.getMember().dataType)->sortedBy(e | e.name)->excluding(self.getMember().binding)->prepend(self.getMember().binding)" candidateDisplayExpression="aql:if candidate.oclIsKindOf(structure::DataMember) then candidate.getDisplayLabel() else '' endif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="var:newValue"/>
@@ -4483,14 +4483,14 @@
         </actions>
       </pages>
       <groups name="TransferObjectRelation::BasicGroup" labelExpression="aql:'Properties of ' + self.getMember().getFQName() + ' ' + self.getMember().getCRUDLabel()" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:TextDescription" name="TransferObjectRelation::BasicGroup::Name" extends="//@extensions.4/@categories.2/@groups.0/@controls.0">
+        <controls xsi:type="properties:TextDescription" name="TransferObjectRelation::BasicGroup::Name" helpExpression="The name is used for identification of the association within the transfer object. The name of the association is commonly referred to as role name." extends="//@extensions.4/@categories.2/@groups.0/@controls.0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
         </controls>
-        <controls xsi:type="properties:LabelDescription" name="TransferObjectRelation::BasicGroup::Target" extends="//@extensions.4/@categories.2/@groups.0/@controls.1"/>
+        <controls xsi:type="properties:LabelDescription" name="TransferObjectRelation::BasicGroup::Target" helpExpression="The qualified name of the target entity or the target transfer object." extends="//@extensions.4/@categories.2/@groups.0/@controls.1"/>
         <controls xsi:type="properties:SelectDescription" name="TransferObjectRelation::BasicGroup::Cardinality" extends="//@extensions.4/@categories.2/@groups.0/@controls.2">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
@@ -4509,7 +4509,7 @@
             </firstModelOperations>
           </initialOperation>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="TransferObjectRelation::BasicGroup::MemberType" isEnabledExpression="aql:self.isEnabled()" candidatesExpression="aql:if not self.getMember().target.isMapped() then Sequence{structure::MemberType::TRANSIENT} else if not self.getMember().eContainer().isMapped() then Sequence{structure::MemberType::TRANSIENT, structure::MemberType::DERIVED} else Sequence{structure::MemberType::TRANSIENT, structure::MemberType::DERIVED, structure::MemberType::MAPPED} endif endif" numberOfColumns="0" extends="//@extensions.4/@categories.2/@groups.0/@controls.3">
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectRelation::BasicGroup::MemberType" helpExpression="aql:'TRANSIENT - The value of the transient associations are not persisted in the database.\nDERIVED - A derived association is a kind of association that provides a flexible mechanism to read its value. The value of the derived associations are not allowed to set. Derived associations can be used as if they are ordinary associations, but they have a special expressions called getter expression to return their value.\nMAPPED - A mapped association has a direct binding to one of the associations of the mapped entity. Binding means that the instances in the transfer associations and the instances in the entity’s association are always the same at run-time. Once a new instance is added to the transfer association, the same instance is added to the association of the entity to which the transfer association is mapped.'" isEnabledExpression="aql:self.isEnabled()" candidatesExpression="aql:if not self.getMember().target.isMapped() then Sequence{structure::MemberType::TRANSIENT} else if not self.getMember().eContainer().isMapped() then Sequence{structure::MemberType::TRANSIENT, structure::MemberType::DERIVED} else Sequence{structure::MemberType::TRANSIENT, structure::MemberType::DERIVED, structure::MemberType::MAPPED} endif endif" numberOfColumns="0" extends="//@extensions.4/@categories.2/@groups.0/@controls.3">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="memberType" valueExpression="aql:newValue"/>
@@ -4519,7 +4519,7 @@
             </firstModelOperations>
           </initialOperation>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="TransferObjectRelation::BasicGroup::Aggregation" labelExpression="Aggregation:" isEnabledExpression="aql:self.isEnabled() and self.getMember().memberType &lt;> structure::MemberType::TRANSIENT" valueExpression="aql:self.getMember().isAggregation()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectRelation::BasicGroup::Aggregation" labelExpression="Aggregation:" helpExpression="Aggregation is very similar to simple association. The only difference is that when an external client requests a transfer object, it also receives all associated transfer objects that are linked via aggregate transfer associations. If the association starting end is a filled diamond, the association behaves as composition." isEnabledExpression="aql:self.isEnabled() and self.getMember().memberType &lt;> structure::MemberType::TRANSIENT" valueExpression="aql:self.getMember().isAggregation()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue">
@@ -4541,7 +4541,7 @@
       </groups>
       <groups name="TransferObjectRelation::DerivedGroup" extends="//@extensions.4/@categories.2/@groups.2"/>
       <groups name="TransferObjectRelation::MappedGroup" labelExpression="Mapped properties" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().memberType = structure::MemberType::MAPPED">
-        <controls xsi:type="properties:SelectDescription" name="TransferObjectRelation::MappedGroup::Binding" labelExpression="Mapped to member:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().getBinding()" candidatesExpression="aql:self.getMember().eContainer().oclAsType(structure::TransferObjectType).mapping.target.getAllRelations()->select(e | e.oclAsType(structure::RelationFeature).lower = self.getMember().lower and e.oclAsType(structure::RelationFeature).upper = self.getMember().upper and e.oclAsType(structure::RelationFeature).target = self.getMember().target.oclAsType(structure::TransferObjectType).mapping.target)->sortedBy(e | e.name)->excluding(self.getMember().getBinding())->prepend(self.getMember().getBinding())" candidateDisplayExpression="aql:if candidate.oclIsKindOf(structure::RelationFeature) then candidate.oclAsType(structure::RelationFeature).getSimpleDisplayLabel() else '' endif">
+        <controls xsi:type="properties:SelectDescription" name="TransferObjectRelation::MappedGroup::Binding" labelExpression="Mapped to member:" helpExpression="The name of the association within the mapped entity to which the transfer association is mapped." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().getBinding()" candidatesExpression="aql:self.getMember().eContainer().oclAsType(structure::TransferObjectType).mapping.target.getAllRelations()->select(e | e.oclAsType(structure::RelationFeature).lower = self.getMember().lower and e.oclAsType(structure::RelationFeature).upper = self.getMember().upper and e.oclAsType(structure::RelationFeature).target = self.getMember().target.oclAsType(structure::TransferObjectType).mapping.target)->sortedBy(e | e.name)->excluding(self.getMember().getBinding())->prepend(self.getMember().getBinding())" candidateDisplayExpression="aql:if candidate.oclIsKindOf(structure::RelationFeature) then candidate.oclAsType(structure::RelationFeature).getSimpleDisplayLabel() else '' endif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember().oclAsType(structure::OneWayRelationMember)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="var:newValue"/>
