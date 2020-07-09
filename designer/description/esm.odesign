@@ -1864,7 +1864,7 @@
           </style>
         </containerMappings>
         <toolSections name="Measure">
-          <ownedTools xsi:type="tool:ContainerCreationDescription" name="createMeasure" label="Measure" containerMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='Measure%20Diagram']/@defaultLayer/@containerMappings[name='Measure']">
+          <ownedTools xsi:type="tool:ContainerCreationDescription" documentation="A measure is a property of a material or system that can be quantified by measurement. A measure can be expressed as the combination of a numerical value and a unit." name="createMeasure" label="Measure" containerMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='Measure%20Diagram']/@defaultLayer/@containerMappings[name='Measure']">
             <variable name="containerNamespace"/>
             <viewVariable name="containerView"/>
             <initialOperation>
@@ -4575,7 +4575,7 @@
     </categories>
     <categories name="VisualElement">
       <groups name="VisualElement::PropertiesGroup" labelExpression="aql:'Properties of ' + self.getFQName()" domainClass="ui::VisualElement" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:TextDescription" name="name" labelExpression="Name:" isEnabledExpression="aql:not self.oclIsTypeOf(ui::DataField) and not self.oclIsKindOf(ui::ReferenceField) and not self.oclIsKindOf(ui::Column)" valueExpression="aql:self.name">
+        <controls xsi:type="properties:TextDescription" name="name" labelExpression="Name:" helpExpression="The name is used for identification of the element within its container." isEnabledExpression="aql:not self.oclIsTypeOf(ui::DataField) and not self.oclIsKindOf(ui::ReferenceField) and not self.oclIsKindOf(ui::Column)" valueExpression="aql:self.name">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:newValue"/>
           </initialOperation>
@@ -4583,7 +4583,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="label" labelExpression="Label:" valueExpression="aql:self.label">
+        <controls xsi:type="properties:TextDescription" name="label" labelExpression="Label:" helpExpression="A label is text that is used to indicate the purpose of a form element." valueExpression="aql:self.label">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="var:newValue"/>
           </initialOperation>
@@ -4610,7 +4610,7 @@
         </actions>
       </pages>
       <groups name="VisualElement::Enum" labelExpression="aql:'Enumeration widget properties'" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::EnumerationType)">
-        <controls xsi:type="properties:RadioDescription" name="enumWidget" labelExpression="Widget type:" valueExpression="aql:self.enumWidget" candidatesExpression="aql:Sequence{ui::EnumWidget::RADIO, ui::EnumWidget::COMBO}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
+        <controls xsi:type="properties:RadioDescription" name="enumWidget" labelExpression="Widget type:" helpExpression="Sets whether radio buttons or combo box is used to list literals." valueExpression="aql:self.enumWidget" candidatesExpression="aql:Sequence{ui::EnumWidget::RADIO, ui::EnumWidget::COMBO}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="enumWidget" valueExpression="aql:newValue"/>
           </initialOperation>
@@ -4620,7 +4620,7 @@
         </controls>
       </groups>
       <groups name="VisualElement::String" labelExpression="aql:'String widget properties'" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::StringType)">
-        <controls xsi:type="properties:RadioDescription" name="multiLine" labelExpression="Multi-line:" valueExpression="aql:self.textMultiLine" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="multiLine" labelExpression="Multi-line:" helpExpression="You can use multi-line input fields if you want users to be able to write longer messages or comments." valueExpression="aql:self.textMultiLine" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="textMultiLine" valueExpression="var:newValue"/>
           </initialOperation>
@@ -4628,7 +4628,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="mask" labelExpression="Mask:" isEnabledExpression="aql:not self.textMultiLine" valueExpression="aql:if not self.textMultiLine then self.textMask else '' endif">
+        <controls xsi:type="properties:TextDescription" name="mask" labelExpression="Mask:" helpExpression="An input mask is a string of characters that indicates the format of valid input values." isEnabledExpression="aql:not self.textMultiLine" valueExpression="aql:if not self.textMultiLine then self.textMask else '' endif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="textMask" valueExpression="var:newValue"/>
           </initialOperation>
@@ -4653,14 +4653,14 @@
         </controls>
       </groups>
       <groups name="VisualElement::Text" labelExpression="aql:'Text widget properties'" domainClass="ui::TextField" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:TextDescription" name="text" labelExpression="Text:" valueExpression="aql:self.text">
+        <controls xsi:type="properties:TextDescription" name="text" labelExpression="Text:" helpExpression="The text that is displayed on the form." valueExpression="aql:self.text">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="text" valueExpression="var:newValue"/>
           </initialOperation>
         </controls>
       </groups>
       <groups name="VisualElement::ActionButton" labelExpression="aql:'Action button properties'" domainClass="ui::ActionButton" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:RadioDescription" name="action" labelExpression="Action:" valueExpression="aql:self.action" candidatesExpression="aql:Sequence{ui::Action::SUBMIT, ui::Action::CANCEL}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
+        <controls xsi:type="properties:RadioDescription" name="action" labelExpression="Action:" helpExpression="aql:'SUBMIT - Invokes the operation with the parameters specified on the form.\nCANCEL - Exits the form without invoking any action.'" valueExpression="aql:self.action" candidatesExpression="aql:Sequence{ui::Action::SUBMIT, ui::Action::CANCEL}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="action" valueExpression="aql:newValue"/>
           </initialOperation>
@@ -4707,7 +4707,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="Group::ContainedVisualGroup::Frame" labelExpression="Frame:" valueExpression="aql:self.frame" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="Group::ContainedVisualGroup::Frame" labelExpression="Frame:" helpExpression="Sets if frame is visible." valueExpression="aql:self.frame" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="frame" valueExpression="var:newValue"/>
           </initialOperation>
