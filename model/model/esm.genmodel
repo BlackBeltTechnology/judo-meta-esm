@@ -425,16 +425,13 @@
             body="return this;"/>
         <genOperations ecoreOperation="esm.ecore#//operation/Operation/isValidMapping"
             body="hu.blackbelt.judo.meta.esm.structure.TransferObjectType owner = (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.eContainer();&#xA;if (!owner.isMapped()) return false;&#xA;&#xA;OperationReference targetOperationRef = ((hu.blackbelt.judo.meta.esm.structure.TransferObjectType)owner.getMapping().getTarget()).getOperationReferenceByName(this.getBinding());&#xA;if (targetOperationRef == null) return false;&#xA;if (targetOperationRef.getMember().getOperationType() == OperationType.STATIC) return false;&#xA;&#xA;return  this.isOperationCompatible(targetOperationRef.getMember());&#xA;"/>
-        <genOperations ecoreOperation="esm.ecore#//operation/Operation/areParametersIdentical"
-            body="if (this.getInput() != null ^ operation.getInput() != null) return false;&#xA;if (this.getInput() != null &amp;&amp; operation.getInput() != null) {&#xA;&#x9;if (this.getInput().getLower() != operation.getInput().getLower()) return false;&#xA;&#x9;if (this.getInput().getUpper() != operation.getInput().getUpper()) return false;&#xA;&#x9;if (!this.getInput().getTarget().equals(operation.getInput().getTarget())) return false;&#xA;}&#xA;    &#x9;&#xA;if (this.getOutput() != null ^ operation.getOutput() != null) return false;&#xA;if (this.getOutput() != null &amp;&amp; operation.getOutput() != null) {&#xA;&#x9;if (this.getOutput().getLower() != operation.getOutput().getLower()) return false;&#xA;&#x9;if (this.getOutput().getUpper() != operation.getOutput().getUpper()) return false;&#xA;&#x9;if (!this.getOutput().getTarget().equals(operation.getOutput().getTarget())) return false;&#xA;}&#xA;&#xA;return true;">
+        <genOperations ecoreOperation="esm.ecore#//operation/Operation/areParametersIdentical">
           <genParameters ecoreParameter="esm.ecore#//operation/Operation/areParametersIdentical/operation"/>
         </genOperations>
-        <genOperations ecoreOperation="esm.ecore#//operation/Operation/isOperationCompatible"
-            body="if (this.getOperationType() == OperationType.STATIC ^ operation.getOperationType() == OperationType.STATIC) return false;&#xA;if (!this.areParametersIdentical(operation)) return false;&#xA;&#xA;return true;">
+        <genOperations ecoreOperation="esm.ecore#//operation/Operation/isOperationCompatible">
           <genParameters ecoreParameter="esm.ecore#//operation/Operation/isOperationCompatible/operation"/>
         </genOperations>
-        <genOperations ecoreOperation="esm.ecore#//operation/Operation/isOperationIdentical"
-            body="if (!this.isOperationCompatible(operation)) return false;&#xA;return this.getName().equalsIgnoreCase(operation.getName());&#xA;">
+        <genOperations ecoreOperation="esm.ecore#//operation/Operation/isOperationIdentical">
           <genParameters ecoreParameter="esm.ecore#//operation/Operation/isOperationIdentical/operation"/>
         </genOperations>
       </genClasses>
@@ -451,9 +448,9 @@
             body="return (hu.blackbelt.judo.meta.esm.operation.Operation)this.eContainer();"/>
       </genClasses>
     </nestedGenPackages>
-    <nestedGenPackages prefix="Ui" resource="XMI" disposableProviderFactory="true"
-        dataTypeConverters="true" extensibleProviderFactory="true" childCreationExtenders="true"
-        fileExtensions="judo-meta-esm-ui" ecorePackage="esm.ecore#//ui">
+    <nestedGenPackages prefix="Ui" basePackage="hu.blackbelt.judo.meta.esm" resource="XMI"
+        disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
+        childCreationExtenders="true" fileExtensions="judo-meta-esm-ui" ecorePackage="esm.ecore#//ui">
       <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//ui/Layout">
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/Layout/HORIZONTAL"/>
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/Layout/VERTICAL"/>
