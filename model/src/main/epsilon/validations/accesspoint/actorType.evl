@@ -1,7 +1,2 @@
 context ESM!ActorType {
-	constraint CustomRealmIsValid {
-		guard: self.realm == ESM!Realm#CUSTOM
-		check: self.customRealm.isDefined() and self.customRealm.trim().length() > 0
-		message: "Realm name must be defined if realm is CUSTOM of Transfer Object Type: " + self.eContainer.name
-	}
 }
