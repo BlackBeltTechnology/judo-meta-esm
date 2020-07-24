@@ -394,7 +394,6 @@
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//operation/OperationType/STATIC"/>
       </genEnums>
       <genClasses ecoreClass="esm.ecore#//operation/Parameter">
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//operation/Parameter/immutable"/>
         <genOperations ecoreOperation="esm.ecore#//operation/Parameter/getDisplayLabel"
             body="return this.getName() + &quot; : &quot; + this.getTarget().getName()+ this.getCardinalityLabel();&#xA;"/>
       </genClasses>
