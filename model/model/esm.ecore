@@ -307,13 +307,22 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="demo" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="false"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="realm" lowerBound="1"
-          eType="#//accesspoint/Realm" defaultValueLiteral="PUBLIC"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="customRealm" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="realm" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
+          defaultValueLiteral=""/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="claims" upperBound="-1"
+          eType="#//accesspoint/Claim" containment="true"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EEnum" name="Realm">
-      <eLiterals name="PUBLIC"/>
-      <eLiterals name="CUSTOM" value="1"/>
+    <eClassifiers xsi:type="ecore:EClass" name="Claim" eSuperTypes="#//namespace/NamedElement">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="claimType" lowerBound="1"
+          eType="#//accesspoint/ClaimType" defaultValueLiteral="UNDEFINED"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="attribute" lowerBound="1"
+          eType="#//structure/DataMember"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="ClaimType">
+      <eLiterals name="UNDEFINED"/>
+      <eLiterals name="EMAIL" value="1"/>
+      <eLiterals name="NAME" value="2"/>
+      <eLiterals name="USERNAME" value="3"/>
     </eClassifiers>
   </eSubpackages>
   <eSubpackages name="measure" nsURI="http://blackbelt.hu/judo/meta/esm/measure" nsPrefix="measure">

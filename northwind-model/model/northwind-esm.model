@@ -704,23 +704,27 @@
     </elements>
   </elements>
   <elements xsi:type="structure:TransferObjectType" name="ExternalAP">
-    <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" memberType="TRANSIENT"/>
     <relations xsi:type="structure:OneWayRelationMember" name="allProducts" target="_s8D6-P8MEem4dONaAfrVDg" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Product">
       <inherited/>
     </relations>
     <relations xsi:type="structure:OneWayRelationMember" name="allCategories" target="_JYpGxeq1EemUZMITjXqp8w" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Category">
       <inherited/>
     </relations>
-    <actorType/>
+    <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" memberType="TRANSIENT"/>
+    <actorType realm="DEFAULT">
+      <claims name="claim" claimType="EMAIL" attribute="//@elements.4/@attributes.0"/>
+    </actorType>
   </elements>
   <elements xsi:type="structure:TransferObjectType" name="InternalAP">
-    <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" memberType="TRANSIENT"/>
     <relations xsi:type="structure:OneWayRelationMember" name="allInternationalOrders" target="_s8DTzP8MEem4dONaAfrVDg" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::InternationalOrder">
       <inherited/>
     </relations>
     <relations xsi:type="structure:OneWayRelationMember" name="allShippers" target="_s8EiBv8MEem4dONaAfrVDg" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Shipper">
       <inherited/>
     </relations>
-    <actorType realm="CUSTOM" customRealm="sandbox"/>
+    <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" memberType="TRANSIENT"/>
+    <actorType realm="DEFAULT">
+      <claims name="claim" claimType="EMAIL" attribute="//@elements.5/@attributes.0"/>
+    </actorType>
   </elements>
 </namespace:Model>

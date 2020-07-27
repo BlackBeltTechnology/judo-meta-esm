@@ -332,14 +332,21 @@
         resource="XMI" disposableProviderFactory="true" dataTypeConverters="true"
         extensibleProviderFactory="true" childCreationExtenders="true" fileExtensions="judo-meta-esm-accesspoint"
         ecorePackage="esm.ecore#//accesspoint">
-      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//accesspoint/Realm">
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//accesspoint/Realm/PUBLIC"/>
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//accesspoint/Realm/CUSTOM"/>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//accesspoint/ClaimType">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//accesspoint/ClaimType/UNDEFINED"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//accesspoint/ClaimType/EMAIL"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//accesspoint/ClaimType/NAME"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//accesspoint/ClaimType/USERNAME"/>
       </genEnums>
       <genClasses ecoreClass="esm.ecore#//accesspoint/ActorType">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/demo"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/realm"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/customRealm"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//accesspoint/ActorType/claims"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//accesspoint/Claim">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/Claim/claimType"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//accesspoint/Claim/attribute"/>
       </genClasses>
     </nestedGenPackages>
     <nestedGenPackages prefix="Measure" basePackage="hu.blackbelt.judo.meta.esm" resource="XMI"

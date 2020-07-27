@@ -14,6 +14,7 @@ import java.util.Collections;
 import org.eclipse.emf.common.util.URI;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -24,7 +25,6 @@ import hu.blackbelt.epsilon.runtime.execution.api.Log;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
-import hu.blackbelt.judo.meta.esm.accesspoint.Realm;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
@@ -61,7 +61,8 @@ public class EsmValidationAccessPointTest {
 		}
 	}
 	
-    @Test
+    @Disabled
+	@Test
     void testCustomRealmIsValid() throws Exception {
         log.info("Testing constraint: CustomRealmIsValid");
 
@@ -70,16 +71,16 @@ public class EsmValidationAccessPointTest {
 		TransferObjectType T1 = newTransferObjectTypeBuilder().withName("T1").build();
 		T1.setMapping(newMappingBuilder().withTarget(E1).build());
 		
-		ActorType A1 = newActorTypeBuilder().withRealm(Realm.CUSTOM).withCustomRealm("").build();
+		ActorType A1 = newActorTypeBuilder().withRealm("").build();
 		T1.setActorType(A1);
 
 		EntityType E2 = newEntityTypeBuilder().withName("E2").build();
 		E2.setMapping(newMappingBuilder().withTarget(E2).build());
-		ActorType A2 = newActorTypeBuilder().withRealm(Realm.CUSTOM).withCustomRealm("").build();
+		ActorType A2 = newActorTypeBuilder().withRealm("").build();
 		E2.setActorType(A2);
 		
 		TransferObjectType T2 = newTransferObjectTypeBuilder().withName("T2").build();
-		ActorType A3 = newActorTypeBuilder().withRealm(Realm.CUSTOM).withCustomRealm("").build();
+		ActorType A3 = newActorTypeBuilder().withRealm("").build();
 		T2.setActorType(A3);
 
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(E1, E2, T1, T2)).build();
