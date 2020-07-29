@@ -612,7 +612,7 @@
       </operations>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8D6-P8MEem4dONaAfrVDg" name="ProductInfo">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8D6-f8MEem4dONaAfrVDg" lower="1" upper="1" name="category" target="_JYpGxeq1EemUZMITjXqp8w" memberType="MAPPED" binding="_JYofpuq1EemUZMITjXqp8w" getterExpression="self.category">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8D6-f8MEem4dONaAfrVDg" lower="1" upper="1" name="category" target="_JYpGxeq1EemUZMITjXqp8w" createable="true" updateable="true" deleteable="true" memberType="MAPPED" binding="_JYofpuq1EemUZMITjXqp8w" getterExpression="self.category" rangeExpression="northwind::entities::Category">
         <inherited/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_s8Eh4_8MEem4dONaAfrVDg" name="unitPrice" dataType="_VDVVQIUcEeipmMyz9cMCRA" required="true" binding="_JYofr-q1EemUZMITjXqp8w" getterExpression="self.unitPrice" memberType="MAPPED">
@@ -644,10 +644,10 @@
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8FI9v8MEem4dONaAfrVDg" name="items" target="_s8FwAv8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="MAPPED" binding="_JYnRs-q1EemUZMITjXqp8w" getterExpression="self.orderDetails">
         <inherited/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8FI-_8MEem4dONaAfrVDg" upper="1" name="shipper" target="_s8EiBv8MEem4dONaAfrVDg" relationKind="AGGREGATION" memberType="MAPPED" binding="_JYnRr-q1EemUZMITjXqp8w" getterExpression="self.shipper">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8FI-_8MEem4dONaAfrVDg" upper="1" name="shipper" target="_s8EiBv8MEem4dONaAfrVDg" relationKind="AGGREGATION" memberType="MAPPED" binding="_JYnRr-q1EemUZMITjXqp8w" getterExpression="self.shipper" rangeExpression="northwind::entities::Shipper">
         <inherited/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8FJAP8MEem4dONaAfrVDg" name="categories" target="_JYpGxeq1EemUZMITjXqp8w" memberType="MAPPED" binding="_JYnRtuq1EemUZMITjXqp8w" getterExpression="self.categories">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8FJAP8MEem4dONaAfrVDg" name="categories" target="_JYpGxeq1EemUZMITjXqp8w" memberType="MAPPED" binding="_JYnRtuq1EemUZMITjXqp8w" getterExpression="self.categories" rangeExpression="northwind::entities::Category">
         <inherited/>
       </relations>
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8FJBf8MEem4dONaAfrVDg" name="comments" target="_s8CsxP8MEem4dONaAfrVDg" relationKind="AGGREGATION" memberType="TRANSIENT">
@@ -711,7 +711,7 @@
       <inherited/>
     </relations>
     <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" memberType="TRANSIENT"/>
-    <actorType realm="DEFAULT">
+    <actorType realm="sandbox">
       <claims name="claim" claimType="EMAIL" attribute="//@elements.4/@attributes.0"/>
     </actorType>
   </elements>
@@ -723,7 +723,7 @@
       <inherited/>
     </relations>
     <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" memberType="TRANSIENT"/>
-    <actorType realm="DEFAULT">
+    <actorType realm="sandbox">
       <claims name="claim" claimType="EMAIL" attribute="//@elements.5/@attributes.0"/>
     </actorType>
   </elements>
