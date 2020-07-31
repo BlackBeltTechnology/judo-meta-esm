@@ -1,5 +1,6 @@
 package hu.blackbelt.judo.meta.esm.runtime;
 
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
@@ -49,7 +50,7 @@ public class EsmUtils {
         // Dummy constructor for eclipse. It has to be defined in plugin.xml to be able to access the class itself,
         // but the working instance is created by the esm-plugin-validator.evl
     }
-
+    
     /**
      * Checks whether a given string is a regular expression
      *
@@ -568,6 +569,39 @@ public class EsmUtils {
     											f.getLower() == f1.getLower() &&
     											f.getUpper() == f1.getUpper())); 
     }
+    
+    public static Set<TransferObjectType> getAllExposedTransferObjectTypesFromAccessPoint(
+            final TransferObjectType accessPoint) {
+    	if (!accessPoint.isAccesspoint()) {
+    		return Collections.emptySet();
+    	} else {
+    		final Set<TransferObjectType> foundTransferObjectTypes = new HashSet<>();
+            addExposedTransferObjectTypes(accessPoint, foundTransferObjectTypes);
+            return foundTransferObjectTypes;
+    	}
+    }
+
+    private static void addExposedTransferObjectTypes(final TransferObjectType type,
+                                      final Set<TransferObjectType> foundTransferObjectTypes) {
+        final Set<TransferObjectType> newTransferObjectTypes =
+        		type.getAllRelations().stream()
+        		.map(r -> (TransferObjectType)r.getTarget()).filter(t -> !foundTransferObjectTypes.contains(t))
+        		.collect(Collectors.toSet());
+        foundTransferObjectTypes.addAll(newTransferObjectTypes);
+        newTransferObjectTypes.forEach(t -> addExposedTransferObjectTypes(t, foundTransferObjectTypes));
+    }
+    
+    public static Set<RelationFeature> getAllExposedRelationsFromAccessPoint(
+            final TransferObjectType accessPoint) {
+    	Set<TransferObjectType> types = getAllExposedTransferObjectTypesFromAccessPoint(accessPoint);
+    	Set<RelationFeature> relations = types.stream().flatMap(r -> r.getAllRelations().stream()).collect(Collectors.toSet());
+    	return relations;
+    }
+    
+    public static Set<TransferObjectType> getAllDescendantsOfTransferObjectType(final TransferObjectType transferObjectType) {
+    	return getAllContents(transferObjectType, TransferObjectType.class)
+    			.filter(t -> getAllSuperTypes(t).contains(transferObjectType)).collect(Collectors.toSet());
+    }
 
     /**
      * Get all term measures of a given measure.
@@ -630,7 +664,7 @@ public class EsmUtils {
         return StreamSupport.stream(esmContents.spliterator(), true).filter(e -> clazz.isAssignableFrom(e.getClass()))
                 .map(e -> (T) e);
     }
-
+    
     /**
      * Rate of two doubles. Used to check consistency of duration units.
      */
