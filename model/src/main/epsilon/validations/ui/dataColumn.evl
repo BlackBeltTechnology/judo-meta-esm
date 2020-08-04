@@ -1,7 +1,16 @@
 context ESM!DataColumn {
 	
-	constraint DataFeatureIsValid {
+	constraint DataFeatureInTableIsValid {
+	    guard: self.eContainer.isKindOf(ESM!TransferObjectTable)
 		check: esmUtils.getAllDataMembers(self.eContainer.eContainer).includes(self.dataFeature.getMember())
 		message: "Attribute: " + self.dataFeature.getMember().name  + " of data column " + self.getFQName() + " must belong to the root type: " + self.eContainer.eContainer.name
 	}
+
+	/*
+	constraint DataFeatureInTableReferenceIsValid {
+	    guard: self.eContainer.isKindOf(ESM!TabularReferenceField)
+		check: esmUtils.getAllDataMembers(self.getRoot().eContainer).includes(self.dataFeature.getMember())
+		message: "Attribute: " + self.dataFeature.getMember().name  + " of data column " + self.getFQName() + " must belong to the root type: " + self.getRoot().eContainer.name
+	} */
+
 }
