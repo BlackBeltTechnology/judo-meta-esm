@@ -6,11 +6,10 @@ context ESM!DataColumn {
 		message: "Attribute: " + self.dataFeature.getMember().name  + " of data column " + self.getFQName() + " must belong to the root type: " + self.eContainer.eContainer.name
 	}
 
-	/*
 	constraint DataFeatureInTableReferenceIsValid {
 	    guard: self.eContainer.isKindOf(ESM!TabularReferenceField)
-		check: esmUtils.getAllDataMembers(self.getRoot().eContainer).includes(self.dataFeature.getMember())
-		message: "Attribute: " + self.dataFeature.getMember().name  + " of data column " + self.getFQName() + " must belong to the root type: " + self.getRoot().eContainer.name
-	} */
-
+		check: esmUtils.getAllRelationFeatures(self.getRoot().eContainer)
+			.collect(r | esmUtils.getAllDataMembers(r.target)).flatten().includes(self.dataFeature.getMember())
+		message: "Attribute: " + self.dataFeature.getMember().name  + " of data column " + self.getFQName() + " must belong to a reference of the root type: " + self.getRoot().eContainer.name
+	}
 }

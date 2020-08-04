@@ -175,7 +175,7 @@ public class EsmValidationUITest {
 		runEpsilon(ImmutableList.of(
 				"OperationIsValid|Operation: operation3 of operation form M::entityType::form::operation3 must belong to the root type: entityType",
 				"DataFeatureInTableIsValid|Attribute: attribute3 of data column M::entityType::table::attribute3 must belong to the root type: entityType",
-				"DataFeatureInTableIsValid|Attribute: attribute3 of data field M::entityType::view::group1::attribute3 must belong to the root type: entityType",
+				"DataFeatureIsValid|Attribute: attribute3 of data field M::entityType::view::group1::attribute3 must belong to the root type: entityType",
 				"RelationFeatureIsValid|Reference: relation3 of reference field M::entityType::view::group1::group2::relation3 must belong to the root type: entityType"),
 				Collections.emptyList());
 	}
