@@ -295,6 +295,9 @@
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmqiOq1EemUZMITjXqp8w" lower="0" upper="-1" name="category" target="_JYmDcOq1EemUZMITjXqp8w" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="false" updateable="false" deleteable="false" relationKind="ASSOCIATION" memberType="STORED" partner="_JYmDcuq1EemUZMITjXqp8w" primary="false">
         <inherited/>
       </relations>
+      <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="//@elements.2/@elements.5/@attributes.0" getterExpression="" identifier="true" memberType="STORED">
+        <inherited/>
+      </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmqieq1EemUZMITjXqp8w" name="titleOfCourtesy" dataType="_Nppx8IUcEeipmMyz9cMCRA" identifier="false" memberType="STORED">
         <inherited/>
       </attributes>
@@ -1041,7 +1044,7 @@
     </relations>
     <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" identifier="false" memberType="TRANSIENT"/>
     <actorType demo="false" realm="sandbox">
-      <claims name="claim" claimType="EMAIL" attribute="//@elements.6/@attributes.0"/>
+      <claims name="email" claimType="EMAIL" attribute="//@elements.6/@attributes.0"/>
     </actorType>
   </elements>
   <elements xsi:type="structure:TransferObjectType" name="AuthInternalAP">
@@ -1053,7 +1056,7 @@
     </relations>
     <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" identifier="false" memberType="TRANSIENT"/>
     <actorType demo="false" realm="sandbox">
-      <claims name="claim" claimType="EMAIL" attribute="//@elements.7/@attributes.0"/>
+      <claims name="email" claimType="EMAIL" attribute="//@elements.7/@attributes.0"/>
     </actorType>
   </elements>
 </namespace:Model>
