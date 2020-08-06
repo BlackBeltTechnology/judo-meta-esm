@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="ASCII"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmi:id="_JYjAEOq1EemUZMITjXqp8w" demoAccessPoint="false" name="northwind" metaVersion="1.1.0.20200730_095346_44e0e04_develop">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xmi:id="_JYjAEOq1EemUZMITjXqp8w" demoAccessPoint="false" name="northwind" metaVersion="1.1.0.20200730_095346_44e0e04_develop">
   <elements xsi:type="namespace:Package" xmi:id="_g0GS4B1REemwg4NgOjaKeA" demoAccessPoint="false" name="measures">
     <elements xsi:type="measure:Measure" xmi:id="_oNT8IB1REemwg4NgOjaKeA" name="Mass">
       <units xmi:id="_2IFN4B1REemwg4NgOjaKeA" name="milligram" rateDividend="1.0E-6" rateDivisor="1.0" symbol="mg"/>
@@ -295,6 +295,9 @@
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmqiOq1EemUZMITjXqp8w" lower="0" upper="-1" name="category" target="_JYmDcOq1EemUZMITjXqp8w" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="false" updateable="false" deleteable="false" relationKind="ASSOCIATION" memberType="STORED" partner="_JYmDcuq1EemUZMITjXqp8w" primary="false">
         <inherited/>
       </relations>
+      <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="//@elements.2/@elements.5/@attributes.0" getterExpression="" identifier="true" memberType="STORED">
+        <inherited/>
+      </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmqieq1EemUZMITjXqp8w" name="titleOfCourtesy" dataType="_Nppx8IUcEeipmMyz9cMCRA" identifier="false" memberType="STORED">
         <inherited/>
       </attributes>
@@ -583,6 +586,31 @@
         <inherited/>
       </attributes>
       <mapping xmi:id="_s8Cswv8MEem4dONaAfrVDg" target="_JYmDcOq1EemUZMITjXqp8w" filter=""/>
+      <form name="CategoryInfoForm" label="CategoryInfoForm" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true">
+        <components xsi:type="ui:Group" name="Content" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true" basis="15" stretch="BOTH">
+          <components xsi:type="ui:DataField" name="categoryName" label="categoryName" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="_s8Csvv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+          <components xsi:type="ui:TabularReferenceField" name="products" label="products" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="//@elements.3/@elements.0/@relations.0">
+            <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" visible="true" dataFeature="//@elements.3/@elements.3/@attributes.0/@inherited"/>
+            <columns xsi:type="ui:DataColumn" name="productName" label="productName" visible="true" dataFeature="//@elements.3/@elements.3/@attributes.1/@inherited"/>
+            <columns xsi:type="ui:DataColumn" name="weight" label="weight" visible="true" dataFeature="//@elements.3/@elements.3/@attributes.2/@inherited"/>
+          </components>
+        </components>
+        <components xsi:type="ui:Group" name="Buttons" layout="HORIZONTAL" wrap="true" horizontal="SPACE_AROUND" vertical="TOP" frame="true" basis="15" stretch="HORIZONTAL">
+          <components xsi:type="ui:ActionButton" name="cancelButton" label="Cancel" iconName="clear" basis="15" stretch="BOTH" action="CANCEL"/>
+          <components xsi:type="ui:ActionButton" name="submitButton" label="Submit" iconName="done" basis="15" stretch="BOTH" action="SUBMIT"/>
+        </components>
+      </form>
+      <table name="CategoryInfoTable" label="CategoryInfoTable" maxVisibleElements="5">
+        <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" visible="true" dataFeature="_s8Csvv8MEem4dONaAfrVDg"/>
+      </table>
+      <view name="cView" label="cView" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true">
+        <components xsi:type="ui:DataField" name="categoryName" label="categoryName" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="_s8Csvv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+        <components xsi:type="ui:TabularReferenceField" name="products" label="products" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="//@elements.3/@elements.0/@relations.0">
+          <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" visible="true" dataFeature="//@elements.3/@elements.3/@attributes.0/@inherited"/>
+          <columns xsi:type="ui:DataColumn" name="productName" label="productName" visible="true" dataFeature="//@elements.3/@elements.3/@attributes.1/@inherited"/>
+          <columns xsi:type="ui:DataColumn" name="weight" label="weight" visible="true" dataFeature="//@elements.3/@elements.3/@attributes.2/@inherited"/>
+        </components>
+      </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8CsxP8MEem4dONaAfrVDg" name="Comment">
       <attributes xsi:type="structure:DataMember" xmi:id="_s8DTwP8MEem4dONaAfrVDg" name="note" dataType="_tXQUoIOGEeiLE-B2bbL0fg" required="true" identifier="false" memberType="TRANSIENT">
@@ -594,6 +622,27 @@
       <attributes xsi:type="structure:DataMember" xmi:id="_s8DTyP8MEem4dONaAfrVDg" name="timestamp" dataType="_Z9J8IIN1EeiLE-B2bbL0fg" identifier="false" memberType="TRANSIENT">
         <inherited/>
       </attributes>
+      <form name="CommentForm" label="CommentForm" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true">
+        <components xsi:type="ui:Group" name="Content" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true" basis="15" stretch="BOTH">
+          <components xsi:type="ui:DataField" name="note" label="note" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="_s8DTwP8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+          <components xsi:type="ui:DataField" name="author" label="author" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="_s8DTxP8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+          <components xsi:type="ui:DataField" name="timestamp" label="timestamp" iconName="schedule" basis="15" stretch="BOTH" dataFeature="_s8DTyP8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+        </components>
+        <components xsi:type="ui:Group" name="Buttons" layout="HORIZONTAL" wrap="true" horizontal="SPACE_AROUND" vertical="TOP" frame="true" basis="15" stretch="HORIZONTAL">
+          <components xsi:type="ui:ActionButton" name="cancelButton" label="Cancel" iconName="clear" basis="15" stretch="BOTH" action="CANCEL"/>
+          <components xsi:type="ui:ActionButton" name="submitButton" label="Submit" iconName="done" basis="15" stretch="BOTH" action="SUBMIT"/>
+        </components>
+      </form>
+      <table name="CommentTable" label="CommentTable" maxVisibleElements="5">
+        <columns xsi:type="ui:DataColumn" name="note" label="note" visible="true" dataFeature="_s8DTwP8MEem4dONaAfrVDg"/>
+        <columns xsi:type="ui:DataColumn" name="author" label="author" visible="true" dataFeature="_s8DTxP8MEem4dONaAfrVDg"/>
+        <columns xsi:type="ui:DataColumn" name="timestamp" label="timestamp" visible="true" dataFeature="_s8DTyP8MEem4dONaAfrVDg"/>
+      </table>
+      <view name="CommentView" label="CommentView" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true">
+        <components xsi:type="ui:DataField" name="note" label="note" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="_s8DTwP8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+        <components xsi:type="ui:DataField" name="author" label="author" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="_s8DTxP8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+        <components xsi:type="ui:DataField" name="timestamp" label="timestamp" iconName="schedule" basis="15" stretch="BOTH" dataFeature="_s8DTyP8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+      </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8DTzP8MEem4dONaAfrVDg" name="InternationalOrderInfo">
       <attributes xsi:type="structure:DataMember" xmi:id="_s8DT3_8MEem4dONaAfrVDg" name="customsDescription" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" binding="_JYnRjuq1EemUZMITjXqp8w" getterExpression="self.customsDescription" identifier="false" memberType="MAPPED">
@@ -610,6 +659,74 @@
       <operations name="deleteAllCancelled" customImplementation="false" body="/* TODO */" stateful="true" operationType="STATIC" binding="" initializer="false">
         <inherited/>
       </operations>
+      <form name="InternationalOrderInfoForm" label="InternationalOrderInfoForm" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true">
+        <components xsi:type="ui:Group" name="Content" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true" basis="15" stretch="BOTH">
+          <components xsi:type="ui:DataField" name="customsDescription" label="customsDescription" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="_s8DT3_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+          <components xsi:type="ui:DataField" name="exciseTax" label="exciseTax" iconName="dialpad" basis="15" stretch="BOTH" dataFeature="_s8DT4_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+          <components xsi:type="ui:DataField" name="orderDate" label="orderDate" iconName="schedule" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.6/@attributes.0/@inherited" enumWidget="RADIO" textMultiLine="false"/>
+          <components xsi:type="ui:DataField" name="shipperName" label="shipperName" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.6/@attributes.1/@inherited" enumWidget="RADIO" textMultiLine="false"/>
+          <components xsi:type="ui:DataField" name="totalPrice" label="totalPrice" iconName="dialpad" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.6/@attributes.2/@inherited" enumWidget="RADIO" textMultiLine="false"/>
+          <components xsi:type="ui:DataField" name="totalWeight" label="totalWeight" iconName="dialpad" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.6/@attributes.3/@inherited" enumWidget="RADIO" textMultiLine="false"/>
+          <components xsi:type="ui:TabularReferenceField" name="items" label="items" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="//@elements.3/@elements.6/@relations.0/@inherited">
+            <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.0/@inherited"/>
+            <columns xsi:type="ui:DataColumn" name="quantity" label="quantity" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.1/@inherited"/>
+            <columns xsi:type="ui:DataColumn" name="discount" label="discount" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.2/@inherited"/>
+            <columns xsi:type="ui:DataColumn" name="productName" label="productName" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.3/@inherited"/>
+            <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.4/@inherited"/>
+            <columns xsi:type="ui:DataColumn" name="price" label="price" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.5/@inherited"/>
+          </components>
+          <components xsi:type="ui:TabularReferenceField" name="shipper" label="shipper" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="//@elements.3/@elements.6/@relations.1/@inherited">
+            <columns xsi:type="ui:DataColumn" name="companyName" label="companyName" visible="true" dataFeature="//@elements.3/@elements.5/@attributes.0/@inherited"/>
+          </components>
+          <components xsi:type="ui:TabularReferenceField" name="categories" label="categories" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="//@elements.3/@elements.6/@relations.2/@inherited">
+            <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" visible="true" dataFeature="//@elements.3/@elements.0/@attributes.0/@inherited"/>
+          </components>
+          <components xsi:type="ui:TabularReferenceField" name="comments" label="comments" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="//@elements.3/@elements.6/@relations.3/@inherited">
+            <columns xsi:type="ui:DataColumn" name="note" label="note" visible="true" dataFeature="//@elements.3/@elements.1/@attributes.0/@inherited"/>
+            <columns xsi:type="ui:DataColumn" name="author" label="author" visible="true" dataFeature="//@elements.3/@elements.1/@attributes.1/@inherited"/>
+            <columns xsi:type="ui:DataColumn" name="timestamp" label="timestamp" visible="true" dataFeature="//@elements.3/@elements.1/@attributes.2/@inherited"/>
+          </components>
+        </components>
+        <components xsi:type="ui:Group" name="Buttons" layout="HORIZONTAL" wrap="true" horizontal="SPACE_AROUND" vertical="TOP" frame="true" basis="15" stretch="HORIZONTAL">
+          <components xsi:type="ui:ActionButton" name="cancelButton" label="Cancel" iconName="clear" basis="15" stretch="BOTH" action="CANCEL"/>
+          <components xsi:type="ui:ActionButton" name="submitButton" label="Submit" iconName="done" basis="15" stretch="BOTH" action="SUBMIT"/>
+        </components>
+      </form>
+      <table name="InternationalOrderInfoTable" label="InternationalOrderInfoTable" maxVisibleElements="5">
+        <columns xsi:type="ui:DataColumn" name="customsDescription" label="customsDescription" visible="true" dataFeature="_s8DT3_8MEem4dONaAfrVDg"/>
+        <columns xsi:type="ui:DataColumn" name="exciseTax" label="exciseTax" visible="true" dataFeature="_s8DT4_8MEem4dONaAfrVDg"/>
+        <columns xsi:type="ui:DataColumn" name="orderDate" label="orderDate" visible="true" dataFeature="//@elements.3/@elements.6/@attributes.0/@inherited"/>
+        <columns xsi:type="ui:DataColumn" name="shipperName" label="shipperName" visible="true" dataFeature="//@elements.3/@elements.6/@attributes.1/@inherited"/>
+        <columns xsi:type="ui:DataColumn" name="totalPrice" label="totalPrice" visible="true" dataFeature="//@elements.3/@elements.6/@attributes.2/@inherited"/>
+        <columns xsi:type="ui:DataColumn" name="totalWeight" label="totalWeight" visible="true" dataFeature="//@elements.3/@elements.6/@attributes.3/@inherited"/>
+      </table>
+      <view name="InternationalOrderInfoView" label="InternationalOrderInfoView" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true">
+        <components xsi:type="ui:DataField" name="customsDescription" label="customsDescription" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="_s8DT3_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+        <components xsi:type="ui:DataField" name="exciseTax" label="exciseTax" iconName="dialpad" basis="15" stretch="BOTH" dataFeature="_s8DT4_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+        <components xsi:type="ui:DataField" name="orderDate" label="orderDate" iconName="schedule" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.6/@attributes.0/@inherited" enumWidget="RADIO" textMultiLine="false"/>
+        <components xsi:type="ui:DataField" name="shipperName" label="shipperName" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.6/@attributes.1/@inherited" enumWidget="RADIO" textMultiLine="false"/>
+        <components xsi:type="ui:DataField" name="totalPrice" label="totalPrice" iconName="dialpad" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.6/@attributes.2/@inherited" enumWidget="RADIO" textMultiLine="false"/>
+        <components xsi:type="ui:DataField" name="totalWeight" label="totalWeight" iconName="dialpad" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.6/@attributes.3/@inherited" enumWidget="RADIO" textMultiLine="false"/>
+        <components xsi:type="ui:TabularReferenceField" name="items" label="items" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="//@elements.3/@elements.6/@relations.0/@inherited">
+          <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.0/@inherited"/>
+          <columns xsi:type="ui:DataColumn" name="quantity" label="quantity" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.1/@inherited"/>
+          <columns xsi:type="ui:DataColumn" name="discount" label="discount" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.2/@inherited"/>
+          <columns xsi:type="ui:DataColumn" name="productName" label="productName" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.3/@inherited"/>
+          <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.4/@inherited"/>
+          <columns xsi:type="ui:DataColumn" name="price" label="price" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.5/@inherited"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" name="shipper" label="shipper" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="//@elements.3/@elements.6/@relations.1/@inherited">
+          <columns xsi:type="ui:DataColumn" name="companyName" label="companyName" visible="true" dataFeature="//@elements.3/@elements.5/@attributes.0/@inherited"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" name="categories" label="categories" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="//@elements.3/@elements.6/@relations.2/@inherited">
+          <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" visible="true" dataFeature="//@elements.3/@elements.0/@attributes.0/@inherited"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" name="comments" label="comments" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="//@elements.3/@elements.6/@relations.3/@inherited">
+          <columns xsi:type="ui:DataColumn" name="note" label="note" visible="true" dataFeature="//@elements.3/@elements.1/@attributes.0/@inherited"/>
+          <columns xsi:type="ui:DataColumn" name="author" label="author" visible="true" dataFeature="//@elements.3/@elements.1/@attributes.1/@inherited"/>
+          <columns xsi:type="ui:DataColumn" name="timestamp" label="timestamp" visible="true" dataFeature="//@elements.3/@elements.1/@attributes.2/@inherited"/>
+        </components>
+      </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8D6-P8MEem4dONaAfrVDg" name="ProductInfo">
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8D6-f8MEem4dONaAfrVDg" lower="1" upper="1" name="category" target="_JYpGxeq1EemUZMITjXqp8w" reverseCascadeDelete="false" rangeExpression="northwind::entities::Category" createable="true" updateable="true" deleteable="true" relationKind="ASSOCIATION" memberType="MAPPED" binding="_JYofpuq1EemUZMITjXqp8w" getterExpression="self.category">
@@ -625,6 +742,33 @@
         <inherited/>
       </attributes>
       <mapping xmi:id="_s8Eh6_8MEem4dONaAfrVDg" target="_JYofpOq1EemUZMITjXqp8w" filter=""/>
+      <form name="ProductInfoForm" label="ProductInfoForm" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true">
+        <components xsi:type="ui:Group" name="Content" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true" basis="15" stretch="BOTH">
+          <components xsi:type="ui:DataField" name="unitPrice" label="unitPrice" iconName="dialpad" basis="15" stretch="BOTH" dataFeature="_s8Eh4_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+          <components xsi:type="ui:DataField" name="productName" label="productName" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="_s8Eh5_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+          <components xsi:type="ui:DataField" name="weight" label="weight" iconName="dialpad" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.3/@attributes.2" enumWidget="RADIO" textMultiLine="false"/>
+          <components xsi:type="ui:TabularReferenceField" name="category" label="category" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="_s8D6-f8MEem4dONaAfrVDg">
+            <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" visible="true" dataFeature="//@elements.3/@elements.0/@attributes.0/@inherited"/>
+          </components>
+        </components>
+        <components xsi:type="ui:Group" name="Buttons" layout="HORIZONTAL" wrap="true" horizontal="SPACE_AROUND" vertical="TOP" frame="true" basis="15" stretch="HORIZONTAL">
+          <components xsi:type="ui:ActionButton" name="cancelButton" label="Cancel" iconName="clear" basis="15" stretch="BOTH" action="CANCEL"/>
+          <components xsi:type="ui:ActionButton" name="submitButton" label="Submit" iconName="done" basis="15" stretch="BOTH" action="SUBMIT"/>
+        </components>
+      </form>
+      <table name="ProductInfoTable" label="ProductInfoTable" maxVisibleElements="5">
+        <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" visible="true" dataFeature="_s8Eh4_8MEem4dONaAfrVDg"/>
+        <columns xsi:type="ui:DataColumn" name="productName" label="productName" visible="true" dataFeature="_s8Eh5_8MEem4dONaAfrVDg"/>
+        <columns xsi:type="ui:DataColumn" name="weight" label="weight" visible="true" dataFeature="//@elements.3/@elements.3/@attributes.2"/>
+      </table>
+      <view name="ProductInfoView" label="ProductInfoView" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true">
+        <components xsi:type="ui:DataField" name="unitPrice" label="unitPrice" iconName="dialpad" basis="15" stretch="BOTH" dataFeature="_s8Eh4_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+        <components xsi:type="ui:DataField" name="productName" label="productName" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="_s8Eh5_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+        <components xsi:type="ui:DataField" name="weight" label="weight" iconName="dialpad" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.3/@attributes.2" enumWidget="RADIO" textMultiLine="false"/>
+        <components xsi:type="ui:TabularReferenceField" name="category" label="category" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="_s8D6-f8MEem4dONaAfrVDg">
+          <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" visible="true" dataFeature="//@elements.3/@elements.0/@attributes.0/@inherited"/>
+        </components>
+      </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8Eh_f8MEem4dONaAfrVDg" name="ShipmentChange">
       <attributes xsi:type="structure:DataMember" xmi:id="_s8Eh_v8MEem4dONaAfrVDg" name="shipperName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" identifier="false" memberType="TRANSIENT">
@@ -633,12 +777,45 @@
       <attributes xsi:type="structure:DataMember" xmi:id="_s8EiAv8MEem4dONaAfrVDg" name="orderDate" dataType="_Z9J8IIN1EeiLE-B2bbL0fg" identifier="false" memberType="TRANSIENT">
         <inherited/>
       </attributes>
+      <form name="ShipmentChangeForm" label="ShipmentChangeForm" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true">
+        <components xsi:type="ui:Group" name="Content" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true" basis="15" stretch="BOTH">
+          <components xsi:type="ui:DataField" name="shipperName" label="shipperName" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="_s8Eh_v8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+          <components xsi:type="ui:DataField" name="orderDate" label="orderDate" iconName="schedule" basis="15" stretch="BOTH" dataFeature="_s8EiAv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+        </components>
+        <components xsi:type="ui:Group" name="Buttons" layout="HORIZONTAL" wrap="true" horizontal="SPACE_AROUND" vertical="TOP" frame="true" basis="15" stretch="HORIZONTAL">
+          <components xsi:type="ui:ActionButton" name="cancelButton" label="Cancel" iconName="clear" basis="15" stretch="BOTH" action="CANCEL"/>
+          <components xsi:type="ui:ActionButton" name="submitButton" label="Submit" iconName="done" basis="15" stretch="BOTH" action="SUBMIT"/>
+        </components>
+      </form>
+      <table name="ShipmentChangeTable" label="ShipmentChangeTable" maxVisibleElements="5">
+        <columns xsi:type="ui:DataColumn" name="shipperName" label="shipperName" visible="true" dataFeature="_s8Eh_v8MEem4dONaAfrVDg"/>
+        <columns xsi:type="ui:DataColumn" name="orderDate" label="orderDate" visible="true" dataFeature="_s8EiAv8MEem4dONaAfrVDg"/>
+      </table>
+      <view name="ShipmentChangeView" label="ShipmentChangeView" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true">
+        <components xsi:type="ui:DataField" name="shipperName" label="shipperName" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="_s8Eh_v8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+        <components xsi:type="ui:DataField" name="orderDate" label="orderDate" iconName="schedule" basis="15" stretch="BOTH" dataFeature="_s8EiAv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+      </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8EiBv8MEem4dONaAfrVDg" name="ShipperInfo">
       <attributes xsi:type="structure:DataMember" xmi:id="_s8EiB_8MEem4dONaAfrVDg" name="companyName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" binding="_JYmDhuq1EemUZMITjXqp8w" getterExpression="self.companyName" identifier="false" memberType="MAPPED">
         <inherited/>
       </attributes>
       <mapping xmi:id="_s8EiC_8MEem4dONaAfrVDg" target="_JYofyuq1EemUZMITjXqp8w" filter=""/>
+      <form name="ShipperInfoForm" label="ShipperInfoForm" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true">
+        <components xsi:type="ui:Group" name="Content" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true" basis="15" stretch="BOTH">
+          <components xsi:type="ui:DataField" name="companyName" label="companyName" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="_s8EiB_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+        </components>
+        <components xsi:type="ui:Group" name="Buttons" layout="HORIZONTAL" wrap="true" horizontal="SPACE_AROUND" vertical="TOP" frame="true" basis="15" stretch="HORIZONTAL">
+          <components xsi:type="ui:ActionButton" name="cancelButton" label="Cancel" iconName="clear" basis="15" stretch="BOTH" action="CANCEL"/>
+          <components xsi:type="ui:ActionButton" name="submitButton" label="Submit" iconName="done" basis="15" stretch="BOTH" action="SUBMIT"/>
+        </components>
+      </form>
+      <table name="ShipperInfoTable" label="ShipperInfoTable" maxVisibleElements="5">
+        <columns xsi:type="ui:DataColumn" name="companyName" label="companyName" visible="true" dataFeature="_s8EiB_8MEem4dONaAfrVDg"/>
+      </table>
+      <view name="ShipperInfoView" label="ShipperInfoView" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true">
+        <components xsi:type="ui:DataField" name="companyName" label="companyName" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="_s8EiB_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+      </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8FI9f8MEem4dONaAfrVDg" name="OrderInfo">
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8FI9v8MEem4dONaAfrVDg" lower="0" upper="-1" name="items" target="_s8FwAv8MEem4dONaAfrVDg" reverseCascadeDelete="false" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="MAPPED" binding="_JYnRs-q1EemUZMITjXqp8w" getterExpression="self.orderDetails">
@@ -674,6 +851,70 @@
         <output lower="1" upper="1" name="output" target="_s8FI9f8MEem4dONaAfrVDg"/>
         <inherited/>
       </operations>
+      <form name="OrderInfoForm" label="OrderInfoForm" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true">
+        <components xsi:type="ui:Group" name="Content" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true" basis="15" stretch="BOTH">
+          <components xsi:type="ui:DataField" name="orderDate" label="orderDate" iconName="schedule" basis="15" stretch="BOTH" dataFeature="_s8FJCv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+          <components xsi:type="ui:DataField" name="shipperName" label="shipperName" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="_s8FJDv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+          <components xsi:type="ui:DataField" name="totalPrice" label="totalPrice" iconName="dialpad" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.6/@attributes.2" enumWidget="RADIO" textMultiLine="false"/>
+          <components xsi:type="ui:DataField" name="totalWeight" label="totalWeight" iconName="dialpad" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.6/@attributes.3" enumWidget="RADIO" textMultiLine="false"/>
+          <components xsi:type="ui:TabularReferenceField" name="items" label="items" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="_s8FI9v8MEem4dONaAfrVDg">
+            <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.0/@inherited"/>
+            <columns xsi:type="ui:DataColumn" name="quantity" label="quantity" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.1/@inherited"/>
+            <columns xsi:type="ui:DataColumn" name="discount" label="discount" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.2/@inherited"/>
+            <columns xsi:type="ui:DataColumn" name="productName" label="productName" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.3/@inherited"/>
+            <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.4/@inherited"/>
+            <columns xsi:type="ui:DataColumn" name="price" label="price" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.5/@inherited"/>
+          </components>
+          <components xsi:type="ui:TabularReferenceField" name="shipper" label="shipper" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="_s8FI-_8MEem4dONaAfrVDg">
+            <columns xsi:type="ui:DataColumn" name="companyName" label="companyName" visible="true" dataFeature="//@elements.3/@elements.5/@attributes.0/@inherited"/>
+          </components>
+          <components xsi:type="ui:TabularReferenceField" name="categories" label="categories" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="_s8FJAP8MEem4dONaAfrVDg">
+            <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" visible="true" dataFeature="//@elements.3/@elements.0/@attributes.0/@inherited"/>
+          </components>
+          <components xsi:type="ui:TabularReferenceField" name="comments" label="comments" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="_s8FJBf8MEem4dONaAfrVDg">
+            <columns xsi:type="ui:DataColumn" name="note" label="note" visible="true" dataFeature="//@elements.3/@elements.1/@attributes.0/@inherited"/>
+            <columns xsi:type="ui:DataColumn" name="author" label="author" visible="true" dataFeature="//@elements.3/@elements.1/@attributes.1/@inherited"/>
+            <columns xsi:type="ui:DataColumn" name="timestamp" label="timestamp" visible="true" dataFeature="//@elements.3/@elements.1/@attributes.2/@inherited"/>
+          </components>
+        </components>
+        <components xsi:type="ui:Group" name="Buttons" layout="HORIZONTAL" wrap="true" horizontal="SPACE_AROUND" vertical="TOP" frame="true" basis="15" stretch="HORIZONTAL">
+          <components xsi:type="ui:ActionButton" name="cancelButton" label="Cancel" iconName="clear" basis="15" stretch="BOTH" action="CANCEL"/>
+          <components xsi:type="ui:ActionButton" name="submitButton" label="Submit" iconName="done" basis="15" stretch="BOTH" action="SUBMIT"/>
+        </components>
+      </form>
+      <table name="OrderInfoTable" label="OrderInfoTable" maxVisibleElements="5">
+        <columns xsi:type="ui:DataColumn" name="orderDate" label="orderDate" visible="true" dataFeature="_s8FJCv8MEem4dONaAfrVDg"/>
+        <columns xsi:type="ui:DataColumn" name="shipperName" label="shipperName" visible="true" dataFeature="_s8FJDv8MEem4dONaAfrVDg"/>
+        <columns xsi:type="ui:DataColumn" name="totalPrice" label="totalPrice" visible="true" dataFeature="//@elements.3/@elements.6/@attributes.2"/>
+        <columns xsi:type="ui:DataColumn" name="totalWeight" label="totalWeight" visible="true" dataFeature="//@elements.3/@elements.6/@attributes.3"/>
+      </table>
+      <view name="OrderInfoView" label="OrderInfoView" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true">
+        <components xsi:type="ui:DataField" name="orderDate" label="orderDate" iconName="schedule" basis="15" stretch="BOTH" dataFeature="_s8FJCv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+        <components xsi:type="ui:DataField" name="shipperName" label="shipperName" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="_s8FJDv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
+        <components xsi:type="ui:DataField" name="totalPrice" label="totalPrice" iconName="dialpad" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.6/@attributes.2" enumWidget="RADIO" textMultiLine="false"/>
+        <components xsi:type="ui:DataField" name="totalWeight" label="totalWeight" iconName="dialpad" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.6/@attributes.3" enumWidget="RADIO" textMultiLine="false"/>
+        <components xsi:type="ui:TabularReferenceField" name="items" label="items" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="_s8FI9v8MEem4dONaAfrVDg">
+          <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.0/@inherited"/>
+          <columns xsi:type="ui:DataColumn" name="quantity" label="quantity" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.1/@inherited"/>
+          <columns xsi:type="ui:DataColumn" name="discount" label="discount" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.2/@inherited"/>
+          <columns xsi:type="ui:DataColumn" name="productName" label="productName" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.3/@inherited"/>
+          <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.4/@inherited"/>
+          <columns xsi:type="ui:DataColumn" name="price" label="price" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.5/@inherited"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" name="shipper" label="shipper" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="_s8FI-_8MEem4dONaAfrVDg">
+          <columns xsi:type="ui:DataColumn" name="companyName" label="companyName" visible="true" dataFeature="//@elements.3/@elements.5/@attributes.0/@inherited"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" name="categories" label="categories" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="_s8FJAP8MEem4dONaAfrVDg">
+          <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" visible="true" dataFeature="//@elements.3/@elements.0/@attributes.0/@inherited"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" name="comments" label="comments" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="_s8FJBf8MEem4dONaAfrVDg">
+          <columns xsi:type="ui:DataColumn" name="note" label="note" visible="true" dataFeature="//@elements.3/@elements.1/@attributes.0/@inherited"/>
+          <columns xsi:type="ui:DataColumn" name="author" label="author" visible="true" dataFeature="//@elements.3/@elements.1/@attributes.1/@inherited"/>
+          <columns xsi:type="ui:DataColumn" name="timestamp" label="timestamp" visible="true" dataFeature="//@elements.3/@elements.1/@attributes.2/@inherited"/>
+        </components>
+        <components xsi:type="ui:OperationForm" name="ship" label="ship" basis="15" stretch="BOTH" operation="ship"/>
+        <components xsi:type="ui:OperationForm" name="changeShipment" label="changeShipment" basis="15" stretch="BOTH" operation="changeShipment"/>
+      </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8FwAv8MEem4dONaAfrVDg" name="OrderItem">
       <relations xsi:type="structure:OneWayRelationMember" lower="1" upper="1" name="product" target="_s8D6-P8MEem4dONaAfrVDg" reverseCascadeDelete="false" rangeExpression="northwind::entities::Product" createable="false" updateable="false" deleteable="false" relationKind="ASSOCIATION" memberType="MAPPED" binding="_JYn4n-q1EemUZMITjXqp8w" getterExpression="self.product">
@@ -701,6 +942,52 @@
         <inherited/>
       </attributes>
       <mapping xmi:id="_s8FwA_8MEem4dONaAfrVDg" target="_JYn4nuq1EemUZMITjXqp8w" filter=""/>
+      <form name="OrderItemForm" label="OrderItemForm" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true">
+        <components xsi:type="ui:Group" name="Content" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true" basis="15" stretch="BOTH">
+          <components xsi:type="ui:DataField" name="unitPrice" label="unitPrice" iconName="dialpad" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.7/@attributes.0" enumWidget="RADIO" textMultiLine="false"/>
+          <components xsi:type="ui:DataField" name="quantity" label="quantity" iconName="dialpad" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.7/@attributes.1" enumWidget="RADIO" textMultiLine="false"/>
+          <components xsi:type="ui:DataField" name="discount" label="discount" iconName="dialpad" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.7/@attributes.2" enumWidget="RADIO" textMultiLine="false"/>
+          <components xsi:type="ui:DataField" name="productName" label="productName" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.7/@attributes.3" enumWidget="RADIO" textMultiLine="false"/>
+          <components xsi:type="ui:DataField" name="categoryName" label="categoryName" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.7/@attributes.4" enumWidget="RADIO" textMultiLine="false"/>
+          <components xsi:type="ui:DataField" name="price" label="price" iconName="dialpad" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.7/@attributes.5" enumWidget="RADIO" textMultiLine="false"/>
+          <components xsi:type="ui:TabularReferenceField" name="product" label="product" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="//@elements.3/@elements.7/@relations.0">
+            <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" visible="true" dataFeature="//@elements.3/@elements.3/@attributes.0/@inherited"/>
+            <columns xsi:type="ui:DataColumn" name="productName" label="productName" visible="true" dataFeature="//@elements.3/@elements.3/@attributes.1/@inherited"/>
+            <columns xsi:type="ui:DataColumn" name="weight" label="weight" visible="true" dataFeature="//@elements.3/@elements.3/@attributes.2/@inherited"/>
+          </components>
+          <components xsi:type="ui:TabularReferenceField" name="category" label="category" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="//@elements.3/@elements.7/@relations.1">
+            <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" visible="true" dataFeature="//@elements.3/@elements.0/@attributes.0/@inherited"/>
+          </components>
+        </components>
+        <components xsi:type="ui:Group" name="Buttons" layout="HORIZONTAL" wrap="true" horizontal="SPACE_AROUND" vertical="TOP" frame="true" basis="15" stretch="HORIZONTAL">
+          <components xsi:type="ui:ActionButton" name="cancelButton" label="Cancel" iconName="clear" basis="15" stretch="BOTH" action="CANCEL"/>
+          <components xsi:type="ui:ActionButton" name="submitButton" label="Submit" iconName="done" basis="15" stretch="BOTH" action="SUBMIT"/>
+        </components>
+      </form>
+      <table name="OrderItemTable" label="OrderItemTable" maxVisibleElements="5">
+        <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.0"/>
+        <columns xsi:type="ui:DataColumn" name="quantity" label="quantity" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.1"/>
+        <columns xsi:type="ui:DataColumn" name="discount" label="discount" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.2"/>
+        <columns xsi:type="ui:DataColumn" name="productName" label="productName" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.3"/>
+        <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.4"/>
+        <columns xsi:type="ui:DataColumn" name="price" label="price" visible="true" dataFeature="//@elements.3/@elements.7/@attributes.5"/>
+      </table>
+      <view name="OrderItemView" label="OrderItemView" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true">
+        <components xsi:type="ui:DataField" name="unitPrice" label="unitPrice" iconName="dialpad" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.7/@attributes.0" enumWidget="RADIO" textMultiLine="false"/>
+        <components xsi:type="ui:DataField" name="quantity" label="quantity" iconName="dialpad" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.7/@attributes.1" enumWidget="RADIO" textMultiLine="false"/>
+        <components xsi:type="ui:DataField" name="discount" label="discount" iconName="dialpad" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.7/@attributes.2" enumWidget="RADIO" textMultiLine="false"/>
+        <components xsi:type="ui:DataField" name="productName" label="productName" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.7/@attributes.3" enumWidget="RADIO" textMultiLine="false"/>
+        <components xsi:type="ui:DataField" name="categoryName" label="categoryName" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.7/@attributes.4" enumWidget="RADIO" textMultiLine="false"/>
+        <components xsi:type="ui:DataField" name="price" label="price" iconName="dialpad" basis="15" stretch="BOTH" dataFeature="//@elements.3/@elements.7/@attributes.5" enumWidget="RADIO" textMultiLine="false"/>
+        <components xsi:type="ui:TabularReferenceField" name="product" label="product" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="//@elements.3/@elements.7/@relations.0">
+          <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" visible="true" dataFeature="//@elements.3/@elements.3/@attributes.0/@inherited"/>
+          <columns xsi:type="ui:DataColumn" name="productName" label="productName" visible="true" dataFeature="//@elements.3/@elements.3/@attributes.1/@inherited"/>
+          <columns xsi:type="ui:DataColumn" name="weight" label="weight" visible="true" dataFeature="//@elements.3/@elements.3/@attributes.2/@inherited"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" name="category" label="category" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="//@elements.3/@elements.7/@relations.1">
+          <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" visible="true" dataFeature="//@elements.3/@elements.0/@attributes.0/@inherited"/>
+        </components>
+      </view>
     </elements>
   </elements>
   <elements xsi:type="structure:TransferObjectType" name="ExternalAP">
@@ -711,6 +998,17 @@
       <inherited/>
     </relations>
     <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" identifier="false" memberType="TRANSIENT"/>
+    <view name="ExternalAPView" label="ExternalAPView" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true">
+      <components xsi:type="ui:DataField" name="email" label="email" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="//@elements.4/@attributes.0" enumWidget="RADIO" textMultiLine="false"/>
+      <components xsi:type="ui:TabularReferenceField" name="allProducts" label="allProducts" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="//@elements.4/@relations.0">
+        <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" visible="true" dataFeature="//@elements.3/@elements.3/@attributes.0/@inherited"/>
+        <columns xsi:type="ui:DataColumn" name="productName" label="productName" visible="true" dataFeature="//@elements.3/@elements.3/@attributes.1/@inherited"/>
+        <columns xsi:type="ui:DataColumn" name="weight" label="weight" visible="true" dataFeature="//@elements.3/@elements.3/@attributes.2/@inherited"/>
+      </components>
+      <components xsi:type="ui:TabularReferenceField" name="allCategories" label="allCategories" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="//@elements.4/@relations.1">
+        <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" visible="true" dataFeature="//@elements.3/@elements.0/@attributes.0/@inherited"/>
+      </components>
+    </view>
     <actorType demo="false" realm=""/>
   </elements>
   <elements xsi:type="structure:TransferObjectType" name="InternalAP">
@@ -721,6 +1019,20 @@
       <inherited/>
     </relations>
     <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" identifier="false" memberType="TRANSIENT"/>
+    <view name="InternalAPView" label="InternalAPView" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true">
+      <components xsi:type="ui:DataField" name="email" label="email" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="//@elements.5/@attributes.0" enumWidget="RADIO" textMultiLine="false"/>
+      <components xsi:type="ui:TabularReferenceField" name="allInternationalOrders" label="allInternationalOrders" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="//@elements.5/@relations.0">
+        <columns xsi:type="ui:DataColumn" name="customsDescription" label="customsDescription" visible="true" dataFeature="//@elements.3/@elements.2/@attributes.0/@inherited"/>
+        <columns xsi:type="ui:DataColumn" name="exciseTax" label="exciseTax" visible="true" dataFeature="//@elements.3/@elements.2/@attributes.1/@inherited"/>
+        <columns xsi:type="ui:DataColumn" name="orderDate" label="orderDate" visible="true" dataFeature="//@elements.3/@elements.6/@attributes.0/@inherited"/>
+        <columns xsi:type="ui:DataColumn" name="shipperName" label="shipperName" visible="true" dataFeature="//@elements.3/@elements.6/@attributes.1/@inherited"/>
+        <columns xsi:type="ui:DataColumn" name="totalPrice" label="totalPrice" visible="true" dataFeature="//@elements.3/@elements.6/@attributes.2/@inherited"/>
+        <columns xsi:type="ui:DataColumn" name="totalWeight" label="totalWeight" visible="true" dataFeature="//@elements.3/@elements.6/@attributes.3/@inherited"/>
+      </components>
+      <components xsi:type="ui:TabularReferenceField" name="allShippers" label="allShippers" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="//@elements.5/@relations.1">
+        <columns xsi:type="ui:DataColumn" name="companyName" label="companyName" visible="true" dataFeature="//@elements.3/@elements.5/@attributes.0/@inherited"/>
+      </components>
+    </view>
     <actorType demo="false" realm=""/>
   </elements>
   <elements xsi:type="structure:TransferObjectType" name="AuthExternalAP">
@@ -732,7 +1044,7 @@
     </relations>
     <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" identifier="false" memberType="TRANSIENT"/>
     <actorType demo="false" realm="sandbox">
-      <claims name="claim" claimType="EMAIL" attribute="//@elements.6/@attributes.0"/>
+      <claims name="email" claimType="EMAIL" attribute="//@elements.6/@attributes.0"/>
     </actorType>
   </elements>
   <elements xsi:type="structure:TransferObjectType" name="AuthInternalAP">
@@ -744,7 +1056,7 @@
     </relations>
     <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" identifier="false" memberType="TRANSIENT"/>
     <actorType demo="false" realm="sandbox">
-      <claims name="claim" claimType="EMAIL" attribute="//@elements.7/@attributes.0"/>
+      <claims name="email" claimType="EMAIL" attribute="//@elements.7/@attributes.0"/>
     </actorType>
   </elements>
 </namespace:Model>
