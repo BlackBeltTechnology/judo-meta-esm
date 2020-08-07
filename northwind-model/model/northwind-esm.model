@@ -1019,6 +1019,9 @@
       <inherited/>
     </relations>
     <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" identifier="false" memberType="TRANSIENT"/>
+    <operations name="createJudoTechnologyKeycloakUsers" customImplementation="false" body="var northwind::entities::Employee test_user = new northwind::entities::Employee(email = &quot;test.user@example.com&quot;, firstName = &quot;User&quot;, lastName = &quot;Test&quot;)&#xA;var northwind::entities::Employee test_admin = new northwind::entities::Employee(email = &quot;test.admin@example.com&quot;, firstName = &quot;Admin&quot;, lastName = &quot;Test&quot;)&#xA;" stateful="true" operationType="STATIC" binding="" initializer="true">
+      <inherited/>
+    </operations>
     <view name="InternalAPView" label="InternalAPView" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true">
       <components xsi:type="ui:DataField" name="email" label="email" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="//@elements.5/@attributes.0" enumWidget="RADIO" textMultiLine="false"/>
       <components xsi:type="ui:TabularReferenceField" name="allInternationalOrders" label="allInternationalOrders" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="//@elements.5/@relations.0">
@@ -1054,7 +1057,8 @@
     <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="allShippers" target="_s8EiBv8MEem4dONaAfrVDg" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Shipper">
       <inherited/>
     </relations>
-    <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" identifier="false" memberType="TRANSIENT"/>
+    <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="//@elements.2/@elements.5/@attributes.0" identifier="false" memberType="MAPPED"/>
+    <mapping target="_JYmqgOq1EemUZMITjXqp8w"/>
     <actorType demo="false" realm="sandbox">
       <claims name="email" claimType="EMAIL" attribute="//@elements.7/@attributes.0"/>
     </actorType>
