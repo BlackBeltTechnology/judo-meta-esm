@@ -322,6 +322,9 @@
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmqnuq1EemUZMITjXqp8w" name="photoPath" dataType="_tXQUoIOGEeiLE-B2bbL0fg" identifier="false" memberType="STORED">
         <inherited/>
       </attributes>
+      <attributes xsi:type="structure:DataMember" name="isAdmin" dataType="_Xos1AIUcEeipmMyz9cMCRA" defaultExpression="" binding="//@elements.2/@elements.5/@attributes.9" getterExpression="" identifier="false" memberType="STORED">
+        <inherited/>
+      </attributes>
       <generalizations xmi:id="_JYmqoeq1EemUZMITjXqp8w" target="_JYn4v-q1EemUZMITjXqp8w"/>
       <mapping xmi:id="_JYmqo-q1EemUZMITjXqp8w" target="_JYmqgOq1EemUZMITjXqp8w" filter=""/>
     </elements>
@@ -603,7 +606,7 @@
       <table name="CategoryInfoTable" label="CategoryInfoTable" maxVisibleElements="5">
         <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" visible="true" dataFeature="_s8Csvv8MEem4dONaAfrVDg"/>
       </table>
-      <view name="cView" label="cView" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true">
+      <view name="CategoryView" label="CategoryView" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true">
         <components xsi:type="ui:DataField" name="categoryName" label="categoryName" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="_s8Csvv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false"/>
         <components xsi:type="ui:TabularReferenceField" name="products" label="products" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="//@elements.3/@elements.0/@relations.0">
           <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" visible="true" dataFeature="//@elements.3/@elements.3/@attributes.0/@inherited"/>
@@ -989,6 +992,35 @@
         </components>
       </view>
     </elements>
+    <elements xsi:type="structure:TransferObjectType" name="AdminAP">
+      <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="allInternationalOrders" target="_s8DTzP8MEem4dONaAfrVDg" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::InternationalOrder">
+        <inherited/>
+      </relations>
+      <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="allShippers" target="_s8EiBv8MEem4dONaAfrVDg" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Shipper">
+        <inherited/>
+      </relations>
+      <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="allInternalUsers" target="//@elements.7" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Employee">
+        <inherited/>
+      </relations>
+      <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="products" target="_s8D6-P8MEem4dONaAfrVDg" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="false" updateable="false" deleteable="false" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Product">
+        <inherited/>
+      </relations>
+      <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="categories" target="_JYpGxeq1EemUZMITjXqp8w" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="false" updateable="false" deleteable="false" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Category">
+        <inherited/>
+      </relations>
+      <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="//@elements.2/@elements.5/@attributes.0" identifier="false" memberType="MAPPED"/>
+      <attributes xsi:type="structure:DataMember" name="dataMember" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_JYn4wOq1EemUZMITjXqp8w" getterExpression="" identifier="false" memberType="MAPPED">
+        <inherited/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" name="lastName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_JYn4w-q1EemUZMITjXqp8w" getterExpression="" identifier="false" memberType="MAPPED">
+        <inherited/>
+      </attributes>
+      <mapping target="_JYmqgOq1EemUZMITjXqp8w"/>
+      <operations name="createJudoTechnologyKeycloakUsers" customImplementation="false" body="var northwind::entities::Employee test_user = new northwind::entities::Employee(email = &quot;test.user@example.com&quot;, firstName = &quot;User&quot;, lastName = &quot;Test&quot;)&#xA;var northwind::entities::Employee test_admin = new northwind::entities::Employee(email = &quot;test.admin@example.com&quot;, firstName = &quot;Admin&quot;, lastName = &quot;Test&quot;, isAdmin = true)&#xA;" stateful="true" operationType="STATIC" binding="" initializer="true">
+        <inherited/>
+      </operations>
+      <actorType demo="false" realm=""/>
+    </elements>
   </elements>
   <elements xsi:type="structure:TransferObjectType" name="ExternalAP">
     <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="allProducts" target="_s8D6-P8MEem4dONaAfrVDg" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Product">
@@ -1019,9 +1051,6 @@
       <inherited/>
     </relations>
     <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" identifier="false" memberType="TRANSIENT"/>
-    <operations name="createJudoTechnologyKeycloakUsers" customImplementation="false" body="var northwind::entities::Employee test_user = new northwind::entities::Employee(email = &quot;test.user@example.com&quot;, firstName = &quot;User&quot;, lastName = &quot;Test&quot;)&#xA;var northwind::entities::Employee test_admin = new northwind::entities::Employee(email = &quot;test.admin@example.com&quot;, firstName = &quot;Admin&quot;, lastName = &quot;Test&quot;)&#xA;" stateful="true" operationType="STATIC" binding="" initializer="true">
-      <inherited/>
-    </operations>
     <view name="InternalAPView" label="InternalAPView" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true">
       <components xsi:type="ui:DataField" name="email" label="email" iconName="text_fields" basis="15" stretch="BOTH" dataFeature="//@elements.5/@attributes.0" enumWidget="RADIO" textMultiLine="false"/>
       <components xsi:type="ui:TabularReferenceField" name="allInternationalOrders" label="allInternationalOrders" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="//@elements.5/@relations.0">
@@ -1058,6 +1087,12 @@
       <inherited/>
     </relations>
     <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="//@elements.2/@elements.5/@attributes.0" identifier="false" memberType="MAPPED"/>
+    <attributes xsi:type="structure:DataMember" name="dataMember" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_JYn4wOq1EemUZMITjXqp8w" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" name="lastName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_JYn4w-q1EemUZMITjXqp8w" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited/>
+    </attributes>
     <mapping target="_JYmqgOq1EemUZMITjXqp8w"/>
     <actorType demo="false" realm="sandbox">
       <claims name="email" claimType="EMAIL" attribute="//@elements.7/@attributes.0"/>
