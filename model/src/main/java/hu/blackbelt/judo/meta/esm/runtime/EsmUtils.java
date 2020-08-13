@@ -474,10 +474,11 @@ public class EsmUtils {
     }
     
     public static EList<Operation> getAllOperations(final TransferObjectType transferObjectType) {
-        final EList<Operation> newOperations = transferObjectType.getOperations();
+        final EList<Operation> operationsCollected = new BasicEList<>();
+        operationsCollected.addAll(transferObjectType.getOperations());
         final EList<TransferObjectType> visited = new BasicEList<>();
         visited.add(transferObjectType);
-        return collectInheritedOperations(transferObjectType, newOperations, visited);
+        return collectInheritedOperations(transferObjectType, operationsCollected, visited);
     }
     
     private static EList<Operation> collectInheritedOperations(final TransferObjectType transferObjectType, final EList<Operation> operationsCollected, final EList<TransferObjectType> visited) {
