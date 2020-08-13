@@ -1,7 +1,6 @@
 package hu.blackbelt.judo.meta.esm.runtime;
 
 import java.util.*;
-import java.util.function.Function;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 import java.util.stream.Collectors;
@@ -13,12 +12,8 @@ import org.eclipse.emf.common.util.BasicEList;
 import org.eclipse.emf.common.util.ECollections;
 import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.common.util.UniqueEList;
-import org.eclipse.emf.ecore.EClass;
-import org.eclipse.emf.ecore.EClassifier;
 import org.eclipse.emf.ecore.EObject;
-import org.eclipse.emf.ecore.EReference;
 import org.eclipse.emf.ecore.resource.ResourceSet;
-import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -604,11 +599,12 @@ public class EsmUtils {
     }
 
     /**
-     * Get all trasnfer object type by accesPoint relation.
-     * @param accessPoint
-     * @return
+     * Get all transfer object types by each relation of an access point.
+     * @param accessPoint TransferObjectType
+     * @return a map with the access point's relations as keys which map to the set of transfer object types (as value)
+     * available from the key relation feature (through one or more relations)
      */
-    public static Map<RelationFeature, Set<TransferObjectType>> getAllExposedTransferObjectFromAccessPoint(
+    public static Map<RelationFeature, Set<TransferObjectType>> getAllTransferObjectTypesExposedByAccessPointRelations(
             final TransferObjectType accessPoint) {
         if (!accessPoint.isAccesspoint()) {
             return Collections.emptyMap();
@@ -629,13 +625,14 @@ public class EsmUtils {
     }
 
     /**
-     * Get all exposed relation by the accessPoint relation
-     * @param accessPoint
-     * @return
+     * Get all exposed relations by each relation of an access point.
+     * @param accessPoint TransferObjectType
+     * @return a map with the access point's relations as keys which map to the set of relation features (as value)
+     * available from the key relation feature
      */
-    public static Map<RelationFeature, Set<RelationFeature>> getAllExposedTransferObjectRelationFromAccessPoint(
+    public static Map<RelationFeature, Set<RelationFeature>> getAllRelationFeaturesExposedByAccessPointRelations(
         final TransferObjectType accessPoint) {
-        return getAllExposedTransferObjectFromAccessPoint(accessPoint).entrySet().stream()
+        return getAllTransferObjectTypesExposedByAccessPointRelations(accessPoint).entrySet().stream()
                 .collect(Collectors.toMap(k -> k.getKey(),
                         v -> v.getValue().stream()
                                 .flatMap(r -> r.getRelations().stream())
@@ -645,13 +642,14 @@ public class EsmUtils {
 
     /**
      * Get all accessPoint relation where the given transfer object is accessible.
-     * @param accessPoint
-     * @param trnasferObject
-     * @return
+     * @param accessPoint TransferObjectType
+     * @param transferObjectType TransferObjectType
+     * @return set of relations which are possible edges of a path towards the transferObject from the accessPoint
      */
-    public static Set<RelationFeature> getAccessPointRelationsForTransferObject(final TransferObjectType accessPoint, final TransferObjectType trnasferObject) {
-        return getAllExposedTransferObjectFromAccessPoint(accessPoint).entrySet().stream()
-                .filter(e -> e.getValue().contains(trnasferObject))
+    public static Set<RelationFeature> getAccessPointRelationsLeadingToTransferObjectType(final TransferObjectType accessPoint,
+                                                                                          final TransferObjectType transferObjectType) {
+        return getAllTransferObjectTypesExposedByAccessPointRelations(accessPoint).entrySet().stream()
+                .filter(e -> e.getValue().contains(transferObjectType))
                 .map(e -> e.getKey()).collect(Collectors.toSet());
     }
 

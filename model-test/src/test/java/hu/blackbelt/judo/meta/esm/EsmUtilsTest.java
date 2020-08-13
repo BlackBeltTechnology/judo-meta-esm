@@ -412,16 +412,16 @@ public class EsmUtilsTest {
 
 		runEpsilon();
 
-		Map<RelationFeature, Set<TransferObjectType>> availableTransferObhects = EsmUtils.getAllExposedTransferObjectFromAccessPoint(ap);
+		Map<RelationFeature, Set<TransferObjectType>> availableTransferObhects = EsmUtils.getAllTransferObjectTypesExposedByAccessPointRelations(ap);
 		assertEquals(2, availableTransferObhects.size());
 
-		Map<RelationFeature, Set<RelationFeature>> availableFeatures = EsmUtils.getAllExposedTransferObjectRelationFromAccessPoint(ap);
+		Map<RelationFeature, Set<RelationFeature>> availableFeatures = EsmUtils.getAllRelationFeaturesExposedByAccessPointRelations(ap);
 		assertEquals(2, availableFeatures.size());
 
-		Set<RelationFeature> apFeatures = EsmUtils.getAccessPointRelationsForTransferObject(ap, t2);
+		Set<RelationFeature> apFeatures = EsmUtils.getAccessPointRelationsLeadingToTransferObjectType(ap, t2);
 		assertEquals(1, apFeatures.size());
 
-		apFeatures = EsmUtils.getAccessPointRelationsForTransferObject(ap, t4);
+		apFeatures = EsmUtils.getAccessPointRelationsLeadingToTransferObjectType(ap, t4);
 		assertEquals(2, apFeatures.size());
 
 		// TODO: make tests
