@@ -2,6 +2,7 @@ package hu.blackbelt.judo.meta.esm;
 
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
 import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newOperationBuilder;
+import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newParameterBuilder;
 import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newActorTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newDataMemberBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newEntityTypeBuilder;
@@ -9,13 +10,15 @@ import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilder
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newMappingBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newOneWayRelationMemberBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newTransferObjectTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.useEntityType;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.useTransferObjectType;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newNumericTypeBuilder;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Collections;
 import java.util.HashSet;
-import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 import org.eclipse.emf.common.util.EList;
@@ -411,5 +414,112 @@ public class EsmUtilsTest {
     	Set<TransferObjectType> descentantsT6 = esmUtils.getAllDescendantsOfTransferObjectType(t6);
     	assertEquals(1, descentantsT6.size());
     	assertTrue(descentantsT6.contains(t7));
+    }
+    
+    @Test
+	public void testGetAllOperations() throws Exception {
+        
+    	Model model = createSimpleOrderModelForCollectorUtilMethodTesting();
+    	
+		esmModel.addContent(model);
+		
+		Optional<TransferObjectType> intOrder = EsmUtils.getAllContents(model,TransferObjectType.class).filter(t -> t.getName().equals("InternationalOrder")).findAny();
+		assertEquals(0, intOrder.get().getOperations().size());
+		
+		EList<Operation> ops = EsmUtils.getAllOperations(intOrder.get());
+		assertEquals(0, intOrder.get().getOperations().size());
+		assertEquals(2, ops.size());
+		
+		Optional<Operation> archive = EsmUtils.getAllContents(model,Operation.class).filter(o -> o.getName().equals("archive")).findAny();
+		assertTrue(ops.contains(archive.get()));
+		
+		Optional<Operation> returnDamaged = EsmUtils.getAllContents(model,Operation.class).filter(o -> o.getName().equals("returnDamagedItems")).findAny();
+		assertTrue(ops.contains(returnDamaged.get()));
+    }
+    
+    public static Model createSimpleOrderModelForCollectorUtilMethodTesting() {
+        EntityType order = newEntityTypeBuilder()
+                .withName("Order")
+                .build();
+        order.setMapping(newMappingBuilder().withTarget(order).build());
+
+        EntityType internationalOrder = newEntityTypeBuilder().withName("InternationalOrder")
+        		.withGeneralizations(newGeneralizationBuilder().withTarget(order).build())
+        		.build();
+        internationalOrder.setMapping(newMappingBuilder().withTarget(internationalOrder).build());
+        
+        EntityType returnedItem = newEntityTypeBuilder().withName("ReturnedItem")
+            	.build();
+        returnedItem.setMapping(newMappingBuilder().withTarget(returnedItem).build());
+        
+        EntityType donatedItem = newEntityTypeBuilder().withName("DonatedItem")
+            	.build();
+        donatedItem.setMapping(newMappingBuilder().withTarget(donatedItem).build());
+        
+        TransferObjectType application = newTransferObjectTypeBuilder()
+                .withName("OrderApplication")
+                .withActorType(newActorTypeBuilder().withRealm("public").build())
+                .build();
+        
+        Operation archiveOperation = newOperationBuilder().withName("archive")
+        		.withOperationType(OperationType.INSTANCE)
+        		.withBinding("")
+        		.build();
+        
+        useEntityType(order).withOperations(archiveOperation).build();
+        
+        Operation returnDamagedItemsOperation = newOperationBuilder().withName("returnDamagedItems")
+        		.withOperationType(OperationType.INSTANCE)
+        		.withOutput(newParameterBuilder().withName("output").withTarget(returnedItem).withLower(1).withUpper(1).build())
+        		.withBinding("")
+        		.build();
+        
+        useEntityType(order).withOperations(returnDamagedItemsOperation).build();
+        
+        Operation donateOperation = newOperationBuilder().withName("donate")
+        		.withOperationType(OperationType.INSTANCE)
+        		.withOutput(
+        				newParameterBuilder().withName("output").withTarget(donatedItem)
+        				.withLower(0).withUpper(-1).build())
+        		.withBinding("")
+        		.build();
+        
+        useEntityType(returnedItem).withOperations(donateOperation).build();
+
+        OneWayRelationMember applicationOrders = newOneWayRelationMemberBuilder()
+        		.withName("orders")
+        		.withTarget(order)
+        		.withMemberType(MemberType.DERIVED)
+        		.withRelationKind(RelationKind.ASSOCIATION)
+        		.withGetterExpression("SimpleOrder::Order")
+        		.withCreateable(true)
+        		.withUpdateable(true)
+        		.withDeleteable(true)
+        		.withLower(0)
+        		.withUpper(-1)
+        		.build();
+        useTransferObjectType(application).withRelations(applicationOrders).build();
+        
+        OneWayRelationMember applicationIntOrders = newOneWayRelationMemberBuilder()
+        		.withName("internationalOrders")
+        		.withTarget(internationalOrder)
+        		.withMemberType(MemberType.DERIVED)
+        		.withRelationKind(RelationKind.ASSOCIATION)
+        		.withGetterExpression("SimpleOrder::InternationalOrder")
+        		.withCreateable(true)
+        		.withUpdateable(true)
+        		.withDeleteable(true)
+        		.withLower(0)
+        		.withUpper(-1)
+        		.build();
+        useTransferObjectType(application).withRelations(applicationIntOrders).build();
+        
+		Model model = newModelBuilder()
+				.withName("SimpleOrder")
+				.withElements(order,internationalOrder,returnedItem,donatedItem,application)
+				.withDemoAccessPoint(false)
+				.build();
+		
+		return model;
     }
 }
