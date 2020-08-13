@@ -1,11 +1,7 @@
 package hu.blackbelt.judo.meta.esm.runtime;
 
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
+import java.util.function.Function;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 import java.util.stream.Collectors;
@@ -17,8 +13,12 @@ import org.eclipse.emf.common.util.BasicEList;
 import org.eclipse.emf.common.util.ECollections;
 import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.common.util.UniqueEList;
+import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EClassifier;
 import org.eclipse.emf.ecore.EObject;
+import org.eclipse.emf.ecore.EReference;
 import org.eclipse.emf.ecore.resource.ResourceSet;
+import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -590,9 +590,8 @@ public class EsmUtils {
         foundTransferObjectTypes.addAll(newTransferObjectTypes);
         newTransferObjectTypes.forEach(t -> addExposedTransferObjectTypes(t, foundTransferObjectTypes));
     }
-    
-    public static Set<RelationFeature> getAllExposedRelationsFromAccessPoint(
-            final TransferObjectType accessPoint) {
+
+    public static Set<RelationFeature> getAllExposedRelationsFromAccessPoint(final TransferObjectType accessPoint) {
     	Set<TransferObjectType> types = getAllExposedTransferObjectTypesFromAccessPoint(accessPoint);
     	Set<RelationFeature> relations = types.stream().flatMap(r -> r.getAllRelations().stream()).collect(Collectors.toSet());
     	return relations;
@@ -602,6 +601,59 @@ public class EsmUtils {
     	return getAllContents(transferObjectType, TransferObjectType.class)
     			.filter(t -> getAllSuperTypes(t).contains(transferObjectType)).collect(Collectors.toSet());
     }
+
+    /**
+     * Get all trasnfer object type by accesPoint relation.
+     * @param accessPoint
+     * @return
+     */
+    public static Map<RelationFeature, Set<TransferObjectType>> getAllExposedTransferObjectFromAccessPoint(
+            final TransferObjectType accessPoint) {
+        if (!accessPoint.isAccesspoint()) {
+            return Collections.emptyMap();
+        } else {
+            final Map<RelationFeature, Set<TransferObjectType>> foundRelations = new HashMap<>();
+            accessPoint.getRelations().stream().forEach(r -> {
+                final Set<TransferObjectType> foundTransferObjectTypes = new HashSet<>();
+                foundTransferObjectTypes.add((TransferObjectType) r.getTarget());
+                addExposedTransferObjectTypes((TransferObjectType) r.getTarget(), foundTransferObjectTypes);
+                foundTransferObjectTypes.addAll(getAllSuperTypes(r.getTarget()).stream()
+                        .filter(r2 -> r2 instanceof  TransferObjectType)
+                        .map(r2 -> (TransferObjectType) r2)
+                        .collect(Collectors.toList()));
+                foundRelations.put(r, foundTransferObjectTypes);
+            });
+            return foundRelations;
+        }
+    }
+
+    /**
+     * Get all exposed relation by the accessPoint relation
+     * @param accessPoint
+     * @return
+     */
+    public static Map<RelationFeature, Set<RelationFeature>> getAllExposedTransferObjectRelationFromAccessPoint(
+        final TransferObjectType accessPoint) {
+        return getAllExposedTransferObjectFromAccessPoint(accessPoint).entrySet().stream()
+                .collect(Collectors.toMap(k -> k.getKey(),
+                        v -> v.getValue().stream()
+                                .flatMap(r -> r.getRelations().stream())
+                                .filter(r -> r.isValidMapping() && r.getTarget().isMapped())
+                                .collect(Collectors.toSet()), (v1, v2) -> v1));
+    }
+
+    /**
+     * Get all accessPoint relation where the given transfer object is accessible.
+     * @param accessPoint
+     * @param trnasferObject
+     * @return
+     */
+    public static Set<RelationFeature> getAccessPointRelationsForTransferObject(final TransferObjectType accessPoint, final TransferObjectType trnasferObject) {
+        return getAllExposedTransferObjectFromAccessPoint(accessPoint).entrySet().stream()
+                .filter(e -> e.getValue().contains(trnasferObject))
+                .map(e -> e.getKey()).collect(Collectors.toSet());
+    }
+
 
     /**
      * Get all term measures of a given measure.

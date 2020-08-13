@@ -13,10 +13,7 @@ import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newNumer
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.common.util.URI;
@@ -348,7 +345,86 @@ public class EsmUtilsTest {
     	Set<RelationFeature> relations = esmUtils.getAllExposedRelationsFromAccessPoint(ap);
     	assertEquals(5, relations.size());
     }
-    
+
+	@Test
+	void testGetAllExposedTransferObjectRelationFromAccessPointRelation() throws Exception {
+
+		EntityType e0 = newEntityTypeBuilder().withName("E0").build();
+		e0.setMapping(newMappingBuilder().withTarget(e0).build());
+		EntityType e1 = newEntityTypeBuilder().withName("E1").build();
+		e1.setMapping(newMappingBuilder().withTarget(e1).build());
+		EntityType e2 = newEntityTypeBuilder().withName("E2").withGeneralizations(newGeneralizationBuilder().withTarget(e1).build()).build();
+		e2.setMapping(newMappingBuilder().withTarget(e2).build());
+		EntityType e3 = newEntityTypeBuilder().withName("E3").build();
+		e3.setMapping(newMappingBuilder().withTarget(e3).build());
+		EntityType e4 = newEntityTypeBuilder().withName("E4").withGeneralizations(newGeneralizationBuilder().withTarget(e3).build()).build();
+		e4.setMapping(newMappingBuilder().withTarget(e4).build());
+		EntityType e5 = newEntityTypeBuilder().withName("E5").withGeneralizations(newGeneralizationBuilder().withTarget(e2).build(),newGeneralizationBuilder().withTarget(e4).build()).build();
+		e5.setMapping(newMappingBuilder().withTarget(e5).build());
+
+		TransferObjectType ap = newTransferObjectTypeBuilder().withName("AP").withActorType(newActorTypeBuilder().build()).build();
+		ap.setMapping(newMappingBuilder().withTarget(e0).build());
+		TransferObjectType t1 = newTransferObjectTypeBuilder().withName("T1").build();
+		t1.setMapping(newMappingBuilder().withTarget(e1).build());
+		TransferObjectType t2 = newTransferObjectTypeBuilder().withName("T2").withGeneralizations(newGeneralizationBuilder().withTarget(t1).build()).build();
+		t2.setMapping(newMappingBuilder().withTarget(e2).build());
+		TransferObjectType t3 = newTransferObjectTypeBuilder().withName("T3").build();
+		t3.setMapping(newMappingBuilder().withTarget(e3).build());
+		TransferObjectType t4 = newTransferObjectTypeBuilder().withName("T4").withGeneralizations(newGeneralizationBuilder().withTarget(t3).build()).build();
+		t4.setMapping(newMappingBuilder().withTarget(e4).build());
+		TransferObjectType t5 = newTransferObjectTypeBuilder().withName("T5").withGeneralizations(newGeneralizationBuilder().withTarget(t2).build(),newGeneralizationBuilder().withTarget(t4).build()).build();
+		t5.setMapping(newMappingBuilder().withTarget(e5).build());
+
+		OneWayRelationMember e0e5 = newOneWayRelationMemberBuilder().withName("e0e5").withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+				.withTarget(e5).build();
+		e0e5.setBinding(e0e5);
+		e0.getRelations().add(e0e5);
+		OneWayRelationMember t0t5 = newOneWayRelationMemberBuilder().withName("t0t5").withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+				.withTarget(t5).build();
+		t0t5.setBinding(e0e5);
+		ap.getRelations().add(t0t5);
+
+
+		OneWayRelationMember e0e4 = newOneWayRelationMemberBuilder().withName("e0e4").withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+				.withTarget(e4).build();
+		e0e4.setBinding(e0e4);
+		e0.getRelations().add(e0e4);
+		OneWayRelationMember t0t4 = newOneWayRelationMemberBuilder().withName("t0t4").withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+				.withTarget(t4).build();
+		t0t4.setBinding(e0e4);
+		ap.getRelations().add(t0t4);
+
+
+		OneWayRelationMember e5e4 = newOneWayRelationMemberBuilder().withName("e5e4").withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+				.withTarget(e4).build();
+		e5e4.setBinding(e5e4);
+		e5.getRelations().add(e5e4);
+		OneWayRelationMember t5t4 = newOneWayRelationMemberBuilder().withName("t5t4").withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+				.withTarget(t4).build();
+		t5t4.setBinding(e5e4);
+		t5.getRelations().add(t5t4);
+
+		Model m = newModelBuilder().withName("M").withElements(ap, e0,e1,e2,e3,e4,e5,ap,t1,t2,t3,t4,t5).build();
+		esmModel.addContent(m);
+
+		runEpsilon();
+
+		Map<RelationFeature, Set<TransferObjectType>> availableTransferObhects = EsmUtils.getAllExposedTransferObjectFromAccessPoint(ap);
+		assertEquals(2, availableTransferObhects.size());
+
+		Map<RelationFeature, Set<RelationFeature>> availableFeatures = EsmUtils.getAllExposedTransferObjectRelationFromAccessPoint(ap);
+		assertEquals(2, availableFeatures.size());
+
+		Set<RelationFeature> apFeatures = EsmUtils.getAccessPointRelationsForTransferObject(ap, t2);
+		assertEquals(1, apFeatures.size());
+
+		apFeatures = EsmUtils.getAccessPointRelationsForTransferObject(ap, t4);
+		assertEquals(2, apFeatures.size());
+
+		// TODO: make tests
+	}
+
+
     @Test
     void testgetAllDescendantsOfTransferObjectType() throws Exception {
     	
