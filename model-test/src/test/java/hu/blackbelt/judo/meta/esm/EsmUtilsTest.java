@@ -418,10 +418,10 @@ public class EsmUtilsTest {
 		Map<RelationFeature, Set<RelationFeature>> availableFeatures = EsmUtils.getAllRelationFeaturesExposedByAccessPointRelations(ap);
 		assertEquals(2, availableFeatures.size());
 
-		Set<RelationFeature> apFeatures = EsmUtils.getAccessPointRelationsLeadingToTransferObjectType(ap, t2);
+		Set<RelationFeature> apFeatures = EsmUtils.getExposedRelationsFromAccessPointToTransferObjectType(ap, t2);
 		assertEquals(1, apFeatures.size());
 
-		apFeatures = EsmUtils.getAccessPointRelationsLeadingToTransferObjectType(ap, t4);
+		apFeatures = EsmUtils.getExposedRelationsFromAccessPointToTransferObjectType(ap, t4);
 		assertEquals(2, apFeatures.size());
 
 		// TODO: make tests
@@ -511,6 +511,38 @@ public class EsmUtilsTest {
 		
 		Optional<Operation> returnDamaged = EsmUtils.getAllContents(model,Operation.class).filter(o -> o.getName().equals("returnDamagedItems")).findAny();
 		assertTrue(ops.contains(returnDamaged.get()));
+    }
+    
+    @Test
+	public void testGetAllExposedOperationsFromAccessPoint() throws Exception {
+        
+    	Model model = createSimpleOrderModelForCollectorUtilMethodTesting();
+    	
+		esmModel.addContent(model);
+		
+		Optional<TransferObjectType> application = EsmUtils.getAllContents(model,TransferObjectType.class).filter(t -> t.getName().equals("OrderApplication")).findAny();
+		
+		Set<Operation> ops = EsmUtils.getAllExposedOperationsFromAccessPoint(application.get());
+		assertEquals(3, ops.size());
+		Optional<Operation> archive = EsmUtils.getAllContents(model,Operation.class).filter(o -> o.getName().equals("archive")).findAny();
+		assertTrue(ops.contains(archive.get()));
+		Optional<Operation> returnDamaged = EsmUtils.getAllContents(model,Operation.class).filter(o -> o.getName().equals("returnDamagedItems")).findAny();
+		assertTrue(ops.contains(returnDamaged.get()));
+		Optional<Operation> donate = EsmUtils.getAllContents(model,Operation.class).filter(o -> o.getName().equals("donate")).findAny();
+		assertTrue(ops.contains(donate.get()));
+    }
+    
+    @Test
+    public void testGetAllExposedTransferObjectTypesFromAccessPointIncludingOutputTypes() throws Exception {
+
+    	Model model = createSimpleOrderModelForCollectorUtilMethodTesting();
+    	
+		esmModel.addContent(model);
+		
+		Optional<TransferObjectType> application = EsmUtils.getAllContents(model,TransferObjectType.class).filter(t -> t.getName().equals("OrderApplication")).findAny();
+		
+		Set<TransferObjectType> types = EsmUtils.getAllExposedTransferObjectTypesFromAccessPointIncludingOutputTypes(application.get());
+		assertEquals(4, types.size());
     }
     
     public static Model createSimpleOrderModelForCollectorUtilMethodTesting() {
