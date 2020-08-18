@@ -356,6 +356,17 @@ public class Services {
     	return true;
     }
 
+    public static boolean hasAttributeBinding(TransferObjectType self, DataFeature dataFeature) {
+    	for (Iterator<DataFeature> iterator = self.getAllAttributes().iterator(); iterator.hasNext();) {
+    		DataMember attr = (DataMember)iterator.next();
+    		
+    		if (attr.getMemberType() == MemberType.MAPPED && attr.getBinding() == dataFeature) {
+    			return true;
+    		}
+        }    	
+    	return false;
+    }
+    
     public static DataMember createAttributeBinding(TransferObjectType self, DataFeature dataFeature) {
     	DataMember attr = StructureFactory.eINSTANCE.createDataMember();
     	
@@ -372,6 +383,17 @@ public class Services {
     	return attr;
     }
     
+    public static boolean hasRelationBinding(TransferObjectType self, RelationFeature relationFeature) {
+    	for (Iterator<RelationFeature> iterator = self.getAllRelations().iterator(); iterator.hasNext();) {
+    		OneWayRelationMember relation = (OneWayRelationMember)iterator.next();
+    		
+    		if (relation.getMemberType() == MemberType.MAPPED && relation.getBinding() == relationFeature) {
+    			return true;
+    		}
+        }    	
+    	return false;
+    }
+
     public static OneWayRelationMember createRelationBinding(TransferObjectType self, RelationFeature relationFeature) {
     	OneWayRelationMember rel = StructureFactory.eINSTANCE.createOneWayRelationMember();
     	
@@ -390,6 +412,17 @@ public class Services {
     	return rel;
     }
     
+    public static boolean hasOperationBinding(TransferObjectType self, Operation operation) {
+    	for (Iterator<Operation> iterator = self.getOperations().iterator(); iterator.hasNext();) {
+    		Operation op = (Operation)iterator.next();
+    		
+    		if (op.getOperationType() == OperationType.MAPPED && op.getBinding().equals(operation.getName())) {
+    			return true;
+    		}
+        }    	
+    	return false;
+    }
+
     public static Operation createOperationBinding(TransferObjectType self, Operation operation) {
     	Operation op = OperationFactory.eINSTANCE.createOperation();
     	

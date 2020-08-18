@@ -1501,7 +1501,9 @@
                 <initialOperation>
                   <firstModelOperations xsi:type="tool_1:For" expression="aql:views->first().target.oclAsType(structure::TransferObjectType).mapping.target.getAllAttributes()" iteratorName="attr">
                     <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:views->first().target">
-                      <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::TransferObjectType).createAttributeBinding(attr)"/>
+                      <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:not self.oclAsType(structure::TransferObjectType).hasAttributeBinding(attr)">
+                        <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::TransferObjectType).createAttributeBinding(attr)"/>
+                      </subModelOperations>
                     </subModelOperations>
                   </firstModelOperations>
                 </initialOperation>
@@ -1511,7 +1513,9 @@
                 <initialOperation>
                   <firstModelOperations xsi:type="tool_1:For" expression="aql:views->first().target.oclAsType(structure::TransferObjectType).mapping.target.getAllRelations()" iteratorName="relation">
                     <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:views->first().target">
-                      <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::TransferObjectType).createRelationBinding(relation)"/>
+                      <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:not self.oclAsType(structure::TransferObjectType).hasRelationBinding(relation)">
+                        <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::TransferObjectType).createRelationBinding(relation)"/>
+                      </subModelOperations>
                     </subModelOperations>
                   </firstModelOperations>
                 </initialOperation>
@@ -1521,7 +1525,9 @@
                 <initialOperation>
                   <firstModelOperations xsi:type="tool_1:For" expression="aql:views->first().target.oclAsType(structure::TransferObjectType).mapping.target.oclAsType(structure::EntityType).getAllOperations()" iteratorName="operation">
                     <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:views->first().target">
-                      <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::TransferObjectType).createOperationBinding(operation)"/>
+                      <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:operation.operationType &lt;> operation::OperationType::STATIC and not self.oclAsType(structure::TransferObjectType).hasOperationBinding(operation)">
+                        <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::TransferObjectType).createOperationBinding(operation)"/>
+                      </subModelOperations>
                     </subModelOperations>
                   </firstModelOperations>
                 </initialOperation>
