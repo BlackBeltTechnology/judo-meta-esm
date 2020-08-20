@@ -992,35 +992,6 @@
         </components>
       </view>
     </elements>
-    <elements xsi:type="structure:TransferObjectType" name="AdminAP">
-      <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="allInternationalOrders" target="_s8DTzP8MEem4dONaAfrVDg" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::InternationalOrder">
-        <inherited/>
-      </relations>
-      <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="allShippers" target="_s8EiBv8MEem4dONaAfrVDg" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Shipper">
-        <inherited/>
-      </relations>
-      <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="allInternalUsers" target="//@elements.7" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Employee">
-        <inherited/>
-      </relations>
-      <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="products" target="_s8D6-P8MEem4dONaAfrVDg" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="false" updateable="false" deleteable="false" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Product">
-        <inherited/>
-      </relations>
-      <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="categories" target="_JYpGxeq1EemUZMITjXqp8w" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="false" updateable="false" deleteable="false" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Category">
-        <inherited/>
-      </relations>
-      <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="//@elements.2/@elements.5/@attributes.0" identifier="false" memberType="MAPPED"/>
-      <attributes xsi:type="structure:DataMember" name="dataMember" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_JYn4wOq1EemUZMITjXqp8w" getterExpression="" identifier="false" memberType="MAPPED">
-        <inherited/>
-      </attributes>
-      <attributes xsi:type="structure:DataMember" name="lastName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_JYn4w-q1EemUZMITjXqp8w" getterExpression="" identifier="false" memberType="MAPPED">
-        <inherited/>
-      </attributes>
-      <mapping target="_JYmqgOq1EemUZMITjXqp8w"/>
-      <operations name="createJudoTechnologyKeycloakUsers" customImplementation="false" body="var northwind::entities::Employee test_user = new northwind::entities::Employee(email = &quot;test.user@example.com&quot;, firstName = &quot;User&quot;, lastName = &quot;Test&quot;)&#xA;var northwind::entities::Employee test_admin = new northwind::entities::Employee(email = &quot;test.admin@example.com&quot;, firstName = &quot;Admin&quot;, lastName = &quot;Test&quot;, isAdmin = true)&#xA;" stateful="true" operationType="STATIC" binding="" initializer="true">
-        <inherited/>
-      </operations>
-      <actorType demo="false" realm=""/>
-    </elements>
   </elements>
   <elements xsi:type="structure:TransferObjectType" name="ExternalAP">
     <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="allProducts" target="_s8D6-P8MEem4dONaAfrVDg" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Product">
@@ -1097,5 +1068,34 @@
     <actorType demo="false" realm="sandbox">
       <claims name="email" claimType="EMAIL" attribute="//@elements.7/@attributes.0"/>
     </actorType>
+  </elements>
+  <elements xsi:type="structure:TransferObjectType" name="AdminAP">
+    <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="allInternationalOrders" target="_s8DTzP8MEem4dONaAfrVDg" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::InternationalOrder">
+      <inherited/>
+    </relations>
+    <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="allShippers" target="_s8EiBv8MEem4dONaAfrVDg" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Shipper">
+      <inherited/>
+    </relations>
+    <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="allInternalUsers" target="//@elements.7" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Employee">
+      <inherited/>
+    </relations>
+    <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="products" target="_s8D6-P8MEem4dONaAfrVDg" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="false" updateable="false" deleteable="false" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Product">
+      <inherited/>
+    </relations>
+    <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="categories" target="_JYpGxeq1EemUZMITjXqp8w" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="false" updateable="false" deleteable="false" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Category">
+      <inherited/>
+    </relations>
+    <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="//@elements.2/@elements.5/@attributes.0" identifier="false" memberType="MAPPED"/>
+    <attributes xsi:type="structure:DataMember" name="dataMember" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_JYn4wOq1EemUZMITjXqp8w" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" name="lastName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_JYn4w-q1EemUZMITjXqp8w" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited/>
+    </attributes>
+    <mapping target="_JYmqgOq1EemUZMITjXqp8w"/>
+    <operations name="createJudoTechnologyKeycloakUsers" customImplementation="false" body="var northwind::entities::Employee test_user = new northwind::entities::Employee(email = &quot;test.user@example.com&quot;, firstName = &quot;User&quot;, lastName = &quot;Test&quot;)&#xA;var northwind::entities::Employee test_admin = new northwind::entities::Employee(email = &quot;test.admin@example.com&quot;, firstName = &quot;Admin&quot;, lastName = &quot;Test&quot;, isAdmin = true)&#xA;" stateful="true" operationType="STATIC" binding="" initializer="true">
+      <inherited/>
+    </operations>
+    <actorType demo="false" realm=""/>
   </elements>
 </namespace:Model>
