@@ -131,7 +131,7 @@
             ecoreFeature="ecore:EReference esm.ecore#//structure/PrimitiveTypedElement/dataType"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/PrimitiveTypedElement/required"/>
         <genOperations ecoreOperation="esm.ecore#//structure/PrimitiveTypedElement/getDisplayLabel"
-            body="return this.getName() + &quot; : &quot; + this.getDataType().getDisplayLabel();"/>
+            body="String label = this.getName() + &quot; : &quot;;&#xA;if (this.getDataType() != null) label += this.getDataType().getDisplayLabel();&#xA;return label;"/>
       </genClasses>
       <genClasses image="false" ecoreClass="esm.ecore#//structure/ReferenceTypedElement"/>
       <genClasses ecoreClass="esm.ecore#//structure/StaticNavigation">
