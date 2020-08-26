@@ -49,24 +49,6 @@ context ESM!OneWayRelationMember {
         message: "Transient one way relation: " + self.name + " in: " + self.eContainer.name + " cannot be composition."
     }
     
-    constraint NotCreatableIfTransient {
-        guard: self.satisfies("ContainerIsNotEntityTypeIfTransient")
-        check: not self.isCreateAllowed()
-        message: "Transient one way relation: " + self.name + " in: " + self.eContainer.name + " cannot be creatable."
-    }
-    
-    constraint NotUpdateableIfTransient {
-        guard: self.satisfies("ContainerIsNotEntityTypeIfTransient")
-        check: not self.isUpdateAllowed()
-        message: "Transient one way relation: " + self.name + " in: " + self.eContainer.name + " cannot be updateable."
-    }
-    
-    constraint NotDeleteableIfTransient {
-        guard: self.satisfies("ContainerIsNotEntityTypeIfTransient")
-        check: not self.isDeleteAllowed()
-        message: "Transient one way relation: " + self.name + " in: " + self.eContainer.name + " cannot be deletable."
-    }
-    
     constraint AggregationIfTransient {
         check: self.isAggregation
         message: "Relation: " + self.name + " (in: " + self.eContainer.name + ") must be aggregation if transient."
