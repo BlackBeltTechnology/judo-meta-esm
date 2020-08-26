@@ -556,31 +556,51 @@
             <copiedElement name="copiedElement"/>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:copiedElement.oclIsTypeOf(structure::EntityType)">
+                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:copiedElement.oclIsKindOf(structure::Class)">
                   <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:container">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="elements" valueExpression="aql:copiedElement"/>
-                    <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:copiedElement.oclAsType(structure::EntityType)">
-                      <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" containerViewExpression="var:containerView"/>
-                      <subModelOperations xsi:type="tool_1:For" expression="aql:self.relations->filter(structure::TwoWayRelationMember)">
+                  </subModelOperations>
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:copiedElement.oclAsType(structure::Class)">
+                    <subModelOperations xsi:type="tool_1:For" expression="aql:self.relations->filter(structure::TwoWayRelationMember)">
+                      <subModelOperations xsi:type="tool_1:RemoveElement"/>
+                    </subModelOperations>
+                    <subModelOperations xsi:type="tool_1:For" expression="aql:self.relations">
+                      <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:i.target = null">
+                        <subModelOperations xsi:type="tool_1:RemoveElement"/>
+                      </subModelOperations>
+                    </subModelOperations>
+                    <subModelOperations xsi:type="tool_1:For" expression="aql:self.generalizations">
+                      <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:i.target = null">
+                        <subModelOperations xsi:type="tool_1:RemoveElement"/>
+                      </subModelOperations>
+                    </subModelOperations>
+                  </subModelOperations>
+                </subModelOperations>
+                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:copiedElement.oclIsKindOf(structure::TransferObjectType)">
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:copiedElement.oclAsType(structure::TransferObjectType)">
+                    <subModelOperations xsi:type="tool_1:For" expression="aql:self.mapping">
+                      <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:i.target = null">
                         <subModelOperations xsi:type="tool_1:RemoveElement"/>
                       </subModelOperations>
                     </subModelOperations>
                   </subModelOperations>
                 </subModelOperations>
                 <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:copiedElement.oclIsTypeOf(structure::TransferObjectType)">
-                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:container">
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="elements" valueExpression="aql:copiedElement"/>
-                    <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:copiedElement.oclAsType(structure::TransferObjectType)">
-                      <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" containerViewExpression="var:containerView"/>
-                    </subModelOperations>
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:copiedElement.oclAsType(structure::TransferObjectType)">
+                    <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" containerViewExpression="var:containerView"/>
+                  </subModelOperations>
+                </subModelOperations>
+                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:copiedElement.oclIsTypeOf(structure::EntityType)">
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:copiedElement.oclAsType(structure::EntityType)">
+                    <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" containerViewExpression="var:containerView"/>
                   </subModelOperations>
                 </subModelOperations>
                 <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:copiedElement.oclIsTypeOf(type::EnumerationType)">
                   <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:container">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="elements" valueExpression="aql:copiedElement"/>
-                    <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:copiedElement.oclAsType(type::EnumerationType)">
-                      <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='Enumeration']" containerViewExpression="var:containerView"/>
-                    </subModelOperations>
+                  </subModelOperations>
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:copiedElement.oclAsType(type::EnumerationType)">
+                    <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='Enumeration']" containerViewExpression="var:containerView"/>
                   </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
@@ -637,6 +657,11 @@
             </initialOperation>
           </ownedTools>
         </toolSections>
+        <decorationDescriptionsSet>
+          <decorationDescriptions xsi:type="description_1:MappingBasedDecoration" name="C_ClassCreateable" position="NORTH_EAST" distributionDirection="HORIZONTAL" preconditionExpression="aql:element.oclAsType(structure::Class).createable" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/C_8.png" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']"/>
+          <decorationDescriptions xsi:type="description_1:MappingBasedDecoration" name="B_ClassUpdateable" position="NORTH_EAST" distributionDirection="HORIZONTAL" preconditionExpression="aql:element.oclAsType(structure::Class).updateable" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/U_8.png" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']"/>
+          <decorationDescriptions xsi:type="description_1:MappingBasedDecoration" name="A_ClassDeleteable" position="NORTH_EAST" distributionDirection="HORIZONTAL" preconditionExpression="aql:element.oclAsType(structure::Class).deleteable" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/D_8.png" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']"/>
+        </decorationDescriptionsSet>
         <customization>
           <vsmElementCustomizations xsi:type="description:VSMElementCustomization" predicateExpression="aql:self.oclIsKindOf(structure::RelationFeatureReference) and self.getMember().oclIsTypeOf(structure::TwoWayRelationMember)">
             <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationCompartment']/@subNodeMappings[name='Relation']/@style //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationCompartment']/@subNodeMappings[name='InheritedRelation']/@style" attributeName="iconPath" value="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-2-dir.png"/>
@@ -802,7 +827,7 @@
               <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
             </style>
           </subContainerMappings>
-          <style xsi:type="style:FlatContainerStyleDescription" borderSizeComputationExpression="2" borderColor="//@userColorsPalettes[name='Palette1']/@entries[name='EntityBorder']" labelSize="10" labelExpression="aql:if view.eContainer().oclAsType(viewpoint::DSemanticDecorator).target &lt;> self.eContainer() then '(...)::' + self.name else self.name endif" labelColor="//@userColorsPalettes[name='Palette1']/@entries[name='EntityHeaderFont']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/entity.png" tooltipExpression="aql:self.oclAsType(namespace::NamedElement).getFQName()" roundedCorner="true" widthComputationExpression="15" backgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='EntityBody']" foregroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='EntityHeader']">
+          <style xsi:type="style:FlatContainerStyleDescription" borderSizeComputationExpression="2" borderColor="//@userColorsPalettes[name='Palette1']/@entries[name='EntityBorder']" labelSize="10" labelExpression="aql:if view.eContainer().oclAsType(viewpoint::DSemanticDecorator).target &lt;> self.eContainer() then '(...)::' + self.getDisplayLabel() else self.getDisplayLabel() endif" labelColor="//@userColorsPalettes[name='Palette1']/@entries[name='EntityHeaderFont']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/entity.png" tooltipExpression="aql:self.oclAsType(namespace::NamedElement).getFQName()" roundedCorner="true" widthComputationExpression="15" backgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='EntityBody']" foregroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='EntityHeader']">
             <labelFormat>bold</labelFormat>
           </style>
         </containerMappings>
@@ -1346,7 +1371,7 @@
             <centerLabelStyleDescription showIcon="false" labelExpression="≪ Mapping ≫" labelColor="//@userColorsPalettes[name='Palette1']/@entries[name='Mapping']"/>
           </style>
         </edgeMappings>
-        <edgeMappings name="TransferRelation" preconditionExpression="aql:self.isEnabled()" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.2/@ownedTools[name='deleteRelation']" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" targetFinderExpression="aql:self.getMember().target" sourceFinderExpression="aql:self.getMember().eContainer()" domainClass="structure::RelationFeature" useDomainElement="true" reconnections="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.3/@ownedTools[name='reconnectTargetRelation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.3/@ownedTools[name='reconnectSourceRelation']">
+        <edgeMappings name="TransferRelation" preconditionExpression="aql:self.isEnabled()" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.2/@ownedTools[name='deleteRelation']" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" targetFinderExpression="aql:self.getMember().target" sourceFinderExpression="aql:self.getMember().eContainer()" domainClass="structure::OneWayRelationMember" useDomainElement="true" reconnections="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.3/@ownedTools[name='reconnectTargetRelation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.3/@ownedTools[name='reconnectSourceRelation']">
           <style strokeColor="//@userColorsPalettes[name='Palette1']/@entries[name='TransferRelation']" sizeComputationExpression="2" routingStyle="manhattan">
             <endLabelStyleDescription showIcon="false" labelExpression="aql:self.getMember().getLineDisplayLabel()" labelColor="//@userColorsPalettes[name='Palette1']/@entries[name='TransferRelationFont']"/>
           </style>
@@ -1357,6 +1382,14 @@
         <edgeMappings name="InheritedTransferRelation" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" targetFinderExpression="aql:self.getMember().target" sourceFinderExpression="aql:self.getMember().eContainer().oclAsType(structure::TransferObjectType).getAllSubtypes()" domainClass="structure::InheritedRelationFeatureReference" useDomainElement="true">
           <style strokeColor="//@userColorsPalettes[name='Palette1']/@entries[name='InheritedRelation']" sizeComputationExpression="2" routingStyle="manhattan">
             <endLabelStyleDescription showIcon="false" labelExpression="aql:self.getMember().getLineDisplayLabel()" labelColor="//@userColorsPalettes[name='Palette1']/@entries[name='InheritedRelationFont']"/>
+          </style>
+        </edgeMappings>
+        <edgeMappings name="TransferRelationPair" preconditionExpression="aql:source.memberType = structure::MemberType::MAPPED and source.binding.oclIsTypeOf(structure::TwoWayRelationMember) and source.binding.oclAsType(structure::TwoWayRelationMember).primary" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']" targetFinderExpression="aql:self.binding.oclAsType(structure::TwoWayRelationMember).partner.eInverse('binding')->select(r | r.eContainer() = self.target and r.target = self.eContainer())">
+          <style lineStyle="dash" targetArrow="NoDecoration" sizeComputationExpression="2">
+            <strokeColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+            <centerLabelStyleDescription labelSize="12">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            </centerLabelStyleDescription>
           </style>
         </edgeMappings>
         <containerMappings name="TransferObjectType" detailDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.7/@ownedTools[name='createTransferObjectView'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.7/@ownedTools[name='createTransferObjectForm'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.7/@ownedTools[name='createTransferObjectTable']" navigationDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.7/@ownedTools[name='navigateView'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.7/@ownedTools[name='navigateForm'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.7/@ownedTools[name='navigateTable']" pasteDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.9/@ownedTools[name='pasteMemberToTransferObject']" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType) and not self.isDemoAccesspoint()" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.2/@ownedTools[name='deleteTransferObjectType']" labelDirectEdit="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='editLabel']" createElements="false" domainClass="structure::TransferObjectType" childrenPresentation="VerticalStack">
@@ -3942,6 +3975,7 @@
     <categories name="EntityType">
       <pages name="EntityType::Main" labelExpression="Entity" domainClass="structure::EntityType" semanticCandidateExpression="aql:self" groups="//@extensions.4/@categories.0/@groups.0"/>
       <pages name="EntityType::SuperTypes" labelExpression="Supertypes" domainClass="structure::EntityType" semanticCandidateExpression="aql:self" groups="//@extensions.4/@categories.0/@groups.1"/>
+      <pages name="EntitType::CRUD" labelExpression="CRUD" domainClass="structure::EntityType" semanticCandidateExpression="var:self" groups="//@extensions.4/@categories.0/@groups.2"/>
       <pages name="EntitType::Realm" labelExpression="Realm" domainClass="structure::EntityType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.isAccesspoint()" groups="//@extensions.5/@categories.0/@groups.2"/>
       <groups name="EntityType::PropertiesGroup" domainClass="structure::EntityType" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.1">
         <controls xsi:type="properties:RadioDescription" name="EntityType::PropertiesGroup::Abstract" labelExpression="Abstract:" helpExpression="An entity can be defined as abstract. An abstract entity can not be instantiated, it is intended to be inherited by other entities." valueExpression="aql:self.abstract" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
@@ -3975,6 +4009,38 @@
       </groups>
       <groups name="EntityType::SupertypesGroup" labelExpression="aql:'Supertypes of ' + self.getFQName()" domainClass="structure::EntityType" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:ListDescription" name="EntityType::SupertypesGroup::SuperTypes" labelExpression="Supertypes:" helpExpression="The list of parent entities from which the entity inherits attributes and relations." valueExpression="aql:self.getSuperClasses()" displayExpression="aql:value.getFQName()"/>
+      </groups>
+      <groups name="EntityType::CRUDGroup" labelExpression="aql:'CRUD of ' + self.getFQName()" domainClass="structure::Class" semanticCandidateExpression="var:self">
+        <controls xsi:type="properties:RadioDescription" name="EntityType::CRUDGroup::Createable" labelExpression="Create is allowed:" helpExpression="If create is allowed external clients are allowed to create instances." isEnabledExpression="aql:not self.isAbstract()" valueExpression="aql:self.createable" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::EntityType)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="createable" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="EntityType::CRUDGroup::Updateable" labelExpression="Update is allowed:" helpExpression="If update is allowed external clients are allowed to modify the attributes and associations of instances." valueExpression="aql:self.updateable" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::EntityType)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="updateable" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="EntityType::CRUDGroup::Deleteable" labelExpression="Delete is allowed:" helpExpression="If delete is allowed external clients are allowed to delete an instances." valueExpression="aql:self.deleteable" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::EntityType)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="deleteable" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
       </groups>
     </categories>
     <categories name="EntityAttribute">
@@ -4215,7 +4281,17 @@
         </controls>
       </groups>
       <groups name="OneWayRelation::CRUDGroup" labelExpression="aql:'CRUD of ' + self.getMember().getFQName() + ' ' + self.getMember().getCRUDLabel()" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::CRUDGroup::Createable" labelExpression="Create is allowed:" helpExpression="If create is allowed external clients are allowed to create instances in the association." isEnabledExpression="aql:self.isEnabled() and not self.getMember().target.isAbstract()" valueExpression="aql:self.getMember().createable" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::CRUDGroup::TargetDefined" labelExpression="Defined by:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().targetDefinedCRUD" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Target' else 'Relation' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="targetDefinedCRUD" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::CRUDGroup::Createable" labelExpression="Create is allowed:" helpExpression="If create is allowed external clients are allowed to create instances in the association." isEnabledExpression="aql:self.isEnabled() and not self.getMember().target.isAbstract() and not self.getMember().targetDefinedCRUD" valueExpression="aql:self.getMember().isCreateAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="createable" valueExpression="var:newValue"/>
@@ -4225,7 +4301,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::CRUDGroup::Updateable" labelExpression="Update is allowed:" helpExpression="If update is allowed external clients are allowed to modify the attributes and associations of instances in the association." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().isUpdateAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::CRUDGroup::Updateable" labelExpression="Update is allowed:" helpExpression="If update is allowed external clients are allowed to modify the attributes and associations of instances in the association." isEnabledExpression="aql:self.isEnabled() and not self.getMember().targetDefinedCRUD" valueExpression="aql:self.getMember().isUpdateAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="updateable" valueExpression="var:newValue"/>
@@ -4235,7 +4311,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::CRUDGroup::Deleteable" labelExpression="Delete is allowed:" helpExpression="If delete is allowed external clients are allowed to delete an instances from the association." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().isDeleteAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::CRUDGroup::Deleteable" labelExpression="Delete is allowed:" helpExpression="If delete is allowed external clients are allowed to delete an instances from the association." isEnabledExpression="aql:self.isEnabled() and not self.getMember().targetDefinedCRUD" valueExpression="aql:self.getMember().isDeleteAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="deleteable" valueExpression="var:newValue"/>
@@ -4334,6 +4410,7 @@
     <categories name="TransferObjectType">
       <pages name="TransferObjectType::Main" labelExpression="TransferObject" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.0/@groups.0 //@extensions.5/@categories.0/@groups.1"/>
       <pages name="TransferObjectType::Mixins" labelExpression="Mixins" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.0/@groups.3"/>
+      <pages name="TransferObjectType::CRUD" labelExpression="CRUD" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType) and self.isMapped()" groups="//@extensions.4/@categories.0/@groups.2"/>
       <pages name="TransferObjectType::Realm" labelExpression="Realm" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType) and self.isAccesspoint()" groups="//@extensions.5/@categories.0/@groups.2"/>
       <groups name="TransferObjectType::PropertiesGroup" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.1">
         <controls xsi:type="properties:RadioDescription" name="TransferObjectType::PropertiesGroup::AccessPoint" labelExpression="Accesspoint:" helpExpression="Accesspoints are the gates for the external clients to access the services provided by your application. That is, an accesspoint exposes services to the outside world. We can consider the accesspoints as the embodiments of external clients within the application." isEnabledExpression="aql:not self.isDemoAccesspoint()" valueExpression="aql:self.isAccesspoint()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
@@ -4563,7 +4640,7 @@
           </initialOperation>
         </actions>
       </pages>
-      <pages name="TransferObjectRelation::CRUD" labelExpression="CRUD" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getMember().isCRUDAllowed()" groups="//@extensions.5/@categories.2/@groups.4">
+      <pages name="TransferObjectRelation::CRUD" labelExpression="CRUD" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getMember().memberType &lt;> structure::MemberType::TRANSIENT" groups="//@extensions.5/@categories.2/@groups.4">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember().moveUp()"/>

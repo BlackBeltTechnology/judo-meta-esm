@@ -187,7 +187,7 @@
       <terms xmi:id="_-tLTAp6uEeqqgIOyVU58vg" exponent="-1" unit="_-tLSk56uEeqqgIOyVU58vg"/>
     </elements>
   </elements>
-  <elements xsi:type="structure:EntityType" name="Person">
+  <elements xsi:type="structure:EntityType" name="Person" createable="false" updateable="false" deleteable="false" abstract="true">
     <attributes xsi:type="structure:DataMember" name="firstName" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="//@elements.2/@attributes.0" getterExpression="">
       <inherited/>
     </attributes>
@@ -199,7 +199,7 @@
     </attributes>
     <mapping target="//@elements.2"/>
   </elements>
-  <elements xsi:type="structure:EntityType" name="Course">
+  <elements xsi:type="structure:EntityType" name="Course" createable="false" updateable="false" deleteable="false">
     <relations xsi:type="structure:TwoWayRelationMember" upper="1" name="teacher" target="//@elements.10" partner="//@elements.10/@relations.0">
       <inherited/>
     </relations>
@@ -211,7 +211,7 @@
     </attributes>
     <mapping target="//@elements.3"/>
   </elements>
-  <elements xsi:type="structure:EntityType" name="Attendance">
+  <elements xsi:type="structure:EntityType" name="Attendance" createable="false" updateable="false" deleteable="false">
     <relations xsi:type="structure:TwoWayRelationMember" lower="1" upper="1" name="course" target="//@elements.3" partner="//@elements.3/@relations.1">
       <inherited/>
     </relations>
@@ -236,7 +236,7 @@
       <inherited/>
     </operations>
   </elements>
-  <elements xsi:type="structure:EntityType" name="Grade">
+  <elements xsi:type="structure:EntityType" name="Grade" createable="false" updateable="false" deleteable="false">
     <attributes xsi:type="structure:DataMember" name="points" dataType="_-tKrdJ6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="//@elements.5/@attributes.0" getterExpression="">
       <inherited/>
     </attributes>
@@ -248,14 +248,14 @@
     </attributes>
     <mapping target="//@elements.5"/>
   </elements>
-  <elements xsi:type="structure:EntityType" name="Gradebook">
+  <elements xsi:type="structure:EntityType" name="Gradebook" createable="false" updateable="false" deleteable="false">
     <mapping target="//@elements.6"/>
     <operations name="initGradebook" customImplementation="false" body="var Gradebook::Student student_1 = new Gradebook::Student(studentID = &quot;id1&quot;, firstName = &quot;Harry&quot;, lastName = &quot;Potter&quot;)&#xA;var Gradebook::Student student_2 = new Gradebook::Student(studentID = &quot;id2&quot;, firstName = &quot;Ron&quot;, lastName = &quot;Weasley&quot;)&#xA;var Gradebook::Student student_3 = new Gradebook::Student(studentID = &quot;id3&quot;, firstName = &quot;Hermione&quot;, lastName = &quot;Granger&quot;)&#xA;&#xA;var Gradebook::Course course_1 = new Gradebook::Course(name = &quot;Flying&quot;)&#xA;var Gradebook::Course course_2 = new Gradebook::Course(name = &quot;History of Magic&quot;)&#xA;&#xA;for (course in Gradebook::Course) {&#xA;&#x9;for (student in Gradebook::Student) {&#xA;&#x9;&#x9;var Gradebook::Attendance attendance = new Gradebook::Attendance(course = course, student = student)&#xA;&#x9;}&#xA;}" operationType="STATIC" binding="" initializer="true">
       <inherited/>
     </operations>
   </elements>
   <elements xsi:type="namespace:Package" name="Teachers">
-    <elements xsi:type="structure:TransferObjectType" name="Teacher">
+    <elements xsi:type="structure:TransferObjectType" name="Teacher" createable="false" updateable="false" deleteable="false">
       <relations xsi:type="structure:OneWayRelationMember" name="course" target="//@elements.7/@elements.2" defaultExpression="" rangeExpression="" memberType="MAPPED" binding="//@elements.10/@relations.0" getterExpression="">
         <inherited/>
       </relations>
@@ -263,7 +263,7 @@
       <mapping target="//@elements.10"/>
       <actorType/>
     </elements>
-    <elements xsi:type="structure:TransferObjectType" name="Grade">
+    <elements xsi:type="structure:TransferObjectType" name="Grade" createable="false" updateable="false" deleteable="false">
       <attributes xsi:type="structure:DataMember" name="letter" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" getterExpression="" memberType="TRANSIENT">
         <inherited/>
       </attributes>
@@ -271,14 +271,14 @@
         <inherited/>
       </attributes>
     </elements>
-    <elements xsi:type="structure:TransferObjectType" name="Course">
+    <elements xsi:type="structure:TransferObjectType" name="Course" createable="false" updateable="false" deleteable="false">
       <relations xsi:type="structure:OneWayRelationMember" name="attendees" target="//@elements.7/@elements.3" defaultExpression="" rangeExpression="" memberType="MAPPED" binding="//@elements.3/@relations.1" getterExpression="">
         <inherited/>
       </relations>
       <attributes xsi:type="structure:DataMember" name="name" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="//@elements.3/@attributes.0" getterExpression="" memberType="MAPPED"/>
       <mapping target="//@elements.3"/>
     </elements>
-    <elements xsi:type="structure:TransferObjectType" name="Attendee">
+    <elements xsi:type="structure:TransferObjectType" name="Attendee" createable="false" updateable="false" deleteable="false">
       <relations xsi:type="structure:OneWayRelationMember" name="grades" target="//@elements.5" memberType="MAPPED" binding="//@elements.4/@relations.1" getterExpression="">
         <inherited/>
       </relations>
@@ -290,13 +290,13 @@
     </elements>
   </elements>
   <elements xsi:type="namespace:Package" name="Students">
-    <elements xsi:type="structure:TransferObjectType" name="Student">
+    <elements xsi:type="structure:TransferObjectType" name="Student" createable="false" updateable="false" deleteable="false">
       <attributes xsi:type="structure:DataMember" name="fullName" dataType="_-tKrcp6uEeqqgIOyVU58vg" defaultExpression="" binding="//@elements.2/@attributes.2" getterExpression="" memberType="MAPPED"/>
       <mapping target="//@elements.9"/>
       <actorType/>
     </elements>
   </elements>
-  <elements xsi:type="structure:EntityType" name="Student">
+  <elements xsi:type="structure:EntityType" name="Student" createable="false" updateable="false" deleteable="false">
     <relations xsi:type="structure:TwoWayRelationMember" name="attendances" target="//@elements.4" partner="//@elements.4/@relations.2" primary="true">
       <inherited/>
     </relations>
@@ -306,7 +306,7 @@
     <generalizations target="//@elements.2"/>
     <mapping target="//@elements.9"/>
   </elements>
-  <elements xsi:type="structure:EntityType" name="Teacher">
+  <elements xsi:type="structure:EntityType" name="Teacher" createable="false" updateable="false" deleteable="false">
     <relations xsi:type="structure:TwoWayRelationMember" name="course" target="//@elements.3" defaultExpression="" partner="//@elements.3/@relations.0" primary="true">
       <inherited/>
     </relations>
@@ -314,7 +314,7 @@
     <mapping target="//@elements.10"/>
   </elements>
   <elements xsi:type="structure:TransferObjectType" name="demo_ap">
-    <relations xsi:type="structure:OneWayRelationMember" name="Person" target="//@elements.2" createable="true" updateable="true" deleteable="true" memberType="DERIVED" getterExpression="Gradebook::Person"/>
+    <relations xsi:type="structure:OneWayRelationMember" name="Person" target="//@elements.2" updateable="true" deleteable="true" memberType="DERIVED" getterExpression="Gradebook::Person"/>
     <relations xsi:type="structure:OneWayRelationMember" name="Course" target="//@elements.3" createable="true" updateable="true" deleteable="true" memberType="DERIVED" getterExpression="Gradebook::Course"/>
     <relations xsi:type="structure:OneWayRelationMember" name="Attendance" target="//@elements.4" createable="true" updateable="true" deleteable="true" memberType="DERIVED" getterExpression="Gradebook::Attendance"/>
     <relations xsi:type="structure:OneWayRelationMember" name="Grade" target="//@elements.5" createable="true" updateable="true" deleteable="true" memberType="DERIVED" getterExpression="Gradebook::Grade"/>

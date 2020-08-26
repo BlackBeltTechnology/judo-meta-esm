@@ -529,6 +529,8 @@ public class Services {
 		self.setAbstract(value);
 
 		if (value) {
+			self.setCreateable(false);
+
 			UniqueEList<EObject> relations = getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("ReferenceTypedElement"));
 	    	Iterator<EObject> iter = relations.iterator();
 			
@@ -833,7 +835,14 @@ public class Services {
 				relation.setBinding(null);
 			}
 		}
-    			
+
+		if (relation.getMemberType() == MemberType.TRANSIENT) {
+			relation.setTargetDefinedCRUD(true);
+			relation.setCreateable(false);
+			relation.setUpdateable(false);
+			relation.setDeleteable(false);
+		}
+		
     	return self;
     }
 
@@ -884,6 +893,12 @@ public class Services {
     }
 
     public static TransferObjectType purifyTransferObject(TransferObjectType self) {
+    	if (!self.isMapped()) {
+    		self.setCreateable(false);
+    		self.setUpdateable(false);
+    		self.setDeleteable(false);
+    	}
+    	
     	for (DataFeature attr : self.getAllAttributes()) {
     		purifyAttribute(attr);
     	}
