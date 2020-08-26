@@ -135,12 +135,6 @@ context ESM!OneWayRelationMember {
         message: "Cardinality of mapped one way relation: "  + self.name + " (in: " + self.eContainer.name + ") must match the cardinality of its binding."
     }
     
-    constraint NotCreateableIfBindingIsDerived {
-        guard: self.satisfies("BindingIsSetIfMapped") and self.binding.memberType == ESM!MemberType#DERIVED
-        check: not self.isCreateAllowed()
-        message: "One way relation: " + self.name + " cannot be createable, because binding is derived."
-    }
-    
     constraint AggregationOnBothSidesAreNotAllowed {
     	guard: self.satisfiesAll("BindingIsSetIfMapped","ContainerHasMappingIfMapped","BindingIsValid","BindingTargetIsValid")
     		and self.binding.isKindOf(ESM!TwoWayRelationMember) and self.isAggregation()
