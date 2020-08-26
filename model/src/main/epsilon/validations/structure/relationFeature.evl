@@ -33,7 +33,8 @@ context ESM!RelationFeature {
         check: not self.reverseCascadeDelete
         message: "Relation feature: " + self.name + " (in: " + self.eContainer.name + ") cannot be reverse cascade delete, because container is transfer object type and not entity type."
     }
-   
+
+//in the designer creatable flag cannot be set if target is abstract; this rule is for models created with builders   
     constraint TargetIsNotAbstractIfCreateable {
 		guard: self.createable and self.target.isMapped()
 		check: not self.target.mapping.target.isAbstract()
