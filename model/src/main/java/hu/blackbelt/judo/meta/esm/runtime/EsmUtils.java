@@ -174,10 +174,10 @@ public class EsmUtils {
     	if (transferObject instanceof EntityType || !transferObject.isMapped()) return new HashSet<String>();
     	
     	Stream<String> rNames = getAllRelationFeatures(transferObject.getMapping().getTarget()).stream()
-    			.filter(r -> r.getLower() > 0)
+    			.filter(r -> r.getLower() > 0 && isStored(r))
     			.map(r -> r.getName());
     	Stream<String> aNames = getAllDataMembers(transferObject.getMapping().getTarget()).stream()
-    			.filter(a -> a.isRequired())
+    			.filter(a -> a.isRequired() && isStored(a))
     			.map(r -> r.getName());
     	
     	Set<OneWayRelationMember> boundRelations = getAllOneWayRelationMembers(transferObject).stream()
@@ -664,6 +664,16 @@ public class EsmUtils {
         final Iterable<Notifier> esmContents = resourceSet::getAllContents;
         return StreamSupport.stream(esmContents.spliterator(), true).filter(e -> clazz.isAssignableFrom(e.getClass()))
                 .map(e -> (T) e);
+    }
+    
+    public static boolean isStored(RelationFeature relation) {
+    	return relation.getMemberType().equals(MemberType.STORED) ||
+    			(relation.getMemberType().equals(MemberType.MAPPED) && relation.getBinding() != null && relation.getBinding().getMemberType().equals(MemberType.STORED));
+    }
+    
+    public static boolean isStored(DataMember attribute) {
+    	return attribute.getMemberType().equals(MemberType.STORED) ||
+    			(attribute.getMemberType().equals(MemberType.MAPPED) && attribute.getBinding() != null && ((DataMember)attribute.getBinding()).getMemberType().equals(MemberType.STORED));
     }
     
     /**
