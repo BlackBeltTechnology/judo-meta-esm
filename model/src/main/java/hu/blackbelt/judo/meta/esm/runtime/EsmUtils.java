@@ -953,18 +953,14 @@ public class EsmUtils {
      */
     public static boolean isRangeAllowedOnRelation(RelationFeature relation) {
         boolean rangeAllowed = false;
-        boolean containment = false;
         if (relation instanceof OneWayRelationMember) {
             if (relation.eContainer() instanceof EntityType) {
                 rangeAllowed = !relation.isComposition() 
                 		&& relation.getMemberType() == MemberType.STORED;
-                containment = relation.isComposition();
             } else if (relation.eContainer() instanceof TransferObjectType) {
                 rangeAllowed = relation.getMemberType() == MemberType.MAPPED 
                 		&& !relation.getBinding().isComposition() 
                 		&& relation.getBinding().getMemberType() == MemberType.STORED;
-                containment = relation.getMemberType() == MemberType.MAPPED 
-                		&& relation.getBinding().isComposition() && relation.getTarget().isMapped();
             }
         } else if (relation instanceof TwoWayRelationMember) {
             rangeAllowed = true;
@@ -1031,10 +1027,11 @@ public class EsmUtils {
 
     /**
      * Check when set can be called the relation.
+     * @param sourceRelation
      * @param relation
      * @return
      */
-	public static boolean isSetOnRelation(RelationFeature relation) {
+	public static boolean isSetOnRelation(RelationFeature sourceRelation, RelationFeature relation) {
         RelationFeature entityPartner = resolvePartner(relation);
         // if (not containment and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) {
         return !isContainment(relation) 
@@ -1045,17 +1042,18 @@ public class EsmUtils {
 
     /**
      * Check when unset can be called the relation.
+     * @param sourceRelation
      * @param relation
      * @return
      */
-	public static boolean isUnsetOnRelation(RelationFeature relation) {
+	public static boolean isUnsetOnRelation(RelationFeature sourceRelation, RelationFeature relation) {
         RelationFeature entityPartner = resolvePartner(relation);
 
         // if (relation.upper == 1) {
         // if (relation.lower == 0 and (not containment or s.isDeleteAllowed()) and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) 
-        // TODO: relation on relation's container?
-        return (relation.getLower() == 0 
-        		&& (!isContainment(relation) /* || s.isDeleteAllowed() */) 
+        return relation.getUpper() == 1
+        		&& (relation.getLower() == 0 
+        		&& (!isContainment(relation) || sourceRelation.isDeleteAllowed())
         		&& (entityPartner == null 
         				|| entityPartner.getLower() < entityPartner.getUpper() 
         				|| entityPartner.getUpper() == -1));
@@ -1064,10 +1062,11 @@ public class EsmUtils {
 
     /**
      * Check when add all can be called the relation.
+     * @param sourceRelation
      * @param relation
      * @return
      */
-	public static boolean isAddOnRelation(RelationFeature relation) {
+	public static boolean isAddOnRelation(RelationFeature sourceRelation, RelationFeature relation) {
         RelationFeature entityPartner = resolvePartner(relation);
 
         // if (relation.upper == 1) {
@@ -1083,18 +1082,19 @@ public class EsmUtils {
 
     /**
      * Check when remove all can be called the relation.
+     * @param sourceRelation
      * @param relation
      * @return
      */
-	public static boolean isRemoveOnRelation(RelationFeature relation) {
+	public static boolean isRemoveOnRelation(RelationFeature sourceRelation, RelationFeature relation) {
         RelationFeature entityPartner = resolvePartner(relation);
 
         // if (relation.upper == 1) {
         // else
-        // if ((relation.lower < relation.upper or relation.upper == -1) and not containment and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) {
+        // if ((relation.lower < relation.upper or relation.upper == -1) and (not containment or s.isDeleteAllowed()) and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) {
         return relation.getUpper() != 1
         		&& ((relation.getLower() < relation.getUpper() || relation.getUpper() == -1) 
-        		&& !isContainment(relation) 
+        		&& (!isContainment(relation) || sourceRelation.isDeleteAllowed())
         		&& (entityPartner == null 
         				|| entityPartner.getLower() < entityPartner.getUpper() 
         				|| entityPartner.getUpper() == -1));
