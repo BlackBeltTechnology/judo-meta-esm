@@ -32,6 +32,7 @@ import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
 import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
+import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
 
 public class EsmUtils {
 
@@ -945,6 +946,162 @@ public class EsmUtils {
                 .map(e -> (T) e);
     }
     
+    
+    /**
+     * Get the target create/update range can be queried in the given transfer object / entity relation
+     * @param relation
+     * @return
+     */
+    public static boolean isRangeAllowedOnRelation(RelationFeature relation) {
+        boolean rangeAllowed = false;
+        boolean containment = false;
+        if (relation instanceof OneWayRelationMember) {
+            if (relation.eContainer() instanceof EntityType) {
+                rangeAllowed = !relation.isComposition() 
+                		&& relation.getMemberType() == MemberType.STORED;
+                containment = relation.isComposition();
+            } else if (relation.eContainer() instanceof TransferObjectType) {
+                rangeAllowed = relation.getMemberType() == MemberType.MAPPED 
+                		&& !relation.getBinding().isComposition() 
+                		&& relation.getBinding().getMemberType() == MemberType.STORED;
+                containment = relation.getMemberType() == MemberType.MAPPED 
+                		&& relation.getBinding().isComposition() && relation.getTarget().isMapped();
+            }
+        } else if (relation instanceof TwoWayRelationMember) {
+            rangeAllowed = true;
+        }
+        return rangeAllowed;
+    }
+
+    /**
+     * Get the given target is contained in the given transfer object / entity relation
+     * @param relation
+     * @return
+     */
+    public static boolean isContainment(RelationFeature relation) {
+        boolean containment = false;
+        if (relation instanceof OneWayRelationMember) {
+            if (relation.eContainer() instanceof EntityType) {
+                containment = relation.isComposition();
+            } else if (relation.eContainer() instanceof TransferObjectType) {
+                containment = relation.getMemberType() == MemberType.MAPPED 
+                		&& relation.getBinding().isComposition() 
+                		&& ((TransferObjectType) relation.getTarget()).getMapping() != null;
+            }
+        }
+        return containment;
+    }
+
+    /**
+     * Get the relation partner when the relation is two way relation 
+     * or the mapped relation is two way relation.
+     * @param relation
+     * @return
+     */
+    public static RelationFeature resolvePartner(RelationFeature relation) {
+        RelationFeature entityPartner = null;
+        if (relation instanceof TwoWayRelationMember) {
+            entityPartner = ((TwoWayRelationMember) relation).getPartner();
+        } else if (relation.getMemberType() == MemberType.MAPPED 
+        		&& relation.getBinding() instanceof TwoWayRelationMember) {
+            entityPartner = ((TwoWayRelationMember) relation.getBinding()).getPartner();
+        }
+        return entityPartner;
+    }
+    
+    /*
+    if (relation.upper == 1) {
+        if (not containment and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) {
+            s.createSetTransferOperationForRelation(relation, s.createSetOperationForRelation(relation));
+        }
+        if (relation.lower == 0 and (not containment or s.isDeleteAllowed()) and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) {
+            s.createUnsetTransferOperationForRelation(relation, s.createUnsetOperationForRelation(relation));
+        }
+    } else {
+        if (not containment and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) {
+            s.createSetTransferOperationForRelation(relation, s.createSetOperationForRelation(relation));
+        }
+        if ((relation.lower < relation.upper or relation.upper == -1) and not containment and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) {
+            s.createAddAllTransferOperationForRelation(relation, s.createAddAllOperationForRelation(relation));
+        }
+        if ((relation.lower < relation.upper or relation.upper == -1) and (not containment or s.isDeleteAllowed()) and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) {
+            s.createRemoveAllTransferOperationForRelation(relation, s.createRemoveAllOperationForRelation(relation));
+        }
+    }
+     */	
+
+    /**
+     * Check when set can be called the relation.
+     * @param relation
+     * @return
+     */
+	public static boolean isSetOnRelation(RelationFeature relation) {
+        RelationFeature entityPartner = resolvePartner(relation);
+        // if (not containment and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) {
+        return !isContainment(relation) 
+    			&& (entityPartner == null 
+    					|| (entityPartner.getLower() < entityPartner.getUpper() 
+						|| entityPartner.getUpper() == -1));
+	}
+
+    /**
+     * Check when unset can be called the relation.
+     * @param relation
+     * @return
+     */
+	public static boolean isUnsetOnRelation(RelationFeature relation) {
+        RelationFeature entityPartner = resolvePartner(relation);
+
+        // if (relation.upper == 1) {
+        // if (relation.lower == 0 and (not containment or s.isDeleteAllowed()) and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) 
+        // TODO: relation on relation's container?
+        return (relation.getLower() == 0 
+        		&& (!isContainment(relation) /* || s.isDeleteAllowed() */) 
+        		&& (entityPartner == null 
+        				|| entityPartner.getLower() < entityPartner.getUpper() 
+        				|| entityPartner.getUpper() == -1));
+	
+	}
+
+    /**
+     * Check when add all can be called the relation.
+     * @param relation
+     * @return
+     */
+	public static boolean isAddOnRelation(RelationFeature relation) {
+        RelationFeature entityPartner = resolvePartner(relation);
+
+        // if (relation.upper == 1) {
+        // else
+        // if ((relation.lower < relation.upper or relation.upper == -1) and not containment and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) {
+        return relation.getUpper() != 1
+        		&& ((relation.getLower() < relation.getUpper() || relation.getUpper() == -1) 
+        		&& !isContainment(relation) 
+        		&& (entityPartner == null 
+        				|| entityPartner.getLower() < entityPartner.getUpper() 
+        				|| entityPartner.getUpper() == -1));
+	}
+
+    /**
+     * Check when remove all can be called the relation.
+     * @param relation
+     * @return
+     */
+	public static boolean isRemoveOnRelation(RelationFeature relation) {
+        RelationFeature entityPartner = resolvePartner(relation);
+
+        // if (relation.upper == 1) {
+        // else
+        // if ((relation.lower < relation.upper or relation.upper == -1) and not containment and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) {
+        return relation.getUpper() != 1
+        		&& ((relation.getLower() < relation.getUpper() || relation.getUpper() == -1) 
+        		&& !isContainment(relation) 
+        		&& (entityPartner == null 
+        				|| entityPartner.getLower() < entityPartner.getUpper() 
+        				|| entityPartner.getUpper() == -1));
+        		
+	}
+
     /**
      * Rate of two doubles. Used to check consistency of duration units.
      */
