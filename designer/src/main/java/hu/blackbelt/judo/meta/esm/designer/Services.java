@@ -5,10 +5,20 @@ import java.util.stream.*;
 
 import org.eclipse.emf.ecore.*;
 import org.eclipse.emf.ecore.util.*;
+import org.eclipse.core.runtime.NullProgressMonitor;
 import org.eclipse.emf.common.util.*;
+import org.eclipse.sirius.business.api.dialect.DialectManager;
+import org.eclipse.sirius.business.api.session.Session;
+import org.eclipse.sirius.business.api.session.SessionManager;
+import org.eclipse.sirius.business.api.session.factory.SessionFactory;
 import org.eclipse.sirius.common.ui.tools.api.util.EclipseUIUtil;
 import org.eclipse.sirius.diagram.*;
+import org.eclipse.sirius.diagram.business.api.query.EObjectQuery;
 import org.eclipse.sirius.diagram.ui.tools.api.editor.DDiagramEditor;
+import org.eclipse.sirius.ui.business.api.dialect.DialectUIManager;
+import org.eclipse.sirius.viewpoint.DRepresentation;
+import org.eclipse.sirius.viewpoint.DRepresentationDescriptor;
+import org.eclipse.sirius.viewpoint.description.RepresentationDescription;
 
 import hu.blackbelt.judo.meta.esm.type.*;
 import hu.blackbelt.judo.meta.esm.ui.*;
@@ -25,7 +35,41 @@ import hu.blackbelt.judo.meta.esm.operation.*;
  */
 
 public class Services {
+	public static boolean navigateToViewTree(EObject self) {
+		return navigateToTree(self, "TransferObjectViewTree", "View");
+	}
 
+	public static boolean navigateToFormTree(EObject self) {
+		return navigateToTree(self, "TransferObjectViewTree", "Form");
+	}
+
+	public static boolean navigateToTableTree(EObject self) {
+		return navigateToTree(self, "TransferObjectTableTree", "Table");
+	}
+
+	public static boolean navigateToTree(EObject self, final String treeName, final String name) {
+		Session session = SessionManager.INSTANCE.getSession(self);
+		DRepresentation representation;
+		Optional<DRepresentation> existingRepresentation = DialectManager.INSTANCE.getRepresentations(self, session).stream()
+				.filter(r -> r.getName().equals(name))
+				.findAny();
+		
+		if (existingRepresentation.isPresent()) {		
+			representation = existingRepresentation.get();
+		} else {
+			RepresentationDescription rd = DialectManager.INSTANCE.getAvailableRepresentationDescriptions(session.getSelectedViewpoints(true), self).stream()
+					.filter(r -> r.getName().equals(treeName))
+					.findAny()
+					.get();
+
+			representation = DialectManager.INSTANCE.createRepresentation(name, self, rd, session, new NullProgressMonitor());
+		}
+		
+		DialectUIManager.INSTANCE.openEditor(session, representation, new NullProgressMonitor());
+		
+		return true;
+	}
+	
 	// just for debugging purpose
 	public static Object print(EObject self, Object s) {
 		if (s != null) {

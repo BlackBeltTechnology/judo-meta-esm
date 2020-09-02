@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<description:Group xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:description="http://www.eclipse.org/sirius/description/1.1.0" xmlns:description_1="http://www.eclipse.org/sirius/diagram/description/1.1.0" xmlns:description_2="http://www.eclipse.org/sirius/tree/description/1.0.0" xmlns:description_3="http://www.eclipse.org/sirius/table/description/1.1.0" xmlns:filter="http://www.eclipse.org/sirius/diagram/description/filter/1.1.0" xmlns:properties="http://www.eclipse.org/sirius/properties/1.0.0" xmlns:properties-ext-widgets-reference="http://www.eclipse.org/sirius/properties/1.0.0/ext/widgets/reference" xmlns:style="http://www.eclipse.org/sirius/diagram/description/style/1.1.0" xmlns:tool="http://www.eclipse.org/sirius/diagram/description/tool/1.1.0" xmlns:tool_1="http://www.eclipse.org/sirius/description/tool/1.1.0" name="esm" version="12.0.0.2017041100">
+<description:Group xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:description="http://www.eclipse.org/sirius/description/1.1.0" xmlns:description_1="http://www.eclipse.org/sirius/diagram/description/1.1.0" xmlns:description_2="http://www.eclipse.org/sirius/table/description/1.1.0" xmlns:description_3="http://www.eclipse.org/sirius/tree/description/1.0.0" xmlns:filter="http://www.eclipse.org/sirius/diagram/description/filter/1.1.0" xmlns:properties="http://www.eclipse.org/sirius/properties/1.0.0" xmlns:properties-ext-widgets-reference="http://www.eclipse.org/sirius/properties/1.0.0/ext/widgets/reference" xmlns:style="http://www.eclipse.org/sirius/diagram/description/style/1.1.0" xmlns:tool="http://www.eclipse.org/sirius/diagram/description/tool/1.1.0" xmlns:tool_1="http://www.eclipse.org/sirius/description/tool/1.1.0" name="esm" version="12.0.0.2017041100">
   <ownedViewpoints name="viewpointModelling" label="Modelling" modelFileExtension="model">
     <ownedRepresentations xsi:type="description_1:DiagramDescription" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@toolSections.0/@ownedTools[name='dropPackage'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.0/@ownedTools[name='dropEntityTypeToDiagram'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.0/@ownedTools[name='dropTransferObjectTypeToDiagram'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.0/@ownedTools[name='dropTransferObjectTypeRepresentationToDiagram'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.0/@ownedTools[name='dropEntityTypeRepresentationToDiagram'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@toolSections.0/@ownedTools[name='dropPackageRepresentationToDiagram'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.0/@ownedTools[name='dropEnumerationToDiagram'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.0/@ownedTools[name='dropEnumerationRepresentationToDiagram']" name="diagramEntity" label="Datamodel Diagram" titleExpression="Datamodel Diagram" pasteDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.9/@ownedTools[name='pasteClass']" domainClass="namespace::Namespace" defaultConcern="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@concerns/@ownedConcernDescriptions.0" enablePopupBars="true">
       <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
@@ -376,124 +376,151 @@
         </toolSections>
         <toolSections name="addElements"/>
         <toolSections name="Representation">
-          <ownedTools xsi:type="description_2:TreeCreationDescription" name="createTransferObjectView" label="View" precondition="aql:self.view = null" titleExpression="View" browseExpression="aql:self.view" treeDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']">
-            <initialOperation>
-              <firstModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TransferObjectView" referenceName="view" variableName="rootContainer">
-                <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:treeName"/>
-                <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:treeName"/>
-                <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).attributes->concat(rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllInheritedAttributeReferences())" iteratorName="attr">
-                  <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:rootContainer.addDataField(attr)"/>
-                </subModelOperations>
-                <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).relations->concat(rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllInheritedRelationReferences())" iteratorName="rel">
-                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:rootContainer">
-                    <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TabularReferenceField" referenceName="components" variableName="tabularReferenceField">
-                      <subModelOperations xsi:type="tool_1:SetValue" featureName="relationFeature" valueExpression="aql:rel"/>
-                      <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:rel.getMember().name"/>
-                      <subModelOperations xsi:type="tool_1:For" expression="aql:rel.getMember().target.attributes->concat(rel.getMember().target.getAllInheritedAttributeReferences())" iteratorName="attr">
-                        <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:tabularReferenceField">
-                          <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataColumn" referenceName="columns">
-                            <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:attr.getMember().name"/>
-                            <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="aql:attr.getMember().inherited"/>
-                          </subModelOperations>
-                        </subModelOperations>
+          <ownedTools xsi:type="tool_1:GroupMenu" name="Representation" precondition="aql:self.oclIsKindOf(structure::TransferObjectType)" locationURI="menu:root">
+            <itemDescriptions xsi:type="tool_1:PopupMenu" name="Representation::New" label="New Representation">
+              <menuItemDescription xsi:type="tool_1:OperationAction" name="Representation::New::View" label="View" precondition="aql:self.oclAsType(structure::TransferObjectType).view = null">
+                <view name="views"/>
+                <initialOperation>
+                  <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::TransferObjectType)">
+                    <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TransferObjectView" referenceName="view" variableName="rootContainer">
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:'View'"/>
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:'View'"/>
+                      <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).attributes->concat(rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllInheritedAttributeReferences())" iteratorName="attr">
+                        <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:rootContainer.addDataField(attr)"/>
                       </subModelOperations>
-                    </subModelOperations>
-                  </subModelOperations>
-                </subModelOperations>
-                <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).operations->concat(rootContainer.eContainer().oclAsType(structure::TransferObjectType).getVisibleInheritedOperationReferences())" iteratorName="op">
-                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:rootContainer">
-                    <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::OperationForm" referenceName="components">
-                      <subModelOperations xsi:type="tool_1:SetValue" featureName="operation" valueExpression="aql:op.getMember().name"/>
-                      <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:op.getMember().name"/>
-                    </subModelOperations>
-                  </subModelOperations>
-                </subModelOperations>
-              </firstModelOperations>
-            </initialOperation>
-            <containerViewVariable name="containerView"/>
-            <representationNameVariable name="treeName"/>
-          </ownedTools>
-          <ownedTools xsi:type="description_2:TreeCreationDescription" name="createTransferObjectForm" label="Form" precondition="aql:self.form = null" titleExpression="Form" browseExpression="aql:self.form" treeDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']">
-            <initialOperation>
-              <firstModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TransferObjectForm" referenceName="form" variableName="rootContainer">
-                <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:treeName"/>
-                <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:treeName"/>
-                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::Group" referenceName="components" variableName="topGroup">
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="Content"/>
-                  <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).attributes->concat(rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllInheritedAttributeReferences())" iteratorName="attr">
-                    <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:topGroup.addDataField(attr)"/>
-                  </subModelOperations>
-                  <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).relations->concat(rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllInheritedRelationReferences())" iteratorName="rel">
-                    <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:topGroup">
-                      <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TabularReferenceField" referenceName="components" variableName="tabularReferenceField">
-                        <subModelOperations xsi:type="tool_1:SetValue" featureName="relationFeature" valueExpression="aql:rel"/>
-                        <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:rel.getMember().name"/>
-                        <subModelOperations xsi:type="tool_1:For" expression="aql:rel.getMember().target.attributes->concat(rel.getMember().target.getAllInheritedAttributeReferences())" iteratorName="attr">
-                          <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:tabularReferenceField">
-                            <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataColumn" referenceName="columns">
-                              <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:attr.getMember().name"/>
-                              <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="aql:attr.getMember().inherited"/>
+                      <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).relations->concat(rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllInheritedRelationReferences())" iteratorName="rel">
+                        <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:rootContainer">
+                          <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TabularReferenceField" referenceName="components" variableName="tabularReferenceField">
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="relationFeature" valueExpression="aql:rel"/>
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:rel.getMember().name"/>
+                            <subModelOperations xsi:type="tool_1:For" expression="aql:rel.getMember().target.attributes->concat(rel.getMember().target.getAllInheritedAttributeReferences())" iteratorName="attr">
+                              <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:tabularReferenceField">
+                                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataColumn" referenceName="columns">
+                                  <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:attr.getMember().name"/>
+                                  <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="aql:attr.getMember().inherited"/>
+                                </subModelOperations>
+                              </subModelOperations>
                             </subModelOperations>
                           </subModelOperations>
                         </subModelOperations>
                       </subModelOperations>
+                      <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).operations->concat(rootContainer.eContainer().oclAsType(structure::TransferObjectType).getVisibleInheritedOperationReferences())" iteratorName="op">
+                        <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:rootContainer">
+                          <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::OperationForm" referenceName="components">
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="operation" valueExpression="aql:op.getMember().name"/>
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:op.getMember().name"/>
+                          </subModelOperations>
+                        </subModelOperations>
+                      </subModelOperations>
                     </subModelOperations>
-                  </subModelOperations>
-                </subModelOperations>
-                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::Group" referenceName="components" variableName="bottomGroup">
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="Buttons"/>
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="stretch" valueExpression="aql:ui::Stretch::HORIZONTAL"/>
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="horizontal" valueExpression="aql:ui::Horizontal::SPACE_AROUND"/>
-                  <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::ActionButton" referenceName="components" variableName="cancelButton">
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="cancelButton"/>
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="Cancel"/>
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="action" valueExpression="aql:ui::Action::CANCEL"/>
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="iconName" valueExpression="clear"/>
-                  </subModelOperations>
-                  <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::ActionButton" referenceName="components" variableName="submitButton">
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="submitButton"/>
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="Submit"/>
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="action" valueExpression="aql:ui::Action::SUBMIT"/>
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="iconName" valueExpression="done"/>
-                  </subModelOperations>
-                </subModelOperations>
-              </firstModelOperations>
-            </initialOperation>
-            <containerViewVariable name="containerView"/>
-            <representationNameVariable name="treeName"/>
-          </ownedTools>
-          <ownedTools xsi:type="description_2:TreeCreationDescription" name="createTransferObjectTable" label="Table" precondition="aql:self.table = null" titleExpression="Table" browseExpression="aql:self.table" treeDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']">
-            <initialOperation>
-              <firstModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TransferObjectTable" referenceName="table" variableName="rootContainer">
-                <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:treeName"/>
-                <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:treeName"/>
-                <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).attributes->concat(rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllInheritedAttributeReferences())" iteratorName="attr">
-                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:rootContainer">
-                    <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataColumn" referenceName="columns">
-                      <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:attr.getMember().name"/>
-                      <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="aql:attr"/>
+                    <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.view">
+                      <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.navigateToViewTree()"/>
                     </subModelOperations>
-                  </subModelOperations>
-                </subModelOperations>
-              </firstModelOperations>
-            </initialOperation>
-            <containerViewVariable name="containerView"/>
-            <representationNameVariable name="treeName"/>
-          </ownedTools>
-          <ownedTools xsi:type="description_2:TreeNavigationDescription" name="navigateView" precondition="aql:self.view &lt;> null" browseExpression="aql:self.view" navigationNameExpression="View" treeDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']">
-            <containerViewVariable name="containerView"/>
-            <containerVariable name="container"/>
-            <representationNameVariable name="treeName"/>
-          </ownedTools>
-          <ownedTools xsi:type="description_2:TreeNavigationDescription" name="navigateForm" precondition="aql:self.form &lt;> null" browseExpression="aql:self.form" navigationNameExpression="Form" treeDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']">
-            <containerViewVariable name="containerView"/>
-            <containerVariable name="container"/>
-            <representationNameVariable name="treeName"/>
-          </ownedTools>
-          <ownedTools xsi:type="description_2:TreeNavigationDescription" name="navigateTable" precondition="aql:self.table &lt;> null" browseExpression="aql:self.table" navigationNameExpression="Table" treeDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']">
-            <containerViewVariable name="containerView"/>
-            <containerVariable name="container"/>
-            <representationNameVariable name="treeName"/>
+                  </firstModelOperations>
+                </initialOperation>
+              </menuItemDescription>
+              <menuItemDescription xsi:type="tool_1:OperationAction" name="Representation::New::Form" label="Form" precondition="aql:self.oclAsType(structure::TransferObjectType).form = null">
+                <view name="views"/>
+                <initialOperation>
+                  <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::TransferObjectType)">
+                    <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TransferObjectForm" referenceName="form" variableName="rootContainer">
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:'Form'"/>
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:'Form'"/>
+                      <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::Group" referenceName="components" variableName="topGroup">
+                        <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="Content"/>
+                        <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).attributes->concat(rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllInheritedAttributeReferences())" iteratorName="attr">
+                          <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:topGroup.addDataField(attr)"/>
+                        </subModelOperations>
+                        <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).relations->concat(rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllInheritedRelationReferences())" iteratorName="rel">
+                          <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:topGroup">
+                            <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TabularReferenceField" referenceName="components" variableName="tabularReferenceField">
+                              <subModelOperations xsi:type="tool_1:SetValue" featureName="relationFeature" valueExpression="aql:rel"/>
+                              <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:rel.getMember().name"/>
+                              <subModelOperations xsi:type="tool_1:For" expression="aql:rel.getMember().target.attributes->concat(rel.getMember().target.getAllInheritedAttributeReferences())" iteratorName="attr">
+                                <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:tabularReferenceField">
+                                  <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataColumn" referenceName="columns">
+                                    <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:attr.getMember().name"/>
+                                    <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="aql:attr.getMember().inherited"/>
+                                  </subModelOperations>
+                                </subModelOperations>
+                              </subModelOperations>
+                            </subModelOperations>
+                          </subModelOperations>
+                        </subModelOperations>
+                      </subModelOperations>
+                      <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::Group" referenceName="components" variableName="bottomGroup">
+                        <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="Buttons"/>
+                        <subModelOperations xsi:type="tool_1:SetValue" featureName="stretch" valueExpression="aql:ui::Stretch::HORIZONTAL"/>
+                        <subModelOperations xsi:type="tool_1:SetValue" featureName="horizontal" valueExpression="aql:ui::Horizontal::SPACE_AROUND"/>
+                        <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::ActionButton" referenceName="components" variableName="cancelButton">
+                          <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="cancelButton"/>
+                          <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="Cancel"/>
+                          <subModelOperations xsi:type="tool_1:SetValue" featureName="action" valueExpression="aql:ui::Action::CANCEL"/>
+                          <subModelOperations xsi:type="tool_1:SetValue" featureName="iconName" valueExpression="clear"/>
+                        </subModelOperations>
+                        <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::ActionButton" referenceName="components" variableName="submitButton">
+                          <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="submitButton"/>
+                          <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="Submit"/>
+                          <subModelOperations xsi:type="tool_1:SetValue" featureName="action" valueExpression="aql:ui::Action::SUBMIT"/>
+                          <subModelOperations xsi:type="tool_1:SetValue" featureName="iconName" valueExpression="done"/>
+                        </subModelOperations>
+                      </subModelOperations>
+                    </subModelOperations>
+                    <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.form">
+                      <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.navigateToFormTree()"/>
+                    </subModelOperations>
+                  </firstModelOperations>
+                </initialOperation>
+              </menuItemDescription>
+              <menuItemDescription xsi:type="tool_1:OperationAction" name="Representation::New::Table" label="Table" precondition="aql:self.oclAsType(structure::TransferObjectType).table = null">
+                <view name="views"/>
+                <initialOperation>
+                  <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::TransferObjectType)">
+                    <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TransferObjectTable" referenceName="table" variableName="rootContainer">
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:'Table'"/>
+                      <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:'Table'"/>
+                      <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).attributes->concat(rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllInheritedAttributeReferences())" iteratorName="attr">
+                        <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:rootContainer">
+                          <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataColumn" referenceName="columns">
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:attr.getMember().name"/>
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="aql:attr"/>
+                          </subModelOperations>
+                        </subModelOperations>
+                      </subModelOperations>
+                    </subModelOperations>
+                    <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.table">
+                      <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.navigateToTableTree()"/>
+                    </subModelOperations>
+                  </firstModelOperations>
+                </initialOperation>
+              </menuItemDescription>
+            </itemDescriptions>
+            <itemDescriptions xsi:type="tool_1:PopupMenu" name="Representation::Show" label="Show Representation">
+              <menuItemDescription xsi:type="tool_1:OperationAction" name="Representation::Show::View" label="View" precondition="aql:self.oclAsType(structure::TransferObjectType).view &lt;> null">
+                <view name="views"/>
+                <initialOperation>
+                  <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::TransferObjectType).view">
+                    <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.navigateToViewTree()"/>
+                  </firstModelOperations>
+                </initialOperation>
+              </menuItemDescription>
+              <menuItemDescription xsi:type="tool_1:OperationAction" name="Representation::Show::Form" label="Form" precondition="aql:self.oclAsType(structure::TransferObjectType).form &lt;> null">
+                <view name="views"/>
+                <initialOperation>
+                  <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::TransferObjectType).form">
+                    <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.navigateToFormTree()"/>
+                  </firstModelOperations>
+                </initialOperation>
+              </menuItemDescription>
+              <menuItemDescription xsi:type="tool_1:OperationAction" name="Representation::Show::Table" label="Table" precondition="aql:self.oclAsType(structure::TransferObjectType).table &lt;> null">
+                <view name="views"/>
+                <initialOperation>
+                  <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::TransferObjectType).table">
+                    <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.navigateToTableTree()"/>
+                  </firstModelOperations>
+                </initialOperation>
+              </menuItemDescription>
+            </itemDescriptions>
           </ownedTools>
         </toolSections>
         <toolSections name="moveElement">
@@ -661,6 +688,7 @@
           <decorationDescriptions xsi:type="description_1:MappingBasedDecoration" name="C_ClassCreateable" position="SOUTH_EAST" distributionDirection="HORIZONTAL" preconditionExpression="aql:element.oclAsType(structure::Class).createable and element.oclAsType(structure::TransferObjectType).isMapped()" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/create_gray2.gif" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']"/>
           <decorationDescriptions xsi:type="description_1:MappingBasedDecoration" name="B_ClassUpdateable" position="SOUTH_EAST" distributionDirection="HORIZONTAL" preconditionExpression="aql:element.oclAsType(structure::Class).updateable and element.oclAsType(structure::TransferObjectType).isMapped()" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/update2.gif" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']"/>
           <decorationDescriptions xsi:type="description_1:MappingBasedDecoration" name="A_ClassDeleteable" position="SOUTH_EAST" distributionDirection="HORIZONTAL" preconditionExpression="aql:element.oclAsType(structure::Class).deleteable and element.oclAsType(structure::TransferObjectType).isMapped()" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/delete_gray.gif" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']"/>
+          <decorationDescriptions xsi:type="description_1:MappingBasedDecoration" name="Actor" position="NORTH_EAST" preconditionExpression="aql:element.oclAsType(structure::TransferObjectType).isAccesspoint()" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/actor.gif" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']"/>
         </decorationDescriptionsSet>
         <customization>
           <vsmElementCustomizations xsi:type="description:VSMElementCustomization" predicateExpression="aql:self.oclIsKindOf(structure::RelationFeatureReference) and self.getMember().oclIsTypeOf(structure::TwoWayRelationMember)">
@@ -771,7 +799,7 @@
             <endLabelStyleDescription showIcon="false" labelExpression="aql:self.getMember().getLineDisplayLabel()" labelColor="//@userColorsPalettes[name='Palette1']/@entries[name='InheritedRelationFont']"/>
           </style>
         </edgeMappings>
-        <containerMappings name="EntityType" detailDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.7/@ownedTools[name='createTransferObjectView'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.7/@ownedTools[name='createTransferObjectForm'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.7/@ownedTools[name='createTransferObjectTable']" navigationDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.7/@ownedTools[name='navigateView'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.7/@ownedTools[name='navigateForm'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.7/@ownedTools[name='navigateTable']" pasteDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.9/@ownedTools[name='pasteMemberToEntity']" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.2/@ownedTools[name='deleteEntityType']" labelDirectEdit="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='editLabel']" createElements="false" domainClass="structure::EntityType" childrenPresentation="VerticalStack">
+        <containerMappings name="EntityType" pasteDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.9/@ownedTools[name='pasteMemberToEntity']" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.2/@ownedTools[name='deleteEntityType']" labelDirectEdit="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='editLabel']" createElements="false" domainClass="structure::EntityType" childrenPresentation="VerticalStack">
           <subContainerMappings name="AttributeCompartment" pasteDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.9/@ownedTools[name='pasteMemberToEntity']" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" semanticCandidatesExpression="var:self" domainClass="structure::EntityType" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.0/@ownedTools[name='dropAttribute']" childrenPresentation="List">
             <subNodeMappings name="Attribute" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.2/@ownedTools[name='deleteAttribute']" semanticCandidatesExpression="feature:attributes" domainClass="structure::DataFeatureReference">
               <style xsi:type="style:SquareDescription" labelExpression="aql:self.getMember().getDisplayLabel()" labelColor="//@userColorsPalettes[name='Palette1']/@entries[name='EntityMemberFont']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
@@ -1392,7 +1420,7 @@
             </centerLabelStyleDescription>
           </style>
         </edgeMappings>
-        <containerMappings name="TransferObjectType" detailDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.7/@ownedTools[name='createTransferObjectView'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.7/@ownedTools[name='createTransferObjectForm'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.7/@ownedTools[name='createTransferObjectTable']" navigationDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.7/@ownedTools[name='navigateView'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.7/@ownedTools[name='navigateForm'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.7/@ownedTools[name='navigateTable']" pasteDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.9/@ownedTools[name='pasteMemberToTransferObject']" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType) and not self.isDemoAccesspoint()" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.2/@ownedTools[name='deleteTransferObjectType']" labelDirectEdit="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='editLabel']" createElements="false" domainClass="structure::TransferObjectType" childrenPresentation="VerticalStack">
+        <containerMappings name="TransferObjectType" pasteDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.9/@ownedTools[name='pasteMemberToTransferObject']" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType) and not self.isDemoAccesspoint()" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.2/@ownedTools[name='deleteTransferObjectType']" labelDirectEdit="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='editLabel']" createElements="false" domainClass="structure::TransferObjectType" childrenPresentation="VerticalStack">
           <subContainerMappings name="TransferAttributeCompartment" pasteDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.9/@ownedTools[name='pasteMemberToTransferObject']" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" semanticCandidatesExpression="var:self" domainClass="structure::TransferObjectType" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.0/@ownedTools[name='dropAttribute']" childrenPresentation="List">
             <subNodeMappings name="TransferAttribute" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.2/@ownedTools[name='deleteAttribute']" semanticCandidatesExpression="aql:self.attributes" domainClass="structure::DataFeatureReference">
               <style xsi:type="style:SquareDescription" labelExpression="aql:self.getMember().getDisplayLabel()" labelColor="//@userColorsPalettes[name='Palette1']/@entries[name='TransferObjectMemberFont']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
@@ -1803,7 +1831,7 @@
         </toolSections>
       </additionalLayers>
     </ownedRepresentations>
-    <ownedRepresentations xsi:type="description_3:EditionTableDescription" name="measureUnitsTable" label="Units Table" titleExpression="aql:'Units table'" preconditionExpression="aql:self.eInverse(table::DTable)->size() = 0" domainClass="measure::Measure" initialHeaderColumnWidth="200">
+    <ownedRepresentations xsi:type="description_2:EditionTableDescription" name="measureUnitsTable" label="Units Table" titleExpression="aql:'Units table'" preconditionExpression="aql:self.eInverse(table::DTable)->size() = 0" domainClass="measure::Measure" initialHeaderColumnWidth="200">
       <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
@@ -1933,7 +1961,7 @@
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
-          <ownedTools xsi:type="description_3:TableNavigationDescription" name="fromMeasureToTable" tableDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='measureUnitsTable']">
+          <ownedTools xsi:type="description_2:TableNavigationDescription" name="fromMeasureToTable" tableDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='measureUnitsTable']">
             <containerViewVariable name="containerView"/>
             <containerVariable name="container"/>
             <representationNameVariable name="tableName"/>
@@ -1954,7 +1982,7 @@
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
-          <ownedTools xsi:type="description_3:TableCreationDescription" name="createUnitTable" label="Units table" precondition="aql:self.eInverse(table::DTable)->size() = 0" tableDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='measureUnitsTable']">
+          <ownedTools xsi:type="description_2:TableCreationDescription" name="createUnitTable" label="Units table" precondition="aql:self.eInverse(table::DTable)->size() = 0" tableDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='measureUnitsTable']">
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
             </initialOperation>
@@ -1972,7 +2000,7 @@
         </toolSections>
       </defaultLayer>
     </ownedRepresentations>
-    <ownedRepresentations xsi:type="description_3:EditionTableDescription" name="Accesspoint Table" titleExpression="Accesspoint Table" initialisation="true" preconditionExpression="aql:self.eInverse(table::DTable)->select(t | t.description.name = 'Accesspoint Table')->size() = 0" domainClass="namespace::Model" initialHeaderColumnWidth="300">
+    <ownedRepresentations xsi:type="description_2:EditionTableDescription" name="Accesspoint Table" titleExpression="Accesspoint Table" initialisation="true" preconditionExpression="aql:self.eInverse(table::DTable)->select(t | t.description.name = 'Accesspoint Table')->size() = 0" domainClass="namespace::Model" initialHeaderColumnWidth="300">
       <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
@@ -2024,7 +2052,7 @@
       <ownedColumnMappings name="lower" headerLabelExpression="Lower" initialWidth="60" canEdit="aql:false" featureName="lower" labelExpression="aql:if self.oclIsKindOf(structure::RelationFeature) then self.getLowerLabel() else 'N/A' endif"/>
       <ownedColumnMappings name="upper" headerLabelExpression="Upper" initialWidth="60" canEdit="aql:false" featureName="upper" labelExpression="aql:if self.oclIsKindOf(structure::RelationFeature) then self.getUpperLabel() else 'N/A' endif"/>
     </ownedRepresentations>
-    <ownedRepresentations xsi:type="description_3:EditionTableDescription" name="DataTypeTable" titleExpression="Datatype Table" initialisation="true" preconditionExpression="aql:self.eInverse(table::DTable)->select(t | t.description.name = 'DataTypeTable')->size() = 0" domainClass="namespace::Model" initialHeaderColumnWidth="300">
+    <ownedRepresentations xsi:type="description_2:EditionTableDescription" name="DataTypeTable" titleExpression="Datatype Table" initialisation="true" preconditionExpression="aql:self.eInverse(table::DTable)->select(t | t.description.name = 'DataTypeTable')->size() = 0" domainClass="namespace::Model" initialHeaderColumnWidth="300">
       <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
@@ -2254,7 +2282,7 @@
       <ownedColumnMappings name="name" headerLabelExpression="Datatype name" initialWidth="200" canEdit="aql:false" featureName="name"/>
       <ownedColumnMappings name="namespace" headerLabelExpression="Namespace" initialWidth="200" canEdit="aql:false" featureName="name" labelExpression="aql:self.getFQName()" featureParentExpression="aql:self.eContainer()"/>
     </ownedRepresentations>
-    <ownedRepresentations xsi:type="description_2:TreeDescription" name="TransferObjectViewTree" initialisation="true" domainClass="ui::VisualElement">
+    <ownedRepresentations xsi:type="description_3:TreeDescription" name="TransferObjectViewTree" initialisation="true" domainClass="ui::VisualElement">
       <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
@@ -2839,7 +2867,7 @@
         </popupMenus>
       </subItemMappings>
     </ownedRepresentations>
-    <ownedRepresentations xsi:type="description_2:TreeDescription" name="TransferObjectTableTree" initialisation="true" domainClass="ui::VisualElement">
+    <ownedRepresentations xsi:type="description_3:TreeDescription" name="TransferObjectTableTree" initialisation="true" domainClass="ui::VisualElement">
       <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
@@ -2985,7 +3013,7 @@
         </popupMenus>
       </subItemMappings>
     </ownedRepresentations>
-    <ownedRepresentations xsi:type="description_2:TreeDescription" name="ModelTree" titleExpression="Model Tree" initialisation="true" showOnStartup="true" domainClass="namespace::Model" preconditionExpression="aql:self.eInverse(tree::DTree)->select(t | t.description.name = 'ModelTree')->size() = 0">
+    <ownedRepresentations xsi:type="description_3:TreeDescription" name="ModelTree" titleExpression="Model Tree" initialisation="true" showOnStartup="true" domainClass="namespace::Model" preconditionExpression="aql:self.eInverse(tree::DTree)->select(t | t.description.name = 'ModelTree')->size() = 0">
       <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
