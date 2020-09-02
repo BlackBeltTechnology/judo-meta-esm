@@ -4210,7 +4210,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:SelectDescription" name="OneWayRelation::BasicGroup::Cardinality" labelExpression="Cardinality:" helpExpression="Association has a cardinality that provides an inclusive interval to specify the allowable number of instances." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:if self.getMember().upper &lt;> 1 then '0..*' else if self.getMember().lower = 0 then '0..1' else '1..1' endif endif" candidatesExpression="aql:Sequence{'0..1', '1..1', '0..*'}" candidateDisplayExpression="aql:candidate">
+        <controls xsi:type="properties:SelectDescription" name="OneWayRelation::BasicGroup::Cardinality" labelExpression="Cardinality:" helpExpression="Association has a cardinality that provides an inclusive interval to specify the allowable number of instances." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:if self.getMember().upper &lt;> 1 then '0..*' else if self.getMember().lower = 0 then '0..1' else '1..1' endif endif" candidatesExpression="aql:if self.getMember().memberType = structure::MemberType::DERIVED then Sequence{'0..1', '0..*'} else Sequence{'0..1', '1..1', '0..*'} endif" candidateDisplayExpression="aql:candidate">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue = '0..1'">
@@ -4239,6 +4239,9 @@
               <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.memberType = structure::MemberType::DERIVED">
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="reverseCascadeDelete" valueExpression="aql:false"/>
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="relationKind" valueExpression="aql:structure::RelationKind::ASSOCIATION"/>
+                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.lower > 0">
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="aql:0"/>
+                </subModelOperations>
               </subModelOperations>
             </firstModelOperations>
           </initialOperation>
