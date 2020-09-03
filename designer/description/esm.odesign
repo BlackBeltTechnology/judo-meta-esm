@@ -4720,6 +4720,11 @@
               <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.memberType = structure::MemberType::TRANSIENT">
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="relationKind" valueExpression="aql:structure::RelationKind::AGGREGATION"/>
               </subModelOperations>
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.memberType = structure::MemberType::DERIVED">
+                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.lower > 0">
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="aql:0"/>
+                </subModelOperations>
+              </subModelOperations>
             </firstModelOperations>
           </initialOperation>
         </controls>
