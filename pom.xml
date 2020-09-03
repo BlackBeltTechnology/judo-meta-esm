@@ -283,13 +283,24 @@
 							<groupId>org.eclipse.emf</groupId>
 							<artifactId>org.eclipse.emf.codegen</artifactId>
 							<version>${emf-codegen-version}</version>
+							<exclusions>
+								<exclusion>
+									<groupId>org.eclipse.emf</groupId>
+									<artifactId>org.eclipse.emf.codegen</artifactId>
+								</exclusion>
+							</exclusions>
 						</dependency>
 						<dependency>
 							<groupId>org.eclipse.emf</groupId>
 							<artifactId>org.eclipse.emf.codegen.ecore</artifactId>
 							<version>${emf-codegen-ecore-version}</version>
-						</dependency>
-						<dependency>
+							<exclusions>
+								<exclusion>
+									<groupId>org.eclipse.emf</groupId>
+									<artifactId>org.eclipse.emf.codegen</artifactId>
+								</exclusion>
+							</exclusions>
+						</dependency>						<dependency>
 							<groupId>org.eclipse.emf</groupId>
 							<artifactId>org.eclipse.emf.ecore.xcore</artifactId>
 							<version>${ecore-xcore-version}</version>
