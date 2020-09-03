@@ -420,7 +420,7 @@
       <attributes xsi:type="structure:DataMember" xmi:id="_JYn4meq1EemUZMITjXqp8w" name="shipperName" dataType="_Nppx8IUcEeipmMyz9cMCRA" getterExpression="self.shipper.companyName" memberType="DERIVED">
         <inherited/>
       </attributes>
-      <attributes xsi:type="structure:DataMember" name="totalPrice" dataType="_VDVVQIUcEeipmMyz9cMCRA" required="true" binding="//@elements.2/@elements.12/@attributes.6" getterExpression="self.orderDetails!sum(od | od.price)" memberType="DERIVED">
+      <attributes xsi:type="structure:DataMember" name="totalPrice" dataType="_VDVVQIUcEeipmMyz9cMCRA" binding="//@elements.2/@elements.12/@attributes.6" getterExpression="self.orderDetails!sum(od | od.price)" memberType="DERIVED">
         <inherited/>
       </attributes>
       <attributes xsi:type="structure:DataMember" name="totalWeight" dataType="_h2iYkB1XEemwg4NgOjaKeA" binding="//@elements.2/@elements.12/@attributes.7" getterExpression="self.orderDetails!sum(od | od.weight)" memberType="DERIVED">
@@ -440,7 +440,7 @@
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYn4n-q1EemUZMITjXqp8w" lower="1" upper="1" name="product" target="_JYofpOq1EemUZMITjXqp8w">
         <inherited/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYn4ouq1EemUZMITjXqp8w" lower="1" upper="1" name="category" target="_JYmDcOq1EemUZMITjXqp8w" memberType="DERIVED" getterExpression="self.product.category">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYn4ouq1EemUZMITjXqp8w" lower="0" upper="1" name="category" target="_JYmDcOq1EemUZMITjXqp8w" memberType="DERIVED" getterExpression="self.product.category">
         <inherited/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYn4peq1EemUZMITjXqp8w" name="unitPrice" dataType="_VDVVQIUcEeipmMyz9cMCRA" required="true">
@@ -452,10 +452,10 @@
       <attributes xsi:type="structure:DataMember" xmi:id="_JYn4q-q1EemUZMITjXqp8w" name="discount" dataType="_VDVVQIUcEeipmMyz9cMCRA" required="true">
         <inherited/>
       </attributes>
-      <attributes xsi:type="structure:DataMember" xmi:id="_JYn4ruq1EemUZMITjXqp8w" name="productName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" getterExpression="self.product.productName" memberType="DERIVED">
+      <attributes xsi:type="structure:DataMember" xmi:id="_JYn4ruq1EemUZMITjXqp8w" name="productName" dataType="_Nppx8IUcEeipmMyz9cMCRA" getterExpression="self.product.productName" memberType="DERIVED">
         <inherited/>
       </attributes>
-      <attributes xsi:type="structure:DataMember" xmi:id="_JYn4seq1EemUZMITjXqp8w" name="categoryName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" getterExpression="self.product.category.categoryName" memberType="DERIVED">
+      <attributes xsi:type="structure:DataMember" xmi:id="_JYn4seq1EemUZMITjXqp8w" name="categoryName" dataType="_Nppx8IUcEeipmMyz9cMCRA" getterExpression="self.product.category.categoryName" memberType="DERIVED">
         <inherited/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYn4tOq1EemUZMITjXqp8w" name="price" dataType="_VDVVQIUcEeipmMyz9cMCRA" getterExpression="self.quantity * self.unitPrice * (1 - self.discount)" memberType="DERIVED">
@@ -923,7 +923,7 @@
       <relations xsi:type="structure:OneWayRelationMember" lower="1" upper="1" name="product" target="_s8D6-P8MEem4dONaAfrVDg" rangeExpression="northwind::entities::Product" memberType="MAPPED" binding="_JYn4n-q1EemUZMITjXqp8w" getterExpression="self.product">
         <inherited/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" lower="1" upper="1" name="category" target="_JYpGxeq1EemUZMITjXqp8w" rangeExpression="northwind::entities::Category" memberType="MAPPED" binding="_JYn4ouq1EemUZMITjXqp8w">
+      <relations xsi:type="structure:OneWayRelationMember" upper="1" name="category" target="_JYpGxeq1EemUZMITjXqp8w" rangeExpression="northwind::entities::Category" memberType="MAPPED" binding="_JYn4ouq1EemUZMITjXqp8w">
         <inherited/>
       </relations>
       <attributes xsi:type="structure:DataMember" name="unitPrice" dataType="_VDVVQIUcEeipmMyz9cMCRA" required="true" binding="_JYn4peq1EemUZMITjXqp8w" memberType="MAPPED">

@@ -19,6 +19,11 @@ context ESM!DataMember {
         check: self.binding.isDefined() and self.binding == self
         message: "Derived data member: " + self.name + " (in entity type: " + self.eContainer.name + ") must bind itself."
     }
+    
+    constraint DerivedDataMemberCannotBeRequired {
+    	check: not self.required
+    	message: "Derived data member: " + self.name + " in: " + self.eContainer.name + " cannot be required."
+    }
 }
 
 context ESM!DataMember {
