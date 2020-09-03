@@ -4114,13 +4114,16 @@
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="memberType" valueExpression="aql:newValue"/>
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.memberType = structure::MemberType::DERIVED">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="required" valueExpression="aql:false"/>
+              </subModelOperations>
             </firstModelOperations>
           </initialOperation>
           <style>
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="EntityAttribute::BasicGroup::Required" labelExpression="Required:" helpExpression="If an attribute is required its value is not allowed to be UNDEFINED. A newly created entity instance must have this attribute set." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().required" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="EntityAttribute::BasicGroup::Required" labelExpression="Required:" helpExpression="If an attribute is required its value is not allowed to be UNDEFINED. A newly created entity instance must have this attribute set." isEnabledExpression="aql:self.isEnabled() and self.getMember().memberType &lt;> structure::MemberType::DERIVED" valueExpression="aql:self.getMember().required" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="required" valueExpression="var:newValue"/>
@@ -4239,9 +4242,7 @@
               <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.memberType = structure::MemberType::DERIVED">
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="reverseCascadeDelete" valueExpression="aql:false"/>
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="relationKind" valueExpression="aql:structure::RelationKind::ASSOCIATION"/>
-                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.lower > 0">
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="aql:0"/>
-                </subModelOperations>
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="aql:0"/>
               </subModelOperations>
             </firstModelOperations>
           </initialOperation>
@@ -4627,6 +4628,9 @@
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="memberType" valueExpression="aql:newValue"/>
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.memberType = structure::MemberType::DERIVED">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="required" valueExpression="aql:false"/>
+              </subModelOperations>
             </firstModelOperations>
           </initialOperation>
         </controls>
@@ -4721,9 +4725,7 @@
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="relationKind" valueExpression="aql:structure::RelationKind::AGGREGATION"/>
               </subModelOperations>
               <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.memberType = structure::MemberType::DERIVED">
-                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.lower > 0">
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="aql:0"/>
-                </subModelOperations>
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="aql:0"/>
               </subModelOperations>
             </firstModelOperations>
           </initialOperation>
