@@ -69,7 +69,7 @@ public class EsmValidationStructureTest {
 
 	private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
 		try {
-			logger.info(esmModel.getDiagnosticsAsString());
+			logger.debug("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
 			Assertions.assertTrue(esmModel.isValid());
 			EsmEpsilonValidator.validateEsm(log, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
 					expectedErrors, expectedWarnings);
@@ -2443,7 +2443,7 @@ public class EsmValidationStructureTest {
     	
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"LowerCardinalityIsZeroIfDerived|Derived one way relation member: relation in: order cannot be required.",
+				"DerivedRelationIsSingleOrCollection|Derived relation relation in order can only be single or collection.",
 				"DerivedDataMemberCannotBeRequired|Derived data member: nameToUpperCase in: order cannot be required."),
 				Collections.emptyList());
 	}
