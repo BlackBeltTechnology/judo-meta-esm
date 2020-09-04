@@ -967,6 +967,7 @@ public class Services {
 		rel.setDefaultExpression("");
 		rel.setGetterExpression("");
 		rel.setRangeExpression("");
+		rel.setTargetDefinedCRUD(true);
 		
 		if (self instanceof EntityType) {
 			rel.setBinding(rel);
@@ -989,6 +990,7 @@ public class Services {
 		rel.setDefaultExpression("");
 		rel.setRangeExpression("");
 		rel.setInherited(StructureFactory.eINSTANCE.createInheritedRelationFeatureReference());
+		rel.setTargetDefinedCRUD(true);
 		
 		TwoWayRelationMember relBack = StructureFactory.eINSTANCE.createTwoWayRelationMember();
 		target.getRelations().add(relBack);
@@ -999,6 +1001,7 @@ public class Services {
 		relBack.setRangeExpression("");
 		relBack.setInherited(StructureFactory.eINSTANCE.createInheritedRelationFeatureReference());
 		relBack.setUpper(1);
+		relBack.setTargetDefinedCRUD(true);
 
 		rel.setPartner(relBack);
 		relBack.setPartner(rel);
