@@ -59,7 +59,7 @@ public class EsmUtilsTest {
 
 	private void runEpsilon() throws Exception {
 		try {
-			log.info(esmModel.getDiagnosticsAsString());
+			logger.debug("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
 			Assertions.assertTrue(esmModel.isValid());
 			EsmEpsilonValidator.validateEsm(new Slf4jLog(), esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
 					Collections.emptyList(), Collections.emptyList());

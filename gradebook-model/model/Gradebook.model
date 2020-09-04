@@ -221,10 +221,10 @@
     <relations xsi:type="structure:TwoWayRelationMember" lower="1" upper="1" name="student" target="//@elements.9" partner="//@elements.9/@relations.0">
       <inherited/>
     </relations>
-    <attributes xsi:type="structure:DataMember" name="courseName" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="//@elements.4/@attributes.0" getterExpression="self.course.name" memberType="DERIVED">
+    <attributes xsi:type="structure:DataMember" name="courseName" dataType="_-tKrcp6uEeqqgIOyVU58vg" defaultExpression="" binding="//@elements.4/@attributes.0" getterExpression="self.course.name" memberType="DERIVED">
       <inherited/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" name="studentName" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="//@elements.4/@attributes.1" getterExpression="self.student.fullName" memberType="DERIVED">
+    <attributes xsi:type="structure:DataMember" name="studentName" dataType="_-tKrcp6uEeqqgIOyVU58vg" defaultExpression="" binding="//@elements.4/@attributes.1" getterExpression="self.student.fullName" memberType="DERIVED">
       <inherited/>
     </attributes>
     <attributes xsi:type="structure:DataMember" name="gpa" dataType="_-tKrdp6uEeqqgIOyVU58vg" defaultExpression="" binding="//@elements.4/@attributes.2" getterExpression="self.grades!avg(grade | grade.points)" memberType="DERIVED">
@@ -282,7 +282,7 @@
       <relations xsi:type="structure:OneWayRelationMember" name="grades" target="//@elements.5" memberType="MAPPED" binding="//@elements.4/@relations.1" getterExpression="">
         <inherited/>
       </relations>
-      <attributes xsi:type="structure:DataMember" name="studentName" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="//@elements.4/@attributes.1" getterExpression="" memberType="MAPPED"/>
+      <attributes xsi:type="structure:DataMember" name="studentName" dataType="_-tKrcp6uEeqqgIOyVU58vg" defaultExpression="" binding="//@elements.4/@attributes.1" getterExpression="" memberType="MAPPED"/>
       <mapping target="//@elements.4"/>
       <operations name="evaluate" body="" operationType="MAPPED" binding="evaluate">
         <input lower="1" upper="1" name="input" target="//@elements.7/@elements.1"/>

@@ -46,7 +46,8 @@ public class EsmValidationNamespaceTest {
 
     private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
         try {
-        	Assertions.assertTrue(esmModel.isValid());
+        	logger.debug("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
+			Assertions.assertTrue(esmModel.isValid());
             EsmEpsilonValidator.validateEsm(log, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
                     expectedErrors, expectedWarnings);
         } catch (EvlScriptExecutionException ex) {
