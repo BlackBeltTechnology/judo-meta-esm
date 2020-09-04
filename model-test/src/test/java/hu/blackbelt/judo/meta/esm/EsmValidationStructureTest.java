@@ -15,14 +15,13 @@ import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilder
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newStaticNavigationBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newTransferObjectTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newTwoWayRelationMemberBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.useEntityType;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newNumericTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.Collection;
 import java.util.Collections;
 
-import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.common.util.URI;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -41,7 +40,6 @@ import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
-import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntitySequence;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
@@ -71,6 +69,7 @@ public class EsmValidationStructureTest {
 
 	private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
 		try {
+			logger.debug("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
 			Assertions.assertTrue(esmModel.isValid());
 			EsmEpsilonValidator.validateEsm(log, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
 					expectedErrors, expectedWarnings);
@@ -782,7 +781,7 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of("BindingDataTypeIsValid|Data type of data member: bound (in: transferObject) must match the data type of its binding: attribute",
-				"BindingIsRequiredIfMappedAttributeIsRequired|Data member: boundRequired (in: transferObject) must be required if mapped attribute is required"),
+				"MappedAttributeRequiredMatchesBindingRequired|Required flag of data member: boundRequired (in: transferObject) must match the required flag of its binding"),
 				Collections.emptyList());
 	}
 
@@ -2404,6 +2403,48 @@ public class EsmValidationStructureTest {
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
 				"TargetIsNotAbstractIfCreateable|Creatable relation's (items) target must be mapped to non abstract entity type: orderDetail"),
+				Collections.emptyList());
+	}
+	
+	@Test
+	void testNotRequiredIfDerived() throws Exception {
+		log.info("Testing constraint: NotRequiredIfDerived");
+		
+		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
+		
+		EntityType order = newEntityTypeBuilder().withName("order").build();
+		order.setMapping(newMappingBuilder().withTarget(order).build());
+		
+		EntityType orderDetail = newEntityTypeBuilder().withName("orderDetail").build();
+		orderDetail.setMapping(newMappingBuilder().withTarget(orderDetail).build());
+		
+		DataMember member1 = newDataMemberBuilder().withName("name").withDataType(str)
+				.withMemberType(MemberType.STORED).build();
+		
+		DataMember member2 = newDataMemberBuilder().withName("nameToUpperCase").withDataType(str)
+				.withRequired(true)
+				.withMemberType(MemberType.DERIVED).withGetterExpression("self.name.toUpperCase()")
+				.build();
+		
+		member1.setBinding(member1);
+		member2.setBinding(member2);
+		
+		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("relation")
+				.withMemberType(MemberType.DERIVED)
+				.withCreateable(false).withDeleteable(false).withUpdateable(false)
+				.withLower(1).withUpper(1)
+				.withGetterExpression("M::orderDetail.head").withTarget(orderDetail).build();
+		relation.setBinding(relation);
+
+		useEntityType(order).withAttributes(member1,member2).withRelations(relation).build();
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(
+    			order, orderDetail, str)).build();
+    	
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of(
+				"DerivedRelationIsSingleOrCollection|Derived relation relation in order can only be single or collection.",
+				"DerivedDataMemberCannotBeRequired|Derived data member: nameToUpperCase in: order cannot be required."),
 				Collections.emptyList());
 	}
 }

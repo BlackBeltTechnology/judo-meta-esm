@@ -32,6 +32,11 @@ context ESM!OneWayRelationMember {
         check: self.target.isMapped()
         message: "Target of derived one way relation member: " + self.name + " must have mapping."
     }
+    
+    constraint DerivedRelationIsSingleOrCollection {
+    	check: self.lower == 0 and (self.upper == -1 or self.upper == 1)
+    	message: "Derived relation " + self.name + " in " + self.eContainer.name + " can only be single or collection."
+    }
 }
 
 context ESM!OneWayRelationMember {

@@ -52,6 +52,7 @@ public class EsmValidationOperationTest {
 
 	private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
 		try {
+			logger.debug("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
 			Assertions.assertTrue(esmModel.isValid());
 			EsmEpsilonValidator.validateEsm(log, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
 					expectedErrors, expectedWarnings);
