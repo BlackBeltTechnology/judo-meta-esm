@@ -69,10 +69,10 @@ context ESM!DataMember {
         message: "Data type of data member: " + self.name + " (in: " + self.eContainer.name + ") must match the data type of its binding: " + self.binding.name
     }
     
-    constraint BindingIsRequiredIfMappedAttributeIsRequired {
+    constraint MappedAttributeRequiredMatchesBindingRequired {
         guard: self.satisfiesAll("BindingIsDefinedIfMapped","BindingIsValid","ContainerHasMappingIfMapped")
-        check: self.binding.required implies self.required
-        message: "Data member: " + self.name + " (in: " + self.eContainer.name + ") must be required if mapped attribute is required"
+        check: self.binding.required == self.required
+        message: "Required flag of data member: " + self.name + " (in: " + self.eContainer.name + ") must match the required flag of its binding"
     }
 }
 

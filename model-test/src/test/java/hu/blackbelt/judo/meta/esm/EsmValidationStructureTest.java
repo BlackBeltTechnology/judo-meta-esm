@@ -781,7 +781,7 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of("BindingDataTypeIsValid|Data type of data member: bound (in: transferObject) must match the data type of its binding: attribute",
-				"BindingIsRequiredIfMappedAttributeIsRequired|Data member: boundRequired (in: transferObject) must be required if mapped attribute is required"),
+				"MappedAttributeRequiredMatchesBindingRequired|Required flag of data member: boundRequired (in: transferObject) must match the required flag of its binding"),
 				Collections.emptyList());
 	}
 
