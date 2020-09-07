@@ -573,6 +573,9 @@
     <eClassifiers xsi:type="ecore:EClass" name="TabularReferenceField" eSuperTypes="#//ui/Tabular #//ui/ReferenceField">
       <eOperations name="getColumnsOwner" eType="#//structure/TransferObjectType"/>
       <eOperations name="getName" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="targetDefinedTabular"
+          lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="VisualElement" abstract="true" eSuperTypes="#//namespace/NamedElement">
       <eOperations name="getRoot" eType="#//ui/VisualElement"/>

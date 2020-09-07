@@ -2354,7 +2354,7 @@
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//structure"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//type"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//ui"/>
-      <subItemMappings name="Component" domainClass="ui::FormElement" semanticCandidatesExpression="aql:if containerView.oclIsTypeOf(tree::DTree) then self else if self.oclIsKindOf(ui::Container) then self.oclAsType(ui::Container).components else if self.oclIsKindOf(ui::SwitchView) then self.oclAsType(ui::SwitchView).tabs else null endif endif endif" reusedTreeItemMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='Component']">
+      <subItemMappings name="Component" navigationDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@ownedRepresentationNavigationDescriptions[name='TargetTableNavigation']" domainClass="ui::FormElement" semanticCandidatesExpression="aql:if containerView.oclIsTypeOf(tree::DTree) then self else if self.oclIsKindOf(ui::Container) then self.oclAsType(ui::Container).components else if self.oclIsKindOf(ui::SwitchView) then self.oclAsType(ui::SwitchView).tabs else null endif endif endif" reusedTreeItemMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='Component']">
         <defaultStyle labelExpression="aql:self.name">
           <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
           <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
@@ -2392,14 +2392,26 @@
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
           </style>
         </conditionalStyles>
-        <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::TabularReferenceField) and self.relationFeature.oclIsKindOf(structure::RelationFeature)">
+        <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::TabularReferenceField) and self.relationFeature.oclIsKindOf(structure::RelationFeature) and not self.relationFeature.getMember().isAssociation()">
           <style labelExpression="aql:self.oclAsType(ui::VisualElement).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/referencefield.gif">
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
           </style>
         </conditionalStyles>
-        <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::TabularReferenceField) and self.relationFeature.oclIsKindOf(structure::InheritedRelationFeatureReference)">
+        <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::TabularReferenceField) and self.relationFeature.oclIsKindOf(structure::RelationFeature) and self.relationFeature.getMember().isAssociation()">
+          <style labelExpression="aql:self.oclAsType(ui::VisualElement).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/button.gif">
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+          </style>
+        </conditionalStyles>
+        <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::TabularReferenceField) and self.relationFeature.oclIsKindOf(structure::InheritedRelationFeatureReference) and not self.relationFeature.getMember().isAssociation()">
           <style labelExpression="aql:self.oclAsType(ui::VisualElement).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/referencefield.gif">
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+            <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+          </style>
+        </conditionalStyles>
+        <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::TabularReferenceField) and self.relationFeature.oclIsKindOf(structure::InheritedRelationFeatureReference) and self.relationFeature.getMember().isAssociation()">
+          <style labelExpression="aql:self.oclAsType(ui::VisualElement).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/button.gif">
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
           </style>
@@ -2459,7 +2471,7 @@
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
           </style>
         </conditionalStyles>
-        <subItemMappings name="Column" domainClass="ui::Column" semanticCandidatesExpression="aql:if self.oclIsKindOf(ui::Tabular) then self.columns else null endif">
+        <subItemMappings name="Column" domainClass="ui::Column" semanticCandidatesExpression="aql:if self.oclIsKindOf(ui::Tabular) and not self.relationFeature.getMember().isAssociation() and not self.targetDefinedTabular then self.columns else null endif">
           <defaultStyle labelExpression="aql:self.oclAsType(ui::Column).getDisplayLabel()">
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
@@ -2865,7 +2877,7 @@
               </firstModelOperations>
             </initialOperation>
           </menuItemDescriptions>
-          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="addColumnFromTransferObject" label="Column from transfer object" precondition="aql:self.oclIsKindOf(ui::Tabular)" icon="/hu.blackbelt.judo.meta.esm.designer/icons/column.gif">
+          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="addColumnFromTransferObject" label="Column from transfer object" precondition="aql:self.oclIsKindOf(ui::TabularReferenceField) and not self.targetDefinedTabular" icon="/hu.blackbelt.judo.meta.esm.designer/icons/column.gif">
             <view name="views">
               <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedAttributes" candidatesExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).getColumnsOwner().getAllAttributes()->select(e | views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).columns.oclAsType(ui::DataColumn).dataFeature.getMember()->excludes(e))" multiple="true"/>
             </view>
@@ -2924,6 +2936,11 @@
           </menuItemDescriptions>
         </popupMenus>
       </subItemMappings>
+      <ownedRepresentationNavigationDescriptions xsi:type="description_3:TreeNavigationDescription" name="TargetTableNavigation" label="Target" precondition="aql:self.oclIsKindOf(ui::TabularReferenceField) and self.targetDefinedTabular" browseExpression="aql:self.oclAsType(ui::TabularReferenceField).relationFeature.getMember().target.oclAsType(structure::TransferObjectType).table" navigationNameExpression="aql:'Table of ' + self.oclAsType(ui::TabularReferenceField).relationFeature.getMember().target.getFQName()" treeDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']">
+        <containerViewVariable name="containerView"/>
+        <containerVariable name="container"/>
+        <representationNameVariable name="treeName"/>
+      </ownedRepresentationNavigationDescriptions>
     </ownedRepresentations>
     <ownedRepresentations xsi:type="description_3:TreeDescription" name="TransferObjectTableTree" initialisation="true" domainClass="ui::VisualElement">
       <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
@@ -4862,7 +4879,7 @@
       </groups>
     </categories>
     <categories name="Widget">
-      <pages name="Widget" labelExpression="Widget" domainClass="ui::Widget" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.6/@categories.1/@groups.0 //@extensions.6/@categories.2/@groups.1 //@extensions.6/@categories.2/@groups.0 //@extensions.6/@categories.2/@groups.3 //@extensions.6/@categories.2/@groups.4 //@extensions.6/@categories.2/@groups.2" extends="//@extensions.6/@categories.0/@pages.0"/>
+      <pages name="Widget" labelExpression="Widget" domainClass="ui::Widget" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.6/@categories.1/@groups.0 //@extensions.6/@categories.2/@groups.5 //@extensions.6/@categories.2/@groups.1 //@extensions.6/@categories.2/@groups.0 //@extensions.6/@categories.2/@groups.3 //@extensions.6/@categories.2/@groups.4 //@extensions.6/@categories.2/@groups.2" extends="//@extensions.6/@categories.0/@pages.0"/>
       <pages name="Column" labelExpression="Column" domainClass="ui::Column" semanticCandidateExpression="var:self" groups="//@extensions.6/@categories.1/@groups.0">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
           <initialOperation>
@@ -4929,6 +4946,18 @@
         <controls xsi:type="properties:RadioDescription" name="action" labelExpression="Action:" helpExpression="aql:'SUBMIT - Invokes the operation with the parameters specified on the form.\nCANCEL - Exits the form without invoking any action.'" valueExpression="aql:self.action" candidatesExpression="aql:Sequence{ui::Action::SUBMIT, ui::Action::CANCEL}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="action" valueExpression="aql:newValue"/>
+          </initialOperation>
+          <style>
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+      </groups>
+      <groups name="VisualElement::TabluarReference" labelExpression="aql:'Table widget properties'" domainClass="ui::TabularReferenceField" semanticCandidateExpression="var:self" preconditionExpression="aql:not self.relationFeature.getMember().isAssociation()">
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::Reference::TargetDefined" labelExpression="Columns defined by:" valueExpression="aql:self.targetDefinedTabular" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Target' else 'Relation' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TabularReferenceField)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="targetDefinedTabular" valueExpression="var:newValue"/>
+            </firstModelOperations>
           </initialOperation>
           <style>
             <labelFontFormat>bold</labelFontFormat>

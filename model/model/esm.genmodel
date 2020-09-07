@@ -641,6 +641,7 @@
             body="return this.getName();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/TabularReferenceField">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TabularReferenceField/targetDefinedTabular"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TabularReferenceField/getColumnsOwner"
             body="return (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.getRelationFeature().getMember().getTarget();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TabularReferenceField/getName"
