@@ -2443,7 +2443,7 @@ public class EsmValidationStructureTest {
     	
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"DerivedRelationIsSingleOrCollection|Derived relation relation in order can only be single or collection.",
+				"DerivedRelationIsSingleOrCollection|Derived relation relation in order can not be required.",
 				"DerivedDataMemberCannotBeRequired|Derived data member: nameToUpperCase in: order cannot be required."),
 				Collections.emptyList());
 	}

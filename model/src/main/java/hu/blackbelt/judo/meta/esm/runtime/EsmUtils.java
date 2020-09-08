@@ -1079,16 +1079,31 @@ public class EsmUtils {
         		&& partnerCardinalityIsChangeable(relation);
 	}
 
+    /**
+     * Check if the cardinality allows adding and removing elements.
+     * @param relation
+     * @return false if relation is single (1..1 or 0..1) or fixed length collection (n..n), true otherwise
+     */
 	public static boolean isCardinalityChangeable(RelationFeature relation) {
 		return relation.getUpper() != 1 && relation.getLower() != relation.getUpper();
 	}
 	
+    /**
+     * Check if the partner relation's cardinality allows adding and removing elements.
+     * @param relation
+     * @return false if partner relation exists and it is single (1..1 or 0..1) or fixed length collection (n..n), true otherwise
+     */
 	public static boolean partnerCardinalityIsChangeable(RelationFeature relation) {
 		RelationFeature partner = resolvePartner(relation);
 		return partner == null
 				|| partner.getLower() != partner.getUpper();
 	}
 	
+    /**
+     * Get the list of possibly updateable relation features through a relation
+     * @param relation
+     * @return list of relation features that are possibly updateable through relation
+     */
 	public static EList<RelationFeature> getUpdateableRelationsOfRelation(RelationFeature relation) {
 		EList<RelationFeature> updateableRelations = new UniqueEList<>();
 		updateableRelations.addAll(
@@ -1101,11 +1116,21 @@ public class EsmUtils {
 		return updateableRelations;
 	}
 
+    /**
+     * Check whether a relation is stored or mapping a stored relation
+     * @param relation
+     * @return true if the relation is stored or its binding is stored, false otherwise
+     */
     public static boolean isStored(RelationFeature relation) {
     	return relation.getMemberType().equals(MemberType.STORED) ||
     			(relation.getMemberType().equals(MemberType.MAPPED) && relation.getBinding() != null && relation.getBinding().getMemberType().equals(MemberType.STORED));
     }
     
+    /**
+     * Check whether an attribute is stored or mapping a stored attribute
+     * @param attribute
+     * @return true if the attribute is stored or its binding is stored, false otherwise
+     */
     public static boolean isStored(DataMember attribute) {
     	return attribute.getMemberType().equals(MemberType.STORED) ||
     			(attribute.getMemberType().equals(MemberType.MAPPED) && attribute.getBinding() != null && ((DataMember)attribute.getBinding()).getMemberType().equals(MemberType.STORED));
