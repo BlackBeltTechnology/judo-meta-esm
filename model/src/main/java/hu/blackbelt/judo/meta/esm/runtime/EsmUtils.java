@@ -1027,17 +1027,13 @@ public class EsmUtils {
 
     /**
      * Check when set can be called the relation.
-     * @param sourceRelation
      * @param relation
      * @return
      */
-	public static boolean isSetOnRelation(RelationFeature sourceRelation, RelationFeature relation) {
-        RelationFeature entityPartner = resolvePartner(relation);
+	public static boolean isSetOnRelation(RelationFeature relation) {
         // if (not containment and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) {
-        return !isContainment(relation) 
-    			&& (entityPartner == null 
-    					|| (entityPartner.getLower() < entityPartner.getUpper() 
-						|| entityPartner.getUpper() == -1));
+        return !isContainment(relation)
+        		&& partnerCardinalityIsChangeable(relation);
 	}
 
     /**
@@ -1047,37 +1043,25 @@ public class EsmUtils {
      * @return
      */
 	public static boolean isUnsetOnRelation(RelationFeature sourceRelation, RelationFeature relation) {
-        RelationFeature entityPartner = resolvePartner(relation);
-
         // if (relation.upper == 1) {
         // if (relation.lower == 0 and (not containment or s.isDeleteAllowed()) and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) 
         return relation.getUpper() == 1
-        		&& (relation.getLower() == 0 
+        		&& relation.getLower() == 0 
         		&& (!isContainment(relation) || sourceRelation.isDeleteAllowed())
-        		&& (entityPartner == null 
-        				|| entityPartner.getLower() < entityPartner.getUpper() 
-        				|| entityPartner.getUpper() == -1));
-	
+        		&& partnerCardinalityIsChangeable(relation);
 	}
 
     /**
      * Check when add all can be called the relation.
-     * @param sourceRelation
      * @param relation
      * @return
      */
-	public static boolean isAddOnRelation(RelationFeature sourceRelation, RelationFeature relation) {
-        RelationFeature entityPartner = resolvePartner(relation);
-
+	public static boolean isAddOnRelation(RelationFeature relation) {
         // if (relation.upper == 1) {
         // else
         // if ((relation.lower < relation.upper or relation.upper == -1) and not containment and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) {
-        return relation.getUpper() != 1
-        		&& ((relation.getLower() < relation.getUpper() || relation.getUpper() == -1) 
-        		&& !isContainment(relation) 
-        		&& (entityPartner == null 
-        				|| entityPartner.getLower() < entityPartner.getUpper() 
-        				|| entityPartner.getUpper() == -1));
+        return isCardinalityChangeable(relation)
+        		&& isSetOnRelation(relation);
 	}
 
     /**
@@ -1087,18 +1071,34 @@ public class EsmUtils {
      * @return
      */
 	public static boolean isRemoveOnRelation(RelationFeature sourceRelation, RelationFeature relation) {
-        RelationFeature entityPartner = resolvePartner(relation);
-
         // if (relation.upper == 1) {
         // else
         // if ((relation.lower < relation.upper or relation.upper == -1) and (not containment or s.isDeleteAllowed()) and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) {
-        return relation.getUpper() != 1
-        		&& ((relation.getLower() < relation.getUpper() || relation.getUpper() == -1) 
+        return isCardinalityChangeable(relation)
         		&& (!isContainment(relation) || sourceRelation.isDeleteAllowed())
-        		&& (entityPartner == null 
-        				|| entityPartner.getLower() < entityPartner.getUpper() 
-        				|| entityPartner.getUpper() == -1));
-        		
+        		&& partnerCardinalityIsChangeable(relation);
+	}
+
+	public static boolean isCardinalityChangeable(RelationFeature relation) {
+		return relation.getUpper() != 1 && relation.getLower() != relation.getUpper();
+	}
+	
+	public static boolean partnerCardinalityIsChangeable(RelationFeature relation) {
+		RelationFeature partner = resolvePartner(relation);
+		return partner == null
+				|| partner.getLower() != partner.getUpper();
+	}
+	
+	public static EList<RelationFeature> getUpdateableRelationsOfRelation(RelationFeature relation) {
+		EList<RelationFeature> updateableRelations = new UniqueEList<>();
+		updateableRelations.addAll(
+				relation.getTarget().getAllRelations().stream()
+					.filter(r -> 
+						r.getTarget().isMapped()
+						&& !r.isReadOnly()
+						&& (resolvePartner(r) == null || !resolvePartner(r).equals(relation)))
+					.collect(Collectors.toSet()));
+		return updateableRelations;
 	}
 
     public static boolean isStored(RelationFeature relation) {
