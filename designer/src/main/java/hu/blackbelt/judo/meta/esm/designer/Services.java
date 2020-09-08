@@ -621,24 +621,7 @@ public class Services {
 		return true;
 	}
 
-	public static DataColumn addDataColumn(Tabular self, DataFeatureReference attrRef) {
-		TransferObjectType trObj = (TransferObjectType)self.getColumnsOwner();
-		DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
-
-		self.getColumns().add(dataColumn);
-		dataColumn.setLabel(attrRef.getMember().getName());
-		
-		if (trObj.getAttributes().contains(attrRef.getMember())) {
-			dataColumn.setDataFeature(attrRef.getMember());
-		} else {
-			dataColumn.setDataFeature(attrRef.getMember().getInherited());
-		}
-		
-		return dataColumn;
-	}
-
 	public static DataField setDefaultIcon(DataField self) {
-		System.out.println("setDefaultIcon 1");
 		if (self.getDataFeature().getMember().getDataType() instanceof StringType) {
 			self.setIconName("text_fields");
 		} else if (self.getDataFeature().getMember().getDataType() instanceof NumericType) {
@@ -654,7 +637,6 @@ public class Services {
 		} else if (self.getDataFeature().getMember().getDataType() instanceof EnumerationType) {
 			self.setIconName("list");
 		}
-		System.out.println("setDefaultIcon 2");
 
 		return self;
 	}
@@ -677,7 +659,22 @@ public class Services {
 		return dataField;
 	}
 
-	
+	public static DataColumn addDataColumn(Tabular self, DataFeatureReference attrRef) {
+		// TransferObjectType trObj = (TransferObjectType)self.getColumnsOwner();
+		DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
+
+		self.getColumns().add(dataColumn);
+		dataColumn.setLabel(attrRef.getMember().getName());
+		
+		// if (trObj.getAttributes().contains(attrRef.getMember())) {
+		if (self instanceof TabularReferenceField) {
+			dataColumn.setDataFeature(attrRef.getMember().getInherited());
+		} else {
+			dataColumn.setDataFeature(attrRef.getMember());
+		}
+		
+		return dataColumn;
+	}
 	
 	public static TabularReferenceField addTabularReferenceField(Container self, RelationFeatureReference relRef) {
 		TransferObjectType trObj = (TransferObjectType)self.getRoot().eContainer();	
