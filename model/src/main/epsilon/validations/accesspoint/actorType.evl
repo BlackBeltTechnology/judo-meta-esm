@@ -1,0 +1,13 @@
+context ESM!ActorType {
+
+    constraint AtLeastOneClaimAttributeIsIdentifier {
+    	guard: self.principal.isMapped()
+        check: self.getIdentifier().isDefined()
+        message: "At least one claim must reference a identifier attribute in actor type: " + self.name
+    }
+    
+    constraint ClaimAttributesAreMembersOfPrincipal {
+    	check: self.claims.forAll(c | self.principal.getAllAttributes().contains(c.attribute))
+    	message: "Attributes referenced by claims must be members of the principal of actor type: " + self.name
+    }
+}
