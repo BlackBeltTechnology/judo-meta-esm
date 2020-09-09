@@ -4,6 +4,7 @@ import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilder
 import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newOperationBuilder;
 import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newParameterBuilder;
 import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newActorTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newClaimBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newDataMemberBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newEntityTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newGeneralizationBuilder;
@@ -33,6 +34,7 @@ import com.google.common.collect.ImmutableList;
 
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
@@ -222,6 +224,9 @@ public class EsmUtilsTest {
     @Test
     void testGetAllExposedTransferObjectTypesFromAccessPoint() throws Exception {
     	
+    	NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+
+    	
     	EntityType e0 = newEntityTypeBuilder().withName("E0").build();
     	e0.setMapping(newMappingBuilder().withTarget(e0).build());
     	EntityType e1 = newEntityTypeBuilder().withName("E1").build();
@@ -243,8 +248,24 @@ public class EsmUtilsTest {
     	EntityType e9 = newEntityTypeBuilder().withName("E9").withGeneralizations(newGeneralizationBuilder().withTarget(e8).build()).build();
     	e9.setMapping(newMappingBuilder().withTarget(e9).build());
     	
-    	TransferObjectType ap = newTransferObjectTypeBuilder().withName("AP").withActorType(newActorTypeBuilder().build()).build();
+    	TransferObjectType ap = newTransferObjectTypeBuilder().withName("AP").build();
     	ap.setMapping(newMappingBuilder().withTarget(e0).build());
+    	
+    	DataMember id = newDataMemberBuilder().withName("id").withDataType(numeric).withMemberType(MemberType.STORED).withRequired(true).withIdentifier(true).build();
+    	id.setBinding(id);
+    	e0.getAttributes().add(id);
+    	
+    	DataMember boundId = newDataMemberBuilder().withName("id")
+    			.withMemberType(MemberType.MAPPED)
+    			.withBinding(id)
+    			.withDataType(numeric).withRequired(true).build();
+    	ap.getAttributes().add(boundId);
+    	
+    	ActorType actor = newActorTypeBuilder().withName("actor").withPrincipal(ap)
+    			.withClaims(newClaimBuilder().withName("id").withAttribute(boundId).build())
+    			.build();
+    	useTransferObjectType(ap).withActorType(actor).build();
+    	
     	TransferObjectType t1 = newTransferObjectTypeBuilder().withName("T1").build();
     	t1.setMapping(newMappingBuilder().withTarget(e1).build());
     	TransferObjectType t2 = newTransferObjectTypeBuilder().withName("T2").withGeneralizations(newGeneralizationBuilder().withTarget(t1).build()).build();
@@ -334,7 +355,7 @@ public class EsmUtilsTest {
     	t1t9.setBinding(e1e9);
     	t1.getRelations().add(t1t9);
     	
-    	Model m = newModelBuilder().withName("M").withElements(e0,e1,e2,e3,e4,e5,e6,e7,e8,e9,ap,t1,t2,t3,t4,t5,t6,t7,t8,t9).build();
+    	Model m = newModelBuilder().withName("M").withElements(numeric,e0,e1,e2,e3,e4,e5,e6,e7,e8,e9,ap,actor,t1,t2,t3,t4,t5,t6,t7,t8,t9).build();
     	
     	esmModel.addContent(m);
     	

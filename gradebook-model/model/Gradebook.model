@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type" xmi:id="_-tKrcJ6uEeqqgIOyVU58vg" demoAccessPoint="true" name="Gradebook">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type" xmi:id="_-tKrcJ6uEeqqgIOyVU58vg" name="Gradebook">
   <elements xsi:type="namespace:Package" xmi:id="_-tKrcZ6uEeqqgIOyVU58vg" name="types">
     <elements xsi:type="type:StringType" xmi:id="_-tKrcp6uEeqqgIOyVU58vg" name="String" maxLength="255"/>
     <elements xsi:type="type:NumericType" xmi:id="_-tKrc56uEeqqgIOyVU58vg" name="Long" precision="18"/>
@@ -187,140 +187,139 @@
       <terms xmi:id="_-tLTAp6uEeqqgIOyVU58vg" exponent="-1" unit="_-tLSk56uEeqqgIOyVU58vg"/>
     </elements>
   </elements>
-  <elements xsi:type="structure:EntityType" name="Person" createable="false" updateable="false" deleteable="false" abstract="true">
-    <attributes xsi:type="structure:DataMember" name="firstName" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="//@elements.2/@attributes.0" getterExpression="">
+  <elements xsi:type="structure:EntityType" xmi:id="_3xhjkPKjEeqHK7TZJcAcOA" name="Person" abstract="true">
+    <attributes xsi:type="structure:DataMember" name="email" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="//@elements.2/@attributes.0" getterExpression="" identifier="true">
       <inherited/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" name="lastName" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="//@elements.2/@attributes.1" getterExpression="">
-      <inherited/>
+    <attributes xsi:type="structure:DataMember" xmi:id="_3xhjkfKjEeqHK7TZJcAcOA" name="firstName" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="_3xhjkfKjEeqHK7TZJcAcOA" getterExpression="">
+      <inherited xmi:id="_3xhjkvKjEeqHK7TZJcAcOA"/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" name="fullName" dataType="_-tKrcp6uEeqqgIOyVU58vg" defaultExpression="" binding="//@elements.2/@attributes.2" getterExpression="self.lastName + &quot;, &quot; + self.firstName" memberType="DERIVED">
-      <inherited/>
+    <attributes xsi:type="structure:DataMember" xmi:id="_3xhjk_KjEeqHK7TZJcAcOA" name="lastName" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="_3xhjk_KjEeqHK7TZJcAcOA" getterExpression="">
+      <inherited xmi:id="_3xhjlPKjEeqHK7TZJcAcOA"/>
     </attributes>
-    <mapping target="//@elements.2"/>
+    <attributes xsi:type="structure:DataMember" xmi:id="_3xhjlfKjEeqHK7TZJcAcOA" name="fullName" dataType="_-tKrcp6uEeqqgIOyVU58vg" defaultExpression="" binding="_3xhjlfKjEeqHK7TZJcAcOA" getterExpression="self.lastName + &quot;, &quot; + self.firstName" memberType="DERIVED">
+      <inherited xmi:id="_3xhjlvKjEeqHK7TZJcAcOA"/>
+    </attributes>
+    <mapping xmi:id="_3xhjl_KjEeqHK7TZJcAcOA" target="_3xhjkPKjEeqHK7TZJcAcOA"/>
   </elements>
-  <elements xsi:type="structure:EntityType" name="Course" createable="false" updateable="false" deleteable="false">
-    <relations xsi:type="structure:TwoWayRelationMember" upper="1" name="teacher" target="//@elements.10" partner="//@elements.10/@relations.0">
-      <inherited/>
+  <elements xsi:type="structure:EntityType" xmi:id="_3xhjmPKjEeqHK7TZJcAcOA" name="Course">
+    <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_3xiKoPKjEeqHK7TZJcAcOA" upper="1" name="teacher" target="_3xiK5vKjEeqHK7TZJcAcOA" partner="_3xiK5_KjEeqHK7TZJcAcOA">
+      <inherited xmi:id="_3xiKofKjEeqHK7TZJcAcOA"/>
     </relations>
-    <relations xsi:type="structure:TwoWayRelationMember" name="attendances" target="//@elements.4" partner="//@elements.4/@relations.0" primary="true">
-      <inherited/>
+    <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_3xiKovKjEeqHK7TZJcAcOA" name="attendances" target="_3xiKp_KjEeqHK7TZJcAcOA" partner="_3xiKqPKjEeqHK7TZJcAcOA" primary="true">
+      <inherited xmi:id="_3xiKo_KjEeqHK7TZJcAcOA"/>
     </relations>
-    <attributes xsi:type="structure:DataMember" name="name" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="//@elements.3/@attributes.0" getterExpression="">
-      <inherited/>
+    <attributes xsi:type="structure:DataMember" xmi:id="_3xiKpPKjEeqHK7TZJcAcOA" name="name" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="_3xiKpPKjEeqHK7TZJcAcOA" getterExpression="">
+      <inherited xmi:id="_3xiKpfKjEeqHK7TZJcAcOA"/>
     </attributes>
-    <mapping target="//@elements.3"/>
+    <mapping xmi:id="_3xiKpvKjEeqHK7TZJcAcOA" target="_3xhjmPKjEeqHK7TZJcAcOA"/>
   </elements>
-  <elements xsi:type="structure:EntityType" name="Attendance" createable="false" updateable="false" deleteable="false">
-    <relations xsi:type="structure:TwoWayRelationMember" lower="1" upper="1" name="course" target="//@elements.3" partner="//@elements.3/@relations.1">
-      <inherited/>
+  <elements xsi:type="structure:EntityType" xmi:id="_3xiKp_KjEeqHK7TZJcAcOA" name="Attendance">
+    <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_3xiKqPKjEeqHK7TZJcAcOA" lower="1" upper="1" name="course" target="_3xhjmPKjEeqHK7TZJcAcOA" partner="_3xiKovKjEeqHK7TZJcAcOA">
+      <inherited xmi:id="_3xiKqfKjEeqHK7TZJcAcOA"/>
     </relations>
-    <relations xsi:type="structure:OneWayRelationMember" name="grades" target="//@elements.5" defaultExpression="" rangeExpression="" binding="//@elements.4/@relations.1" getterExpression="">
-      <inherited/>
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_3xiKqvKjEeqHK7TZJcAcOA" name="grades" target="_3xiKuPKjEeqHK7TZJcAcOA" defaultExpression="" rangeExpression="" binding="_3xiKqvKjEeqHK7TZJcAcOA" getterExpression="">
+      <inherited xmi:id="_3xiKq_KjEeqHK7TZJcAcOA"/>
     </relations>
-    <relations xsi:type="structure:TwoWayRelationMember" lower="1" upper="1" name="student" target="//@elements.9" partner="//@elements.9/@relations.0">
-      <inherited/>
+    <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_3xiKrPKjEeqHK7TZJcAcOA" lower="1" upper="1" name="student" target="_3xiK3_KjEeqHK7TZJcAcOA" partner="_3xiK4PKjEeqHK7TZJcAcOA">
+      <inherited xmi:id="_3xiKrfKjEeqHK7TZJcAcOA"/>
     </relations>
-    <attributes xsi:type="structure:DataMember" name="courseName" dataType="_-tKrcp6uEeqqgIOyVU58vg" defaultExpression="" binding="//@elements.4/@attributes.0" getterExpression="self.course.name" memberType="DERIVED">
-      <inherited/>
+    <attributes xsi:type="structure:DataMember" xmi:id="_3xiKrvKjEeqHK7TZJcAcOA" name="courseName" dataType="_-tKrcp6uEeqqgIOyVU58vg" defaultExpression="" binding="_3xiKrvKjEeqHK7TZJcAcOA" getterExpression="self.course.name" memberType="DERIVED">
+      <inherited xmi:id="_3xiKr_KjEeqHK7TZJcAcOA"/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" name="studentName" dataType="_-tKrcp6uEeqqgIOyVU58vg" defaultExpression="" binding="//@elements.4/@attributes.1" getterExpression="self.student.fullName" memberType="DERIVED">
-      <inherited/>
+    <attributes xsi:type="structure:DataMember" xmi:id="_3xiKsPKjEeqHK7TZJcAcOA" name="studentName" dataType="_-tKrcp6uEeqqgIOyVU58vg" defaultExpression="" binding="_3xiKsPKjEeqHK7TZJcAcOA" getterExpression="self.student.fullName" memberType="DERIVED">
+      <inherited xmi:id="_3xiKsfKjEeqHK7TZJcAcOA"/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" name="gpa" dataType="_-tKrdp6uEeqqgIOyVU58vg" defaultExpression="" binding="//@elements.4/@attributes.2" getterExpression="self.grades!avg(grade | grade.points)" memberType="DERIVED">
-      <inherited/>
+    <attributes xsi:type="structure:DataMember" xmi:id="_3xiKsvKjEeqHK7TZJcAcOA" name="gpa" dataType="_-tKrdp6uEeqqgIOyVU58vg" defaultExpression="" binding="_3xiKsvKjEeqHK7TZJcAcOA" getterExpression="self.grades!avg(grade | grade.points)" memberType="DERIVED">
+      <inherited xmi:id="_3xiKs_KjEeqHK7TZJcAcOA"/>
     </attributes>
-    <mapping target="//@elements.4"/>
-    <operations name="evaluate" customImplementation="false" body="var Gradebook::Grade grade = new Gradebook::Grade(letter = input.letter, note = input.note, points = 0)&#xA;&#xA;this.grades += grade&#xA;&#xA;if (grade.letter == &quot;A&quot;) grade.points = 6&#xA;if (grade.letter == &quot;B&quot;) grade.points = 5&#xA;if (grade.letter == &quot;C&quot;) grade.points = 4&#xA;if (grade.letter == &quot;D&quot;) grade.points = 3&#xA;if (grade.letter == &quot;E&quot;) grade.points = 2&#xA;if (grade.letter == &quot;F&quot;) grade.points = 1" binding="">
-      <input lower="1" upper="1" name="input" target="//@elements.7/@elements.1"/>
-      <inherited/>
+    <mapping xmi:id="_3xiKtPKjEeqHK7TZJcAcOA" target="_3xiKp_KjEeqHK7TZJcAcOA"/>
+    <operations xmi:id="_3xiKtfKjEeqHK7TZJcAcOA" name="evaluate" customImplementation="false" body="var Gradebook::Grade grade = new Gradebook::Grade(letter = input.letter, note = input.note, points = 0)&#xA;&#xA;this.grades += grade&#xA;&#xA;if (grade.letter == &quot;A&quot;) grade.points = 6&#xA;if (grade.letter == &quot;B&quot;) grade.points = 5&#xA;if (grade.letter == &quot;C&quot;) grade.points = 4&#xA;if (grade.letter == &quot;D&quot;) grade.points = 3&#xA;if (grade.letter == &quot;E&quot;) grade.points = 2&#xA;if (grade.letter == &quot;F&quot;) grade.points = 1" binding="">
+      <input xmi:id="_3xiKtvKjEeqHK7TZJcAcOA" lower="1" upper="1" name="input" target="_3xiKyvKjEeqHK7TZJcAcOA"/>
+      <inherited xmi:id="_3xiKt_KjEeqHK7TZJcAcOA"/>
     </operations>
   </elements>
-  <elements xsi:type="structure:EntityType" name="Grade" createable="false" updateable="false" deleteable="false">
-    <attributes xsi:type="structure:DataMember" name="points" dataType="_-tKrdJ6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="//@elements.5/@attributes.0" getterExpression="">
-      <inherited/>
+  <elements xsi:type="structure:EntityType" xmi:id="_3xiKuPKjEeqHK7TZJcAcOA" name="Grade">
+    <attributes xsi:type="structure:DataMember" xmi:id="_3xiKufKjEeqHK7TZJcAcOA" name="points" dataType="_-tKrdJ6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="_3xiKufKjEeqHK7TZJcAcOA" getterExpression="">
+      <inherited xmi:id="_3xiKuvKjEeqHK7TZJcAcOA"/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" name="letter" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="//@elements.5/@attributes.1" getterExpression="">
-      <inherited/>
+    <attributes xsi:type="structure:DataMember" xmi:id="_3xiKu_KjEeqHK7TZJcAcOA" name="letter" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="_3xiKu_KjEeqHK7TZJcAcOA" getterExpression="">
+      <inherited xmi:id="_3xiKvPKjEeqHK7TZJcAcOA"/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" name="note" dataType="_-tKrcp6uEeqqgIOyVU58vg" defaultExpression="" binding="//@elements.5/@attributes.2" getterExpression="">
-      <inherited/>
+    <attributes xsi:type="structure:DataMember" xmi:id="_3xiKvfKjEeqHK7TZJcAcOA" name="note" dataType="_-tKrcp6uEeqqgIOyVU58vg" defaultExpression="" binding="_3xiKvfKjEeqHK7TZJcAcOA" getterExpression="">
+      <inherited xmi:id="_3xiKvvKjEeqHK7TZJcAcOA"/>
     </attributes>
-    <mapping target="//@elements.5"/>
+    <mapping xmi:id="_3xiKv_KjEeqHK7TZJcAcOA" target="_3xiKuPKjEeqHK7TZJcAcOA"/>
   </elements>
-  <elements xsi:type="structure:EntityType" name="Gradebook" createable="false" updateable="false" deleteable="false">
-    <mapping target="//@elements.6"/>
-    <operations name="initGradebook" customImplementation="false" body="var Gradebook::Student student_1 = new Gradebook::Student(studentID = &quot;id1&quot;, firstName = &quot;Harry&quot;, lastName = &quot;Potter&quot;)&#xA;var Gradebook::Student student_2 = new Gradebook::Student(studentID = &quot;id2&quot;, firstName = &quot;Ron&quot;, lastName = &quot;Weasley&quot;)&#xA;var Gradebook::Student student_3 = new Gradebook::Student(studentID = &quot;id3&quot;, firstName = &quot;Hermione&quot;, lastName = &quot;Granger&quot;)&#xA;&#xA;var Gradebook::Course course_1 = new Gradebook::Course(name = &quot;Flying&quot;)&#xA;var Gradebook::Course course_2 = new Gradebook::Course(name = &quot;History of Magic&quot;)&#xA;&#xA;for (course in Gradebook::Course) {&#xA;&#x9;for (student in Gradebook::Student) {&#xA;&#x9;&#x9;var Gradebook::Attendance attendance = new Gradebook::Attendance(course = course, student = student)&#xA;&#x9;}&#xA;}" operationType="STATIC" binding="" initializer="true">
-      <inherited/>
+  <elements xsi:type="structure:EntityType" xmi:id="_3xiKwPKjEeqHK7TZJcAcOA" name="Gradebook">
+    <mapping xmi:id="_3xiKwfKjEeqHK7TZJcAcOA" target="_3xiKwPKjEeqHK7TZJcAcOA"/>
+    <operations xmi:id="_3xiKwvKjEeqHK7TZJcAcOA" name="initGradebook" customImplementation="false" body="var Gradebook::Student student_1 = new Gradebook::Student(studentID = &quot;id1&quot;, firstName = &quot;Harry&quot;, lastName = &quot;Potter&quot;)&#xA;var Gradebook::Student student_2 = new Gradebook::Student(studentID = &quot;id2&quot;, firstName = &quot;Ron&quot;, lastName = &quot;Weasley&quot;)&#xA;var Gradebook::Student student_3 = new Gradebook::Student(studentID = &quot;id3&quot;, firstName = &quot;Hermione&quot;, lastName = &quot;Granger&quot;)&#xA;&#xA;var Gradebook::Course course_1 = new Gradebook::Course(name = &quot;Flying&quot;)&#xA;var Gradebook::Course course_2 = new Gradebook::Course(name = &quot;History of Magic&quot;)&#xA;&#xA;for (course in Gradebook::Course) {&#xA;&#x9;for (student in Gradebook::Student) {&#xA;&#x9;&#x9;var Gradebook::Attendance attendance = new Gradebook::Attendance(course = course, student = student)&#xA;&#x9;}&#xA;}" operationType="STATIC" binding="" initializer="true">
+      <inherited xmi:id="_3xiKw_KjEeqHK7TZJcAcOA"/>
     </operations>
   </elements>
-  <elements xsi:type="namespace:Package" name="Teachers">
-    <elements xsi:type="structure:TransferObjectType" name="Teacher" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" name="course" target="//@elements.7/@elements.2" defaultExpression="" rangeExpression="" memberType="MAPPED" binding="//@elements.10/@relations.0" getterExpression="">
-        <inherited/>
+  <elements xsi:type="namespace:Package" xmi:id="_3xiKxPKjEeqHK7TZJcAcOA" name="Teachers">
+    <elements xsi:type="structure:TransferObjectType" xmi:id="_3xiKxfKjEeqHK7TZJcAcOA" name="Teacher" actorType="//@elements.12">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_3xiKxvKjEeqHK7TZJcAcOA" name="course" target="_3xiKz_KjEeqHK7TZJcAcOA" defaultExpression="" rangeExpression="" memberType="MAPPED" binding="_3xiK5_KjEeqHK7TZJcAcOA" getterExpression="">
+        <inherited xmi:id="_3xiKx_KjEeqHK7TZJcAcOA"/>
       </relations>
-      <attributes xsi:type="structure:DataMember" name="fullName" dataType="_-tKrcp6uEeqqgIOyVU58vg" defaultExpression="" binding="//@elements.2/@attributes.2" getterExpression="" memberType="MAPPED"/>
-      <mapping target="//@elements.10"/>
-      <actorType/>
+      <attributes xsi:type="structure:DataMember" xmi:id="_3xiKyPKjEeqHK7TZJcAcOA" name="fullName" dataType="_-tKrcp6uEeqqgIOyVU58vg" defaultExpression="" binding="_3xhjlfKjEeqHK7TZJcAcOA" getterExpression="" memberType="MAPPED"/>
+      <attributes xsi:type="structure:DataMember" name="email" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="//@elements.2/@attributes.0" getterExpression="" memberType="MAPPED"/>
+      <mapping xmi:id="_3xiKyfKjEeqHK7TZJcAcOA" target="_3xiK5vKjEeqHK7TZJcAcOA"/>
     </elements>
-    <elements xsi:type="structure:TransferObjectType" name="Grade" createable="false" updateable="false" deleteable="false">
-      <attributes xsi:type="structure:DataMember" name="letter" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" getterExpression="" memberType="TRANSIENT">
-        <inherited/>
+    <elements xsi:type="structure:TransferObjectType" xmi:id="_3xiKyvKjEeqHK7TZJcAcOA" name="Grade">
+      <attributes xsi:type="structure:DataMember" xmi:id="_3xiKy_KjEeqHK7TZJcAcOA" name="letter" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" getterExpression="" memberType="TRANSIENT">
+        <inherited xmi:id="_3xiKzPKjEeqHK7TZJcAcOA"/>
       </attributes>
-      <attributes xsi:type="structure:DataMember" name="note" dataType="_-tKrcp6uEeqqgIOyVU58vg" defaultExpression="" getterExpression="" memberType="TRANSIENT">
-        <inherited/>
+      <attributes xsi:type="structure:DataMember" xmi:id="_3xiKzfKjEeqHK7TZJcAcOA" name="note" dataType="_-tKrcp6uEeqqgIOyVU58vg" defaultExpression="" getterExpression="" memberType="TRANSIENT">
+        <inherited xmi:id="_3xiKzvKjEeqHK7TZJcAcOA"/>
       </attributes>
     </elements>
-    <elements xsi:type="structure:TransferObjectType" name="Course" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" name="attendees" target="//@elements.7/@elements.3" defaultExpression="" rangeExpression="" memberType="MAPPED" binding="//@elements.3/@relations.1" getterExpression="">
-        <inherited/>
+    <elements xsi:type="structure:TransferObjectType" xmi:id="_3xiKz_KjEeqHK7TZJcAcOA" name="Course">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_3xiK0PKjEeqHK7TZJcAcOA" name="attendees" target="_3xiK1PKjEeqHK7TZJcAcOA" defaultExpression="" rangeExpression="" memberType="MAPPED" binding="_3xiKovKjEeqHK7TZJcAcOA" getterExpression="">
+        <inherited xmi:id="_3xiK0fKjEeqHK7TZJcAcOA"/>
       </relations>
-      <attributes xsi:type="structure:DataMember" name="name" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="//@elements.3/@attributes.0" getterExpression="" memberType="MAPPED"/>
-      <mapping target="//@elements.3"/>
+      <attributes xsi:type="structure:DataMember" xmi:id="_3xiK0vKjEeqHK7TZJcAcOA" name="name" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="_3xiKpPKjEeqHK7TZJcAcOA" getterExpression="" memberType="MAPPED"/>
+      <mapping xmi:id="_3xiK0_KjEeqHK7TZJcAcOA" target="_3xhjmPKjEeqHK7TZJcAcOA"/>
     </elements>
-    <elements xsi:type="structure:TransferObjectType" name="Attendee" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" name="grades" target="//@elements.5" memberType="MAPPED" binding="//@elements.4/@relations.1" getterExpression="">
-        <inherited/>
+    <elements xsi:type="structure:TransferObjectType" xmi:id="_3xiK1PKjEeqHK7TZJcAcOA" name="Attendee">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_3xiK1fKjEeqHK7TZJcAcOA" name="grades" target="_3xiKuPKjEeqHK7TZJcAcOA" memberType="MAPPED" binding="_3xiKqvKjEeqHK7TZJcAcOA" getterExpression="">
+        <inherited xmi:id="_3xiK1vKjEeqHK7TZJcAcOA"/>
       </relations>
-      <attributes xsi:type="structure:DataMember" name="studentName" dataType="_-tKrcp6uEeqqgIOyVU58vg" defaultExpression="" binding="//@elements.4/@attributes.1" getterExpression="" memberType="MAPPED"/>
-      <mapping target="//@elements.4"/>
-      <operations name="evaluate" body="" operationType="MAPPED" binding="evaluate">
-        <input lower="1" upper="1" name="input" target="//@elements.7/@elements.1"/>
+      <attributes xsi:type="structure:DataMember" xmi:id="_3xiK1_KjEeqHK7TZJcAcOA" name="studentName" dataType="_-tKrcp6uEeqqgIOyVU58vg" defaultExpression="" binding="_3xiKsPKjEeqHK7TZJcAcOA" getterExpression="" memberType="MAPPED"/>
+      <mapping xmi:id="_3xiK2PKjEeqHK7TZJcAcOA" target="_3xiKp_KjEeqHK7TZJcAcOA"/>
+      <operations xmi:id="_3xiK2fKjEeqHK7TZJcAcOA" name="evaluate" body="" operationType="MAPPED" binding="evaluate">
+        <input xmi:id="_3xiK2vKjEeqHK7TZJcAcOA" lower="1" upper="1" name="input" target="_3xiKyvKjEeqHK7TZJcAcOA"/>
       </operations>
     </elements>
   </elements>
-  <elements xsi:type="namespace:Package" name="Students">
-    <elements xsi:type="structure:TransferObjectType" name="Student" createable="false" updateable="false" deleteable="false">
-      <attributes xsi:type="structure:DataMember" name="fullName" dataType="_-tKrcp6uEeqqgIOyVU58vg" defaultExpression="" binding="//@elements.2/@attributes.2" getterExpression="" memberType="MAPPED"/>
-      <mapping target="//@elements.9"/>
-      <actorType/>
+  <elements xsi:type="namespace:Package" xmi:id="_3xiK2_KjEeqHK7TZJcAcOA" name="Students">
+    <elements xsi:type="structure:TransferObjectType" xmi:id="_3xiK3PKjEeqHK7TZJcAcOA" name="Student" actorType="//@elements.11">
+      <attributes xsi:type="structure:DataMember" xmi:id="_3xiK3fKjEeqHK7TZJcAcOA" name="fullName" dataType="_-tKrcp6uEeqqgIOyVU58vg" defaultExpression="" binding="_3xhjlfKjEeqHK7TZJcAcOA" getterExpression="" memberType="MAPPED"/>
+      <attributes xsi:type="structure:DataMember" name="email" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="//@elements.2/@attributes.0" getterExpression="" memberType="MAPPED"/>
+      <mapping xmi:id="_3xiK3vKjEeqHK7TZJcAcOA" target="_3xiK3_KjEeqHK7TZJcAcOA"/>
     </elements>
   </elements>
-  <elements xsi:type="structure:EntityType" name="Student" createable="false" updateable="false" deleteable="false">
-    <relations xsi:type="structure:TwoWayRelationMember" name="attendances" target="//@elements.4" partner="//@elements.4/@relations.2" primary="true">
-      <inherited/>
+  <elements xsi:type="structure:EntityType" xmi:id="_3xiK3_KjEeqHK7TZJcAcOA" name="Student">
+    <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_3xiK4PKjEeqHK7TZJcAcOA" name="attendances" target="_3xiKp_KjEeqHK7TZJcAcOA" partner="_3xiKrPKjEeqHK7TZJcAcOA" primary="true">
+      <inherited xmi:id="_3xiK4fKjEeqHK7TZJcAcOA"/>
     </relations>
-    <relations xsi:type="structure:OneWayRelationMember" name="teachers" target="//@elements.10" defaultExpression="" rangeExpression="" memberType="DERIVED" binding="//@elements.9/@relations.1" getterExpression="self.attendances.course.teacher">
-      <inherited/>
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_3xiK4vKjEeqHK7TZJcAcOA" name="teachers" target="_3xiK5vKjEeqHK7TZJcAcOA" defaultExpression="" rangeExpression="" memberType="DERIVED" binding="_3xiK4vKjEeqHK7TZJcAcOA" getterExpression="self.attendances.course.teacher">
+      <inherited xmi:id="_3xiK4_KjEeqHK7TZJcAcOA"/>
     </relations>
-    <generalizations target="//@elements.2"/>
-    <mapping target="//@elements.9"/>
+    <generalizations xmi:id="_3xiK5PKjEeqHK7TZJcAcOA" target="_3xhjkPKjEeqHK7TZJcAcOA"/>
+    <mapping xmi:id="_3xiK5fKjEeqHK7TZJcAcOA" target="_3xiK3_KjEeqHK7TZJcAcOA"/>
   </elements>
-  <elements xsi:type="structure:EntityType" name="Teacher" createable="false" updateable="false" deleteable="false">
-    <relations xsi:type="structure:TwoWayRelationMember" name="course" target="//@elements.3" defaultExpression="" partner="//@elements.3/@relations.0" primary="true">
-      <inherited/>
+  <elements xsi:type="structure:EntityType" xmi:id="_3xiK5vKjEeqHK7TZJcAcOA" name="Teacher">
+    <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_3xiK5_KjEeqHK7TZJcAcOA" name="course" target="_3xhjmPKjEeqHK7TZJcAcOA" defaultExpression="" partner="_3xiKoPKjEeqHK7TZJcAcOA" primary="true">
+      <inherited xmi:id="_3xiK6PKjEeqHK7TZJcAcOA"/>
     </relations>
-    <generalizations target="//@elements.2"/>
-    <mapping target="//@elements.10"/>
+    <generalizations xmi:id="_3xiK6fKjEeqHK7TZJcAcOA" target="_3xhjkPKjEeqHK7TZJcAcOA"/>
+    <mapping xmi:id="_3xiK6vKjEeqHK7TZJcAcOA" target="_3xiK5vKjEeqHK7TZJcAcOA"/>
   </elements>
-  <elements xsi:type="structure:TransferObjectType" name="demo_ap">
-    <relations xsi:type="structure:OneWayRelationMember" name="Person" target="//@elements.2" updateable="true" deleteable="true" memberType="DERIVED" getterExpression="Gradebook::Person"/>
-    <relations xsi:type="structure:OneWayRelationMember" name="Course" target="//@elements.3" createable="true" updateable="true" deleteable="true" memberType="DERIVED" getterExpression="Gradebook::Course"/>
-    <relations xsi:type="structure:OneWayRelationMember" name="Attendance" target="//@elements.4" createable="true" updateable="true" deleteable="true" memberType="DERIVED" getterExpression="Gradebook::Attendance"/>
-    <relations xsi:type="structure:OneWayRelationMember" name="Grade" target="//@elements.5" createable="true" updateable="true" deleteable="true" memberType="DERIVED" getterExpression="Gradebook::Grade"/>
-    <relations xsi:type="structure:OneWayRelationMember" name="Gradebook" target="//@elements.6" createable="true" updateable="true" deleteable="true" memberType="DERIVED" getterExpression="Gradebook::Gradebook"/>
-    <relations xsi:type="structure:OneWayRelationMember" name="Student" target="//@elements.9" createable="true" updateable="true" deleteable="true" memberType="DERIVED" getterExpression="Gradebook::Student"/>
-    <relations xsi:type="structure:OneWayRelationMember" name="Teacher" target="//@elements.10" createable="true" updateable="true" deleteable="true" memberType="DERIVED" getterExpression="Gradebook::Teacher"/>
-    <actorType demo="true"/>
+  <elements xsi:type="accesspoint:ActorType" name="StudentUser" principal="_3xiK3PKjEeqHK7TZJcAcOA">
+    <claims name="claim" claimType="EMAIL" attribute="//@elements.8/@elements.0/@attributes.1"/>
+  </elements>
+  <elements xsi:type="accesspoint:ActorType" name="TeacherUser" principal="_3xiKxfKjEeqHK7TZJcAcOA">
+    <claims name="claim" claimType="EMAIL" attribute="//@elements.7/@elements.0/@attributes.1"/>
   </elements>
 </namespace:Model>

@@ -133,7 +133,20 @@
         <genOperations ecoreOperation="esm.ecore#//structure/PrimitiveTypedElement/getDisplayLabel"
             body="String label = this.getName() + &quot; : &quot;;&#xA;if (this.getDataType() != null) label += this.getDataType().getDisplayLabel();&#xA;return label;"/>
       </genClasses>
-      <genClasses image="false" ecoreClass="esm.ecore#//structure/ReferenceTypedElement"/>
+      <genClasses image="false" ecoreClass="esm.ecore#//structure/ReferenceTypedElement">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/ReferenceTypedElement/createable"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/ReferenceTypedElement/updateable"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/ReferenceTypedElement/deleteable"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/ReferenceTypedElement/targetDefinedCRUD"/>
+        <genOperations ecoreOperation="esm.ecore#//structure/ReferenceTypedElement/getCRUDLabel"
+            body="String tmp = &quot;{&quot;;&#xA;if (this.isCreateAllowed()) tmp += &quot;C,&quot;;&#xA;tmp += &quot;R&quot;;&#xA;if (this.isUpdateAllowed()) tmp += &quot;,U&quot;;&#xA;if (this.isDeleteAllowed()) tmp += &quot;,D&quot;;&#xA;tmp += &quot;}&quot;; &#xA;&#xA;return tmp;"/>
+        <genOperations ecoreOperation="esm.ecore#//structure/ReferenceTypedElement/isCreateAllowed"
+            body="if (this.getTarget().isAbstract()) return false;&#xA;if (this.isTargetDefinedCRUD()) return this.getTarget().isCreateable();&#xA;return this.isCreateable();"/>
+        <genOperations ecoreOperation="esm.ecore#//structure/ReferenceTypedElement/isUpdateAllowed"
+            body="if (this.isTargetDefinedCRUD()) return this.getTarget().isUpdateable();&#xA;return this.isUpdateable();"/>
+        <genOperations ecoreOperation="esm.ecore#//structure/ReferenceTypedElement/isDeleteAllowed"
+            body="if (this.isTargetDefinedCRUD()) return this.getTarget().isDeleteable();&#xA;return this.isDeleteable();"/>
+      </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/StaticNavigation">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/StaticNavigation/getterExpression"/>
         <genOperations ecoreOperation="esm.ecore#//structure/StaticNavigation/getDisplayLabel"
@@ -175,30 +188,18 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/reverseCascadeDelete"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/defaultExpression"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/rangeExpression"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/createable"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/updateable"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/deleteable"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/RelationFeature/inherited"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/relationKind"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/memberType"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/targetDefinedCRUD"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/getBinding"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/containerIsEntity"
             body="return (this.eContainer() instanceof hu.blackbelt.judo.meta.esm.structure.EntityType);"/>
-        <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/isCreateAllowed"
-            body="if (this.getTarget().isAbstract()) return false;&#xA;if (this.isTargetDefinedCRUD()) return this.getTarget().isCreateable();&#xA;return this.isCreateable();"/>
-        <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/getCRUDLabel"
-            body="String tmp = &quot;{&quot;;&#xA;if (this.isCreateAllowed()) tmp += &quot;C,&quot;;&#xA;tmp += &quot;R&quot;;&#xA;if (this.isUpdateAllowed()) tmp += &quot;,U&quot;;&#xA;if (this.isDeleteAllowed()) tmp += &quot;,D&quot;;&#xA;tmp += &quot;}&quot;; &#xA;&#xA;return tmp;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/getDisplayLabel"
             body="return this.getSimpleDisplayLabel();"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/getLineDisplayLabel"
             body="String tmp = this.getCardinalityLabel() + System.lineSeparator();&#xA;if (this.getMemberType() == MemberType.DERIVED) tmp += &quot;/&quot;;&#xA;tmp += this.getName();&#xA;if (this.getMemberType() != MemberType.TRANSIENT &amp;&amp; !this.isTargetDefinedCRUD()) tmp += System.lineSeparator() + this.getCRUDLabel();&#xA;&#xA;return tmp;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/getSeparator"
             body="return &quot;.&quot;;"/>
-        <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/isUpdateAllowed"
-            body="if (this.isTargetDefinedCRUD()) return this.getTarget().isUpdateable();&#xA;return this.isUpdateable();"/>
-        <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/isDeleteAllowed"
-            body="if (this.isTargetDefinedCRUD()) return this.getTarget().isDeleteable();&#xA;return this.isDeleteable();"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/isReadOnly"
             body="if (this.getMemberType() == MemberType.DERIVED) return true;&#xA;if (this.getMemberType() == MemberType.MAPPED &amp;&amp; (this.getBinding() == null || this.getBinding().isReadOnly())) return true;&#xA;&#xA;return false;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/moveDown"
@@ -230,6 +231,8 @@
         <genOperations ecoreOperation="esm.ecore#//structure/DataFeature/moveDown"
             body="hu.blackbelt.judo.meta.esm.structure.Class cls = (hu.blackbelt.judo.meta.esm.structure.Class)this.eContainer();&#xA;cls.getAttributes().move(cls.getAttributes().indexOf(this) + 1, this);&#xA;return this;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/DataFeature/moveUp" body="hu.blackbelt.judo.meta.esm.structure.Class cls = (hu.blackbelt.judo.meta.esm.structure.Class)this.eContainer();&#xA;cls.getAttributes().move(cls.getAttributes().indexOf(this) - 1, this);&#xA;return this;"/>
+        <genOperations ecoreOperation="esm.ecore#//structure/DataFeature/isIdentifier"
+            body="return false;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/DataMember">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
@@ -267,7 +270,8 @@
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/TransferObjectType/form"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/TransferObjectType/table"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/TransferObjectType/view"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/TransferObjectType/actorType"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//structure/TransferObjectType/actorType"/>
         <genOperations ecoreOperation="esm.ecore#//structure/TransferObjectType/isMapped"
             body="return this.getMapping() != null;"/>
         <genOperations documentation="" ecoreOperation="esm.ecore#//structure/TransferObjectType/getOperationReferenceByName"
@@ -344,11 +348,23 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/demo"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/realm"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//accesspoint/ActorType/claims"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//accesspoint/ActorType/principal"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//accesspoint/ActorType/accesses"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/anonymous"/>
+        <genOperations ecoreOperation="esm.ecore#//accesspoint/ActorType/getIdentifier"
+            body="for (Claim claim : this.getClaims()) {&#xA;&#x9;if (claim.getAttribute().isIdentifier()) return claim;&#xA;&#x9;if (claim.getAttribute().getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.MAPPED &amp;&amp; claim.getAttribute().getBinding().isIdentifier()) return claim;&#xA;}&#xA;return null;"/>
+        <genOperations ecoreOperation="esm.ecore#//accesspoint/ActorType/isEffectiveAnonymous"
+            body="if (this.getPrincipal() == null) return this.isAnonymous();&#xA;if (this.getPrincipal().isMapped()) return false;&#xA;return  this.isAnonymous();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//accesspoint/Claim">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/Claim/claimType"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//accesspoint/Claim/attribute"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//accesspoint/Access">
+        <genOperations ecoreOperation="esm.ecore#//accesspoint/Access/getLineDisplayLabel"
+            body="String tmp = this.getCardinalityLabel();&#xA;tmp += System.lineSeparator() + this.getName();&#xA;if (!this.isTargetDefinedCRUD()) tmp += System.lineSeparator() + this.getCRUDLabel();&#xA;&#xA;return tmp;"/>
       </genClasses>
     </nestedGenPackages>
     <nestedGenPackages prefix="Measure" basePackage="hu.blackbelt.judo.meta.esm" resource="XMI"
