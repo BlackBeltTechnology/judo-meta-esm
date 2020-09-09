@@ -1020,7 +1020,9 @@
         <inherited xmi:id="_sRGKPfKfEeqHK7TZJcAcOA"/>
       </operations>
     </elements>
-    <elements xsi:type="accesspoint:ActorType" name="Admin" principal="_sRGKK_KfEeqHK7TZJcAcOA"/>
+    <elements xsi:type="accesspoint:ActorType" name="Admin" principal="_sRGKK_KfEeqHK7TZJcAcOA">
+      <claims name="claim" claimType="EMAIL" attribute="_sRGKNvKfEeqHK7TZJcAcOA"/>
+    </elements>
     <elements xsi:type="accesspoint:ActorType" name="AuthInternalUser" principal="_sRGxO_KfEeqHK7TZJcAcOA">
       <claims name="claim" claimType="EMAIL" attribute="_sRGxQPKfEeqHK7TZJcAcOA"/>
     </elements>
