@@ -328,7 +328,9 @@ public class Services {
     		trObj.setName(getUniqueName(trObj, "demo_ap"));
     		
     		ActorType actorType = AccesspointFactory.eINSTANCE.createActorType();
+    		self.getElements().add(actorType);
     		actorType.setDemo(true);
+    		actorType.setName("demo_user");
     		
     		trObj.setActorType(actorType);    		
     		updateDemoAcccessPoint(self);
@@ -341,7 +343,9 @@ public class Services {
 
     public static boolean deleteDemoAcccessPoint(Namespace self) {
     	if (hasDemoAcccessPoint(self)) {
-    		EcoreUtil.remove(getDemoAcccessPoint(self));
+    		TransferObjectType ap = getDemoAcccessPoint(self);
+    		EcoreUtil.remove(ap.getActorType());
+    		EcoreUtil.remove(ap);
     	}
     	
     	return true;
