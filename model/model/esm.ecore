@@ -228,6 +228,8 @@
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="OneWayRelationMember" eSuperTypes="#//structure/RelationFeature">
       <eOperations name="isValidMapping" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="isDerived" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="isCreateAllowed" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="binding" eType="#//structure/RelationFeature"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="getterExpression" eType="#//expression/ReferenceExpression"/>
     </eClassifiers>

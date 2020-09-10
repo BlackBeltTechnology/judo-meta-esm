@@ -4496,7 +4496,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::CRUDGroup::Createable" labelExpression="Create is allowed:" helpExpression="If create is allowed external clients are allowed to create instances in the association." isEnabledExpression="aql:self.isEnabled() and not self.getMember().target.isAbstract() and not self.getMember().targetDefinedCRUD" valueExpression="aql:self.getMember().isCreateAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::CRUDGroup::Createable" labelExpression="Create is allowed:" helpExpression="If create is allowed external clients are allowed to create instances in the association." isEnabledExpression="aql:self.isEnabled() and not self.getMember().target.isAbstract() and not self.getMember().targetDefinedCRUD and not self.getMember().oclAsType(structure::OneWayRelationMember).isDerived()" valueExpression="aql:self.getMember().isCreateAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="createable" valueExpression="var:newValue"/>
