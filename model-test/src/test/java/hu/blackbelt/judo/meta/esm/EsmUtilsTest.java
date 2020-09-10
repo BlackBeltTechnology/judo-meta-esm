@@ -403,8 +403,27 @@ public class EsmUtilsTest {
 		TransferObjectType baseT3 = newTransferObjectTypeBuilder().withName("baseT3").build();
 		baseT3.setMapping(newMappingBuilder().withTarget(base3).build());
 		
-		TransferObjectType ap = newTransferObjectTypeBuilder().withName("AP").withActorType(newActorTypeBuilder().build()).build();
+		TransferObjectType ap = newTransferObjectTypeBuilder().withName("AP").build();
 		ap.setMapping(newMappingBuilder().withTarget(e0).build());
+		
+		ActorType actor = newActorTypeBuilder()
+        		.withName("actor")
+    			.withPrincipal(ap)
+    			.withRealm("sandbox")
+    			.build();
+    	useTransferObjectType(ap).withActorType(actor).build();
+		
+    	NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        DataMember id = newDataMemberBuilder().withName("id").withDataType(numeric).withMemberType(MemberType.STORED).withRequired(true).withIdentifier(true).build();
+    	id.setBinding(id);
+    	e0.getAttributes().add(id);
+    	
+    	DataMember idMapped = newDataMemberBuilder().withName("id").withDataType(numeric).withRequired(true).withMemberType(MemberType.MAPPED)
+    			.withBinding(id).build();
+    	ap.getAttributes().add(idMapped);
+    	
+    	actor.getClaims().add(newClaimBuilder().withAttribute(idMapped).withName("id").build());
+		
 		TransferObjectType t1 = newTransferObjectTypeBuilder().withName("T1").build();
 		t1.setMapping(newMappingBuilder().withTarget(e1).build());
 		TransferObjectType t2 = newTransferObjectTypeBuilder().withName("T2").build();
@@ -468,7 +487,7 @@ public class EsmUtilsTest {
 		t1t2.setBinding(e1e2);
 		t1.getRelations().add(t1t2);
 
-		Model m = newModelBuilder().withName("M").withElements(ap, e0,e1,e2,e3,e4,e5,ap,t1,t2,t3,t4,t5,base1,base2,base3,baseT1,baseT2,baseT3).build();
+		Model m = newModelBuilder().withName("M").withElements(ap, e0, e1, e2, e3, e4, e5, ap, t1, t2, t3, t4, t5, base1, base2, base3, baseT1, baseT2, baseT3, actor, numeric).build();
 		esmModel.addContent(m);
 
 		runEpsilon();
