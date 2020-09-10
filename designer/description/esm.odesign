@@ -4562,7 +4562,7 @@
           </initialOperation>
         </controls>
         <controls xsi:type="properties:LabelDescription" name="TwoWayRelation::SourceGroup::Target" extends="//@extensions.4/@categories.2/@groups.0/@controls.1"/>
-        <controls xsi:type="properties:SelectDescription" name="TwoWayRelation::SourceGroup::Cardinality" extends="//@extensions.4/@categories.2/@groups.0/@controls.2">
+        <controls xsi:type="properties:SelectDescription" name="TwoWayRelation::SourceGroup::Cardinality" candidatesExpression="aql:if self.getMember().oclAsType(structure::TwoWayRelationMember).partner.lower > 0 then Sequence{'0..1', '0..*'} else Sequence{'0..1', '1..1', '0..*'} endif" extends="//@extensions.4/@categories.2/@groups.0/@controls.2">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue = '0..1'">
