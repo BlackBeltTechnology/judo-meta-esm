@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="ASCII"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xmi:id="_JYjAEOq1EemUZMITjXqp8w" name="northwind" metaVersion="1.1.0.20200730_095346_44e0e04_develop">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xmi:id="_JYjAEOq1EemUZMITjXqp8w" name="northwind" metaVersion="1.1.0.20200730_095346_44e0e04_develop">
   <elements xsi:type="namespace:Package" xmi:id="_g0GS4B1REemwg4NgOjaKeA" name="measures">
     <elements xsi:type="measure:Measure" xmi:id="_oNT8IB1REemwg4NgOjaKeA" name="Mass">
       <units xmi:id="_2IFN4B1REemwg4NgOjaKeA" name="milligram" rateDividend="1.0E-6" symbol="mg"/>
@@ -207,130 +207,130 @@
   </elements>
   <elements xsi:type="namespace:Package" xmi:id="_JYmDYOq1EemUZMITjXqp8w" name="entities">
     <elements xsi:type="structure:EntityType" xmi:id="_JYmDYeq1EemUZMITjXqp8w" name="Address">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYmDYuq1EemUZMITjXqp8w" lower="1" upper="1" name="city" target="_JYmDfuq1EemUZMITjXqp8w" defaultExpression="" rangeExpression="" deleteable="true">
-        <inherited/>
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYmDYuq1EemUZMITjXqp8w" lower="1" upper="1" name="city" target="_JYmDfuq1EemUZMITjXqp8w" deleteable="true" defaultExpression="" rangeExpression="">
+        <inherited xmi:id="_sQ_ccPKfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmDZeq1EemUZMITjXqp8w" name="address" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="">
-        <inherited/>
+        <inherited xmi:id="_sQ_ccfKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmDaOq1EemUZMITjXqp8w" name="region" dataType="_Nppx8IUcEeipmMyz9cMCRA" defaultExpression="">
-        <inherited/>
+        <inherited xmi:id="_sQ_ccvKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmDa-q1EemUZMITjXqp8w" name="postalCode" dataType="_Lw4a8IOGEeiLE-B2bbL0fg" required="true" defaultExpression="">
-        <inherited/>
+        <inherited xmi:id="_sQ_cc_KfEeqHK7TZJcAcOA"/>
       </attributes>
       <mapping xmi:id="_JYmDb-q1EemUZMITjXqp8w" target="_JYmDYeq1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYmDcOq1EemUZMITjXqp8w" name="Category">
-      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmDceq1EemUZMITjXqp8w" name="products" target="_JYofpOq1EemUZMITjXqp8w" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" partner="_JYofpuq1EemUZMITjXqp8w" primary="true">
-        <inherited/>
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmDceq1EemUZMITjXqp8w" name="products" target="_JYofpOq1EemUZMITjXqp8w" createable="true" updateable="true" deleteable="true" defaultExpression="" rangeExpression="" partner="_JYofpuq1EemUZMITjXqp8w" primary="true">
+        <inherited xmi:id="_sQ_cdPKfEeqHK7TZJcAcOA"/>
       </relations>
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmDcuq1EemUZMITjXqp8w" upper="1" name="owner" target="_JYmqgOq1EemUZMITjXqp8w" defaultExpression="" rangeExpression="" partner="_JYmqiOq1EemUZMITjXqp8w" primary="true">
-        <inherited/>
+        <inherited xmi:id="_sQ_cdfKfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmDc-q1EemUZMITjXqp8w" name="categoryName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" identifier="true">
-        <inherited/>
+        <inherited xmi:id="_sQ_cdvKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmDduq1EemUZMITjXqp8w" name="description" dataType="_tXQUoIOGEeiLE-B2bbL0fg">
-        <inherited/>
+        <inherited xmi:id="_sQ_cd_KfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmDeeq1EemUZMITjXqp8w" name="picture" dataType="_j-zrcINuEeiLE-B2bbL0fg">
-        <inherited/>
+        <inherited xmi:id="_sQ_cePKfEeqHK7TZJcAcOA"/>
       </attributes>
       <mapping xmi:id="_JYmDfeq1EemUZMITjXqp8w" target="_JYmDcOq1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYmDfuq1EemUZMITjXqp8w" name="City">
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmDf-q1EemUZMITjXqp8w" name="name" dataType="_Nppx8IUcEeipmMyz9cMCRA">
-        <inherited/>
+        <inherited xmi:id="_sQ_cefKfEeqHK7TZJcAcOA"/>
       </attributes>
       <mapping xmi:id="_JYmDg-q1EemUZMITjXqp8w" target="_JYmDfuq1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYmDhOq1EemUZMITjXqp8w" name="Company">
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmDheq1EemUZMITjXqp8w" name="manufacturedProducts" target="_JYofpOq1EemUZMITjXqp8w" defaultExpression="" rangeExpression="" partner="_JYofpeq1EemUZMITjXqp8w" primary="true">
-        <inherited/>
+        <inherited xmi:id="_sRADgPKfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmDhuq1EemUZMITjXqp8w" name="companyName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true">
-        <inherited/>
+        <inherited xmi:id="_sRADgfKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmDieq1EemUZMITjXqp8w" name="contactName" dataType="_Nppx8IUcEeipmMyz9cMCRA">
-        <inherited/>
+        <inherited xmi:id="_sRADgvKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmDjOq1EemUZMITjXqp8w" name="contactTitle" dataType="_Nppx8IUcEeipmMyz9cMCRA">
-        <inherited/>
+        <inherited xmi:id="_sRADg_KfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmqcOq1EemUZMITjXqp8w" name="phone" dataType="_Lw4a8IOGEeiLE-B2bbL0fg">
-        <inherited/>
+        <inherited xmi:id="_sRADhPKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmqc-q1EemUZMITjXqp8w" name="fax" dataType="_Lw4a8IOGEeiLE-B2bbL0fg">
-        <inherited/>
+        <inherited xmi:id="_sRADhfKfEeqHK7TZJcAcOA"/>
       </attributes>
       <generalizations xmi:id="_JYmqduq1EemUZMITjXqp8w" target="_JYmqeeq1EemUZMITjXqp8w"/>
       <mapping xmi:id="_JYmqeOq1EemUZMITjXqp8w" target="_JYmDhOq1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYmqeeq1EemUZMITjXqp8w" name="Customer">
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmqeuq1EemUZMITjXqp8w" name="orders" target="_JYnRrOq1EemUZMITjXqp8w" defaultExpression="" rangeExpression="" partner="_JYnRreq1EemUZMITjXqp8w" primary="true">
-        <inherited/>
+        <inherited xmi:id="_sRADhvKfEeqHK7TZJcAcOA"/>
       </relations>
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYmqe-q1EemUZMITjXqp8w" name="addresses" target="_JYmDYeq1EemUZMITjXqp8w" relationKind="COMPOSITION">
-        <inherited/>
+        <inherited xmi:id="_sRADh_KfEeqHK7TZJcAcOA"/>
       </relations>
       <mapping xmi:id="_JYmqf-q1EemUZMITjXqp8w" target="_JYmqeeq1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYmqgOq1EemUZMITjXqp8w" name="Employee">
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmqgeq1EemUZMITjXqp8w" name="orders" target="_JYnRrOq1EemUZMITjXqp8w" defaultExpression="" rangeExpression="" partner="_JYnRruq1EemUZMITjXqp8w" primary="true">
-        <inherited/>
+        <inherited xmi:id="_sRADiPKfEeqHK7TZJcAcOA"/>
       </relations>
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYmqguq1EemUZMITjXqp8w" upper="1" name="address" target="_JYmDYeq1EemUZMITjXqp8w" relationKind="COMPOSITION">
-        <inherited/>
+        <inherited xmi:id="_sRADifKfEeqHK7TZJcAcOA"/>
       </relations>
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmqheq1EemUZMITjXqp8w" upper="1" name="reportsTo" target="_JYmqgOq1EemUZMITjXqp8w" defaultExpression="" rangeExpression="" partner="_JYmqhuq1EemUZMITjXqp8w" primary="true">
-        <inherited/>
+        <inherited xmi:id="_sRADivKfEeqHK7TZJcAcOA"/>
       </relations>
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmqhuq1EemUZMITjXqp8w" name="employees" target="_JYmqgOq1EemUZMITjXqp8w" defaultExpression="" rangeExpression="" partner="_JYmqheq1EemUZMITjXqp8w">
-        <inherited/>
+        <inherited xmi:id="_sRADi_KfEeqHK7TZJcAcOA"/>
       </relations>
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmqh-q1EemUZMITjXqp8w" upper="1" name="territory" target="_JYpGu-q1EemUZMITjXqp8w" defaultExpression="" rangeExpression="" partner="_JYpGvOq1EemUZMITjXqp8w" primary="true">
-        <inherited/>
+        <inherited xmi:id="_sRAqkPKfEeqHK7TZJcAcOA"/>
       </relations>
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmqiOq1EemUZMITjXqp8w" name="category" target="_JYmDcOq1EemUZMITjXqp8w" defaultExpression="" rangeExpression="" partner="_JYmDcuq1EemUZMITjXqp8w">
-        <inherited/>
+        <inherited xmi:id="_sRAqkfKfEeqHK7TZJcAcOA"/>
       </relations>
-      <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="//@elements.2/@elements.5/@attributes.0" getterExpression="" identifier="true">
-        <inherited/>
+      <attributes xsi:type="structure:DataMember" xmi:id="_sRAqkvKfEeqHK7TZJcAcOA" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_sRAqkvKfEeqHK7TZJcAcOA" getterExpression="" identifier="true">
+        <inherited xmi:id="_sRAqk_KfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmqieq1EemUZMITjXqp8w" name="titleOfCourtesy" dataType="_Nppx8IUcEeipmMyz9cMCRA">
-        <inherited/>
+        <inherited xmi:id="_sRAqlPKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmqjOq1EemUZMITjXqp8w" name="birthDate" dataType="_YoqOYIN1EeiLE-B2bbL0fg">
-        <inherited/>
+        <inherited xmi:id="_sRAqlfKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmqj-q1EemUZMITjXqp8w" name="hireDate" dataType="_YoqOYIN1EeiLE-B2bbL0fg">
-        <inherited/>
+        <inherited xmi:id="_sRAqlvKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmqkuq1EemUZMITjXqp8w" name="homePhone" dataType="_Lw4a8IOGEeiLE-B2bbL0fg">
-        <inherited/>
+        <inherited xmi:id="_sRAql_KfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmqleq1EemUZMITjXqp8w" name="extension" dataType="_Nppx8IUcEeipmMyz9cMCRA">
-        <inherited/>
+        <inherited xmi:id="_sRAqmPKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmqmOq1EemUZMITjXqp8w" name="photo" dataType="_j-zrcINuEeiLE-B2bbL0fg">
-        <inherited/>
+        <inherited xmi:id="_sRAqmfKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmqm-q1EemUZMITjXqp8w" name="notes" dataType="_tXQUoIOGEeiLE-B2bbL0fg">
-        <inherited/>
+        <inherited xmi:id="_sRAqmvKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmqnuq1EemUZMITjXqp8w" name="photoPath" dataType="_tXQUoIOGEeiLE-B2bbL0fg">
-        <inherited/>
+        <inherited xmi:id="_sRAqm_KfEeqHK7TZJcAcOA"/>
       </attributes>
-      <attributes xsi:type="structure:DataMember" name="isAdmin" dataType="_Xos1AIUcEeipmMyz9cMCRA" defaultExpression="" binding="//@elements.2/@elements.5/@attributes.9" getterExpression="">
-        <inherited/>
+      <attributes xsi:type="structure:DataMember" xmi:id="_sRAqnPKfEeqHK7TZJcAcOA" name="isAdmin" dataType="_Xos1AIUcEeipmMyz9cMCRA" defaultExpression="" binding="_sRAqnPKfEeqHK7TZJcAcOA" getterExpression="">
+        <inherited xmi:id="_sRAqnfKfEeqHK7TZJcAcOA"/>
       </attributes>
       <generalizations xmi:id="_JYmqoeq1EemUZMITjXqp8w" target="_JYn4v-q1EemUZMITjXqp8w"/>
       <mapping xmi:id="_JYmqo-q1EemUZMITjXqp8w" target="_JYmqgOq1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYmqpOq1EemUZMITjXqp8w" name="Individual">
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmqpeq1EemUZMITjXqp8w" name="phone" dataType="_Lw4a8IOGEeiLE-B2bbL0fg">
-        <inherited/>
+        <inherited xmi:id="_sRAqnvKfEeqHK7TZJcAcOA"/>
       </attributes>
       <generalizations xmi:id="_JYnRguq1EemUZMITjXqp8w" target="_JYn4v-q1EemUZMITjXqp8w"/>
       <generalizations xmi:id="_JYnRg-q1EemUZMITjXqp8w" target="_JYmqeeq1EemUZMITjXqp8w"/>
@@ -338,764 +338,763 @@
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYnRhuq1EemUZMITjXqp8w" name="InternationalAddress">
       <attributes xsi:type="structure:DataMember" xmi:id="_JYnRh-q1EemUZMITjXqp8w" name="country" dataType="_G2wVsI57EeioH6CUzUrG0Q">
-        <inherited/>
+        <inherited xmi:id="_sRAqn_KfEeqHK7TZJcAcOA"/>
       </attributes>
       <generalizations xmi:id="_JYnRiuq1EemUZMITjXqp8w" target="_JYmDYeq1EemUZMITjXqp8w"/>
       <mapping xmi:id="_JYnRjOq1EemUZMITjXqp8w" target="_JYnRhuq1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYnRjeq1EemUZMITjXqp8w" name="InternationalOrder">
       <attributes xsi:type="structure:DataMember" xmi:id="_JYnRjuq1EemUZMITjXqp8w" name="customsDescription" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true">
-        <inherited/>
+        <inherited xmi:id="_sRAqoPKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYnRkeq1EemUZMITjXqp8w" name="exciseTax" dataType="_VDVVQIUcEeipmMyz9cMCRA" required="true">
-        <inherited/>
+        <inherited xmi:id="_sRAqofKfEeqHK7TZJcAcOA"/>
       </attributes>
       <generalizations xmi:id="_JYnRlOq1EemUZMITjXqp8w" target="_JYnRrOq1EemUZMITjXqp8w"/>
       <mapping xmi:id="_JYnRluq1EemUZMITjXqp8w" target="_JYnRjeq1EemUZMITjXqp8w" filter=""/>
-      <operations name="ship" customImplementation="false" body="/* TODO */" binding="">
-        <inherited/>
+      <operations xmi:id="_sRAqovKfEeqHK7TZJcAcOA" name="ship" customImplementation="false" body="/* TODO */" binding="">
+        <inherited xmi:id="_sRAqo_KfEeqHK7TZJcAcOA"/>
       </operations>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYnRl-q1EemUZMITjXqp8w" name="MailingList">
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYnRmOq1EemUZMITjXqp8w" name="person" target="_JYn4v-q1EemUZMITjXqp8w">
-        <inherited/>
+        <inherited xmi:id="_sRBRoPKfEeqHK7TZJcAcOA"/>
       </relations>
       <mapping xmi:id="_JYnRnOq1EemUZMITjXqp8w" target="_JYnRl-q1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYnRneq1EemUZMITjXqp8w" name="OnlineInternationalOrder">
       <attributes xsi:type="structure:DataMember" xmi:id="_JYnRnuq1EemUZMITjXqp8w" name="onlineTrackingNumber" dataType="_Nppx8IUcEeipmMyz9cMCRA">
-        <inherited/>
+        <inherited xmi:id="_sRBRofKfEeqHK7TZJcAcOA"/>
       </attributes>
       <generalizations xmi:id="_JYnRoeq1EemUZMITjXqp8w" target="_JYnRpeq1EemUZMITjXqp8w"/>
       <generalizations xmi:id="_JYnRouq1EemUZMITjXqp8w" target="_JYnRjeq1EemUZMITjXqp8w"/>
       <mapping xmi:id="_JYnRpOq1EemUZMITjXqp8w" target="_JYnRneq1EemUZMITjXqp8w" filter=""/>
-      <operations name="ship" customImplementation="false" body="// do nothing" binding="">
-        <inherited/>
+      <operations xmi:id="_sRBRovKfEeqHK7TZJcAcOA" name="ship" customImplementation="false" body="// do nothing" binding="">
+        <inherited xmi:id="_sRBRo_KfEeqHK7TZJcAcOA"/>
       </operations>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYnRpeq1EemUZMITjXqp8w" name="OnlineOrder">
       <attributes xsi:type="structure:DataMember" xmi:id="_JYnRpuq1EemUZMITjXqp8w" name="webshopUrl" dataType="_A5EFMIN4EeiLE-B2bbL0fg" required="true">
-        <inherited/>
+        <inherited xmi:id="_sRBRpPKfEeqHK7TZJcAcOA"/>
       </attributes>
       <generalizations xmi:id="_JYnRqeq1EemUZMITjXqp8w" target="_JYnRrOq1EemUZMITjXqp8w"/>
       <mapping xmi:id="_JYnRq-q1EemUZMITjXqp8w" target="_JYnRpeq1EemUZMITjXqp8w" filter=""/>
-      <operations name="ship" customImplementation="false" body="// do nothing" binding="">
-        <inherited/>
+      <operations xmi:id="_sRBRpfKfEeqHK7TZJcAcOA" name="ship" customImplementation="false" body="// do nothing" binding="">
+        <inherited xmi:id="_sRBRpvKfEeqHK7TZJcAcOA"/>
       </operations>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYnRrOq1EemUZMITjXqp8w" name="Order" abstract="true">
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYnRreq1EemUZMITjXqp8w" upper="1" name="customer" target="_JYmqeeq1EemUZMITjXqp8w" defaultExpression="" rangeExpression="" partner="_JYmqeuq1EemUZMITjXqp8w">
-        <inherited/>
+        <inherited xmi:id="_sRBRp_KfEeqHK7TZJcAcOA"/>
       </relations>
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYnRruq1EemUZMITjXqp8w" upper="1" name="employee" target="_JYmqgOq1EemUZMITjXqp8w" defaultExpression="" rangeExpression="" partner="_JYmqgeq1EemUZMITjXqp8w">
-        <inherited/>
+        <inherited xmi:id="_sRBRqPKfEeqHK7TZJcAcOA"/>
       </relations>
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYnRr-q1EemUZMITjXqp8w" upper="1" name="shipper" target="_JYofyuq1EemUZMITjXqp8w" defaultExpression="" rangeExpression="" partner="_JYofy-q1EemUZMITjXqp8w" primary="true">
-        <inherited/>
+        <inherited xmi:id="_sRBRqfKfEeqHK7TZJcAcOA"/>
       </relations>
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYnRsOq1EemUZMITjXqp8w" name="shipAddress" target="_JYmDYeq1EemUZMITjXqp8w" relationKind="COMPOSITION">
-        <inherited/>
+        <inherited xmi:id="_sRBRqvKfEeqHK7TZJcAcOA"/>
       </relations>
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYnRs-q1EemUZMITjXqp8w" name="orderDetails" target="_JYn4nuq1EemUZMITjXqp8w" createable="true" updateable="true" deleteable="true" relationKind="COMPOSITION">
-        <inherited/>
+        <inherited xmi:id="_sRB4sPKfEeqHK7TZJcAcOA"/>
       </relations>
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYnRtuq1EemUZMITjXqp8w" name="categories" target="_JYmDcOq1EemUZMITjXqp8w" memberType="DERIVED" getterExpression="self.orderDetails.product.category">
-        <inherited/>
+        <inherited xmi:id="_sRB4sfKfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYnRueq1EemUZMITjXqp8w" name="orderDate" dataType="_Z9J8IIN1EeiLE-B2bbL0fg" required="true">
-        <inherited/>
+        <inherited xmi:id="_sRB4svKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYnRvOq1EemUZMITjXqp8w" name="requiredDate" dataType="_Z9J8IIN1EeiLE-B2bbL0fg">
-        <inherited/>
+        <inherited xmi:id="_sRB4s_KfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYn4kOq1EemUZMITjXqp8w" name="shippedDate" dataType="_Z9J8IIN1EeiLE-B2bbL0fg">
-        <inherited/>
+        <inherited xmi:id="_sRB4tPKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYn4k-q1EemUZMITjXqp8w" name="freight" dataType="_VDVVQIUcEeipmMyz9cMCRA">
-        <inherited/>
+        <inherited xmi:id="_sRB4tfKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYn4luq1EemUZMITjXqp8w" name="shipName" dataType="_Nppx8IUcEeipmMyz9cMCRA">
-        <inherited/>
+        <inherited xmi:id="_sRB4tvKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYn4meq1EemUZMITjXqp8w" name="shipperName" dataType="_Nppx8IUcEeipmMyz9cMCRA" getterExpression="self.shipper.companyName" memberType="DERIVED">
-        <inherited/>
+        <inherited xmi:id="_sRB4t_KfEeqHK7TZJcAcOA"/>
       </attributes>
-      <attributes xsi:type="structure:DataMember" name="totalPrice" dataType="_VDVVQIUcEeipmMyz9cMCRA" binding="//@elements.2/@elements.12/@attributes.6" getterExpression="self.orderDetails!sum(od | od.price)" memberType="DERIVED">
-        <inherited/>
+      <attributes xsi:type="structure:DataMember" xmi:id="_sRB4uPKfEeqHK7TZJcAcOA" name="totalPrice" dataType="_VDVVQIUcEeipmMyz9cMCRA" binding="_sRB4uPKfEeqHK7TZJcAcOA" getterExpression="self.orderDetails!sum(od | od.price)" memberType="DERIVED">
+        <inherited xmi:id="_sRB4ufKfEeqHK7TZJcAcOA"/>
       </attributes>
-      <attributes xsi:type="structure:DataMember" name="totalWeight" dataType="_h2iYkB1XEemwg4NgOjaKeA" binding="//@elements.2/@elements.12/@attributes.7" getterExpression="self.orderDetails!sum(od | od.weight)" memberType="DERIVED">
-        <inherited/>
+      <attributes xsi:type="structure:DataMember" xmi:id="_sRB4uvKfEeqHK7TZJcAcOA" name="totalWeight" dataType="_h2iYkB1XEemwg4NgOjaKeA" binding="_sRB4uvKfEeqHK7TZJcAcOA" getterExpression="self.orderDetails!sum(od | od.weight)" memberType="DERIVED">
+        <inherited xmi:id="_sRB4u_KfEeqHK7TZJcAcOA"/>
       </attributes>
       <mapping xmi:id="_JYn4neq1EemUZMITjXqp8w" target="_JYnRrOq1EemUZMITjXqp8w" filter=""/>
-      <operations name="ship" customImplementation="false" body="/* TODO */" binding="">
-        <inherited/>
+      <operations xmi:id="_sRB4vPKfEeqHK7TZJcAcOA" name="ship" customImplementation="false" body="/* TODO */" binding="">
+        <inherited xmi:id="_sRB4vfKfEeqHK7TZJcAcOA"/>
       </operations>
-      <operations name="changeShipment" customImplementation="false" body="return northwind::services::OrderInfo!sort()!head()" binding="">
-        <input lower="1" upper="1" name="input" target="_s8Eh_f8MEem4dONaAfrVDg"/>
-        <output lower="1" upper="1" name="output" target="_s8FI9f8MEem4dONaAfrVDg"/>
-        <inherited/>
+      <operations xmi:id="_sRB4vvKfEeqHK7TZJcAcOA" name="changeShipment" customImplementation="false" body="return northwind::services::OrderInfo!sort()!head()" binding="">
+        <input xmi:id="_sRB4v_KfEeqHK7TZJcAcOA" lower="1" upper="1" name="input" target="_s8Eh_f8MEem4dONaAfrVDg"/>
+        <output xmi:id="_sRB4wPKfEeqHK7TZJcAcOA" lower="1" upper="1" name="output" target="_s8FI9f8MEem4dONaAfrVDg"/>
+        <inherited xmi:id="_sRB4wfKfEeqHK7TZJcAcOA"/>
       </operations>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYn4nuq1EemUZMITjXqp8w" name="OrderDetail">
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYn4n-q1EemUZMITjXqp8w" lower="1" upper="1" name="product" target="_JYofpOq1EemUZMITjXqp8w">
-        <inherited/>
+        <inherited xmi:id="_sRB4wvKfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYn4ouq1EemUZMITjXqp8w" lower="0" upper="1" name="category" target="_JYmDcOq1EemUZMITjXqp8w" memberType="DERIVED" getterExpression="self.product.category">
-        <inherited/>
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYn4ouq1EemUZMITjXqp8w" upper="1" name="category" target="_JYmDcOq1EemUZMITjXqp8w" memberType="DERIVED" getterExpression="self.product.category">
+        <inherited xmi:id="_sRB4w_KfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYn4peq1EemUZMITjXqp8w" name="unitPrice" dataType="_VDVVQIUcEeipmMyz9cMCRA" required="true">
-        <inherited/>
+        <inherited xmi:id="_sRB4xPKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYn4qOq1EemUZMITjXqp8w" name="quantity" dataType="_TXtg8IUcEeipmMyz9cMCRA" required="true">
-        <inherited/>
+        <inherited xmi:id="_sRB4xfKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYn4q-q1EemUZMITjXqp8w" name="discount" dataType="_VDVVQIUcEeipmMyz9cMCRA" required="true">
-        <inherited/>
+        <inherited xmi:id="_sRB4xvKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYn4ruq1EemUZMITjXqp8w" name="productName" dataType="_Nppx8IUcEeipmMyz9cMCRA" getterExpression="self.product.productName" memberType="DERIVED">
-        <inherited/>
+        <inherited xmi:id="_sRB4x_KfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYn4seq1EemUZMITjXqp8w" name="categoryName" dataType="_Nppx8IUcEeipmMyz9cMCRA" getterExpression="self.product.category.categoryName" memberType="DERIVED">
-        <inherited/>
+        <inherited xmi:id="_sRB4yPKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYn4tOq1EemUZMITjXqp8w" name="price" dataType="_VDVVQIUcEeipmMyz9cMCRA" getterExpression="self.quantity * self.unitPrice * (1 - self.discount)" memberType="DERIVED">
-        <inherited/>
+        <inherited xmi:id="_sRB4yfKfEeqHK7TZJcAcOA"/>
       </attributes>
-      <attributes xsi:type="structure:DataMember" name="weight" dataType="_h2iYkB1XEemwg4NgOjaKeA" binding="//@elements.2/@elements.13/@attributes.6" getterExpression="self.quantity * self.product.weight" memberType="DERIVED">
-        <inherited/>
+      <attributes xsi:type="structure:DataMember" xmi:id="_sRB4yvKfEeqHK7TZJcAcOA" name="weight" dataType="_h2iYkB1XEemwg4NgOjaKeA" binding="_sRB4yvKfEeqHK7TZJcAcOA" getterExpression="self.quantity * self.product.weight" memberType="DERIVED">
+        <inherited xmi:id="_sRB4y_KfEeqHK7TZJcAcOA"/>
       </attributes>
       <mapping xmi:id="_JYn4uOq1EemUZMITjXqp8w" target="_JYn4nuq1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYn4ueq1EemUZMITjXqp8w" name="PaymentList">
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYn4uuq1EemUZMITjXqp8w" name="employees" target="_JYmqgOq1EemUZMITjXqp8w">
-        <inherited/>
+        <inherited xmi:id="_sRCfwPKfEeqHK7TZJcAcOA"/>
       </relations>
       <mapping xmi:id="_JYn4vuq1EemUZMITjXqp8w" target="_JYn4ueq1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYn4v-q1EemUZMITjXqp8w" name="Person">
       <attributes xsi:type="structure:DataMember" xmi:id="_JYn4wOq1EemUZMITjXqp8w" name="firstName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true">
-        <inherited/>
+        <inherited xmi:id="_sRCfwfKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYn4w-q1EemUZMITjXqp8w" name="lastName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true">
-        <inherited/>
+        <inherited xmi:id="_sRCfwvKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYn4xuq1EemUZMITjXqp8w" name="title" dataType="_hJ-K0I57EeioH6CUzUrG0Q">
-        <inherited/>
+        <inherited xmi:id="_sRCfw_KfEeqHK7TZJcAcOA"/>
       </attributes>
       <mapping xmi:id="_JYofo-q1EemUZMITjXqp8w" target="_JYn4v-q1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYofpOq1EemUZMITjXqp8w" name="Product">
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYofpeq1EemUZMITjXqp8w" name="manufacturers" target="_JYmDhOq1EemUZMITjXqp8w" partner="_JYmDheq1EemUZMITjXqp8w">
-        <inherited/>
+        <inherited xmi:id="_sRCfxPKfEeqHK7TZJcAcOA"/>
       </relations>
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYofpuq1EemUZMITjXqp8w" lower="1" upper="1" name="category" target="_JYmDcOq1EemUZMITjXqp8w" partner="_JYmDceq1EemUZMITjXqp8w">
-        <inherited/>
+        <inherited xmi:id="_sRCfxfKfEeqHK7TZJcAcOA"/>
       </relations>
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYofp-q1EemUZMITjXqp8w" upper="1" name="supplier" target="_JYpGs-q1EemUZMITjXqp8w" partner="_JYpGtOq1EemUZMITjXqp8w" primary="true">
-        <inherited/>
+        <inherited xmi:id="_sRCfxvKfEeqHK7TZJcAcOA"/>
       </relations>
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYofqOq1EemUZMITjXqp8w" upper="1" name="store" target="_JYof0Oq1EemUZMITjXqp8w" partner="_JYpGsOq1EemUZMITjXqp8w" primary="true">
-        <inherited/>
+        <inherited xmi:id="_sRCfx_KfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYofqeq1EemUZMITjXqp8w" name="productName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true">
-        <inherited/>
+        <inherited xmi:id="_sRCfyPKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYofrOq1EemUZMITjXqp8w" name="quantityPerUnit" dataType="_TXtg8IUcEeipmMyz9cMCRA">
-        <inherited/>
+        <inherited xmi:id="_sRCfyfKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYofr-q1EemUZMITjXqp8w" name="unitPrice" dataType="_VDVVQIUcEeipmMyz9cMCRA" required="true">
-        <inherited/>
+        <inherited xmi:id="_sRCfyvKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYofsuq1EemUZMITjXqp8w" name="unitsInStock" dataType="_TXtg8IUcEeipmMyz9cMCRA">
-        <inherited/>
+        <inherited xmi:id="_sRCfy_KfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYofteq1EemUZMITjXqp8w" name="unitsOnOrder" dataType="_TXtg8IUcEeipmMyz9cMCRA">
-        <inherited/>
+        <inherited xmi:id="_sRCfzPKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYofuOq1EemUZMITjXqp8w" name="reorderLevel" dataType="_TXtg8IUcEeipmMyz9cMCRA">
-        <inherited/>
+        <inherited xmi:id="_sRCfzfKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYofu-q1EemUZMITjXqp8w" name="discounted" dataType="_Xos1AIUcEeipmMyz9cMCRA">
-        <inherited/>
+        <inherited xmi:id="_sRCfzvKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYofvuq1EemUZMITjXqp8w" name="weight" dataType="_h2iYkB1XEemwg4NgOjaKeA">
-        <inherited/>
+        <inherited xmi:id="_sRCfz_KfEeqHK7TZJcAcOA"/>
       </attributes>
       <mapping xmi:id="_JYofwuq1EemUZMITjXqp8w" target="_JYofpOq1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYofw-q1EemUZMITjXqp8w" name="Region">
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYofxOq1EemUZMITjXqp8w" name="territories" target="_JYpGu-q1EemUZMITjXqp8w" partner="_JYpGveq1EemUZMITjXqp8w" primary="true">
-        <inherited/>
+        <inherited xmi:id="_sRDG0PKfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYofxeq1EemUZMITjXqp8w" name="regionDescription" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true">
-        <inherited/>
+        <inherited xmi:id="_sRDG0fKfEeqHK7TZJcAcOA"/>
       </attributes>
       <mapping xmi:id="_JYofyeq1EemUZMITjXqp8w" target="_JYofw-q1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYofyuq1EemUZMITjXqp8w" name="Shipper">
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYofy-q1EemUZMITjXqp8w" name="shipperOrders" target="_JYnRrOq1EemUZMITjXqp8w" partner="_JYnRr-q1EemUZMITjXqp8w">
-        <inherited/>
+        <inherited xmi:id="_sRDG0vKfEeqHK7TZJcAcOA"/>
       </relations>
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYofzOq1EemUZMITjXqp8w" upper="1" name="territory" target="_JYpGu-q1EemUZMITjXqp8w" partner="_JYpGvuq1EemUZMITjXqp8w" primary="true">
-        <inherited/>
+        <inherited xmi:id="_sRDG0_KfEeqHK7TZJcAcOA"/>
       </relations>
       <generalizations xmi:id="_JYofzeq1EemUZMITjXqp8w" target="_JYmDhOq1EemUZMITjXqp8w"/>
       <mapping xmi:id="_JYofz-q1EemUZMITjXqp8w" target="_JYofyuq1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYof0Oq1EemUZMITjXqp8w" name="Store">
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYpGsOq1EemUZMITjXqp8w" name="products" target="_JYofpOq1EemUZMITjXqp8w" partner="_JYofqOq1EemUZMITjXqp8w">
-        <inherited/>
+        <inherited xmi:id="_sRDG1PKfEeqHK7TZJcAcOA"/>
       </relations>
       <mapping xmi:id="_JYpGsuq1EemUZMITjXqp8w" target="_JYof0Oq1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYpGs-q1EemUZMITjXqp8w" name="Supplier">
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYpGtOq1EemUZMITjXqp8w" name="suppliedProducts" target="_JYofpOq1EemUZMITjXqp8w" partner="_JYofp-q1EemUZMITjXqp8w">
-        <inherited/>
+        <inherited xmi:id="_sRDG1fKfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYpGteq1EemUZMITjXqp8w" name="homePage" dataType="_A5EFMIN4EeiLE-B2bbL0fg">
-        <inherited/>
+        <inherited xmi:id="_sRDG1vKfEeqHK7TZJcAcOA"/>
       </attributes>
       <generalizations xmi:id="_JYpGuOq1EemUZMITjXqp8w" target="_JYmDhOq1EemUZMITjXqp8w"/>
       <mapping xmi:id="_JYpGuuq1EemUZMITjXqp8w" target="_JYpGs-q1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYpGu-q1EemUZMITjXqp8w" name="Territory">
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYpGvOq1EemUZMITjXqp8w" name="employees" target="_JYmqgOq1EemUZMITjXqp8w" partner="_JYmqh-q1EemUZMITjXqp8w">
-        <inherited/>
+        <inherited xmi:id="_sRDG1_KfEeqHK7TZJcAcOA"/>
       </relations>
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYpGveq1EemUZMITjXqp8w" upper="1" name="region" target="_JYofw-q1EemUZMITjXqp8w" partner="_JYofxOq1EemUZMITjXqp8w">
-        <inherited/>
+        <inherited xmi:id="_sRDG2PKfEeqHK7TZJcAcOA"/>
       </relations>
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYpGvuq1EemUZMITjXqp8w" upper="1" name="shipper" target="_JYofyuq1EemUZMITjXqp8w" partner="_JYofzOq1EemUZMITjXqp8w">
-        <inherited/>
+        <inherited xmi:id="_sRDG2fKfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYpGv-q1EemUZMITjXqp8w" name="territoryDescription" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true">
-        <inherited/>
+        <inherited xmi:id="_sRDG2vKfEeqHK7TZJcAcOA"/>
       </attributes>
       <mapping xmi:id="_JYpGw-q1EemUZMITjXqp8w" target="_JYpGu-q1EemUZMITjXqp8w" filter=""/>
     </elements>
-    <elements xsi:type="structure:EntityType" name="Initializer">
-      <mapping target="//@elements.2/@elements.22"/>
-      <operations name="startupInitializer" body="" operationType="STATIC" binding="" initializer="true">
-        <inherited/>
+    <elements xsi:type="structure:EntityType" xmi:id="_sRDG2_KfEeqHK7TZJcAcOA" name="Initializer">
+      <mapping xmi:id="_sRDG3PKfEeqHK7TZJcAcOA" target="_sRDG2_KfEeqHK7TZJcAcOA"/>
+      <operations xmi:id="_sRDG3fKfEeqHK7TZJcAcOA" name="startupInitializer" body="" operationType="STATIC" binding="" initializer="true">
+        <inherited xmi:id="_sRDG3vKfEeqHK7TZJcAcOA"/>
       </operations>
     </elements>
   </elements>
   <elements xsi:type="namespace:Package" xmi:id="_JYpGxOq1EemUZMITjXqp8w" name="services">
     <elements xsi:type="structure:TransferObjectType" xmi:id="_JYpGxeq1EemUZMITjXqp8w" name="CategoryInfo">
-      <relations xsi:type="structure:OneWayRelationMember" name="products" target="_s8D6-P8MEem4dONaAfrVDg" rangeExpression="northwind::entities::Product" createable="true" updateable="true" deleteable="true" memberType="MAPPED" binding="_JYmDceq1EemUZMITjXqp8w" getterExpression="self.products">
-        <inherited/>
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRDt4PKfEeqHK7TZJcAcOA" name="products" target="_s8D6-P8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" rangeExpression="northwind::entities::Product" memberType="MAPPED" binding="_JYmDceq1EemUZMITjXqp8w" getterExpression="self.products">
+        <inherited xmi:id="_sRDt4fKfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_s8Csvv8MEem4dONaAfrVDg" name="categoryName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" binding="_JYmDc-q1EemUZMITjXqp8w" getterExpression="self.categoryName" memberType="MAPPED">
-        <inherited/>
+        <inherited xmi:id="_sRDt4vKfEeqHK7TZJcAcOA"/>
       </attributes>
       <mapping xmi:id="_s8Cswv8MEem4dONaAfrVDg" target="_JYmDcOq1EemUZMITjXqp8w" filter=""/>
-      <form name="CategoryInfoForm" label="CategoryInfoForm">
-        <components xsi:type="ui:Group" name="Content">
-          <components xsi:type="ui:DataField" name="categoryName" label="categoryName" iconName="text_fields" dataFeature="_s8Csvv8MEem4dONaAfrVDg"/>
-          <components xsi:type="ui:TabularReferenceField" name="products" label="products" relationFeature="//@elements.3/@elements.0/@relations.0">
-            <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" dataFeature="//@elements.3/@elements.3/@attributes.0/@inherited"/>
-            <columns xsi:type="ui:DataColumn" name="productName" label="productName" dataFeature="//@elements.3/@elements.3/@attributes.1/@inherited"/>
-            <columns xsi:type="ui:DataColumn" name="weight" label="weight" dataFeature="//@elements.3/@elements.3/@attributes.2/@inherited"/>
+      <form xmi:id="_sRDt4_KfEeqHK7TZJcAcOA" name="CategoryInfoForm" label="CategoryInfoForm">
+        <components xsi:type="ui:Group" xmi:id="_sRDt5PKfEeqHK7TZJcAcOA" name="Content">
+          <components xsi:type="ui:DataField" xmi:id="_sRDt5fKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" iconName="text_fields" dataFeature="_s8Csvv8MEem4dONaAfrVDg"/>
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_sRDt5vKfEeqHK7TZJcAcOA" name="products" label="products" relationFeature="_sRDt4PKfEeqHK7TZJcAcOA">
+            <columns xsi:type="ui:DataColumn" xmi:id="_sRDt5_KfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" dataFeature="_sREVLfKfEeqHK7TZJcAcOA"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_sRDt6PKfEeqHK7TZJcAcOA" name="productName" label="productName" dataFeature="_sREVLvKfEeqHK7TZJcAcOA"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_sRDt6fKfEeqHK7TZJcAcOA" name="weight" label="weight" dataFeature="_sREVMPKfEeqHK7TZJcAcOA"/>
           </components>
         </components>
-        <components xsi:type="ui:Group" name="Buttons" horizontal="SPACE_AROUND" stretch="HORIZONTAL">
-          <components xsi:type="ui:ActionButton" name="cancelButton" label="Cancel" iconName="clear" action="CANCEL"/>
-          <components xsi:type="ui:ActionButton" name="submitButton" label="Submit" iconName="done"/>
+        <components xsi:type="ui:Group" xmi:id="_sRDt6vKfEeqHK7TZJcAcOA" name="Buttons" horizontal="SPACE_AROUND" stretch="HORIZONTAL">
+          <components xsi:type="ui:ActionButton" xmi:id="_sRDt6_KfEeqHK7TZJcAcOA" name="cancelButton" label="Cancel" iconName="clear" action="CANCEL"/>
+          <components xsi:type="ui:ActionButton" xmi:id="_sRDt7PKfEeqHK7TZJcAcOA" name="submitButton" label="Submit" iconName="done"/>
         </components>
       </form>
-      <table name="CategoryInfoTable" label="CategoryInfoTable">
-        <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" dataFeature="_s8Csvv8MEem4dONaAfrVDg"/>
+      <table xmi:id="_sRDt7fKfEeqHK7TZJcAcOA" name="CategoryInfoTable" label="CategoryInfoTable">
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRDt7vKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" dataFeature="_s8Csvv8MEem4dONaAfrVDg"/>
       </table>
-      <view name="CategoryView" label="CategoryView">
-        <components xsi:type="ui:DataField" name="categoryName" label="categoryName" iconName="text_fields" dataFeature="_s8Csvv8MEem4dONaAfrVDg"/>
-        <components xsi:type="ui:TabularReferenceField" name="products" label="products" relationFeature="//@elements.3/@elements.0/@relations.0">
-          <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" dataFeature="//@elements.3/@elements.3/@attributes.0/@inherited"/>
-          <columns xsi:type="ui:DataColumn" name="productName" label="productName" dataFeature="//@elements.3/@elements.3/@attributes.1/@inherited"/>
-          <columns xsi:type="ui:DataColumn" name="weight" label="weight" dataFeature="//@elements.3/@elements.3/@attributes.2/@inherited"/>
+      <view xmi:id="_sRDt7_KfEeqHK7TZJcAcOA" name="CategoryView" label="CategoryView">
+        <components xsi:type="ui:DataField" xmi:id="_sRDt8PKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" iconName="text_fields" dataFeature="_s8Csvv8MEem4dONaAfrVDg"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_sRDt8fKfEeqHK7TZJcAcOA" name="products" label="products" relationFeature="_sRDt4PKfEeqHK7TZJcAcOA">
+          <columns xsi:type="ui:DataColumn" xmi:id="_sRDt8vKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" dataFeature="_sREVLfKfEeqHK7TZJcAcOA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_sRDt8_KfEeqHK7TZJcAcOA" name="productName" label="productName" dataFeature="_sREVLvKfEeqHK7TZJcAcOA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_sRDt9PKfEeqHK7TZJcAcOA" name="weight" label="weight" dataFeature="_sREVMPKfEeqHK7TZJcAcOA"/>
         </components>
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8CsxP8MEem4dONaAfrVDg" name="Comment">
       <attributes xsi:type="structure:DataMember" xmi:id="_s8DTwP8MEem4dONaAfrVDg" name="note" dataType="_tXQUoIOGEeiLE-B2bbL0fg" required="true" memberType="TRANSIENT">
-        <inherited/>
+        <inherited xmi:id="_sRDt9fKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_s8DTxP8MEem4dONaAfrVDg" name="author" dataType="_Nppx8IUcEeipmMyz9cMCRA" memberType="TRANSIENT">
-        <inherited/>
+        <inherited xmi:id="_sRDt9vKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_s8DTyP8MEem4dONaAfrVDg" name="timestamp" dataType="_Z9J8IIN1EeiLE-B2bbL0fg" memberType="TRANSIENT">
-        <inherited/>
+        <inherited xmi:id="_sRDt9_KfEeqHK7TZJcAcOA"/>
       </attributes>
-      <form name="CommentForm" label="CommentForm">
-        <components xsi:type="ui:Group" name="Content">
-          <components xsi:type="ui:DataField" name="note" label="note" iconName="text_fields" dataFeature="_s8DTwP8MEem4dONaAfrVDg"/>
-          <components xsi:type="ui:DataField" name="author" label="author" iconName="text_fields" dataFeature="_s8DTxP8MEem4dONaAfrVDg"/>
-          <components xsi:type="ui:DataField" name="timestamp" label="timestamp" iconName="schedule" dataFeature="_s8DTyP8MEem4dONaAfrVDg"/>
+      <form xmi:id="_sRDt-PKfEeqHK7TZJcAcOA" name="CommentForm" label="CommentForm">
+        <components xsi:type="ui:Group" xmi:id="_sRDt-fKfEeqHK7TZJcAcOA" name="Content">
+          <components xsi:type="ui:DataField" xmi:id="_sRDt-vKfEeqHK7TZJcAcOA" name="note" label="note" iconName="text_fields" dataFeature="_s8DTwP8MEem4dONaAfrVDg"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRDt-_KfEeqHK7TZJcAcOA" name="author" label="author" iconName="text_fields" dataFeature="_s8DTxP8MEem4dONaAfrVDg"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRDt_PKfEeqHK7TZJcAcOA" name="timestamp" label="timestamp" iconName="schedule" dataFeature="_s8DTyP8MEem4dONaAfrVDg"/>
         </components>
-        <components xsi:type="ui:Group" name="Buttons" horizontal="SPACE_AROUND" stretch="HORIZONTAL">
-          <components xsi:type="ui:ActionButton" name="cancelButton" label="Cancel" iconName="clear" action="CANCEL"/>
-          <components xsi:type="ui:ActionButton" name="submitButton" label="Submit" iconName="done"/>
+        <components xsi:type="ui:Group" xmi:id="_sRDt_fKfEeqHK7TZJcAcOA" name="Buttons" horizontal="SPACE_AROUND" stretch="HORIZONTAL">
+          <components xsi:type="ui:ActionButton" xmi:id="_sRDt_vKfEeqHK7TZJcAcOA" name="cancelButton" label="Cancel" iconName="clear" action="CANCEL"/>
+          <components xsi:type="ui:ActionButton" xmi:id="_sRDt__KfEeqHK7TZJcAcOA" name="submitButton" label="Submit" iconName="done"/>
         </components>
       </form>
-      <table name="CommentTable" label="CommentTable">
-        <columns xsi:type="ui:DataColumn" name="note" label="note" dataFeature="_s8DTwP8MEem4dONaAfrVDg"/>
-        <columns xsi:type="ui:DataColumn" name="author" label="author" dataFeature="_s8DTxP8MEem4dONaAfrVDg"/>
-        <columns xsi:type="ui:DataColumn" name="timestamp" label="timestamp" dataFeature="_s8DTyP8MEem4dONaAfrVDg"/>
+      <table xmi:id="_sRDuAPKfEeqHK7TZJcAcOA" name="CommentTable" label="CommentTable">
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRDuAfKfEeqHK7TZJcAcOA" name="note" label="note" dataFeature="_s8DTwP8MEem4dONaAfrVDg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRDuAvKfEeqHK7TZJcAcOA" name="author" label="author" dataFeature="_s8DTxP8MEem4dONaAfrVDg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRDuA_KfEeqHK7TZJcAcOA" name="timestamp" label="timestamp" dataFeature="_s8DTyP8MEem4dONaAfrVDg"/>
       </table>
-      <view name="CommentView" label="CommentView">
-        <components xsi:type="ui:DataField" name="note" label="note" iconName="text_fields" dataFeature="_s8DTwP8MEem4dONaAfrVDg"/>
-        <components xsi:type="ui:DataField" name="author" label="author" iconName="text_fields" dataFeature="_s8DTxP8MEem4dONaAfrVDg"/>
-        <components xsi:type="ui:DataField" name="timestamp" label="timestamp" iconName="schedule" dataFeature="_s8DTyP8MEem4dONaAfrVDg"/>
+      <view xmi:id="_sRDuBPKfEeqHK7TZJcAcOA" name="CommentView" label="CommentView">
+        <components xsi:type="ui:DataField" xmi:id="_sRDuBfKfEeqHK7TZJcAcOA" name="note" label="note" iconName="text_fields" dataFeature="_s8DTwP8MEem4dONaAfrVDg"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRDuBvKfEeqHK7TZJcAcOA" name="author" label="author" iconName="text_fields" dataFeature="_s8DTxP8MEem4dONaAfrVDg"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRDuB_KfEeqHK7TZJcAcOA" name="timestamp" label="timestamp" iconName="schedule" dataFeature="_s8DTyP8MEem4dONaAfrVDg"/>
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8DTzP8MEem4dONaAfrVDg" name="InternationalOrderInfo">
       <attributes xsi:type="structure:DataMember" xmi:id="_s8DT3_8MEem4dONaAfrVDg" name="customsDescription" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" binding="_JYnRjuq1EemUZMITjXqp8w" getterExpression="self.customsDescription" memberType="MAPPED">
-        <inherited/>
+        <inherited xmi:id="_sRDuCPKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_s8DT4_8MEem4dONaAfrVDg" name="exciseTax" dataType="_VDVVQIUcEeipmMyz9cMCRA" required="true" binding="_JYnRkeq1EemUZMITjXqp8w" getterExpression="self.exciseTax" memberType="MAPPED">
-        <inherited/>
+        <inherited xmi:id="_sRDuCfKfEeqHK7TZJcAcOA"/>
       </attributes>
-      <generalizations target="_s8FI9f8MEem4dONaAfrVDg"/>
+      <generalizations xmi:id="_sREU8PKfEeqHK7TZJcAcOA" target="_s8FI9f8MEem4dONaAfrVDg"/>
       <mapping xmi:id="_s8DT5_8MEem4dONaAfrVDg" target="_JYnRjeq1EemUZMITjXqp8w" filter=""/>
-      <operations name="shipAll" operationType="STATIC" binding="">
-        <inherited/>
+      <operations xmi:id="_sREU8fKfEeqHK7TZJcAcOA" name="shipAll" operationType="STATIC" binding="">
+        <inherited xmi:id="_sREU8vKfEeqHK7TZJcAcOA"/>
       </operations>
-      <operations name="deleteAllCancelled" customImplementation="false" body="/* TODO */" operationType="STATIC" binding="">
-        <inherited/>
+      <operations xmi:id="_sREU8_KfEeqHK7TZJcAcOA" name="deleteAllCancelled" customImplementation="false" body="/* TODO */" operationType="STATIC" binding="">
+        <inherited xmi:id="_sREU9PKfEeqHK7TZJcAcOA"/>
       </operations>
-      <form name="InternationalOrderInfoForm" label="InternationalOrderInfoForm">
-        <components xsi:type="ui:Group" name="Content">
-          <components xsi:type="ui:DataField" name="customsDescription" label="customsDescription" iconName="text_fields" dataFeature="_s8DT3_8MEem4dONaAfrVDg"/>
-          <components xsi:type="ui:DataField" name="exciseTax" label="exciseTax" iconName="dialpad" dataFeature="_s8DT4_8MEem4dONaAfrVDg"/>
-          <components xsi:type="ui:DataField" name="orderDate" label="orderDate" iconName="schedule" dataFeature="//@elements.3/@elements.6/@attributes.0/@inherited"/>
-          <components xsi:type="ui:DataField" name="shipperName" label="shipperName" iconName="text_fields" dataFeature="//@elements.3/@elements.6/@attributes.1/@inherited"/>
-          <components xsi:type="ui:DataField" name="totalPrice" label="totalPrice" iconName="dialpad" dataFeature="//@elements.3/@elements.6/@attributes.2/@inherited"/>
-          <components xsi:type="ui:DataField" name="totalWeight" label="totalWeight" iconName="dialpad" dataFeature="//@elements.3/@elements.6/@attributes.3/@inherited"/>
-          <components xsi:type="ui:TabularReferenceField" name="items" label="items" relationFeature="//@elements.3/@elements.6/@relations.0/@inherited">
-            <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" dataFeature="//@elements.3/@elements.7/@attributes.0/@inherited"/>
-            <columns xsi:type="ui:DataColumn" name="quantity" label="quantity" dataFeature="//@elements.3/@elements.7/@attributes.1/@inherited"/>
-            <columns xsi:type="ui:DataColumn" name="discount" label="discount" dataFeature="//@elements.3/@elements.7/@attributes.2/@inherited"/>
-            <columns xsi:type="ui:DataColumn" name="productName" label="productName" dataFeature="//@elements.3/@elements.7/@attributes.3/@inherited"/>
-            <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" dataFeature="//@elements.3/@elements.7/@attributes.4/@inherited"/>
-            <columns xsi:type="ui:DataColumn" name="price" label="price" dataFeature="//@elements.3/@elements.7/@attributes.5/@inherited"/>
+      <form xmi:id="_sREU9fKfEeqHK7TZJcAcOA" name="InternationalOrderInfoForm" label="InternationalOrderInfoForm">
+        <components xsi:type="ui:Group" xmi:id="_sREU9vKfEeqHK7TZJcAcOA" name="Content">
+          <components xsi:type="ui:DataField" xmi:id="_sREU9_KfEeqHK7TZJcAcOA" name="customsDescription" label="customsDescription" iconName="text_fields" dataFeature="_s8DT3_8MEem4dONaAfrVDg"/>
+          <components xsi:type="ui:DataField" xmi:id="_sREU-PKfEeqHK7TZJcAcOA" name="exciseTax" label="exciseTax" iconName="dialpad" dataFeature="_s8DT4_8MEem4dONaAfrVDg"/>
+          <components xsi:type="ui:DataField" xmi:id="_sREU-fKfEeqHK7TZJcAcOA" name="orderDate" label="orderDate" iconName="schedule" dataFeature="_sRE8MfKfEeqHK7TZJcAcOA"/>
+          <components xsi:type="ui:DataField" xmi:id="_sREU-vKfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" iconName="text_fields" dataFeature="_sRE8MvKfEeqHK7TZJcAcOA"/>
+          <components xsi:type="ui:DataField" xmi:id="_sREU-_KfEeqHK7TZJcAcOA" name="totalPrice" label="totalPrice" iconName="dialpad" dataFeature="_sRE8NPKfEeqHK7TZJcAcOA"/>
+          <components xsi:type="ui:DataField" xmi:id="_sREU_PKfEeqHK7TZJcAcOA" name="totalWeight" label="totalWeight" iconName="dialpad" dataFeature="_sRFjEfKfEeqHK7TZJcAcOA"/>
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_sREU_fKfEeqHK7TZJcAcOA" name="items" label="items" relationFeature="_sRE8LfKfEeqHK7TZJcAcOA">
+            <columns xsi:type="ui:DataColumn" xmi:id="_sREU_vKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" dataFeature="_sRFjUPKfEeqHK7TZJcAcOA"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_sREU__KfEeqHK7TZJcAcOA" name="quantity" label="quantity" dataFeature="_sRFjUvKfEeqHK7TZJcAcOA"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_sREVAPKfEeqHK7TZJcAcOA" name="discount" label="discount" dataFeature="_sRFjVPKfEeqHK7TZJcAcOA"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_sREVAfKfEeqHK7TZJcAcOA" name="productName" label="productName" dataFeature="_sRFjVvKfEeqHK7TZJcAcOA"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_sREVAvKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" dataFeature="_sRFjWPKfEeqHK7TZJcAcOA"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_sREVA_KfEeqHK7TZJcAcOA" name="price" label="price" dataFeature="_sRFjWvKfEeqHK7TZJcAcOA"/>
           </components>
-          <components xsi:type="ui:TabularReferenceField" name="shipper" label="shipper" relationFeature="//@elements.3/@elements.6/@relations.1/@inherited">
-            <columns xsi:type="ui:DataColumn" name="companyName" label="companyName" dataFeature="//@elements.3/@elements.5/@attributes.0/@inherited"/>
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_sREVBPKfEeqHK7TZJcAcOA" name="shipper" label="shipper" relationFeature="_sRE8LvKfEeqHK7TZJcAcOA">
+            <columns xsi:type="ui:DataColumn" xmi:id="_sREVBfKfEeqHK7TZJcAcOA" name="companyName" label="companyName" dataFeature="_sRE8IvKfEeqHK7TZJcAcOA"/>
           </components>
-          <components xsi:type="ui:TabularReferenceField" name="categories" label="categories" relationFeature="//@elements.3/@elements.6/@relations.2/@inherited">
-            <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" dataFeature="//@elements.3/@elements.0/@attributes.0/@inherited"/>
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_sREVBvKfEeqHK7TZJcAcOA" name="categories" label="categories" relationFeature="_sRE8L_KfEeqHK7TZJcAcOA">
+            <columns xsi:type="ui:DataColumn" xmi:id="_sREVB_KfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
           </components>
-          <components xsi:type="ui:TabularReferenceField" name="comments" label="comments" relationFeature="//@elements.3/@elements.6/@relations.3/@inherited">
-            <columns xsi:type="ui:DataColumn" name="note" label="note" dataFeature="//@elements.3/@elements.1/@attributes.0/@inherited"/>
-            <columns xsi:type="ui:DataColumn" name="author" label="author" dataFeature="//@elements.3/@elements.1/@attributes.1/@inherited"/>
-            <columns xsi:type="ui:DataColumn" name="timestamp" label="timestamp" dataFeature="//@elements.3/@elements.1/@attributes.2/@inherited"/>
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_sREVCPKfEeqHK7TZJcAcOA" name="comments" label="comments" relationFeature="_sRE8MPKfEeqHK7TZJcAcOA">
+            <columns xsi:type="ui:DataColumn" xmi:id="_sREVCfKfEeqHK7TZJcAcOA" name="note" label="note" dataFeature="_sRDt9fKfEeqHK7TZJcAcOA"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_sREVCvKfEeqHK7TZJcAcOA" name="author" label="author" dataFeature="_sRDt9vKfEeqHK7TZJcAcOA"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_sREVC_KfEeqHK7TZJcAcOA" name="timestamp" label="timestamp" dataFeature="_sRDt9_KfEeqHK7TZJcAcOA"/>
           </components>
         </components>
-        <components xsi:type="ui:Group" name="Buttons" horizontal="SPACE_AROUND" stretch="HORIZONTAL">
-          <components xsi:type="ui:ActionButton" name="cancelButton" label="Cancel" iconName="clear" action="CANCEL"/>
-          <components xsi:type="ui:ActionButton" name="submitButton" label="Submit" iconName="done"/>
+        <components xsi:type="ui:Group" xmi:id="_sREVDPKfEeqHK7TZJcAcOA" name="Buttons" horizontal="SPACE_AROUND" stretch="HORIZONTAL">
+          <components xsi:type="ui:ActionButton" xmi:id="_sREVDfKfEeqHK7TZJcAcOA" name="cancelButton" label="Cancel" iconName="clear" action="CANCEL"/>
+          <components xsi:type="ui:ActionButton" xmi:id="_sREVDvKfEeqHK7TZJcAcOA" name="submitButton" label="Submit" iconName="done"/>
         </components>
       </form>
-      <table name="InternationalOrderInfoTable" label="InternationalOrderInfoTable">
-        <columns xsi:type="ui:DataColumn" name="customsDescription" label="customsDescription" dataFeature="_s8DT3_8MEem4dONaAfrVDg"/>
-        <columns xsi:type="ui:DataColumn" name="exciseTax" label="exciseTax" dataFeature="_s8DT4_8MEem4dONaAfrVDg"/>
-        <columns xsi:type="ui:DataColumn" name="orderDate" label="orderDate" dataFeature="//@elements.3/@elements.6/@attributes.0/@inherited"/>
-        <columns xsi:type="ui:DataColumn" name="shipperName" label="shipperName" dataFeature="//@elements.3/@elements.6/@attributes.1/@inherited"/>
-        <columns xsi:type="ui:DataColumn" name="totalPrice" label="totalPrice" dataFeature="//@elements.3/@elements.6/@attributes.2/@inherited"/>
-        <columns xsi:type="ui:DataColumn" name="totalWeight" label="totalWeight" dataFeature="//@elements.3/@elements.6/@attributes.3/@inherited"/>
+      <table xmi:id="_sREVD_KfEeqHK7TZJcAcOA" name="InternationalOrderInfoTable" label="InternationalOrderInfoTable">
+        <columns xsi:type="ui:DataColumn" xmi:id="_sREVEPKfEeqHK7TZJcAcOA" name="customsDescription" label="customsDescription" dataFeature="_s8DT3_8MEem4dONaAfrVDg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_sREVEfKfEeqHK7TZJcAcOA" name="exciseTax" label="exciseTax" dataFeature="_s8DT4_8MEem4dONaAfrVDg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_sREVEvKfEeqHK7TZJcAcOA" name="orderDate" label="orderDate" dataFeature="_sRE8MfKfEeqHK7TZJcAcOA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_sREVE_KfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" dataFeature="_sRE8MvKfEeqHK7TZJcAcOA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_sREVFPKfEeqHK7TZJcAcOA" name="totalPrice" label="totalPrice" dataFeature="_sRE8NPKfEeqHK7TZJcAcOA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_sREVFfKfEeqHK7TZJcAcOA" name="totalWeight" label="totalWeight" dataFeature="_sRFjEfKfEeqHK7TZJcAcOA"/>
       </table>
-      <view name="InternationalOrderInfoView" label="InternationalOrderInfoView">
-        <components xsi:type="ui:DataField" name="customsDescription" label="customsDescription" iconName="text_fields" dataFeature="_s8DT3_8MEem4dONaAfrVDg"/>
-        <components xsi:type="ui:DataField" name="exciseTax" label="exciseTax" iconName="dialpad" dataFeature="_s8DT4_8MEem4dONaAfrVDg"/>
-        <components xsi:type="ui:DataField" name="orderDate" label="orderDate" iconName="schedule" dataFeature="//@elements.3/@elements.6/@attributes.0/@inherited"/>
-        <components xsi:type="ui:DataField" name="shipperName" label="shipperName" iconName="text_fields" dataFeature="//@elements.3/@elements.6/@attributes.1/@inherited"/>
-        <components xsi:type="ui:DataField" name="totalPrice" label="totalPrice" iconName="dialpad" dataFeature="//@elements.3/@elements.6/@attributes.2/@inherited"/>
-        <components xsi:type="ui:DataField" name="totalWeight" label="totalWeight" iconName="dialpad" dataFeature="//@elements.3/@elements.6/@attributes.3/@inherited"/>
-        <components xsi:type="ui:TabularReferenceField" name="items" label="items" relationFeature="//@elements.3/@elements.6/@relations.0/@inherited">
-          <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" dataFeature="//@elements.3/@elements.7/@attributes.0/@inherited"/>
-          <columns xsi:type="ui:DataColumn" name="quantity" label="quantity" dataFeature="//@elements.3/@elements.7/@attributes.1/@inherited"/>
-          <columns xsi:type="ui:DataColumn" name="discount" label="discount" dataFeature="//@elements.3/@elements.7/@attributes.2/@inherited"/>
-          <columns xsi:type="ui:DataColumn" name="productName" label="productName" dataFeature="//@elements.3/@elements.7/@attributes.3/@inherited"/>
-          <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" dataFeature="//@elements.3/@elements.7/@attributes.4/@inherited"/>
-          <columns xsi:type="ui:DataColumn" name="price" label="price" dataFeature="//@elements.3/@elements.7/@attributes.5/@inherited"/>
+      <view xmi:id="_sREVFvKfEeqHK7TZJcAcOA" name="InternationalOrderInfoView" label="InternationalOrderInfoView">
+        <components xsi:type="ui:DataField" xmi:id="_sREVF_KfEeqHK7TZJcAcOA" name="customsDescription" label="customsDescription" iconName="text_fields" dataFeature="_s8DT3_8MEem4dONaAfrVDg"/>
+        <components xsi:type="ui:DataField" xmi:id="_sREVGPKfEeqHK7TZJcAcOA" name="exciseTax" label="exciseTax" iconName="dialpad" dataFeature="_s8DT4_8MEem4dONaAfrVDg"/>
+        <components xsi:type="ui:DataField" xmi:id="_sREVGfKfEeqHK7TZJcAcOA" name="orderDate" label="orderDate" iconName="schedule" dataFeature="_sRE8MfKfEeqHK7TZJcAcOA"/>
+        <components xsi:type="ui:DataField" xmi:id="_sREVGvKfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" iconName="text_fields" dataFeature="_sRE8MvKfEeqHK7TZJcAcOA"/>
+        <components xsi:type="ui:DataField" xmi:id="_sREVG_KfEeqHK7TZJcAcOA" name="totalPrice" label="totalPrice" iconName="dialpad" dataFeature="_sRE8NPKfEeqHK7TZJcAcOA"/>
+        <components xsi:type="ui:DataField" xmi:id="_sREVHPKfEeqHK7TZJcAcOA" name="totalWeight" label="totalWeight" iconName="dialpad" dataFeature="_sRFjEfKfEeqHK7TZJcAcOA"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_sREVHfKfEeqHK7TZJcAcOA" name="items" label="items" relationFeature="_sRE8LfKfEeqHK7TZJcAcOA">
+          <columns xsi:type="ui:DataColumn" xmi:id="_sREVHvKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" dataFeature="_sRFjUPKfEeqHK7TZJcAcOA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_sREVH_KfEeqHK7TZJcAcOA" name="quantity" label="quantity" dataFeature="_sRFjUvKfEeqHK7TZJcAcOA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_sREVIPKfEeqHK7TZJcAcOA" name="discount" label="discount" dataFeature="_sRFjVPKfEeqHK7TZJcAcOA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_sREVIfKfEeqHK7TZJcAcOA" name="productName" label="productName" dataFeature="_sRFjVvKfEeqHK7TZJcAcOA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_sREVIvKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" dataFeature="_sRFjWPKfEeqHK7TZJcAcOA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_sREVI_KfEeqHK7TZJcAcOA" name="price" label="price" dataFeature="_sRFjWvKfEeqHK7TZJcAcOA"/>
         </components>
-        <components xsi:type="ui:TabularReferenceField" name="shipper" label="shipper" relationFeature="//@elements.3/@elements.6/@relations.1/@inherited">
-          <columns xsi:type="ui:DataColumn" name="companyName" label="companyName" dataFeature="//@elements.3/@elements.5/@attributes.0/@inherited"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_sREVJPKfEeqHK7TZJcAcOA" name="shipper" label="shipper" relationFeature="_sRE8LvKfEeqHK7TZJcAcOA">
+          <columns xsi:type="ui:DataColumn" xmi:id="_sREVJfKfEeqHK7TZJcAcOA" name="companyName" label="companyName" dataFeature="_sRE8IvKfEeqHK7TZJcAcOA"/>
         </components>
-        <components xsi:type="ui:TabularReferenceField" name="categories" label="categories" relationFeature="//@elements.3/@elements.6/@relations.2/@inherited">
-          <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" dataFeature="//@elements.3/@elements.0/@attributes.0/@inherited"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_sREVJvKfEeqHK7TZJcAcOA" name="categories" label="categories" relationFeature="_sRE8L_KfEeqHK7TZJcAcOA">
+          <columns xsi:type="ui:DataColumn" xmi:id="_sREVJ_KfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
         </components>
-        <components xsi:type="ui:TabularReferenceField" name="comments" label="comments" relationFeature="//@elements.3/@elements.6/@relations.3/@inherited">
-          <columns xsi:type="ui:DataColumn" name="note" label="note" dataFeature="//@elements.3/@elements.1/@attributes.0/@inherited"/>
-          <columns xsi:type="ui:DataColumn" name="author" label="author" dataFeature="//@elements.3/@elements.1/@attributes.1/@inherited"/>
-          <columns xsi:type="ui:DataColumn" name="timestamp" label="timestamp" dataFeature="//@elements.3/@elements.1/@attributes.2/@inherited"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_sREVKPKfEeqHK7TZJcAcOA" name="comments" label="comments" relationFeature="_sRE8MPKfEeqHK7TZJcAcOA">
+          <columns xsi:type="ui:DataColumn" xmi:id="_sREVKfKfEeqHK7TZJcAcOA" name="note" label="note" dataFeature="_sRDt9fKfEeqHK7TZJcAcOA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_sREVKvKfEeqHK7TZJcAcOA" name="author" label="author" dataFeature="_sRDt9vKfEeqHK7TZJcAcOA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_sREVK_KfEeqHK7TZJcAcOA" name="timestamp" label="timestamp" dataFeature="_sRDt9_KfEeqHK7TZJcAcOA"/>
         </components>
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8D6-P8MEem4dONaAfrVDg" name="ProductInfo">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8D6-f8MEem4dONaAfrVDg" lower="1" upper="1" name="category" target="_JYpGxeq1EemUZMITjXqp8w" rangeExpression="northwind::entities::Category" createable="true" updateable="true" deleteable="true" memberType="MAPPED" binding="_JYofpuq1EemUZMITjXqp8w" getterExpression="self.category">
-        <inherited/>
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8D6-f8MEem4dONaAfrVDg" lower="1" upper="1" name="category" target="_JYpGxeq1EemUZMITjXqp8w" createable="true" updateable="true" deleteable="true" rangeExpression="northwind::entities::Category" memberType="MAPPED" binding="_JYofpuq1EemUZMITjXqp8w" getterExpression="self.category">
+        <inherited xmi:id="_sREVLPKfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_s8Eh4_8MEem4dONaAfrVDg" name="unitPrice" dataType="_VDVVQIUcEeipmMyz9cMCRA" required="true" binding="_JYofr-q1EemUZMITjXqp8w" getterExpression="self.unitPrice" memberType="MAPPED">
-        <inherited/>
+        <inherited xmi:id="_sREVLfKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_s8Eh5_8MEem4dONaAfrVDg" name="productName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" binding="_JYofqeq1EemUZMITjXqp8w" getterExpression="self.productName" memberType="MAPPED">
-        <inherited/>
+        <inherited xmi:id="_sREVLvKfEeqHK7TZJcAcOA"/>
       </attributes>
-      <attributes xsi:type="structure:DataMember" name="weight" dataType="_h2iYkB1XEemwg4NgOjaKeA" binding="_JYofvuq1EemUZMITjXqp8w" memberType="MAPPED">
-        <inherited/>
+      <attributes xsi:type="structure:DataMember" xmi:id="_sREVL_KfEeqHK7TZJcAcOA" name="weight" dataType="_h2iYkB1XEemwg4NgOjaKeA" binding="_JYofvuq1EemUZMITjXqp8w" memberType="MAPPED">
+        <inherited xmi:id="_sREVMPKfEeqHK7TZJcAcOA"/>
       </attributes>
       <mapping xmi:id="_s8Eh6_8MEem4dONaAfrVDg" target="_JYofpOq1EemUZMITjXqp8w" filter=""/>
-      <form name="ProductInfoForm" label="ProductInfoForm">
-        <components xsi:type="ui:Group" name="Content">
-          <components xsi:type="ui:DataField" name="unitPrice" label="unitPrice" iconName="dialpad" dataFeature="_s8Eh4_8MEem4dONaAfrVDg"/>
-          <components xsi:type="ui:DataField" name="productName" label="productName" iconName="text_fields" dataFeature="_s8Eh5_8MEem4dONaAfrVDg"/>
-          <components xsi:type="ui:DataField" name="weight" label="weight" iconName="dialpad" dataFeature="//@elements.3/@elements.3/@attributes.2"/>
-          <components xsi:type="ui:TabularReferenceField" name="category" label="category" relationFeature="_s8D6-f8MEem4dONaAfrVDg">
-            <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" dataFeature="//@elements.3/@elements.0/@attributes.0/@inherited"/>
+      <form xmi:id="_sREVMfKfEeqHK7TZJcAcOA" name="ProductInfoForm" label="ProductInfoForm">
+        <components xsi:type="ui:Group" xmi:id="_sRE8APKfEeqHK7TZJcAcOA" name="Content">
+          <components xsi:type="ui:DataField" xmi:id="_sRE8AfKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" iconName="dialpad" dataFeature="_s8Eh4_8MEem4dONaAfrVDg"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRE8AvKfEeqHK7TZJcAcOA" name="productName" label="productName" iconName="text_fields" dataFeature="_s8Eh5_8MEem4dONaAfrVDg"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRE8A_KfEeqHK7TZJcAcOA" name="weight" label="weight" iconName="dialpad" dataFeature="_sREVL_KfEeqHK7TZJcAcOA"/>
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_sRE8BPKfEeqHK7TZJcAcOA" name="category" label="category" relationFeature="_s8D6-f8MEem4dONaAfrVDg">
+            <columns xsi:type="ui:DataColumn" xmi:id="_sRE8BfKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
           </components>
         </components>
-        <components xsi:type="ui:Group" name="Buttons" horizontal="SPACE_AROUND" stretch="HORIZONTAL">
-          <components xsi:type="ui:ActionButton" name="cancelButton" label="Cancel" iconName="clear" action="CANCEL"/>
-          <components xsi:type="ui:ActionButton" name="submitButton" label="Submit" iconName="done"/>
+        <components xsi:type="ui:Group" xmi:id="_sRE8BvKfEeqHK7TZJcAcOA" name="Buttons" horizontal="SPACE_AROUND" stretch="HORIZONTAL">
+          <components xsi:type="ui:ActionButton" xmi:id="_sRE8B_KfEeqHK7TZJcAcOA" name="cancelButton" label="Cancel" iconName="clear" action="CANCEL"/>
+          <components xsi:type="ui:ActionButton" xmi:id="_sRE8CPKfEeqHK7TZJcAcOA" name="submitButton" label="Submit" iconName="done"/>
         </components>
       </form>
-      <table name="ProductInfoTable" label="ProductInfoTable">
-        <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" dataFeature="_s8Eh4_8MEem4dONaAfrVDg"/>
-        <columns xsi:type="ui:DataColumn" name="productName" label="productName" dataFeature="_s8Eh5_8MEem4dONaAfrVDg"/>
-        <columns xsi:type="ui:DataColumn" name="weight" label="weight" dataFeature="//@elements.3/@elements.3/@attributes.2"/>
+      <table xmi:id="_sRE8CfKfEeqHK7TZJcAcOA" name="ProductInfoTable" label="ProductInfoTable">
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRE8CvKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" dataFeature="_s8Eh4_8MEem4dONaAfrVDg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRE8C_KfEeqHK7TZJcAcOA" name="productName" label="productName" dataFeature="_s8Eh5_8MEem4dONaAfrVDg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRE8DPKfEeqHK7TZJcAcOA" name="weight" label="weight" dataFeature="_sREVL_KfEeqHK7TZJcAcOA"/>
       </table>
-      <view name="ProductInfoView" label="ProductInfoView">
-        <components xsi:type="ui:DataField" name="unitPrice" label="unitPrice" iconName="dialpad" dataFeature="_s8Eh4_8MEem4dONaAfrVDg"/>
-        <components xsi:type="ui:DataField" name="productName" label="productName" iconName="text_fields" dataFeature="_s8Eh5_8MEem4dONaAfrVDg"/>
-        <components xsi:type="ui:DataField" name="weight" label="weight" iconName="dialpad" dataFeature="//@elements.3/@elements.3/@attributes.2"/>
-        <components xsi:type="ui:TabularReferenceField" name="category" label="category" relationFeature="_s8D6-f8MEem4dONaAfrVDg">
-          <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" dataFeature="//@elements.3/@elements.0/@attributes.0/@inherited"/>
+      <view xmi:id="_sRE8DfKfEeqHK7TZJcAcOA" name="ProductInfoView" label="ProductInfoView">
+        <components xsi:type="ui:DataField" xmi:id="_sRE8DvKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" iconName="dialpad" dataFeature="_s8Eh4_8MEem4dONaAfrVDg"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRE8D_KfEeqHK7TZJcAcOA" name="productName" label="productName" iconName="text_fields" dataFeature="_s8Eh5_8MEem4dONaAfrVDg"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRE8EPKfEeqHK7TZJcAcOA" name="weight" label="weight" iconName="dialpad" dataFeature="_sREVL_KfEeqHK7TZJcAcOA"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_sRE8EfKfEeqHK7TZJcAcOA" name="category" label="category" relationFeature="_s8D6-f8MEem4dONaAfrVDg">
+          <columns xsi:type="ui:DataColumn" xmi:id="_sRE8EvKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
         </components>
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8Eh_f8MEem4dONaAfrVDg" name="ShipmentChange">
       <attributes xsi:type="structure:DataMember" xmi:id="_s8Eh_v8MEem4dONaAfrVDg" name="shipperName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" memberType="TRANSIENT">
-        <inherited/>
+        <inherited xmi:id="_sRE8E_KfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_s8EiAv8MEem4dONaAfrVDg" name="orderDate" dataType="_Z9J8IIN1EeiLE-B2bbL0fg" memberType="TRANSIENT">
-        <inherited/>
+        <inherited xmi:id="_sRE8FPKfEeqHK7TZJcAcOA"/>
       </attributes>
-      <form name="ShipmentChangeForm" label="ShipmentChangeForm">
-        <components xsi:type="ui:Group" name="Content">
-          <components xsi:type="ui:DataField" name="shipperName" label="shipperName" iconName="text_fields" dataFeature="_s8Eh_v8MEem4dONaAfrVDg"/>
-          <components xsi:type="ui:DataField" name="orderDate" label="orderDate" iconName="schedule" dataFeature="_s8EiAv8MEem4dONaAfrVDg"/>
+      <form xmi:id="_sRE8FfKfEeqHK7TZJcAcOA" name="ShipmentChangeForm" label="ShipmentChangeForm">
+        <components xsi:type="ui:Group" xmi:id="_sRE8FvKfEeqHK7TZJcAcOA" name="Content">
+          <components xsi:type="ui:DataField" xmi:id="_sRE8F_KfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" iconName="text_fields" dataFeature="_s8Eh_v8MEem4dONaAfrVDg"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRE8GPKfEeqHK7TZJcAcOA" name="orderDate" label="orderDate" iconName="schedule" dataFeature="_s8EiAv8MEem4dONaAfrVDg"/>
         </components>
-        <components xsi:type="ui:Group" name="Buttons" horizontal="SPACE_AROUND" stretch="HORIZONTAL">
-          <components xsi:type="ui:ActionButton" name="cancelButton" label="Cancel" iconName="clear" action="CANCEL"/>
-          <components xsi:type="ui:ActionButton" name="submitButton" label="Submit" iconName="done"/>
+        <components xsi:type="ui:Group" xmi:id="_sRE8GfKfEeqHK7TZJcAcOA" name="Buttons" horizontal="SPACE_AROUND" stretch="HORIZONTAL">
+          <components xsi:type="ui:ActionButton" xmi:id="_sRE8GvKfEeqHK7TZJcAcOA" name="cancelButton" label="Cancel" iconName="clear" action="CANCEL"/>
+          <components xsi:type="ui:ActionButton" xmi:id="_sRE8G_KfEeqHK7TZJcAcOA" name="submitButton" label="Submit" iconName="done"/>
         </components>
       </form>
-      <table name="ShipmentChangeTable" label="ShipmentChangeTable">
-        <columns xsi:type="ui:DataColumn" name="shipperName" label="shipperName" dataFeature="_s8Eh_v8MEem4dONaAfrVDg"/>
-        <columns xsi:type="ui:DataColumn" name="orderDate" label="orderDate" dataFeature="_s8EiAv8MEem4dONaAfrVDg"/>
+      <table xmi:id="_sRE8HPKfEeqHK7TZJcAcOA" name="ShipmentChangeTable" label="ShipmentChangeTable">
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRE8HfKfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" dataFeature="_s8Eh_v8MEem4dONaAfrVDg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRE8HvKfEeqHK7TZJcAcOA" name="orderDate" label="orderDate" dataFeature="_s8EiAv8MEem4dONaAfrVDg"/>
       </table>
-      <view name="ShipmentChangeView" label="ShipmentChangeView">
-        <components xsi:type="ui:DataField" name="shipperName" label="shipperName" iconName="text_fields" dataFeature="_s8Eh_v8MEem4dONaAfrVDg"/>
-        <components xsi:type="ui:DataField" name="orderDate" label="orderDate" iconName="schedule" dataFeature="_s8EiAv8MEem4dONaAfrVDg"/>
+      <view xmi:id="_sRE8H_KfEeqHK7TZJcAcOA" name="ShipmentChangeView" label="ShipmentChangeView">
+        <components xsi:type="ui:DataField" xmi:id="_sRE8IPKfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" iconName="text_fields" dataFeature="_s8Eh_v8MEem4dONaAfrVDg"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRE8IfKfEeqHK7TZJcAcOA" name="orderDate" label="orderDate" iconName="schedule" dataFeature="_s8EiAv8MEem4dONaAfrVDg"/>
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8EiBv8MEem4dONaAfrVDg" name="ShipperInfo">
       <attributes xsi:type="structure:DataMember" xmi:id="_s8EiB_8MEem4dONaAfrVDg" name="companyName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" binding="_JYmDhuq1EemUZMITjXqp8w" getterExpression="self.companyName" memberType="MAPPED">
-        <inherited/>
+        <inherited xmi:id="_sRE8IvKfEeqHK7TZJcAcOA"/>
       </attributes>
       <mapping xmi:id="_s8EiC_8MEem4dONaAfrVDg" target="_JYofyuq1EemUZMITjXqp8w" filter=""/>
-      <form name="ShipperInfoForm" label="ShipperInfoForm">
-        <components xsi:type="ui:Group" name="Content">
-          <components xsi:type="ui:DataField" name="companyName" label="companyName" iconName="text_fields" dataFeature="_s8EiB_8MEem4dONaAfrVDg"/>
+      <form xmi:id="_sRE8I_KfEeqHK7TZJcAcOA" name="ShipperInfoForm" label="ShipperInfoForm">
+        <components xsi:type="ui:Group" xmi:id="_sRE8JPKfEeqHK7TZJcAcOA" name="Content">
+          <components xsi:type="ui:DataField" xmi:id="_sRE8JfKfEeqHK7TZJcAcOA" name="companyName" label="companyName" iconName="text_fields" dataFeature="_s8EiB_8MEem4dONaAfrVDg"/>
         </components>
-        <components xsi:type="ui:Group" name="Buttons" horizontal="SPACE_AROUND" stretch="HORIZONTAL">
-          <components xsi:type="ui:ActionButton" name="cancelButton" label="Cancel" iconName="clear" action="CANCEL"/>
-          <components xsi:type="ui:ActionButton" name="submitButton" label="Submit" iconName="done"/>
+        <components xsi:type="ui:Group" xmi:id="_sRE8JvKfEeqHK7TZJcAcOA" name="Buttons" horizontal="SPACE_AROUND" stretch="HORIZONTAL">
+          <components xsi:type="ui:ActionButton" xmi:id="_sRE8J_KfEeqHK7TZJcAcOA" name="cancelButton" label="Cancel" iconName="clear" action="CANCEL"/>
+          <components xsi:type="ui:ActionButton" xmi:id="_sRE8KPKfEeqHK7TZJcAcOA" name="submitButton" label="Submit" iconName="done"/>
         </components>
       </form>
-      <table name="ShipperInfoTable" label="ShipperInfoTable">
-        <columns xsi:type="ui:DataColumn" name="companyName" label="companyName" dataFeature="_s8EiB_8MEem4dONaAfrVDg"/>
+      <table xmi:id="_sRE8KfKfEeqHK7TZJcAcOA" name="ShipperInfoTable" label="ShipperInfoTable">
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRE8KvKfEeqHK7TZJcAcOA" name="companyName" label="companyName" dataFeature="_s8EiB_8MEem4dONaAfrVDg"/>
       </table>
-      <view name="ShipperInfoView" label="ShipperInfoView">
-        <components xsi:type="ui:DataField" name="companyName" label="companyName" iconName="text_fields" dataFeature="_s8EiB_8MEem4dONaAfrVDg"/>
+      <view xmi:id="_sRE8K_KfEeqHK7TZJcAcOA" name="ShipperInfoView" label="ShipperInfoView">
+        <components xsi:type="ui:DataField" xmi:id="_sRE8LPKfEeqHK7TZJcAcOA" name="companyName" label="companyName" iconName="text_fields" dataFeature="_s8EiB_8MEem4dONaAfrVDg"/>
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8FI9f8MEem4dONaAfrVDg" name="OrderInfo">
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8FI9v8MEem4dONaAfrVDg" name="items" target="_s8FwAv8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="MAPPED" binding="_JYnRs-q1EemUZMITjXqp8w" getterExpression="self.orderDetails">
-        <inherited/>
+        <inherited xmi:id="_sRE8LfKfEeqHK7TZJcAcOA"/>
       </relations>
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8FI-_8MEem4dONaAfrVDg" upper="1" name="shipper" target="_s8EiBv8MEem4dONaAfrVDg" rangeExpression="northwind::entities::Shipper" relationKind="AGGREGATION" memberType="MAPPED" binding="_JYnRr-q1EemUZMITjXqp8w" getterExpression="self.shipper">
-        <inherited/>
+        <inherited xmi:id="_sRE8LvKfEeqHK7TZJcAcOA"/>
       </relations>
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8FJAP8MEem4dONaAfrVDg" name="categories" target="_JYpGxeq1EemUZMITjXqp8w" rangeExpression="northwind::entities::Category" memberType="MAPPED" binding="_JYnRtuq1EemUZMITjXqp8w" getterExpression="self.categories">
-        <inherited/>
+        <inherited xmi:id="_sRE8L_KfEeqHK7TZJcAcOA"/>
       </relations>
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8FJBf8MEem4dONaAfrVDg" name="comments" target="_s8CsxP8MEem4dONaAfrVDg" relationKind="AGGREGATION" memberType="TRANSIENT">
-        <inherited/>
+        <inherited xmi:id="_sRE8MPKfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_s8FJCv8MEem4dONaAfrVDg" name="orderDate" dataType="_Z9J8IIN1EeiLE-B2bbL0fg" required="true" binding="_JYnRueq1EemUZMITjXqp8w" getterExpression="self.orderDate" memberType="MAPPED">
-        <inherited/>
+        <inherited xmi:id="_sRE8MfKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_s8FJDv8MEem4dONaAfrVDg" name="shipperName" dataType="_Nppx8IUcEeipmMyz9cMCRA" binding="_JYn4meq1EemUZMITjXqp8w" getterExpression="self.shipperName" memberType="MAPPED">
-        <inherited/>
+        <inherited xmi:id="_sRE8MvKfEeqHK7TZJcAcOA"/>
       </attributes>
-      <attributes xsi:type="structure:DataMember" name="totalPrice" dataType="_VDVVQIUcEeipmMyz9cMCRA" binding="//@elements.2/@elements.12/@attributes.6" memberType="MAPPED">
-        <inherited/>
+      <attributes xsi:type="structure:DataMember" xmi:id="_sRE8M_KfEeqHK7TZJcAcOA" name="totalPrice" dataType="_VDVVQIUcEeipmMyz9cMCRA" binding="_sRB4uPKfEeqHK7TZJcAcOA" memberType="MAPPED">
+        <inherited xmi:id="_sRE8NPKfEeqHK7TZJcAcOA"/>
       </attributes>
-      <attributes xsi:type="structure:DataMember" name="totalWeight" dataType="_h2iYkB1XEemwg4NgOjaKeA" binding="//@elements.2/@elements.12/@attributes.7" memberType="MAPPED">
-        <inherited/>
+      <attributes xsi:type="structure:DataMember" xmi:id="_sRFjEPKfEeqHK7TZJcAcOA" name="totalWeight" dataType="_h2iYkB1XEemwg4NgOjaKeA" binding="_sRB4uvKfEeqHK7TZJcAcOA" memberType="MAPPED">
+        <inherited xmi:id="_sRFjEfKfEeqHK7TZJcAcOA"/>
       </attributes>
       <mapping xmi:id="_s8FJEv8MEem4dONaAfrVDg" target="_JYnRrOq1EemUZMITjXqp8w" filter=""/>
-      <operations name="ship" operationType="MAPPED" binding="ship">
-        <inherited/>
+      <operations xmi:id="_sRFjEvKfEeqHK7TZJcAcOA" name="ship" operationType="MAPPED" binding="ship">
+        <inherited xmi:id="_sRFjE_KfEeqHK7TZJcAcOA"/>
       </operations>
-      <operations name="changeShipment" body="" operationType="MAPPED" binding="changeShipment">
-        <input lower="1" upper="1" name="input" target="_s8Eh_f8MEem4dONaAfrVDg"/>
-        <output lower="1" upper="1" name="output" target="_s8FI9f8MEem4dONaAfrVDg"/>
-        <inherited/>
+      <operations xmi:id="_sRFjFPKfEeqHK7TZJcAcOA" name="changeShipment" body="" operationType="MAPPED" binding="changeShipment">
+        <input xmi:id="_sRFjFfKfEeqHK7TZJcAcOA" lower="1" upper="1" name="input" target="_s8Eh_f8MEem4dONaAfrVDg"/>
+        <output xmi:id="_sRFjFvKfEeqHK7TZJcAcOA" lower="1" upper="1" name="output" target="_s8FI9f8MEem4dONaAfrVDg"/>
+        <inherited xmi:id="_sRFjF_KfEeqHK7TZJcAcOA"/>
       </operations>
-      <form name="OrderInfoForm" label="OrderInfoForm">
-        <components xsi:type="ui:Group" name="Content">
-          <components xsi:type="ui:DataField" name="orderDate" label="orderDate" iconName="schedule" dataFeature="_s8FJCv8MEem4dONaAfrVDg"/>
-          <components xsi:type="ui:DataField" name="shipperName" label="shipperName" iconName="text_fields" dataFeature="_s8FJDv8MEem4dONaAfrVDg"/>
-          <components xsi:type="ui:DataField" name="totalPrice" label="totalPrice" iconName="dialpad" dataFeature="//@elements.3/@elements.6/@attributes.2"/>
-          <components xsi:type="ui:DataField" name="totalWeight" label="totalWeight" iconName="dialpad" dataFeature="//@elements.3/@elements.6/@attributes.3"/>
-          <components xsi:type="ui:TabularReferenceField" name="items" label="items" relationFeature="_s8FI9v8MEem4dONaAfrVDg">
-            <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" dataFeature="//@elements.3/@elements.7/@attributes.0/@inherited"/>
-            <columns xsi:type="ui:DataColumn" name="quantity" label="quantity" dataFeature="//@elements.3/@elements.7/@attributes.1/@inherited"/>
-            <columns xsi:type="ui:DataColumn" name="discount" label="discount" dataFeature="//@elements.3/@elements.7/@attributes.2/@inherited"/>
-            <columns xsi:type="ui:DataColumn" name="productName" label="productName" dataFeature="//@elements.3/@elements.7/@attributes.3/@inherited"/>
-            <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" dataFeature="//@elements.3/@elements.7/@attributes.4/@inherited"/>
-            <columns xsi:type="ui:DataColumn" name="price" label="price" dataFeature="//@elements.3/@elements.7/@attributes.5/@inherited"/>
+      <form xmi:id="_sRFjGPKfEeqHK7TZJcAcOA" name="OrderInfoForm" label="OrderInfoForm">
+        <components xsi:type="ui:Group" xmi:id="_sRFjGfKfEeqHK7TZJcAcOA" name="Content">
+          <components xsi:type="ui:DataField" xmi:id="_sRFjGvKfEeqHK7TZJcAcOA" name="orderDate" label="orderDate" iconName="schedule" dataFeature="_s8FJCv8MEem4dONaAfrVDg"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRFjG_KfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" iconName="text_fields" dataFeature="_s8FJDv8MEem4dONaAfrVDg"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRFjHPKfEeqHK7TZJcAcOA" name="totalPrice" label="totalPrice" iconName="dialpad" dataFeature="_sRE8M_KfEeqHK7TZJcAcOA"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRFjHfKfEeqHK7TZJcAcOA" name="totalWeight" label="totalWeight" iconName="dialpad" dataFeature="_sRFjEPKfEeqHK7TZJcAcOA"/>
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_sRFjHvKfEeqHK7TZJcAcOA" name="items" label="items" relationFeature="_s8FI9v8MEem4dONaAfrVDg">
+            <columns xsi:type="ui:DataColumn" xmi:id="_sRFjH_KfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" dataFeature="_sRFjUPKfEeqHK7TZJcAcOA"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_sRFjIPKfEeqHK7TZJcAcOA" name="quantity" label="quantity" dataFeature="_sRFjUvKfEeqHK7TZJcAcOA"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_sRFjIfKfEeqHK7TZJcAcOA" name="discount" label="discount" dataFeature="_sRFjVPKfEeqHK7TZJcAcOA"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_sRFjIvKfEeqHK7TZJcAcOA" name="productName" label="productName" dataFeature="_sRFjVvKfEeqHK7TZJcAcOA"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_sRFjI_KfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" dataFeature="_sRFjWPKfEeqHK7TZJcAcOA"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_sRFjJPKfEeqHK7TZJcAcOA" name="price" label="price" dataFeature="_sRFjWvKfEeqHK7TZJcAcOA"/>
           </components>
-          <components xsi:type="ui:TabularReferenceField" name="shipper" label="shipper" relationFeature="_s8FI-_8MEem4dONaAfrVDg">
-            <columns xsi:type="ui:DataColumn" name="companyName" label="companyName" dataFeature="//@elements.3/@elements.5/@attributes.0/@inherited"/>
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_sRFjJfKfEeqHK7TZJcAcOA" name="shipper" label="shipper" relationFeature="_s8FI-_8MEem4dONaAfrVDg">
+            <columns xsi:type="ui:DataColumn" xmi:id="_sRFjJvKfEeqHK7TZJcAcOA" name="companyName" label="companyName" dataFeature="_sRE8IvKfEeqHK7TZJcAcOA"/>
           </components>
-          <components xsi:type="ui:TabularReferenceField" name="categories" label="categories" relationFeature="_s8FJAP8MEem4dONaAfrVDg">
-            <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" dataFeature="//@elements.3/@elements.0/@attributes.0/@inherited"/>
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_sRFjJ_KfEeqHK7TZJcAcOA" name="categories" label="categories" relationFeature="_s8FJAP8MEem4dONaAfrVDg">
+            <columns xsi:type="ui:DataColumn" xmi:id="_sRFjKPKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
           </components>
-          <components xsi:type="ui:TabularReferenceField" name="comments" label="comments" relationFeature="_s8FJBf8MEem4dONaAfrVDg">
-            <columns xsi:type="ui:DataColumn" name="note" label="note" dataFeature="//@elements.3/@elements.1/@attributes.0/@inherited"/>
-            <columns xsi:type="ui:DataColumn" name="author" label="author" dataFeature="//@elements.3/@elements.1/@attributes.1/@inherited"/>
-            <columns xsi:type="ui:DataColumn" name="timestamp" label="timestamp" dataFeature="//@elements.3/@elements.1/@attributes.2/@inherited"/>
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_sRFjKfKfEeqHK7TZJcAcOA" name="comments" label="comments" relationFeature="_s8FJBf8MEem4dONaAfrVDg">
+            <columns xsi:type="ui:DataColumn" xmi:id="_sRFjKvKfEeqHK7TZJcAcOA" name="note" label="note" dataFeature="_sRDt9fKfEeqHK7TZJcAcOA"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_sRFjK_KfEeqHK7TZJcAcOA" name="author" label="author" dataFeature="_sRDt9vKfEeqHK7TZJcAcOA"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_sRFjLPKfEeqHK7TZJcAcOA" name="timestamp" label="timestamp" dataFeature="_sRDt9_KfEeqHK7TZJcAcOA"/>
           </components>
         </components>
-        <components xsi:type="ui:Group" name="Buttons" horizontal="SPACE_AROUND" stretch="HORIZONTAL">
-          <components xsi:type="ui:ActionButton" name="cancelButton" label="Cancel" iconName="clear" action="CANCEL"/>
-          <components xsi:type="ui:ActionButton" name="submitButton" label="Submit" iconName="done"/>
+        <components xsi:type="ui:Group" xmi:id="_sRFjLfKfEeqHK7TZJcAcOA" name="Buttons" horizontal="SPACE_AROUND" stretch="HORIZONTAL">
+          <components xsi:type="ui:ActionButton" xmi:id="_sRFjLvKfEeqHK7TZJcAcOA" name="cancelButton" label="Cancel" iconName="clear" action="CANCEL"/>
+          <components xsi:type="ui:ActionButton" xmi:id="_sRFjL_KfEeqHK7TZJcAcOA" name="submitButton" label="Submit" iconName="done"/>
         </components>
       </form>
-      <table name="OrderInfoTable" label="OrderInfoTable">
-        <columns xsi:type="ui:DataColumn" name="orderDate" label="orderDate" dataFeature="_s8FJCv8MEem4dONaAfrVDg"/>
-        <columns xsi:type="ui:DataColumn" name="shipperName" label="shipperName" dataFeature="_s8FJDv8MEem4dONaAfrVDg"/>
-        <columns xsi:type="ui:DataColumn" name="totalPrice" label="totalPrice" dataFeature="//@elements.3/@elements.6/@attributes.2"/>
-        <columns xsi:type="ui:DataColumn" name="totalWeight" label="totalWeight" dataFeature="//@elements.3/@elements.6/@attributes.3"/>
+      <table xmi:id="_sRFjMPKfEeqHK7TZJcAcOA" name="OrderInfoTable" label="OrderInfoTable">
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRFjMfKfEeqHK7TZJcAcOA" name="orderDate" label="orderDate" dataFeature="_s8FJCv8MEem4dONaAfrVDg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRFjMvKfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" dataFeature="_s8FJDv8MEem4dONaAfrVDg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRFjM_KfEeqHK7TZJcAcOA" name="totalPrice" label="totalPrice" dataFeature="_sRE8M_KfEeqHK7TZJcAcOA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRFjNPKfEeqHK7TZJcAcOA" name="totalWeight" label="totalWeight" dataFeature="_sRFjEPKfEeqHK7TZJcAcOA"/>
       </table>
-      <view name="OrderInfoView" label="OrderInfoView">
-        <components xsi:type="ui:DataField" name="orderDate" label="orderDate" iconName="schedule" dataFeature="_s8FJCv8MEem4dONaAfrVDg"/>
-        <components xsi:type="ui:DataField" name="shipperName" label="shipperName" iconName="text_fields" dataFeature="_s8FJDv8MEem4dONaAfrVDg"/>
-        <components xsi:type="ui:DataField" name="totalPrice" label="totalPrice" iconName="dialpad" dataFeature="//@elements.3/@elements.6/@attributes.2"/>
-        <components xsi:type="ui:DataField" name="totalWeight" label="totalWeight" iconName="dialpad" dataFeature="//@elements.3/@elements.6/@attributes.3"/>
-        <components xsi:type="ui:TabularReferenceField" name="items" label="items" relationFeature="_s8FI9v8MEem4dONaAfrVDg">
-          <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" dataFeature="//@elements.3/@elements.7/@attributes.0/@inherited"/>
-          <columns xsi:type="ui:DataColumn" name="quantity" label="quantity" dataFeature="//@elements.3/@elements.7/@attributes.1/@inherited"/>
-          <columns xsi:type="ui:DataColumn" name="discount" label="discount" dataFeature="//@elements.3/@elements.7/@attributes.2/@inherited"/>
-          <columns xsi:type="ui:DataColumn" name="productName" label="productName" dataFeature="//@elements.3/@elements.7/@attributes.3/@inherited"/>
-          <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" dataFeature="//@elements.3/@elements.7/@attributes.4/@inherited"/>
-          <columns xsi:type="ui:DataColumn" name="price" label="price" dataFeature="//@elements.3/@elements.7/@attributes.5/@inherited"/>
+      <view xmi:id="_sRFjNfKfEeqHK7TZJcAcOA" name="OrderInfoView" label="OrderInfoView">
+        <components xsi:type="ui:DataField" xmi:id="_sRFjNvKfEeqHK7TZJcAcOA" name="orderDate" label="orderDate" iconName="schedule" dataFeature="_s8FJCv8MEem4dONaAfrVDg"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRFjN_KfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" iconName="text_fields" dataFeature="_s8FJDv8MEem4dONaAfrVDg"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRFjOPKfEeqHK7TZJcAcOA" name="totalPrice" label="totalPrice" iconName="dialpad" dataFeature="_sRE8M_KfEeqHK7TZJcAcOA"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRFjOfKfEeqHK7TZJcAcOA" name="totalWeight" label="totalWeight" iconName="dialpad" dataFeature="_sRFjEPKfEeqHK7TZJcAcOA"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_sRFjOvKfEeqHK7TZJcAcOA" name="items" label="items" relationFeature="_s8FI9v8MEem4dONaAfrVDg">
+          <columns xsi:type="ui:DataColumn" xmi:id="_sRFjO_KfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" dataFeature="_sRFjUPKfEeqHK7TZJcAcOA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_sRFjPPKfEeqHK7TZJcAcOA" name="quantity" label="quantity" dataFeature="_sRFjUvKfEeqHK7TZJcAcOA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_sRFjPfKfEeqHK7TZJcAcOA" name="discount" label="discount" dataFeature="_sRFjVPKfEeqHK7TZJcAcOA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_sRFjPvKfEeqHK7TZJcAcOA" name="productName" label="productName" dataFeature="_sRFjVvKfEeqHK7TZJcAcOA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_sRFjP_KfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" dataFeature="_sRFjWPKfEeqHK7TZJcAcOA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_sRFjQPKfEeqHK7TZJcAcOA" name="price" label="price" dataFeature="_sRFjWvKfEeqHK7TZJcAcOA"/>
         </components>
-        <components xsi:type="ui:TabularReferenceField" name="shipper" label="shipper" relationFeature="_s8FI-_8MEem4dONaAfrVDg">
-          <columns xsi:type="ui:DataColumn" name="companyName" label="companyName" dataFeature="//@elements.3/@elements.5/@attributes.0/@inherited"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_sRFjQfKfEeqHK7TZJcAcOA" name="shipper" label="shipper" relationFeature="_s8FI-_8MEem4dONaAfrVDg">
+          <columns xsi:type="ui:DataColumn" xmi:id="_sRFjQvKfEeqHK7TZJcAcOA" name="companyName" label="companyName" dataFeature="_sRE8IvKfEeqHK7TZJcAcOA"/>
         </components>
-        <components xsi:type="ui:TabularReferenceField" name="categories" label="categories" relationFeature="_s8FJAP8MEem4dONaAfrVDg">
-          <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" dataFeature="//@elements.3/@elements.0/@attributes.0/@inherited"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_sRFjQ_KfEeqHK7TZJcAcOA" name="categories" label="categories" relationFeature="_s8FJAP8MEem4dONaAfrVDg">
+          <columns xsi:type="ui:DataColumn" xmi:id="_sRFjRPKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
         </components>
-        <components xsi:type="ui:TabularReferenceField" name="comments" label="comments" relationFeature="_s8FJBf8MEem4dONaAfrVDg">
-          <columns xsi:type="ui:DataColumn" name="note" label="note" dataFeature="//@elements.3/@elements.1/@attributes.0/@inherited"/>
-          <columns xsi:type="ui:DataColumn" name="author" label="author" dataFeature="//@elements.3/@elements.1/@attributes.1/@inherited"/>
-          <columns xsi:type="ui:DataColumn" name="timestamp" label="timestamp" dataFeature="//@elements.3/@elements.1/@attributes.2/@inherited"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_sRFjRfKfEeqHK7TZJcAcOA" name="comments" label="comments" relationFeature="_s8FJBf8MEem4dONaAfrVDg">
+          <columns xsi:type="ui:DataColumn" xmi:id="_sRFjRvKfEeqHK7TZJcAcOA" name="note" label="note" dataFeature="_sRDt9fKfEeqHK7TZJcAcOA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_sRFjR_KfEeqHK7TZJcAcOA" name="author" label="author" dataFeature="_sRDt9vKfEeqHK7TZJcAcOA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_sRFjSPKfEeqHK7TZJcAcOA" name="timestamp" label="timestamp" dataFeature="_sRDt9_KfEeqHK7TZJcAcOA"/>
         </components>
-        <components xsi:type="ui:OperationForm" name="ship" label="ship" operation="ship"/>
-        <components xsi:type="ui:OperationForm" name="changeShipment" label="changeShipment" operation="changeShipment"/>
+        <components xsi:type="ui:OperationForm" xmi:id="_sRFjSfKfEeqHK7TZJcAcOA" name="ship" label="ship" operation="ship"/>
+        <components xsi:type="ui:OperationForm" xmi:id="_sRFjSvKfEeqHK7TZJcAcOA" name="changeShipment" label="changeShipment" operation="changeShipment"/>
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8FwAv8MEem4dONaAfrVDg" name="OrderItem">
-      <relations xsi:type="structure:OneWayRelationMember" lower="1" upper="1" name="product" target="_s8D6-P8MEem4dONaAfrVDg" rangeExpression="northwind::entities::Product" memberType="MAPPED" binding="_JYn4n-q1EemUZMITjXqp8w" getterExpression="self.product">
-        <inherited/>
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRFjS_KfEeqHK7TZJcAcOA" lower="1" upper="1" name="product" target="_s8D6-P8MEem4dONaAfrVDg" rangeExpression="northwind::entities::Product" memberType="MAPPED" binding="_JYn4n-q1EemUZMITjXqp8w" getterExpression="self.product">
+        <inherited xmi:id="_sRFjTPKfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" upper="1" name="category" target="_JYpGxeq1EemUZMITjXqp8w" rangeExpression="northwind::entities::Category" memberType="MAPPED" binding="_JYn4ouq1EemUZMITjXqp8w">
-        <inherited/>
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRFjTfKfEeqHK7TZJcAcOA" upper="1" name="category" target="_JYpGxeq1EemUZMITjXqp8w" rangeExpression="northwind::entities::Category" memberType="MAPPED" binding="_JYn4ouq1EemUZMITjXqp8w">
+        <inherited xmi:id="_sRFjTvKfEeqHK7TZJcAcOA"/>
       </relations>
-      <attributes xsi:type="structure:DataMember" name="unitPrice" dataType="_VDVVQIUcEeipmMyz9cMCRA" required="true" binding="_JYn4peq1EemUZMITjXqp8w" memberType="MAPPED">
-        <inherited/>
+      <attributes xsi:type="structure:DataMember" xmi:id="_sRFjT_KfEeqHK7TZJcAcOA" name="unitPrice" dataType="_VDVVQIUcEeipmMyz9cMCRA" required="true" binding="_JYn4peq1EemUZMITjXqp8w" memberType="MAPPED">
+        <inherited xmi:id="_sRFjUPKfEeqHK7TZJcAcOA"/>
       </attributes>
-      <attributes xsi:type="structure:DataMember" name="quantity" dataType="_TXtg8IUcEeipmMyz9cMCRA" required="true" binding="_JYn4qOq1EemUZMITjXqp8w" memberType="MAPPED">
-        <inherited/>
+      <attributes xsi:type="structure:DataMember" xmi:id="_sRFjUfKfEeqHK7TZJcAcOA" name="quantity" dataType="_TXtg8IUcEeipmMyz9cMCRA" required="true" binding="_JYn4qOq1EemUZMITjXqp8w" memberType="MAPPED">
+        <inherited xmi:id="_sRFjUvKfEeqHK7TZJcAcOA"/>
       </attributes>
-      <attributes xsi:type="structure:DataMember" name="discount" dataType="_VDVVQIUcEeipmMyz9cMCRA" required="true" binding="_JYn4q-q1EemUZMITjXqp8w" memberType="MAPPED">
-        <inherited/>
+      <attributes xsi:type="structure:DataMember" xmi:id="_sRFjU_KfEeqHK7TZJcAcOA" name="discount" dataType="_VDVVQIUcEeipmMyz9cMCRA" required="true" binding="_JYn4q-q1EemUZMITjXqp8w" memberType="MAPPED">
+        <inherited xmi:id="_sRFjVPKfEeqHK7TZJcAcOA"/>
       </attributes>
-      <attributes xsi:type="structure:DataMember" name="productName" dataType="_Nppx8IUcEeipmMyz9cMCRA" binding="_JYn4ruq1EemUZMITjXqp8w" getterExpression="self.categoryName + ': ' + self.product.productName" memberType="MAPPED">
-        <inherited/>
+      <attributes xsi:type="structure:DataMember" xmi:id="_sRFjVfKfEeqHK7TZJcAcOA" name="productName" dataType="_Nppx8IUcEeipmMyz9cMCRA" binding="_JYn4ruq1EemUZMITjXqp8w" getterExpression="self.categoryName + ': ' + self.product.productName" memberType="MAPPED">
+        <inherited xmi:id="_sRFjVvKfEeqHK7TZJcAcOA"/>
       </attributes>
-      <attributes xsi:type="structure:DataMember" name="categoryName" dataType="_Nppx8IUcEeipmMyz9cMCRA" binding="_JYn4seq1EemUZMITjXqp8w" memberType="MAPPED">
-        <inherited/>
+      <attributes xsi:type="structure:DataMember" xmi:id="_sRFjV_KfEeqHK7TZJcAcOA" name="categoryName" dataType="_Nppx8IUcEeipmMyz9cMCRA" binding="_JYn4seq1EemUZMITjXqp8w" memberType="MAPPED">
+        <inherited xmi:id="_sRFjWPKfEeqHK7TZJcAcOA"/>
       </attributes>
-      <attributes xsi:type="structure:DataMember" name="price" dataType="_VDVVQIUcEeipmMyz9cMCRA" binding="_JYn4tOq1EemUZMITjXqp8w" memberType="MAPPED">
-        <inherited/>
+      <attributes xsi:type="structure:DataMember" xmi:id="_sRFjWfKfEeqHK7TZJcAcOA" name="price" dataType="_VDVVQIUcEeipmMyz9cMCRA" binding="_JYn4tOq1EemUZMITjXqp8w" memberType="MAPPED">
+        <inherited xmi:id="_sRFjWvKfEeqHK7TZJcAcOA"/>
       </attributes>
       <mapping xmi:id="_s8FwA_8MEem4dONaAfrVDg" target="_JYn4nuq1EemUZMITjXqp8w" filter=""/>
-      <form name="OrderItemForm" label="OrderItemForm">
-        <components xsi:type="ui:Group" name="Content">
-          <components xsi:type="ui:DataField" name="unitPrice" label="unitPrice" iconName="dialpad" dataFeature="//@elements.3/@elements.7/@attributes.0"/>
-          <components xsi:type="ui:DataField" name="quantity" label="quantity" iconName="dialpad" dataFeature="//@elements.3/@elements.7/@attributes.1"/>
-          <components xsi:type="ui:DataField" name="discount" label="discount" iconName="dialpad" dataFeature="//@elements.3/@elements.7/@attributes.2"/>
-          <components xsi:type="ui:DataField" name="productName" label="productName" iconName="text_fields" dataFeature="//@elements.3/@elements.7/@attributes.3"/>
-          <components xsi:type="ui:DataField" name="categoryName" label="categoryName" iconName="text_fields" dataFeature="//@elements.3/@elements.7/@attributes.4"/>
-          <components xsi:type="ui:DataField" name="price" label="price" iconName="dialpad" dataFeature="//@elements.3/@elements.7/@attributes.5"/>
-          <components xsi:type="ui:TabularReferenceField" name="product" label="product" relationFeature="//@elements.3/@elements.7/@relations.0">
-            <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" dataFeature="//@elements.3/@elements.3/@attributes.0/@inherited"/>
-            <columns xsi:type="ui:DataColumn" name="productName" label="productName" dataFeature="//@elements.3/@elements.3/@attributes.1/@inherited"/>
-            <columns xsi:type="ui:DataColumn" name="weight" label="weight" dataFeature="//@elements.3/@elements.3/@attributes.2/@inherited"/>
+      <form xmi:id="_sRFjW_KfEeqHK7TZJcAcOA" name="OrderItemForm" label="OrderItemForm">
+        <components xsi:type="ui:Group" xmi:id="_sRFjXPKfEeqHK7TZJcAcOA" name="Content">
+          <components xsi:type="ui:DataField" xmi:id="_sRFjXfKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" iconName="dialpad" dataFeature="_sRFjT_KfEeqHK7TZJcAcOA"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRFjXvKfEeqHK7TZJcAcOA" name="quantity" label="quantity" iconName="dialpad" dataFeature="_sRFjUfKfEeqHK7TZJcAcOA"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRFjX_KfEeqHK7TZJcAcOA" name="discount" label="discount" iconName="dialpad" dataFeature="_sRFjU_KfEeqHK7TZJcAcOA"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRFjYPKfEeqHK7TZJcAcOA" name="productName" label="productName" iconName="text_fields" dataFeature="_sRFjVfKfEeqHK7TZJcAcOA"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRFjYfKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" iconName="text_fields" dataFeature="_sRFjV_KfEeqHK7TZJcAcOA"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRFjYvKfEeqHK7TZJcAcOA" name="price" label="price" iconName="dialpad" dataFeature="_sRFjWfKfEeqHK7TZJcAcOA"/>
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_sRFjY_KfEeqHK7TZJcAcOA" name="product" label="product" relationFeature="_sRFjS_KfEeqHK7TZJcAcOA">
+            <columns xsi:type="ui:DataColumn" xmi:id="_sRFjZPKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" dataFeature="_sREVLfKfEeqHK7TZJcAcOA"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_sRFjZfKfEeqHK7TZJcAcOA" name="productName" label="productName" dataFeature="_sREVLvKfEeqHK7TZJcAcOA"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_sRFjZvKfEeqHK7TZJcAcOA" name="weight" label="weight" dataFeature="_sREVMPKfEeqHK7TZJcAcOA"/>
           </components>
-          <components xsi:type="ui:TabularReferenceField" name="category" label="category" relationFeature="//@elements.3/@elements.7/@relations.1">
-            <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" dataFeature="//@elements.3/@elements.0/@attributes.0/@inherited"/>
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_sRFjZ_KfEeqHK7TZJcAcOA" name="category" label="category" relationFeature="_sRFjTfKfEeqHK7TZJcAcOA">
+            <columns xsi:type="ui:DataColumn" xmi:id="_sRFjaPKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
           </components>
         </components>
-        <components xsi:type="ui:Group" name="Buttons" horizontal="SPACE_AROUND" stretch="HORIZONTAL">
-          <components xsi:type="ui:ActionButton" name="cancelButton" label="Cancel" iconName="clear" action="CANCEL"/>
-          <components xsi:type="ui:ActionButton" name="submitButton" label="Submit" iconName="done"/>
+        <components xsi:type="ui:Group" xmi:id="_sRFjafKfEeqHK7TZJcAcOA" name="Buttons" horizontal="SPACE_AROUND" stretch="HORIZONTAL">
+          <components xsi:type="ui:ActionButton" xmi:id="_sRFjavKfEeqHK7TZJcAcOA" name="cancelButton" label="Cancel" iconName="clear" action="CANCEL"/>
+          <components xsi:type="ui:ActionButton" xmi:id="_sRFja_KfEeqHK7TZJcAcOA" name="submitButton" label="Submit" iconName="done"/>
         </components>
       </form>
-      <table name="OrderItemTable" label="OrderItemTable">
-        <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" dataFeature="//@elements.3/@elements.7/@attributes.0"/>
-        <columns xsi:type="ui:DataColumn" name="quantity" label="quantity" dataFeature="//@elements.3/@elements.7/@attributes.1"/>
-        <columns xsi:type="ui:DataColumn" name="discount" label="discount" dataFeature="//@elements.3/@elements.7/@attributes.2"/>
-        <columns xsi:type="ui:DataColumn" name="productName" label="productName" dataFeature="//@elements.3/@elements.7/@attributes.3"/>
-        <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" dataFeature="//@elements.3/@elements.7/@attributes.4"/>
-        <columns xsi:type="ui:DataColumn" name="price" label="price" dataFeature="//@elements.3/@elements.7/@attributes.5"/>
+      <table xmi:id="_sRFjbPKfEeqHK7TZJcAcOA" name="OrderItemTable" label="OrderItemTable">
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRFjbfKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" dataFeature="_sRFjT_KfEeqHK7TZJcAcOA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRFjbvKfEeqHK7TZJcAcOA" name="quantity" label="quantity" dataFeature="_sRFjUfKfEeqHK7TZJcAcOA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRFjb_KfEeqHK7TZJcAcOA" name="discount" label="discount" dataFeature="_sRFjU_KfEeqHK7TZJcAcOA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRFjcPKfEeqHK7TZJcAcOA" name="productName" label="productName" dataFeature="_sRFjVfKfEeqHK7TZJcAcOA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRFjcfKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" dataFeature="_sRFjV_KfEeqHK7TZJcAcOA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRFjcvKfEeqHK7TZJcAcOA" name="price" label="price" dataFeature="_sRFjWfKfEeqHK7TZJcAcOA"/>
       </table>
-      <view name="OrderItemView" label="OrderItemView">
-        <components xsi:type="ui:DataField" name="unitPrice" label="unitPrice" iconName="dialpad" dataFeature="//@elements.3/@elements.7/@attributes.0"/>
-        <components xsi:type="ui:DataField" name="quantity" label="quantity" iconName="dialpad" dataFeature="//@elements.3/@elements.7/@attributes.1"/>
-        <components xsi:type="ui:DataField" name="discount" label="discount" iconName="dialpad" dataFeature="//@elements.3/@elements.7/@attributes.2"/>
-        <components xsi:type="ui:DataField" name="productName" label="productName" iconName="text_fields" dataFeature="//@elements.3/@elements.7/@attributes.3"/>
-        <components xsi:type="ui:DataField" name="categoryName" label="categoryName" iconName="text_fields" dataFeature="//@elements.3/@elements.7/@attributes.4"/>
-        <components xsi:type="ui:DataField" name="price" label="price" iconName="dialpad" dataFeature="//@elements.3/@elements.7/@attributes.5"/>
-        <components xsi:type="ui:TabularReferenceField" name="product" label="product" relationFeature="//@elements.3/@elements.7/@relations.0">
-          <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" dataFeature="//@elements.3/@elements.3/@attributes.0/@inherited"/>
-          <columns xsi:type="ui:DataColumn" name="productName" label="productName" dataFeature="//@elements.3/@elements.3/@attributes.1/@inherited"/>
-          <columns xsi:type="ui:DataColumn" name="weight" label="weight" dataFeature="//@elements.3/@elements.3/@attributes.2/@inherited"/>
+      <view xmi:id="_sRFjc_KfEeqHK7TZJcAcOA" name="OrderItemView" label="OrderItemView">
+        <components xsi:type="ui:DataField" xmi:id="_sRFjdPKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" iconName="dialpad" dataFeature="_sRFjT_KfEeqHK7TZJcAcOA"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRGKIPKfEeqHK7TZJcAcOA" name="quantity" label="quantity" iconName="dialpad" dataFeature="_sRFjUfKfEeqHK7TZJcAcOA"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRGKIfKfEeqHK7TZJcAcOA" name="discount" label="discount" iconName="dialpad" dataFeature="_sRFjU_KfEeqHK7TZJcAcOA"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRGKIvKfEeqHK7TZJcAcOA" name="productName" label="productName" iconName="text_fields" dataFeature="_sRFjVfKfEeqHK7TZJcAcOA"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRGKI_KfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" iconName="text_fields" dataFeature="_sRFjV_KfEeqHK7TZJcAcOA"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRGKJPKfEeqHK7TZJcAcOA" name="price" label="price" iconName="dialpad" dataFeature="_sRFjWfKfEeqHK7TZJcAcOA"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_sRGKJfKfEeqHK7TZJcAcOA" name="product" label="product" relationFeature="_sRFjS_KfEeqHK7TZJcAcOA">
+          <columns xsi:type="ui:DataColumn" xmi:id="_sRGKJvKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" dataFeature="_sREVLfKfEeqHK7TZJcAcOA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_sRGKJ_KfEeqHK7TZJcAcOA" name="productName" label="productName" dataFeature="_sREVLvKfEeqHK7TZJcAcOA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_sRGKKPKfEeqHK7TZJcAcOA" name="weight" label="weight" dataFeature="_sREVMPKfEeqHK7TZJcAcOA"/>
         </components>
-        <components xsi:type="ui:TabularReferenceField" name="category" label="category" relationFeature="//@elements.3/@elements.7/@relations.1">
-          <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" dataFeature="//@elements.3/@elements.0/@attributes.0/@inherited"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_sRGKKfKfEeqHK7TZJcAcOA" name="category" label="category" relationFeature="_sRFjTfKfEeqHK7TZJcAcOA">
+          <columns xsi:type="ui:DataColumn" xmi:id="_sRGKKvKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
         </components>
       </view>
     </elements>
-    <elements xsi:type="structure:TransferObjectType" name="AdminAP">
-      <relations xsi:type="structure:OneWayRelationMember" name="allInternationalOrders" target="_s8DTzP8MEem4dONaAfrVDg" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::InternationalOrder">
-        <inherited/>
+    <elements xsi:type="structure:TransferObjectType" xmi:id="_sRGKK_KfEeqHK7TZJcAcOA" name="AdminAP" actorType="//@elements.3/@elements.9">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRGKLPKfEeqHK7TZJcAcOA" name="allInternationalOrders" target="_s8DTzP8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::InternationalOrder">
+        <inherited xmi:id="_sRGKLfKfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" name="allShippers" target="_s8EiBv8MEem4dONaAfrVDg" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Shipper">
-        <inherited/>
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRGKLvKfEeqHK7TZJcAcOA" name="allShippers" target="_s8EiBv8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Shipper">
+        <inherited xmi:id="_sRGKL_KfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" name="allInternalUsers" target="//@elements.7" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Employee">
-        <inherited/>
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRGKMPKfEeqHK7TZJcAcOA" name="allInternalUsers" target="_sRGxO_KfEeqHK7TZJcAcOA" createable="true" updateable="true" deleteable="true" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Employee">
+        <inherited xmi:id="_sRGKMfKfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" name="products" target="_s8D6-P8MEem4dONaAfrVDg" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Product">
-        <inherited/>
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRGKMvKfEeqHK7TZJcAcOA" name="products" target="_s8D6-P8MEem4dONaAfrVDg" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Product">
+        <inherited xmi:id="_sRGKM_KfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" name="categories" target="_JYpGxeq1EemUZMITjXqp8w" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Category">
-        <inherited/>
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRGKNPKfEeqHK7TZJcAcOA" name="categories" target="_JYpGxeq1EemUZMITjXqp8w" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Category">
+        <inherited xmi:id="_sRGKNfKfEeqHK7TZJcAcOA"/>
       </relations>
-      <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="//@elements.2/@elements.5/@attributes.0" memberType="MAPPED"/>
-      <attributes xsi:type="structure:DataMember" name="dataMember" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_JYn4wOq1EemUZMITjXqp8w" getterExpression="" memberType="MAPPED">
-        <inherited/>
+      <attributes xsi:type="structure:DataMember" xmi:id="_sRGKNvKfEeqHK7TZJcAcOA" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_sRAqkvKfEeqHK7TZJcAcOA" memberType="MAPPED"/>
+      <attributes xsi:type="structure:DataMember" xmi:id="_sRGKN_KfEeqHK7TZJcAcOA" name="dataMember" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_JYn4wOq1EemUZMITjXqp8w" getterExpression="" memberType="MAPPED">
+        <inherited xmi:id="_sRGKOPKfEeqHK7TZJcAcOA"/>
       </attributes>
-      <attributes xsi:type="structure:DataMember" name="lastName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_JYn4w-q1EemUZMITjXqp8w" getterExpression="" memberType="MAPPED">
-        <inherited/>
+      <attributes xsi:type="structure:DataMember" xmi:id="_sRGKOfKfEeqHK7TZJcAcOA" name="lastName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_JYn4w-q1EemUZMITjXqp8w" getterExpression="" memberType="MAPPED">
+        <inherited xmi:id="_sRGKOvKfEeqHK7TZJcAcOA"/>
       </attributes>
-      <mapping target="_JYmqgOq1EemUZMITjXqp8w"/>
-      <operations name="createJudoTechnologyKeycloakUsers" customImplementation="false" body="var northwind::entities::Employee test_user = new northwind::entities::Employee(email = &quot;test.user@example.com&quot;, firstName = &quot;User&quot;, lastName = &quot;Test&quot;)&#xA;var northwind::entities::Employee test_admin = new northwind::entities::Employee(email = &quot;test.admin@example.com&quot;, firstName = &quot;Admin&quot;, lastName = &quot;Test&quot;, isAdmin = true)&#xA;" operationType="STATIC" binding="" initializer="true">
-        <inherited/>
+      <mapping xmi:id="_sRGKO_KfEeqHK7TZJcAcOA" target="_JYmqgOq1EemUZMITjXqp8w"/>
+      <operations xmi:id="_sRGKPPKfEeqHK7TZJcAcOA" name="createJudoTechnologyKeycloakUsers" customImplementation="false" body="var northwind::entities::Employee test_user = new northwind::entities::Employee(email = &quot;test.user@example.com&quot;, firstName = &quot;User&quot;, lastName = &quot;Test&quot;)&#xA;var northwind::entities::Employee test_admin = new northwind::entities::Employee(email = &quot;test.admin@example.com&quot;, firstName = &quot;Admin&quot;, lastName = &quot;Test&quot;, isAdmin = true)&#xA;" operationType="STATIC" binding="" initializer="true">
+        <inherited xmi:id="_sRGKPfKfEeqHK7TZJcAcOA"/>
       </operations>
-      <actorType/>
     </elements>
+    <elements xsi:type="accesspoint:ActorType" name="Admin" principal="_sRGKK_KfEeqHK7TZJcAcOA">
+      <claims name="claim" claimType="EMAIL" attribute="_sRGKNvKfEeqHK7TZJcAcOA"/>
+    </elements>
+    <elements xsi:type="accesspoint:ActorType" name="AuthInternalUser" principal="_sRGxO_KfEeqHK7TZJcAcOA">
+      <claims name="claim" claimType="EMAIL" attribute="_sRGxQPKfEeqHK7TZJcAcOA"/>
+    </elements>
+    <elements xsi:type="accesspoint:ActorType" name="InternalUser" principal="_sRGKTPKfEeqHK7TZJcAcOA"/>
+    <elements xsi:type="accesspoint:ActorType" name="ExternalUser" principal="_sRGKPvKfEeqHK7TZJcAcOA"/>
   </elements>
-  <elements xsi:type="structure:TransferObjectType" name="ExternalAP">
-    <relations xsi:type="structure:OneWayRelationMember" name="allProducts" target="_s8D6-P8MEem4dONaAfrVDg" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Product">
-      <inherited/>
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_sRGKPvKfEeqHK7TZJcAcOA" name="ExternalAP" actorType="//@elements.3/@elements.12">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRGKP_KfEeqHK7TZJcAcOA" name="allProducts" target="_s8D6-P8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Product">
+      <inherited xmi:id="_sRGKQPKfEeqHK7TZJcAcOA"/>
     </relations>
-    <relations xsi:type="structure:OneWayRelationMember" name="allCategories" target="_JYpGxeq1EemUZMITjXqp8w" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Category">
-      <inherited/>
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRGKQfKfEeqHK7TZJcAcOA" name="allCategories" target="_JYpGxeq1EemUZMITjXqp8w" createable="true" updateable="true" deleteable="true" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Category">
+      <inherited xmi:id="_sRGKQvKfEeqHK7TZJcAcOA"/>
     </relations>
-    <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" memberType="TRANSIENT"/>
-    <view name="ExternalAPView" label="ExternalAPView">
-      <components xsi:type="ui:DataField" name="email" label="email" iconName="text_fields" dataFeature="//@elements.4/@attributes.0"/>
-      <components xsi:type="ui:TabularReferenceField" name="allProducts" label="allProducts" relationFeature="//@elements.4/@relations.0">
-        <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" dataFeature="//@elements.3/@elements.3/@attributes.0/@inherited"/>
-        <columns xsi:type="ui:DataColumn" name="productName" label="productName" dataFeature="//@elements.3/@elements.3/@attributes.1/@inherited"/>
-        <columns xsi:type="ui:DataColumn" name="weight" label="weight" dataFeature="//@elements.3/@elements.3/@attributes.2/@inherited"/>
+    <attributes xsi:type="structure:DataMember" xmi:id="_sRGKQ_KfEeqHK7TZJcAcOA" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" memberType="TRANSIENT"/>
+    <view xmi:id="_sRGKRPKfEeqHK7TZJcAcOA" name="ExternalAPView" label="ExternalAPView">
+      <components xsi:type="ui:DataField" xmi:id="_sRGKRfKfEeqHK7TZJcAcOA" name="email" label="email" iconName="text_fields" dataFeature="_sRGKQ_KfEeqHK7TZJcAcOA"/>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_sRGKRvKfEeqHK7TZJcAcOA" name="allProducts" label="allProducts" relationFeature="_sRGKP_KfEeqHK7TZJcAcOA">
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRGKR_KfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" dataFeature="_sREVLfKfEeqHK7TZJcAcOA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRGKSPKfEeqHK7TZJcAcOA" name="productName" label="productName" dataFeature="_sREVLvKfEeqHK7TZJcAcOA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRGKSfKfEeqHK7TZJcAcOA" name="weight" label="weight" dataFeature="_sREVMPKfEeqHK7TZJcAcOA"/>
       </components>
-      <components xsi:type="ui:TabularReferenceField" name="allCategories" label="allCategories" relationFeature="//@elements.4/@relations.1">
-        <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" dataFeature="//@elements.3/@elements.0/@attributes.0/@inherited"/>
-      </components>
-    </view>
-    <actorType/>
-  </elements>
-  <elements xsi:type="structure:TransferObjectType" name="InternalAP">
-    <relations xsi:type="structure:OneWayRelationMember" name="allInternationalOrders" target="_s8DTzP8MEem4dONaAfrVDg" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::InternationalOrder">
-      <inherited/>
-    </relations>
-    <relations xsi:type="structure:OneWayRelationMember" name="allShippers" target="_s8EiBv8MEem4dONaAfrVDg" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Shipper">
-      <inherited/>
-    </relations>
-    <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" memberType="TRANSIENT"/>
-    <view name="InternalAPView" label="InternalAPView">
-      <components xsi:type="ui:DataField" name="email" label="email" iconName="text_fields" dataFeature="//@elements.5/@attributes.0"/>
-      <components xsi:type="ui:TabularReferenceField" name="allInternationalOrders" label="allInternationalOrders" relationFeature="//@elements.5/@relations.0">
-        <columns xsi:type="ui:DataColumn" name="customsDescription" label="customsDescription" dataFeature="//@elements.3/@elements.2/@attributes.0/@inherited"/>
-        <columns xsi:type="ui:DataColumn" name="exciseTax" label="exciseTax" dataFeature="//@elements.3/@elements.2/@attributes.1/@inherited"/>
-        <columns xsi:type="ui:DataColumn" name="orderDate" label="orderDate" dataFeature="//@elements.3/@elements.6/@attributes.0/@inherited"/>
-        <columns xsi:type="ui:DataColumn" name="shipperName" label="shipperName" dataFeature="//@elements.3/@elements.6/@attributes.1/@inherited"/>
-        <columns xsi:type="ui:DataColumn" name="totalPrice" label="totalPrice" dataFeature="//@elements.3/@elements.6/@attributes.2/@inherited"/>
-        <columns xsi:type="ui:DataColumn" name="totalWeight" label="totalWeight" dataFeature="//@elements.3/@elements.6/@attributes.3/@inherited"/>
-      </components>
-      <components xsi:type="ui:TabularReferenceField" name="allShippers" label="allShippers" relationFeature="//@elements.5/@relations.1">
-        <columns xsi:type="ui:DataColumn" name="companyName" label="companyName" dataFeature="//@elements.3/@elements.5/@attributes.0/@inherited"/>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_sRGKSvKfEeqHK7TZJcAcOA" name="allCategories" label="allCategories" relationFeature="_sRGKQfKfEeqHK7TZJcAcOA">
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRGKS_KfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
       </components>
     </view>
-    <actorType/>
   </elements>
-  <elements xsi:type="structure:TransferObjectType" name="AuthExternalAP">
-    <relations xsi:type="structure:OneWayRelationMember" name="allProducts" target="_s8D6-P8MEem4dONaAfrVDg" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Product">
-      <inherited/>
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_sRGKTPKfEeqHK7TZJcAcOA" name="InternalAP" actorType="//@elements.3/@elements.11">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRGKTfKfEeqHK7TZJcAcOA" name="allInternationalOrders" target="_s8DTzP8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::InternationalOrder">
+      <inherited xmi:id="_sRGKTvKfEeqHK7TZJcAcOA"/>
     </relations>
-    <relations xsi:type="structure:OneWayRelationMember" name="allCategories" target="_JYpGxeq1EemUZMITjXqp8w" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Category">
-      <inherited/>
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRGKT_KfEeqHK7TZJcAcOA" name="allShippers" target="_s8EiBv8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Shipper">
+      <inherited xmi:id="_sRGKUPKfEeqHK7TZJcAcOA"/>
     </relations>
-    <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" memberType="TRANSIENT"/>
-    <actorType realm="sandbox">
-      <claims name="email" claimType="EMAIL" attribute="//@elements.6/@attributes.0"/>
-    </actorType>
+    <attributes xsi:type="structure:DataMember" xmi:id="_sRGKUfKfEeqHK7TZJcAcOA" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" memberType="TRANSIENT"/>
+    <view xmi:id="_sRGKUvKfEeqHK7TZJcAcOA" name="InternalAPView" label="InternalAPView">
+      <components xsi:type="ui:DataField" xmi:id="_sRGKU_KfEeqHK7TZJcAcOA" name="email" label="email" iconName="text_fields" dataFeature="_sRGKUfKfEeqHK7TZJcAcOA"/>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_sRGKVPKfEeqHK7TZJcAcOA" name="allInternationalOrders" label="allInternationalOrders" relationFeature="_sRGKTfKfEeqHK7TZJcAcOA">
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRGKVfKfEeqHK7TZJcAcOA" name="customsDescription" label="customsDescription" dataFeature="_sRDuCPKfEeqHK7TZJcAcOA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRGKVvKfEeqHK7TZJcAcOA" name="exciseTax" label="exciseTax" dataFeature="_sRDuCfKfEeqHK7TZJcAcOA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRGKV_KfEeqHK7TZJcAcOA" name="orderDate" label="orderDate" dataFeature="_sRE8MfKfEeqHK7TZJcAcOA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRGxMPKfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" dataFeature="_sRE8MvKfEeqHK7TZJcAcOA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRGxMfKfEeqHK7TZJcAcOA" name="totalPrice" label="totalPrice" dataFeature="_sRE8NPKfEeqHK7TZJcAcOA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRGxMvKfEeqHK7TZJcAcOA" name="totalWeight" label="totalWeight" dataFeature="_sRFjEfKfEeqHK7TZJcAcOA"/>
+      </components>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_sRGxM_KfEeqHK7TZJcAcOA" name="allShippers" label="allShippers" relationFeature="_sRGKT_KfEeqHK7TZJcAcOA">
+        <columns xsi:type="ui:DataColumn" xmi:id="_sRGxNPKfEeqHK7TZJcAcOA" name="companyName" label="companyName" dataFeature="_sRE8IvKfEeqHK7TZJcAcOA"/>
+      </components>
+    </view>
   </elements>
-  <elements xsi:type="structure:TransferObjectType" name="AuthInternalAP">
-    <relations xsi:type="structure:OneWayRelationMember" name="allInternationalOrders" target="_s8DTzP8MEem4dONaAfrVDg" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::InternationalOrder">
-      <inherited/>
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_sRGxNfKfEeqHK7TZJcAcOA" name="AuthExternalAP">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRGxNvKfEeqHK7TZJcAcOA" name="allProducts" target="_s8D6-P8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Product">
+      <inherited xmi:id="_sRGxN_KfEeqHK7TZJcAcOA"/>
     </relations>
-    <relations xsi:type="structure:OneWayRelationMember" name="allShippers" target="_s8EiBv8MEem4dONaAfrVDg" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Shipper">
-      <inherited/>
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRGxOPKfEeqHK7TZJcAcOA" name="allCategories" target="_JYpGxeq1EemUZMITjXqp8w" createable="true" updateable="true" deleteable="true" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Category">
+      <inherited xmi:id="_sRGxOfKfEeqHK7TZJcAcOA"/>
     </relations>
-    <attributes xsi:type="structure:DataMember" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="//@elements.2/@elements.5/@attributes.0" memberType="MAPPED"/>
-    <attributes xsi:type="structure:DataMember" name="dataMember" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_JYn4wOq1EemUZMITjXqp8w" getterExpression="" memberType="MAPPED">
-      <inherited/>
+    <attributes xsi:type="structure:DataMember" xmi:id="_sRGxOvKfEeqHK7TZJcAcOA" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" memberType="TRANSIENT"/>
+  </elements>
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_sRGxO_KfEeqHK7TZJcAcOA" name="AuthInternalAP" actorType="//@elements.3/@elements.10">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRGxPPKfEeqHK7TZJcAcOA" name="allInternationalOrders" target="_s8DTzP8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::InternationalOrder">
+      <inherited xmi:id="_sRGxPfKfEeqHK7TZJcAcOA"/>
+    </relations>
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRGxPvKfEeqHK7TZJcAcOA" name="allShippers" target="_s8EiBv8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Shipper">
+      <inherited xmi:id="_sRGxP_KfEeqHK7TZJcAcOA"/>
+    </relations>
+    <attributes xsi:type="structure:DataMember" xmi:id="_sRGxQPKfEeqHK7TZJcAcOA" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_sRAqkvKfEeqHK7TZJcAcOA" memberType="MAPPED"/>
+    <attributes xsi:type="structure:DataMember" xmi:id="_sRGxQfKfEeqHK7TZJcAcOA" name="dataMember" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_JYn4wOq1EemUZMITjXqp8w" getterExpression="" memberType="MAPPED">
+      <inherited xmi:id="_sRGxQvKfEeqHK7TZJcAcOA"/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" name="lastName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_JYn4w-q1EemUZMITjXqp8w" getterExpression="" memberType="MAPPED">
-      <inherited/>
+    <attributes xsi:type="structure:DataMember" xmi:id="_sRGxQ_KfEeqHK7TZJcAcOA" name="lastName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_JYn4w-q1EemUZMITjXqp8w" getterExpression="" memberType="MAPPED">
+      <inherited xmi:id="_sRGxRPKfEeqHK7TZJcAcOA"/>
     </attributes>
-    <mapping target="_JYmqgOq1EemUZMITjXqp8w"/>
-    <actorType realm="sandbox">
-      <claims name="email" claimType="EMAIL" attribute="//@elements.7/@attributes.0"/>
-    </actorType>
+    <mapping xmi:id="_sRGxRfKfEeqHK7TZJcAcOA" target="_JYmqgOq1EemUZMITjXqp8w"/>
   </elements>
 </namespace:Model>
