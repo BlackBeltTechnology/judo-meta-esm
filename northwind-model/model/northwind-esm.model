@@ -1020,14 +1020,14 @@
         <inherited xmi:id="_sRGKPfKfEeqHK7TZJcAcOA"/>
       </operations>
     </elements>
-    <elements xsi:type="accesspoint:ActorType" name="Admin" principal="_sRGKK_KfEeqHK7TZJcAcOA">
+    <elements xsi:type="accesspoint:ActorType" name="Admin" realm="" principal="_sRGKK_KfEeqHK7TZJcAcOA">
       <claims name="claim" claimType="EMAIL" attribute="_sRGKNvKfEeqHK7TZJcAcOA"/>
     </elements>
-    <elements xsi:type="accesspoint:ActorType" name="AuthInternalUser" principal="_sRGxO_KfEeqHK7TZJcAcOA">
+    <elements xsi:type="accesspoint:ActorType" name="AuthInternalUser" realm="sandbox" principal="_sRGxO_KfEeqHK7TZJcAcOA">
       <claims name="claim" claimType="EMAIL" attribute="_sRGxQPKfEeqHK7TZJcAcOA"/>
     </elements>
-    <elements xsi:type="accesspoint:ActorType" name="InternalUser" principal="_sRGKTPKfEeqHK7TZJcAcOA"/>
-    <elements xsi:type="accesspoint:ActorType" name="ExternalUser" principal="_sRGKPvKfEeqHK7TZJcAcOA"/>
+    <elements xsi:type="accesspoint:ActorType" name="InternalUser" realm="" principal="_sRGKTPKfEeqHK7TZJcAcOA"/>
+    <elements xsi:type="accesspoint:ActorType" name="ExternalUser" realm="" principal="_sRGKPvKfEeqHK7TZJcAcOA"/>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_sRGKPvKfEeqHK7TZJcAcOA" name="ExternalAP" actorType="//@elements.3/@elements.12">
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRGKP_KfEeqHK7TZJcAcOA" name="allProducts" target="_s8D6-P8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Product">
