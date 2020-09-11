@@ -10,4 +10,10 @@ context ESM!ActorType {
     	check: self.claims.forAll(c | self.principal.getAllAttributes().contains(c.attribute))
     	message: "Attributes referenced by claims must be members of the principal of actor type: " + self.name
     }
+    
+    constraint RealmIsDefinedIfNotAnonymous {
+    	guard: not self.isEffectiveAnonymous()
+    	check: self.realm.isDefined() and self.realm.trim() <> ""
+    	message: "Realm must be defined for non anonymous actor type: " + self.name
+    }
 }
