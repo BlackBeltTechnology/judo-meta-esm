@@ -258,7 +258,7 @@
         <genOperations ecoreOperation="esm.ecore#//structure/OneWayRelationMember/isDerived"
             body="if (this.getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED) return true;&#xA;if (this.getBinding() != null &amp;&amp; this.getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.MAPPED &amp;&amp; this.getBinding().getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED) return true;&#xA;return false;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/OneWayRelationMember/isCreateAllowed"
-            body="if (this.isDerived()) return false;&#xA;return super.isCreateAllowed();"/>
+            body="// if (this.isDerived()) return false; // -- temporarily commented&#xA;return super.isCreateAllowed();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/Generalization"/>
       <genClasses ecoreClass="esm.ecore#//structure/ClassReference">
