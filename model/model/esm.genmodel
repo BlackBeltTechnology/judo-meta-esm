@@ -288,6 +288,12 @@
             body="return this.isAccesspoint() &amp;&amp; this.getActorType().isDemo();"/>
         <genOperations ecoreOperation="esm.ecore#//structure/TransferObjectType/isAbstract"
             body="if (!this.isMapped()) return false;&#xA;return this.getMapping().getTarget().isAbstract();"/>
+        <genOperations documentation="" ecoreOperation="esm.ecore#//structure/TransferObjectType/setMappedEntity"
+            suppressedVisibility="false" body="Mapping m = this.getMapping();&#xA;if (newMappedEntity == null) {&#xA;&#x9;if (m != null) org.eclipse.emf.ecore.util.EcoreUtil.remove(m);&#xA;} else {&#xA;&#x9;if (m == null) {&#xA;&#x9;&#x9;m = hu.blackbelt.judo.meta.esm.structure.StructureFactory.eINSTANCE.createMapping();&#xA;&#x9;&#x9;this.setMapping(m);&#xA;&#x9;}&#xA;&#x9;m.setTarget(newMappedEntity);&#xA;}">
+          <genParameters ecoreParameter="esm.ecore#//structure/TransferObjectType/setMappedEntity/newMappedEntity"/>
+        </genOperations>
+        <genOperations ecoreOperation="esm.ecore#//structure/TransferObjectType/getMappedEntity"
+            suppressedVisibility="false" body="if (this.getMapping() == null) return null;&#xA;return (hu.blackbelt.judo.meta.esm.structure.EntityType)this.getMapping().getTarget();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/InvariantConstraint">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/InvariantConstraint/expression"/>
@@ -323,6 +329,10 @@
             body="return (hu.blackbelt.judo.meta.esm.structure.RelationFeature)this.eContainer();"/>
         <genOperations ecoreOperation="esm.ecore#//structure/InheritedRelationFeatureReference/isEnabled"
             body="return false;"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//structure/MappedEntityInterface">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//structure/MappedEntityInterface/mappedEntity"/>
       </genClasses>
     </nestedGenPackages>
     <nestedGenPackages prefix="Script" basePackage="hu.blackbelt.judo.meta.esm" resource="XMI"
@@ -465,6 +475,18 @@
             body="if (!this.isOperationCompatible(operation)) return false;&#xA;return this.getName().equalsIgnoreCase(operation.getName());">
           <genParameters ecoreParameter="esm.ecore#//operation/Operation/isOperationIdentical/operation"/>
         </genOperations>
+        <genOperations ecoreOperation="esm.ecore#//operation/Operation/getInputType"
+            body="if (this.getInput() == null) return null;&#xA;return (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.getInput().getTarget();"/>
+        <genOperations ecoreOperation="esm.ecore#//operation/Operation/setInputType"
+            body="Parameter p = this.getInput();&#xA;if (newInputType == null) {&#xA;&#x9;if (p != null) org.eclipse.emf.ecore.util.EcoreUtil.remove(p);&#xA;} else {&#xA;&#x9;if (p == null) {&#xA;&#x9;&#x9;p = hu.blackbelt.judo.meta.esm.operation.OperationFactory.eINSTANCE.createParameter();&#xA;&#x9;&#x9;this.setInput(p);&#xA;&#x9;}&#xA;&#x9;p.setTarget(newInputType);&#xA;}">
+          <genParameters ecoreParameter="esm.ecore#//operation/Operation/setInputType/newInputType"/>
+        </genOperations>
+        <genOperations ecoreOperation="esm.ecore#//operation/Operation/getOutputType"
+            body="if (this.getOutput() == null) return null;&#xA;return (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.getOutput().getTarget();"/>
+        <genOperations ecoreOperation="esm.ecore#//operation/Operation/setOutputType"
+            body="Parameter p = this.getOutput();&#xA;if (newOutputType == null) {&#xA;&#x9;if (p != null) org.eclipse.emf.ecore.util.EcoreUtil.remove(p);&#xA;} else {&#xA;&#x9;if (p == null) {&#xA;&#x9;&#x9;p = hu.blackbelt.judo.meta.esm.operation.OperationFactory.eINSTANCE.createParameter();&#xA;&#x9;&#x9;this.setOutput(p);&#xA;&#x9;}&#xA;&#x9;p.setTarget(newOutputType);&#xA;}">
+          <genParameters ecoreParameter="esm.ecore#//operation/Operation/setOutputType/newOutputType"/>
+        </genOperations>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//operation/OperationReference">
         <genOperations ecoreOperation="esm.ecore#//operation/OperationReference/getMember"
@@ -477,6 +499,12 @@
             body="return false;"/>
         <genOperations ecoreOperation="esm.ecore#//operation/InheritedOperationReference/getMember"
             body="return (hu.blackbelt.judo.meta.esm.operation.Operation)this.eContainer();"/>
+      </genClasses>
+      <genClasses image="false" ecoreClass="esm.ecore#//operation/ParameterTypesInterface">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//operation/ParameterTypesInterface/inputType"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//operation/ParameterTypesInterface/outputType"/>
       </genClasses>
     </nestedGenPackages>
     <nestedGenPackages prefix="Ui" basePackage="hu.blackbelt.judo.meta.esm" resource="XMI"

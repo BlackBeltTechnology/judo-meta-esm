@@ -241,7 +241,7 @@
     <eClassifiers xsi:type="ecore:EClass" name="Mapping" eSuperTypes="#//structure/ClassReference">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="filter" eType="#//expression/LogicalExpression"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="TransferObjectType" eSuperTypes="#//structure/Class">
+    <eClassifiers xsi:type="ecore:EClass" name="TransferObjectType" eSuperTypes="#//structure/Class #//structure/MappedEntityInterface">
       <eOperations name="isMapped" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="getOperationReferenceByName" eType="#//operation/OperationReference">
         <eParameters name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
@@ -249,6 +249,10 @@
       <eOperations name="isAccesspoint" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isDemoAccesspoint" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isAbstract" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="setMappedEntity">
+        <eParameters name="newMappedEntity" eType="#//structure/EntityType"/>
+      </eOperations>
+      <eOperations name="getMappedEntity" eType="#//structure/EntityType"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="mapping" eType="#//structure/Mapping"
           containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="operations" upperBound="-1"
@@ -305,6 +309,11 @@
         eSuperTypes="#//structure/RelationFeatureReference">
       <eOperations name="getMember" lowerBound="1" eType="#//structure/RelationFeature"/>
       <eOperations name="isEnabled" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="MappedEntityInterface" abstract="true"
+        interface="true">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="mappedEntity" eType="#//structure/EntityType"
+          transient="true"/>
     </eClassifiers>
   </eSubpackages>
   <eSubpackages name="script" nsURI="http://blackbelt.hu/judo/meta/esm/script" nsPrefix="script">
@@ -403,7 +412,7 @@
     <eClassifiers xsi:type="ecore:EClass" name="Parameter" eSuperTypes="#//structure/ReferenceTypedElement">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="Operation" eSuperTypes="#//namespace/NamedElement #//operation/OperationReference">
+    <eClassifiers xsi:type="ecore:EClass" name="Operation" eSuperTypes="#//namespace/NamedElement #//operation/OperationReference #//operation/ParameterTypesInterface">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="getParametersDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="getSeparator" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
@@ -421,6 +430,14 @@
       </eOperations>
       <eOperations name="isOperationIdentical" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
         <eParameters name="operation" eType="#//operation/Operation"/>
+      </eOperations>
+      <eOperations name="getInputType" eType="#//structure/TransferObjectType"/>
+      <eOperations name="setInputType">
+        <eParameters name="newInputType" eType="#//structure/TransferObjectType"/>
+      </eOperations>
+      <eOperations name="getOutputType" eType="#//structure/TransferObjectType"/>
+      <eOperations name="setOutputType">
+        <eParameters name="newOutputType" eType="#//structure/TransferObjectType"/>
       </eOperations>
       <eStructuralFeatures xsi:type="ecore:EReference" name="faults" upperBound="-1"
           eType="#//operation/Parameter" containment="true"/>
@@ -458,6 +475,13 @@
     <eClassifiers xsi:type="ecore:EClass" name="InheritedOperationReference" eSuperTypes="#//operation/OperationReference">
       <eOperations name="isEnabled" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="getMember" lowerBound="1" eType="#//operation/Operation"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="ParameterTypesInterface" abstract="true"
+        interface="true">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="inputType" eType="#//structure/TransferObjectType"
+          transient="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="outputType" eType="#//structure/TransferObjectType"
+          transient="true"/>
     </eClassifiers>
   </eSubpackages>
   <eSubpackages name="ui" nsURI="http://blackbelt.hu/judo/meta/esm/ui" nsPrefix="ui">
