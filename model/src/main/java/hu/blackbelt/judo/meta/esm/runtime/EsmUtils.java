@@ -1,5 +1,6 @@
 package hu.blackbelt.judo.meta.esm.runtime;
 
+import java.lang.Class;
 import java.util.*;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
@@ -7,6 +8,9 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
+import hu.blackbelt.judo.meta.esm.accesspoint.Access;
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
+import hu.blackbelt.judo.meta.esm.structure.*;
 import org.eclipse.emf.common.notify.Notifier;
 import org.eclipse.emf.common.util.BasicEList;
 import org.eclipse.emf.common.util.ECollections;
@@ -26,13 +30,6 @@ import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
-import hu.blackbelt.judo.meta.esm.structure.DataMember;
-import hu.blackbelt.judo.meta.esm.structure.EntityType;
-import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
-import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
-import hu.blackbelt.judo.meta.esm.structure.MemberType;
-import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
-import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
 
 public class EsmUtils {
 
@@ -46,7 +43,7 @@ public class EsmUtils {
         // Dummy constructor for eclipse. It has to be defined in plugin.xml to be able to access the class itself,
         // but the working instance is created by the esm-plugin-validator.evl
     }
-    
+
     /**
      * Checks whether a given string is a regular expression
      *
@@ -82,7 +79,7 @@ public class EsmUtils {
 
         return fqName;
     }
-    
+
     /**
      * Get the fully qualified name of a transfer operation.
      *
@@ -92,7 +89,7 @@ public class EsmUtils {
     public static String getTransferOperationFQName(Operation operation) {
         return getNamespaceElementFQName((NamespaceElement) operation.eContainer()) + OPERATION_SEPARATOR + operation.getName();
     }
-    
+
     /**
      * Get the fully qualified name of a one way relation member
      *
@@ -102,7 +99,7 @@ public class EsmUtils {
     public static String getOneWayRelationFQName(OneWayRelationMember relation) {
     	return getNamespaceElementFQName((NamespaceElement) relation.eContainer()) + FEATURE_SEPARATOR + relation.getName();
     }
-    
+
     /**
      * Get the fully qualified name of a data member
      *
@@ -141,7 +138,7 @@ public class EsmUtils {
         foundSuperTypes.addAll(newSuperTypes);
         newSuperTypes.forEach(s -> addSuperTypes(s, foundSuperTypes));
     }
-    
+
     /**
      * Get list of all data members of a given type, including inherited data members.
      *
@@ -161,7 +158,7 @@ public class EsmUtils {
                 .collect(Collectors.toSet()));
     	return dataMembers;
     }
-    
+
     /**
      * Get list of all relation features of a given type, including inherited relation features.
      *
@@ -186,7 +183,7 @@ public class EsmUtils {
     public static List<String> getAllDataMemberAndRelationFeatureNames(final hu.blackbelt.judo.meta.esm.structure.Class type) {
     	return Stream.concat(getAllDataMembers(type).stream(),getAllRelationFeatures(type).stream()).map(m -> m.getName()).collect(Collectors.toList());
     }
-    
+
     /**
      * Get list of all one way relation members of a given type, including inherited one way relation members.
      *
@@ -199,7 +196,7 @@ public class EsmUtils {
     			.filter(r -> r instanceof OneWayRelationMember)
     			.map(r -> (OneWayRelationMember)r)
     			.collect(Collectors.toSet()));
-    	
+
     	oneWayRelationMembers.addAll(getAllSuperTypes(type).stream()
                 .flatMap(e -> e.getRelations().stream())
                 .filter(r -> r instanceof OneWayRelationMember)
@@ -207,7 +204,7 @@ public class EsmUtils {
                 .collect(Collectors.toSet()));
     	return oneWayRelationMembers;
     }
-    
+
     /**
      * Get the set of the names of relations and attributes which are required members of an Entity Type, but not bound to corresponding relations and attributes of the mapping Transfer Object Type
      *
@@ -216,22 +213,22 @@ public class EsmUtils {
      */
     public static Set<String> getUnboundRequiredFeaturesOfMappingTarget(final TransferObjectType transferObject) {
     	if (transferObject instanceof EntityType || !transferObject.isMapped()) return new HashSet<String>();
-    	
+
     	Stream<String> rNames = getAllRelationFeatures(transferObject.getMapping().getTarget()).stream()
     			.filter(r -> r.getLower() > 0 && isStored(r))
     			.map(r -> r.getName());
     	Stream<String> aNames = getAllDataMembers(transferObject.getMapping().getTarget()).stream()
     			.filter(a -> a.isRequired() && isStored(a))
     			.map(r -> r.getName());
-    	
+
     	Set<OneWayRelationMember> boundRelations = getAllOneWayRelationMembers(transferObject).stream()
     			.filter(r -> r.getMemberType() == MemberType.MAPPED).collect(Collectors.toSet());
     	Set<DataMember> boundAttributes = getAllDataMembers(transferObject).stream()
     			.filter(a -> a.getMemberType() == MemberType.MAPPED).collect(Collectors.toSet());
-    	
+
     	Set<String> names = Stream.concat(rNames, aNames).collect(Collectors.toSet());
-    	
-    	names.removeIf(n -> boundRelations.stream().anyMatch(r -> r.getBinding() != null && r.getBinding().getName().equalsIgnoreCase(n)) || 
+
+    	names.removeIf(n -> boundRelations.stream().anyMatch(r -> r.getBinding() != null && r.getBinding().getName().equalsIgnoreCase(n)) ||
     						boundAttributes.stream().anyMatch(a -> a.getBinding() != null && a.getBinding().getName().equalsIgnoreCase(n)));
     	return names;
     }
@@ -261,7 +258,7 @@ public class EsmUtils {
                 .map(r -> r.getName())
                 .collect(Collectors.toSet());
     }
-    
+
     /**
      * Get set of all inherited static operation names of a given type.
      *
@@ -275,7 +272,7 @@ public class EsmUtils {
                 .map(r -> r.getName())
                 .collect(Collectors.toSet());
     }
-    
+
     /**
      * Get set of all inherited non static operation names of a given type.
      *
@@ -289,7 +286,7 @@ public class EsmUtils {
                 .map(n -> n.getName())
                 .collect(Collectors.toSet());
     }
-    
+
     /**
      * Get set of all inherited operation names of a given type.
      *
@@ -330,7 +327,7 @@ public class EsmUtils {
                 .map(n -> n.getName())
                 .collect(Collectors.toSet());
     }
-    
+
     /**
      * Get set of all inherited named element names including operation names of a given type.
      *
@@ -338,7 +335,7 @@ public class EsmUtils {
      * @return set of the names of inherited named elements excluding operation names
      */
     public static Set<String> getInheritedNamedElementNamesWithoutOperations(final hu.blackbelt.judo.meta.esm.structure.Class type) {
-       if (type instanceof EntityType) 
+       if (type instanceof EntityType)
     	    	return Stream.of(getInheritedAttributeNames(type),
                 getInheritedRelationNames(type),
                 getInheritedSequenceNames((EntityType)type),
@@ -350,7 +347,7 @@ public class EsmUtils {
                .flatMap(s -> s.stream())
                .collect(Collectors.toSet());
     }
-    
+
     /**
      * Get set of all inherited named element names including operation names of a given type.
      *
@@ -358,7 +355,7 @@ public class EsmUtils {
      * @return set of the names of inherited named elements including operation names
      */
     public static Set<String> getInheritedNamedElementNamesWithOperations(final hu.blackbelt.judo.meta.esm.structure.Class type) {
-       if (type instanceof EntityType) 
+       if (type instanceof EntityType)
     	    	return Stream.of(getInheritedAttributeNames(type),
                 getInheritedRelationNames(type),
                 getInheritedSequenceNames((EntityType)type),
@@ -392,7 +389,7 @@ public class EsmUtils {
                 });
         return operations;
     }
-    
+
     /**
      * Get list of all inherited abstract operations of a given type by name.
      *
@@ -412,7 +409,7 @@ public class EsmUtils {
                 });
         return operations;
     }
-    
+
     /**
      * Get list of all inherited static operations of a given type by name.
      *
@@ -432,7 +429,7 @@ public class EsmUtils {
                 });
         return operations;
     }
-    
+
     /**
      * Get list of all inherited non static operations of a given type by name.
      *
@@ -452,7 +449,7 @@ public class EsmUtils {
                 });
         return operations;
     }
-    
+
     /**
      * Get list of the names of abstract operations which have no implementation
      *
@@ -464,14 +461,14 @@ public class EsmUtils {
         final List<String> abstractOperations = getAllOperationsOfEntityType(entityType,false,false).stream().map(op -> op.getName()).collect(Collectors.toList());
         return abstractOperations.stream().filter(op -> !nonAbstractOperations.contains(op)).collect(Collectors.toList());
     }
-    
+
     /**
      * Get list of the names of operations that are inherited from multiple bases and have no implementation.
      *
      * @param transferObjectType transfer object type
      * @return list of the names of operations that are inherited from multiple bases and have no implementation
      */
-    public static List<String> getAllMultipleInheritedOperationsWithoutImplementation(final TransferObjectType transferObjectType) {    	
+    public static List<String> getAllMultipleInheritedOperationsWithoutImplementation(final TransferObjectType transferObjectType) {
     	return getInheritedNonStaticOperationNames(transferObjectType).stream().filter(n -> getInheritedNonStaticOperationsByName(transferObjectType,n).size() > 1 &&
     			!transferObjectType.getOperations().stream().filter(o -> o.getName().equals(n) && !o.getOperationType().equals(OperationType.STATIC)).findAny().isPresent() ).collect(Collectors.toList());
     }
@@ -534,7 +531,7 @@ public class EsmUtils {
 
         return operationsCollected;
     }
-    
+
     /**
      * Get list of all static/non static and implemented/not implemented operations of a transfer object type
      *
@@ -572,7 +569,7 @@ public class EsmUtils {
 
         return operationsCollected;
     }
-    
+
     /**
      * Get list of all operations (including inherited operations) of a transfer object type
      *
@@ -586,7 +583,7 @@ public class EsmUtils {
         visited.add(transferObjectType);
         return collectInheritedOperations(transferObjectType, operationsCollected, visited);
     }
-    
+
     private static EList<Operation> collectInheritedOperations(final TransferObjectType transferObjectType, final EList<Operation> operationsCollected, final EList<TransferObjectType> visited) {
         final List<Operation> newOperations = transferObjectType.getOperations().stream()
                 .filter(op -> !operationsCollected.stream().anyMatch(oc -> Objects.equals(oc.getName(), op.getName())))
@@ -656,7 +653,7 @@ public class EsmUtils {
             return Optional.empty();
         }
     }
-    
+
     /**
      * Check if the parameters of the operation match the parameters of its binding
      *
@@ -672,33 +669,33 @@ public class EsmUtils {
         	return parametersAreCompatible(transferOperation, op.get());
         }
     }
-    
+
     /**
-     * Compares input, output and fault parameters of two operations. 
+     * Compares input, output and fault parameters of two operations.
      *
      * @param op1 	operation, op2	operation
-     * @return true if the input, output and fault types and cardinalities are the same for both operations 
+     * @return true if the input, output and fault types and cardinalities are the same for both operations
      */
     public static boolean parametersAreCompatible(final Operation op1, final Operation op2) {
     	if (op1.getInput() != null)
-    	{ 
+    	{
     		if (op2.getInput() == null) return false;
     		if (!op1.getInput().getTarget().equals(op2.getInput().getTarget())) return false;
-    		if (op1.getInput().getLower() != op2.getInput().getLower() || 
+    		if (op1.getInput().getLower() != op2.getInput().getLower() ||
         			op1.getInput().getUpper() != op2.getInput().getUpper() ) return false;
     	} else if (op2.getInput() != null) return false;
-    	
+
     	if (op1.getOutput() != null)
-    	{ 
+    	{
     		if (op2.getOutput() == null) return false;
     		if (!op1.getOutput().getTarget().equals(op2.getOutput().getTarget())) return false;
-    		if (op1.getOutput().getLower() != op2.getOutput().getLower() || 
+    		if (op1.getOutput().getLower() != op2.getOutput().getLower() ||
     			op1.getOutput().getUpper() != op2.getOutput().getUpper() ) return false;
     	} else if (op2.getOutput() != null) return false;
-    		
+
     	if (op1.getFaults().size() != op2.getFaults().size()) return false;
     	else if (op1.getFaults().isEmpty() && op2.getFaults().isEmpty()) return true;
-    	
+
     	return op1.getFaults().stream()
     			.allMatch( f -> op2.getFaults().stream()
     								.anyMatch(f2 -> f.getTarget().equals(f2.getTarget()) &&
@@ -709,11 +706,11 @@ public class EsmUtils {
     			.allMatch( f -> op1.getFaults().stream()
     							.anyMatch(f1 -> f.getTarget().equals(f1.getTarget()) &&
     											f.getLower() == f1.getLower() &&
-    											f.getUpper() == f1.getUpper())); 
+    											f.getUpper() == f1.getUpper()));
     }
-    
+
     /**
-     * Get the set of all transfer object types that can be reached through one or more relations from an access point 
+     * Get the set of all transfer object types that can be reached through one or more relations from an access point
      *
      * @param accessPoint transfer object type
      * @return empty set if the accessPoint is not an accessPoint, otherwise the set of transfer object types exposed by the accessPoint
@@ -728,7 +725,7 @@ public class EsmUtils {
             return foundTransferObjectTypes;
     	}
     }
-    
+
     /**
      * Adds the transfer object types exposed by type to the set foundTransferObjectTypes.
      *
@@ -756,7 +753,7 @@ public class EsmUtils {
     	Set<RelationFeature> relations = types.stream().flatMap(r -> r.getAllRelations().stream()).collect(Collectors.toSet());
     	return relations;
     }
-    
+
     /**
      * Get the set of transfer object types that are the descendants of a given transfer object type
      *
@@ -827,7 +824,7 @@ public class EsmUtils {
     }
 
     /**
-     * Get the set of all transfer object types that can be reached through one or more relations or through operation outputs from an access point 
+     * Get the set of all transfer object types that can be reached through one or more relations or through operation outputs from an access point
      *
      * @param accessPoint transfer object type
      * @return empty set if the accessPoint is not an accessPoint, otherwise the set of transfer object types exposed by the accessPoint through relations and operation outputs
@@ -851,26 +848,26 @@ public class EsmUtils {
      */
     private static void addExposedTransferObjectTypesIncludingOutputTypes(final TransferObjectType type,
                                       final Set<TransferObjectType> foundTransferObjectTypes) {
-    	
+
         final Set<TransferObjectType> newTransferObjectTypes =
         		type.getAllRelations().stream()
         		.map(r -> (TransferObjectType)r.getTarget()).filter(t -> !foundTransferObjectTypes.contains(t))
         		.collect(Collectors.toSet());
         foundTransferObjectTypes.addAll(newTransferObjectTypes);
-        
+
         final Set<TransferObjectType> newOutputs = getAllOperations(type).stream()
         		.filter(o -> o.getOutput() != null)
         		.map(o -> (TransferObjectType)o.getOutput().getTarget()).filter(t -> !foundTransferObjectTypes.contains(t))
         		.collect(Collectors.toSet());
-        
+
         newTransferObjectTypes.addAll(newOutputs);
-        
+
         foundTransferObjectTypes.addAll(newTransferObjectTypes);
-        
+
         newTransferObjectTypes.forEach(t -> addExposedTransferObjectTypesIncludingOutputTypes(t, foundTransferObjectTypes));
-    
+
     }
-    
+
     /**
      * Get the set of operations that are exposed by an accessPoint
      *
@@ -945,7 +942,7 @@ public class EsmUtils {
         return StreamSupport.stream(esmContents.spliterator(), true).filter(e -> clazz.isAssignableFrom(e.getClass()))
                 .map(e -> (T) e);
     }
-    
+
     /**
      * Get the target create/update range can be queried in the given transfer object / entity relation
      * @param relation
@@ -955,11 +952,11 @@ public class EsmUtils {
         boolean rangeAllowed = false;
         if (relation instanceof OneWayRelationMember) {
             if (relation.eContainer() instanceof EntityType) {
-                rangeAllowed = !relation.isComposition() 
+                rangeAllowed = !relation.isComposition()
                 		&& relation.getMemberType() == MemberType.STORED;
             } else if (relation.eContainer() instanceof TransferObjectType) {
-                rangeAllowed = relation.getMemberType() == MemberType.MAPPED 
-                		&& !relation.getBinding().isComposition() 
+                rangeAllowed = relation.getMemberType() == MemberType.MAPPED
+                		&& !relation.getBinding().isComposition()
                 		&& relation.getBinding().getMemberType() == MemberType.STORED;
             }
         } else if (relation instanceof TwoWayRelationMember) {
@@ -979,8 +976,8 @@ public class EsmUtils {
             if (relation.eContainer() instanceof EntityType) {
                 containment = relation.isComposition();
             } else if (relation.eContainer() instanceof TransferObjectType) {
-                containment = relation.getMemberType() == MemberType.MAPPED 
-                		&& relation.getBinding().isComposition() 
+                containment = relation.getMemberType() == MemberType.MAPPED
+                		&& relation.getBinding().isComposition()
                 		&& ((TransferObjectType) relation.getTarget()).getMapping() != null;
             }
         }
@@ -988,7 +985,7 @@ public class EsmUtils {
     }
 
     /**
-     * Get the relation partner when the relation is two way relation 
+     * Get the relation partner when the relation is two way relation
      * or the mapped relation is two way relation.
      * @param relation
      * @return
@@ -997,7 +994,7 @@ public class EsmUtils {
         RelationFeature entityPartner = null;
         if (relation instanceof TwoWayRelationMember) {
             entityPartner = ((TwoWayRelationMember) relation).getPartner();
-        } else if (relation.getMemberType() == MemberType.MAPPED 
+        } else if (relation.getMemberType() == MemberType.MAPPED
         		&& relation.getBinding() instanceof TwoWayRelationMember) {
             entityPartner = ((TwoWayRelationMember) relation.getBinding()).getPartner();
         }
@@ -1023,7 +1020,7 @@ public class EsmUtils {
             s.createRemoveAllTransferOperationForRelation(relation, s.createRemoveAllOperationForRelation(relation));
         }
     }
-     */	
+     */
 
     /**
      * Check when set can be called the relation.
@@ -1046,7 +1043,7 @@ public class EsmUtils {
         // if (relation.upper == 1) {
         // if (relation.lower == 0 and (not containment or s.isDeleteAllowed()) and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) 
         return relation.getUpper() == 1
-        		&& relation.getLower() == 0 
+        		&& relation.getLower() == 0
         		&& (!isContainment(relation) || sourceRelation.isDeleteAllowed())
         		&& partnerCardinalityIsChangeable(relation);
 	}
@@ -1087,7 +1084,7 @@ public class EsmUtils {
 	public static boolean isCardinalityChangeable(RelationFeature relation) {
 		return relation.getUpper() != 1 && relation.getLower() != relation.getUpper();
 	}
-	
+
     /**
      * Check if the partner relation's cardinality allows adding and removing elements.
      * @param relation
@@ -1098,7 +1095,7 @@ public class EsmUtils {
 		return partner == null
 				|| partner.getLower() != partner.getUpper();
 	}
-	
+
     /**
      * Get the list of possibly updateable relation features through a relation
      * @param relation
@@ -1108,7 +1105,7 @@ public class EsmUtils {
 		EList<RelationFeature> updateableRelations = new UniqueEList<>();
 		updateableRelations.addAll(
 				relation.getTarget().getAllRelations().stream()
-					.filter(r -> 
+					.filter(r ->
 						r.getTarget().isMapped()
 						&& !r.isReadOnly()
 						&& (resolvePartner(r) == null || !resolvePartner(r).equals(relation)))
@@ -1125,7 +1122,7 @@ public class EsmUtils {
     	return relation.getMemberType().equals(MemberType.STORED) ||
     			(relation.getMemberType().equals(MemberType.MAPPED) && relation.getBinding() != null && relation.getBinding().getMemberType().equals(MemberType.STORED));
     }
-    
+
     /**
      * Check whether an attribute is stored or mapping a stored attribute
      * @param attribute
@@ -1135,7 +1132,22 @@ public class EsmUtils {
     	return attribute.getMemberType().equals(MemberType.STORED) ||
     			(attribute.getMemberType().equals(MemberType.MAPPED) && attribute.getBinding() != null && ((DataMember)attribute.getBinding()).getMemberType().equals(MemberType.STORED));
     }
-    
+
+    public static boolean isListSupported(ReferenceTypedElement referenceTypedElement) {
+        return ((referenceTypedElement instanceof Access) && (referenceTypedElement.eContainer() instanceof ActorType) ||
+                (referenceTypedElement instanceof RelationFeature)
+                        && (MemberType.STORED.equals(((RelationFeature) referenceTypedElement).getMemberType()) ||
+                        MemberType.DERIVED.equals(((RelationFeature) referenceTypedElement).getMemberType()) ||
+                        MemberType.MAPPED.equals(((RelationFeature) referenceTypedElement).getMemberType())
+                                && (MemberType.STORED.equals((((RelationFeature) referenceTypedElement).getBinding()).getMemberType()) ||
+                                MemberType.DERIVED.equals((((RelationFeature) referenceTypedElement).getBinding()).getMemberType())
+                        ))
+                        && (referenceTypedElement.eContainer() instanceof TransferObjectType)
+                        && ((TransferObjectType) referenceTypedElement.eContainer()).getMapping() != null)
+                && (referenceTypedElement.getTarget() instanceof TransferObjectType) &&
+                ((TransferObjectType) referenceTypedElement.getTarget()).getMapping() != null;
+    }
+
     /**
      * Rate of two doubles. Used to check consistency of duration units.
      */
