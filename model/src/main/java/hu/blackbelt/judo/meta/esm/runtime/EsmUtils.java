@@ -1176,7 +1176,7 @@ public class EsmUtils {
 
     public static boolean isUpdateSupported(TransferObjectType transferObjectType) {
         return transferObjectType.getMapping() != null &&
-                getAllContents(transferObjectType, RelationFeature.class)
+                getAllContents(transferObjectType, ReferenceTypedElement.class)
                         .anyMatch(r -> EcoreUtil.equals(transferObjectType, r.getTarget()) &&
                                 r.isUpdateAllowed()
                         );
@@ -1188,7 +1188,7 @@ public class EsmUtils {
 
     public static boolean isDeleteSupported(TransferObjectType transferObjectType) {
         return transferObjectType.getMapping() != null &&
-                getAllContents(transferObjectType, RelationFeature.class)
+                getAllContents(transferObjectType, ReferenceTypedElement.class)
                         .anyMatch(r -> EcoreUtil.equals(transferObjectType, r.getTarget()) &&
                                 r.isDeleteAllowed()
                         );
@@ -1226,7 +1226,7 @@ public class EsmUtils {
             return false;
         } else if ((referenceTypedElement.eContainer() instanceof TransferObjectType) && (referenceTypedElement instanceof RelationFeature)) {
             return (isUpdateSupported((TransferObjectType) referenceTypedElement.eContainer()) ||
-                    getAllContents(referenceTypedElement, RelationFeature.class)
+                    getAllContents(referenceTypedElement, ReferenceTypedElement.class)
                             .anyMatch(r -> EcoreUtil.equals(referenceTypedElement.eContainer(), r.getTarget()) &&
                                     isCreateSupported(r)
                             )) &&
