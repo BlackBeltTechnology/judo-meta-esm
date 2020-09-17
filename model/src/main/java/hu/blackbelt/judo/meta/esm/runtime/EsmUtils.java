@@ -1171,14 +1171,15 @@ public class EsmUtils {
     }
 
     public static boolean isRefreshSupported(TransferObjectType transferObjectType) {
-        return true;
+        return transferObjectType.getMapping() != null;
     }
 
     public static boolean isUpdateSupported(TransferObjectType transferObjectType) {
-        return getAllContents(transferObjectType, RelationFeature.class)
-                .anyMatch(r -> EcoreUtil.equals(transferObjectType, r.getTarget()) &&
-                        r.isUpdateAllowed()
-                );
+        return transferObjectType.getMapping() != null &&
+                getAllContents(transferObjectType, RelationFeature.class)
+                        .anyMatch(r -> EcoreUtil.equals(transferObjectType, r.getTarget()) &&
+                                r.isUpdateAllowed()
+                        );
     }
 
     public static boolean isValidateUpdateSupported(TransferObjectType transferObjectType) {
@@ -1186,10 +1187,11 @@ public class EsmUtils {
     }
 
     public static boolean isDeleteSupported(TransferObjectType transferObjectType) {
-        return getAllContents(transferObjectType, RelationFeature.class)
-                .anyMatch(r -> EcoreUtil.equals(transferObjectType, r.getTarget()) &&
-                        r.isDeleteAllowed()
-                );
+        return transferObjectType.getMapping() != null &&
+                getAllContents(transferObjectType, RelationFeature.class)
+                        .anyMatch(r -> EcoreUtil.equals(transferObjectType, r.getTarget()) &&
+                                r.isDeleteAllowed()
+                        );
     }
 
     public static boolean isSetReferenceSupported(ReferenceTypedElement referenceTypedElement) {
