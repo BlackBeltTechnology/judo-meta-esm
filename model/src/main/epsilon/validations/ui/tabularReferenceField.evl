@@ -1,0 +1,7 @@
+context ESM!TabularReferenceField {
+
+	critique RelationFeatureTargetShouldHaveTableIfTargetDefinedTabular {
+		check: self.targetDefinedTabular implies self.relationFeature.getMember().target.table.isDefined()
+		message: "Relation feature of target defined tabular: " + self.name + " should reference a transfer object type with table."
+	}
+}
