@@ -1,8 +1,13 @@
 context ESM!ActorType {
 
+	constraint PrincipalIsDefined {
+        check: self.principal.isDefined()
+        message: "Principal of actor type: " + self.name + " must be defined."
+    }
+    
     constraint AtLeastOneClaimAttributeIsIdentifier {
-    	guard: self.principal.isMapped()
-        check: self.getIdentifier().isDefined()
+    	guard: self.satisfies("PrincipalIsDefined")
+        check: self.principal.isMapped() implies self.getIdentifier().isDefined()
         message: "At least one claim must reference a identifier attribute in actor type: " + self.name
     }
     

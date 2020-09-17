@@ -70,6 +70,32 @@ public class EsmValidationAccesspointTest {
             throw ex;
         }
     }
+    
+    @Test
+    void testPrincipalIsDefined() throws Exception {
+        log.info("Testing constraint: PrincipalIsDefined");
+
+        final EntityType entity = newEntityTypeBuilder()
+                .withName("entity")
+                .build();
+        useEntityType(entity)
+        	.withMapping(newMappingBuilder().withTarget(entity).build())
+        	.build();
+    	
+        ActorType actor = newActorTypeBuilder()
+        		.withName("actor")
+        		.withAnonymous(true)
+        		.build();
+
+        final Model model = newModelBuilder()
+        		.withName("model")
+                .withElements(Arrays.asList(entity, actor))
+                .build();
+
+        esmModel.addContent(model);
+        runEpsilon(ImmutableList.of("PrincipalIsDefined|Principal of actor type: actor must be defined."),
+                Collections.emptyList());
+    }
 
     @Test
     void testAtLeastOneClaimAttributeIsIdentifier() throws Exception {
