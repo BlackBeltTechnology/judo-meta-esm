@@ -1231,9 +1231,14 @@ public class EsmUtils {
                     getAllContents(relationFeature, ReferenceTypedElement.class)
                             .anyMatch(r -> EcoreUtil.equals(relationFeature.eContainer(), r.getTarget()) &&
                                     isCreateSupported(r)
-                            )) &&
-                    (relationFeature).getBinding() != null &&
-                    !(relationFeature).getBinding().isComposition();
+                            ))
+                    && relationFeature.getRangeExpression() != null && !relationFeature.getRangeExpression().trim().isEmpty()
+                    && (MemberType.STORED.equals(relationFeature.getMemberType())
+                    && !relationFeature.isComposition() ||
+                    MemberType.MAPPED.equals(relationFeature.getMemberType())
+                            && relationFeature.getBinding() != null
+                            && MemberType.STORED.equals(relationFeature.getBinding().getMemberType())
+                            && !relationFeature.getBinding().isComposition());
         } else {
             throw new IllegalStateException("Unsupported reference type");
         }
