@@ -1194,44 +1194,45 @@ public class EsmUtils {
                         );
     }
 
-    public static boolean isSetReferenceSupported(ReferenceTypedElement referenceTypedElement) {
-        if (referenceTypedElement.eContainer() instanceof ActorType) {
-            return false;
-        } else if ((referenceTypedElement.eContainer() instanceof TransferObjectType) && (referenceTypedElement instanceof RelationFeature)) {
-            return isUpdateSupported((TransferObjectType) referenceTypedElement.eContainer()) &&
-                    ((RelationFeature) referenceTypedElement).getBinding() != null &&
-                    !((RelationFeature) referenceTypedElement).getBinding().isComposition();
+    public static boolean isSetReferenceSupported(RelationFeature relationFeature) {
+        if (relationFeature.eContainer() instanceof TransferObjectType) {
+            final boolean result = isUpdateSupported((TransferObjectType) relationFeature.eContainer())
+                    && (MemberType.STORED.equals(relationFeature.getMemberType())
+                            && !relationFeature.isComposition() ||
+                    MemberType.MAPPED.equals(relationFeature.getMemberType())
+                            && relationFeature.getBinding() != null
+                            && MemberType.STORED.equals(relationFeature.getBinding().getMemberType())
+                            && !relationFeature.getBinding().isComposition());
+            return result;
         } else {
             throw new IllegalStateException("Unsupported reference type");
         }
     }
 
-    public static boolean isUnsetReferenceSupported(ReferenceTypedElement referenceTypedElement) {
-        return isSetReferenceSupported(referenceTypedElement) &&
-                referenceTypedElement.getUpper() == 1;
+    public static boolean isUnsetReferenceSupported(RelationFeature relationFeature) {
+        return isSetReferenceSupported(relationFeature) &&
+                relationFeature.getUpper() == 1;
     }
 
-    public static boolean isAddReferenceSupported(ReferenceTypedElement referenceTypedElement) {
-        return isSetReferenceSupported(referenceTypedElement) &&
-                referenceTypedElement.getUpper() != 1;
+    public static boolean isAddReferenceSupported(RelationFeature relationFeature) {
+        return isSetReferenceSupported(relationFeature) &&
+                relationFeature.getUpper() != 1;
     }
 
-    public static boolean isRemoveReferenceSupported(ReferenceTypedElement referenceTypedElement) {
-        return isSetReferenceSupported(referenceTypedElement) &&
-                referenceTypedElement.getUpper() != 1;
+    public static boolean isRemoveReferenceSupported(RelationFeature relationFeature) {
+        return isSetReferenceSupported(relationFeature) &&
+                relationFeature.getUpper() != 1;
     }
 
-    public static boolean isGetRangeSupported(ReferenceTypedElement referenceTypedElement) {
-        if (referenceTypedElement.eContainer() instanceof ActorType) {
-            return false;
-        } else if ((referenceTypedElement.eContainer() instanceof TransferObjectType) && (referenceTypedElement instanceof RelationFeature)) {
-            return (isUpdateSupported((TransferObjectType) referenceTypedElement.eContainer()) ||
-                    getAllContents(referenceTypedElement, ReferenceTypedElement.class)
-                            .anyMatch(r -> EcoreUtil.equals(referenceTypedElement.eContainer(), r.getTarget()) &&
+    public static boolean isGetRangeSupported(RelationFeature relationFeature) {
+        if (relationFeature.eContainer() instanceof TransferObjectType) {
+            return (isUpdateSupported((TransferObjectType) relationFeature.eContainer()) ||
+                    getAllContents(relationFeature, ReferenceTypedElement.class)
+                            .anyMatch(r -> EcoreUtil.equals(relationFeature.eContainer(), r.getTarget()) &&
                                     isCreateSupported(r)
                             )) &&
-                    ((RelationFeature) referenceTypedElement).getBinding() != null &&
-                    !((RelationFeature) referenceTypedElement).getBinding().isComposition();
+                    (relationFeature).getBinding() != null &&
+                    !(relationFeature).getBinding().isComposition();
         } else {
             throw new IllegalStateException("Unsupported reference type");
         }
