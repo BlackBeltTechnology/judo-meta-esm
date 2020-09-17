@@ -1211,6 +1211,7 @@ public class EsmUtils {
 
     public static boolean isUnsetReferenceSupported(RelationFeature relationFeature) {
         return isSetReferenceSupported(relationFeature) &&
+                relationFeature.getLower() == 0 &&
                 relationFeature.getUpper() == 1;
     }
 
