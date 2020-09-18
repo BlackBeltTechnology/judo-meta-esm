@@ -33,7 +33,9 @@
     <eClassifiers xsi:type="ecore:EClass" name="Package" eSuperTypes="#//namespace/Namespace #//namespace/NamespaceElement"/>
     <eClassifiers xsi:type="ecore:EClass" name="NamespaceElement" abstract="true"
         eSuperTypes="#//namespace/NamedElement"/>
-    <eClassifiers xsi:type="ecore:EClass" name="Element" abstract="true"/>
+    <eClassifiers xsi:type="ecore:EClass" name="Element" abstract="true">
+      <eOperations name="remove" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    </eClassifiers>
   </eSubpackages>
   <eSubpackages name="type" nsURI="http://blackbelt.hu/judo/meta/esm/type" nsPrefix="type">
     <eClassifiers xsi:type="ecore:EClass" name="Primitive" abstract="true" eSuperTypes="#//type/DataType"/>
@@ -159,6 +161,14 @@
       <eOperations name="getInheritedRelations" upperBound="-1" eType="#//structure/RelationFeature"/>
       <eOperations name="getAllRelationReferences" upperBound="-1" eType="#//structure/RelationFeatureReference"/>
       <eOperations name="getAllInheritedRelationReferences" upperBound="-1" eType="#//structure/RelationFeatureReference"/>
+      <eOperations name="getAllSuperClasses" upperBound="-1" eType="#//structure/Class"/>
+      <eOperations name="getSelfAndAllSuperClasses" upperBound="-1" eType="#//structure/Class"/>
+      <eOperations name="getSubClasses" upperBound="-1" eType="#//structure/Class"/>
+      <eOperations name="getAllSubClasses" upperBound="-1" eType="#//structure/Class"/>
+      <eOperations name="getSelfAndAllSubClasses" upperBound="-1" eType="#//structure/Class"/>
+      <eOperations name="addGeneralization" lowerBound="1" eType="#//structure/Generalization">
+        <eParameters name="superClass" eType="#//structure/Class"/>
+      </eOperations>
       <eStructuralFeatures xsi:type="ecore:EReference" name="relations" upperBound="-1"
           eType="#//structure/RelationFeature" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="attributes" upperBound="-1"
@@ -234,7 +244,7 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="getterExpression" eType="#//expression/ReferenceExpression"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Generalization" eSuperTypes="#//structure/ClassReference"/>
-    <eClassifiers xsi:type="ecore:EClass" name="ClassReference" abstract="true">
+    <eClassifiers xsi:type="ecore:EClass" name="ClassReference" abstract="true" eSuperTypes="#//namespace/Element">
       <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
           eType="#//structure/Class"/>
     </eClassifiers>
@@ -253,6 +263,7 @@
         <eParameters name="newMappedEntity" eType="#//structure/EntityType"/>
       </eOperations>
       <eOperations name="getMappedEntity" eType="#//structure/EntityType"/>
+      <eOperations name="remove" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="mapping" eType="#//structure/Mapping"
           containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="operations" upperBound="-1"
@@ -265,6 +276,8 @@
           containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="actorType" eType="#//accesspoint/ActorType"
           eOpposite="#//accesspoint/ActorType/principal"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="menuItems" upperBound="-1"
+          eType="#//ui/MenuItemPrincipal" eOpposite="#//ui/MenuItemPrincipal/transferObjectType"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="InvariantConstraint" eSuperTypes="#//namespace/NamedElement">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="expression" lowerBound="1"
@@ -304,6 +317,7 @@
     <eClassifiers xsi:type="ecore:EClass" name="RelationFeatureReference" abstract="true">
       <eOperations name="getMember" lowerBound="1" eType="#//structure/RelationFeature"/>
       <eOperations name="isEnabled" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="remove" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="InheritedRelationFeatureReference"
         eSuperTypes="#//structure/RelationFeatureReference">
@@ -330,6 +344,8 @@
     <eClassifiers xsi:type="ecore:EClass" name="ActorType" eSuperTypes="#//namespace/NamespaceElement">
       <eOperations name="getIdentifier" eType="#//accesspoint/Claim"/>
       <eOperations name="isEffectiveAnonymous" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="removePrincipal" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="buildMenu" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="demo" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="false"/>
@@ -345,6 +361,8 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="anonymous" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="menuItems" upperBound="-1"
+          eType="#//ui/MenuItem" containment="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Claim" eSuperTypes="#//namespace/NamedElement">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="claimType" lowerBound="1"
@@ -360,6 +378,9 @@
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Access" eSuperTypes="#//structure/ReferenceTypedElement">
       <eOperations name="getLineDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eOperations name="remove" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="menuItems" upperBound="-1"
+          eType="#//ui/MenuItemAccess" eOpposite="#//ui/MenuItemAccess/access"/>
     </eClassifiers>
   </eSubpackages>
   <eSubpackages name="measure" nsURI="http://blackbelt.hu/judo/meta/esm/measure" nsPrefix="measure">
@@ -687,5 +708,30 @@
     <eClassifiers xsi:type="ecore:EClass" name="Icon" eSuperTypes="#//ui/Widget"/>
     <eClassifiers xsi:type="ecore:EClass" name="TabBar" eSuperTypes="#//ui/SwitchView"/>
     <eClassifiers xsi:type="ecore:EClass" name="Stepper" eSuperTypes="#//ui/SwitchView"/>
+    <eClassifiers xsi:type="ecore:EClass" name="MenuItem" abstract="true" eSuperTypes="#//ui/VisualElement">
+      <eOperations name="getTargetName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eOperations name="getRelationName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="hidden" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="false"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="MenuItemAccess" eSuperTypes="#//ui/MenuItem">
+      <eOperations name="getRelationName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eOperations name="getTargetName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="access" lowerBound="1"
+          eType="#//accesspoint/Access" eOpposite="#//accesspoint/Access/menuItems"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="MenuItemRelation" eSuperTypes="#//ui/MenuItem">
+      <eOperations name="getRelationName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eOperations name="getTargetName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="relationFeature" lowerBound="1"
+          eType="#//structure/RelationFeature"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="MenuItemPrincipal" eSuperTypes="#//ui/MenuItem">
+      <eOperations name="getTargetName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eOperations name="getRelationName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="transferObjectType" lowerBound="1"
+          eType="#//structure/TransferObjectType" eOpposite="#//structure/TransferObjectType/menuItems"/>
+    </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>

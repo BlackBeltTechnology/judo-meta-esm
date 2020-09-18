@@ -1,11 +1,11 @@
 package hu.blackbelt.judo.meta.esm.designer;
 
 import java.util.*;
-import java.util.stream.*;
 
 import org.eclipse.emf.ecore.*;
 import org.eclipse.emf.ecore.util.*;
 import org.eclipse.core.runtime.NullProgressMonitor;
+import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.common.util.*;
 import org.eclipse.sirius.business.api.dialect.DialectManager;
 import org.eclipse.sirius.business.api.session.Session;
@@ -32,6 +32,114 @@ import hu.blackbelt.judo.meta.esm.operation.*;
  */
 
 public class Services {
+	public static Access createAccess(ActorType self, TransferObjectType target) {
+		Access access = AccesspointFactory.eINSTANCE.createAccess();
+		access.setTarget(target);
+		access.setName(target.getName());
+		access.setLower(0);
+		access.setUpper(-1);
+		access.setTargetDefinedCRUD(true);
+
+		self.getAccesses().add(access);
+		
+		return access;
+	}
+	
+	public static ActorType createActor(Namespace self) {
+		ActorType actor = AccesspointFactory.eINSTANCE.createActorType();
+		self.getElements().add(actor);
+		actor.setName(getUniqueName(actor, "Actor"));
+		
+		EContentAdapter adapter = new EContentAdapter() {
+            public void notifyChanged(Notification notification) {
+                super.notifyChanged(notification);
+
+                if (notification.getFeature() instanceof EReference) {
+                	EReference reference = (EReference)notification.getFeature();
+
+                	if (reference.getName().equals("accesses") || reference.getName().equals("principal")) {
+                		if (notification.getEventType() == Notification.REMOVE || notification.getEventType() == Notification.ADD ||
+                			notification.getEventType() == Notification.SET || notification.getEventType() == Notification.UNSET) {
+                			actor.buildMenu();
+                		}
+                	}
+                }
+            }
+        };
+
+        actor.eAdapters().add(adapter);
+
+		return actor;
+	}
+
+	public static EntityType createEntity(Namespace self) {
+		EntityType entity = StructureFactory.eINSTANCE.createEntityType();
+		entity.setName("");
+		self.getElements().add(entity);
+		
+		Mapping mapping = StructureFactory.eINSTANCE.createMapping();
+		mapping.setTarget(entity);
+		entity.setMapping(mapping);
+		
+		EContentAdapter adapter = new EContentAdapter() {
+            public void notifyChanged(Notification notification) {
+                super.notifyChanged(notification);
+
+                if (notification.getFeature() instanceof EReference) {
+                	EReference reference = (EReference)notification.getFeature();
+
+                	if (reference.getName().equals("relations") || reference.getName().equals("generalizations")) {
+                		if (notification.getEventType() == Notification.REMOVE || notification.getEventType() == Notification.ADD) {
+            				for (Class cls : entity.getSelfAndAllSubClasses()) {
+            					EntityType e = (EntityType)cls;
+            					
+            					if (e.getActorType() != null) {
+                					e.getActorType().buildMenu();
+                				}
+                			}
+                		}
+                	}
+                }
+            }
+        };
+
+        entity.eAdapters().add(adapter);
+
+        return entity;
+	}
+	
+	public static TransferObjectType createTransferObject(Namespace self) {
+		TransferObjectType trobj = StructureFactory.eINSTANCE.createTransferObjectType();
+		trobj.setName("");
+		self.getElements().add(trobj);
+		
+		EContentAdapter adapter = new EContentAdapter() {
+            public void notifyChanged(Notification notification) {
+                super.notifyChanged(notification);
+
+                if (notification.getFeature() instanceof EReference) {
+                	EReference reference = (EReference)notification.getFeature();
+
+                	if (reference.getName().equals("relations") || reference.getName().equals("generalizations")) {
+                		if (notification.getEventType() == Notification.REMOVE || notification.getEventType() == Notification.ADD) {
+            				for (Class cls : trobj.getSelfAndAllSubClasses()) {
+            					TransferObjectType t = (TransferObjectType)cls;
+            					
+            					if (t.getActorType() != null) {
+                					t.getActorType().buildMenu();
+                				}
+                			}
+                		}
+                	}
+                }
+            }
+        };
+
+        trobj.eAdapters().add(adapter);
+
+        return trobj;
+	}
+	
 	public static boolean navigateToViewTree(EObject self) {
 		return navigateToTree(self, "TransferObjectViewTree", "View");
 	}
@@ -102,7 +210,6 @@ public class Services {
 	//
 	//////////////////
 
-    
 	// returns the root model element
     public static Model getModel(EObject self) {
     	return (Model)EcoreUtil.getRootContainer(self);
@@ -242,77 +349,7 @@ public class Services {
     	
     	return true;
     }
-      
-    /*
-    // returns true if the relation member should be visible on diagrams, because only one side of the two way reference pair shall be visible
-    // otherwise returns false
-    public static boolean isVisible(TwoWayRelationMember self) {
-    	if (self.isPrimary() == self.getPartner().isPrimary()) {
-    		self.setPrimary(true);
-    		self.getPartner().setPrimary(false);
-    	}
-    	
-    	return self.isPrimary();
-    }
-    */
-    
-    /*
-    // ******
-    
-    public static boolean setLayerActive(EObject self, String name) {
-    	DDiagram activeDiagram = getActiveDiagram();
-    	Iterator<AdditionalLayer> iter = activeDiagram.getDescription().getAdditionalLayers().iterator();
-
-    	while (iter.hasNext()) {
-    		AdditionalLayer layer = (AdditionalLayer)iter.next();
-    		System.out.println(layer.getName());
-    		
-    		if (layer.getName().equals(name)) {
-    			activeDiagram.getActivatedTransientLayers().add(layer);
-    		}
-    	}
-
-    	return true;
-    }
-    */
-    
-    /*
-    public static boolean isLayerActive(DDiagram self, String name) {
-    	return self.getActivatedTransientLayers().stream().anyMatch(l -> l.getName().equalsIgnoreCase(name));    	
-    }
-    
-    public static boolean editEntityAllowed(EObject self) {
-    	return isLayerActive(getActiveDiagram(), "editEntity");
-    }
-
-    public static boolean editTypeAllowed(EObject self) {
-    	return isLayerActive(getActiveDiagram(), "editType");
-    }
-
-    public static boolean editPackageAllowed(EObject self) {
-    	return isLayerActive(getActiveDiagram(), "editPackage");
-    }
-
-    public static boolean editServiceAllowed(EObject self) {
-    	return isLayerActive(getActiveDiagram(), "editService");
-    }
-
-    public static boolean editAccessAllowed(EObject self) {
-    	return isLayerActive(getActiveDiagram(), "editAccess");
-    }
-
-    // returns true if the transfer object type is mapped
-    // otherwise returns false
-    // note that an entity is always a mapped transfer object type 
-    public static boolean isMapped(Class self) {
-    	if (self instanceof EntityType) {
-    		return true;
-    	}
-    	
-    	return ((TransferObjectType)self).getMapping() != null;
-    }
-	*/
-    
+         
     public static TransferObjectType getDemoAcccessPoint(Namespace self) {
 		return self.getElements().stream().filter(e -> e instanceof TransferObjectType && ((TransferObjectType)e).isAccesspoint() && ((TransferObjectType)e).getActorType().isDemo()).map(e -> (TransferObjectType)e).findAny().get();
     }
@@ -453,7 +490,7 @@ public class Services {
     	rel.setRangeExpression("");
     	
     	self.getRelations().add(rel);
-    	
+    	    	
     	return rel;
     }
     
@@ -532,10 +569,10 @@ public class Services {
     public static Boolean deleteReference(ClassReference self) {
     	if (self instanceof Mapping) {
     		TransferObjectType owner = (TransferObjectType)self.eContainer();
-    		EcoreUtil.remove(self);
+    		self.remove();
     		purifyTransferObject(owner);
     	} else {
-    		EcoreUtil.remove(self);
+    		self.remove();
     	}
     		
     	return true;
@@ -543,7 +580,7 @@ public class Services {
     
     // deletes the class and all of the references that designate the class
 	public static Boolean deleteClass(Class self) {
-		UniqueEList<Class> superClasses = getAllSupertypes(self);
+		EList<Class> superClasses = self.getAllSuperClasses();
 		
     	for (EObject obj : getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("ClassReference"))) {
     		ClassReference reference = (ClassReference)obj;
@@ -565,7 +602,7 @@ public class Services {
     		purifyTransferObject((TransferObjectType)superClass);
     	}
     	
-    	EcoreUtil.remove(self);
+    	self.remove();
     	
 		return true;
 	}
@@ -576,7 +613,7 @@ public class Services {
 		if (value) {
 			self.setCreateable(false);
 
-			UniqueEList<EObject> relations = getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("ReferenceTypedElement"));
+			EList<EObject> relations = getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("ReferenceTypedElement"));
 	    	Iterator<EObject> iter = relations.iterator();
 			
 	    	while (iter.hasNext()) {
@@ -958,7 +995,7 @@ public class Services {
     		
     	return self;
     }
-
+        
     public static OneWayRelationMember createOneWayRelation(Class self, Class target) {
 		OneWayRelationMember rel = StructureFactory.eINSTANCE.createOneWayRelationMember();
 		self.getRelations().add(rel);
@@ -978,7 +1015,7 @@ public class Services {
 		}
 		
 		rel.setInherited(StructureFactory.eINSTANCE.createInheritedRelationFeatureReference());
-		
+
 		return rel;
 	}
     
@@ -1006,7 +1043,7 @@ public class Services {
 
 		rel.setPartner(relBack);
 		relBack.setPartner(rel);
-		
+
 		return rel;
 	}
 
@@ -1032,14 +1069,14 @@ public class Services {
 		}
 
     	EcoreUtil.remove(self);
-    	
+   	
 		return true;
 	}
 
 
 	// deletes the unit and all of the definition terms that designate the unit
 	public static Boolean deleteUnit(Unit self) {
-		UniqueEList<EObject> terms = getAllInstancesOf(self, MeasurePackage.eINSTANCE.getEClassifier("MeasureDefinitionTerm"));
+		EList<EObject> terms = getAllInstancesOf(self, MeasurePackage.eINSTANCE.getEClassifier("MeasureDefinitionTerm"));
     	Iterator<EObject> iter = terms.iterator();
 		
     	while (iter.hasNext()) {
@@ -1073,7 +1110,7 @@ public class Services {
 	// returns true if there is at least one PrimitiveTypedElement referring to the Primitive
 	// returns false otherwise
 	public static Boolean isReferred(Primitive self) {
-		UniqueEList<EObject> references = getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("PrimitiveTypedElement"));
+		EList<EObject> references = getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("PrimitiveTypedElement"));
     	Iterator<EObject> iter = references.iterator();
 		
     	while (iter.hasNext()) {
@@ -1090,7 +1127,7 @@ public class Services {
 	// returns true if there is at least one MeasuredType referring to the Unit
 	// returns false otherwise
 	public static Boolean isReferred(Unit self) {
-		UniqueEList<EObject> references = getAllInstancesOf(self, MeasurePackage.eINSTANCE.getEClassifier("MeasuredType"));
+		EList<EObject> references = getAllInstancesOf(self, MeasurePackage.eINSTANCE.getEClassifier("MeasuredType"));
     	Iterator<EObject> iter = references.iterator();
 		
     	while (iter.hasNext()) {
@@ -1127,25 +1164,13 @@ public class Services {
     			+ ((self.getGetterExpression() != null) ? self.getGetterExpression() : "");
     }
 
-    /*
-    public static UniqueEList<Class> getSuperClasses(Class self) {
-    	UniqueEList<Class> result = new UniqueEList<>();
-    	
-    	for (Generalization gen : self.getGeneralizations()) {
-    		result.add(gen.getTarget());
-    	}
-
-    	return result;
-    }
-    */
-    
     public static UniqueEList<TransferObjectType> getCompatibleTransferObjects(TransferObjectType self) {
-    	UniqueEList<TransferObjectType> result = new UniqueEList<>();
+    	EList<TransferObjectType> result = new UniqueEList<>();
     	
     	result.add(self);
     	
     	if (self.isMapped()) {
-        	for (Class cls : getSelfAndAllSubtypes(self.getMapping().getTarget())) {
+        	for (Class cls : self.getMapping().getTarget().getSelfAndAllSubClasses()) {
         		EntityType entity = (EntityType) cls;
 
         		result.add(entity);
@@ -1164,7 +1189,7 @@ public class Services {
         	}
     	}
     	
-    	return result;
+    	return (UniqueEList<TransferObjectType>)result;
     }
 
     
@@ -1218,97 +1243,57 @@ public class Services {
     }
 
     /*
-    public static UniqueEList<DataFeature> getAllAttributes(Class self) {
-    	UniqueEList<DataFeature> tmp = new UniqueEList<>();
-
-    	tmp.addAll(self.getAttributes());
-    	tmp.addAll(getInheritedAttributes(self));
-    	
-    	return tmp;
-    }
-
-    public static UniqueEList<DataFeature> getInheritedAttributes(Class self) {
-    	UniqueEList<DataFeature> tmp = new UniqueEList<>();
-    	
-    	for (Class cls : self.getSuperClasses()) {
-        	tmp.addAll(getAllAttributes(cls));
-    	}
-    	
-    	return tmp;
-    }
-
-    public static UniqueEList<RelationFeature> getAllRelations(Class self) {
-    	UniqueEList<RelationFeature> tmp = new UniqueEList<>();
-    	
-    	tmp.addAll(self.getRelations());
-    	tmp.addAll(getInheritedRelations(self));
-    	
-    	return tmp;
-    }
-
-    public static UniqueEList<RelationFeature> getInheritedRelations(Class self) {
-    	UniqueEList<RelationFeature> tmp = new UniqueEList<>();
-    	
-    	for (Class cls : self.getSuperClasses()) {
-        	tmp.addAll(getAllRelations(cls));
-    	}
-    	
-    	return tmp;
-    }
-    */
+    // ******
     
-    // returns all supertypes of a class recursively
-    public static UniqueEList<Class> getAllSupertypes(Class self) {
-    	UniqueEList<Class> tmp = new UniqueEList<>();
-    	
-    	tmp.addAll(self.getSuperClasses());
-    	
-    	for (Class cls : self.getSuperClasses()) {
-        	tmp.addAll(getAllSupertypes(cls));
+    public static boolean setLayerActive(EObject self, String name) {
+    	DDiagram activeDiagram = getActiveDiagram();
+    	Iterator<AdditionalLayer> iter = activeDiagram.getDescription().getAdditionalLayers().iterator();
+
+    	while (iter.hasNext()) {
+    		AdditionalLayer layer = (AdditionalLayer)iter.next();
+    		System.out.println(layer.getName());
+    		
+    		if (layer.getName().equals(name)) {
+    			activeDiagram.getActivatedTransientLayers().add(layer);
+    		}
     	}
-    	
-    	return tmp;
+
+    	return true;
     }
 
-    // returns self and all supertypes of a class recursively
-    public static UniqueEList<Class> getSelfAndAllSupertypes(Class self) {
-    	UniqueEList<Class> tmp = new UniqueEList<>();
-    	
-    	tmp.add(self);
-    	tmp.addAll(getAllSupertypes(self));
-    	
-    	return tmp;
-    }
-
-    // returns all direct subtypes of a class
-    public static UniqueEList<Class> getSubtypes(Class self) {
-    	return getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("Class")).stream()
-					.map(e -> (Class)e)
-					.filter(e -> e.getSuperClasses().stream()
-								.anyMatch(f -> f == self))
-					.collect(Collectors.toCollection(UniqueEList::new));
+    public static boolean isLayerActive(DDiagram self, String name) {
+    	return self.getActivatedTransientLayers().stream().anyMatch(l -> l.getName().equalsIgnoreCase(name));    	
     }
     
-    // returns all subtypes of a class recursively
-    public static UniqueEList<Class> getAllSubtypes(Class self) {
-    	UniqueEList<Class> tmp = new UniqueEList<>();
+    public static boolean editEntityAllowed(EObject self) {
+    	return isLayerActive(getActiveDiagram(), "editEntity");
+    }
 
-    	tmp.addAll(getSubtypes(self));
-    	
-    	for (Class cls : getSubtypes(self)) {
-        	tmp.addAll(getAllSubtypes(cls));
+    public static boolean editTypeAllowed(EObject self) {
+    	return isLayerActive(getActiveDiagram(), "editType");
+    }
+
+    public static boolean editPackageAllowed(EObject self) {
+    	return isLayerActive(getActiveDiagram(), "editPackage");
+    }
+
+    public static boolean editServiceAllowed(EObject self) {
+    	return isLayerActive(getActiveDiagram(), "editService");
+    }
+
+    public static boolean editAccessAllowed(EObject self) {
+    	return isLayerActive(getActiveDiagram(), "editAccess");
+    }
+
+    // returns true if the transfer object type is mapped
+    // otherwise returns false
+    // note that an entity is always a mapped transfer object type 
+    public static boolean isMapped(Class self) {
+    	if (self instanceof EntityType) {
+    		return true;
     	}
     	
-    	return tmp;
+    	return ((TransferObjectType)self).getMapping() != null;
     }
-
-    // returns self and all subtypes of a class recursively
-    public static UniqueEList<Class> getSelfAndAllSubtypes(Class self) {
-    	UniqueEList<Class> tmp = new UniqueEList<>();
-    	
-    	tmp.add(self);
-    	tmp.addAll(getAllSubtypes(self));
-    	
-    	return tmp;
-    }
+	*/
 }
