@@ -30,9 +30,11 @@ import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
+import hu.blackbelt.judo.meta.esm.structure.RelationFeatureReference;
 import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
+import hu.blackbelt.judo.meta.esm.ui.TabularReferenceField;
 
 public class EsmUtils {
 
@@ -1134,6 +1136,10 @@ public class EsmUtils {
     public static boolean isStored(DataMember attribute) {
     	return attribute.getMemberType().equals(MemberType.STORED) ||
     			(attribute.getMemberType().equals(MemberType.MAPPED) && attribute.getBinding() != null && ((DataMember)attribute.getBinding()).getMemberType().equals(MemberType.STORED));
+    }
+    
+    public static Optional<TabularReferenceField> getTabularOfRelation(RelationFeatureReference relation) {
+    	return getAllContents(relation, TabularReferenceField.class).filter(table -> table.getRelationFeature().getMember().equals(relation)).findAny();
     }
     
     /**
