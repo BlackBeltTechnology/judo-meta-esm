@@ -5187,7 +5187,7 @@
       <pages name="TransferObjectTable::Supertypes" labelExpression="Supertypes" semanticCandidateExpression="aql:self.oclAsType(ui::TransferObjectTable).eContainer()" preconditionExpression="aql:self.oclIsTypeOf(ui::TransferObjectTable) and self.eContainer().oclIsTypeOf(structure::EntityType)" groups="//@extensions.4/@categories.0/@groups.1"/>
     </categories>
     <categories name="Menu">
-      <pages name="MenuItem" labelExpression="Menu item" domainClass="ui::MenuItem" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0">
+      <pages name="MenuItem" labelExpression="Menu item" domainClass="ui::MenuItem" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.12/@groups.0">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(ui::MenuItem).moveUp()"/>
@@ -5199,6 +5199,29 @@
           </initialOperation>
         </actions>
       </pages>
+      <groups name="MenuItem::PropertiesGroup" domainClass="ui::MenuItem" semanticCandidateExpression="var:self" extends="//@extensions.7/@categories.1/@groups.0">
+        <controls xsi:type="properties:TextDescription" name="MenuItem::PropertiesGroup::Target" labelExpression="Target:" isEnabledExpression="aql:false" valueExpression="aql:self.getTargetName()">
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:TextDescription" name="MenuItem::PropertiesGroup::Relation" labelExpression="Relation:" isEnabledExpression="aql:false" valueExpression="aql:self.getRelationName()">
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="MenuItem::PropertiesGroup::Hidden" labelExpression="Hidden:" helpExpression="If a menu item is hidden it will not ne available for the end user." valueExpression="aql:self.hidden" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::MenuItem)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="hidden" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <style expandedByDefault="true"/>
+      </groups>
     </categories>
   </extensions>
 </description:Group>
