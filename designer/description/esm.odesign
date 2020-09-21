@@ -1956,7 +1956,7 @@
             <elementView name="elementView"/>
             <containerView name="containerView"/>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.removePrincipal()"/>
+              <firstModelOperations xsi:type="tool_1:SetValue" featureName="principal" valueExpression="aql:null"/>
             </initialOperation>
           </ownedTools>
           <ownedTools xsi:type="tool:DeleteElementDescription" name="deleteAccess">
@@ -1964,7 +1964,9 @@
             <elementView name="elementView"/>
             <containerView name="containerView"/>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.remove()"/>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
+                <subModelOperations xsi:type="tool_1:RemoveElement"/>
+              </firstModelOperations>
             </initialOperation>
           </ownedTools>
         </toolSections>
@@ -3327,7 +3329,7 @@
         </subItemMappings>
       </subItemMappings>
     </ownedRepresentations>
-    <ownedRepresentations xsi:type="description_2:EditionTableDescription" name="MenuTable" titleExpression="aql:'Menu table'" initialisation="true" preconditionExpression="aql:self.eInverse(table::DTable)->size() = 0" domainClass="accesspoint::ActorType" initialHeaderColumnWidth="200">
+    <ownedRepresentations xsi:type="description_2:EditionTableDescription" name="MenuTable" titleExpression="aql:'Menu table'" initialisation="true" preconditionExpression="aql:self.eInverse(table::DTable)->size() = 0" domainClass="accesspoint::ActorType" initialHeaderColumnWidth="150">
       <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//expression"/>
@@ -3338,7 +3340,7 @@
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//structure"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//type"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//ui"/>
-      <ownedLineMappings name="MenuItem" domainClass="ui::MenuItem" semanticCandidatesExpression="aql:self.menuItems" headerLabelExpression="aql:'Menu item'">
+      <ownedLineMappings name="MenuItem" domainClass="ui::MenuItem" semanticCandidatesExpression="aql:self.menuItems" headerLabelExpression="aql:self.name">
         <defaultForeground labelSize="10">
           <foreGroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
         </defaultForeground>
@@ -3348,7 +3350,7 @@
           </style>
         </foregroundConditionalStyle>
       </ownedLineMappings>
-      <ownedColumnMappings name="label" headerLabelExpression="label" initialWidth="200" featureName="label"/>
+      <ownedColumnMappings name="label" headerLabelExpression="label" initialWidth="200" featureName="label" labelExpression="aql:self.getEffectiveLabel()"/>
       <ownedColumnMappings name="relation" headerLabelExpression="relation" initialWidth="200" canEdit="aql:false" featureName="name" labelExpression="aql:self.getRelationName()"/>
       <ownedColumnMappings name="target" headerLabelExpression="target" initialWidth="200" canEdit="aql:false" featureName="name" labelExpression="aql:self.getTargetName()"/>
       <ownedColumnMappings name="hidden" headerLabelExpression="hidden" initialWidth="50" featureName="hidden"/>
@@ -5183,6 +5185,20 @@
       <pages name="TransferObjectTable::EntityType" labelExpression="Entity" semanticCandidateExpression="aql:self.oclAsType(ui::TransferObjectTable).eContainer()" preconditionExpression="aql:self.oclIsTypeOf(ui::TransferObjectTable) and self.eContainer().oclIsTypeOf(structure::EntityType)" groups="//@extensions.4/@categories.0/@groups.0"/>
       <pages name="TransferObjectTable::Mixins" labelExpression="Mixins" semanticCandidateExpression="aql:self.oclAsType(ui::TransferObjectTable).eContainer()" preconditionExpression="aql:self.oclIsTypeOf(ui::TransferObjectTable) and self.eContainer().oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.0/@groups.2"/>
       <pages name="TransferObjectTable::Supertypes" labelExpression="Supertypes" semanticCandidateExpression="aql:self.oclAsType(ui::TransferObjectTable).eContainer()" preconditionExpression="aql:self.oclIsTypeOf(ui::TransferObjectTable) and self.eContainer().oclIsTypeOf(structure::EntityType)" groups="//@extensions.4/@categories.0/@groups.1"/>
+    </categories>
+    <categories name="Menu">
+      <pages name="MenuItem" labelExpression="Menu item" domainClass="ui::MenuItem" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0">
+        <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(ui::MenuItem).moveUp()"/>
+          </initialOperation>
+        </actions>
+        <actions tooltipExpression="Move down" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/down.gif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(ui::MenuItem).moveDown()"/>
+          </initialOperation>
+        </actions>
+      </pages>
     </categories>
   </extensions>
 </description:Group>

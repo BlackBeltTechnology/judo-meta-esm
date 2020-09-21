@@ -3,6 +3,7 @@ package hu.blackbelt.judo.meta.esm.designer;
 import java.util.*;
 
 import org.eclipse.emf.ecore.*;
+import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.util.*;
 import org.eclipse.core.runtime.NullProgressMonitor;
 import org.eclipse.emf.common.notify.Notification;
@@ -32,6 +33,52 @@ import hu.blackbelt.judo.meta.esm.operation.*;
  */
 
 public class Services {
+	public static void buildListeners(Resource resource) {
+		EContentAdapter adapter = new EContentAdapter() {
+            public void notifyChanged(Notification notification) {
+                super.notifyChanged(notification);
+
+                if (notification.getNotifier() instanceof ActorType) {
+                	ActorType actor = (ActorType)notification.getNotifier();
+                	
+	                if (notification.getFeature() instanceof EReference) {
+	                	EReference reference = (EReference)notification.getFeature();
+	
+	                	if (reference.getName().equals("accesses") || reference.getName().equals("principal")) {
+	                		if (notification.getEventType() == Notification.REMOVE || notification.getEventType() == Notification.ADD ||
+	                			notification.getEventType() == Notification.SET || notification.getEventType() == Notification.UNSET) {
+	                			actor.buildMenu();
+	                		}
+	                	}
+	                }
+            	}
+
+            
+                if (notification.getNotifier() instanceof TransferObjectType) {
+                	TransferObjectType trobject = (TransferObjectType)notification.getNotifier();
+
+                	if (notification.getFeature() instanceof EReference) {
+	                	EReference reference = (EReference)notification.getFeature();
+	
+	                	if (reference.getName().equals("relations") || reference.getName().equals("generalizations")) {
+	                		if (notification.getEventType() == Notification.REMOVE || notification.getEventType() == Notification.ADD) {
+	            				for (Class cls : trobject.getSelfAndAllSubClasses()) {
+	            					TransferObjectType t = (TransferObjectType)cls;
+	            					
+	            					if (t.getActorType() != null) {
+	                					t.getActorType().buildMenu();
+	                				}
+	                			}
+	                		}
+	                	}
+	                }
+                }
+            }
+        };
+
+        resource.eAdapters().add(adapter);
+	}
+	
 	public static Access createAccess(ActorType self, TransferObjectType target) {
 		Access access = AccesspointFactory.eINSTANCE.createAccess();
 		access.setTarget(target);
@@ -48,27 +95,8 @@ public class Services {
 	public static ActorType createActor(Namespace self) {
 		ActorType actor = AccesspointFactory.eINSTANCE.createActorType();
 		self.getElements().add(actor);
-		actor.setName(getUniqueName(actor, "Actor"));
+		actor.setName(actor.getUniqueName("Actor"));
 		
-		EContentAdapter adapter = new EContentAdapter() {
-            public void notifyChanged(Notification notification) {
-                super.notifyChanged(notification);
-
-                if (notification.getFeature() instanceof EReference) {
-                	EReference reference = (EReference)notification.getFeature();
-
-                	if (reference.getName().equals("accesses") || reference.getName().equals("principal")) {
-                		if (notification.getEventType() == Notification.REMOVE || notification.getEventType() == Notification.ADD ||
-                			notification.getEventType() == Notification.SET || notification.getEventType() == Notification.UNSET) {
-                			actor.buildMenu();
-                		}
-                	}
-                }
-            }
-        };
-
-        actor.eAdapters().add(adapter);
-
 		return actor;
 	}
 
@@ -81,30 +109,6 @@ public class Services {
 		mapping.setTarget(entity);
 		entity.setMapping(mapping);
 		
-		EContentAdapter adapter = new EContentAdapter() {
-            public void notifyChanged(Notification notification) {
-                super.notifyChanged(notification);
-
-                if (notification.getFeature() instanceof EReference) {
-                	EReference reference = (EReference)notification.getFeature();
-
-                	if (reference.getName().equals("relations") || reference.getName().equals("generalizations")) {
-                		if (notification.getEventType() == Notification.REMOVE || notification.getEventType() == Notification.ADD) {
-            				for (Class cls : entity.getSelfAndAllSubClasses()) {
-            					EntityType e = (EntityType)cls;
-            					
-            					if (e.getActorType() != null) {
-                					e.getActorType().buildMenu();
-                				}
-                			}
-                		}
-                	}
-                }
-            }
-        };
-
-        entity.eAdapters().add(adapter);
-
         return entity;
 	}
 	
@@ -113,30 +117,6 @@ public class Services {
 		trobj.setName("");
 		self.getElements().add(trobj);
 		
-		EContentAdapter adapter = new EContentAdapter() {
-            public void notifyChanged(Notification notification) {
-                super.notifyChanged(notification);
-
-                if (notification.getFeature() instanceof EReference) {
-                	EReference reference = (EReference)notification.getFeature();
-
-                	if (reference.getName().equals("relations") || reference.getName().equals("generalizations")) {
-                		if (notification.getEventType() == Notification.REMOVE || notification.getEventType() == Notification.ADD) {
-            				for (Class cls : trobj.getSelfAndAllSubClasses()) {
-            					TransferObjectType t = (TransferObjectType)cls;
-            					
-            					if (t.getActorType() != null) {
-                					t.getActorType().buildMenu();
-                				}
-                			}
-                		}
-                	}
-                }
-            }
-        };
-
-        trobj.eAdapters().add(adapter);
-
         return trobj;
 	}
 	
@@ -240,6 +220,7 @@ public class Services {
     // returns a unique name staring with the namePrefix
     // in case of no collision it returns namePrefix
     // in case of collision it returns namePrefix appended with an underscore and a number
+    /*
     public static String getUniqueName(NamedElement self, String namePrefix) {
     	int number = 1;
     	Optional<EObject> collidingEObject;
@@ -257,7 +238,7 @@ public class Services {
     	
     	return name;
     }
-
+	*/
     
     // returns a unique name staring with the metaclass name
     // in case of no collision it returns the metaclass name
@@ -266,7 +247,7 @@ public class Services {
     public static String getUniqueName(NamedElement self) {
     	String namePrefix = self.eClass().getName().substring(0, 1).toLowerCase() + self.eClass().getName().substring(1);
 
-    	return getUniqueName(self, namePrefix);
+    	return self.getUniqueName(namePrefix);
     }
     
     // returns a unique name staring with the target name
@@ -276,7 +257,7 @@ public class Services {
     public static String getUniqueName(ReferenceTypedElement self) {
     	String namePrefix = self.getTarget().getName().substring(0, 1).toLowerCase() + self.getTarget().getName().substring(1);
 
-    	return getUniqueName(self, namePrefix);
+    	return self.getUniqueName(namePrefix);
     }
 
     // returns a unique name staring with the metaclass name
@@ -285,7 +266,7 @@ public class Services {
     public static String getUniqueName(Class self) {
     	String namePrefix = self.eClass().getName();
 
-    	return getUniqueName(self, namePrefix);
+    	return self.getUniqueName(namePrefix);
     }
 
     // returns true if the name is unique in its container in case insensitive manner
@@ -362,7 +343,7 @@ public class Services {
     	if (!hasDemoAcccessPoint(self)) {
     		TransferObjectType trObj = StructureFactory.eINSTANCE.createTransferObjectType();
     		self.getElements().add(trObj);
-    		trObj.setName(getUniqueName(trObj, "demo_ap"));
+    		trObj.setName(trObj.getUniqueName("demo_ap"));
     		
     		ActorType actorType = AccesspointFactory.eINSTANCE.createActorType();
     		self.getElements().add(actorType);
@@ -546,7 +527,7 @@ public class Services {
     	Mapping mapping = StructureFactory.eINSTANCE.createMapping();
     	
     	ns.getElements().add(trObj);
-    	trObj.setName(getUniqueName(trObj, "Transfer" + self.getName()));
+    	trObj.setName(trObj.getUniqueName("Transfer" + self.getName()));
 
     	mapping.setTarget(self);
     	trObj.setMapping(mapping);
@@ -569,10 +550,10 @@ public class Services {
     public static Boolean deleteReference(ClassReference self) {
     	if (self instanceof Mapping) {
     		TransferObjectType owner = (TransferObjectType)self.eContainer();
-    		self.remove();
+    		EcoreUtil.remove(self);
     		purifyTransferObject(owner);
     	} else {
-    		self.remove();
+    		EcoreUtil.remove(self);
     	}
     		
     	return true;
@@ -602,7 +583,7 @@ public class Services {
     		purifyTransferObject((TransferObjectType)superClass);
     	}
     	
-    	self.remove();
+		EcoreUtil.remove(self);
     	
 		return true;
 	}
@@ -756,9 +737,9 @@ public class Services {
 		self.getOperations().add(op);
 
 		if (target == null) {
-			op.setName(getUniqueName(op, "action"));
+			op.setName(op.getUniqueName("action"));
 		} else {
-			op.setName(getUniqueName(op, "function"));
+			op.setName(op.getUniqueName("function"));
 			
 			Parameter output = OperationFactory.eINSTANCE.createParameter();
 			op.setOutput(output);
