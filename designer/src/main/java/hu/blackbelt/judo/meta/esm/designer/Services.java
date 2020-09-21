@@ -96,7 +96,16 @@ public class Services {
 		ActorType actor = AccesspointFactory.eINSTANCE.createActorType();
 		self.getElements().add(actor);
 		actor.setName(actor.getUniqueName("Actor"));
-		
+
+		Session session = SessionManager.INSTANCE.getSession(self);
+
+		RepresentationDescription rd = DialectManager.INSTANCE.getAvailableRepresentationDescriptions(session.getSelectedViewpoints(true), actor).stream()
+				.filter(r -> r.getName().equals("MenuTable"))
+				.findAny()
+				.get();
+
+		DialectManager.INSTANCE.createRepresentation("Menu Table", actor, rd, session, new NullProgressMonitor());
+
 		return actor;
 	}
 
