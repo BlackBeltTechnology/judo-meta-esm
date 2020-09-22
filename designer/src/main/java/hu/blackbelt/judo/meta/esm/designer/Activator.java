@@ -1,16 +1,33 @@
 package hu.blackbelt.judo.meta.esm.designer;
 
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.Set;
 
+import org.eclipse.emf.ecore.resource.Resource;
+import org.eclipse.emf.transaction.RecordingCommand;
+import org.eclipse.emf.transaction.TransactionalEditingDomain;
 import org.eclipse.sirius.business.api.componentization.ViewpointRegistry;
+import org.eclipse.sirius.business.api.session.Session;
+import org.eclipse.sirius.business.api.session.SessionManager;
+import org.eclipse.sirius.business.api.session.SessionManagerListener;
 import org.eclipse.sirius.viewpoint.description.Viewpoint;
 import org.eclipse.ui.plugin.AbstractUIPlugin;
 import org.osgi.framework.BundleContext;
 
-/*
-class MySessionListener extends SessionManagerListener.Stub {
-	@Override
+class MySessionListener implements SessionManagerListener {
+    public void notify(final Session updated, final int notification) {
+    }
+
+    public void notifyRemoveSession(final Session removedSession) {
+    }
+
+    public void viewpointDeselected(final Viewpoint deselectedSirius) {
+    }
+
+    public void viewpointSelected(final Viewpoint selectedSirius) {
+    }
+
     public void notifyAddSession(final Session newSession) {
 		TransactionalEditingDomain domain = newSession.getTransactionalEditingDomain();
 		
@@ -21,16 +38,16 @@ class MySessionListener extends SessionManagerListener.Stub {
 					Iterator<Resource> iter = newSession.getSemanticResources().iterator();
 
 					while (iter.hasNext()) {
-						Resource res = iter.next();
-						Services.buildListeners(res);
-						res.setModified(true);
+						Resource resource = iter.next();
+						Services.buildListeners(resource);
+						resource.setModified(true);
 					}
 				}
 			});			
-		}		
+		}
     }
 }
-*/
+
 
 /**
  * The activator class controls the plug-in life cycle
@@ -61,7 +78,7 @@ public class Activator extends AbstractUIPlugin {
 	  viewpoints = new HashSet<Viewpoint>();
 	  viewpoints.addAll(ViewpointRegistry.getInstance().registerFromPlugin(PLUGIN_ID + "/description/esm.odesign")); 
 
-  	  // SessionManager.INSTANCE.addSessionsListener(new MySessionListener());
+  	  SessionManager.INSTANCE.addSessionsListener(new MySessionListener());
     }
 
     /*
