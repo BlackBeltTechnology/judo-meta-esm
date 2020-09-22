@@ -828,6 +828,9 @@
               <value href="environment:/viewpoint#//@systemColors/@entries[name='red']"/>
             </featureCustomizations>
           </vsmElementCustomizations>
+          <vsmElementCustomizations xsi:type="description:VSMElementCustomization" predicateExpression="aql:self.oclIsTypeOf(accesspoint::ActorType) and self.kind = accesspoint::ActorKind::SYSTEM">
+            <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@style" attributeName="iconPath" value="/hu.blackbelt.judo.meta.esm.designer/icons/monitor64.png"/>
+          </vsmElementCustomizations>
         </customization>
       </defaultLayer>
       <additionalLayers name="EntityLayer" activeByDefault="true" optional="false">
@@ -1944,7 +1947,7 @@
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.oclAsType(namespace::Namespace)">
                 <subModelOperations xsi:type="tool_1:Let" variableName="instanceActorType" valueExpression="aql:self.createActor()">
                   <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:instanceActorType">
-                    <subModelOperations xsi:type="tool:CreateView" containerViewExpression="var:containerView"/>
+                    <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']" containerViewExpression="var:containerView"/>
                   </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
@@ -3363,7 +3366,7 @@
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//structure"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//type"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//ui"/>
-      <ownedLineMappings name="MenuItem" domainClass="ui::MenuItem" semanticCandidatesExpression="aql:self.menuItems" headerLabelExpression="aql:self.name">
+      <ownedLineMappings name="MenuItem" domainClass="ui::MenuItem" semanticCandidatesExpression="aql:self.menuItems" headerLabelExpression="aql:self.eContainer().oclAsType(accesspoint::ActorType).name">
         <defaultForeground labelSize="10">
           <foreGroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
         </defaultForeground>
@@ -4788,7 +4791,17 @@
       <pages name="ActorType::Main" labelExpression="Actor" domainClass="accesspoint::ActorType" semanticCandidateExpression="aql:self" groups="//@extensions.6/@categories.0/@groups.0"/>
       <pages name="ActorType::Realm" labelExpression="Realm" domainClass="accesspoint::ActorType" semanticCandidateExpression="var:self" groups="//@extensions.6/@categories.0/@groups.1"/>
       <groups name="ActorType::PropertiesGroup" labelExpression="aql:'Properties of ' + self.getFQName() + if self.getIdentifier() &lt;> null then ' (by ' + self.getIdentifier().claimType + ')' else '' endif" domainClass="accesspoint::ActorType" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
-        <controls xsi:type="properties:TextDescription" name="ActorType::Principal" labelExpression="Principal:" isEnabledExpression="aql:false" valueExpression="aql:if self.principal &lt;> null then self.principal.getFQName() else '' endif"/>
+        <controls xsi:type="properties:TextDescription" name="ActorType::PropertiesGroup::Principal" labelExpression="Principal:" isEnabledExpression="aql:false" valueExpression="aql:if self.principal &lt;> null then self.principal.getFQName() else '' endif"/>
+        <controls xsi:type="properties:RadioDescription" name="ActorType::PropertiesGroup::Kind" labelExpression="Actor kind:" helpExpression="aql:'For SYSTEM kind actor no user interface will be generated.'" valueExpression="aql:self.kind" candidatesExpression="aql:Sequence{accesspoint::ActorKind::HUMAN, accesspoint::ActorKind::SYSTEM}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="kind" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
       </groups>
       <groups name="ActorType::RealmGroup" labelExpression="aql:'Realm of ' + self.getFQName()" domainClass="accesspoint::ActorType" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:RadioDescription" name="ActorType::RealmGroup::Anonymous" labelExpression="Anonymous:" helpExpression="If true the users can login anonymously." isEnabledExpression="aql:self.principal &lt;> null and not self.principal.isMapped()" valueExpression="aql:self.isEffectiveAnonymous()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
@@ -5012,7 +5025,7 @@
     </categories>
     <categories name="VisualElement">
       <groups name="VisualElement::PropertiesGroup" labelExpression="aql:'Properties of ' + self.getFQName()" domainClass="ui::VisualElement" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:TextDescription" name="name" labelExpression="Name:" helpExpression="The name is used for identification of the element within its container." isEnabledExpression="aql:not self.oclIsTypeOf(ui::DataField) and not self.oclIsKindOf(ui::ReferenceField) and not self.oclIsKindOf(ui::Column)" valueExpression="aql:self.name">
+        <controls xsi:type="properties:TextDescription" name="VisualElement::PropertiesGroup::Name" labelExpression="Name:" helpExpression="The name is used for identification of the element within its container." isEnabledExpression="aql:not self.oclIsTypeOf(ui::DataField) and not self.oclIsKindOf(ui::ReferenceField) and not self.oclIsKindOf(ui::Column)" valueExpression="aql:self.name">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:newValue"/>
           </initialOperation>
@@ -5020,12 +5033,12 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="label" labelExpression="Label:" helpExpression="A label is text that is used to indicate the purpose of a form element." valueExpression="aql:self.label">
+        <controls xsi:type="properties:TextDescription" name="VisualElement::PropertiesGroup::Label" labelExpression="Label:" helpExpression="A label is text that is used to indicate the purpose of a form element." valueExpression="aql:self.label">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="var:newValue"/>
           </initialOperation>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="icon" labelExpression="Icon name:" helpExpression="Use icon names from http://material.io/resources/icons" valueExpression="aql:self.iconName">
+        <controls xsi:type="properties:TextDescription" name="VisualElement::PropertiesGroup::Icon" labelExpression="Icon name:" helpExpression="Use icon names from http://material.io/resources/icons" valueExpression="aql:self.iconName">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="iconName" valueExpression="var:newValue"/>
           </initialOperation>
@@ -5222,7 +5235,9 @@
           </initialOperation>
         </actions>
       </pages>
-      <groups name="MenuItem::PropertiesGroup" domainClass="ui::MenuItem" semanticCandidateExpression="var:self" extends="//@extensions.7/@categories.1/@groups.0">
+      <groups name="MenuItem::PropertiesGroup" labelExpression="aql:'Properties of ' + self.getEffectiveLabel()" domainClass="ui::MenuItem" semanticCandidateExpression="var:self">
+        <controls xsi:type="properties:TextDescription" name="MenuItem::PropertiesGroup::Label" extends="//@extensions.7/@categories.1/@groups.0/@controls.1"/>
+        <controls xsi:type="properties:TextDescription" name="MenuItem::PropertiesGroup::Icon" extends="//@extensions.7/@categories.1/@groups.0/@controls.2"/>
         <controls xsi:type="properties:TextDescription" name="MenuItem::PropertiesGroup::Target" labelExpression="Target:" isEnabledExpression="aql:false" valueExpression="aql:self.getTargetName()">
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>

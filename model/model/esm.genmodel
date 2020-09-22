@@ -378,6 +378,10 @@
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//accesspoint/ClaimType/NAME"/>
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//accesspoint/ClaimType/USERNAME"/>
       </genEnums>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//accesspoint/ActorKind">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//accesspoint/ActorKind/HUMAN"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//accesspoint/ActorKind/SYSTEM"/>
+      </genEnums>
       <genClasses ecoreClass="esm.ecore#//accesspoint/ActorType">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/demo"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/realm"/>
@@ -387,6 +391,7 @@
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//accesspoint/ActorType/accesses"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/anonymous"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//accesspoint/ActorType/menuItems"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/kind"/>
         <genOperations ecoreOperation="esm.ecore#//accesspoint/ActorType/getIdentifier"
             body="for (Claim claim : this.getClaims()) {&#xA;&#x9;if (claim.getAttribute().isIdentifier()) return claim;&#xA;&#x9;if (claim.getAttribute().getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.MAPPED &amp;&amp; claim.getAttribute().getBinding().isIdentifier()) return claim;&#xA;}&#xA;return null;"/>
         <genOperations ecoreOperation="esm.ecore#//accesspoint/ActorType/isEffectiveAnonymous"
@@ -404,6 +409,8 @@
             ecoreFeature="ecore:EReference esm.ecore#//accesspoint/Access/menuItems"/>
         <genOperations ecoreOperation="esm.ecore#//accesspoint/Access/getLineDisplayLabel"
             body="String tmp = this.getCardinalityLabel();&#xA;tmp += System.lineSeparator() + this.getName();&#xA;if (!this.isTargetDefinedCRUD()) tmp += System.lineSeparator() + this.getCRUDLabel();&#xA;&#xA;return tmp;"/>
+        <genOperations ecoreOperation="esm.ecore#//accesspoint/Access/getSeparator"
+            body="return &quot;.&quot;;"/>
       </genClasses>
     </nestedGenPackages>
     <nestedGenPackages prefix="Measure" basePackage="hu.blackbelt.judo.meta.esm" resource="XMI"
@@ -758,17 +765,17 @@
         <genOperations ecoreOperation="esm.ecore#//ui/MenuItemAccess/getTargetName"
             body="return  this.getAccess().getTarget().getFQName();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/MenuItemAccess/getEffectiveLabel"
-            body="if (this.getLabel() == null || this.getLabel().equals(&quot;&quot;)) {&#xA;&#x9;return this.getAccess().getName();&#xA;} else {&#xA;&#x9;return this.getLabel();&#xA;}"/>
+            body="if (this.getLabel() == null || this.getLabel().equals(&quot;&quot;)) {&#xA;&#x9;return this.getAccess().getName().substring(0, 1).toUpperCase() + this.getAccess().getName().substring(1);&#xA;} else {&#xA;&#x9;return this.getLabel();&#xA;}"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/MenuItemRelation">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//ui/MenuItemRelation/relationFeature"/>
         <genOperations ecoreOperation="esm.ecore#//ui/MenuItemRelation/getRelationName"
-            body="return  this.getRelationFeature().getMember().getFQName();"/>
+            body="return this.getRelationFeature().getMember().getFQName();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/MenuItemRelation/getTargetName"
             body="return  this.getRelationFeature().getMember().getTarget().getFQName();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/MenuItemRelation/getEffectiveLabel"
-            body="if (this.getLabel() == null || this.getLabel().equals(&quot;&quot;)) {&#xA;&#x9;return this.getRelationFeature().getName();&#xA;} else {&#xA;&#x9;return this.getLabel();&#xA;}"/>
+            body="if (this.getLabel() == null || this.getLabel().equals(&quot;&quot;)) {&#xA;&#x9;return &quot;My &quot; + this.getRelationFeature().getName();&#xA;} else {&#xA;&#x9;return this.getLabel();&#xA;}"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/MenuItemPrincipal">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
@@ -778,7 +785,7 @@
         <genOperations ecoreOperation="esm.ecore#//ui/MenuItemPrincipal/getRelationName"
             body="return &quot;principal&quot;;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/MenuItemPrincipal/getEffectiveLabel"
-            body="if (this.getLabel() == null || this.getLabel().equals(&quot;&quot;)) {&#xA;&#x9;return this.getTransferObjectType().getName();&#xA;} else {&#xA;&#x9;return this.getLabel();&#xA;}"/>
+            body="if (this.getLabel() == null || this.getLabel().equals(&quot;&quot;)) {&#xA;&#x9;return &quot;Dashboard&quot;;&#xA;} else {&#xA;&#x9;return this.getLabel();&#xA;}"/>
       </genClasses>
     </nestedGenPackages>
   </genPackages>

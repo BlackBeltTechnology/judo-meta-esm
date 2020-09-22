@@ -361,6 +361,8 @@
           defaultValueLiteral="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="menuItems" upperBound="-1"
           eType="#//ui/MenuItem" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="kind" lowerBound="1"
+          eType="#//accesspoint/ActorKind" defaultValueLiteral="HUMAN"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Claim" eSuperTypes="#//namespace/NamedElement">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="claimType" lowerBound="1"
@@ -376,8 +378,13 @@
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Access" eSuperTypes="#//structure/ReferenceTypedElement">
       <eOperations name="getLineDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eOperations name="getSeparator" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="menuItems" upperBound="-1"
           eType="#//ui/MenuItemAccess" eOpposite="#//ui/MenuItemAccess/access"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="ActorKind">
+      <eLiterals name="HUMAN"/>
+      <eLiterals name="SYSTEM" value="1"/>
     </eClassifiers>
   </eSubpackages>
   <eSubpackages name="measure" nsURI="http://blackbelt.hu/judo/meta/esm/measure" nsPrefix="measure">
