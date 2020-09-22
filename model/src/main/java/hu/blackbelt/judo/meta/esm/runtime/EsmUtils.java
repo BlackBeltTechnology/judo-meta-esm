@@ -40,6 +40,8 @@ public class EsmUtils {
     public static final String OPERATION_SEPARATOR = ".";
     public static final String FEATURE_SEPARATOR = ".";
 
+    private static final boolean GENERATE_CRUD_OPERATIONS_BASED_ON_FLAGS = false;
+
     public EsmUtils() {
         // Dummy constructor for eclipse. It has to be defined in plugin.xml to be able to access the class itself,
         // but the working instance is created by the esm-plugin-validator.evl
@@ -1160,10 +1162,9 @@ public class EsmUtils {
     }
 
     public static boolean isCreateSupported(ReferenceTypedElement referenceTypedElement) {
-        return referenceTypedElement.isCreateAllowed() && (
-                !(referenceTypedElement.eContainer() instanceof TransferObjectType) ||
-                        ((TransferObjectType) referenceTypedElement.eContainer()).getMapping() != null
-        );
+        return (!GENERATE_CRUD_OPERATIONS_BASED_ON_FLAGS || referenceTypedElement.isCreateAllowed())
+                && referenceTypedElement.getTarget() != null && !referenceTypedElement.getTarget().isAbstract()
+                && (!(referenceTypedElement.eContainer() instanceof TransferObjectType) || ((TransferObjectType) referenceTypedElement.eContainer()).getMapping() != null);
     }
 
     public static boolean isValidateCreateSupported(ReferenceTypedElement referenceTypedElement) {
@@ -1176,10 +1177,10 @@ public class EsmUtils {
 
     public static boolean isUpdateSupported(TransferObjectType transferObjectType) {
         return transferObjectType.getMapping() != null &&
-                getAllContents(transferObjectType, ReferenceTypedElement.class)
+                (!GENERATE_CRUD_OPERATIONS_BASED_ON_FLAGS || getAllContents(transferObjectType, ReferenceTypedElement.class)
                         .anyMatch(r -> EcoreUtil.equals(transferObjectType, r.getTarget()) &&
                                 r.isUpdateAllowed()
-                        );
+                        ));
     }
 
     public static boolean isValidateUpdateSupported(TransferObjectType transferObjectType) {
@@ -1188,10 +1189,10 @@ public class EsmUtils {
 
     public static boolean isDeleteSupported(TransferObjectType transferObjectType) {
         return transferObjectType.getMapping() != null &&
-                getAllContents(transferObjectType, ReferenceTypedElement.class)
+                (!GENERATE_CRUD_OPERATIONS_BASED_ON_FLAGS || getAllContents(transferObjectType, ReferenceTypedElement.class)
                         .anyMatch(r -> EcoreUtil.equals(transferObjectType, r.getTarget()) &&
                                 r.isDeleteAllowed()
-                        );
+                        ));
     }
 
     public static boolean isSetReferenceSupported(RelationFeature relationFeature) {
