@@ -1162,9 +1162,18 @@ public class EsmUtils {
     }
 
     public static boolean isCreateSupported(ReferenceTypedElement referenceTypedElement) {
-        return (!GENERATE_CRUD_OPERATIONS_BASED_ON_FLAGS || referenceTypedElement.isCreateAllowed())
-                && referenceTypedElement.getTarget() != null && !referenceTypedElement.getTarget().isAbstract()
-                && (!(referenceTypedElement.eContainer() instanceof TransferObjectType) || ((TransferObjectType) referenceTypedElement.eContainer()).getMapping() != null);
+        return ((referenceTypedElement instanceof Access) && (referenceTypedElement.eContainer() instanceof ActorType) ||
+                (referenceTypedElement instanceof RelationFeature)
+                        && (MemberType.STORED.equals(((RelationFeature) referenceTypedElement).getMemberType()) ||
+                        MemberType.MAPPED.equals(((RelationFeature) referenceTypedElement).getMemberType())
+                                && (MemberType.STORED.equals((((RelationFeature) referenceTypedElement).getBinding()).getMemberType())
+                        ))
+                        && (referenceTypedElement.eContainer() instanceof TransferObjectType)
+                        && ((TransferObjectType) referenceTypedElement.eContainer()).getMapping() != null)
+                && (referenceTypedElement.getTarget() instanceof TransferObjectType) &&
+                ((TransferObjectType) referenceTypedElement.getTarget()).getMapping() != null
+                && (!GENERATE_CRUD_OPERATIONS_BASED_ON_FLAGS || referenceTypedElement.isCreateAllowed())
+                && !referenceTypedElement.getTarget().isAbstract();
     }
 
     public static boolean isValidateCreateSupported(ReferenceTypedElement referenceTypedElement) {
