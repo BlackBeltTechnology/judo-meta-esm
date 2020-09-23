@@ -4,12 +4,9 @@
     <ownedRepresentations xsi:type="description_1:DiagramDescription" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@toolSections.0/@ownedTools[name='dropPackage'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.0/@ownedTools[name='dropEntityTypeToDiagram'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.0/@ownedTools[name='dropTransferObjectTypeToDiagram'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.0/@ownedTools[name='dropTransferObjectTypeRepresentationToDiagram'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.0/@ownedTools[name='dropEntityTypeRepresentationToDiagram'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@toolSections.0/@ownedTools[name='dropPackageRepresentationToDiagram'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.0/@ownedTools[name='dropEnumerationToDiagram'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.0/@ownedTools[name='dropEnumerationRepresentationToDiagram'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@toolSections.2/@ownedTools[name='dropActorTypeRepresentationToDiagram'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@toolSections.2/@ownedTools[name='dropActorTypeToDiagram']" name="diagramEntity" label="Datamodel Diagram" titleExpression="Datamodel Diagram" pasteDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.9/@ownedTools[name='pasteClass']" domainClass="namespace::Namespace" defaultConcern="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@concerns/@ownedConcernDescriptions.0" enablePopupBars="true">
       <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#//authorization"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//structure"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//expression"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//operation"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#//gui"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//measure"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//script"/>
@@ -44,7 +41,7 @@
         <filters xsi:type="filter:MappingFilter" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='Mixin']"/>
       </filters>
       <filters xsi:type="filter:CompositeFilterDescription" name="HideActors" label="Hide actors">
-        <filters xsi:type="filter:MappingFilter" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@nodeMappings[name='Actor']"/>
+        <filters xsi:type="filter:MappingFilter"/>
       </filters>
       <concerns>
         <ownedConcernDescriptions name="defaultFilterConcern" filters="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@filters[name='HideRelationCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@filters[name='HideInheritedAssociations'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@filters[name='HideInheritedOperationLines']"/>
@@ -66,7 +63,7 @@
             </style>
           </conditionnalStyles>
         </edgeMappings>
-        <edgeMappings name="InheritedOperationRelation" preconditionExpression="aql:self.getMember().output &lt;> null" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetFinderExpression="aql:self.getMember().output.target" sourceFinderExpression="aql:self.getMember().eContainer().oclAsType(structure::TransferObjectType).getAllSubtypes()" domainClass="operation::InheritedOperationReference" useDomainElement="true">
+        <edgeMappings name="InheritedOperationRelation" preconditionExpression="aql:self.getMember().output &lt;> null" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetFinderExpression="aql:self.getMember().output.target" sourceFinderExpression="aql:self.getMember().eContainer().oclAsType(structure::TransferObjectType).getAllSubClasses()" domainClass="operation::InheritedOperationReference" useDomainElement="true">
           <style lineStyle="dash" sizeComputationExpression="2" routingStyle="manhattan">
             <strokeColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='blue']"/>
             <endLabelStyleDescription showIcon="false" labelExpression="aql:self.getMember().getLineDisplayLabel()">
@@ -470,45 +467,47 @@
                 <initialOperation>
                   <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::TransferObjectType)">
                     <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TransferObjectForm" referenceName="form" variableName="rootContainer">
-                      <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:'Form'"/>
-                      <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:'Form'"/>
-                      <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::Group" referenceName="components" variableName="topGroup">
-                        <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="Content"/>
-                        <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).attributes->concat(rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllInheritedAttributeReferences())" iteratorName="attr">
-                          <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:topGroup.addDataField(attr)"/>
-                        </subModelOperations>
-                        <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).relations->concat(rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllInheritedRelationReferences())" iteratorName="rel">
-                          <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:topGroup">
-                            <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TabularReferenceField" referenceName="components" variableName="tabularReferenceField">
-                              <subModelOperations xsi:type="tool_1:SetValue" featureName="relationFeature" valueExpression="aql:rel"/>
-                              <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:rel.getMember().name"/>
-                              <subModelOperations xsi:type="tool_1:For" expression="aql:rel.getMember().target.attributes->concat(rel.getMember().target.getAllInheritedAttributeReferences())" iteratorName="attr">
-                                <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:tabularReferenceField">
-                                  <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataColumn" referenceName="columns">
-                                    <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:attr.getMember().name"/>
-                                    <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="aql:attr.getMember().inherited"/>
+                      <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:rootContainer">
+                        <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:'Form'"/>
+                        <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:'Form'"/>
+                        <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::Group" referenceName="components" variableName="topGroup">
+                          <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="Content"/>
+                          <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).attributes->concat(rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllInheritedAttributeReferences())" iteratorName="attr">
+                            <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:topGroup.addDataField(attr)"/>
+                          </subModelOperations>
+                          <subModelOperations xsi:type="tool_1:For" expression="aql:rootContainer.eContainer().oclAsType(structure::TransferObjectType).relations->concat(rootContainer.eContainer().oclAsType(structure::TransferObjectType).getAllInheritedRelationReferences())" iteratorName="rel">
+                            <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:topGroup">
+                              <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TabularReferenceField" referenceName="components" variableName="tabularReferenceField">
+                                <subModelOperations xsi:type="tool_1:SetValue" featureName="relationFeature" valueExpression="aql:rel"/>
+                                <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:rel.getMember().name"/>
+                                <subModelOperations xsi:type="tool_1:For" expression="aql:rel.getMember().target.attributes->concat(rel.getMember().target.getAllInheritedAttributeReferences())" iteratorName="attr">
+                                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:tabularReferenceField">
+                                    <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::DataColumn" referenceName="columns">
+                                      <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:attr.getMember().name"/>
+                                      <subModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="aql:attr.getMember().inherited"/>
+                                    </subModelOperations>
                                   </subModelOperations>
                                 </subModelOperations>
                               </subModelOperations>
                             </subModelOperations>
                           </subModelOperations>
                         </subModelOperations>
-                      </subModelOperations>
-                      <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::Group" referenceName="components" variableName="bottomGroup">
-                        <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="Buttons"/>
-                        <subModelOperations xsi:type="tool_1:SetValue" featureName="stretch" valueExpression="aql:ui::Stretch::HORIZONTAL"/>
-                        <subModelOperations xsi:type="tool_1:SetValue" featureName="horizontal" valueExpression="aql:ui::Horizontal::SPACE_AROUND"/>
-                        <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::ActionButton" referenceName="components" variableName="cancelButton">
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="cancelButton"/>
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="Cancel"/>
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="action" valueExpression="aql:ui::Action::CANCEL"/>
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="iconName" valueExpression="clear"/>
-                        </subModelOperations>
-                        <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::ActionButton" referenceName="components" variableName="submitButton">
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="submitButton"/>
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="Submit"/>
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="action" valueExpression="aql:ui::Action::SUBMIT"/>
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="iconName" valueExpression="done"/>
+                        <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::Group" referenceName="components" variableName="bottomGroup">
+                          <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="Buttons"/>
+                          <subModelOperations xsi:type="tool_1:SetValue" featureName="stretch" valueExpression="aql:ui::Stretch::HORIZONTAL"/>
+                          <subModelOperations xsi:type="tool_1:SetValue" featureName="horizontal" valueExpression="aql:ui::Horizontal::SPACE_AROUND"/>
+                          <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::ActionButton" referenceName="components" variableName="cancelButton">
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="cancelButton"/>
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="Cancel"/>
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="action" valueExpression="aql:ui::Action::CANCEL"/>
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="iconName" valueExpression="clear"/>
+                          </subModelOperations>
+                          <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::ActionButton" referenceName="components" variableName="submitButton">
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="submitButton"/>
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="Submit"/>
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="action" valueExpression="aql:ui::Action::SUBMIT"/>
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="iconName" valueExpression="done"/>
+                          </subModelOperations>
                         </subModelOperations>
                       </subModelOperations>
                     </subModelOperations>
@@ -829,6 +828,9 @@
               <value href="environment:/viewpoint#//@systemColors/@entries[name='red']"/>
             </featureCustomizations>
           </vsmElementCustomizations>
+          <vsmElementCustomizations xsi:type="description:VSMElementCustomization" predicateExpression="aql:self.oclIsTypeOf(accesspoint::ActorType) and self.kind = accesspoint::ActorKind::SYSTEM">
+            <featureCustomizations xsi:type="description:EAttributeCustomization" appliedOn="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@style" attributeName="iconPath" value="/hu.blackbelt.judo.meta.esm.designer/icons/monitor64.png"/>
+          </vsmElementCustomizations>
         </customization>
       </defaultLayer>
       <additionalLayers name="EntityLayer" activeByDefault="true" optional="false">
@@ -841,7 +843,7 @@
         <edgeMappings name="Inheritance" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.2/@ownedTools[name='deleteInheritence']" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" targetFinderExpression="feature:target" sourceFinderExpression="feature:eContainer" domainClass="structure::Generalization" useDomainElement="true" reconnections="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.3/@ownedTools[name='reconnectTargetEntityInheritance']">
           <style strokeColor="//@userColorsPalettes[name='Palette1']/@entries[name='Relation']" targetArrow="InputClosedArrow" sizeComputationExpression="2" routingStyle="manhattan"/>
         </edgeMappings>
-        <edgeMappings name="InheritedRelation" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" targetFinderExpression="aql:self.getMember().target" sourceFinderExpression="aql:self.getMember().eContainer().oclAsType(structure::Class).getAllSubtypes()" domainClass="structure::InheritedRelationFeatureReference" useDomainElement="true">
+        <edgeMappings name="InheritedRelation" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" targetFinderExpression="aql:self.getMember().target" sourceFinderExpression="aql:self.getMember().eContainer().oclAsType(structure::Class).getAllSubClasses()" domainClass="structure::InheritedRelationFeatureReference" useDomainElement="true">
           <style strokeColor="//@userColorsPalettes[name='Palette1']/@entries[name='InheritedRelation']" sizeComputationExpression="2" routingStyle="manhattan">
             <beginLabelStyleDescription showIcon="false" labelExpression="aql:if self.getMember().reverseCascadeDelete then '(cascade)' else null endif" labelColor="//@userColorsPalettes[name='Palette1']/@entries[name='InheritedRelationFont']"/>
             <endLabelStyleDescription showIcon="false" labelExpression="aql:self.getMember().getLineDisplayLabel()" labelColor="//@userColorsPalettes[name='Palette1']/@entries[name='InheritedRelationFont']"/>
@@ -1048,7 +1050,7 @@
             <newViewContainer name="newContainerView"/>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:element.oclAsType(structure::EntityType)">
-                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.setNamespace(newSemanticContainer)"/>
+                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.setNamespace(newSemanticContainer.oclAsType(namespace::Namespace))"/>
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
@@ -1070,7 +1072,7 @@
             <newViewContainer name="newContainerView"/>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:element.oclAsType(structure::EntityType)">
-                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.setNamespace(newSemanticContainer)"/>
+                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.setNamespace(newSemanticContainer.oclAsType(namespace::Namespace))"/>
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
@@ -1092,55 +1094,51 @@
             <viewVariable name="containerView"/>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:containerNamespace.oclAsType(namespace::Namespace)">
-                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="structure::EntityType" referenceName="elements" variableName="instanceEntityType">
+                <subModelOperations xsi:type="tool_1:Let" variableName="instanceEntityType" valueExpression="aql:self.createEntity()">
                   <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:instanceEntityType">
-                    <subModelOperations xsi:type="tool_1:CreateInstance" typeName="structure::Mapping" referenceName="mapping">
-                      <subModelOperations xsi:type="tool_1:SetValue" featureName="target" valueExpression="var:instanceEntityType"/>
+                    <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="Enter new entity name">
+                      <buttons labelExpression="Cancel" closeDialogOnClick="true">
+                        <initialOperation>
+                          <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:instanceEntityType">
+                            <subModelOperations xsi:type="tool_1:RemoveElement"/>
+                            <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:containerNamespace.oclAsType(namespace::Namespace)">
+                              <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.updateDemoAcccessPoint()"/>
+                            </subModelOperations>
+                          </firstModelOperations>
+                        </initialOperation>
+                      </buttons>
+                      <buttons labelExpression="OK" default="true" closeDialogOnClick="true">
+                        <initialOperation>
+                          <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:instanceEntityType">
+                            <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" containerViewExpression="var:containerView"/>
+                            <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.name.trim().size() = 0">
+                              <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName('Entity')"/>
+                            </subModelOperations>
+                            <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:containerNamespace.oclAsType(namespace::Namespace)">
+                              <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.updateDemoAcccessPoint()"/>
+                            </subModelOperations>
+                          </firstModelOperations>
+                        </initialOperation>
+                      </buttons>
+                      <page name="Default Page" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.1/@ownedTools[name='createEntityType']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@subModelOperations.0/@groups.0"/>
+                      <groups name="Default Group" labelExpression="Group" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
+                        <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
+                      </groups>
                     </subModelOperations>
-                  </subModelOperations>
-                  <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="Enter new entity name">
-                    <buttons labelExpression="Cancel" closeDialogOnClick="true">
-                      <initialOperation>
-                        <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:instanceEntityType">
-                          <subModelOperations xsi:type="tool_1:RemoveElement"/>
-                          <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:containerNamespace.oclAsType(namespace::Namespace)">
-                            <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.updateDemoAcccessPoint()"/>
-                          </subModelOperations>
-                        </firstModelOperations>
-                      </initialOperation>
-                    </buttons>
-                    <buttons labelExpression="OK" default="true" closeDialogOnClick="true">
-                      <initialOperation>
-                        <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:instanceEntityType">
-                          <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" containerViewExpression="var:containerView"/>
-                          <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.name.trim().size() = 0">
-                            <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName('Entity')"/>
-                          </subModelOperations>
-                          <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:containerNamespace.oclAsType(namespace::Namespace)">
-                            <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.updateDemoAcccessPoint()"/>
-                          </subModelOperations>
-                        </firstModelOperations>
-                      </initialOperation>
-                    </buttons>
-                    <page name="Default Page" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.1/@ownedTools[name='createEntityType']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.1/@groups.0"/>
-                    <groups name="Default Group" labelExpression="Group" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
-                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
-                    </groups>
+                    <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" containerViewExpression="var:containerView"/>
                   </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
-          <ownedTools xsi:type="tool:EdgeCreationDescription" documentation="Inheritance is a mechanism by which more specific entities (called derived entities)&#xA;incorporate structure of the more general entities (called parent or super entities).&#xA;&#xA;Derived entities inherits attributes, relations, sequences and entity constraints from&#xA;their parent entities. Derived and parent entities are in IS-A relation, a parent entity&#xA;can be replaced by its derived entities." name="createInheritance" label="Inheritance" precondition="aql:preSource.getSelfAndAllSubtypes()->excludes(preTarget) and preSource.getSuperClasses()->excludes(preTarget)" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='Inheritance']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/inheritance.png">
+          <ownedTools xsi:type="tool:EdgeCreationDescription" documentation="Inheritance is a mechanism by which more specific entities (called derived entities)&#xA;incorporate structure of the more general entities (called parent or super entities).&#xA;&#xA;Derived entities inherits attributes, relations, sequences and entity constraints from&#xA;their parent entities. Derived and parent entities are in IS-A relation, a parent entity&#xA;can be replaced by its derived entities." name="createInheritance" label="Inheritance" precondition="aql:preSource.getSelfAndAllSubClasses()->excludes(preTarget) and preSource.getSuperClasses()->excludes(preTarget)" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='Inheritance']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/inheritance.png">
             <sourceVariable name="source"/>
             <targetVariable name="target"/>
             <sourceViewVariable name="sourceView"/>
             <targetViewVariable name="targetView"/>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:source">
-                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="structure::Generalization" referenceName="generalizations" variableName="instanceGeneralization">
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="target" valueExpression="var:target"/>
-                </subModelOperations>
+                <subModelOperations xsi:type="tool_1:Let" variableName="instanceGeneralization" valueExpression="aql:self.addGeneralization(target)"/>
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
@@ -1258,7 +1256,7 @@
             </initialOperation>
             <edgeView name="edgeView"/>
           </ownedTools>
-          <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectTargetEntityInheritance" precondition="aql:self.eContainer().getSelfAndAllSubtypes()->excludes(target) and self.eContainer().getSuperClasses()->excludes(target)">
+          <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectTargetEntityInheritance" precondition="aql:self.eContainer().getSelfAndAllSubClasses()->excludes(target) and self.eContainer().getSuperClasses()->excludes(target)">
             <source name="source"/>
             <target name="target"/>
             <sourceView name="sourceView"/>
@@ -1346,7 +1344,7 @@
         </toolSections>
       </additionalLayers>
       <additionalLayers name="PackageLayer" activeByDefault="true" optional="false">
-        <containerMappings name="Package" pasteDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.9/@ownedTools[name='pasteClass']" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@toolSections.2/@ownedTools[name='deletePackage']" labelDirectEdit="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='editLabel']" createElements="false" domainClass="namespace::Namespace" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.0/@ownedTools[name='dropTransferObjectTypeToPackage'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.0/@ownedTools[name='dropEntityTypeToPackage'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@toolSections.0/@ownedTools[name='dropPackageToPackage'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.0/@ownedTools[name='dropEnumerationToPackage'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@toolSections.2/@ownedTools[name='dropActorTypeToPackage']" reusedNodeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@nodeMappings[name='Actor']" reusedContainerMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@containerMappings[name='Package'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='Enumeration']">
+        <containerMappings name="Package" pasteDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.9/@ownedTools[name='pasteClass']" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@toolSections.2/@ownedTools[name='deletePackage']" labelDirectEdit="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='editLabel']" createElements="false" domainClass="namespace::Namespace" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.0/@ownedTools[name='dropTransferObjectTypeToPackage'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.0/@ownedTools[name='dropEntityTypeToPackage'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@toolSections.0/@ownedTools[name='dropPackageToPackage'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.0/@ownedTools[name='dropEnumerationToPackage'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@toolSections.2/@ownedTools[name='dropActorTypeToPackage']" reusedContainerMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='PackageLayer']/@containerMappings[name='Package'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='Enumeration']">
           <style xsi:type="style:FlatContainerStyleDescription" borderSizeComputationExpression="2" borderColor="//@userColorsPalettes[name='Palette1']/@entries[name='PackageBorder']" labelSize="10" labelExpression="aql:self.oclAsType(namespace::NamedElement).getFQName()" labelColor="//@userColorsPalettes[name='Palette1']/@entries[name='PackageHeaderFont']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/package.png" labelAlignment="LEFT" roundedCorner="true" foregroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PackageBody']">
             <labelFormat>bold</labelFormat>
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
@@ -1464,7 +1462,7 @@
         <edgeMappings name="Mixin" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.2/@ownedTools[name='deleteMixin']" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetFinderExpression="feature:target" sourceFinderExpression="feature:eContainer" domainClass="structure::Generalization" useDomainElement="true" reconnections="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.3/@ownedTools[name='reconnectTargetTransferObjectInheritance']">
           <style strokeColor="//@userColorsPalettes[name='Palette1']/@entries[name='TransferRelation']" targetArrow="InputClosedArrow" sizeComputationExpression="2" routingStyle="manhattan"/>
         </edgeMappings>
-        <edgeMappings name="InheritedTransferRelation" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" targetFinderExpression="aql:self.getMember().target" sourceFinderExpression="aql:self.getMember().eContainer().oclAsType(structure::TransferObjectType).getAllSubtypes()" domainClass="structure::InheritedRelationFeatureReference" useDomainElement="true">
+        <edgeMappings name="InheritedTransferRelation" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" targetFinderExpression="aql:self.getMember().target" sourceFinderExpression="aql:self.getMember().eContainer().oclAsType(structure::TransferObjectType).getAllSubClasses()" domainClass="structure::InheritedRelationFeatureReference" useDomainElement="true">
           <style strokeColor="//@userColorsPalettes[name='Palette1']/@entries[name='InheritedRelation']" sizeComputationExpression="2" routingStyle="manhattan">
             <endLabelStyleDescription showIcon="false" labelExpression="aql:self.getMember().getLineDisplayLabel()" labelColor="//@userColorsPalettes[name='Palette1']/@entries[name='InheritedRelationFont']"/>
           </style>
@@ -1731,29 +1729,32 @@
             <variable name="containerNamespace"/>
             <viewVariable name="containerView"/>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:containerNamespace">
-                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="structure::TransferObjectType" referenceName="elements" variableName="instanceTransferObjectType">
-                  <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="Enter new transfer object name">
-                    <buttons labelExpression="Cancel" closeDialogOnClick="true">
-                      <initialOperation>
-                        <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:instanceTransferObjectType">
-                          <subModelOperations xsi:type="tool_1:RemoveElement"/>
-                        </firstModelOperations>
-                      </initialOperation>
-                    </buttons>
-                    <buttons labelExpression="OK" default="true" closeDialogOnClick="true">
-                      <initialOperation>
-                        <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:instanceTransferObjectType">
-                          <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.name.trim().size() = 0">
-                            <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName('TransferObject')"/>
-                          </subModelOperations>
-                        </firstModelOperations>
-                      </initialOperation>
-                    </buttons>
-                    <page name="Default Page" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.1/@ownedTools[name='createTransferObjectType']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.0"/>
-                    <groups name="Default Group" labelExpression="Group" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
-                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
-                    </groups>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:containerNamespace.oclAsType(namespace::Namespace)">
+                <subModelOperations xsi:type="tool_1:Let" variableName="instanceTransferObject" valueExpression="aql:self.createTransferObject()">
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:instanceTransferObject">
+                    <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="Enter new transfer object name">
+                      <buttons labelExpression="Cancel" closeDialogOnClick="true">
+                        <initialOperation>
+                          <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:instanceTransferObjectType">
+                            <subModelOperations xsi:type="tool_1:RemoveElement"/>
+                          </firstModelOperations>
+                        </initialOperation>
+                      </buttons>
+                      <buttons labelExpression="OK" default="true" closeDialogOnClick="true">
+                        <initialOperation>
+                          <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:instanceTransferObjectType">
+                            <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.name.trim().size() = 0">
+                              <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName('TransferObject')"/>
+                            </subModelOperations>
+                          </firstModelOperations>
+                        </initialOperation>
+                      </buttons>
+                      <page name="Default Page" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.1/@ownedTools[name='createTransferObjectType']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@subModelOperations.0/@groups.0"/>
+                      <groups name="Default Group" labelExpression="Group" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
+                        <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
+                      </groups>
+                    </subModelOperations>
+                    <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" containerViewExpression="var:containerView"/>
                   </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
@@ -1772,16 +1773,14 @@
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
-          <ownedTools xsi:type="tool:EdgeCreationDescription" documentation="Inheritance between transfer objects is not allowed. Instead of inheritance the concept of mixins are supported between transfer objects.&#xA;&#xA;Mixin is a concept that allows a designers to inject attributes, association or operations into a transfer object. Mixin is a style of design, in which members are created in a transfer object and then mixed in with other transfer objects." name="createMixin" label="Mixin" precondition="aql:preSource.getSelfAndAllSubtypes()->excludes(preTarget) and preSource.getSuperClasses()->excludes(preTarget) and (preTarget.isMapped() implies (preSource.isMapped() and preSource.mapping.target.getSelfAndAllSupertypes()->includes(preTarget.mapping.target))" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='Mixin']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/mixin.png">
+          <ownedTools xsi:type="tool:EdgeCreationDescription" documentation="Inheritance between transfer objects is not allowed. Instead of inheritance the concept of mixins are supported between transfer objects.&#xA;&#xA;Mixin is a concept that allows a designers to inject attributes, association or operations into a transfer object. Mixin is a style of design, in which members are created in a transfer object and then mixed in with other transfer objects." name="createMixin" label="Mixin" precondition="aql:preSource.getSelfAndAllSubClasses()->excludes(preTarget) and preSource.getSuperClasses()->excludes(preTarget) and (preTarget.isMapped() implies (preSource.isMapped() and preSource.mapping.target.getSelfAndAllSuperClasses()->includes(preTarget.mapping.target))" edgeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='Mixin']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/mixin.png">
             <sourceVariable name="source"/>
             <targetVariable name="target"/>
             <sourceViewVariable name="sourceView"/>
             <targetViewVariable name="targetView"/>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:source">
-                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="structure::Generalization" referenceName="generalizations" variableName="instanceGeneralization">
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="target" valueExpression="var:target"/>
-                </subModelOperations>
+                <subModelOperations xsi:type="tool_1:Let" variableName="instanceGeneralization" valueExpression="aql:self.addGeneralization(target)"/>
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
@@ -1847,7 +1846,7 @@
             </initialOperation>
             <edgeView name="edgeView"/>
           </ownedTools>
-          <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectTargetTransferObjectInheritance" precondition="aql:self.eContainer().getSelfAndAllSubtypes()->excludes(target) and self.eContainer().getSuperClasses()->excludes(target) and (target.isMapped() implies self.eContainer().isMapped())">
+          <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectTargetTransferObjectInheritance" precondition="aql:self.eContainer().getSelfAndAllSubClasses()->excludes(target) and self.eContainer().getSuperClasses()->excludes(target) and (target.isMapped() implies self.eContainer().isMapped())">
             <source name="source"/>
             <target name="target"/>
             <sourceView name="sourceView"/>
@@ -1891,14 +1890,7 @@
         </toolSections>
       </additionalLayers>
       <additionalLayers name="AccessLayer" optional="false">
-        <nodeMappings name="Actor" preconditionExpression="aql:not self.principal.isDemoAccesspoint()" createElements="false" domainClass="accesspoint::ActorType">
-          <style xsi:type="style:WorkspaceImageDescription" labelSize="10" showIcon="false" labelExpression="aql:self.getDisplayLabel()" sizeComputationExpression="-1" arcWidth="3" arcHeight="3" workspacePath="/hu.blackbelt.judo.meta.esm.designer/icons/actor64.png">
-            <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
-            <labelFormat>bold</labelFormat>
-            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
-          </style>
-        </nodeMappings>
-        <edgeMappings name="Access" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@nodeMappings[name='Actor']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetFinderExpression="aql:self.target" sourceFinderExpression="aql:self.eContainer()" domainClass="accesspoint::Access" useDomainElement="true">
+        <edgeMappings name="Access" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@toolSections.1/@ownedTools[name='deleteAccess']" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetFinderExpression="aql:self.target" sourceFinderExpression="aql:self.eContainer()" domainClass="accesspoint::Access" useDomainElement="true" reconnections="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@toolSections.3/@ownedTools[name='reconnectTargetRelation']">
           <style lineStyle="dash" sizeComputationExpression="2" routingStyle="manhattan">
             <strokeColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='dark_green']"/>
             <centerLabelStyleDescription showIcon="false" labelExpression="≪ access ≫">
@@ -1909,7 +1901,7 @@
             </endLabelStyleDescription>
           </style>
         </edgeMappings>
-        <edgeMappings name="Principal" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@toolSections.1/@ownedTools[name='deletePrincipal']" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@nodeMappings[name='Actor']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetFinderExpression="aql:self.principal">
+        <edgeMappings name="Principal" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@toolSections.1/@ownedTools[name='deletePrincipal']" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetFinderExpression="aql:self.principal">
           <style lineStyle="dot" sizeComputationExpression="2" foldingStyle="TARGET" endsCentering="Source">
             <strokeColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='dark_green']"/>
             <centerLabelStyleDescription showIcon="false" labelExpression="≪ principal ≫">
@@ -1917,14 +1909,46 @@
             </centerLabelStyleDescription>
           </style>
         </edgeMappings>
+        <containerMappings name="Actor" createElements="false" domainClass="accesspoint::ActorType" childrenPresentation="List">
+          <subNodeMappings name="Label" semanticCandidatesExpression="aql:self" domainClass="accesspoint::ActorType">
+            <style xsi:type="style:SquareDescription" labelSize="10" showIcon="false" labelAlignment="LEFT" labelPosition="node">
+              <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <labelFormat>bold</labelFormat>
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+              <color xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+            </style>
+          </subNodeMappings>
+          <subNodeMappings name="MenuItem" semanticCandidatesExpression="aql:self.menuItems" domainClass="ui::MenuItem">
+            <style xsi:type="style:SquareDescription" labelExpression="aql:self.getEffectiveLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
+              <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='dark_gray']"/>
+              <color xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+            </style>
+            <conditionnalStyles predicateExpression="aql:self.hidden">
+              <style xsi:type="style:SquareDescription" labelExpression="aql:self.getEffectiveLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item_disabled.gif" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
+                <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+                <labelFormat>strike_through</labelFormat>
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+                <color xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+              </style>
+            </conditionnalStyles>
+          </subNodeMappings>
+          <style xsi:type="style:WorkspaceImageDescription" labelSize="10" labelExpression="" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/actor64.png">
+            <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+            <labelFormat>bold</labelFormat>
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+          </style>
+        </containerMappings>
         <toolSections name="createActor" label="Actor">
-          <ownedTools xsi:type="tool:NodeCreationDescription" name="createActorType" label="Actor" forceRefresh="true" nodeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@nodeMappings[name='Actor']">
-            <variable name="containerNamespace"/>
+          <ownedTools xsi:type="tool:ContainerCreationDescription" name="createActorType" label="Actor" containerMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']">
+            <variable name="container"/>
             <viewVariable name="containerView"/>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:containerNamespace">
-                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="accesspoint::ActorType" referenceName="elements" variableName="instanceActor">
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName('Actor')"/>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.oclAsType(namespace::Namespace)">
+                <subModelOperations xsi:type="tool_1:Let" variableName="instanceActorType" valueExpression="aql:self.createActor()">
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:instanceActorType">
+                    <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']" containerViewExpression="var:containerView"/>
+                  </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
             </initialOperation>
@@ -1947,13 +1971,7 @@
             <targetViewVariable name="targetView"/>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:source">
-                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="accesspoint::Access" referenceName="accesses" variableName="instanceAccess">
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="target" valueExpression="aql:target"/>
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:target.name"/>
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="0"/>
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="upper" valueExpression="-1"/>
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="targetDefinedCRUD" valueExpression="aql:true"/>
-                </subModelOperations>
+                <subModelOperations xsi:type="tool_1:Let" variableName="instanceAccess" valueExpression="aql:self.createAccess(target)"/>
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
@@ -1967,20 +1985,30 @@
               <firstModelOperations xsi:type="tool_1:SetValue" featureName="principal" valueExpression="aql:null"/>
             </initialOperation>
           </ownedTools>
+          <ownedTools xsi:type="tool:DeleteElementDescription" name="deleteAccess">
+            <element name="element"/>
+            <elementView name="elementView"/>
+            <containerView name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
+                <subModelOperations xsi:type="tool_1:RemoveElement"/>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
         </toolSections>
         <toolSections name="addElements">
-          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropActorTypeToDiagram" precondition="aql:true" forceRefresh="true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@nodeMappings[name='Actor']" dragSource="PROJECT_EXPLORER">
+          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropActorTypeToDiagram" precondition="aql:true" forceRefresh="true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']" dragSource="PROJECT_EXPLORER">
             <oldContainer name="oldSemanticContainer"/>
             <newContainer name="newSemanticContainer"/>
             <element name="element"/>
             <newViewContainer name="newContainerView"/>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:element">
-                <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@nodeMappings[name='Actor']" containerViewExpression="var:newContainerView"/>
+                <subModelOperations xsi:type="tool:CreateView" containerViewExpression="var:newContainerView"/>
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
-          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropActorTypeToPackage" precondition="aql:true" forceRefresh="true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@nodeMappings[name='Actor']" dragSource="BOTH">
+          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropActorTypeToPackage" precondition="aql:true" forceRefresh="true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']" dragSource="BOTH">
             <oldContainer name="oldSemanticContainer"/>
             <newContainer name="newSemanticContainer"/>
             <element name="element"/>
@@ -1991,7 +2019,7 @@
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
-          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropActorTypeRepresentationToDiagram" precondition="aql:true" forceRefresh="true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@nodeMappings[name='Actor']">
+          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropActorTypeRepresentationToDiagram" precondition="aql:true" forceRefresh="true" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']">
             <oldContainer name="oldSemanticContainer"/>
             <newContainer name="newSemanticContainer"/>
             <element name="element"/>
@@ -2001,6 +2029,21 @@
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="elements" valueExpression="var:element"/>
               </firstModelOperations>
             </initialOperation>
+          </ownedTools>
+        </toolSections>
+        <toolSections name="reconnectRelations">
+          <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectTargetRelation">
+            <source name="source"/>
+            <target name="target"/>
+            <sourceView name="sourceView"/>
+            <targetView name="targetView"/>
+            <element name="element"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:element.oclAsType(accesspoint::Access)">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="target" valueExpression="var:target"/>
+              </firstModelOperations>
+            </initialOperation>
+            <edgeView name="edgeView"/>
           </ownedTools>
         </toolSections>
       </additionalLayers>
@@ -2008,12 +2051,9 @@
     <ownedRepresentations xsi:type="description_2:EditionTableDescription" name="measureUnitsTable" label="Units Table" titleExpression="aql:'Units table'" preconditionExpression="aql:self.eInverse(table::DTable)->size() = 0" domainClass="measure::Measure" initialHeaderColumnWidth="200">
       <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#//authorization"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//structure"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//expression"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//operation"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#//gui"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//measure"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//script"/>
@@ -2062,12 +2102,9 @@
     <ownedRepresentations xsi:type="description_1:DiagramDescription" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='Measure%20Diagram']/@defaultLayer/@toolSections.0/@ownedTools[name='dropMeasureToDiagram']" name="Measure Diagram" titleExpression="Measure Diagram" domainClass="namespace::Namespace" enablePopupBars="true">
       <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#//authorization"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//structure"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//expression"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//operation"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#//gui"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//measure"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//script"/>
@@ -2177,10 +2214,7 @@
     <ownedRepresentations xsi:type="description_2:EditionTableDescription" name="Accesspoint Table" titleExpression="Accesspoint Table" initialisation="true" preconditionExpression="aql:self.eInverse(table::DTable)->select(t | t.description.name = 'Accesspoint Table')->size() = 0" domainClass="namespace::Model" initialHeaderColumnWidth="300">
       <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#//authorization"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//expression"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#//gui"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//measure"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//operation"/>
@@ -2229,10 +2263,7 @@
     <ownedRepresentations xsi:type="description_2:EditionTableDescription" name="DataTypeTable" titleExpression="Datatype Table" initialisation="true" preconditionExpression="aql:self.eInverse(table::DTable)->select(t | t.description.name = 'DataTypeTable')->size() = 0" domainClass="namespace::Model" initialHeaderColumnWidth="300">
       <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#//authorization"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//expression"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#//gui"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//measure"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//operation"/>
@@ -2459,10 +2490,7 @@
     <ownedRepresentations xsi:type="description_3:TreeDescription" name="TransferObjectViewTree" initialisation="true" domainClass="ui::VisualElement">
       <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#//authorization"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//expression"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#//gui"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//measure"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//operation"/>
@@ -3061,10 +3089,7 @@
     <ownedRepresentations xsi:type="description_3:TreeDescription" name="TransferObjectTableTree" initialisation="true" domainClass="ui::VisualElement">
       <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#//authorization"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//expression"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#//gui"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//measure"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//operation"/>
@@ -3207,10 +3232,7 @@
     <ownedRepresentations xsi:type="description_3:TreeDescription" name="ModelTree" titleExpression="Model Tree" initialisation="true" showOnStartup="true" domainClass="namespace::Model" preconditionExpression="aql:self.eInverse(tree::DTree)->select(t | t.description.name = 'ModelTree')->size() = 0">
       <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#//authorization"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//expression"/>
-      <metamodel href="http://blackbelt.hu/judo/meta/esm#//gui"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//measure"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//operation"/>
@@ -3333,6 +3355,32 @@
         </subItemMappings>
       </subItemMappings>
     </ownedRepresentations>
+    <ownedRepresentations xsi:type="description_2:EditionTableDescription" name="MenuTable" titleExpression="aql:'Menu table'" initialisation="true" preconditionExpression="aql:self.eInverse(table::DTable)->size() = 0" domainClass="accesspoint::ActorType" initialHeaderColumnWidth="150">
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//expression"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//measure"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//operation"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//script"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//structure"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//type"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//ui"/>
+      <ownedLineMappings name="MenuItem" domainClass="ui::MenuItem" semanticCandidatesExpression="aql:self.menuItems" headerLabelExpression="aql:self.eContainer().oclAsType(accesspoint::ActorType).name">
+        <defaultForeground labelSize="10">
+          <foreGroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+        </defaultForeground>
+        <foregroundConditionalStyle predicateExpression="aql:self.hidden">
+          <style labelSize="10">
+            <foreGroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+          </style>
+        </foregroundConditionalStyle>
+      </ownedLineMappings>
+      <ownedColumnMappings name="label" headerLabelExpression="label" initialWidth="200" featureName="label" labelExpression="aql:self.getEffectiveLabel()"/>
+      <ownedColumnMappings name="relation" headerLabelExpression="relation" initialWidth="200" canEdit="aql:false" featureName="name" labelExpression="aql:self.getRelationName()"/>
+      <ownedColumnMappings name="target" headerLabelExpression="target" initialWidth="200" canEdit="aql:false" featureName="name" labelExpression="aql:self.getTargetName()"/>
+      <ownedColumnMappings name="hidden" headerLabelExpression="hidden" initialWidth="50" featureName="hidden"/>
+    </ownedRepresentations>
     <ownedJavaExtensions qualifiedClassName="hu.blackbelt.judo.meta.esm.designer.Services"/>
     <ownedJavaExtensions qualifiedClassName="org.eclipse.sirius.common.tools.api.interpreter.StandardServices"/>
   </ownedViewpoints>
@@ -3364,14 +3412,13 @@
     <entries xsi:type="description:UserFixedColor" red="238" green="201" blue="142" name="TransferRelation"/>
     <entries xsi:type="description:UserFixedColor" red="69" green="70" blue="67" name="TransferRelationFont"/>
     <entries xsi:type="description:UserFixedColor" red="136" green="138" blue="133" name="Mapping"/>
+    <entries xsi:type="description:UserFixedColor" red="255" green="255" blue="255" name="PropertyLabelBackground"/>
+    <entries xsi:type="description:UserFixedColor" red="85" green="87" blue="83" name="PropertyLabelForeground"/>
   </userColorsPalettes>
   <extensions xsi:type="properties:ViewExtensionDescription" name="Generic Properties">
     <metamodels href="http://blackbelt.hu/judo/meta/esm#/"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm#//authorization"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//expression"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm#//gui"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//measure"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//operation"/>
@@ -3389,11 +3436,9 @@
               </subModelOperations>
             </firstModelOperations>
           </initialOperation>
-          <conditionalStyles preconditionExpression="aql:self.eClass().getEStructuralFeature('name').lowerBound = 1">
-            <style>
-              <labelFontFormat>bold</labelFontFormat>
-            </style>
-          </conditionalStyles>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
         </controls>
       </groups>
       <groups name="Generic::NamespaceElementGroup" domainClass="namespace::NamespaceElement" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
@@ -3403,7 +3448,7 @@
               <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.setNamespace(newValue.oclAsType(namespace::Namespace))"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -3413,14 +3458,14 @@
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="dataType" valueExpression="var:newValue"/>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
       </groups>
       <groups name="Generic::OperationParameterGroup" domainClass="structure::ReferenceTypedElement">
         <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="target" labelExpression="Target:" referenceNameExpression="target">
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -3441,7 +3486,7 @@
               </subModelOperations>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -3451,10 +3496,7 @@
   <extensions xsi:type="properties:ViewExtensionDescription" name="Model Properties">
     <metamodels href="http://blackbelt.hu/judo/meta/esm#/"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm#//authorization"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//expression"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm#//gui"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//measure"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//operation"/>
@@ -3463,7 +3505,7 @@
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//type"/>
     <categories name="Namespace">
       <pages name="PackageMain" labelExpression="Package" domainClass="namespace::Package" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.0/@groups.0"/>
-      <groups name="Package::PropertiesGroup" domainClass="namespace::Package" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.1">
+      <groups name="Package::PropertiesGroup" domainClass="namespace::Package" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
         <controls xsi:type="properties:RadioDescription" name="demoAccessPoint" labelExpression="Demo accesspoint:" helpExpression="If this field is set to yes, an accesspoint is generated automatically into the package." isEnabledExpression="aql:self.eClass().getEStructuralFeature('demotAccessPoint').changeable" valueExpression="aql:self.demoAccessPoint" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(namespace::Namespace)">
@@ -3476,7 +3518,7 @@
               </subModelOperations>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -3495,7 +3537,7 @@
           </initialOperation>
         </actions>
       </pages>
-      <pages name="OperationInputOutpuPage" labelExpression="Input/Output" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.7 //@extensions.1/@categories.1/@groups.1 //@extensions.1/@categories.1/@groups.2">
+      <pages name="OperationInputOutpuPage" labelExpression="Input/Output" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.1 //@extensions.1/@categories.1/@groups.2">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(operation::OperationReference).getMember().moveUp()"/>
@@ -3527,7 +3569,7 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -3540,7 +3582,7 @@
               </subModelOperations>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -3550,18 +3592,18 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="initializer" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
       </groups>
-      <groups name="Operation::InputGroup" labelExpression="Input parameter" domainClass="operation::OperationReference" semanticCandidateExpression="aql:self" preconditionExpression="aql:self.getMember().input &lt;> null">
-        <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="Operation::InputGroup::Target" labelExpression="Target:" helpExpression="It is the type of the input parameter. The input parameter is accessible in the operation body as 'input'." isEnabledExpression="aql:self.oclAsType(operation::OperationReference).isEnabled()" referenceNameExpression="target" referenceOwnerExpression="aql:self.oclAsType(operation::OperationReference).getMember().input">
-          <style>
+      <groups name="Operation::InputGroup" labelExpression="Input parameter" domainClass="operation::OperationReference" semanticCandidateExpression="aql:self">
+        <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="Operation::InputGroup::Target" labelExpression="Input type:" helpExpression="It is the type of the input parameter. The input parameter is accessible in the operation body as 'input'." isEnabledExpression="aql:self.oclAsType(operation::OperationReference).isEnabled()" referenceNameExpression="inputType" referenceOwnerExpression="aql:self.oclAsType(operation::OperationReference).getMember()">
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:SelectDescription" name="Operation::InputGroup::Cardinality" labelExpression="Cardinality:" helpExpression="It is the cardinality of the input parameter." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:if self.getMember().input.upper &lt;> 1 then '0..*' else if self.getMember().input.lower = 0 then '0..1' else '1..1' endif endif" candidatesExpression="aql:Sequence{'0..1', '1..1', '0..*'}" candidateDisplayExpression="aql:candidate">
+        <controls xsi:type="properties:SelectDescription" name="Operation::InputGroup::Cardinality" labelExpression="Cardinality:" helpExpression="It is the cardinality of the input parameter." isEnabledExpression="aql:self.isEnabled() and self.getMember().input &lt;> null" valueExpression="aql:if self.getMember().input.upper &lt;> 1 then '0..*' else if self.getMember().input.lower = 0 then '0..1' else '1..1' endif endif" candidatesExpression="aql:Sequence{'0..1', '1..1', '0..*'}" candidateDisplayExpression="aql:candidate">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember().input">
               <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue = '0..1'">
@@ -3578,25 +3620,18 @@
               </subModelOperations>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
-        </controls>
-        <controls xsi:type="properties:ButtonDescription" name="Operation::InputGroup::RemoveButton" helpExpression="Press the 'Remove' button to remove input." isEnabledExpression="aql:self.isEnabled()" buttonLabelExpression="Remove">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::Operation).getMember().input">
-              <subModelOperations xsi:type="tool_1:RemoveElement"/>
-            </firstModelOperations>
-          </initialOperation>
         </controls>
       </groups>
-      <groups name="Operation::OutputGroup" labelExpression="Output parameter" domainClass="operation::OperationReference" semanticCandidateExpression="aql:self" preconditionExpression="aql:self.getMember().output &lt;> null">
-        <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="Operation::OutputGroup::Target" labelExpression="Target:" helpExpression="It is the type of the output parameter." isEnabledExpression="aql:self.oclAsType(operation::OperationReference).isEnabled()" referenceNameExpression="target" referenceOwnerExpression="aql:self.oclAsType(operation::OperationReference).getMember().output">
-          <style>
+      <groups name="Operation::OutputGroup" labelExpression="Output parameter" domainClass="operation::OperationReference" semanticCandidateExpression="aql:self">
+        <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="Operation::OutputGroup::Target" labelExpression="Output type:" helpExpression="It is the type of the output parameter." isEnabledExpression="aql:self.oclAsType(operation::OperationReference).isEnabled()" referenceNameExpression="outputType" referenceOwnerExpression="aql:self.oclAsType(operation::OperationReference).getMember()">
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:SelectDescription" name="Operation::OutputGroup::Cardinality" labelExpression="Cardinality:" helpExpression="It is the cardinality of the output parameter." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:if self.getMember().output.upper &lt;> 1 then '0..*' else if self.getMember().output.lower = 0 then '0..1' else '1..1' endif endif" candidatesExpression="aql:Sequence{'0..1', '1..1', '0..*'}" candidateDisplayExpression="aql:candidate">
+        <controls xsi:type="properties:SelectDescription" name="Operation::OutputGroup::Cardinality" labelExpression="Cardinality:" helpExpression="It is the cardinality of the output parameter." isEnabledExpression="aql:self.isEnabled() and self.getMember().output &lt;> null" valueExpression="aql:if self.getMember().output.upper &lt;> 1 then '0..*' else if self.getMember().output.lower = 0 then '0..1' else '1..1' endif endif" candidatesExpression="aql:Sequence{'0..1', '1..1', '0..*'}" candidateDisplayExpression="aql:candidate">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember().output">
               <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue = '0..1'">
@@ -3613,16 +3648,9 @@
               </subModelOperations>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
-        </controls>
-        <controls xsi:type="properties:ButtonDescription" name="Operation::OutputGroup::RemoveButton" helpExpression="Press the 'Remove' button to remove output." isEnabledExpression="aql:self.isEnabled()" buttonLabelExpression="Remove">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::Operation).getMember().output">
-              <subModelOperations xsi:type="tool_1:RemoveElement"/>
-            </firstModelOperations>
-          </initialOperation>
         </controls>
       </groups>
       <groups name="Operation::FaultsGroup" labelExpression="Faults" domainClass="operation::OperationReference" semanticCandidateExpression="var:self">
@@ -3727,7 +3755,7 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="stateful" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -3737,7 +3765,7 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="customImplementation" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -3750,7 +3778,7 @@
               </firstModelOperations>
             </initialOperation>
           </customOperations>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -3778,79 +3806,16 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="aql:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
-        </controls>
-      </groups>
-      <groups name="Operation::InputOutputGroup" labelExpression="aql:'Input/Output of ' + self.getMember().getFQName()" domainClass="operation::OperationReference" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:ContainerDescription" name="buttonContainer">
-          <controls xsi:type="properties:ButtonDescription" name="createInput" isEnabledExpression="aql:self.isEnabled() and self.getMember().input = null" buttonLabelExpression="New input">
-            <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember()">
-                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="operation::Parameter" referenceName="input">
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="input"/>
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="1"/>
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="upper" valueExpression="1"/>
-                  <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="New input">
-                    <buttons labelExpression="Cancel" closeDialogOnClick="true">
-                      <initialOperation>
-                        <firstModelOperations xsi:type="tool_1:RemoveElement"/>
-                      </initialOperation>
-                    </buttons>
-                    <buttons labelExpression="OK" isEnabledExpression="aql:self.oclAsType(operation::Parameter).target &lt;> null" default="true" closeDialogOnClick="true">
-                      <initialOperation>
-                        <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
-                      </initialOperation>
-                    </buttons>
-                    <page name="Default Page" domainClass="operation::Parameter" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.7/@controls.0/@controls.0/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.3/@groups.0"/>
-                    <groups name="Default Group" domainClass="operation::Parameter" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.3">
-                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
-                    </groups>
-                  </subModelOperations>
-                </subModelOperations>
-              </firstModelOperations>
-            </initialOperation>
-          </controls>
-          <controls xsi:type="properties:ButtonDescription" name="createOutput" isEnabledExpression="aql:self.isEnabled() and self.getMember().output = null" buttonLabelExpression="New output">
-            <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember()">
-                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="operation::Parameter" referenceName="output">
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="output"/>
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="1"/>
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="upper" valueExpression="1"/>
-                  <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="New output">
-                    <buttons labelExpression="Cancel" closeDialogOnClick="true">
-                      <initialOperation>
-                        <firstModelOperations xsi:type="tool_1:RemoveElement"/>
-                      </initialOperation>
-                    </buttons>
-                    <buttons labelExpression="OK" isEnabledExpression="aql:self.oclAsType(operation::Parameter).target &lt;> null" default="true" closeDialogOnClick="true">
-                      <initialOperation>
-                        <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
-                      </initialOperation>
-                    </buttons>
-                    <page name="Default Page" domainClass="operation::Parameter" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.7/@controls.0/@controls.1/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.3/@groups.0"/>
-                    <groups name="Default Group" domainClass="operation::Parameter" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.3">
-                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
-                    </groups>
-                  </subModelOperations>
-                </subModelOperations>
-              </firstModelOperations>
-            </initialOperation>
-          </controls>
-          <layout xsi:type="properties:FillLayoutDescription" orientation="HORIZONTAL"/>
         </controls>
       </groups>
     </categories>
     <categories name="Model">
       <pages name="ModelMain" labelExpression="Model" domainClass="namespace::Model" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.2/@groups.0"/>
+      <pages name="ModelMeta" labelExpression="Meta-model" domainClass="namespace::Model" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.2/@groups.1"/>
       <groups name="Model::PropertiesGroup" domainClass="namespace::Model" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
-        <controls xsi:type="properties:LabelDescription" name="metaModelVersion" labelExpression="Meta-model version" valueExpression="aql:self.metaVersion">
-          <style>
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
         <controls xsi:type="properties:RadioDescription" name="demoAccessPoint" labelExpression="Demo accesspoint:" helpExpression="If this field is set to yes, an accesspoint is generated automatically into the root package." isEnabledExpression="aql:self.eClass().getEStructuralFeature('demotAccessPoint').changeable" valueExpression="aql:self.demoAccessPoint" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(namespace::Namespace)">
@@ -3863,7 +3828,14 @@
               </subModelOperations>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+      </groups>
+      <groups name="Model::MetamodelGroup" labelExpression="aql:'Meta-model of ' + self.getFQName()" domainClass="namespace::Model" semanticCandidateExpression="var:self">
+        <controls xsi:type="properties:LabelDescription" name="metaModelVersion" labelExpression="Version:" helpExpression="The meta-model version of the editor. " valueExpression="aql:self.metaVersion">
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -3873,12 +3845,9 @@
   <extensions xsi:type="properties:ViewExtensionDescription" name="Type Properties">
     <metamodels href="http://blackbelt.hu/judo/meta/esm#/"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm#//authorization"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//structure"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//expression"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//operation"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm#//gui"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//measure"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//script"/>
@@ -4096,12 +4065,9 @@
   <extensions xsi:type="properties:ViewExtensionDescription" name="Measure Properties">
     <metamodels href="http://blackbelt.hu/judo/meta/esm#/"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm#//authorization"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//structure"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//expression"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//operation"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm#//gui"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//measure"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//script"/>
@@ -4181,12 +4147,9 @@
   <extensions xsi:type="properties:ViewExtensionDescription" name="Entity Properties">
     <metamodels href="http://blackbelt.hu/judo/meta/esm#/"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm#//authorization"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//structure"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//expression"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//operation"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm#//gui"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//measure"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//script"/>
@@ -4195,7 +4158,7 @@
       <pages name="EntityType::Main" labelExpression="Entity" domainClass="structure::EntityType" semanticCandidateExpression="aql:self" groups="//@extensions.4/@categories.0/@groups.0"/>
       <pages name="EntityType::SuperTypes" labelExpression="Supertypes" domainClass="structure::EntityType" semanticCandidateExpression="aql:self" groups="//@extensions.4/@categories.0/@groups.1"/>
       <pages name="EntitType::CRUD" labelExpression="CRUD" domainClass="structure::EntityType" semanticCandidateExpression="var:self" groups="//@extensions.4/@categories.0/@groups.2"/>
-      <groups name="EntityType::PropertiesGroup" domainClass="structure::EntityType" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.1">
+      <groups name="EntityType::PropertiesGroup" domainClass="structure::EntityType" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
         <controls xsi:type="properties:RadioDescription" name="EntityType::PropertiesGroup::Abstract" labelExpression="Abstract:" helpExpression="An entity can be defined as abstract. An abstract entity can not be instantiated, it is intended to be inherited by other entities." valueExpression="aql:self.abstract" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
@@ -4203,13 +4166,15 @@
               <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.eContainer().oclAsType(namespace::Namespace).updateDemoAcccessPoint()"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelFontSizeExpression="9" labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
       </groups>
       <groups name="EntityType::SupertypesGroup" labelExpression="aql:'Supertypes of ' + self.getFQName()" domainClass="structure::EntityType" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:ListDescription" name="EntityType::SupertypesGroup::SuperTypes" labelExpression="Supertypes:" helpExpression="The list of parent entities from which the entity inherits attributes and relations." valueExpression="aql:self.getSuperClasses()" displayExpression="aql:value.getFQName()"/>
+        <controls xsi:type="properties:ListDescription" name="EntityType::SupertypesGroup::SuperTypes" labelExpression="Supertypes:" helpExpression="The list of parent entities from which the entity inherits attributes and relations." valueExpression="aql:self.getSuperClasses()" displayExpression="aql:value.getFQName()">
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
       </groups>
       <groups name="EntityType::CRUDGroup" labelExpression="aql:'CRUD of ' + self.getFQName()" domainClass="structure::Class" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:RadioDescription" name="EntityType::CRUDGroup::Createable" labelExpression="Create is allowed:" helpExpression="If create is allowed external clients are allowed to create instances." isEnabledExpression="aql:not self.isAbstract()" valueExpression="aql:self.createable" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
@@ -4218,7 +4183,7 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="createable" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -4228,7 +4193,7 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="updateable" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -4238,7 +4203,7 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="deleteable" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -4265,7 +4230,7 @@
               <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:self.eContainer().eContainer().oclAsType(namespace::Namespace).updateDemoAcccessPoint()"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -4276,7 +4241,7 @@
               <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.purifyAttribute()"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -4289,7 +4254,7 @@
               </subModelOperations>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -4299,7 +4264,7 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="required" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -4314,7 +4279,7 @@
               </firstModelOperations>
             </initialOperation>
           </customOperations>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -4326,7 +4291,7 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="identifier" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -4374,12 +4339,12 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
         <controls xsi:type="properties:LabelDescription" name="OneWayRelation::BasicGroup::Target" labelExpression="Target:" helpExpression="The qualified name of the target entity." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().target.getFQName()">
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -4401,7 +4366,7 @@
               </subModelOperations>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -4416,7 +4381,7 @@
               </subModelOperations>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -4433,7 +4398,7 @@
               </subModelOperations>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -4445,7 +4410,7 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="reverseCascadeDelete" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -4480,7 +4445,7 @@
               </firstModelOperations>
             </initialOperation>
           </customOperations>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -4492,7 +4457,7 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="targetDefinedCRUD" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -4502,7 +4467,7 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="createable" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -4512,7 +4477,7 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="updateable" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -4522,7 +4487,7 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="deleteable" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -4602,12 +4567,9 @@
   <extensions xsi:type="properties:ViewExtensionDescription" name="TransferObject Properties">
     <metamodels href="http://blackbelt.hu/judo/meta/esm#/"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm#//authentication"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm#//authorization"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//structure"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//expression"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//operation"/>
-    <metamodels href="http://blackbelt.hu/judo/meta/esm#//gui"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//measure"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//script"/>
@@ -4616,11 +4578,9 @@
       <pages name="TransferObjectType::Main" labelExpression="TransferObject" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.0/@groups.0 //@extensions.5/@categories.0/@groups.1"/>
       <pages name="TransferObjectType::Mixins" labelExpression="Mixins" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.0/@groups.2"/>
       <pages name="TransferObjectType::CRUD" labelExpression="CRUD" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType) and self.isMapped()" groups="//@extensions.4/@categories.0/@groups.2"/>
-      <groups name="TransferObjectType::PropertiesGroup" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.1">
-        <controls xsi:type="properties:HyperlinkDescription" name="TransferObjectType::PropertiesGroup::EntityType" labelExpression="Mapped EntityType:" helpExpression="The qualified name of the entity to which the transfer object is mapped." valueExpression="aql:self.mapping" displayExpression="aql:if (self.isMapped()) then self.mapping.target.getFQName() else '&lt;no value>' endif ">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
-          </initialOperation>
+      <groups name="TransferObjectType::PropertiesGroup" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
+        <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="TransferObjectType::PropertiesGroup::EntityType" labelExpression="Mapped entity:" helpExpression="The the entity to which the transfer object is mapped." referenceNameExpression="mappedEntity">
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
       </groups>
       <groups name="TransferObjectType::FilterGroup" labelExpression="Filter expression" domainClass="structure::TransferObjectType" semanticCandidateExpression="aql:self" preconditionExpression="aql:self.isMapped()">
@@ -4636,7 +4596,9 @@
         </controls>
       </groups>
       <groups name="TransferObjectType::MixinsGroup" labelExpression="aql:'Mixins of ' + self.getFQName()" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:ListDescription" name="TransferObjectType::MixinsGroup::Mixins" labelExpression="Mixins:" helpExpression="The list of parent transfer objects from which the transfer object receives attributes and relations." valueExpression="aql:self.getSuperClasses()" displayExpression="aql:value.getFQName()"/>
+        <controls xsi:type="properties:ListDescription" name="TransferObjectType::MixinsGroup::Mixins" labelExpression="Mixins:" helpExpression="The list of parent transfer objects from which the transfer object receives attributes and relations." valueExpression="aql:self.getSuperClasses()" displayExpression="aql:value.getFQName()">
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
       </groups>
     </categories>
     <categories name="TransferObjectAttribute">
@@ -4699,7 +4661,7 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -4786,7 +4748,7 @@
               </subModelOperations>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -4803,7 +4765,7 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -4828,31 +4790,38 @@
     <categories name="ActorType">
       <pages name="ActorType::Main" labelExpression="Actor" domainClass="accesspoint::ActorType" semanticCandidateExpression="aql:self" groups="//@extensions.6/@categories.0/@groups.0"/>
       <pages name="ActorType::Realm" labelExpression="Realm" domainClass="accesspoint::ActorType" semanticCandidateExpression="var:self" groups="//@extensions.6/@categories.0/@groups.1"/>
-      <groups name="ActorType::PropertiesGroup" labelExpression="aql:'Properties of ' + self.getFQName() + if self.getIdentifier() &lt;> null then ' (by ' + self.getIdentifier().claimType + ')' else '' endif" domainClass="accesspoint::ActorType" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.1">
-        <controls xsi:type="properties:LabelDescription" name="ActorType::Identifier" labelExpression="Identified by:" valueExpression="aql:self.getIdentifier().claimType.toString()">
-          <style>
+      <groups name="ActorType::PropertiesGroup" labelExpression="aql:'Properties of ' + self.getFQName() + if self.getIdentifier() &lt;> null then ' (by ' + self.getIdentifier().claimType + ')' else '' endif" domainClass="accesspoint::ActorType" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
+        <controls xsi:type="properties:TextDescription" name="ActorType::PropertiesGroup::Principal" labelExpression="Principal:" isEnabledExpression="aql:false" valueExpression="aql:if self.principal &lt;> null then self.principal.getFQName() else '' endif"/>
+        <controls xsi:type="properties:RadioDescription" name="ActorType::PropertiesGroup::Kind" labelExpression="Actor kind:" helpExpression="aql:'For SYSTEM kind actor no user interface will be generated.'" valueExpression="aql:self.kind" candidatesExpression="aql:Sequence{accesspoint::ActorKind::HUMAN, accesspoint::ActorKind::SYSTEM}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="kind" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
       </groups>
       <groups name="ActorType::RealmGroup" labelExpression="aql:'Realm of ' + self.getFQName()" domainClass="accesspoint::ActorType" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:RadioDescription" name="ActorType::RealmGroup::Anonymous" labelExpression="Anonymous:" helpExpression="If true the users can login anonymously." isEnabledExpression="aql:not self.principal.isMapped()" valueExpression="aql:self.isEffectiveAnonymous()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="ActorType::RealmGroup::Anonymous" labelExpression="Anonymous:" helpExpression="If true the users can login anonymously." isEnabledExpression="aql:self.principal &lt;> null and not self.principal.isMapped()" valueExpression="aql:self.isEffectiveAnonymous()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="anonymous" valueExpression="aql:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:TextDescription" name="ActorType::Identifier" labelExpression="Identified by:" helpExpression="The claim by which the prinicpal object is selected." isEnabledExpression="aql:false" valueExpression="aql:self.getIdentifier().claimType.toString()"/>
         <controls xsi:type="properties:TextDescription" name="ActorType::RealmGroup::Realm" labelExpression="Realm:" helpExpression="aql:'A realm manages a set of users. A user belongs to and logs into a realm. Realms are isolated from one another and can only manage and authenticate the users that they control.\n\nUse ´DEFAULT´ value to use JUDO default realm.'" isEnabledExpression="aql:not self.isEffectiveAnonymous()" valueExpression="aql:self.realm">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="realm" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -4878,7 +4847,7 @@
                         <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
                       </initialOperation>
                     </buttons>
-                    <page name="Claim Default Page" domainClass="accesspoint::Claim" semanticCandidateExpression="var:self" groups="//@extensions.6/@categories.0/@groups.1/@controls.2/@actions.1/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.0"/>
+                    <page name="Claim Default Page" domainClass="accesspoint::Claim" semanticCandidateExpression="var:self" groups="//@extensions.6/@categories.0/@groups.1/@controls.3/@actions.1/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.0"/>
                   </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
@@ -4899,7 +4868,7 @@
                         <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
                       </initialOperation>
                     </buttons>
-                    <page name="Claim Default Page" domainClass="accesspoint::Claim" semanticCandidateExpression="var:self" groups="//@extensions.6/@categories.0/@groups.1/@controls.2/@actions.1/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.0"/>
+                    <page name="Claim Default Page" domainClass="accesspoint::Claim" semanticCandidateExpression="var:self" groups="//@extensions.6/@categories.0/@groups.1/@controls.3/@actions.1/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.0"/>
                     <groups name="Claim Default Group" domainClass="accesspoint::Claim" semanticCandidateExpression="var:self">
                       <controls xsi:type="properties:TextDescription" name="name" labelExpression="Name:" valueExpression="feature:name">
                         <initialOperation>
@@ -4947,7 +4916,7 @@
               </firstModelOperations>
             </initialOperation>
           </actions>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -4963,12 +4932,12 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
         <controls xsi:type="properties:LabelDescription" name="Access::BasicGroup::Target" labelExpression="Target:" helpExpression="The qualified name of the target class." valueExpression="aql:self.target.getFQName()">
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -4990,7 +4959,7 @@
               </subModelOperations>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -5002,7 +4971,7 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="targetDefinedCRUD" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -5012,7 +4981,7 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="createable" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -5022,7 +4991,7 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="updateable" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -5032,7 +5001,7 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="deleteable" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -5056,20 +5025,20 @@
     </categories>
     <categories name="VisualElement">
       <groups name="VisualElement::PropertiesGroup" labelExpression="aql:'Properties of ' + self.getFQName()" domainClass="ui::VisualElement" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:TextDescription" name="name" labelExpression="Name:" helpExpression="The name is used for identification of the element within its container." isEnabledExpression="aql:not self.oclIsTypeOf(ui::DataField) and not self.oclIsKindOf(ui::ReferenceField) and not self.oclIsKindOf(ui::Column)" valueExpression="aql:self.name">
+        <controls xsi:type="properties:TextDescription" name="VisualElement::PropertiesGroup::Name" labelExpression="Name:" helpExpression="The name is used for identification of the element within its container." isEnabledExpression="aql:not self.oclIsTypeOf(ui::DataField) and not self.oclIsKindOf(ui::ReferenceField) and not self.oclIsKindOf(ui::Column)" valueExpression="aql:self.name">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:newValue"/>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="label" labelExpression="Label:" helpExpression="A label is text that is used to indicate the purpose of a form element." valueExpression="aql:self.label">
+        <controls xsi:type="properties:TextDescription" name="VisualElement::PropertiesGroup::Label" labelExpression="Label:" helpExpression="A label is text that is used to indicate the purpose of a form element." valueExpression="aql:self.label">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="var:newValue"/>
           </initialOperation>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="icon" labelExpression="Icon name:" helpExpression="Use icon names from http://material.io/resources/icons" valueExpression="aql:self.iconName">
+        <controls xsi:type="properties:TextDescription" name="VisualElement::PropertiesGroup::Icon" labelExpression="Icon name:" helpExpression="Use icon names from http://material.io/resources/icons" valueExpression="aql:self.iconName">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="iconName" valueExpression="var:newValue"/>
           </initialOperation>
@@ -5095,7 +5064,7 @@
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="enumWidget" valueExpression="aql:newValue"/>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -5105,7 +5074,7 @@
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="textMultiLine" valueExpression="var:newValue"/>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -5120,7 +5089,7 @@
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="basis" valueExpression="var:newValue"/>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -5128,7 +5097,7 @@
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="stretch" valueExpression="aql:newValue"/>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -5145,7 +5114,7 @@
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="action" valueExpression="aql:newValue"/>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -5157,7 +5126,7 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="targetDefinedTabular" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -5172,7 +5141,7 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="layout" valueExpression="aql:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -5180,7 +5149,7 @@
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="wrap" valueExpression="var:newValue"/>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -5188,7 +5157,7 @@
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="horizontal" valueExpression="aql:newValue"/>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -5196,7 +5165,7 @@
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="vertical" valueExpression="aql:newValue"/>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -5204,7 +5173,7 @@
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="frame" valueExpression="var:newValue"/>
           </initialOperation>
-          <style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
@@ -5221,7 +5190,7 @@
     </categories>
     <categories name="OperationForm">
       <pages name="OperationFormMain" labelExpression="Operation" semanticCandidateExpression="aql:self.oclAsType(ui::OperationForm).getOperationReference()" preconditionExpression="aql:self.oclIsTypeOf(ui::OperationForm)" groups="//@extensions.1/@categories.1/@groups.0 //@extensions.1/@categories.1/@groups.5"/>
-      <pages name="OperationFormInputOutputPage" labelExpression="Input/Output" semanticCandidateExpression="aql:self.oclAsType(ui::OperationForm).getOperationReference()" preconditionExpression="aql:self.oclIsTypeOf(ui::OperationForm)" groups="//@extensions.1/@categories.1/@groups.7 //@extensions.1/@categories.1/@groups.1 //@extensions.1/@categories.1/@groups.2"/>
+      <pages name="OperationFormInputOutputPage" labelExpression="Input/Output" semanticCandidateExpression="aql:self.oclAsType(ui::OperationForm).getOperationReference()" preconditionExpression="aql:self.oclIsTypeOf(ui::OperationForm)" groups="//@extensions.1/@categories.1/@groups.1 //@extensions.1/@categories.1/@groups.2"/>
       <pages name="OperationFormBodyPage" labelExpression="Body" semanticCandidateExpression="aql:self.oclAsType(ui::OperationForm).getOperationReference()" preconditionExpression="aql:self.oclIsTypeOf(ui::OperationForm) and (self.getOperationReference().getMember().operationType = operation::OperationType::INSTANCE or self.getOperationReference().getMember().operationType = operation::OperationType::STATIC)" groups="//@extensions.1/@categories.1/@groups.4"/>
       <pages name="OperationFormFaultsPage" labelExpression="Faults" semanticCandidateExpression="aql:self.oclAsType(ui::OperationForm).getOperationReference()" preconditionExpression="aql:self.oclIsTypeOf(ui::OperationForm) and false" groups="//@extensions.1/@categories.1/@groups.3"/>
     </categories>
@@ -5252,6 +5221,45 @@
       <pages name="TransferObjectTable::EntityType" labelExpression="Entity" semanticCandidateExpression="aql:self.oclAsType(ui::TransferObjectTable).eContainer()" preconditionExpression="aql:self.oclIsTypeOf(ui::TransferObjectTable) and self.eContainer().oclIsTypeOf(structure::EntityType)" groups="//@extensions.4/@categories.0/@groups.0"/>
       <pages name="TransferObjectTable::Mixins" labelExpression="Mixins" semanticCandidateExpression="aql:self.oclAsType(ui::TransferObjectTable).eContainer()" preconditionExpression="aql:self.oclIsTypeOf(ui::TransferObjectTable) and self.eContainer().oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.0/@groups.2"/>
       <pages name="TransferObjectTable::Supertypes" labelExpression="Supertypes" semanticCandidateExpression="aql:self.oclAsType(ui::TransferObjectTable).eContainer()" preconditionExpression="aql:self.oclIsTypeOf(ui::TransferObjectTable) and self.eContainer().oclIsTypeOf(structure::EntityType)" groups="//@extensions.4/@categories.0/@groups.1"/>
+    </categories>
+    <categories name="Menu">
+      <pages name="MenuItem" labelExpression="Menu item" domainClass="ui::MenuItem" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.12/@groups.0">
+        <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(ui::MenuItem).moveUp()"/>
+          </initialOperation>
+        </actions>
+        <actions tooltipExpression="Move down" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/down.gif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(ui::MenuItem).moveDown()"/>
+          </initialOperation>
+        </actions>
+      </pages>
+      <groups name="MenuItem::PropertiesGroup" labelExpression="aql:'Properties of ' + self.getEffectiveLabel()" domainClass="ui::MenuItem" semanticCandidateExpression="var:self">
+        <controls xsi:type="properties:TextDescription" name="MenuItem::PropertiesGroup::Label" extends="//@extensions.7/@categories.1/@groups.0/@controls.1"/>
+        <controls xsi:type="properties:TextDescription" name="MenuItem::PropertiesGroup::Icon" extends="//@extensions.7/@categories.1/@groups.0/@controls.2"/>
+        <controls xsi:type="properties:TextDescription" name="MenuItem::PropertiesGroup::Target" labelExpression="Target:" isEnabledExpression="aql:false" valueExpression="aql:self.getTargetName()">
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:TextDescription" name="MenuItem::PropertiesGroup::Relation" labelExpression="Relation:" isEnabledExpression="aql:false" valueExpression="aql:self.getRelationName()">
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="MenuItem::PropertiesGroup::Hidden" labelExpression="Hidden:" helpExpression="If a menu item is hidden it will not ne available for the end user." valueExpression="aql:self.hidden" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::MenuItem)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="hidden" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <style expandedByDefault="true"/>
+      </groups>
     </categories>
   </extensions>
 </description:Group>
