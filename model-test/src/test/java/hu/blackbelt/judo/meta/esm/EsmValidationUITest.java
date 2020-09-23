@@ -178,6 +178,8 @@ public class EsmValidationUITest {
 				"DataFeatureInTableIsValid|Attribute: attribute3 of data column M::entityType::table::attribute3 must belong to the root type: entityType",
 				"DataFeatureIsValid|Attribute: attribute3 of data field M::entityType::view::group1::attribute3 must belong to the root type: entityType",
 				"RelationFeatureIsValid|Reference: relation3 of reference field M::entityType::view::group1::group2::relation3 must belong to the root type: entityType"),
-				Collections.emptyList());
+				ImmutableList.of(
+						"RelationFeatureTargetShouldHaveTableIfTargetDefinedTabular|Relation feature of target defined tabular: relation3 should reference a transfer object type with table."
+						));
 	}
 }
