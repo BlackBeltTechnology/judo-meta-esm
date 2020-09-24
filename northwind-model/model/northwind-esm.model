@@ -648,50 +648,19 @@
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8DTzP8MEem4dONaAfrVDg" name="InternationalOrderInfo">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_CCKrsP0SEeqnGJV9BO3mwA" upper="1" name="shipper" target="_s8EiBv8MEem4dONaAfrVDg" defaultExpression="" rangeExpression="northwind::entities::Shipper" relationKind="AGGREGATION" memberType="MAPPED" binding="_JYnRr-q1EemUZMITjXqp8w" getterExpression="">
-        <inherited xmi:id="_CCKrsf0SEeqnGJV9BO3mwA"/>
-      </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_CCLSwP0SEeqnGJV9BO3mwA" name="comments" target="_s8CsxP8MEem4dONaAfrVDg" targetDefinedCRUD="true" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" getterExpression="">
-        <inherited xmi:id="_CCLSwf0SEeqnGJV9BO3mwA"/>
-      </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_CCLSwv0SEeqnGJV9BO3mwA" name="items" target="_s8FwAv8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" binding="_JYnRs-q1EemUZMITjXqp8w" getterExpression="">
-        <inherited xmi:id="_CCLSw_0SEeqnGJV9BO3mwA"/>
-      </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_CCLSxP0SEeqnGJV9BO3mwA" name="categories" target="_JYpGxeq1EemUZMITjXqp8w" targetDefinedCRUD="true" defaultExpression="" rangeExpression="" memberType="MAPPED" binding="_JYnRtuq1EemUZMITjXqp8w" getterExpression="">
-        <inherited xmi:id="_CCLSxf0SEeqnGJV9BO3mwA"/>
-      </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_s8DT3_8MEem4dONaAfrVDg" name="customsDescription" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" binding="_JYnRjuq1EemUZMITjXqp8w" getterExpression="self.customsDescription" memberType="MAPPED">
         <inherited xmi:id="_sRDuCPKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_s8DT4_8MEem4dONaAfrVDg" name="exciseTax" dataType="_VDVVQIUcEeipmMyz9cMCRA" required="true" binding="_JYnRkeq1EemUZMITjXqp8w" getterExpression="self.exciseTax" memberType="MAPPED">
         <inherited xmi:id="_sRDuCfKfEeqHK7TZJcAcOA"/>
       </attributes>
-      <attributes xsi:type="structure:DataMember" xmi:id="_CCLSxv0SEeqnGJV9BO3mwA" name="orderDate" dataType="_Z9J8IIN1EeiLE-B2bbL0fg" required="true" binding="_JYnRueq1EemUZMITjXqp8w" getterExpression="self.orderDate" memberType="MAPPED">
-        <inherited xmi:id="_CCLSx_0SEeqnGJV9BO3mwA"/>
-      </attributes>
-      <attributes xsi:type="structure:DataMember" xmi:id="_CCLSyP0SEeqnGJV9BO3mwA" name="shipperName" dataType="_Nppx8IUcEeipmMyz9cMCRA" binding="_JYn4meq1EemUZMITjXqp8w" getterExpression="self.shipperName" memberType="MAPPED">
-        <inherited xmi:id="_CCLSyf0SEeqnGJV9BO3mwA"/>
-      </attributes>
-      <attributes xsi:type="structure:DataMember" xmi:id="_CCLSyv0SEeqnGJV9BO3mwA" name="totalPrice" dataType="_VDVVQIUcEeipmMyz9cMCRA" binding="_sRB4uPKfEeqHK7TZJcAcOA" memberType="MAPPED">
-        <inherited xmi:id="_CCLSy_0SEeqnGJV9BO3mwA"/>
-      </attributes>
-      <attributes xsi:type="structure:DataMember" xmi:id="_CCLSzP0SEeqnGJV9BO3mwA" name="totalWeight" dataType="_h2iYkB1XEemwg4NgOjaKeA" binding="_sRB4uvKfEeqHK7TZJcAcOA" memberType="MAPPED">
-        <inherited xmi:id="_CCLSzf0SEeqnGJV9BO3mwA"/>
-      </attributes>
+      <generalizations xmi:id="_sREU8PKfEeqHK7TZJcAcOA" target="_s8FI9f8MEem4dONaAfrVDg"/>
       <mapping xmi:id="_s8DT5_8MEem4dONaAfrVDg" target="_JYnRjeq1EemUZMITjXqp8w"/>
       <operations xmi:id="_sREU8fKfEeqHK7TZJcAcOA" name="shipAll" operationType="STATIC" binding="">
         <inherited xmi:id="_sREU8vKfEeqHK7TZJcAcOA"/>
       </operations>
       <operations xmi:id="_sREU8_KfEeqHK7TZJcAcOA" name="deleteAllCancelled" customImplementation="false" body="/* TODO */" operationType="STATIC" binding="">
         <inherited xmi:id="_sREU9PKfEeqHK7TZJcAcOA"/>
-      </operations>
-      <operations xmi:id="_CCLSzv0SEeqnGJV9BO3mwA" name="ship" operationType="MAPPED" binding="ship">
-        <inherited xmi:id="_CCLSz_0SEeqnGJV9BO3mwA"/>
-      </operations>
-      <operations xmi:id="_CCLS0P0SEeqnGJV9BO3mwA" name="changeShipment" body="" operationType="MAPPED" binding="changeShipment">
-        <input xmi:id="_CCLS0f0SEeqnGJV9BO3mwA" lower="1" upper="1" name="input" target="_s8Eh_f8MEem4dONaAfrVDg"/>
-        <output xmi:id="_CCLS0v0SEeqnGJV9BO3mwA" lower="1" upper="1" name="output" target="_s8FI9f8MEem4dONaAfrVDg"/>
-        <inherited xmi:id="_CCLS0_0SEeqnGJV9BO3mwA"/>
       </operations>
       <form xmi:id="_sREU9fKfEeqHK7TZJcAcOA" name="InternationalOrderInfoForm" label="InternationalOrderInfoForm">
         <components xsi:type="ui:Group" xmi:id="_sREU9vKfEeqHK7TZJcAcOA" name="Content">
