@@ -144,7 +144,7 @@ public class EsmValidationAccesspointTest {
                 .build();
 
         esmModel.addContent(model);
-        runEpsilon(ImmutableList.of("AtLeastOneClaimAttributeIsIdentifier|At least one claim must reference a identifier attribute in actor type: actor"),
+        runEpsilon(ImmutableList.of("AtLeastOneClaimAttributeIsIdentifier|At least one claim of actor type: actor must reference an identifier"),
                 Collections.emptyList());
     }
     
