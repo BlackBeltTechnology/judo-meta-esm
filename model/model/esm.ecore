@@ -170,6 +170,7 @@
       <eOperations name="addGeneralization" lowerBound="1" eType="#//structure/Generalization">
         <eParameters name="superClass" eType="#//structure/Class"/>
       </eOperations>
+      <eOperations name="getAllFeatures" upperBound="-1" eType="#//namespace/NamedElement"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="relations" upperBound="-1"
           eType="#//structure/RelationFeature" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="attributes" upperBound="-1"
@@ -264,6 +265,11 @@
         <eParameters name="newMappedEntity" eType="#//structure/EntityType"/>
       </eOperations>
       <eOperations name="getMappedEntity" eType="#//structure/EntityType"/>
+      <eOperations name="getInheritedOperations" upperBound="-1" eType="#//operation/Operation"/>
+      <eOperations name="getVisibleInheritedOperations" upperBound="-1" eType="#//operation/Operation"/>
+      <eOperations name="getAllOperations" upperBound="-1" eType="#//operation/Operation"/>
+      <eOperations name="getAllFeatures" upperBound="-1" eType="#//namespace/NamedElement"/>
+      <eOperations name="getVisibleInheritedOperationReferences" upperBound="-1" eType="#//operation/OperationReference"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="mapping" eType="#//structure/Mapping"
           containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="operations" upperBound="-1"
@@ -276,8 +282,6 @@
           containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="actorType" eType="#//accesspoint/ActorType"
           eOpposite="#//accesspoint/ActorType/principal"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="menuItems" upperBound="-1"
-          eType="#//ui/MenuItemPrincipal" eOpposite="#//ui/MenuItemPrincipal/transferObjectType"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="InvariantConstraint" eSuperTypes="#//namespace/NamedElement">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="expression" lowerBound="1"
@@ -379,8 +383,6 @@
     <eClassifiers xsi:type="ecore:EClass" name="Access" eSuperTypes="#//structure/ReferenceTypedElement">
       <eOperations name="getLineDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="getSeparator" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="menuItems" upperBound="-1"
-          eType="#//ui/MenuItemAccess" eOpposite="#//ui/MenuItemAccess/access"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="ActorKind">
       <eLiterals name="HUMAN"/>
@@ -648,8 +650,8 @@
       <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
         <eParameters name="element" eType="#//namespace/Element"/>
       </eOperations>
-      <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="getEffectiveLabel" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eOperations name="isDangling" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="iconName" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     </eClassifiers>
@@ -726,22 +728,22 @@
       <eOperations name="getRelationName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="getTargetName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="getEffectiveLabel" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="access" lowerBound="1"
-          eType="#//accesspoint/Access" eOpposite="#//accesspoint/Access/menuItems"/>
+      <eOperations name="isDangling" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="access" eType="#//accesspoint/Access"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="MenuItemRelation" eSuperTypes="#//ui/MenuItem">
       <eOperations name="getRelationName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="getTargetName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="getEffectiveLabel" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="relationFeature" lowerBound="1"
-          eType="#//structure/RelationFeature"/>
+      <eOperations name="isDangling" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="relationFeature" eType="#//structure/RelationFeature"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="MenuItemPrincipal" eSuperTypes="#//ui/MenuItem">
       <eOperations name="getTargetName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="getRelationName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="getEffectiveLabel" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="transferObjectType" lowerBound="1"
-          eType="#//structure/TransferObjectType" eOpposite="#//structure/TransferObjectType/menuItems"/>
+      <eOperations name="isDangling" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="transferObjectType" eType="#//structure/TransferObjectType"/>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>
