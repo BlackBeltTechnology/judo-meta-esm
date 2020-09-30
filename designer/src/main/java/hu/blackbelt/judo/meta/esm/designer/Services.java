@@ -1,6 +1,7 @@
 package hu.blackbelt.judo.meta.esm.designer;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 import org.eclipse.emf.ecore.*;
 import org.eclipse.emf.ecore.resource.Resource;
@@ -33,6 +34,49 @@ import hu.blackbelt.judo.meta.esm.operation.*;
  */
 
 public class Services {
+	public static EList<DataFeature> getPossibleMappedAttributes(TransferObjectType self) {
+		if (!self.isMapped()) return new UniqueEList<DataFeature>();
+		
+    	Set<DataFeature> result = new HashSet<>(self.getMapping().getTarget().getAllAttributes());
+    	Set<DataFeature> mappedAttrs = self.getAllAttributes().stream()
+        									.map(attr -> (DataMember)attr)
+        									.filter(attr -> attr.getBinding() != null)
+        									.map(attr -> attr.getBinding())
+        									.collect(Collectors.toSet());
+
+    	result.removeAll(mappedAttrs);
+        
+    	return new UniqueEList<DataFeature>(result);
+	}
+	
+	public static EList<RelationFeature> getPossibleMappedRelations(TransferObjectType self) {
+		if (!self.isMapped()) return new UniqueEList<RelationFeature>();
+		
+    	Set<RelationFeature> result = new HashSet<>(self.getMapping().getTarget().getAllRelations());
+    	Set<RelationFeature> mappedRelations = self.getAllRelations().stream()
+    											.filter(relation -> relation instanceof OneWayRelationMember)
+        										.map(relation -> (OneWayRelationMember)relation)
+        										.filter(relation -> relation.getBinding() != null)
+        										.map(relation -> relation.getBinding())
+        										.collect(Collectors.toSet());
+
+    	result.removeAll(mappedRelations);
+        
+    	return new UniqueEList<RelationFeature>(result);
+	}
+
+	public static EList<Operation> getPossibleMappedOperations(TransferObjectType self) {
+		UniqueEList<Operation> result = new UniqueEList<>();
+
+		if (!self.isMapped()) return result;
+
+		((EntityType)self.getMapping().getTarget()).getAllOperations().stream()
+			.filter(operation -> operation.getOperationType() != OperationType.STATIC)
+			.forEach(result::add);
+
+    	return result;
+	}
+
 	public static void buildListeners(Resource resource) {
 		EContentAdapter adapter = new EContentAdapter() {
             public void notifyChanged(Notification notification) {
@@ -166,7 +210,7 @@ public class Services {
 	}
 
 	public static boolean navigateToFormTree(EObject self) {
-		return navigateToTree(self, "TransferObjectFormTree", "Form");
+		return navigateToTree(self, "TransferObjectViewTree", "Form");
 	}
 
 	public static boolean navigateToTableTree(EObject self) {

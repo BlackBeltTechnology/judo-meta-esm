@@ -1483,7 +1483,7 @@
               <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
             </style>
           </subContainerMappings>
-          <subContainerMappings name="TransferRelationCompartment" pasteDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.9/@ownedTools[name='pasteMemberToTransferObject']" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" semanticCandidatesExpression="aql:self" domainClass="structure::TransferObjectType" childrenPresentation="List">
+          <subContainerMappings name="TransferRelationCompartment" pasteDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.9/@ownedTools[name='pasteMemberToTransferObject']" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" semanticCandidatesExpression="aql:self" domainClass="structure::TransferObjectType" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.0/@ownedTools[name='dropRelation']" childrenPresentation="List">
             <subNodeMappings name="TransferRelation" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.2/@ownedTools[name='deleteRelation']" semanticCandidatesExpression="aql:self.relations" domainClass="structure::RelationFeatureReference">
               <style xsi:type="style:SquareDescription" labelExpression="aql:self.getMember().getSimpleDisplayLabel()" labelColor="//@userColorsPalettes[name='Palette1']/@entries[name='TransferObjectMemberFont']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
                 <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
@@ -1525,27 +1525,60 @@
           </style>
         </containerMappings>
         <toolSections name="addElements">
-          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropAttribute" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment']/@subNodeMappings[name='TransferAttribute']">
+          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropAttribute" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeCompartment']/@subNodeMappings[name='Attribute'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment']/@subNodeMappings[name='TransferAttribute'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeCompartment']/@subNodeMappings[name='InheritedAttribute']">
             <oldContainer name="oldSemanticContainer"/>
             <newContainer name="newSemanticContainer"/>
             <element name="element"/>
             <newViewContainer name="newContainerView"/>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:newSemanticContainer">
-                <subModelOperations xsi:type="tool_1:SetValue" featureName="attributes" valueExpression="var:element"/>
-                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:element.oclAsType(structure::DataMember).purifyAttribute()"/>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:newSemanticContainer.oclAsType(structure::TransferObjectType)">
+                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:oldSemanticContainer.oclIsTypeOf(structure::EntityType)">
+                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.getPossibleMappedAttributes()->includes(element.oclAsType(structure::DataFeatureReference).getMember())">
+                    <subModelOperations xsi:type="tool_1:Let" variableName="instanceAttribute" valueExpression="aql:self.createAttributeBinding(element.oclAsType(structure::DataFeatureReference).getMember())"/>
+                  </subModelOperations>
+                </subModelOperations>
+                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:oldSemanticContainer.oclIsTypeOf(structure::TransferObjectType)">
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="attributes" valueExpression="var:element"/>
+                  <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:element.oclAsType(structure::DataMember).purifyAttribute()"/>
+                </subModelOperations>
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
-          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropOperation" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferOperationCompartment']/@subNodeMappings[name='TransferOperation']">
+          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropOperation" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferOperationCompartment']/@subNodeMappings[name='TransferOperation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='OperationCompartment']/@subNodeMappings[name='Operation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='OperationCompartment']/@subNodeMappings[name='InheritedOperation']">
             <oldContainer name="oldSemanticContainer"/>
             <newContainer name="newSemanticContainer"/>
             <element name="element"/>
             <newViewContainer name="newContainerView"/>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.oclAsType(operation::Operation).operationType = operation::OperationType::MAPPED implies newSemanticContainer.oclAsType(structure::Class).isMapped()">
-                <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:newSemanticContainer">
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="operations" valueExpression="var:element"/>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:newSemanticContainer.oclAsType(structure::TransferObjectType)">
+                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:oldSemanticContainer.oclIsTypeOf(structure::EntityType)">
+                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.getPossibleMappedOperations()->includes(element.oclAsType(operation::OperationReference).getMember())">
+                    <subModelOperations xsi:type="tool_1:Let" variableName="instanceOperation" valueExpression="aql:self.createOperationBinding(element.oclAsType(operation::OperationReference).getMember())"/>
+                  </subModelOperations>
+                </subModelOperations>
+                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:oldSemanticContainer.oclIsTypeOf(structure::TransferObjectType)">
+                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.oclAsType(operation::Operation).operationType = operation::OperationType::MAPPED implies newSemanticContainer.oclAsType(structure::Class).isMapped()">
+                    <subModelOperations xsi:type="tool_1:SetValue" featureName="operations" valueExpression="var:element"/>
+                  </subModelOperations>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:ContainerDropDescription" name="dropRelation" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='TransferRelation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationCompartment']/@subNodeMappings[name='Relation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationCompartment']/@subNodeMappings[name='InheritedRelation']">
+            <oldContainer name="oldSemanticContainer"/>
+            <newContainer name="newSemanticContainer"/>
+            <element name="element"/>
+            <newViewContainer name="newContainerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:newSemanticContainer.oclAsType(structure::TransferObjectType)">
+                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:oldSemanticContainer.oclIsTypeOf(structure::EntityType)">
+                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.getPossibleMappedRelations()->includes(element.oclAsType(structure::RelationFeatureReference).getMember())">
+                    <subModelOperations xsi:type="tool_1:Let" variableName="instanceRelation" valueExpression="aql:self.createRelationBinding(element.oclAsType(structure::RelationFeatureReference).getMember())"/>
+                  </subModelOperations>
+                </subModelOperations>
+                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:oldSemanticContainer.oclIsTypeOf(structure::TransferObjectType)">
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="relations" valueExpression="var:element"/>
+                  <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:element.oclAsType(structure::RelationFeature).purifyRelation()"/>
                 </subModelOperations>
               </firstModelOperations>
             </initialOperation>
@@ -1565,7 +1598,7 @@
             <itemDescriptions xsi:type="tool_1:PopupMenu" name="Add" label="Add...">
               <menuItemDescription xsi:type="tool_1:OperationAction" name="addAttributeFromMappedEntity" label="Attribute from mapped entity" precondition="aql:views->size() = 1 and self.oclIsTypeOf(structure::TransferObjectType) and self.isMapped()">
                 <view name="views">
-                  <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedAttributes" candidatesExpression="aql:views.target.oclAsType(structure::TransferObjectType).mapping.target.getAllAttributes()" multiple="true"/>
+                  <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedAttributes" candidatesExpression="aql:views.target.oclAsType(structure::TransferObjectType).getPossibleMappedAttributes()" multiple="true"/>
                 </view>
                 <initialOperation>
                   <firstModelOperations xsi:type="tool_1:For" expression="aql:selectedAttributes" iteratorName="attr">
@@ -1577,7 +1610,7 @@
               </menuItemDescription>
               <menuItemDescription xsi:type="tool_1:OperationAction" name="addRelationFromMappedEntity" label="Relation from mapped entity" precondition="aql:views->size() = 1 and self.oclIsTypeOf(structure::TransferObjectType) and self.isMapped()">
                 <view name="views">
-                  <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedRelations" candidatesExpression="aql:views.target.oclAsType(structure::TransferObjectType).mapping.target.getAllRelations()" multiple="true"/>
+                  <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedRelations" candidatesExpression="aql:views.target.oclAsType(structure::TransferObjectType).getPossibleMappedRelations()" multiple="true"/>
                 </view>
                 <initialOperation>
                   <firstModelOperations xsi:type="tool_1:For" expression="aql:selectedRelations" iteratorName="relation">
@@ -1589,7 +1622,7 @@
               </menuItemDescription>
               <menuItemDescription xsi:type="tool_1:OperationAction" name="addOperationFromMappedEntity" label="Operation from mapped entity" precondition="aql:views->size() = 1 and self.oclIsTypeOf(structure::TransferObjectType) and self.isMapped()">
                 <view name="views">
-                  <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedOperations" candidatesExpression="aql:views.target.oclAsType(structure::TransferObjectType).mapping.target.oclAsType(structure::EntityType).getAllOperations()" multiple="true"/>
+                  <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedOperations" candidatesExpression="aql:views.target.oclAsType(structure::TransferObjectType).getPossibleMappedOperations()" multiple="true"/>
                 </view>
                 <initialOperation>
                   <firstModelOperations xsi:type="tool_1:For" expression="aql:selectedOperations" iteratorName="operation">
@@ -1600,7 +1633,7 @@
                 </initialOperation>
               </menuItemDescription>
             </itemDescriptions>
-            <itemDescriptions xsi:type="tool_1:PopupMenu" name="AddAll" label="Add all...">
+            <itemDescriptions xsi:type="tool_1:PopupMenu" name="AddAll" label="Add all..." precondition="aql:false">
               <menuItemDescription xsi:type="tool_1:OperationAction" name="addAllAttributesFromMappedEntity" label="Attributes from mapped entity" precondition="aql:views->size() = 1 and self.oclIsTypeOf(structure::TransferObjectType) and self.isMapped()">
                 <view name="views"/>
                 <initialOperation>
@@ -4715,7 +4748,7 @@
         <style expandedByDefault="true"/>
       </groups>
       <groups name="TransferObjectAttribute::MappedGroup" labelExpression="Mapped properties" domainClass="structure::DataFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().memberType = structure::MemberType::MAPPED and self.getMember().isReadOnly()">
-        <controls xsi:type="properties:SelectDescription" name="TransferObjectAttribute::MappedGroup::Binding" labelExpression="Mapped to member:" helpExpression="The name of the attribute within the mapped entity to which the transfer attribute is mapped." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().binding" candidatesExpression="aql:self.getMember().eContainer().oclAsType(structure::TransferObjectType).mapping.target.getAllAttributes()->select(e | e.oclAsType(structure::DataMember).dataType = self.getMember().dataType)->sortedBy(e | e.name)->excluding(self.getMember().binding)->prepend(self.getMember().binding)" candidateDisplayExpression="aql:if candidate.oclIsKindOf(structure::DataMember) then candidate.getDisplayLabel() else '' endif">
+        <controls xsi:type="properties:SelectDescription" name="TransferObjectAttribute::MappedGroup::Binding" labelExpression="Mapped to member:" helpExpression="The name of the attribute within the mapped entity to which the transfer attribute is mapped." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().binding" candidatesExpression="aql:self.getMember().eContainer().oclAsType(structure::TransferObjectType).getPossibleMappedAttributes()->select(e | e.oclAsType(structure::DataMember).dataType = self.getMember().dataType)->sortedBy(e | e.name)->excluding(self.getMember().binding)->prepend(self.getMember().binding)" candidateDisplayExpression="aql:if candidate.oclIsKindOf(structure::DataMember) then candidate.getDisplayLabel() else '' endif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="var:newValue"/>
@@ -4819,7 +4852,7 @@
       </groups>
       <groups name="TransferObjectRelation::DerivedGroup" extends="//@extensions.4/@categories.2/@groups.2"/>
       <groups name="TransferObjectRelation::MappedGroup" labelExpression="Mapped properties" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().memberType = structure::MemberType::MAPPED">
-        <controls xsi:type="properties:SelectDescription" name="TransferObjectRelation::MappedGroup::Binding" labelExpression="Mapped to member:" helpExpression="The name of the association within the mapped entity to which the transfer association is mapped." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().getBinding()" candidatesExpression="aql:self.getMember().eContainer().oclAsType(structure::TransferObjectType).mapping.target.getAllRelations()->select(e | e.oclAsType(structure::RelationFeature).lower = self.getMember().lower and e.oclAsType(structure::RelationFeature).upper = self.getMember().upper and e.oclAsType(structure::RelationFeature).target = self.getMember().target.oclAsType(structure::TransferObjectType).mapping.target)->sortedBy(e | e.name)->excluding(self.getMember().getBinding())->prepend(self.getMember().getBinding())" candidateDisplayExpression="aql:if candidate.oclIsKindOf(structure::RelationFeature) then candidate.oclAsType(structure::RelationFeature).getSimpleDisplayLabel() else '' endif">
+        <controls xsi:type="properties:SelectDescription" name="TransferObjectRelation::MappedGroup::Binding" labelExpression="Mapped to member:" helpExpression="The name of the association within the mapped entity to which the transfer association is mapped." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().getBinding()" candidatesExpression="aql:self.getMember().eContainer().oclAsType(structure::TransferObjectType).getPossibleMappedRelations()->select(e | e.oclAsType(structure::RelationFeature).lower = self.getMember().lower and e.oclAsType(structure::RelationFeature).upper = self.getMember().upper and e.oclAsType(structure::RelationFeature).target = self.getMember().target.oclAsType(structure::TransferObjectType).mapping.target)->sortedBy(e | e.name)->excluding(self.getMember().getBinding())->prepend(self.getMember().getBinding())" candidateDisplayExpression="aql:if candidate.oclIsKindOf(structure::RelationFeature) then candidate.oclAsType(structure::RelationFeature).getSimpleDisplayLabel() else '' endif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember().oclAsType(structure::OneWayRelationMember)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="binding" valueExpression="var:newValue"/>
