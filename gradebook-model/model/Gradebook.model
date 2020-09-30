@@ -258,7 +258,7 @@
     </operations>
   </elements>
   <elements xsi:type="namespace:Package" xmi:id="_3xiKxPKjEeqHK7TZJcAcOA" name="Teachers">
-    <elements xsi:type="structure:TransferObjectType" xmi:id="_3xiKxfKjEeqHK7TZJcAcOA" name="Teacher" actorType="//@elements.12" menuItems="//@elements.12/@menuItems.0">
+    <elements xsi:type="structure:TransferObjectType" xmi:id="_3xiKxfKjEeqHK7TZJcAcOA" name="Teacher" actorType="//@elements.12">
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_3xiKxvKjEeqHK7TZJcAcOA" name="courses" target="_3xiKz_KjEeqHK7TZJcAcOA" defaultExpression="" rangeExpression="" memberType="MAPPED" binding="_3xiK5_KjEeqHK7TZJcAcOA" getterExpression="">
         <inherited xmi:id="_3xiKx_KjEeqHK7TZJcAcOA"/>
       </relations>
@@ -293,7 +293,7 @@
     </elements>
   </elements>
   <elements xsi:type="namespace:Package" xmi:id="_3xiK2_KjEeqHK7TZJcAcOA" name="Students">
-    <elements xsi:type="structure:TransferObjectType" xmi:id="_3xiK3PKjEeqHK7TZJcAcOA" name="Student" actorType="//@elements.11" menuItems="//@elements.11/@menuItems.0">
+    <elements xsi:type="structure:TransferObjectType" xmi:id="_3xiK3PKjEeqHK7TZJcAcOA" name="Student" actorType="//@elements.11">
       <attributes xsi:type="structure:DataMember" xmi:id="_3xiK3fKjEeqHK7TZJcAcOA" name="fullName" dataType="_-tKrcp6uEeqqgIOyVU58vg" defaultExpression="" binding="_3xhjlfKjEeqHK7TZJcAcOA" getterExpression="" memberType="MAPPED"/>
       <attributes xsi:type="structure:DataMember" name="email" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="//@elements.2/@attributes.0" getterExpression="" memberType="MAPPED"/>
       <mapping xmi:id="_3xiK3vKjEeqHK7TZJcAcOA" target="_3xiK3_KjEeqHK7TZJcAcOA"/>

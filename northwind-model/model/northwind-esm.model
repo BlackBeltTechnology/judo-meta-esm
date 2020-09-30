@@ -942,7 +942,7 @@
         </components>
       </view>
     </elements>
-    <elements xsi:type="structure:TransferObjectType" xmi:id="_sRGKK_KfEeqHK7TZJcAcOA" name="AdminAP" actorType="_CCO9MP0SEeqnGJV9BO3mwA" menuItems="//@elements.11/@menuItems.0">
+    <elements xsi:type="structure:TransferObjectType" xmi:id="_sRGKK_KfEeqHK7TZJcAcOA" name="AdminAP" actorType="_CCO9MP0SEeqnGJV9BO3mwA">
       <attributes xsi:type="structure:DataMember" xmi:id="_sRGKNvKfEeqHK7TZJcAcOA" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_sRAqkvKfEeqHK7TZJcAcOA" memberType="MAPPED"/>
       <attributes xsi:type="structure:DataMember" xmi:id="_sRGKN_KfEeqHK7TZJcAcOA" name="firstName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_JYn4wOq1EemUZMITjXqp8w" getterExpression="" memberType="MAPPED">
         <inherited xmi:id="_sRGKOPKfEeqHK7TZJcAcOA"/>
@@ -956,19 +956,19 @@
       </operations>
     </elements>
   </elements>
-  <elements xsi:type="structure:TransferObjectType" xmi:id="_sRGKPvKfEeqHK7TZJcAcOA" name="ExternalAP" actorType="_CCO9If0SEeqnGJV9BO3mwA" menuItems="//@elements.9/@menuItems.2">
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_sRGKPvKfEeqHK7TZJcAcOA" name="ExternalAP" actorType="_CCO9If0SEeqnGJV9BO3mwA">
     <attributes xsi:type="structure:DataMember" xmi:id="_sRGKQ_KfEeqHK7TZJcAcOA" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" memberType="TRANSIENT"/>
     <view xmi:id="_sRGKRPKfEeqHK7TZJcAcOA" name="ExternalAPView" label="ExternalAPView">
       <components xsi:type="ui:DataField" xmi:id="_sRGKRfKfEeqHK7TZJcAcOA" name="email" label="email" iconName="text_fields" dataFeature="_sRGKQ_KfEeqHK7TZJcAcOA"/>
     </view>
   </elements>
-  <elements xsi:type="structure:TransferObjectType" xmi:id="_sRGKTPKfEeqHK7TZJcAcOA" name="InternalAP" actorType="_CCOWHP0SEeqnGJV9BO3mwA" menuItems="//@elements.8/@menuItems.2">
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_sRGKTPKfEeqHK7TZJcAcOA" name="InternalAP" actorType="_CCOWHP0SEeqnGJV9BO3mwA">
     <attributes xsi:type="structure:DataMember" xmi:id="_sRGKUfKfEeqHK7TZJcAcOA" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" memberType="TRANSIENT"/>
     <view xmi:id="_sRGKUvKfEeqHK7TZJcAcOA" name="InternalAPView" label="InternalAPView">
       <components xsi:type="ui:DataField" xmi:id="_sRGKU_KfEeqHK7TZJcAcOA" name="email" label="email" iconName="text_fields" dataFeature="_sRGKUfKfEeqHK7TZJcAcOA"/>
     </view>
   </elements>
-  <elements xsi:type="structure:TransferObjectType" xmi:id="_sRGxNfKfEeqHK7TZJcAcOA" name="AuthExternalAP" actorType="_CCO9M_0SEeqnGJV9BO3mwA" menuItems="//@elements.12/@menuItems.0">
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_sRGxNfKfEeqHK7TZJcAcOA" name="AuthExternalAP" actorType="_CCO9M_0SEeqnGJV9BO3mwA">
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRGxNvKfEeqHK7TZJcAcOA" name="allProducts" target="_s8D6-P8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="northwind::entities::Product">
       <inherited xmi:id="_sRGxN_KfEeqHK7TZJcAcOA"/>
     </relations>
@@ -977,7 +977,7 @@
     </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="_sRGxOvKfEeqHK7TZJcAcOA" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" memberType="TRANSIENT"/>
   </elements>
-  <elements xsi:type="structure:TransferObjectType" xmi:id="_sRGxO_KfEeqHK7TZJcAcOA" name="AuthInternalAP" actorType="_CCO9J_0SEeqnGJV9BO3mwA" menuItems="//@elements.10/@menuItems.2">
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_sRGxO_KfEeqHK7TZJcAcOA" name="AuthInternalAP" actorType="_CCO9J_0SEeqnGJV9BO3mwA">
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_CCOWGP0SEeqnGJV9BO3mwA" name="allInternationalOrders" target="_s8DTzP8MEem4dONaAfrVDg" updateable="true" deleteable="true" defaultExpression="" rangeExpression="" memberType="DERIVED" getterExpression="northwind::entities::InternationalOrder">
       <inherited xmi:id="_CCOWGf0SEeqnGJV9BO3mwA"/>
     </relations>
@@ -994,28 +994,28 @@
     <mapping xmi:id="_sRGxRfKfEeqHK7TZJcAcOA" target="_JYmqgOq1EemUZMITjXqp8w"/>
   </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="_CCOWHP0SEeqnGJV9BO3mwA" name="InternalUser" realm="" principal="_sRGKTPKfEeqHK7TZJcAcOA">
-    <accesses xmi:id="_CCOWHf0SEeqnGJV9BO3mwA" name="allInternationalOrders" target="_s8DTzP8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" menuItems="//@elements.8/@menuItems.0"/>
-    <accesses xmi:id="_CCOWHv0SEeqnGJV9BO3mwA" name="allShippers" target="_s8EiBv8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" menuItems="//@elements.8/@menuItems.1"/>
-    <menuItems xsi:type="ui:MenuItemAccess" name="Menu_2" access="_CCOWHf0SEeqnGJV9BO3mwA"/>
-    <menuItems xsi:type="ui:MenuItemAccess" name="Menu_3" access="_CCOWHv0SEeqnGJV9BO3mwA"/>
-    <menuItems xsi:type="ui:MenuItemPrincipal" name="Menu" transferObjectType="_sRGKTPKfEeqHK7TZJcAcOA"/>
+    <accesses xmi:id="_CCOWHf0SEeqnGJV9BO3mwA" name="allInternationalOrders" target="_s8DTzP8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true"/>
+    <accesses xmi:id="_CCOWHv0SEeqnGJV9BO3mwA" name="allShippers" target="_s8EiBv8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true"/>
+    <menuItems xsi:type="ui:MenuItemAccess" name="Menu" access="_CCOWHf0SEeqnGJV9BO3mwA"/>
+    <menuItems xsi:type="ui:MenuItemAccess" name="Menu_2" access="_CCOWHv0SEeqnGJV9BO3mwA"/>
+    <menuItems xsi:type="ui:MenuItemPrincipal" name="Menu_3" transferObjectType="_sRGKTPKfEeqHK7TZJcAcOA"/>
   </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9If0SEeqnGJV9BO3mwA" name="ExternalUser" realm="" principal="_sRGKPvKfEeqHK7TZJcAcOA">
-    <accesses xmi:id="_CCO9Iv0SEeqnGJV9BO3mwA" name="allCategories" target="_JYpGxeq1EemUZMITjXqp8w" createable="true" updateable="true" deleteable="true" menuItems="//@elements.9/@menuItems.0"/>
-    <accesses xmi:id="_CCO9I_0SEeqnGJV9BO3mwA" name="allProducts" target="_s8D6-P8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" menuItems="//@elements.9/@menuItems.1"/>
-    <menuItems xsi:type="ui:MenuItemAccess" name="Menu_2" access="_CCO9Iv0SEeqnGJV9BO3mwA"/>
-    <menuItems xsi:type="ui:MenuItemAccess" name="Menu_3" access="_CCO9I_0SEeqnGJV9BO3mwA"/>
-    <menuItems xsi:type="ui:MenuItemPrincipal" name="Menu" transferObjectType="_sRGKPvKfEeqHK7TZJcAcOA"/>
+    <accesses xmi:id="_CCO9Iv0SEeqnGJV9BO3mwA" name="allCategories" target="_JYpGxeq1EemUZMITjXqp8w" createable="true" updateable="true" deleteable="true"/>
+    <accesses xmi:id="_CCO9I_0SEeqnGJV9BO3mwA" name="allProducts" target="_s8D6-P8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true"/>
+    <menuItems xsi:type="ui:MenuItemAccess" name="Menu" access="_CCO9Iv0SEeqnGJV9BO3mwA"/>
+    <menuItems xsi:type="ui:MenuItemAccess" name="Menu_2" access="_CCO9I_0SEeqnGJV9BO3mwA"/>
+    <menuItems xsi:type="ui:MenuItemPrincipal" name="Menu_3" transferObjectType="_sRGKPvKfEeqHK7TZJcAcOA"/>
   </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9J_0SEeqnGJV9BO3mwA" name="AuthInternalUser" realm="sandbox" principal="_sRGxO_KfEeqHK7TZJcAcOA">
     <claims xmi:id="_CCO9KP0SEeqnGJV9BO3mwA" name="email" claimType="EMAIL" attribute="_sRGxQPKfEeqHK7TZJcAcOA"/>
-    <accesses xmi:id="_CCO9Kf0SEeqnGJV9BO3mwA" name="allInternationalOrders" target="_s8DTzP8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" menuItems="//@elements.10/@menuItems.0"/>
-    <accesses xmi:id="_CCO9Kv0SEeqnGJV9BO3mwA" name="allShippers" target="_s8EiBv8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" menuItems="//@elements.10/@menuItems.1"/>
-    <menuItems xsi:type="ui:MenuItemAccess" name="Menu_2" access="_CCO9Kf0SEeqnGJV9BO3mwA"/>
-    <menuItems xsi:type="ui:MenuItemAccess" name="Menu_5" access="_CCO9Kv0SEeqnGJV9BO3mwA"/>
-    <menuItems xsi:type="ui:MenuItemPrincipal" name="Menu" transferObjectType="_sRGxO_KfEeqHK7TZJcAcOA"/>
-    <menuItems xsi:type="ui:MenuItemRelation" name="Menu_3" relationFeature="_CCOWGP0SEeqnGJV9BO3mwA"/>
-    <menuItems xsi:type="ui:MenuItemRelation" name="Menu_4" relationFeature="_CCOWGv0SEeqnGJV9BO3mwA"/>
+    <accesses xmi:id="_CCO9Kf0SEeqnGJV9BO3mwA" name="allInternationalOrders" target="_s8DTzP8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true"/>
+    <accesses xmi:id="_CCO9Kv0SEeqnGJV9BO3mwA" name="allShippers" target="_s8EiBv8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true"/>
+    <menuItems xsi:type="ui:MenuItemAccess" name="Menu" access="_CCO9Kf0SEeqnGJV9BO3mwA"/>
+    <menuItems xsi:type="ui:MenuItemAccess" name="Menu_2" access="_CCO9Kv0SEeqnGJV9BO3mwA"/>
+    <menuItems xsi:type="ui:MenuItemPrincipal" name="Menu_3" transferObjectType="_sRGxO_KfEeqHK7TZJcAcOA"/>
+    <menuItems xsi:type="ui:MenuItemRelation" name="Menu_4" relationFeature="_CCOWGP0SEeqnGJV9BO3mwA"/>
+    <menuItems xsi:type="ui:MenuItemRelation" name="Menu_5" relationFeature="_CCOWGv0SEeqnGJV9BO3mwA"/>
   </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9MP0SEeqnGJV9BO3mwA" name="Admin" realm="sandbox" principal="_sRGKK_KfEeqHK7TZJcAcOA">
     <claims xmi:id="_CCO9Mf0SEeqnGJV9BO3mwA" name="email" claimType="EMAIL" attribute="_sRGKNvKfEeqHK7TZJcAcOA"/>
