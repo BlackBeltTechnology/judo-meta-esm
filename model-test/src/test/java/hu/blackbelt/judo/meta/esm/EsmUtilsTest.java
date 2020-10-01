@@ -203,6 +203,7 @@ public class EsmUtilsTest {
     	
     	OneWayRelationMember productInfos = newOneWayRelationMemberBuilder().withName("products").withTarget(productInfo)
     			.withMemberType(MemberType.MAPPED)
+    			.withRelationKind(RelationKind.AGGREGATION)
     			.withBinding(products)
     			.withLower(1).withUpper(1).build();
     	orderItem.getRelations().add(productInfos);

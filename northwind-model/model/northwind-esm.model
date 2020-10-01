@@ -682,7 +682,7 @@
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8D6-P8MEem4dONaAfrVDg" name="ProductInfo">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8D6-f8MEem4dONaAfrVDg" lower="1" upper="1" name="category" target="_JYpGxeq1EemUZMITjXqp8w" createable="true" updateable="true" deleteable="true" rangeExpression="northwind::entities::Category" memberType="MAPPED" binding="_JYofpuq1EemUZMITjXqp8w" getterExpression="self.category">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8D6-f8MEem4dONaAfrVDg" lower="1" upper="1" name="category" target="_JYpGxeq1EemUZMITjXqp8w" createable="true" updateable="true" deleteable="true" rangeExpression="northwind::entities::Category" relationKind="AGGREGATION" memberType="MAPPED" binding="_JYofpuq1EemUZMITjXqp8w" getterExpression="self.category">
         <inherited xmi:id="_sREVLPKfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_s8Eh4_8MEem4dONaAfrVDg" name="unitPrice" dataType="_VDVVQIUcEeipmMyz9cMCRA" required="true" binding="_JYofr-q1EemUZMITjXqp8w" getterExpression="self.unitPrice" memberType="MAPPED">
@@ -870,7 +870,7 @@
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8FwAv8MEem4dONaAfrVDg" name="OrderItem">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRFjS_KfEeqHK7TZJcAcOA" lower="1" upper="1" name="product" target="_s8D6-P8MEem4dONaAfrVDg" rangeExpression="northwind::entities::Product" memberType="MAPPED" binding="_JYn4n-q1EemUZMITjXqp8w" getterExpression="self.product">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRFjS_KfEeqHK7TZJcAcOA" lower="1" upper="1" name="product" target="_s8D6-P8MEem4dONaAfrVDg" rangeExpression="northwind::entities::Product" relationKind="AGGREGATION" memberType="MAPPED" binding="_JYn4n-q1EemUZMITjXqp8w" getterExpression="self.product">
         <inherited xmi:id="_sRFjTPKfEeqHK7TZJcAcOA"/>
       </relations>
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRFjTfKfEeqHK7TZJcAcOA" upper="1" name="category" target="_JYpGxeq1EemUZMITjXqp8w" rangeExpression="northwind::entities::Category" memberType="MAPPED" binding="_JYn4ouq1EemUZMITjXqp8w">
@@ -996,35 +996,35 @@
   <elements xsi:type="accesspoint:ActorType" xmi:id="_CCOWHP0SEeqnGJV9BO3mwA" name="InternalUser" realm="" principal="_sRGKTPKfEeqHK7TZJcAcOA">
     <accesses xmi:id="_CCOWHf0SEeqnGJV9BO3mwA" name="allInternationalOrders" target="_s8DTzP8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true"/>
     <accesses xmi:id="_CCOWHv0SEeqnGJV9BO3mwA" name="allShippers" target="_s8EiBv8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true"/>
-    <menuItems xsi:type="ui:MenuItemAccess" name="Menu" access="_CCOWHf0SEeqnGJV9BO3mwA"/>
-    <menuItems xsi:type="ui:MenuItemAccess" name="Menu_2" access="_CCOWHv0SEeqnGJV9BO3mwA"/>
-    <menuItems xsi:type="ui:MenuItemPrincipal" name="Menu_3" transferObjectType="_sRGKTPKfEeqHK7TZJcAcOA"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_1KlKIAP0EeubvcpwHCb3xg" name="Menu" access="_CCOWHf0SEeqnGJV9BO3mwA"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_1KlKIQP0EeubvcpwHCb3xg" name="Menu_2" access="_CCOWHv0SEeqnGJV9BO3mwA"/>
+    <menuItems xsi:type="ui:MenuItemPrincipal" xmi:id="_1KlKIgP0EeubvcpwHCb3xg" name="Menu_3" transferObjectType="_sRGKTPKfEeqHK7TZJcAcOA"/>
   </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9If0SEeqnGJV9BO3mwA" name="ExternalUser" realm="" principal="_sRGKPvKfEeqHK7TZJcAcOA">
     <accesses xmi:id="_CCO9Iv0SEeqnGJV9BO3mwA" name="allCategories" target="_JYpGxeq1EemUZMITjXqp8w" createable="true" updateable="true" deleteable="true"/>
     <accesses xmi:id="_CCO9I_0SEeqnGJV9BO3mwA" name="allProducts" target="_s8D6-P8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true"/>
-    <menuItems xsi:type="ui:MenuItemAccess" name="Menu" access="_CCO9Iv0SEeqnGJV9BO3mwA"/>
-    <menuItems xsi:type="ui:MenuItemAccess" name="Menu_2" access="_CCO9I_0SEeqnGJV9BO3mwA"/>
-    <menuItems xsi:type="ui:MenuItemPrincipal" name="Menu_3" transferObjectType="_sRGKPvKfEeqHK7TZJcAcOA"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_1KlKIwP0EeubvcpwHCb3xg" name="Menu" access="_CCO9Iv0SEeqnGJV9BO3mwA"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_1KlKJAP0EeubvcpwHCb3xg" name="Menu_2" access="_CCO9I_0SEeqnGJV9BO3mwA"/>
+    <menuItems xsi:type="ui:MenuItemPrincipal" xmi:id="_1KlKJQP0EeubvcpwHCb3xg" name="Menu_3" transferObjectType="_sRGKPvKfEeqHK7TZJcAcOA"/>
   </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9J_0SEeqnGJV9BO3mwA" name="AuthInternalUser" realm="sandbox" principal="_sRGxO_KfEeqHK7TZJcAcOA">
     <claims xmi:id="_CCO9KP0SEeqnGJV9BO3mwA" name="email" claimType="EMAIL" attribute="_sRGxQPKfEeqHK7TZJcAcOA"/>
     <accesses xmi:id="_CCO9Kf0SEeqnGJV9BO3mwA" name="allInternationalOrders" target="_s8DTzP8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true"/>
     <accesses xmi:id="_CCO9Kv0SEeqnGJV9BO3mwA" name="allShippers" target="_s8EiBv8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true"/>
-    <menuItems xsi:type="ui:MenuItemAccess" name="Menu" access="_CCO9Kf0SEeqnGJV9BO3mwA"/>
-    <menuItems xsi:type="ui:MenuItemAccess" name="Menu_2" access="_CCO9Kv0SEeqnGJV9BO3mwA"/>
-    <menuItems xsi:type="ui:MenuItemPrincipal" name="Menu_3" transferObjectType="_sRGxO_KfEeqHK7TZJcAcOA"/>
-    <menuItems xsi:type="ui:MenuItemRelation" name="Menu_4" relationFeature="_CCOWGP0SEeqnGJV9BO3mwA"/>
-    <menuItems xsi:type="ui:MenuItemRelation" name="Menu_5" relationFeature="_CCOWGv0SEeqnGJV9BO3mwA"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_1KlKJgP0EeubvcpwHCb3xg" name="Menu" access="_CCO9Kf0SEeqnGJV9BO3mwA"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_1KlKJwP0EeubvcpwHCb3xg" name="Menu_2" access="_CCO9Kv0SEeqnGJV9BO3mwA"/>
+    <menuItems xsi:type="ui:MenuItemPrincipal" xmi:id="_1KlKKAP0EeubvcpwHCb3xg" name="Menu_3" transferObjectType="_sRGxO_KfEeqHK7TZJcAcOA"/>
+    <menuItems xsi:type="ui:MenuItemRelation" xmi:id="_1KlKKQP0EeubvcpwHCb3xg" name="Menu_4" relationFeature="_CCOWGP0SEeqnGJV9BO3mwA"/>
+    <menuItems xsi:type="ui:MenuItemRelation" xmi:id="_1KlKKgP0EeubvcpwHCb3xg" name="Menu_5" relationFeature="_CCOWGv0SEeqnGJV9BO3mwA"/>
   </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9MP0SEeqnGJV9BO3mwA" name="Admin" realm="sandbox" principal="_sRGKK_KfEeqHK7TZJcAcOA">
     <claims xmi:id="_CCO9Mf0SEeqnGJV9BO3mwA" name="email" claimType="EMAIL" attribute="_sRGKNvKfEeqHK7TZJcAcOA"/>
-    <menuItems xsi:type="ui:MenuItemPrincipal" name="Menu" transferObjectType="_sRGKK_KfEeqHK7TZJcAcOA"/>
+    <menuItems xsi:type="ui:MenuItemPrincipal" xmi:id="_1KlKKwP0EeubvcpwHCb3xg" name="Menu" transferObjectType="_sRGKK_KfEeqHK7TZJcAcOA"/>
   </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9M_0SEeqnGJV9BO3mwA" name="AuthExternalUser" realm="sandbox" principal="_sRGxNfKfEeqHK7TZJcAcOA" anonymous="false">
-    <claims name="claim" claimType="EMAIL" attribute="_sRGxOvKfEeqHK7TZJcAcOA"/>
-    <menuItems xsi:type="ui:MenuItemPrincipal" name="Menu" transferObjectType="_sRGxNfKfEeqHK7TZJcAcOA"/>
-    <menuItems xsi:type="ui:MenuItemRelation" name="Menu_2" relationFeature="_sRGxNvKfEeqHK7TZJcAcOA"/>
-    <menuItems xsi:type="ui:MenuItemRelation" name="Menu_3" relationFeature="_sRGxOPKfEeqHK7TZJcAcOA"/>
+    <claims xmi:id="_1KlKLAP0EeubvcpwHCb3xg" name="claim" claimType="EMAIL" attribute="_sRGxOvKfEeqHK7TZJcAcOA"/>
+    <menuItems xsi:type="ui:MenuItemPrincipal" xmi:id="_1KlKLQP0EeubvcpwHCb3xg" name="Menu" transferObjectType="_sRGxNfKfEeqHK7TZJcAcOA"/>
+    <menuItems xsi:type="ui:MenuItemRelation" xmi:id="_1KlKLgP0EeubvcpwHCb3xg" name="Menu_2" relationFeature="_sRGxNvKfEeqHK7TZJcAcOA"/>
+    <menuItems xsi:type="ui:MenuItemRelation" xmi:id="_1KlKLwP0EeubvcpwHCb3xg" name="Menu_3" relationFeature="_sRGxOPKfEeqHK7TZJcAcOA"/>
   </elements>
 </namespace:Model>
