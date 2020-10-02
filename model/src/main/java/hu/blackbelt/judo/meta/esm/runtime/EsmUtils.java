@@ -954,29 +954,6 @@ public class EsmUtils {
     }
 
     /**
-     * Get the target create/update range can be queried in the given transfer object / entity relation
-     *
-     * @param relation
-     * @return
-     */
-    public static boolean isRangeAllowedOnRelation(RelationFeature relation) {
-        boolean rangeAllowed = false;
-        if (relation instanceof OneWayRelationMember) {
-            if (relation.eContainer() instanceof EntityType) {
-                rangeAllowed = !relation.isComposition()
-                        && relation.getMemberType() == MemberType.STORED;
-            } else if (relation.eContainer() instanceof TransferObjectType) {
-                rangeAllowed = relation.getMemberType() == MemberType.MAPPED
-                        && !relation.getBinding().isComposition()
-                        && relation.getBinding().getMemberType() == MemberType.STORED;
-            }
-        } else if (relation instanceof TwoWayRelationMember) {
-            rangeAllowed = true;
-        }
-        return rangeAllowed;
-    }
-
-    /**
      * Get the given target is contained in the given transfer object / entity relation
      *
      * @param relation
@@ -1012,24 +989,6 @@ public class EsmUtils {
             entityPartner = ((TwoWayRelationMember) relation.getBinding()).getPartner();
         }
         return entityPartner;
-    }
-
-    /**
-     * Get the list of possibly updateable relation features through a relation
-     *
-     * @param relation
-     * @return list of relation features that are possibly updateable through relation
-     */
-    public static EList<RelationFeature> getUpdateableRelationsOfRelation(RelationFeature relation) {
-        EList<RelationFeature> updateableRelations = new UniqueEList<>();
-        updateableRelations.addAll(
-                relation.getTarget().getAllRelations().stream()
-                        .filter(r ->
-                                r.getTarget().isMapped()
-                                        && !r.isReadOnly()
-                                        && (resolvePartner(r) == null || !resolvePartner(r).equals(relation)))
-                        .collect(Collectors.toSet()));
-        return updateableRelations;
     }
 
     /**
