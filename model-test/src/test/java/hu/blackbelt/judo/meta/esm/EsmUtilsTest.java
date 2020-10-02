@@ -709,6 +709,9 @@ public class EsmUtilsTest {
         
         Operation donateOperation = newOperationBuilder().withName("donate")
         		.withOperationType(OperationType.INSTANCE)
+        		.withInput(
+        				newParameterBuilder().withName("input").withTarget(order)
+        				.withLower(0).withUpper(-1).build())
         		.withOutput(
         				newParameterBuilder().withName("output").withTarget(donatedItem)
         				.withLower(0).withUpper(-1).build())
@@ -752,5 +755,21 @@ public class EsmUtilsTest {
 				.build();
 		
 		return model;
+    }
+    
+    @Test
+	public void testIsInputOrOutputType() throws Exception {
+        
+    	Model model = createSimpleOrderModelForCollectorUtilMethodTesting();
+    	
+		esmModel.addContent(model);
+		
+		TransferObjectType order = EsmUtils.getAllContents(model,TransferObjectType.class).filter(t -> t.getName().equals("Order")).findAny().get();
+		assertTrue(esmUtils.isInputType(order));
+		assertFalse(esmUtils.isOutputType(order));
+		
+		TransferObjectType donatedItem = EsmUtils.getAllContents(model,TransferObjectType.class).filter(t -> t.getName().equals("DonatedItem")).findAny().get();
+		assertTrue(esmUtils.isOutputType(donatedItem));
+		assertFalse(esmUtils.isInputType(donatedItem));
     }
 }

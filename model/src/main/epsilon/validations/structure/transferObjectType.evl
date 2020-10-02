@@ -63,4 +63,22 @@ context ESM!TransferObjectType {
     	
     	message: self.name + " is used by create operation and excludes required features: " + esmUtils.getUnboundRequiredFeaturesOfMappingTarget(self).concat(", ")
     }
+    
+    constraint ViewIsDefinedIfParameter {
+    	guard: esmUtils.isInputType(self) or esmUtils.isOutputType(self)
+    	check: self.view.isDefined()
+    	message: "View of: " + self.name + " must be defined, because it's used as a parameter type."
+    }
+    
+    constraint TableIsDefinedIfParameter {
+    	guard: esmUtils.isInputType(self) or esmUtils.isOutputType(self)
+    	check: self.table.isDefined()
+    	message: "Table of: " + self.name + " must be defined, because it's used as a parameter type."
+    }
+    
+    constraint FormIsDefinedIfParameter {
+    	guard: esmUtils.isInputType(self) or esmUtils.isOutputType(self)
+    	check: self.form.isDefined()
+    	message: "Form of: " + self.name + " must be defined, because it's used as a parameter type."
+    }
 }

@@ -31,6 +31,7 @@ import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
+import hu.blackbelt.judo.meta.esm.operation.Parameter;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
@@ -773,6 +774,30 @@ public class EsmUtils {
     public static Set<TransferObjectType> getAllDescendantsOfTransferObjectType(final TransferObjectType transferObjectType) {
         return getAllContents(transferObjectType, TransferObjectType.class)
                 .filter(t -> getAllSuperTypes(t).contains(transferObjectType)).collect(Collectors.toSet());
+    }
+    
+    /**
+     * Check if a given transfer object type is used as an input type
+     *
+     * @param transferObjectType transfer object type
+     * @return true if transferObjectType is used as an input type
+     */
+    public static boolean isInputType(final TransferObjectType transferObjectType) {
+        return getAllContents(transferObjectType, Operation.class)
+                .filter(o -> o.getInput() != null)
+                .anyMatch(o -> o.getInput().getTarget().equals(transferObjectType));
+    }
+    
+    /**
+     * Check if a given transfer object type is used as an output type
+     *
+     * @param transferObjectType transfer object type
+     * @return true if transferObjectType is used as an output type
+     */
+    public static boolean isOutputType(final TransferObjectType transferObjectType) {
+    	return getAllContents(transferObjectType, Operation.class)
+                .filter(o -> o.getOutput() != null)
+                .anyMatch(o -> o.getOutput().getTarget().equals(transferObjectType));
     }
 
     /**

@@ -18,6 +18,9 @@ import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilder
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.useEntityType;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newNumericTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.ui.util.builder.UiBuilders.newTransferObjectFormBuilder;
+import static hu.blackbelt.judo.meta.esm.ui.util.builder.UiBuilders.newTransferObjectTableBuilder;
+import static hu.blackbelt.judo.meta.esm.ui.util.builder.UiBuilders.newTransferObjectViewBuilder;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -1880,7 +1883,12 @@ public class EsmValidationStructureTest {
 				+ "NeedToOverrideMultipleNonStaticOperationImplementations,"
 				+ "NeedToOverrideMultipleStaticOperationImplementations");
 
-		TransferObjectType targetType = newTransferObjectTypeBuilder().withName("targetType").build();
+		TransferObjectType targetType = newTransferObjectTypeBuilder()
+				.withName("targetType")
+				.withTable(newTransferObjectTableBuilder().withName("targetTable").build())
+				.withForm(newTransferObjectFormBuilder().withName("targetForm").build())
+				.withView(newTransferObjectViewBuilder().withName("targetView").build())
+				.build();
 		
 		Operation static1 = newOperationBuilder().withName("static")
 				.withOperationType(OperationType.STATIC)
@@ -2017,7 +2025,12 @@ public class EsmValidationStructureTest {
 				+ "MappedOperationShouldNotHaveImplementation, "
 				+ "MappedOperationIsValid");
 
-		TransferObjectType targetType = newTransferObjectTypeBuilder().withName("targetType").build();
+		TransferObjectType targetType = newTransferObjectTypeBuilder()
+				.withName("targetType")
+				.withTable(newTransferObjectTableBuilder().withName("targetTable").build())
+				.withForm(newTransferObjectFormBuilder().withName("targetForm").build())
+				.withView(newTransferObjectViewBuilder().withName("targetView").build())
+				.build();
 		
 		Operation static1 = newOperationBuilder().withName("static")
 				.withOperationType(OperationType.STATIC)
