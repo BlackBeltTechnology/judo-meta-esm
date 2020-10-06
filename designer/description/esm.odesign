@@ -5257,8 +5257,41 @@
         </controls>
       </groups>
     </categories>
+    <categories name="TransferObjectView">
+      <pages name="TransferObjectView::Main" labelExpression="View" domainClass="ui::TransferObjectView" semanticCandidateExpression="var:self" groups="//@extensions.7/@categories.5/@groups.0"/>
+      <groups name="TransferObjectView::Main" labelExpression="Widget properties" domainClass="ui::TransferObjectView" semanticCandidateExpression="var:self">
+        <controls xsi:type="properties:LabelDescription" name="TransferObjectView::Main::TransferObject" labelExpression="Transfer object:" helpExpression="The transfer object whose value is displayed." valueExpression="aql:self.eContainer().oclAsType(structure::TransferObjectType).getFQName()">
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:TextDescription" name="TransferObjectView::Main::Name" extends="//@extensions.7/@categories.1/@groups.0/@controls.0"/>
+        <controls xsi:type="properties:TextDescription" name="TransferObjectView::Main::Label" extends="//@extensions.7/@categories.1/@groups.0/@controls.1"/>
+        <controls xsi:type="properties:TextDescription" name="TransferObjectView::Main::Icon" extends="//@extensions.7/@categories.1/@groups.0/@controls.2"/>
+      </groups>
+    </categories>
+    <categories name="TransferObjectForm">
+      <pages name="TransferObjectForm::Main" labelExpression="Form" domainClass="ui::TransferObjectForm" semanticCandidateExpression="var:self" groups="//@extensions.7/@categories.6/@groups.0"/>
+      <groups name="TransferObjectForm::Main" labelExpression="Widget properties" domainClass="ui::TransferObjectForm" semanticCandidateExpression="var:self">
+        <controls xsi:type="properties:LabelDescription" name="TransferObjectForm::Main::TransferObject" labelExpression="Transfer object:" helpExpression="The transfer object whose value is displayed." valueExpression="aql:self.eContainer().oclAsType(structure::TransferObjectType).getFQName()">
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:TextDescription" name="TransferObjectForm::Main::Name" extends="//@extensions.7/@categories.1/@groups.0/@controls.0"/>
+        <controls xsi:type="properties:TextDescription" name="TransferObjectForm::Main::Label" extends="//@extensions.7/@categories.1/@groups.0/@controls.1"/>
+        <controls xsi:type="properties:TextDescription" name="TransferObjectForm::Main::Icon" extends="//@extensions.7/@categories.1/@groups.0/@controls.2"/>
+      </groups>
+    </categories>
+    <categories name="TransferObjectTable">
+      <pages name="TransferObjectTable::Main" labelExpression="Table" domainClass="ui::TransferObjectTable" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0"/>
+      <pages name="TransferObjectTable::TransferObject" labelExpression="Transfer object" semanticCandidateExpression="aql:self.oclAsType(ui::TransferObjectTable).eContainer()" preconditionExpression="aql:self.oclIsTypeOf(ui::TransferObjectTable) and self.eContainer().oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.0/@groups.0 //@extensions.5/@categories.0/@groups.1"/>
+      <pages name="TransferObjectTable::EntityType" labelExpression="Entity" semanticCandidateExpression="aql:self.oclAsType(ui::TransferObjectTable).eContainer()" preconditionExpression="aql:self.oclIsTypeOf(ui::TransferObjectTable) and self.eContainer().oclIsTypeOf(structure::EntityType)" groups="//@extensions.4/@categories.0/@groups.0"/>
+      <pages name="TransferObjectTable::Mixins" labelExpression="Mixins" semanticCandidateExpression="aql:self.oclAsType(ui::TransferObjectTable).eContainer()" preconditionExpression="aql:self.oclIsTypeOf(ui::TransferObjectTable) and self.eContainer().oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.0/@groups.2"/>
+      <pages name="TransferObjectTable::Supertypes" labelExpression="Supertypes" semanticCandidateExpression="aql:self.oclAsType(ui::TransferObjectTable).eContainer()" preconditionExpression="aql:self.oclIsTypeOf(ui::TransferObjectTable) and self.eContainer().oclIsTypeOf(structure::EntityType)" groups="//@extensions.4/@categories.0/@groups.1"/>
+    </categories>
     <categories name="Containments">
-      <pages name="Containments" labelExpression="Containments" domainClass="ui::Container" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.5/@groups.0" extends="//@extensions.7/@categories.0/@pages.0"/>
+      <pages name="Containments" labelExpression="Containments" domainClass="ui::Container" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.8/@groups.0" extends="//@extensions.7/@categories.0/@pages.0"/>
       <groups name="Containments" labelExpression="Containments" domainClass="ui::Container" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:RadioDescription" name="Group::ContainedVisualGroup::Layout" labelExpression="Layout:" helpExpression="This establishes the main-axis, thus defining the direction conatined visual elements are placed in the container. " valueExpression="aql:self.layout" candidatesExpression="aql:Sequence{ui::Layout::HORIZONTAL, ui::Layout::VERTICAL}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
           <initialOperation>
@@ -5304,28 +5337,8 @@
         </controls>
       </groups>
     </categories>
-    <categories name="TransferObjectView">
-      <pages name="TransferObjectView::Main" labelExpression="aql:if self.oclIsTypeOf(ui::TransferObjectView) then 'View' else 'Form' endif" domainClass="ui::Container" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(ui::TransferObjectView) or self.oclIsTypeOf(ui::TransferObjectForm)" groups="//@extensions.7/@categories.6/@groups.0"/>
-      <groups name="TransferObjectView::Main" labelExpression="Widget properties" domainClass="ui::Container" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(ui::TransferObjectView) or self.oclIsTypeOf(ui::TransferObjectForm)">
-        <controls xsi:type="properties:LabelDescription" name="TransferObjectView::Main::TransferObject" labelExpression="Transfer object:" helpExpression="The transfer object whose value is displayed." valueExpression="aql:self.eContainer().oclAsType(structure::TransferObjectType).getFQName()">
-          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
-        <controls xsi:type="properties:TextDescription" name="TransferObjectView::Main::Name" extends="//@extensions.7/@categories.1/@groups.0/@controls.0"/>
-        <controls xsi:type="properties:TextDescription" name="TransferObjectView::Main::Label" extends="//@extensions.7/@categories.1/@groups.0/@controls.1"/>
-        <controls xsi:type="properties:TextDescription" name="TransferObjectView::Main::Icon" extends="//@extensions.7/@categories.1/@groups.0/@controls.2"/>
-      </groups>
-    </categories>
-    <categories name="TransferObjectTable">
-      <pages name="TransferObjectTable::Main" labelExpression="Table" domainClass="ui::TransferObjectTable" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0"/>
-      <pages name="TransferObjectTable::TransferObject" labelExpression="Transfer object" semanticCandidateExpression="aql:self.oclAsType(ui::TransferObjectTable).eContainer()" preconditionExpression="aql:self.oclIsTypeOf(ui::TransferObjectTable) and self.eContainer().oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.0/@groups.0 //@extensions.5/@categories.0/@groups.1"/>
-      <pages name="TransferObjectTable::EntityType" labelExpression="Entity" semanticCandidateExpression="aql:self.oclAsType(ui::TransferObjectTable).eContainer()" preconditionExpression="aql:self.oclIsTypeOf(ui::TransferObjectTable) and self.eContainer().oclIsTypeOf(structure::EntityType)" groups="//@extensions.4/@categories.0/@groups.0"/>
-      <pages name="TransferObjectTable::Mixins" labelExpression="Mixins" semanticCandidateExpression="aql:self.oclAsType(ui::TransferObjectTable).eContainer()" preconditionExpression="aql:self.oclIsTypeOf(ui::TransferObjectTable) and self.eContainer().oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.0/@groups.2"/>
-      <pages name="TransferObjectTable::Supertypes" labelExpression="Supertypes" semanticCandidateExpression="aql:self.oclAsType(ui::TransferObjectTable).eContainer()" preconditionExpression="aql:self.oclIsTypeOf(ui::TransferObjectTable) and self.eContainer().oclIsTypeOf(structure::EntityType)" groups="//@extensions.4/@categories.0/@groups.1"/>
-    </categories>
     <categories name="Menu">
-      <pages name="MenuItem" labelExpression="Menu item" domainClass="ui::MenuItem" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.8/@groups.0">
+      <pages name="MenuItem" labelExpression="Menu item" domainClass="ui::MenuItem" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.9/@groups.0">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(ui::MenuItem).moveUp()"/>
