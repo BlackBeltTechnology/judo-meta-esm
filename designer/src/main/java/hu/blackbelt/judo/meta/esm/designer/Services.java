@@ -1,7 +1,6 @@
 package hu.blackbelt.judo.meta.esm.designer;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 import org.eclipse.emf.ecore.*;
 import org.eclipse.emf.ecore.resource.Resource;
@@ -34,49 +33,23 @@ import hu.blackbelt.judo.meta.esm.operation.*;
  */
 
 public class Services {
-	public static EList<DataFeature> getPossibleMappedAttributes(TransferObjectType self) {
-		if (!self.isMapped()) return new UniqueEList<DataFeature>();
+	public static EList<AbstractColumnReference> getVisibleColumns(TabularReferenceField self) {
+		UniqueEList<AbstractColumnReference> result = new UniqueEList<>();
 		
-    	Set<DataFeature> result = new HashSet<>(self.getMapping().getTarget().getAllAttributes());
-    	Set<DataFeature> mappedAttrs = self.getAllAttributes().stream()
-        									.map(attr -> (DataMember)attr)
-        									.filter(attr -> attr.getBinding() != null)
-        									.map(attr -> attr.getBinding())
-        									.collect(Collectors.toSet());
-
-    	result.removeAll(mappedAttrs);
-        
-    	return new UniqueEList<DataFeature>(result);
+		if (!self.isNavigation()) {
+			if (self.isTargetDefinedTabular()) {
+				TransferObjectType target = (TransferObjectType)self.getRelationFeature().getMember().getTarget();
+				if (target.getTable() != null) {
+					target.getTable().getColumns().stream().map(c -> c.getColumnReference()).forEach(result::add);
+				}
+			} else {
+				result.addAll(self.getColumns());
+			}
+		}
+		
+		return result;
 	}
 	
-	public static EList<RelationFeature> getPossibleMappedRelations(TransferObjectType self) {
-		if (!self.isMapped()) return new UniqueEList<RelationFeature>();
-		
-    	Set<RelationFeature> result = new HashSet<>(self.getMapping().getTarget().getAllRelations());
-    	Set<RelationFeature> mappedRelations = self.getAllRelations().stream()
-    											.filter(relation -> relation instanceof OneWayRelationMember)
-        										.map(relation -> (OneWayRelationMember)relation)
-        										.filter(relation -> relation.getBinding() != null)
-        										.map(relation -> relation.getBinding())
-        										.collect(Collectors.toSet());
-
-    	result.removeAll(mappedRelations);
-        
-    	return new UniqueEList<RelationFeature>(result);
-	}
-
-	public static EList<Operation> getPossibleMappedOperations(TransferObjectType self) {
-		UniqueEList<Operation> result = new UniqueEList<>();
-
-		if (!self.isMapped()) return result;
-
-		((EntityType)self.getMapping().getTarget()).getAllOperations().stream()
-			.filter(operation -> operation.getOperationType() != OperationType.STATIC)
-			.forEach(result::add);
-
-    	return result;
-	}
-
 	public static void buildListeners(Resource resource) {
 		EContentAdapter adapter = new EContentAdapter() {
             public void notifyChanged(Notification notification) {
@@ -141,7 +114,7 @@ public class Services {
 	public static Access createAccess(ActorType self, TransferObjectType target) {
 		Access access = AccesspointFactory.eINSTANCE.createAccess();
 		access.setTarget(target);
-		access.setName(target.getName());
+		access.setName(target.getName().substring(0, 1).toLowerCase() + target.getName().substring(1));
 		access.setLower(0);
 		access.setUpper(-1);
 		access.setTargetDefinedCRUD(true);
@@ -210,7 +183,7 @@ public class Services {
 	}
 
 	public static boolean navigateToFormTree(EObject self) {
-		return navigateToTree(self, "TransferObjectViewTree", "Form");
+		return navigateToTree(self, "TransferObjectFormTree", "Form");
 	}
 
 	public static boolean navigateToTableTree(EObject self) {
@@ -768,6 +741,7 @@ public class Services {
 	public static DataColumn addDataColumn(Tabular self, DataFeatureReference attrRef) {
 		// TransferObjectType trObj = (TransferObjectType)self.getColumnsOwner();
 		DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
+		dataColumn.setColumnReference(UiFactory.eINSTANCE.createColumnReference());
 
 		self.getColumns().add(dataColumn);
 		
