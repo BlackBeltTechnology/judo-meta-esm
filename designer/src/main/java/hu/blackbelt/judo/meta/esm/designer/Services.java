@@ -487,7 +487,7 @@ public class Services {
     }
     
     public static DataMember createAttributeBinding(TransferObjectType self, DataFeature dataFeature) {
-    	DataMember attr = StructureFactory.eINSTANCE.createDataMember();
+    	DataMember attr = createAttribute(self);
     	
     	attr.setName(dataFeature.getName());
     	attr.setDataType(dataFeature.getDataType());
@@ -514,10 +514,9 @@ public class Services {
     }
 
     public static OneWayRelationMember createRelationBinding(TransferObjectType self, RelationFeature relationFeature) {
-    	OneWayRelationMember rel = StructureFactory.eINSTANCE.createOneWayRelationMember();
+    	OneWayRelationMember rel = createOneWayRelation(self, relationFeature.getTarget());
     	
     	rel.setName(relationFeature.getName());
-    	rel.setTarget(relationFeature.getTarget());
     	rel.setLower(relationFeature.getLower());
     	rel.setUpper(relationFeature.getUpper());
     	rel.setMemberType(MemberType.MAPPED);
@@ -543,7 +542,7 @@ public class Services {
     }
 
     public static Operation createOperationBinding(TransferObjectType self, Operation operation) {
-    	Operation op = OperationFactory.eINSTANCE.createOperation();
+    	Operation op = createOperation(self, null);
     	
     	op.setName(operation.getName());
     	op.setOperationType(OperationType.MAPPED);

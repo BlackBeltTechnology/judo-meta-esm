@@ -3149,17 +3149,11 @@
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
           </style>
         </conditionalStyles>
-        <subItemMappings name="Column" domainClass="ui::Column" semanticCandidatesExpression="aql:if self.oclIsKindOf(ui::TabularReferenceField) then self.oclAsType(ui::TabularReferenceField).getVisibleColumns() else null endif">
-          <defaultStyle labelExpression="aql:self.oclAsType(ui::Column).getDisplayLabel()">
+        <subItemMappings name="Column" domainClass="ui::Column" semanticCandidatesExpression="aql:if self.oclIsKindOf(ui::TabularReferenceField) and self.relationFeature.getMember().isComposition() then self.oclAsType(ui::TabularReferenceField).getVisibleColumns() else null endif">
+          <defaultStyle labelExpression="aql:self.oclAsType(ui::Column).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/column.gif">
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
           </defaultStyle>
-          <conditionalStyles predicateExpression="aql:self.eContainer().oclIsKindOf(ui::TransferObjectTable)">
-            <style labelExpression="aql:self.oclAsType(ui::VisualElement).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif">
-              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
-              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
-            </style>
-          </conditionalStyles>
           <delete name="Delete">
             <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
               <subModelOperations xsi:type="tool_1:RemoveElement"/>
@@ -3168,8 +3162,27 @@
             <variables name="element" documentation="The currently edited element."/>
           </delete>
         </subItemMappings>
-        <subItemMappings name="ColumnReference" domainClass="ui::ColumnReference" semanticCandidatesExpression="aql:if self.oclIsKindOf(ui::TabularReferenceField) then self.oclAsType(ui::TabularReferenceField).getVisibleColumns() else null endif">
-          <defaultStyle labelExpression="aql:self.oclAsType(ui::ColumnReference).getColumn().getDisplayLabel()">
+        <subItemMappings name="ColumnReadOnly" domainClass="ui::Column" semanticCandidatesExpression="aql:if self.oclIsKindOf(ui::TabularReferenceField) and not self.relationFeature.getMember().isComposition() then self.oclAsType(ui::TabularReferenceField).getVisibleColumns() else null endif">
+          <defaultStyle labelExpression="aql:self.oclAsType(ui::Column).getDisplayLabel() + ' {read-only}'" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/column.gif">
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+          </defaultStyle>
+          <delete name="Delete">
+            <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
+              <subModelOperations xsi:type="tool_1:RemoveElement"/>
+            </firstModelOperation>
+            <variables name="root" documentation="The semantic element of the tree."/>
+            <variables name="element" documentation="The currently edited element."/>
+          </delete>
+        </subItemMappings>
+        <subItemMappings name="ColumnReference" domainClass="ui::ColumnReference" semanticCandidatesExpression="aql:if self.oclIsKindOf(ui::TabularReferenceField) and self.relationFeature.getMember().isComposition() then self.oclAsType(ui::TabularReferenceField).getVisibleColumns() else null endif">
+          <defaultStyle labelExpression="aql:self.oclAsType(ui::ColumnReference).getColumn().getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/column.gif">
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+            <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+          </defaultStyle>
+        </subItemMappings>
+        <subItemMappings name="ColumnReferenceReadOnly" domainClass="ui::ColumnReference" semanticCandidatesExpression="aql:if self.oclIsKindOf(ui::TabularReferenceField) and not self.relationFeature.getMember().isComposition() then self.oclAsType(ui::TabularReferenceField).getVisibleColumns() else null endif">
+          <defaultStyle labelExpression="aql:self.oclAsType(ui::ColumnReference).getColumn().getDisplayLabel() + ' {read-only}'" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/column.gif">
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
           </defaultStyle>
