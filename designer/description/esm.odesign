@@ -719,6 +719,16 @@
             </initialOperation>
           </ownedTools>
         </toolSections>
+        <toolSections name="editElement">
+          <ownedTools xsi:type="tool_1:GroupMenu" name="groupMenuAttrEdit" locationURI="menu:root">
+            <itemDescriptions xsi:type="tool_1:OperationAction" name="editOperation" label="Edit operation body..." precondition="aql:views->size() = 1 and views->first().target.oclIsKindOf(operation::Operation)" icon="/hu.blackbelt.judo.meta.esm.designer/icons/update3.gif">
+              <view name="views"/>
+              <initialOperation>
+                <firstModelOperations xsi:type="tool_1:ExternalJavaActionCall" name="editOperationScript" precondition="aql:views->size() = 1 and views->first().target.oclIsKindOf(operation::Operation)" action="//@extensions.1/@categories.1/@groups.4/@controls.2/@initialOperation/@firstModelOperations"/>
+              </initialOperation>
+            </itemDescriptions>
+          </ownedTools>
+        </toolSections>
         <decorationDescriptionsSet>
           <decorationDescriptions xsi:type="description_1:MappingBasedDecoration" name="C_ClassCreateable" position="SOUTH_EAST" distributionDirection="HORIZONTAL" preconditionExpression="aql:element.oclAsType(structure::Class).createable and element.oclAsType(structure::TransferObjectType).isMapped()" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/create_gray2.gif" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']"/>
           <decorationDescriptions xsi:type="description_1:MappingBasedDecoration" name="B_ClassUpdateable" position="SOUTH_EAST" distributionDirection="HORIZONTAL" preconditionExpression="aql:element.oclAsType(structure::Class).updateable and element.oclAsType(structure::TransferObjectType).isMapped()" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/update3.gif" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']"/>
@@ -3862,7 +3872,12 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:CustomDescription" name="operationBody" labelExpression="Body:" helpExpression="The body of the operation which shall contain a JUDO script called JCL." isEnabledExpression="aql:self.isEnabled() and not self.getMember().customImplementation">
+        <controls xsi:type="properties:ButtonDescription" name="editOperationBody" isEnabledExpression="aql:self.isEnabled() and not self.getMember().customImplementation" buttonLabelExpression="Edit operation body..." imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/update3.gif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ExternalJavaAction" name="open_script" id="hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor.ScriptEditorAction"/>
+          </initialOperation>
+        </controls>
+        <controls xsi:type="properties:CustomDescription" name="operationBody" labelExpression="Body:" isEnabledExpression="aql:self.isEnabled() and not self.getMember().customImplementation">
           <customExpressions name="value" customExpression="aql:self.getMember().body"/>
           <customOperations name="setBody">
             <initialOperation>
