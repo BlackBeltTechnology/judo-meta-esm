@@ -64,21 +64,27 @@ context ESM!TransferObjectType {
     	message: self.name + " is used by create operation and excludes required features: " + esmUtils.getUnboundRequiredFeaturesOfMappingTarget(self).concat(", ")
     }
     
-    constraint ViewIsDefinedIfParameter {
-    	guard: esmUtils.isInputType(self) or esmUtils.isOutputType(self)
+    constraint ViewIsDefinedIfOutputType {
+    	guard: esmUtils.isUiOutputType(self)
     	check: self.view.isDefined()
-    	message: "View of: " + self.name + " must be defined, because it's used as a parameter type."
+    	message: "View of: " + self.name + " must be defined, because it's used as an output type."
     }
     
-    constraint TableIsDefinedIfParameter {
-    	guard: esmUtils.isInputType(self) or esmUtils.isOutputType(self)
+    constraint TableIsDefinedIfOutputType {
+    	guard: esmUtils.isUiOutputType(self)
     	check: self.table.isDefined()
-    	message: "Table of: " + self.name + " must be defined, because it's used as a parameter type."
+    	message: "Table of: " + self.name + " must be defined, because it's used as an output type."
     }
     
-    constraint FormIsDefinedIfParameter {
-    	guard: esmUtils.isInputType(self) or esmUtils.isOutputType(self)
+    constraint TableIsDefinedIfInputType {
+    	guard: esmUtils.isUiInputType(self)
+    	check: self.table.isDefined()
+    	message: "Table of: " + self.name + " must be defined, because it's used as an input type."
+    }
+    
+    constraint FormIsDefinedIfInputType {
+    	guard: esmUtils.isUiInputType(self)
     	check: self.form.isDefined()
-    	message: "Form of: " + self.name + " must be defined, because it's used as a parameter type."
+    	message: "Form of: " + self.name + " must be defined, because it's used as an input type."
     }
 }

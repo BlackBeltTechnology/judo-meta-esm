@@ -9,6 +9,7 @@ import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
 import hu.blackbelt.judo.meta.esm.accesspoint.Access;
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorKind;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.structure.*;
 import org.eclipse.emf.common.notify.Notifier;
@@ -732,7 +733,7 @@ public class EsmUtils {
             return Collections.emptySet();
         } else {
             final Set<TransferObjectType> foundTransferObjectTypes = new HashSet<>();
-            addExposedTransferObjectTypes(accessPoint, foundTransferObjectTypes);
+            addTransferObjectTypesExposedByAccessPoint(accessPoint, foundTransferObjectTypes);
             return foundTransferObjectTypes;
         }
     }
@@ -743,14 +744,63 @@ public class EsmUtils {
      * @param type                     transfer object type
      * @param foundTransferObjectTypes the set that collects the exposed transfer object types
      */
-    private static void addExposedTransferObjectTypes(final TransferObjectType type,
+    private static void addTransferObjectTypesExposedByAccessPoint(final TransferObjectType type,
                                                       final Set<TransferObjectType> foundTransferObjectTypes) {
         final Set<TransferObjectType> newTransferObjectTypes =
                 type.getAllRelations().stream()
                         .map(r -> (TransferObjectType) r.getTarget()).filter(t -> !foundTransferObjectTypes.contains(t))
                         .collect(Collectors.toSet());
         foundTransferObjectTypes.addAll(newTransferObjectTypes);
-        newTransferObjectTypes.forEach(t -> addExposedTransferObjectTypes(t, foundTransferObjectTypes));
+        newTransferObjectTypes.forEach(t -> addTransferObjectTypesExposedByAccessPoint(t, foundTransferObjectTypes));
+    }
+    
+    
+    /**
+     * Get the set of all transfer object types that can be reached through one or more relations or operations from a transfer object type
+     *
+     * @param transferObjectType transfer object type
+     * @return empty set if the accessPoint is not an accessPoint, otherwise the set of transfer object types exposed by the accessPoint
+     */
+    public static Set<TransferObjectType> getAllTransferObjectTypesExposedByTransferObjectType(final TransferObjectType transferObjectType) {
+            final Set<TransferObjectType> foundTransferObjectTypes = new HashSet<>();
+            addTransferObjectTypesExposedByTransferObjectType(transferObjectType, foundTransferObjectTypes);
+            return foundTransferObjectTypes;
+    }
+
+    /**
+     * Adds the transfer object types exposed by type to the set foundTransferObjectTypes.
+     *
+     * @param type                     transfer object type
+     * @param foundTransferObjectTypes the set that collects the exposed transfer object types
+     */
+    private static void addTransferObjectTypesExposedByTransferObjectType(final TransferObjectType type,
+                                                      final Set<TransferObjectType> foundTransferObjectTypes) {
+        final Set<TransferObjectType> newTransferObjectTypes = type.getAllRelations().stream()
+        				.filter(r -> !(!type.isMapped() && r.getRelationKind().equals(RelationKind.ASSOCIATION) && r.getMemberType().equals(MemberType.DERIVED)))
+                        .map(r -> (TransferObjectType) r.getTarget())
+                        .filter(t -> !foundTransferObjectTypes.contains(t))
+                        .collect(Collectors.toSet());
+        foundTransferObjectTypes.addAll(newTransferObjectTypes);
+        
+        final Set<TransferObjectType> newTransferObjectTypesFromOperationsInput =
+                type.getAllOperations().stream()
+                		.filter(o -> o.getInput() != null)
+                        .map(o -> (TransferObjectType) o.getInput().getTarget())
+                        .filter(t -> !foundTransferObjectTypes.contains(t))
+                        .collect(Collectors.toSet());
+        newTransferObjectTypes.addAll(newTransferObjectTypesFromOperationsInput);
+        foundTransferObjectTypes.addAll(newTransferObjectTypesFromOperationsInput);
+
+        final Set<TransferObjectType> newTransferObjectTypesFromOperationsOutput =
+                type.getAllOperations().stream()
+                		.filter(o -> o.getOutput() != null)
+                        .map(o -> (TransferObjectType) o.getOutput().getTarget())
+                        .filter(t -> !foundTransferObjectTypes.contains(t))
+                        .collect(Collectors.toSet());
+        newTransferObjectTypes.addAll(newTransferObjectTypesFromOperationsOutput);
+        foundTransferObjectTypes.addAll(newTransferObjectTypesFromOperationsOutput);
+        
+        newTransferObjectTypes.forEach(t -> addTransferObjectTypesExposedByTransferObjectType(t, foundTransferObjectTypes));
     }
 
     /**
@@ -782,10 +832,11 @@ public class EsmUtils {
      * @param transferObjectType transfer object type
      * @return true if transferObjectType is used as an input type
      */
-    public static boolean isInputType(final TransferObjectType transferObjectType) {
-        return getAllContents(transferObjectType, Operation.class)
+    public static boolean isUiInputType(final TransferObjectType transferObjectType) {
+    	return isExposedByHumanActorKind(transferObjectType)? 
+	    	getAllContents(transferObjectType, Operation.class)
                 .filter(o -> o.getInput() != null)
-                .anyMatch(o -> o.getInput().getTarget().equals(transferObjectType));
+                .anyMatch(o -> o.getInput().getTarget().equals(transferObjectType)) : false;
     }
     
     /**
@@ -794,10 +845,25 @@ public class EsmUtils {
      * @param transferObjectType transfer object type
      * @return true if transferObjectType is used as an output type
      */
-    public static boolean isOutputType(final TransferObjectType transferObjectType) {
-    	return getAllContents(transferObjectType, Operation.class)
-                .filter(o -> o.getOutput() != null)
-                .anyMatch(o -> o.getOutput().getTarget().equals(transferObjectType));
+    public static boolean isUiOutputType(final TransferObjectType transferObjectType) {
+    	return isExposedByHumanActorKind(transferObjectType) ? 
+			getAllContents(transferObjectType, Operation.class)
+            	.filter(o -> o.getOutput() != null)
+            	.anyMatch(o -> o.getOutput().getTarget().equals(transferObjectType)) : false;
+    }
+    
+    public static boolean isExposedByHumanActorKind(final TransferObjectType transferObjectType) {
+    	return getAllContents(transferObjectType, ActorType.class)
+        		.anyMatch(a -> a.getKind().equals(ActorKind.HUMAN) && 
+        				
+        				((a.getPrincipal() != null && 
+            					(a.getPrincipal().equals(transferObjectType) ||
+            							getAllTransferObjectTypesExposedByTransferObjectType(a.getPrincipal()).contains(transferObjectType)) ||
+            					
+            			(a.getAccesses().stream()
+            					.anyMatch(t -> t.getTarget().equals(transferObjectType) ||
+            							getAllTransferObjectTypesExposedByTransferObjectType((TransferObjectType)t.getTarget()).contains(transferObjectType))))
+            			));		
     }
 
     /**
@@ -816,7 +882,7 @@ public class EsmUtils {
             accessPoint.getRelations().stream().forEach(r -> {
                 final Set<TransferObjectType> foundTransferObjectTypes = new HashSet<>();
                 foundTransferObjectTypes.add((TransferObjectType) r.getTarget());
-                addExposedTransferObjectTypes((TransferObjectType) r.getTarget(), foundTransferObjectTypes);
+                addTransferObjectTypesExposedByAccessPoint((TransferObjectType) r.getTarget(), foundTransferObjectTypes);
                 foundTransferObjectTypes.addAll(getAllSuperTypes(r.getTarget()).stream()
                         .filter(r2 -> r2 instanceof TransferObjectType)
                         .map(r2 -> (TransferObjectType) r2)
