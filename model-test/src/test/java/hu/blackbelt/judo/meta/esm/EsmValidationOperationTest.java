@@ -10,7 +10,6 @@ import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilder
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newMappingBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newTransferObjectTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
-import static hu.blackbelt.judo.meta.esm.ui.util.builder.UiBuilders.*;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -228,16 +227,10 @@ public class EsmValidationOperationTest {
 		
 		TransferObjectType type1 = newTransferObjectTypeBuilder()
 				.withName("type1")
-				.withTable(newTransferObjectTableBuilder().withName("type1Table").build())
-				.withForm(newTransferObjectFormBuilder().withName("type1Form").build())
-				.withView(newTransferObjectViewBuilder().withName("type1View").build())
 				.build();
 		
 		TransferObjectType type2 = newTransferObjectTypeBuilder()
 				.withName("type2")
-				.withTable(newTransferObjectTableBuilder().withName("type2Table").build())
-				.withForm(newTransferObjectFormBuilder().withName("type2Form").build())
-				.withView(newTransferObjectViewBuilder().withName("type2View").build())
 				.build();
 		
 		EntityType other = newEntityTypeBuilder().withName("other").withAbstract_(true).build();
@@ -450,17 +443,11 @@ public class EsmValidationOperationTest {
 		
 		EntityType target = newEntityTypeBuilder()
 				.withName("target")
-				.withTable(newTransferObjectTableBuilder().withName("targetTable").build())
-				.withForm(newTransferObjectFormBuilder().withName("targetForm").build())
-				.withView(newTransferObjectViewBuilder().withName("targetView").build())
 				.build();
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 		
 		EntityType wrongTarget = newEntityTypeBuilder()
 				.withName("wrongTarget")
-				.withTable(newTransferObjectTableBuilder().withName("wrongTargetTable").build())
-				.withForm(newTransferObjectFormBuilder().withName("wrongTargetForm").build())
-				.withView(newTransferObjectViewBuilder().withName("wrongTargetView").build())
 				.build();
 		wrongTarget.setMapping(newMappingBuilder().withTarget(wrongTarget).build());
 
@@ -682,9 +669,6 @@ public class EsmValidationOperationTest {
 
 		TransferObjectType type = newTransferObjectTypeBuilder()
 				.withName("type")
-				.withTable(newTransferObjectTableBuilder().withName("typeTable").build())
-				.withForm(newTransferObjectFormBuilder().withName("typeForm").build())
-				.withView(newTransferObjectViewBuilder().withName("typeView").build())
 				.build();
 		
 		EntityType mapping = newEntityTypeBuilder().withName("mapping").build();
