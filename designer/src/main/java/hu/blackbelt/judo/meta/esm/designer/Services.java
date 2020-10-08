@@ -17,6 +17,7 @@ import org.eclipse.sirius.diagram.ui.tools.api.editor.DDiagramEditor;
 import org.eclipse.sirius.ui.business.api.dialect.DialectUIManager;
 import org.eclipse.sirius.viewpoint.DRepresentation;
 import org.eclipse.sirius.viewpoint.description.RepresentationDescription;
+import org.eclipse.sirius.viewpoint.description.Viewpoint;
 
 import hu.blackbelt.judo.meta.esm.type.*;
 import hu.blackbelt.judo.meta.esm.ui.*;
@@ -141,6 +142,25 @@ public class Services {
 		return actor;
 	}
 
+	public static TransferObjectType addRepresentations(TransferObjectType self) {
+		TransferObjectView objectView = UiFactory.eINSTANCE.createTransferObjectView();
+		self.setView(objectView);
+		objectView.setName("View");
+		createRepresentation(objectView, "TransferObjectViewTree", "View");
+		
+		TransferObjectForm objectForm = UiFactory.eINSTANCE.createTransferObjectForm();
+		self.setForm(objectForm);
+		objectForm.setName("Form");
+		createRepresentation(objectForm, "TransferObjectFormTree", "Form");
+
+		TransferObjectTable objectTable = UiFactory.eINSTANCE.createTransferObjectTable();
+		self.setTable(objectTable);
+		objectTable.setName("Table");
+		createRepresentation(objectTable, "TransferObjectTableTree", "Table");
+
+		return self;
+	}
+	
 	public static EntityType createEntity(Namespace self) {
 		EntityType entity = StructureFactory.eINSTANCE.createEntityType();
 		self.getElements().add(entity);
@@ -149,6 +169,8 @@ public class Services {
 		Mapping mapping = StructureFactory.eINSTANCE.createMapping();
 		mapping.setTarget(entity);
 		entity.setMapping(mapping);
+		
+		addRepresentations(entity);
 		
 		updateDemoActor(self);
 		
@@ -159,7 +181,9 @@ public class Services {
 		TransferObjectType trobj = StructureFactory.eINSTANCE.createTransferObjectType();
 		self.getElements().add(trobj);
 		trobj.setName(trobj.getUniqueName("TransferObject"));
-		
+
+		addRepresentations(trobj);
+
         return trobj;
 	}
 	
@@ -183,6 +207,8 @@ public class Services {
 	}
 
 	public static boolean navigateToFormTree(EObject self) {
+		System.out.println("navigateToFormTree");
+		System.out.println(self);
 		return navigateToTree(self, "TransferObjectFormTree", "Form");
 	}
 
@@ -200,17 +226,30 @@ public class Services {
 		if (existingRepresentation.isPresent()) {		
 			representation = existingRepresentation.get();
 		} else {
-			RepresentationDescription rd = DialectManager.INSTANCE.getAvailableRepresentationDescriptions(session.getSelectedViewpoints(true), self).stream()
-					.filter(r -> r.getName().equals(treeName))
-					.findAny()
-					.get();
-
-			representation = DialectManager.INSTANCE.createRepresentation(name, self, rd, session, new NullProgressMonitor());
+			representation = createRepresentation(self, treeName, name);
 		}
 		
 		DialectUIManager.INSTANCE.openEditor(session, representation, new NullProgressMonitor());
 		
 		return true;
+	}
+
+	public static DRepresentation createRepresentation(EObject self, final String representation, final String name) {
+		Session session = SessionManager.INSTANCE.getSession(self);
+		return DialectManager.INSTANCE.createRepresentation(name, self, findRepresentationDescription(session, representation), session, new NullProgressMonitor());
+	}
+
+	public static RepresentationDescription findRepresentationDescription(Session session, String descriptionName) {
+	    Collection<Viewpoint> selectedViewpoints = session.getSelectedViewpoints(false);
+	    for (Viewpoint viewpoint : selectedViewpoints) {
+	        EList<RepresentationDescription> ownedRepresentations = viewpoint.getOwnedRepresentations();
+	        for (RepresentationDescription representationDescription : ownedRepresentations) {
+	            if (descriptionName.equals(representationDescription.getName())) {
+	                return representationDescription;
+	            }
+	        }
+	    }
+	    return null;
 	}
 	
 	// just for debugging purpose

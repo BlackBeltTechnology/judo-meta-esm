@@ -594,6 +594,7 @@
     <eClassifiers xsi:type="ecore:EClass" name="TransferObjectTable" eSuperTypes="#//ui/Tabular #//ui/VisualElement">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="getColumnsOwner" eType="#//structure/TransferObjectType"/>
+      <eOperations name="getRoot" eType="#//ui/VisualElement"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="masterDetail" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
     </eClassifiers>
