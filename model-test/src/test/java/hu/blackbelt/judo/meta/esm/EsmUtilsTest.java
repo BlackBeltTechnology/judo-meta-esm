@@ -722,20 +722,6 @@ public class EsmUtilsTest {
         		.build();
         
         useEntityType(returnedItem).withOperations(donateOperation).build();
-
-        OneWayRelationMember applicationOrders = newOneWayRelationMemberBuilder()
-        		.withName("orders")
-        		.withTarget(order)
-        		.withMemberType(MemberType.DERIVED)
-        		.withRelationKind(RelationKind.AGGREGATION)
-        		.withGetterExpression("SimpleOrder::Order")
-        		.withCreateable(true)
-        		.withUpdateable(true)
-        		.withDeleteable(true)
-        		.withLower(0)
-        		.withUpper(-1)
-        		.build();
-        useTransferObjectType(application).withRelations(applicationOrders).build();
         
         OneWayRelationMember applicationIntOrders = newOneWayRelationMemberBuilder()
         		.withName("internationalOrders")
@@ -750,6 +736,20 @@ public class EsmUtilsTest {
         		.withUpper(-1)
         		.build();
         useTransferObjectType(application).withRelations(applicationIntOrders).build();
+        
+        OneWayRelationMember applicationOrders = newOneWayRelationMemberBuilder()
+        		.withName("orders")
+        		.withTarget(order)
+        		.withMemberType(MemberType.DERIVED)
+        		.withRelationKind(RelationKind.AGGREGATION)
+        		.withGetterExpression("SimpleOrder::Order")
+        		.withCreateable(true)
+        		.withUpdateable(true)
+        		.withDeleteable(true)
+        		.withLower(0)
+        		.withUpper(-1)
+        		.build();
+        useTransferObjectType(application).withRelations(applicationOrders).build();
         
 		Model model = newModelBuilder()
 				.withName("SimpleOrder")
