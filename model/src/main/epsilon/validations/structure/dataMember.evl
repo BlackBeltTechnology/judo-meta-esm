@@ -62,6 +62,12 @@ context ESM!DataMember {
         message: "Binding of data member: " + self.name + " (in: " + self.eContainer.name + ") must match the container's mapping."
     }
     
+    constraint BindingIsNotMappedByOtherMappedAttribute {
+    	guard: self.satisfies("BindingIsValid")
+    	check: not esmUtils.getAllDataMembers(self.eContainer).select(a | a.memberType == ESM!MemberType#MAPPED).excluding(self).exists(a | a.binding.isDefined() and a.binding == self.binding)
+    	message: "Binding: " + self.binding.name + " (in: " + self.binding.eContainer.name + ") of mapped data member: " + self.name + " (in: " + self.eContainer.name + ") is mapped by other mapped data members."
+    }
+    
     //data type of binding must match data type of data member
     constraint BindingDataTypeIsValid {
         guard: self.satisfiesAll("BindingIsDefinedIfMapped","BindingIsValid","ContainerHasMappingIfMapped")

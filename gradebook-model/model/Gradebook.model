@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_-tKrcJ6uEeqqgIOyVU58vg" name="Gradebook">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm/ui#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm/ui#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm/ui#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm/ui#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm/ui#//type" xmi:id="_-tKrcJ6uEeqqgIOyVU58vg" name="Gradebook">
   <elements xsi:type="namespace:Package" xmi:id="_-tKrcZ6uEeqqgIOyVU58vg" name="types">
     <elements xsi:type="type:StringType" xmi:id="_-tKrcp6uEeqqgIOyVU58vg" name="String" maxLength="255"/>
     <elements xsi:type="type:NumericType" xmi:id="_-tKrc56uEeqqgIOyVU58vg" name="Long" precision="18"/>
@@ -188,8 +188,8 @@
     </elements>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_3xhjkPKjEeqHK7TZJcAcOA" name="Person" abstract="true">
-    <attributes xsi:type="structure:DataMember" name="email" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="//@elements.2/@attributes.0" getterExpression="" identifier="true">
-      <inherited/>
+    <attributes xsi:type="structure:DataMember" xmi:id="_ggKLcASiEeubvcpwHCb3xg" name="email" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="_ggKLcASiEeubvcpwHCb3xg" getterExpression="" identifier="true">
+      <inherited xmi:id="_ggKLcQSiEeubvcpwHCb3xg"/>
     </attributes>
     <attributes xsi:type="structure:DataMember" xmi:id="_3xhjkfKjEeqHK7TZJcAcOA" name="firstName" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="_3xhjkfKjEeqHK7TZJcAcOA" getterExpression="">
       <inherited xmi:id="_3xhjkvKjEeqHK7TZJcAcOA"/>
@@ -258,12 +258,12 @@
     </operations>
   </elements>
   <elements xsi:type="namespace:Package" xmi:id="_3xiKxPKjEeqHK7TZJcAcOA" name="Teachers">
-    <elements xsi:type="structure:TransferObjectType" xmi:id="_3xiKxfKjEeqHK7TZJcAcOA" name="Teacher" actorType="//@elements.12">
+    <elements xsi:type="structure:TransferObjectType" xmi:id="_3xiKxfKjEeqHK7TZJcAcOA" name="Teacher" actorType="_ggLZlASiEeubvcpwHCb3xg">
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_3xiKxvKjEeqHK7TZJcAcOA" name="courses" target="_3xiKz_KjEeqHK7TZJcAcOA" defaultExpression="" rangeExpression="" memberType="MAPPED" binding="_3xiK5_KjEeqHK7TZJcAcOA" getterExpression="">
         <inherited xmi:id="_3xiKx_KjEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_3xiKyPKjEeqHK7TZJcAcOA" name="fullName" dataType="_-tKrcp6uEeqqgIOyVU58vg" defaultExpression="" binding="_3xhjlfKjEeqHK7TZJcAcOA" getterExpression="" memberType="MAPPED"/>
-      <attributes xsi:type="structure:DataMember" name="email" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="//@elements.2/@attributes.0" getterExpression="" memberType="MAPPED"/>
+      <attributes xsi:type="structure:DataMember" xmi:id="_ggKygASiEeubvcpwHCb3xg" name="email" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="_ggKLcASiEeubvcpwHCb3xg" getterExpression="" memberType="MAPPED"/>
       <mapping xmi:id="_3xiKyfKjEeqHK7TZJcAcOA" target="_3xiK5vKjEeqHK7TZJcAcOA"/>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_3xiKyvKjEeqHK7TZJcAcOA" name="Grade">
@@ -273,6 +273,9 @@
       <attributes xsi:type="structure:DataMember" xmi:id="_3xiKzfKjEeqHK7TZJcAcOA" name="note" dataType="_-tKrcp6uEeqqgIOyVU58vg" defaultExpression="" getterExpression="" memberType="TRANSIENT">
         <inherited xmi:id="_3xiKzvKjEeqHK7TZJcAcOA"/>
       </attributes>
+      <form xmi:id="_m0DLYASiEeubvcpwHCb3xg" name="gradeForm"/>
+      <table xmi:id="_mC9FoASiEeubvcpwHCb3xg" name="gradeTable"/>
+      <view xmi:id="_lAkbkASiEeubvcpwHCb3xg" name="gradeView"/>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_3xiKz_KjEeqHK7TZJcAcOA" name="Course">
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_3xiK0PKjEeqHK7TZJcAcOA" name="attendees" target="_3xiK1PKjEeqHK7TZJcAcOA" defaultExpression="" rangeExpression="" memberType="MAPPED" binding="_3xiKovKjEeqHK7TZJcAcOA" getterExpression="">
@@ -293,9 +296,9 @@
     </elements>
   </elements>
   <elements xsi:type="namespace:Package" xmi:id="_3xiK2_KjEeqHK7TZJcAcOA" name="Students">
-    <elements xsi:type="structure:TransferObjectType" xmi:id="_3xiK3PKjEeqHK7TZJcAcOA" name="Student" actorType="//@elements.11">
+    <elements xsi:type="structure:TransferObjectType" xmi:id="_3xiK3PKjEeqHK7TZJcAcOA" name="Student" actorType="_ggLZkQSiEeubvcpwHCb3xg">
       <attributes xsi:type="structure:DataMember" xmi:id="_3xiK3fKjEeqHK7TZJcAcOA" name="fullName" dataType="_-tKrcp6uEeqqgIOyVU58vg" defaultExpression="" binding="_3xhjlfKjEeqHK7TZJcAcOA" getterExpression="" memberType="MAPPED"/>
-      <attributes xsi:type="structure:DataMember" name="email" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="//@elements.2/@attributes.0" getterExpression="" memberType="MAPPED"/>
+      <attributes xsi:type="structure:DataMember" xmi:id="_ggLZkASiEeubvcpwHCb3xg" name="email" dataType="_-tKrcp6uEeqqgIOyVU58vg" required="true" defaultExpression="" binding="_ggKLcASiEeubvcpwHCb3xg" getterExpression="" memberType="MAPPED"/>
       <mapping xmi:id="_3xiK3vKjEeqHK7TZJcAcOA" target="_3xiK3_KjEeqHK7TZJcAcOA"/>
     </elements>
   </elements>
@@ -316,13 +319,13 @@
     <generalizations xmi:id="_3xiK6fKjEeqHK7TZJcAcOA" target="_3xhjkPKjEeqHK7TZJcAcOA"/>
     <mapping xmi:id="_3xiK6vKjEeqHK7TZJcAcOA" target="_3xiK5vKjEeqHK7TZJcAcOA"/>
   </elements>
-  <elements xsi:type="accesspoint:ActorType" name="StudentUser" principal="_3xiK3PKjEeqHK7TZJcAcOA">
-    <claims name="claim" claimType="EMAIL" attribute="//@elements.8/@elements.0/@attributes.1"/>
-    <menuItems xsi:type="ui:MenuItemPrincipal" name="Menu" transferObjectType="_3xiK3PKjEeqHK7TZJcAcOA"/>
+  <elements xsi:type="accesspoint:ActorType" xmi:id="_ggLZkQSiEeubvcpwHCb3xg" name="StudentUser" principal="_3xiK3PKjEeqHK7TZJcAcOA">
+    <claims xmi:id="_ggLZkgSiEeubvcpwHCb3xg" name="claim" claimType="EMAIL" attribute="_ggLZkASiEeubvcpwHCb3xg"/>
+    <menuItems xsi:type="ui:MenuItemPrincipal" xmi:id="_ggLZkwSiEeubvcpwHCb3xg" name="Menu" transferObjectType="_3xiK3PKjEeqHK7TZJcAcOA"/>
   </elements>
-  <elements xsi:type="accesspoint:ActorType" name="TeacherUser" principal="_3xiKxfKjEeqHK7TZJcAcOA">
-    <claims name="claim" claimType="EMAIL" attribute="//@elements.7/@elements.0/@attributes.1"/>
-    <menuItems xsi:type="ui:MenuItemPrincipal" name="Menu" transferObjectType="_3xiKxfKjEeqHK7TZJcAcOA"/>
-    <menuItems xsi:type="ui:MenuItemRelation" name="Menu_2" relationFeature="_3xiKxvKjEeqHK7TZJcAcOA"/>
+  <elements xsi:type="accesspoint:ActorType" xmi:id="_ggLZlASiEeubvcpwHCb3xg" name="TeacherUser" principal="_3xiKxfKjEeqHK7TZJcAcOA">
+    <claims xmi:id="_ggLZlQSiEeubvcpwHCb3xg" name="claim" claimType="EMAIL" attribute="_ggKygASiEeubvcpwHCb3xg"/>
+    <menuItems xsi:type="ui:MenuItemPrincipal" xmi:id="_ggLZlgSiEeubvcpwHCb3xg" name="Menu" transferObjectType="_3xiKxfKjEeqHK7TZJcAcOA"/>
+    <menuItems xsi:type="ui:MenuItemRelation" xmi:id="_ggLZlwSiEeubvcpwHCb3xg" name="Menu_2" relationFeature="_3xiKxvKjEeqHK7TZJcAcOA"/>
   </elements>
 </namespace:Model>

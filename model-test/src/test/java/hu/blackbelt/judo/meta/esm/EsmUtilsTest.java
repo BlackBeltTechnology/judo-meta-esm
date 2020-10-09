@@ -33,6 +33,7 @@ import com.google.common.collect.ImmutableList;
 
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorKind;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
@@ -203,6 +204,7 @@ public class EsmUtilsTest {
     	
     	OneWayRelationMember productInfos = newOneWayRelationMemberBuilder().withName("products").withTarget(productInfo)
     			.withMemberType(MemberType.MAPPED)
+    			.withRelationKind(RelationKind.AGGREGATION)
     			.withBinding(products)
     			.withLower(1).withUpper(1).build();
     	orderItem.getRelations().add(productInfos);
@@ -617,7 +619,7 @@ public class EsmUtilsTest {
     @Test
 	public void testGetAllOperations() throws Exception {
         
-    	Model model = createSimpleOrderModelForCollectorUtilMethodTesting();
+    	Model model = createSimpleOrderModelUtilsTesting();
     	
 		esmModel.addContent(model);
 		
@@ -638,7 +640,7 @@ public class EsmUtilsTest {
     @Test
 	public void testGetAllExposedOperationsFromAccessPoint() throws Exception {
         
-    	Model model = createSimpleOrderModelForCollectorUtilMethodTesting();
+    	Model model = createSimpleOrderModelUtilsTesting();
     	
 		esmModel.addContent(model);
 		
@@ -657,7 +659,7 @@ public class EsmUtilsTest {
     @Test
     public void testGetAllExposedTransferObjectTypesFromAccessPointIncludingOutputTypes() throws Exception {
 
-    	Model model = createSimpleOrderModelForCollectorUtilMethodTesting();
+    	Model model = createSimpleOrderModelUtilsTesting();
     	
 		esmModel.addContent(model);
 		
@@ -667,7 +669,7 @@ public class EsmUtilsTest {
 		assertEquals(4, types.size());
     }
     
-    public static Model createSimpleOrderModelForCollectorUtilMethodTesting() {
+    public static Model createSimpleOrderModelUtilsTesting() {
         EntityType order = newEntityTypeBuilder()
                 .withName("Order")
                 .build();
@@ -686,9 +688,11 @@ public class EsmUtilsTest {
             	.build();
         donatedItem.setMapping(newMappingBuilder().withTarget(donatedItem).build());
         
+        ActorType actor = newActorTypeBuilder().withRealm("public").withKind(ActorKind.HUMAN).build();
+        
         TransferObjectType application = newTransferObjectTypeBuilder()
                 .withName("OrderApplication")
-                .withActorType(newActorTypeBuilder().withRealm("public").build())
+                .withActorType(actor)
                 .build();
         
         Operation archiveOperation = newOperationBuilder().withName("archive")
@@ -708,6 +712,9 @@ public class EsmUtilsTest {
         
         Operation donateOperation = newOperationBuilder().withName("donate")
         		.withOperationType(OperationType.INSTANCE)
+        		.withInput(
+        				newParameterBuilder().withName("input").withTarget(order)
+        				.withLower(0).withUpper(-1).build())
         		.withOutput(
         				newParameterBuilder().withName("output").withTarget(donatedItem)
         				.withLower(0).withUpper(-1).build())
@@ -715,26 +722,12 @@ public class EsmUtilsTest {
         		.build();
         
         useEntityType(returnedItem).withOperations(donateOperation).build();
-
-        OneWayRelationMember applicationOrders = newOneWayRelationMemberBuilder()
-        		.withName("orders")
-        		.withTarget(order)
-        		.withMemberType(MemberType.DERIVED)
-        		.withRelationKind(RelationKind.ASSOCIATION)
-        		.withGetterExpression("SimpleOrder::Order")
-        		.withCreateable(true)
-        		.withUpdateable(true)
-        		.withDeleteable(true)
-        		.withLower(0)
-        		.withUpper(-1)
-        		.build();
-        useTransferObjectType(application).withRelations(applicationOrders).build();
         
         OneWayRelationMember applicationIntOrders = newOneWayRelationMemberBuilder()
         		.withName("internationalOrders")
         		.withTarget(internationalOrder)
         		.withMemberType(MemberType.DERIVED)
-        		.withRelationKind(RelationKind.ASSOCIATION)
+        		.withRelationKind(RelationKind.AGGREGATION)
         		.withGetterExpression("SimpleOrder::InternationalOrder")
         		.withCreateable(true)
         		.withUpdateable(true)
@@ -744,12 +737,44 @@ public class EsmUtilsTest {
         		.build();
         useTransferObjectType(application).withRelations(applicationIntOrders).build();
         
+        OneWayRelationMember applicationOrders = newOneWayRelationMemberBuilder()
+        		.withName("orders")
+        		.withTarget(order)
+        		.withMemberType(MemberType.DERIVED)
+        		.withRelationKind(RelationKind.AGGREGATION)
+        		.withGetterExpression("SimpleOrder::Order")
+        		.withCreateable(true)
+        		.withUpdateable(true)
+        		.withDeleteable(true)
+        		.withLower(0)
+        		.withUpper(-1)
+        		.build();
+        useTransferObjectType(application).withRelations(applicationOrders).build();
+        
 		Model model = newModelBuilder()
 				.withName("SimpleOrder")
-				.withElements(order,internationalOrder,returnedItem,donatedItem,application)
+				.withElements(order,internationalOrder,returnedItem,donatedItem,application,actor)
 				.withDemoAccessPoint(false)
 				.build();
 		
 		return model;
+    }
+    
+    @Test
+	public void testIsInputOrOutputType() throws Exception {
+        
+    	Model model = createSimpleOrderModelUtilsTesting();
+    	
+		esmModel.addContent(model);
+		
+		TransferObjectType order = EsmUtils.getAllContents(model,TransferObjectType.class).filter(t -> t.getName().equals("Order")).findAny().get();
+		assertTrue(esmUtils.isExposedByHumanActorKind(order));
+		assertTrue(esmUtils.isUiInputType(order));
+		assertFalse(esmUtils.isUiOutputType(order));
+		
+		TransferObjectType donatedItem = EsmUtils.getAllContents(model,TransferObjectType.class).filter(t -> t.getName().equals("DonatedItem")).findAny().get();
+		assertTrue(esmUtils.isExposedByHumanActorKind(donatedItem));
+		assertTrue(esmUtils.isUiOutputType(donatedItem));
+		assertFalse(esmUtils.isUiInputType(donatedItem));
     }
 }

@@ -715,22 +715,37 @@ public class EsmValidationStructureTest {
 
 		DataMember bound = newDataMemberBuilder().withName("bound").withDataType(str)
 				.withMemberType(MemberType.MAPPED).build();
+		
+		DataMember bound2 = newDataMemberBuilder().withName("bound2").withDataType(str)
+				.withMemberType(MemberType.MAPPED).build();
+		
+		DataMember bound3 = newDataMemberBuilder().withName("bound3").withDataType(str)
+				.withMemberType(MemberType.MAPPED).build();
 
 		DataMember attribute = newDataMemberBuilder().withName("attribute").withDataType(str)
 				.withMemberType(MemberType.STORED)
 				.build();
 		attribute.setBinding(attribute);
+		
+		DataMember attribute2 = newDataMemberBuilder().withName("attribute2").withDataType(str)
+				.withMemberType(MemberType.STORED)
+				.build();
+		attribute2.setBinding(attribute2);
 
 		bound.setBinding(attribute);
+		bound2.setBinding(attribute2);
+		bound3.setBinding(attribute2);
 
-		EntityType entityType1 = newEntityTypeBuilder().withName("entityType").build();
+		EntityType entityType1 = newEntityTypeBuilder().withName("entityType").withAttributes(attribute2).build();
 		entityType1.setMapping(newMappingBuilder().withTarget(entityType1).build());
 
 		EntityType entityType2 = newEntityTypeBuilder().withName("entityType2").withAttributes(attribute).build();
 		entityType2.setMapping(newMappingBuilder().withTarget(entityType2).build());
 
 		TransferObjectType transferObject = newTransferObjectTypeBuilder().withName("transferObject")
-				.withMapping(newMappingBuilder().withTarget(entityType1).build()).withAttributes(bound).build();
+				.withMapping(newMappingBuilder().withTarget(entityType1).build())
+				.withAttributes(bound,bound2,bound3)
+				.build();
 
 		Model m = newModelBuilder().withName("M")
 				.withElements(ImmutableList.of(entityType1, entityType2, str, transferObject)).build();
@@ -738,7 +753,9 @@ public class EsmValidationStructureTest {
 		esmModel.addContent(m);
 		runEpsilon(
 				ImmutableList.of("BindingIsValid|"
-						+ "Binding of data member: bound (in: transferObject) must match the container's mapping."),
+						+ "Binding of data member: bound (in: transferObject) must match the container's mapping.",
+						"BindingIsNotMappedByOtherMappedAttribute|Binding: attribute2 (in: entityType) of mapped data member: bound2 (in: transferObject) is mapped by other mapped data members.",
+						"BindingIsNotMappedByOtherMappedAttribute|Binding: attribute2 (in: entityType) of mapped data member: bound3 (in: transferObject) is mapped by other mapped data members."),
 				Collections.emptyList());
 	}
 
@@ -1284,6 +1301,13 @@ public class EsmValidationStructureTest {
 				.withTarget(target).build();
 		binding.setBinding(binding);
 
+		OneWayRelationMember binding2 = newOneWayRelationMemberBuilder().withName("binding2")
+				.withMemberType(MemberType.STORED)
+				.withCreateable(false).withDeleteable(false).withUpdateable(false)
+				.withTarget(target).build();
+		binding2.setBinding(binding2);
+		entityType.getRelations().add(binding2);
+		
 		EntityType wrongTarget = newEntityTypeBuilder().withName("wrongTarget").build();
 		wrongTarget.setMapping(newMappingBuilder().withTarget(wrongTarget).build());
 		wrongTarget.getRelations().add(binding);
@@ -1292,15 +1316,31 @@ public class EsmValidationStructureTest {
 				.withMemberType(MemberType.MAPPED)
 				.withCreateable(false).withDeleteable(false).withUpdateable(false)
 				.withTarget(target).build();
+		
+		OneWayRelationMember bound2 = newOneWayRelationMemberBuilder().withName("bound2")
+				.withMemberType(MemberType.MAPPED)
+				.withCreateable(false).withDeleteable(false).withUpdateable(false)
+				.withTarget(target).build();
+		
+		OneWayRelationMember bound3 = newOneWayRelationMemberBuilder().withName("bound3")
+				.withMemberType(MemberType.MAPPED)
+				.withCreateable(false).withDeleteable(false).withUpdateable(false)
+				.withTarget(target).build();
 
 		transferObject.getRelations().add(bound);
 		bound.setBinding(binding);
+		transferObject.getRelations().add(bound2);
+		bound2.setBinding(binding2);
+		transferObject.getRelations().add(bound3);
+		bound3.setBinding(binding2);
 
 		Model m = newModelBuilder().withName("M")
 				.withElements(ImmutableList.of(transferObject, entityType, target, wrongTarget)).build();
 
 		esmModel.addContent(m);
-		runEpsilon(ImmutableList.of("BindingIsValid|Binding of one way relation: bound (in: transferObject) must match the container's mapping."),
+		runEpsilon(ImmutableList.of("BindingIsValid|Binding of one way relation: bound (in: transferObject) must match the container's mapping.",
+				"BindingIsNotMappedByOtherMappedRelation|Binding: binding2 (in: entityType) of mapped one way relation: bound2 (in: transferObject) is mapped by other mapped relations.",
+				"BindingIsNotMappedByOtherMappedRelation|Binding: binding2 (in: entityType) of mapped one way relation: bound3 (in: transferObject) is mapped by other mapped relations."),
 				Collections.emptyList());
 	}
 
@@ -1840,7 +1880,9 @@ public class EsmValidationStructureTest {
 				+ "NeedToOverrideMultipleNonStaticOperationImplementations,"
 				+ "NeedToOverrideMultipleStaticOperationImplementations");
 
-		TransferObjectType targetType = newTransferObjectTypeBuilder().withName("targetType").build();
+		TransferObjectType targetType = newTransferObjectTypeBuilder()
+				.withName("targetType")
+				.build();
 		
 		Operation static1 = newOperationBuilder().withName("static")
 				.withOperationType(OperationType.STATIC)
@@ -1977,7 +2019,9 @@ public class EsmValidationStructureTest {
 				+ "MappedOperationShouldNotHaveImplementation, "
 				+ "MappedOperationIsValid");
 
-		TransferObjectType targetType = newTransferObjectTypeBuilder().withName("targetType").build();
+		TransferObjectType targetType = newTransferObjectTypeBuilder()
+				.withName("targetType")
+				.build();
 		
 		Operation static1 = newOperationBuilder().withName("static")
 				.withOperationType(OperationType.STATIC)
@@ -2258,6 +2302,11 @@ public class EsmValidationStructureTest {
 		details.setBinding(details);
 		order.getRelations().add(details);
 		
+		OneWayRelationMember details2 = newOneWayRelationMemberBuilder().withName("details2").withTarget(orderDetail)
+				.withRelationKind(RelationKind.COMPOSITION).build();
+		details2.setBinding(details2);
+		order.getRelations().add(details2);
+		
 		OneWayRelationMember products = newOneWayRelationMemberBuilder().withName("products").withTarget(product)
 				.withLower(1).withUpper(1).build();
 		products.setBinding(products);
@@ -2291,7 +2340,7 @@ public class EsmValidationStructureTest {
 				.withMemberType(MemberType.MAPPED)
 				.withCreateable(true)
 				.build();
-		items2.setBinding(details);
+		items2.setBinding(details2);
 		orderInfo.getRelations().add(items2);
 		
 		DataMember q = newDataMemberBuilder().withName("quantity").withDataType(numeric)

@@ -225,8 +225,13 @@ public class EsmValidationOperationTest {
 	void testBindingIsValid() throws Exception {
 		log.info("Testing constraint: StaticBindingIsValid,NonStaticBindingIsValid");
 		
-		TransferObjectType type1 = newTransferObjectTypeBuilder().withName("type1").build();
-		TransferObjectType type2 = newTransferObjectTypeBuilder().withName("type2").build();
+		TransferObjectType type1 = newTransferObjectTypeBuilder()
+				.withName("type1")
+				.build();
+		
+		TransferObjectType type2 = newTransferObjectTypeBuilder()
+				.withName("type2")
+				.build();
 		
 		EntityType other = newEntityTypeBuilder().withName("other").withAbstract_(true).build();
 		other.setMapping(newMappingBuilder().withTarget(other).build());
@@ -436,10 +441,14 @@ public class EsmValidationOperationTest {
 		EntityType mapping = newEntityTypeBuilder().withName("mapping").build();
 		mapping.setMapping(newMappingBuilder().withTarget(mapping).build());
 		
-		EntityType target = newEntityTypeBuilder().withName("target").build();
+		EntityType target = newEntityTypeBuilder()
+				.withName("target")
+				.build();
 		target.setMapping(newMappingBuilder().withTarget(target).build());
 		
-		EntityType wrongTarget = newEntityTypeBuilder().withName("wrongTarget").build();
+		EntityType wrongTarget = newEntityTypeBuilder()
+				.withName("wrongTarget")
+				.build();
 		wrongTarget.setMapping(newMappingBuilder().withTarget(wrongTarget).build());
 
 		Operation operation1 = newOperationBuilder().withName("operation1").withOperationType(OperationType.INSTANCE)
@@ -658,7 +667,9 @@ public class EsmValidationOperationTest {
 	void testInitializerOperationIsValid() throws Exception {
 		log.info("Testing constraint: InitializerOperationIsValid");
 
-		TransferObjectType type = newTransferObjectTypeBuilder().withName("type").build();
+		TransferObjectType type = newTransferObjectTypeBuilder()
+				.withName("type")
+				.build();
 		
 		EntityType mapping = newEntityTypeBuilder().withName("mapping").build();
 		mapping.setMapping(newMappingBuilder().withTarget(mapping).build());

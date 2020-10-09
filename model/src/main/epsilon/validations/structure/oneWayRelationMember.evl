@@ -140,6 +140,12 @@ context ESM!OneWayRelationMember {
         message: "Cardinality of mapped one way relation: "  + self.name + " (in: " + self.eContainer.name + ") must match the cardinality of its binding."
     }
     
+    constraint BindingIsNotMappedByOtherMappedRelation {
+    	guard: self.satisfies("BindingIsValid")
+    	check: not esmUtils.getAllRelationFeatures(self.eContainer).select(r | r.memberType == ESM!MemberType#MAPPED).excluding(self).exists(r | r.binding.isDefined() and r.binding == self.binding)
+    	message: "Binding: " + self.binding.name + " (in: " + self.binding.eContainer.name + ") of mapped one way relation: " + self.name + " (in: " + self.eContainer.name + ") is mapped by other mapped relations."
+    }
+    
     constraint AggregationOnBothSidesAreNotAllowed {
     	guard: self.satisfiesAll("BindingIsSetIfMapped","ContainerHasMappingIfMapped","BindingIsValid","BindingTargetIsValid")
     		and self.binding.isKindOf(ESM!TwoWayRelationMember) and self.isAggregation()
