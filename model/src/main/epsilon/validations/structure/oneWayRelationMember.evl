@@ -108,7 +108,7 @@ context ESM!OneWayRelationMember {
     
     //containment must be false
     critique NotContainmentIfMapped {
-        check: not self.isComposition()
+        check: self.relationKind <> ESM!RelationKind#COMPOSITION
         message: "Mapped one way relation: " + self.name + " (in: " + self.eContainer.name + ") cannot be composition."
     }
     
