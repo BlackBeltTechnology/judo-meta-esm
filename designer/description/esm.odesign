@@ -3259,6 +3259,106 @@
         </popupMenus>
       </subItemMappings>
     </ownedRepresentations>
+    <ownedRepresentations xsi:type="description_2:TreeDescription" name="ClassTree" initialisation="true" domainClass="structure::TransferObjectType">
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//expression"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//measure"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//operation"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//script"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//structure"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//type"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//ui"/>
+      <subItemMappings name="ClassTree::Class" domainClass="structure::TransferObjectType" semanticCandidatesExpression="aql:self">
+        <defaultStyle labelExpression="aql:self.getFQName()">
+          <labelFormat>bold</labelFormat>
+          <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+          <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+        </defaultStyle>
+        <subItemMappings name="ClassTree::AttributeCompartment" domainClass="structure::TransferObjectType" semanticCandidatesExpression="aql:self">
+          <defaultStyle labelExpression="Attributes">
+            <labelFormat>italic</labelFormat>
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+          </defaultStyle>
+          <subItemMappings name="ClassTree::Attribute" domainClass="structure::DataFeature" semanticCandidatesExpression="feature:attributes">
+            <defaultStyle labelExpression="aql:self.getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </defaultStyle>
+          </subItemMappings>
+          <subItemMappings name="ClassTree::InheritedAttribute" domainClass="structure::DataFeatureReference" semanticCandidatesExpression="aql:self.getAllInheritedAttributeReferences()">
+            <defaultStyle labelExpression="aql:self.getMember().getDisplayLabel() + ' from ' + self.getMember().eContainer().oclAsType(namespace::NamedElement).name" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </defaultStyle>
+          </subItemMappings>
+        </subItemMappings>
+        <subItemMappings name="ClassTree::RelationCompartment" domainClass="structure::TransferObjectType" semanticCandidatesExpression="aql:self">
+          <defaultStyle labelExpression="Relations">
+            <labelFormat>italic</labelFormat>
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+          </defaultStyle>
+          <subItemMappings name="ClassTree::Relation" domainClass="structure::RelationFeature" semanticCandidatesExpression="feature:relations">
+            <defaultStyle labelExpression="aql:self.getSimpleDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </defaultStyle>
+            <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(structure::TwoWayRelationMember)">
+              <style labelExpression="aql:self.getSimpleDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-2-dir.png">
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+                <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+              </style>
+            </conditionalStyles>
+            <conditionalStyles predicateExpression="aql:self.isAggregation() and not self.isReadOnly()">
+              <style labelExpression="aql:self.getSimpleDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png">
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+                <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+              </style>
+            </conditionalStyles>
+            <conditionalStyles predicateExpression="aql:self.isComposition() and not self.isReadOnly()">
+              <style labelExpression="aql:self.getSimpleDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/containment.png">
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+                <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+              </style>
+            </conditionalStyles>
+            <conditionalStyles predicateExpression="aql:self.isAggregation() and self.isReadOnly()">
+              <style labelExpression="aql:self.getSimpleDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/derived-aggregation.png">
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+                <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+              </style>
+            </conditionalStyles>
+            <conditionalStyles predicateExpression="aql:self.isAssociation() and self.isReadOnly()">
+              <style labelExpression="aql:self.getSimpleDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/derived-association.png">
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+                <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+              </style>
+            </conditionalStyles>
+          </subItemMappings>
+        </subItemMappings>
+        <subItemMappings name="ClassTree::OperationCompartment" domainClass="structure::TransferObjectType" semanticCandidatesExpression="aql:self">
+          <defaultStyle labelExpression="Operations">
+            <labelFormat>italic</labelFormat>
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+          </defaultStyle>
+          <subItemMappings name="ClassTree::Operation" domainClass="operation::Operation" semanticCandidatesExpression="aql:self.oclAsType(structure::TransferObjectType).operations">
+            <defaultStyle labelExpression="aql:self.getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/action.png">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </defaultStyle>
+            <conditionalStyles predicateExpression="aql:self.output &lt;> null">
+              <style labelExpression="aql:self.getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/function.png">
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+                <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+              </style>
+            </conditionalStyles>
+          </subItemMappings>
+        </subItemMappings>
+      </subItemMappings>
+    </ownedRepresentations>
     <ownedJavaExtensions qualifiedClassName="hu.blackbelt.judo.meta.esm.designer.Services"/>
     <ownedJavaExtensions qualifiedClassName="org.eclipse.sirius.common.tools.api.interpreter.StandardServices"/>
   </ownedViewpoints>
@@ -4038,9 +4138,9 @@
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//script"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//type"/>
     <categories name="EntityType">
-      <pages name="EntityType::Main" labelExpression="Entity" domainClass="structure::EntityType" semanticCandidateExpression="aql:self" groups="//@extensions.4/@categories.0/@groups.0"/>
-      <pages name="EntityType::SuperTypes" labelExpression="Supertypes" domainClass="structure::EntityType" semanticCandidateExpression="aql:self" groups="//@extensions.4/@categories.0/@groups.1"/>
-      <pages name="EntitType::CRUD" labelExpression="CRUD" domainClass="structure::EntityType" semanticCandidateExpression="var:self" groups="//@extensions.4/@categories.0/@groups.2"/>
+      <pages name="EntityType::Main" labelExpression="Entity" domainClass="structure::EntityType" semanticCandidateExpression="aql:self" preconditionExpression="aql:true" groups="//@extensions.4/@categories.0/@groups.0" extends="//@extensions.7/@categories.0/@pages.1"/>
+      <pages name="EntityType::SuperTypes" labelExpression="Supertypes" domainClass="structure::EntityType" semanticCandidateExpression="aql:self" preconditionExpression="aql:true" groups="//@extensions.4/@categories.0/@groups.1" extends="//@extensions.7/@categories.0/@pages.1"/>
+      <pages name="EntitType::CRUD" labelExpression="CRUD" domainClass="structure::EntityType" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.4/@categories.0/@groups.2" extends="//@extensions.7/@categories.0/@pages.1"/>
       <groups name="EntityType::PropertiesGroup" domainClass="structure::EntityType" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
         <controls xsi:type="properties:RadioDescription" name="EntityType::PropertiesGroup::Abstract" labelExpression="Abstract:" helpExpression="An entity can be defined as abstract. An abstract entity can not be instantiated, it is intended to be inherited by other entities." valueExpression="aql:self.abstract" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
@@ -4458,9 +4558,9 @@
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//script"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//type"/>
     <categories name="TransferObjectType">
-      <pages name="TransferObjectType::Main" labelExpression="TransferObject" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.0/@groups.0 //@extensions.5/@categories.0/@groups.1"/>
-      <pages name="TransferObjectType::Mixins" labelExpression="Mixins" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.0/@groups.2"/>
-      <pages name="TransferObjectType::CRUD" labelExpression="CRUD" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType) and self.isMapped()" groups="//@extensions.4/@categories.0/@groups.2"/>
+      <pages name="TransferObjectType::Main" labelExpression="TransferObject" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.0/@groups.0 //@extensions.5/@categories.0/@groups.1" extends="//@extensions.7/@categories.0/@pages.1"/>
+      <pages name="TransferObjectType::Mixins" labelExpression="Mixins" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.0/@groups.2" extends="//@extensions.7/@categories.0/@pages.1"/>
+      <pages name="TransferObjectType::CRUD" labelExpression="CRUD" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType) and self.isMapped()" groups="//@extensions.4/@categories.0/@groups.2" extends="//@extensions.7/@categories.0/@pages.1"/>
       <groups name="TransferObjectType::PropertiesGroup" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
         <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="TransferObjectType::PropertiesGroup::EntityType" labelExpression="Mapped entity:" helpExpression="The the entity to which the transfer object is mapped." referenceNameExpression="mappedEntity">
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
@@ -4904,47 +5004,33 @@
             <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(ui::Component).moveDown()"/>
           </initialOperation>
         </actions>
-        <actions tooltipExpression="Go to View" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/view.gif">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-              <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:self.oclAsType(ui::VisualElement).getRoot().eContainer().view.navigateToViewTree()"/>
-            </firstModelOperations>
-          </initialOperation>
-        </actions>
-        <actions tooltipExpression="Go to Form" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/editor.gif">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-              <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:self.oclAsType(ui::VisualElement).getRoot().eContainer().form.navigateToFormTree()"/>
-            </firstModelOperations>
-          </initialOperation>
-        </actions>
-        <actions tooltipExpression="Go to Table" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/table.gif">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-              <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:self.oclAsType(ui::VisualElement).getRoot().eContainer().table.navigateToTableTree()"/>
-            </firstModelOperations>
-          </initialOperation>
-        </actions>
       </pages>
       <pages name="TransferObjectToolbar" preconditionExpression="aql:false">
+        <actions tooltipExpression="Go to Structure" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/entity.png">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
+              <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:self.eContainerOrSelf(structure::TransferObjectType).navigateToClassTree()"/>
+            </firstModelOperations>
+          </initialOperation>
+        </actions>
         <actions tooltipExpression="Go to View" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/view.gif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-              <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:self.oclAsType(ui::VisualElement).getRoot().eContainer().view.navigateToViewTree()"/>
+              <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:self.eContainerOrSelf(structure::TransferObjectType).view.navigateToViewTree()"/>
             </firstModelOperations>
           </initialOperation>
         </actions>
         <actions tooltipExpression="Go to Form" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/editor.gif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-              <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:self.oclAsType(ui::VisualElement).getRoot().eContainer().form.navigateToFormTree()"/>
+              <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:self.eContainerOrSelf(structure::TransferObjectType).form.navigateToFormTree()"/>
             </firstModelOperations>
           </initialOperation>
         </actions>
         <actions tooltipExpression="Go to Table" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/table.gif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-              <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:self.oclAsType(ui::VisualElement).getRoot().eContainer().table.navigateToTableTree()"/>
+              <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:self.eContainerOrSelf(structure::TransferObjectType).table.navigateToTableTree()"/>
             </firstModelOperations>
           </initialOperation>
         </actions>
@@ -5005,27 +5091,6 @@
         <actions tooltipExpression="Move down" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/down.gif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(ui::Column).moveDown()"/>
-          </initialOperation>
-        </actions>
-        <actions tooltipExpression="Go to View" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/view.gif">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-              <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:self.oclAsType(ui::VisualElement).getRoot().eContainer().view.navigateToViewTree()"/>
-            </firstModelOperations>
-          </initialOperation>
-        </actions>
-        <actions tooltipExpression="Go to Form" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/editor.gif">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-              <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:self.oclAsType(ui::VisualElement).getRoot().eContainer().form.navigateToFormTree()"/>
-            </firstModelOperations>
-          </initialOperation>
-        </actions>
-        <actions tooltipExpression="Go to Table" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/table.gif">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-              <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:self.oclAsType(ui::VisualElement).getRoot().eContainer().table.navigateToTableTree()"/>
-            </firstModelOperations>
           </initialOperation>
         </actions>
       </pages>

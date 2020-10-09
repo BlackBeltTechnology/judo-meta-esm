@@ -202,6 +202,10 @@ public class Services {
 		return true;
 	}
 
+	public static boolean navigateToClassTree(EObject self) {
+		return navigateToTree(self, "ClassTree", "Feature");
+	}
+
 	public static boolean navigateToViewTree(EObject self) {
 		return navigateToTree(self, "TransferObjectViewTree", "View");
 	}
