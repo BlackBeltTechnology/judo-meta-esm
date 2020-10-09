@@ -9,6 +9,7 @@ import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
 import hu.blackbelt.judo.meta.esm.accesspoint.Access;
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorKind;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.structure.*;
 import org.eclipse.emf.common.notify.Notifier;
@@ -31,6 +32,7 @@ import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
+import hu.blackbelt.judo.meta.esm.operation.Parameter;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
@@ -234,7 +236,7 @@ public class EsmUtils {
                 .map(r -> r.getName());
 
         Set<OneWayRelationMember> boundRelations = getAllOneWayRelationMembers(transferObject).stream()
-                .filter(r -> r.getMemberType() == MemberType.MAPPED).collect(Collectors.toSet());
+                .filter(r -> r.getMemberType() == MemberType.MAPPED && r.isAggregation()).collect(Collectors.toSet());
         Set<DataMember> boundAttributes = getAllDataMembers(transferObject).stream()
                 .filter(a -> a.getMemberType() == MemberType.MAPPED).collect(Collectors.toSet());
 
@@ -731,7 +733,7 @@ public class EsmUtils {
             return Collections.emptySet();
         } else {
             final Set<TransferObjectType> foundTransferObjectTypes = new HashSet<>();
-            addExposedTransferObjectTypes(accessPoint, foundTransferObjectTypes);
+            addTransferObjectTypesExposedByAccessPoint(accessPoint, foundTransferObjectTypes);
             return foundTransferObjectTypes;
         }
     }
@@ -742,14 +744,63 @@ public class EsmUtils {
      * @param type                     transfer object type
      * @param foundTransferObjectTypes the set that collects the exposed transfer object types
      */
-    private static void addExposedTransferObjectTypes(final TransferObjectType type,
+    private static void addTransferObjectTypesExposedByAccessPoint(final TransferObjectType type,
                                                       final Set<TransferObjectType> foundTransferObjectTypes) {
         final Set<TransferObjectType> newTransferObjectTypes =
                 type.getAllRelations().stream()
                         .map(r -> (TransferObjectType) r.getTarget()).filter(t -> !foundTransferObjectTypes.contains(t))
                         .collect(Collectors.toSet());
         foundTransferObjectTypes.addAll(newTransferObjectTypes);
-        newTransferObjectTypes.forEach(t -> addExposedTransferObjectTypes(t, foundTransferObjectTypes));
+        newTransferObjectTypes.forEach(t -> addTransferObjectTypesExposedByAccessPoint(t, foundTransferObjectTypes));
+    }
+    
+    
+    /**
+     * Get the set of all transfer object types that can be reached through one or more relations or operations from a transfer object type
+     *
+     * @param transferObjectType transfer object type
+     * @return empty set if the accessPoint is not an accessPoint, otherwise the set of transfer object types exposed by the accessPoint
+     */
+    public static Set<TransferObjectType> getAllTransferObjectTypesExposedByTransferObjectType(final TransferObjectType transferObjectType) {
+            final Set<TransferObjectType> foundTransferObjectTypes = new HashSet<>();
+            addTransferObjectTypesExposedByTransferObjectType(transferObjectType, foundTransferObjectTypes);
+            return foundTransferObjectTypes;
+    }
+
+    /**
+     * Adds the transfer object types exposed by type to the set foundTransferObjectTypes.
+     *
+     * @param type                     transfer object type
+     * @param foundTransferObjectTypes the set that collects the exposed transfer object types
+     */
+    private static void addTransferObjectTypesExposedByTransferObjectType(final TransferObjectType type,
+                                                      final Set<TransferObjectType> foundTransferObjectTypes) {
+        final Set<TransferObjectType> newTransferObjectTypes = type.getAllRelations().stream()
+        				.filter(r -> !(!type.isMapped() && r.getRelationKind().equals(RelationKind.ASSOCIATION) && r.getMemberType().equals(MemberType.DERIVED)))
+                        .map(r -> (TransferObjectType) r.getTarget())
+                        .filter(t -> !foundTransferObjectTypes.contains(t))
+                        .collect(Collectors.toSet());
+        foundTransferObjectTypes.addAll(newTransferObjectTypes);
+        
+        final Set<TransferObjectType> newTransferObjectTypesFromOperationsInput =
+                type.getAllOperations().stream()
+                		.filter(o -> o.getInput() != null)
+                        .map(o -> (TransferObjectType) o.getInput().getTarget())
+                        .filter(t -> !foundTransferObjectTypes.contains(t))
+                        .collect(Collectors.toSet());
+        newTransferObjectTypes.addAll(newTransferObjectTypesFromOperationsInput);
+        foundTransferObjectTypes.addAll(newTransferObjectTypesFromOperationsInput);
+
+        final Set<TransferObjectType> newTransferObjectTypesFromOperationsOutput =
+                type.getAllOperations().stream()
+                		.filter(o -> o.getOutput() != null)
+                        .map(o -> (TransferObjectType) o.getOutput().getTarget())
+                        .filter(t -> !foundTransferObjectTypes.contains(t))
+                        .collect(Collectors.toSet());
+        newTransferObjectTypes.addAll(newTransferObjectTypesFromOperationsOutput);
+        foundTransferObjectTypes.addAll(newTransferObjectTypesFromOperationsOutput);
+        
+        newTransferObjectTypes.forEach(t -> addTransferObjectTypesExposedByTransferObjectType(t, foundTransferObjectTypes));
     }
 
     /**
@@ -774,6 +825,46 @@ public class EsmUtils {
         return getAllContents(transferObjectType, TransferObjectType.class)
                 .filter(t -> getAllSuperTypes(t).contains(transferObjectType)).collect(Collectors.toSet());
     }
+    
+    /**
+     * Check if a given transfer object type is used as an input type
+     *
+     * @param transferObjectType transfer object type
+     * @return true if transferObjectType is used as an input type
+     */
+    public static boolean isUiInputType(final TransferObjectType transferObjectType) {
+    	return isExposedByHumanActorKind(transferObjectType)? 
+	    	getAllContents(transferObjectType, Operation.class)
+                .filter(o -> o.getInput() != null)
+                .anyMatch(o -> o.getInput().getTarget().equals(transferObjectType)) : false;
+    }
+    
+    /**
+     * Check if a given transfer object type is used as an output type
+     *
+     * @param transferObjectType transfer object type
+     * @return true if transferObjectType is used as an output type
+     */
+    public static boolean isUiOutputType(final TransferObjectType transferObjectType) {
+    	return isExposedByHumanActorKind(transferObjectType) ? 
+			getAllContents(transferObjectType, Operation.class)
+            	.filter(o -> o.getOutput() != null)
+            	.anyMatch(o -> o.getOutput().getTarget().equals(transferObjectType)) : false;
+    }
+    
+    public static boolean isExposedByHumanActorKind(final TransferObjectType transferObjectType) {
+    	return getAllContents(transferObjectType, ActorType.class)
+        		.anyMatch(a -> a.getKind().equals(ActorKind.HUMAN) && 
+        				
+        				((a.getPrincipal() != null && 
+            					(a.getPrincipal().equals(transferObjectType) ||
+            							getAllTransferObjectTypesExposedByTransferObjectType(a.getPrincipal()).contains(transferObjectType)) ||
+            					
+            			(a.getAccesses().stream()
+            					.anyMatch(t -> t.getTarget().equals(transferObjectType) ||
+            							getAllTransferObjectTypesExposedByTransferObjectType((TransferObjectType)t.getTarget()).contains(transferObjectType))))
+            			));		
+    }
 
     /**
      * Get all transfer object types by each relation of an access point.
@@ -791,7 +882,7 @@ public class EsmUtils {
             accessPoint.getRelations().stream().forEach(r -> {
                 final Set<TransferObjectType> foundTransferObjectTypes = new HashSet<>();
                 foundTransferObjectTypes.add((TransferObjectType) r.getTarget());
-                addExposedTransferObjectTypes((TransferObjectType) r.getTarget(), foundTransferObjectTypes);
+                addTransferObjectTypesExposedByAccessPoint((TransferObjectType) r.getTarget(), foundTransferObjectTypes);
                 foundTransferObjectTypes.addAll(getAllSuperTypes(r.getTarget()).stream()
                         .filter(r2 -> r2 instanceof TransferObjectType)
                         .map(r2 -> (TransferObjectType) r2)
@@ -954,29 +1045,6 @@ public class EsmUtils {
     }
 
     /**
-     * Get the target create/update range can be queried in the given transfer object / entity relation
-     *
-     * @param relation
-     * @return
-     */
-    public static boolean isRangeAllowedOnRelation(RelationFeature relation) {
-        boolean rangeAllowed = false;
-        if (relation instanceof OneWayRelationMember) {
-            if (relation.eContainer() instanceof EntityType) {
-                rangeAllowed = !relation.isComposition()
-                        && relation.getMemberType() == MemberType.STORED;
-            } else if (relation.eContainer() instanceof TransferObjectType) {
-                rangeAllowed = relation.getMemberType() == MemberType.MAPPED
-                        && !relation.getBinding().isComposition()
-                        && relation.getBinding().getMemberType() == MemberType.STORED;
-            }
-        } else if (relation instanceof TwoWayRelationMember) {
-            rangeAllowed = true;
-        }
-        return rangeAllowed;
-    }
-
-    /**
      * Get the given target is contained in the given transfer object / entity relation
      *
      * @param relation
@@ -1012,125 +1080,6 @@ public class EsmUtils {
             entityPartner = ((TwoWayRelationMember) relation.getBinding()).getPartner();
         }
         return entityPartner;
-    }
-    
-    /*
-    if (relation.upper == 1) {
-        if (not containment and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) {
-            s.createSetTransferOperationForRelation(relation, s.createSetOperationForRelation(relation));
-        }
-        if (relation.lower == 0 and (not containment or s.isDeleteAllowed()) and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) {
-            s.createUnsetTransferOperationForRelation(relation, s.createUnsetOperationForRelation(relation));
-        }
-    } else {
-        if (not containment and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) {
-            s.createSetTransferOperationForRelation(relation, s.createSetOperationForRelation(relation));
-        }
-        if ((relation.lower < relation.upper or relation.upper == -1) and not containment and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) {
-            s.createAddAllTransferOperationForRelation(relation, s.createAddAllOperationForRelation(relation));
-        }
-        if ((relation.lower < relation.upper or relation.upper == -1) and (not containment or s.isDeleteAllowed()) and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) {
-            s.createRemoveAllTransferOperationForRelation(relation, s.createRemoveAllOperationForRelation(relation));
-        }
-    }
-     */
-
-    /**
-     * Check when set can be called the relation.
-     *
-     * @param relation
-     * @return
-     */
-    public static boolean isSetOnRelation(RelationFeature relation) {
-        // if (not containment and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) {
-        return !isContainment(relation)
-                && partnerCardinalityIsChangeable(relation);
-    }
-
-    /**
-     * Check when unset can be called the relation.
-     *
-     * @param sourceRelation
-     * @param relation
-     * @return
-     */
-    public static boolean isUnsetOnRelation(RelationFeature sourceRelation, RelationFeature relation) {
-        // if (relation.upper == 1) {
-        // if (relation.lower == 0 and (not containment or s.isDeleteAllowed()) and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) 
-        return relation.getUpper() == 1
-                && relation.getLower() == 0
-                && (!isContainment(relation) || sourceRelation.isDeleteAllowed())
-                && partnerCardinalityIsChangeable(relation);
-    }
-
-    /**
-     * Check when add all can be called the relation.
-     *
-     * @param relation
-     * @return
-     */
-    public static boolean isAddOnRelation(RelationFeature relation) {
-        // if (relation.upper == 1) {
-        // else
-        // if ((relation.lower < relation.upper or relation.upper == -1) and not containment and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) {
-        return isCardinalityChangeable(relation)
-                && isSetOnRelation(relation);
-    }
-
-    /**
-     * Check when remove all can be called the relation.
-     *
-     * @param sourceRelation
-     * @param relation
-     * @return
-     */
-    public static boolean isRemoveOnRelation(RelationFeature sourceRelation, RelationFeature relation) {
-        // if (relation.upper == 1) {
-        // else
-        // if ((relation.lower < relation.upper or relation.upper == -1) and (not containment or s.isDeleteAllowed()) and (entityPartner.isDefined() implies (entityPartner.lower < entityPartner.upper or entityPartner.upper == -1))) {
-        return isCardinalityChangeable(relation)
-                && (!isContainment(relation) || sourceRelation.isDeleteAllowed())
-                && partnerCardinalityIsChangeable(relation);
-    }
-
-    /**
-     * Check if the cardinality allows adding and removing elements.
-     *
-     * @param relation
-     * @return false if relation is single (1..1 or 0..1) or fixed length collection (n..n), true otherwise
-     */
-    public static boolean isCardinalityChangeable(RelationFeature relation) {
-        return relation.getUpper() != 1 && relation.getLower() != relation.getUpper();
-    }
-
-    /**
-     * Check if the partner relation's cardinality allows adding and removing elements.
-     *
-     * @param relation
-     * @return false if partner relation exists and it is single (1..1 or 0..1) or fixed length collection (n..n), true otherwise
-     */
-    public static boolean partnerCardinalityIsChangeable(RelationFeature relation) {
-        RelationFeature partner = resolvePartner(relation);
-        return partner == null
-                || partner.getLower() != partner.getUpper();
-    }
-
-    /**
-     * Get the list of possibly updateable relation features through a relation
-     *
-     * @param relation
-     * @return list of relation features that are possibly updateable through relation
-     */
-    public static EList<RelationFeature> getUpdateableRelationsOfRelation(RelationFeature relation) {
-        EList<RelationFeature> updateableRelations = new UniqueEList<>();
-        updateableRelations.addAll(
-                relation.getTarget().getAllRelations().stream()
-                        .filter(r ->
-                                r.getTarget().isMapped()
-                                        && !r.isReadOnly()
-                                        && (resolvePartner(r) == null || !resolvePartner(r).equals(relation)))
-                        .collect(Collectors.toSet()));
-        return updateableRelations;
     }
 
     /**
