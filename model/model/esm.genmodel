@@ -274,11 +274,13 @@
             ecoreFeature="ecore:EReference esm.ecore#//structure/OneWayRelationMember/binding"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/OneWayRelationMember/getterExpression"/>
         <genOperations ecoreOperation="esm.ecore#//structure/OneWayRelationMember/isValidMapping"
-            body="hu.blackbelt.judo.meta.esm.structure.TransferObjectType source = (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.eContainer();&#xA;hu.blackbelt.judo.meta.esm.structure.TransferObjectType target = (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.getTarget();&#xA;&#xA;return this.getBinding() != null &amp;&amp; target.isMapped() &amp;&amp; source.isMapped() &amp;&amp; source.getMapping().getTarget().getAllRelations().contains(this.getBinding()) &amp;&amp; this.getBinding().getTarget() == target.getMapping().getTarget() &amp;&amp; this.getLower() == this.getBinding().getLower() &amp;&amp; this.getUpper() == this.getBinding().getUpper();"/>
+            body="hu.blackbelt.judo.meta.esm.structure.TransferObjectType source = (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.eContainer();&#xA;hu.blackbelt.judo.meta.esm.structure.TransferObjectType target = (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.getTarget();&#xA;&#xA;return this.getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.MAPPED &amp;&amp; this.getBinding() != null &amp;&amp; target.isMapped() &amp;&amp; source.isMapped() &amp;&amp; source.getMapping().getTarget().getAllRelations().contains(this.getBinding()) &amp;&amp; this.getBinding().getTarget() == target.getMapping().getTarget() &amp;&amp; this.getLower() == this.getBinding().getLower() &amp;&amp; this.getUpper() == this.getBinding().getUpper();"/>
         <genOperations ecoreOperation="esm.ecore#//structure/OneWayRelationMember/isDerived"
             body="if (this.getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED) return true;&#xA;if (this.getBinding() != null &amp;&amp; this.getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.MAPPED &amp;&amp; this.getBinding().getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED) return true;&#xA;return false;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/OneWayRelationMember/isCreateAllowed"
             body="// if (this.isDerived()) return false; // -- temporarily commented&#xA;return super.isCreateAllowed();"/>
+        <genOperations ecoreOperation="esm.ecore#//structure/OneWayRelationMember/isComposition"
+            body="if (this.getRelationKind() == hu.blackbelt.judo.meta.esm.structure.RelationKind.COMPOSITION) return true;&#xA;if (this.isValidMapping() &amp;&amp; this.getBinding().isComposition()) return true;&#xA;return false;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/Generalization"/>
       <genClasses ecoreClass="esm.ecore#//structure/ClassReference">
@@ -324,6 +326,12 @@
             body="org.eclipse.emf.common.util.EList&lt;hu.blackbelt.judo.meta.esm.namespace.NamedElement> tmp = super.getAllFeatures();&#xA;tmp.addAll(this.getAllOperations());&#xA;return tmp;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/TransferObjectType/getVisibleInheritedOperationReferences"
             body="org.eclipse.emf.common.util.UniqueEList&lt;hu.blackbelt.judo.meta.esm.operation.OperationReference> tmp = new org.eclipse.emf.common.util.UniqueEList&lt;>();&#xA;for (hu.blackbelt.judo.meta.esm.operation.Operation op : this.getVisibleInheritedOperations()) tmp.add(op.getInherited());&#xA;return tmp;"/>
+        <genOperations ecoreOperation="esm.ecore#//structure/TransferObjectType/getMappableAttributes"
+            body="if (!this.isMapped()) return new org.eclipse.emf.common.util.UniqueEList&lt;DataFeature>();&#xA;&#xA;java.util.Set&lt;DataFeature> result = new java.util.HashSet&lt;>(this.getMapping().getTarget().getAllAttributes());&#xA;java.util.Set&lt;DataFeature> mappedAttrs = this.getAllAttributes().stream()&#xA;&#x9;.map(attr -> (hu.blackbelt.judo.meta.esm.structure.DataMember)attr)&#xA;&#x9;.filter(attr -> attr.getBinding() != null)&#xA;&#x9;.map(attr -> attr.getBinding())&#xA;&#x9;.collect(java.util.stream.Collectors.toSet());&#xA;&#xA;result.removeAll(mappedAttrs);&#xA;return new org.eclipse.emf.common.util.UniqueEList&lt;DataFeature>(result);"/>
+        <genOperations ecoreOperation="esm.ecore#//structure/TransferObjectType/getMappableRelations"
+            body="if (!this.isMapped()) return new org.eclipse.emf.common.util.UniqueEList&lt;RelationFeature>();&#xA;&#xA;java.util.Set&lt;RelationFeature> result = new java.util.HashSet&lt;>(this.getMapping().getTarget().getAllRelations());&#xA;java.util.Set&lt;RelationFeature> mappedRelations = this.getAllRelations().stream()&#xA;&#x9;.filter(relation -> relation instanceof hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember)&#xA;&#x9;.map(relation -> (hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember)relation)&#xA;&#x9;.filter(relation -> relation.getBinding() != null)&#xA;&#x9;.map(relation -> relation.getBinding())&#xA;&#x9;.collect(java.util.stream.Collectors.toSet());&#xA;&#xA;result.removeAll(mappedRelations);&#xA;return new org.eclipse.emf.common.util.UniqueEList&lt;RelationFeature>(result);"/>
+        <genOperations ecoreOperation="esm.ecore#//structure/TransferObjectType/getMappableOperations"
+            body="org.eclipse.emf.common.util.UniqueEList&lt;Operation> result = new org.eclipse.emf.common.util.UniqueEList&lt;>();&#xA;&#x9;&#x9;&#xA;if (!this.isMapped()) return result;&#xA;&#x9;&#x9;&#xA;((EntityType)this.getMapping().getTarget()).getAllOperations().stream()&#xA;&#x9;.filter(operation -> operation.getOperationType() != hu.blackbelt.judo.meta.esm.operation.OperationType.STATIC)&#xA;&#x9;.forEach(result::add);&#xA;&#xA;return result;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/InvariantConstraint">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/InvariantConstraint/expression"/>
@@ -678,12 +686,16 @@
             body="return this.getEffectiveLabel() + &quot;   ▶   &quot; + ((hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.eContainer()).getFQName();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectTable/getColumnsOwner"
             body="return (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.eContainer();"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectTable/getRoot"
+            body="return this;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/Column">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Column/visible"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//ui/Column/columnReference"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Column/moveDown" body="hu.blackbelt.judo.meta.esm.ui.Tabular tabular = (hu.blackbelt.judo.meta.esm.ui.Tabular)this.eContainer();&#xA;tabular.getColumns().move(tabular.getColumns().indexOf(this) + 1, this);&#xA;return this;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Column/moveUp" body="hu.blackbelt.judo.meta.esm.ui.Tabular tabular = (hu.blackbelt.judo.meta.esm.ui.Tabular)this.eContainer();&#xA;tabular.getColumns().move(tabular.getColumns().indexOf(this) - 1, this);&#xA;return this;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Column/getDisplayLabel"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/Column/getColumn" body="return this;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/ReferenceField">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
@@ -694,6 +706,7 @@
             body="if (!(element instanceof hu.blackbelt.judo.meta.esm.structure.RelationFeatureReference)) return false;&#xA;return this.getRelationFeature().getMember() == element;">
           <genParameters ecoreParameter="esm.ecore#//ui/ReferenceField/includesFeature/element"/>
         </genOperations>
+        <genOperations ecoreOperation="esm.ecore#//ui/ReferenceField/getName" body="return this.getRelationFeature().getMember().getName();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/TransferObjectView">
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectView/getRoot"
@@ -732,8 +745,8 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TabularReferenceField/targetDefinedTabular"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TabularReferenceField/getColumnsOwner"
             body="return (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.getRelationFeature().getMember().getTarget();"/>
-        <genOperations ecoreOperation="esm.ecore#//ui/TabularReferenceField/getName"
-            body="return this.getRelationFeature().getMember().getName();"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/TabularReferenceField/isNavigation"
+            body="return this.getRelationFeature().getMember().isAssociation();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/VisualElement">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/VisualElement/label"/>
@@ -801,6 +814,12 @@
             body="if (this.getLabel() == null || this.getLabel().equals(&quot;&quot;)) {&#xA;&#x9;return &quot;Dashboard&quot;;&#xA;} else {&#xA;&#x9;return this.getLabel();&#xA;}"/>
         <genOperations ecoreOperation="esm.ecore#//ui/MenuItemPrincipal/isDangling"
             body="hu.blackbelt.judo.meta.esm.accesspoint.ActorType actor = (hu.blackbelt.judo.meta.esm.accesspoint.ActorType)this.eContainer();&#xA;return actor.getPrincipal() == null || actor.getPrincipal() != this.getTransferObjectType();"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//ui/ColumnReference">
+        <genOperations ecoreOperation="esm.ecore#//ui/ColumnReference/getColumn" body="return (hu.blackbelt.judo.meta.esm.ui.Column)this.eContainer();"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//ui/AbstractColumnReference">
+        <genOperations ecoreOperation="esm.ecore#//ui/AbstractColumnReference/getColumn"/>
       </genClasses>
     </nestedGenPackages>
   </genPackages>

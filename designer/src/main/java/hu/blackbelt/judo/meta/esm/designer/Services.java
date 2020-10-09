@@ -1,7 +1,6 @@
 package hu.blackbelt.judo.meta.esm.designer;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 import org.eclipse.emf.ecore.*;
 import org.eclipse.emf.ecore.resource.Resource;
@@ -18,6 +17,7 @@ import org.eclipse.sirius.diagram.ui.tools.api.editor.DDiagramEditor;
 import org.eclipse.sirius.ui.business.api.dialect.DialectUIManager;
 import org.eclipse.sirius.viewpoint.DRepresentation;
 import org.eclipse.sirius.viewpoint.description.RepresentationDescription;
+import org.eclipse.sirius.viewpoint.description.Viewpoint;
 
 import hu.blackbelt.judo.meta.esm.type.*;
 import hu.blackbelt.judo.meta.esm.ui.*;
@@ -34,49 +34,23 @@ import hu.blackbelt.judo.meta.esm.operation.*;
  */
 
 public class Services {
-	public static EList<DataFeature> getPossibleMappedAttributes(TransferObjectType self) {
-		if (!self.isMapped()) return new UniqueEList<DataFeature>();
+	public static EList<AbstractColumnReference> getVisibleColumns(TabularReferenceField self) {
+		UniqueEList<AbstractColumnReference> result = new UniqueEList<>();
 		
-    	Set<DataFeature> result = new HashSet<>(self.getMapping().getTarget().getAllAttributes());
-    	Set<DataFeature> mappedAttrs = self.getAllAttributes().stream()
-        									.map(attr -> (DataMember)attr)
-        									.filter(attr -> attr.getBinding() != null)
-        									.map(attr -> attr.getBinding())
-        									.collect(Collectors.toSet());
-
-    	result.removeAll(mappedAttrs);
-        
-    	return new UniqueEList<DataFeature>(result);
+		if (!self.isNavigation()) {
+			if (self.isTargetDefinedTabular()) {
+				TransferObjectType target = (TransferObjectType)self.getRelationFeature().getMember().getTarget();
+				if (target.getTable() != null) {
+					target.getTable().getColumns().stream().map(c -> c.getColumnReference()).forEach(result::add);
+				}
+			} else {
+				result.addAll(self.getColumns());
+			}
+		}
+		
+		return result;
 	}
 	
-	public static EList<RelationFeature> getPossibleMappedRelations(TransferObjectType self) {
-		if (!self.isMapped()) return new UniqueEList<RelationFeature>();
-		
-    	Set<RelationFeature> result = new HashSet<>(self.getMapping().getTarget().getAllRelations());
-    	Set<RelationFeature> mappedRelations = self.getAllRelations().stream()
-    											.filter(relation -> relation instanceof OneWayRelationMember)
-        										.map(relation -> (OneWayRelationMember)relation)
-        										.filter(relation -> relation.getBinding() != null)
-        										.map(relation -> relation.getBinding())
-        										.collect(Collectors.toSet());
-
-    	result.removeAll(mappedRelations);
-        
-    	return new UniqueEList<RelationFeature>(result);
-	}
-
-	public static EList<Operation> getPossibleMappedOperations(TransferObjectType self) {
-		UniqueEList<Operation> result = new UniqueEList<>();
-
-		if (!self.isMapped()) return result;
-
-		((EntityType)self.getMapping().getTarget()).getAllOperations().stream()
-			.filter(operation -> operation.getOperationType() != OperationType.STATIC)
-			.forEach(result::add);
-
-    	return result;
-	}
-
 	public static void buildListeners(Resource resource) {
 		EContentAdapter adapter = new EContentAdapter() {
             public void notifyChanged(Notification notification) {
@@ -141,7 +115,7 @@ public class Services {
 	public static Access createAccess(ActorType self, TransferObjectType target) {
 		Access access = AccesspointFactory.eINSTANCE.createAccess();
 		access.setTarget(target);
-		access.setName(target.getName());
+		access.setName(target.getName().substring(0, 1).toLowerCase() + target.getName().substring(1));
 		access.setLower(0);
 		access.setUpper(-1);
 		access.setTargetDefinedCRUD(true);
@@ -168,6 +142,25 @@ public class Services {
 		return actor;
 	}
 
+	public static TransferObjectType addRepresentations(TransferObjectType self) {
+		TransferObjectView objectView = UiFactory.eINSTANCE.createTransferObjectView();
+		self.setView(objectView);
+		objectView.setName("View");
+		createRepresentation(objectView, "TransferObjectViewTree", "View");
+		
+		TransferObjectForm objectForm = UiFactory.eINSTANCE.createTransferObjectForm();
+		self.setForm(objectForm);
+		objectForm.setName("Form");
+		createRepresentation(objectForm, "TransferObjectFormTree", "Form");
+
+		TransferObjectTable objectTable = UiFactory.eINSTANCE.createTransferObjectTable();
+		self.setTable(objectTable);
+		objectTable.setName("Table");
+		createRepresentation(objectTable, "TransferObjectTableTree", "Table");
+
+		return self;
+	}
+	
 	public static EntityType createEntity(Namespace self) {
 		EntityType entity = StructureFactory.eINSTANCE.createEntityType();
 		self.getElements().add(entity);
@@ -176,6 +169,8 @@ public class Services {
 		Mapping mapping = StructureFactory.eINSTANCE.createMapping();
 		mapping.setTarget(entity);
 		entity.setMapping(mapping);
+		
+		addRepresentations(entity);
 		
 		updateDemoActor(self);
 		
@@ -186,7 +181,9 @@ public class Services {
 		TransferObjectType trobj = StructureFactory.eINSTANCE.createTransferObjectType();
 		self.getElements().add(trobj);
 		trobj.setName(trobj.getUniqueName("TransferObject"));
-		
+
+		addRepresentations(trobj);
+
         return trobj;
 	}
 	
@@ -205,12 +202,18 @@ public class Services {
 		return true;
 	}
 
+	public static boolean navigateToClassTree(EObject self) {
+		return navigateToTree(self, "ClassTree", "Feature");
+	}
+
 	public static boolean navigateToViewTree(EObject self) {
 		return navigateToTree(self, "TransferObjectViewTree", "View");
 	}
 
 	public static boolean navigateToFormTree(EObject self) {
-		return navigateToTree(self, "TransferObjectViewTree", "Form");
+		System.out.println("navigateToFormTree");
+		System.out.println(self);
+		return navigateToTree(self, "TransferObjectFormTree", "Form");
 	}
 
 	public static boolean navigateToTableTree(EObject self) {
@@ -227,17 +230,30 @@ public class Services {
 		if (existingRepresentation.isPresent()) {		
 			representation = existingRepresentation.get();
 		} else {
-			RepresentationDescription rd = DialectManager.INSTANCE.getAvailableRepresentationDescriptions(session.getSelectedViewpoints(true), self).stream()
-					.filter(r -> r.getName().equals(treeName))
-					.findAny()
-					.get();
-
-			representation = DialectManager.INSTANCE.createRepresentation(name, self, rd, session, new NullProgressMonitor());
+			representation = createRepresentation(self, treeName, name);
 		}
 		
 		DialectUIManager.INSTANCE.openEditor(session, representation, new NullProgressMonitor());
 		
 		return true;
+	}
+
+	public static DRepresentation createRepresentation(EObject self, final String representation, final String name) {
+		Session session = SessionManager.INSTANCE.getSession(self);
+		return DialectManager.INSTANCE.createRepresentation(name, self, findRepresentationDescription(session, representation), session, new NullProgressMonitor());
+	}
+
+	public static RepresentationDescription findRepresentationDescription(Session session, String descriptionName) {
+	    Collection<Viewpoint> selectedViewpoints = session.getSelectedViewpoints(false);
+	    for (Viewpoint viewpoint : selectedViewpoints) {
+	        EList<RepresentationDescription> ownedRepresentations = viewpoint.getOwnedRepresentations();
+	        for (RepresentationDescription representationDescription : ownedRepresentations) {
+	            if (descriptionName.equals(representationDescription.getName())) {
+	                return representationDescription;
+	            }
+	        }
+	    }
+	    return null;
 	}
 	
 	// just for debugging purpose
@@ -514,7 +530,7 @@ public class Services {
     }
     
     public static DataMember createAttributeBinding(TransferObjectType self, DataFeature dataFeature) {
-    	DataMember attr = StructureFactory.eINSTANCE.createDataMember();
+    	DataMember attr = createAttribute(self);
     	
     	attr.setName(dataFeature.getName());
     	attr.setDataType(dataFeature.getDataType());
@@ -541,10 +557,9 @@ public class Services {
     }
 
     public static OneWayRelationMember createRelationBinding(TransferObjectType self, RelationFeature relationFeature) {
-    	OneWayRelationMember rel = StructureFactory.eINSTANCE.createOneWayRelationMember();
+    	OneWayRelationMember rel = createOneWayRelation(self, relationFeature.getTarget());
     	
     	rel.setName(relationFeature.getName());
-    	rel.setTarget(relationFeature.getTarget());
     	rel.setLower(relationFeature.getLower());
     	rel.setUpper(relationFeature.getUpper());
     	rel.setMemberType(MemberType.MAPPED);
@@ -570,7 +585,7 @@ public class Services {
     }
 
     public static Operation createOperationBinding(TransferObjectType self, Operation operation) {
-    	Operation op = OperationFactory.eINSTANCE.createOperation();
+    	Operation op = createOperation(self, null);
     	
     	op.setName(operation.getName());
     	op.setOperationType(OperationType.MAPPED);
@@ -768,6 +783,7 @@ public class Services {
 	public static DataColumn addDataColumn(Tabular self, DataFeatureReference attrRef) {
 		// TransferObjectType trObj = (TransferObjectType)self.getColumnsOwner();
 		DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
+		dataColumn.setColumnReference(UiFactory.eINSTANCE.createColumnReference());
 
 		self.getColumns().add(dataColumn);
 		
