@@ -3337,6 +3337,42 @@
               </style>
             </conditionalStyles>
           </subItemMappings>
+          <subItemMappings name="ClassTree::InheritedRelation" domainClass="structure::RelationFeatureReference" semanticCandidatesExpression="aql:self.getAllInheritedRelationReferences()">
+            <defaultStyle labelExpression="aql:self.getMember().getSimpleDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </defaultStyle>
+            <conditionalStyles predicateExpression="aql:self.getMember().oclIsTypeOf(structure::TwoWayRelationMember)">
+              <style labelExpression="aql:self.getMember().getSimpleDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-2-dir.png">
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+                <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+              </style>
+            </conditionalStyles>
+            <conditionalStyles predicateExpression="aql:self.getMember().isAggregation() and not self.getMember().isReadOnly()">
+              <style labelExpression="aql:self.getMember().getSimpleDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png">
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+                <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+              </style>
+            </conditionalStyles>
+            <conditionalStyles predicateExpression="aql:self.getMember().isComposition() and not self.getMember().isReadOnly()">
+              <style labelExpression="aql:self.getMember().getSimpleDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/containment.png">
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+                <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+              </style>
+            </conditionalStyles>
+            <conditionalStyles predicateExpression="aql:self.getMember().isAggregation() and self.getMember().isReadOnly()">
+              <style labelExpression="aql:self.getMember().getSimpleDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/derived-aggregation.png">
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+                <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+              </style>
+            </conditionalStyles>
+            <conditionalStyles predicateExpression="aql:self.getMember().isAssociation() and self.getMember().isReadOnly()">
+              <style labelExpression="aql:self.getMember().getSimpleDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/derived-association.png">
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+                <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+              </style>
+            </conditionalStyles>
+          </subItemMappings>
         </subItemMappings>
         <subItemMappings name="ClassTree::OperationCompartment" domainClass="structure::TransferObjectType" semanticCandidatesExpression="aql:self">
           <defaultStyle labelExpression="Operations">
@@ -3344,7 +3380,7 @@
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
           </defaultStyle>
-          <subItemMappings name="ClassTree::Operation" domainClass="operation::Operation" semanticCandidatesExpression="aql:self.oclAsType(structure::TransferObjectType).operations">
+          <subItemMappings name="ClassTree::Operation" domainClass="operation::Operation" semanticCandidatesExpression="aql:self.operations">
             <defaultStyle labelExpression="aql:self.getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/action.png">
               <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
               <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
@@ -3352,6 +3388,18 @@
             <conditionalStyles predicateExpression="aql:self.output &lt;> null">
               <style labelExpression="aql:self.getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/function.png">
                 <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+                <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+              </style>
+            </conditionalStyles>
+          </subItemMappings>
+          <subItemMappings name="ClassTree::InheritedOperation" domainClass="operation::OperationReference" semanticCandidatesExpression="aql:self.getVisibleInheritedOperationReferences()">
+            <defaultStyle labelExpression="aql:self.getMember().getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/action.png">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </defaultStyle>
+            <conditionalStyles predicateExpression="aql:self.getMember().output &lt;> null">
+              <style labelExpression="aql:self.getMember().getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/function.png">
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
                 <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
               </style>
             </conditionalStyles>
