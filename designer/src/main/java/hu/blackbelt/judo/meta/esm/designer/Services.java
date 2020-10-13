@@ -56,6 +56,25 @@ public class Services {
             public void notifyChanged(Notification notification) {
                 super.notifyChanged(notification);
 
+                if (notification.getNotifier() instanceof RelationFeature) {
+                	RelationFeature relation = (RelationFeature)notification.getNotifier();
+                	
+	                if (notification.getFeature() instanceof EReference) {
+	                	EReference reference = (EReference)notification.getFeature();
+	                	
+	                	if (reference.getName().equals("target")) {
+	                		if (notification.getEventType() == Notification.SET) {
+	                			purifyRelation(relation);
+	                			
+	                			if (relation instanceof TwoWayRelationMember) {
+	                				TwoWayRelationMember twRelation = (TwoWayRelationMember)relation;
+	                				twRelation.getTarget().getRelations().add(twRelation.getPartner());
+	                			}
+	                		}
+	                	}
+	                }
+                }
+
                 if (notification.getNotifier() instanceof EntityType) {
                 	EntityType entity = (EntityType)notification.getNotifier();
 
@@ -104,6 +123,14 @@ public class Services {
 	                			}
 	                		}
 	                	}
+	                	
+	                	if (reference.getName().equals("relations")) {
+	                		if (notification.getEventType() == Notification.ADD) {
+	                			if (notification.getNewValue() instanceof RelationFeature) {
+	                				purifyRelation((RelationFeature)notification.getNewValue());
+	                			}
+	                		}
+	                	}
 	                }
                 }
             }
@@ -143,6 +170,8 @@ public class Services {
 	}
 
 	public static TransferObjectType addRepresentations(TransferObjectType self) {
+		createRepresentation(self, "ClassTree", "Structure");
+		
 		TransferObjectView objectView = UiFactory.eINSTANCE.createTransferObjectView();
 		self.setView(objectView);
 		objectView.setName("View");
@@ -188,8 +217,6 @@ public class Services {
 	}
 	
 	public static boolean navigateToActorMenu(ActorType self) {
-		System.out.println("navigateToActorMenu");
-		System.out.println(self.getFQName());
 		Session session = SessionManager.INSTANCE.getSession(self);
 		Optional<DRepresentation> existingRepresentation = DialectManager.INSTANCE.getRepresentations(self, session).stream()
 				.filter(r -> DialectManager.INSTANCE.getDescription(r).getName().equals("MenuTable"))
@@ -211,8 +238,6 @@ public class Services {
 	}
 
 	public static boolean navigateToFormTree(EObject self) {
-		System.out.println("navigateToFormTree");
-		System.out.println(self);
 		return navigateToTree(self, "TransferObjectFormTree", "Form");
 	}
 
@@ -356,6 +381,10 @@ public class Services {
     // in case of collision it returns the target name appended with an underscore and a number
     // the first character is lower case
     public static String getUniqueName(ReferenceTypedElement self) {
+    	if (self.getTarget() == null) {
+    		return getUniqueName((NamedElement)self);
+    	}
+    	
     	String namePrefix = self.getTarget().getName().substring(0, 1).toLowerCase() + self.getTarget().getName().substring(1);
 
     	return self.getUniqueName(namePrefix);
@@ -885,6 +914,19 @@ public class Services {
 		return attr;
 	}
 	
+    // deletes the operation and references to it
+    public static Boolean deleteOperation(Operation self) {
+    	UniqueEList<EObject> eObjects = getAllInstancesOf(self, UiPackage.eINSTANCE.getEClassifier("OperationForm"));
+    	EcoreUtil.remove(self);
+
+    	eObjects.stream()
+    		.map(obj -> (OperationForm)obj)
+    		.filter(form -> form.getOperationReference() == null)
+    		.forEach(form -> EcoreUtil.remove(form));
+    	
+    	return true;
+    }
+
     // deletes the attribute and references to it
     public static Boolean deleteAttribute(DataFeature self) {
     	Collection<EStructuralFeature.Setting> usages = EcoreUtil.UsageCrossReferencer.find(self, self.eResource());
@@ -972,7 +1014,9 @@ public class Services {
 		OneWayRelationMember relation = (OneWayRelationMember)self;
 		TransferObjectType source = (TransferObjectType)self.eContainer();
 		TransferObjectType target = (TransferObjectType)self.getTarget();
-		
+
+		if (target == null) return self;
+
 		if (!target.isMapped()) {
 			relation.setMemberType(MemberType.TRANSIENT);
 			relation.setRelationKind(RelationKind.AGGREGATION);
@@ -1005,7 +1049,7 @@ public class Services {
 
     public static RelationFeature purifyRelation(RelationFeature self) {
     	fixRelationProperties(self);
-    	
+
     	Collection<EStructuralFeature.Setting> usages = EcoreUtil.UsageCrossReferencer.find(self, self.eResource());
     	usages.addAll(EcoreUtil.UsageCrossReferencer.find(self.getInherited(), self.eResource()));
 
@@ -1045,7 +1089,7 @@ public class Services {
     			}
     		}
     	}
-
+    	    	
     	return self;
     }
 
@@ -1064,21 +1108,14 @@ public class Services {
     		purifyRelation(relation);
     	}
 
-    	Collection<EStructuralFeature.Setting> usages = EcoreUtil.UsageCrossReferencer.find(self, self.eResource());
-    	for (EStructuralFeature.Setting use : usages) {
-    		if (use.getEObject() instanceof RelationFeature) {
-        		purifyRelation((RelationFeature) use.getEObject());
-    		}
-    	}
-    		
     	return self;
     }
         
     public static OneWayRelationMember createOneWayRelation(Class self, Class target) {
 		OneWayRelationMember rel = StructureFactory.eINSTANCE.createOneWayRelationMember();
+		rel.setTarget(target);
 		self.getRelations().add(rel);
 		
-		rel.setTarget(target);
 		rel.setName(getUniqueName(rel));
 		rel.setDefaultExpression("");
 		rel.setGetterExpression("");
@@ -1099,9 +1136,10 @@ public class Services {
     
 	public static TwoWayRelationMember createTwoWayRelation(Class self, Class target) {
 		TwoWayRelationMember rel = StructureFactory.eINSTANCE.createTwoWayRelationMember();
+		rel.setTarget(target);
+		rel.setPrimary(true);
 		self.getRelations().add(rel);
 		
-		rel.setTarget(target);
 		rel.setName(getUniqueName(rel));
 		rel.setDefaultExpression("");
 		rel.setRangeExpression("");
@@ -1109,9 +1147,9 @@ public class Services {
 		rel.setTargetDefinedCRUD(true);
 		
 		TwoWayRelationMember relBack = StructureFactory.eINSTANCE.createTwoWayRelationMember();
+		relBack.setTarget(self);
 		target.getRelations().add(relBack);
 		
-		relBack.setTarget(self);
 		relBack.setName(getUniqueName(relBack));
 		relBack.setDefaultExpression("");
 		relBack.setRangeExpression("");
@@ -1124,7 +1162,6 @@ public class Services {
 
 		return rel;
 	}
-
 	
     // deletes the relation and its partner if it exists
 	public static Boolean deleteRelation(RelationFeature self) {

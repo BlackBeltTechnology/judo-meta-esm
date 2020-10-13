@@ -47,7 +47,7 @@
         <ownedConcernDescriptions name="defaultFilterConcern" filters="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@filters[name='HideRelationCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@filters[name='HideInheritedAssociations'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@filters[name='HideInheritedOperationLines']"/>
       </concerns>
       <defaultLayer endUserDocumentation="test&#xA;doc" name="Default">
-        <edgeMappings name="OperationRelation" preconditionExpression="aql:self.getMember().output &lt;> null" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetFinderExpression="aql:self.getMember().output.target" sourceFinderExpression="aql:self.getMember().eContainer()" domainClass="operation::Operation" useDomainElement="true" reconnections="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.5/@ownedTools[name='reconnectTargetOperation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.5/@ownedTools[name='reconnectSourceOperation']">
+        <edgeMappings name="OperationRelation" preconditionExpression="aql:self.getMember().output &lt;> null" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetFinderExpression="aql:self.getMember().output.target" sourceFinderExpression="aql:self.getMember().eContainer()" domainClass="operation::Operation" useDomainElement="true" reconnections="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.5/@ownedTools[name='reconnectTargetOperation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.5/@ownedTools[name='reconnectSourceOperation']">
           <style lineStyle="dash" sizeComputationExpression="2" routingStyle="manhattan">
             <strokeColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='blue']"/>
             <endLabelStyleDescription showIcon="false" labelExpression="aql:self.getMember().getLineDisplayLabel()">
@@ -744,7 +744,7 @@
             </style>
           </subContainerMappings>
           <subContainerMappings name="OperationCompartment" pasteDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.9/@ownedTools[name='pasteMemberToEntity']" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" semanticCandidatesExpression="var:self" domainClass="structure::EntityType" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.0/@ownedTools[name='dropOperation']" childrenPresentation="List">
-            <subNodeMappings name="Operation" semanticCandidatesExpression="feature:operations" domainClass="operation::OperationReference">
+            <subNodeMappings name="Operation" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@toolSections.2/@ownedTools[name='deleteOperation']" semanticCandidatesExpression="feature:operations" domainClass="operation::OperationReference">
               <style xsi:type="style:SquareDescription" labelExpression="aql:self.getMember().getDisplayLabel()" labelColor="//@userColorsPalettes[name='Palette1']/@entries[name='EntityMemberFont']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/action.png" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
                 <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
                 <color xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
@@ -1045,6 +1045,14 @@
               <firstModelOperations xsi:type="tool_1:RemoveElement"/>
             </initialOperation>
           </ownedTools>
+          <ownedTools xsi:type="tool:DeleteElementDescription" name="deleteOperation">
+            <element name="element"/>
+            <elementView name="elementView"/>
+            <containerView name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(operation::Operation).deleteOperation()"/>
+            </initialOperation>
+          </ownedTools>
         </toolSections>
         <toolSections name="reconnectRelations">
           <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectTargetOneWayRelation" precondition="aql:self.oclIsTypeOf(structure::OneWayRelationMember)">
@@ -1056,7 +1064,6 @@
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:element.oclAsType(structure::OneWayRelationMember)">
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="target" valueExpression="var:targetEntityType"/>
-                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:element.oclAsType(structure::RelationFeature).purifyRelation()"/>
               </firstModelOperations>
             </initialOperation>
             <edgeView name="edgeView"/>
@@ -1070,7 +1077,6 @@
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:targetEntityType">
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="relations" valueExpression="var:element"/>
-                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:element.oclAsType(structure::RelationFeature).purifyRelation()"/>
               </firstModelOperations>
             </initialOperation>
             <edgeView name="edgeView"/>
@@ -1084,11 +1090,6 @@
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:element.oclAsType(structure::TwoWayRelationMember)">
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="target" valueExpression="var:targetEntityType"/>
-                <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.target">
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="relations" valueExpression="aql:element.oclAsType(structure::TwoWayRelationMember).partner"/>
-                </subModelOperations>
-                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:element.oclAsType(structure::RelationFeature).purifyRelation()"/>
-                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:element.oclAsType(structure::TwoWayRelationMember).partner.purifyRelation()"/>
               </firstModelOperations>
             </initialOperation>
             <edgeView name="edgeView"/>
@@ -1100,14 +1101,8 @@
             <targetView name="targetView"/>
             <element name="element"/>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:targetEntityType">
-                <subModelOperations xsi:type="tool_1:SetValue" featureName="relations" valueExpression="var:element">
-                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:element.oclAsType(structure::TwoWayRelationMember).partner">
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="target" valueExpression="var:targetEntityType"/>
-                  </subModelOperations>
-                </subModelOperations>
-                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:element.oclAsType(structure::RelationFeature).purifyRelation()"/>
-                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:element.oclAsType(structure::TwoWayRelationMember).partner.purifyRelation()"/>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:element.oclAsType(structure::TwoWayRelationMember).partner">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="target" valueExpression="var:targetEntityType"/>
               </firstModelOperations>
             </initialOperation>
             <edgeView name="edgeView"/>
@@ -1369,7 +1364,7 @@
             </style>
           </subContainerMappings>
           <subContainerMappings name="TransferOperationCompartment" pasteDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.9/@ownedTools[name='pasteMemberToTransferObject']" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" semanticCandidatesExpression="var:self" domainClass="structure::TransferObjectType" dropDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.0/@ownedTools[name='dropOperation']" childrenPresentation="List">
-            <subNodeMappings name="TransferOperation" semanticCandidatesExpression="aql:self.operations" domainClass="operation::OperationReference">
+            <subNodeMappings name="TransferOperation" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.2/@ownedTools[name='deleteOperation']" semanticCandidatesExpression="aql:self.operations" domainClass="operation::OperationReference">
               <style xsi:type="style:SquareDescription" labelExpression="aql:self.getMember().getDisplayLabel()" labelColor="//@userColorsPalettes[name='Palette1']/@entries[name='TransferObjectMemberFont']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/action.png" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
                 <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
                 <color xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
@@ -1720,6 +1715,14 @@
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
+          <ownedTools xsi:type="tool:DeleteElementDescription" name="deleteOperation">
+            <element name="element"/>
+            <elementView name="elementView"/>
+            <containerView name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(operation::Operation).deleteOperation()"/>
+            </initialOperation>
+          </ownedTools>
         </toolSections>
         <toolSections name="reconnectRelations">
           <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectTargetMapping">
@@ -1757,7 +1760,6 @@
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:element.oclAsType(structure::OneWayRelationMember)">
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="target" valueExpression="var:target"/>
-                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:element.oclAsType(structure::RelationFeature).purifyRelation()"/>
               </firstModelOperations>
             </initialOperation>
             <edgeView name="edgeView"/>
@@ -1771,7 +1773,6 @@
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:target.oclAsType(structure::TransferObjectType)">
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="relations" valueExpression="var:element"/>
-                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:element.oclAsType(structure::RelationFeature).purifyRelation()"/>
               </firstModelOperations>
             </initialOperation>
             <edgeView name="edgeView"/>
@@ -3271,13 +3272,29 @@
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//type"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//ui"/>
       <subItemMappings name="ClassTree::Class" domainClass="structure::TransferObjectType" semanticCandidatesExpression="aql:self">
-        <defaultStyle labelExpression="aql:self.getFQName()">
-          <labelFormat>bold</labelFormat>
-          <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
-          <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
-        </defaultStyle>
+        <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(structure::EntityType)">
+          <style labelExpression="aql:self.getFQName()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/entity.png">
+            <labelFormat>bold</labelFormat>
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+          </style>
+        </conditionalStyles>
+        <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(structure::TransferObjectType) and self.isMapped()">
+          <style labelExpression="aql:self.getFQName()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/mappedtransferobject.png">
+            <labelFormat>bold</labelFormat>
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+          </style>
+        </conditionalStyles>
+        <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(structure::TransferObjectType) and not self.isMapped()">
+          <style labelExpression="aql:self.getFQName()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/unmappedtransferobject.png">
+            <labelFormat>bold</labelFormat>
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+          </style>
+        </conditionalStyles>
         <subItemMappings name="ClassTree::AttributeCompartment" domainClass="structure::TransferObjectType" semanticCandidatesExpression="aql:self">
-          <defaultStyle labelExpression="Attributes">
+          <defaultStyle labelExpression="Attributes" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/tree.gif">
             <labelFormat>italic</labelFormat>
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
@@ -3287,16 +3304,48 @@
               <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
               <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
             </defaultStyle>
+            <conditionalStyles predicateExpression="aql:self.isReadOnly()">
+              <style labelExpression="aql:self.getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute_ro.png">
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+                <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+              </style>
+            </conditionalStyles>
+            <delete name="Delete">
+              <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
+                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.deleteAttribute()"/>
+              </firstModelOperation>
+              <variables name="root" documentation="The semantic element of the tree."/>
+              <variables name="element" documentation="The currently edited element."/>
+            </delete>
           </subItemMappings>
           <subItemMappings name="ClassTree::InheritedAttribute" domainClass="structure::DataFeatureReference" semanticCandidatesExpression="aql:self.getAllInheritedAttributeReferences()">
             <defaultStyle labelExpression="aql:self.getMember().getDisplayLabel() + ' from ' + self.getMember().eContainer().oclAsType(namespace::NamedElement).name" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png">
               <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
               <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
             </defaultStyle>
+            <conditionalStyles predicateExpression="aql:self.getMember().isReadOnly()">
+              <style labelExpression="aql:self.getMember().getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute_ro.png">
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+                <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+              </style>
+            </conditionalStyles>
+            <delete name="NoDelete" precondition="aql:false">
+              <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self"/>
+              <variables name="root" documentation="The semantic element of the tree."/>
+              <variables name="element" documentation="The currently edited element."/>
+            </delete>
           </subItemMappings>
+          <delete name="NoDelete" precondition="aql:false">
+            <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self"/>
+            <variables name="root" documentation="The semantic element of the tree."/>
+            <variables name="element" documentation="The currently edited element."/>
+          </delete>
+          <popupMenus name="ClassTree::Class::CreateMenu" label="New...">
+            <menuItemDescriptions xsi:type="tool_1:MenuItemDescriptionReference" item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']/@subItemMappings[name='ClassTree%3A%3AClass']/@popupMenus.0/@menuItemDescriptions.0"/>
+          </popupMenus>
         </subItemMappings>
         <subItemMappings name="ClassTree::RelationCompartment" domainClass="structure::TransferObjectType" semanticCandidatesExpression="aql:self">
-          <defaultStyle labelExpression="Relations">
+          <defaultStyle labelExpression="Relations" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/tree.gif">
             <labelFormat>italic</labelFormat>
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
@@ -3336,6 +3385,13 @@
                 <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
               </style>
             </conditionalStyles>
+            <delete name="Delete">
+              <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
+                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.deleteRelation()"/>
+              </firstModelOperation>
+              <variables name="root" documentation="The semantic element of the tree."/>
+              <variables name="element" documentation="The currently edited element."/>
+            </delete>
           </subItemMappings>
           <subItemMappings name="ClassTree::InheritedRelation" domainClass="structure::RelationFeatureReference" semanticCandidatesExpression="aql:self.getAllInheritedRelationReferences()">
             <defaultStyle labelExpression="aql:self.getMember().getSimpleDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png">
@@ -3372,10 +3428,25 @@
                 <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
               </style>
             </conditionalStyles>
+            <delete name="NoDelete" precondition="aql:false">
+              <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self"/>
+              <variables name="root" documentation="The semantic element of the tree."/>
+              <variables name="element" documentation="The currently edited element."/>
+            </delete>
           </subItemMappings>
+          <delete name="NoDelete" precondition="aql:false">
+            <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self"/>
+            <variables name="root" documentation="The semantic element of the tree."/>
+            <variables name="element" documentation="The currently edited element."/>
+          </delete>
+          <popupMenus name="ClassTree::Class::CreateMenu" label="New...">
+            <menuItemDescriptions xsi:type="tool_1:MenuItemDescriptionReference" item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']/@subItemMappings[name='ClassTree%3A%3AClass']/@popupMenus.0/@menuItemDescriptions.1"/>
+            <menuItemDescriptions xsi:type="tool_1:MenuItemDescriptionReference" item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']/@subItemMappings[name='ClassTree%3A%3AClass']/@popupMenus.0/@menuItemDescriptions.2"/>
+            <menuItemDescriptions xsi:type="tool_1:MenuItemDescriptionReference" item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']/@subItemMappings[name='ClassTree%3A%3AClass']/@popupMenus.0/@menuItemDescriptions.3"/>
+          </popupMenus>
         </subItemMappings>
         <subItemMappings name="ClassTree::OperationCompartment" domainClass="structure::TransferObjectType" semanticCandidatesExpression="aql:self">
-          <defaultStyle labelExpression="Operations">
+          <defaultStyle labelExpression="Operations" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/tree.gif">
             <labelFormat>italic</labelFormat>
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
@@ -3391,6 +3462,13 @@
                 <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
               </style>
             </conditionalStyles>
+            <delete name="Delete">
+              <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
+                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self."/>
+              </firstModelOperation>
+              <variables name="root" documentation="The semantic element of the tree."/>
+              <variables name="element" documentation="The currently edited element."/>
+            </delete>
           </subItemMappings>
           <subItemMappings name="ClassTree::InheritedOperation" domainClass="operation::OperationReference" semanticCandidatesExpression="aql:self.getVisibleInheritedOperationReferences()">
             <defaultStyle labelExpression="aql:self.getMember().getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/action.png">
@@ -3403,8 +3481,247 @@
                 <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
               </style>
             </conditionalStyles>
+            <delete name="NoDelete" precondition="aql:false">
+              <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self"/>
+              <variables name="root" documentation="The semantic element of the tree."/>
+              <variables name="element" documentation="The currently edited element."/>
+            </delete>
           </subItemMappings>
+          <delete name="NoDelete" precondition="aql:false">
+            <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self"/>
+            <variables name="root" documentation="The semantic element of the tree."/>
+            <variables name="element" documentation="The currently edited element."/>
+          </delete>
+          <popupMenus name="ClassTree::Class::CreateMenu" label="New...">
+            <menuItemDescriptions xsi:type="tool_1:MenuItemDescriptionReference" item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']/@subItemMappings[name='ClassTree%3A%3AClass']/@popupMenus.0/@menuItemDescriptions.4"/>
+            <menuItemDescriptions xsi:type="tool_1:MenuItemDescriptionReference" item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']/@subItemMappings[name='ClassTree%3A%3AClass']/@popupMenus.0/@menuItemDescriptions.5"/>
+          </popupMenus>
         </subItemMappings>
+        <delete name="NoDelete" precondition="aql:false">
+          <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self"/>
+          <variables name="root" documentation="The semantic element of the tree."/>
+          <variables name="element" documentation="The currently edited element."/>
+        </delete>
+        <popupMenus name="ClassTree::Class::CreateMenu" label="New...">
+          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="ClassTree::Class::CreateMenu::Attribute" label="Attribute">
+            <view name="views"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:Let" variableName="attr" valueExpression="aql:self.createAttribute()">
+                <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:attr">
+                  <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="Attribute Dialog">
+                    <buttons labelExpression="Cancel" closeDialogOnClick="true">
+                      <initialOperation>
+                        <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:attr">
+                          <subModelOperations xsi:type="tool_1:RemoveElement"/>
+                        </firstModelOperations>
+                      </initialOperation>
+                    </buttons>
+                    <buttons labelExpression="OK" isEnabledExpression="aql:self.oclAsType(structure::DataMember).dataType &lt;> null" default="true" closeDialogOnClick="true">
+                      <initialOperation>
+                        <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:attr">
+                          <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.name.trim().size() = 0">
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName('attribute')"/>
+                          </subModelOperations>
+                        </firstModelOperations>
+                      </initialOperation>
+                    </buttons>
+                    <page name="Default Page" domainClass="structure::DataMember" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']/@subItemMappings[name='ClassTree%3A%3AClass']/@popupMenus.0/@menuItemDescriptions.0/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.0 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']/@subItemMappings[name='ClassTree%3A%3AClass']/@popupMenus.0/@menuItemDescriptions.0/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.1"/>
+                    <groups name="EntityAttributeGroup" labelExpression="Group" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType)" extends="//@extensions.4/@categories.1/@groups.0">
+                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
+                    </groups>
+                    <groups name="TransferAttributeGroup" labelExpression="Group" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType)" extends="//@extensions.5/@categories.1/@groups.0">
+                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
+                    </groups>
+                  </subModelOperations>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </menuItemDescriptions>
+          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="ClassTree::Class::CreateMenu::OneWayRelationEntity" label="Unidirectional association" precondition="aql:self.oclIsTypeOf(structure::EntityType)">
+            <view name="views">
+              <subVariables xsi:type="tool_1:SelectModelElementVariable" name="target" candidatesExpression="aql:views.target.getAllInstancesOf(structure::EntityType)->concat(views.target.getAllInstancesOf(namespace::Namespace))" tree="true" rootExpression="aql:views.target.getModel()" childrenExpression="aql:self.oclAsType(namespace::Namespace).elements" message="Select the target of the association."/>
+            </view>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:Let" variableName="relation" valueExpression="aql:self.createOneWayRelation(target)">
+                <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:relation">
+                  <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="Relation Dialog">
+                    <buttons labelExpression="Cancel" closeDialogOnClick="true">
+                      <initialOperation>
+                        <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:relation">
+                          <subModelOperations xsi:type="tool_1:RemoveElement"/>
+                        </firstModelOperations>
+                      </initialOperation>
+                    </buttons>
+                    <buttons labelExpression="OK" isEnabledExpression="aql:self.oclAsType(structure::RelationFeature).target &lt;> null" default="true" closeDialogOnClick="true">
+                      <initialOperation>
+                        <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:relation">
+                          <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.name.trim().size() = 0">
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
+                          </subModelOperations>
+                        </firstModelOperations>
+                      </initialOperation>
+                    </buttons>
+                    <page name="Default Page" domainClass="structure::ReferenceTypedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']/@subItemMappings[name='ClassTree%3A%3AClass']/@popupMenus.0/@menuItemDescriptions.1/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.0 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']/@subItemMappings[name='ClassTree%3A%3AClass']/@popupMenus.0/@menuItemDescriptions.1/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.1"/>
+                    <groups name="OneWayRelationGroup" labelExpression="Group" domainClass="structure::ReferenceTypedElement" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType)" extends="//@extensions.4/@categories.2/@groups.0">
+                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
+                    </groups>
+                    <groups name="TransferRelationGroup" labelExpression="Group" domainClass="structure::ReferenceTypedElement" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType)" extends="//@extensions.5/@categories.2/@groups.0">
+                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
+                    </groups>
+                  </subModelOperations>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </menuItemDescriptions>
+          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="ClassTree::Class::CreateMenu::OneWayRelationTransferObject" label="Unidirectional association" precondition="aql:self.oclIsTypeOf(structure::TransferObjectType)">
+            <view name="views">
+              <subVariables xsi:type="tool_1:SelectModelElementVariable" name="target" candidatesExpression="aql:views.target.getAllInstancesOf(structure::TransferObjectType)->concat(views.target.getAllInstancesOf(namespace::Namespace))" tree="true" rootExpression="aql:views.target.getModel()" childrenExpression="aql:self.oclAsType(namespace::Namespace).elements" message="Select the target of the association."/>
+            </view>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:Let" variableName="relation" valueExpression="aql:self.createOneWayRelation(target)">
+                <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:relation">
+                  <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="Relation Dialog">
+                    <buttons labelExpression="Cancel" closeDialogOnClick="true">
+                      <initialOperation>
+                        <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:relation">
+                          <subModelOperations xsi:type="tool_1:RemoveElement"/>
+                        </firstModelOperations>
+                      </initialOperation>
+                    </buttons>
+                    <buttons labelExpression="OK" isEnabledExpression="aql:self.oclAsType(structure::RelationFeature).target &lt;> null" default="true" closeDialogOnClick="true">
+                      <initialOperation>
+                        <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:relation">
+                          <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.name.trim().size() = 0">
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
+                          </subModelOperations>
+                        </firstModelOperations>
+                      </initialOperation>
+                    </buttons>
+                    <page name="Default Page" domainClass="structure::ReferenceTypedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']/@subItemMappings[name='ClassTree%3A%3AClass']/@popupMenus.0/@menuItemDescriptions.2/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.0 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']/@subItemMappings[name='ClassTree%3A%3AClass']/@popupMenus.0/@menuItemDescriptions.2/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.1"/>
+                    <groups name="OneWayRelationGroup" labelExpression="Group" domainClass="structure::ReferenceTypedElement" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType)" extends="//@extensions.4/@categories.2/@groups.0">
+                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
+                    </groups>
+                    <groups name="TransferRelationGroup" labelExpression="Group" domainClass="structure::ReferenceTypedElement" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType)" extends="//@extensions.5/@categories.2/@groups.0">
+                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
+                    </groups>
+                  </subModelOperations>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </menuItemDescriptions>
+          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="ClassTree::Class::CreateMenu::TwoWayRelation" label="Bidirectional association" precondition="aql:self.oclIsTypeOf(structure::EntityType)">
+            <view name="views">
+              <subVariables xsi:type="tool_1:SelectModelElementVariable" name="target" candidatesExpression="aql:views.target.getAllInstancesOf(structure::TransferObjectType)->concat(views.target.getAllInstancesOf(namespace::Namespace))" tree="true" rootExpression="aql:views.target.getModel()" childrenExpression="aql:self.oclAsType(namespace::Namespace).elements" message="Select the target of the association."/>
+            </view>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:Let" variableName="relation" valueExpression="aql:self.createTwoWayRelation(target)">
+                <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:relation">
+                  <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="Relation Dialog">
+                    <buttons labelExpression="Cancel" closeDialogOnClick="true">
+                      <initialOperation>
+                        <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
+                          <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:relation.partner">
+                            <subModelOperations xsi:type="tool_1:RemoveElement"/>
+                          </subModelOperations>
+                          <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:relation">
+                            <subModelOperations xsi:type="tool_1:RemoveElement"/>
+                          </subModelOperations>
+                        </firstModelOperations>
+                      </initialOperation>
+                    </buttons>
+                    <buttons labelExpression="OK" default="true" closeDialogOnClick="true">
+                      <initialOperation>
+                        <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:relation">
+                          <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.name.trim().size() = 0">
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
+                          </subModelOperations>
+                          <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.partner">
+                            <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.name.trim().size() = 0">
+                              <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
+                            </subModelOperations>
+                          </subModelOperations>
+                        </firstModelOperations>
+                      </initialOperation>
+                    </buttons>
+                    <page name="Default Page" domainClass="structure::ReferenceTypedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']/@subItemMappings[name='ClassTree%3A%3AClass']/@popupMenus.0/@menuItemDescriptions.3/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.0 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']/@subItemMappings[name='ClassTree%3A%3AClass']/@popupMenus.0/@menuItemDescriptions.3/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.1"/>
+                    <groups name="SourceGroup" extends="//@extensions.4/@categories.3/@groups.0"/>
+                    <groups name="TargetGroup" extends="//@extensions.4/@categories.3/@groups.2"/>
+                  </subModelOperations>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </menuItemDescriptions>
+          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="ClassTree::Class::CreateMenu::Action" label="Action">
+            <view name="views"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:Let" variableName="operation" valueExpression="aql:self.createOperation(null)">
+                <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:operation">
+                  <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="Enter new operation name">
+                    <buttons labelExpression="Cancel" closeDialogOnClick="true">
+                      <initialOperation>
+                        <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:operation">
+                          <subModelOperations xsi:type="tool_1:RemoveElement"/>
+                        </firstModelOperations>
+                      </initialOperation>
+                    </buttons>
+                    <buttons labelExpression="OK" default="true" closeDialogOnClick="true">
+                      <initialOperation>
+                        <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:operation">
+                          <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.name.trim().size() = 0">
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName('action')"/>
+                          </subModelOperations>
+                        </firstModelOperations>
+                      </initialOperation>
+                    </buttons>
+                    <page name="Default Page" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']/@subItemMappings[name='ClassTree%3A%3AClass']/@popupMenus.0/@menuItemDescriptions.4/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.0 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']/@subItemMappings[name='ClassTree%3A%3AClass']/@popupMenus.0/@menuItemDescriptions.4/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.1"/>
+                    <groups name="EntityPropertiesGroup" labelExpression="Group" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" extends="//@extensions.1/@categories.1/@groups.0">
+                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
+                    </groups>
+                    <groups name="TransferObjectPropertiesGroup" labelExpression="Group" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" extends="//@extensions.1/@categories.1/@groups.5">
+                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
+                    </groups>
+                  </subModelOperations>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </menuItemDescriptions>
+          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="ClassTree::Class::CreateMenu::Function" label="Function">
+            <view name="views">
+              <subVariables xsi:type="tool_1:SelectModelElementVariable" name="output" candidatesExpression="aql:views.target.getAllInstancesOf(structure::TransferObjectType)->concat(views.target.getAllInstancesOf(namespace::Namespace))" tree="true" rootExpression="aql:views.target.getModel()" childrenExpression="aql:self.oclAsType(namespace::Namespace).elements" message="Select the output of the operation."/>
+            </view>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:Let" variableName="operation" valueExpression="aql:self.createOperation(output)">
+                <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:operation">
+                  <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="Enter new operation name">
+                    <buttons labelExpression="Cancel" closeDialogOnClick="true">
+                      <initialOperation>
+                        <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:operation">
+                          <subModelOperations xsi:type="tool_1:RemoveElement"/>
+                        </firstModelOperations>
+                      </initialOperation>
+                    </buttons>
+                    <buttons labelExpression="OK" default="true" closeDialogOnClick="true">
+                      <initialOperation>
+                        <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:operation">
+                          <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.name.trim().size() = 0">
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName('action')"/>
+                          </subModelOperations>
+                        </firstModelOperations>
+                      </initialOperation>
+                    </buttons>
+                    <page name="Default Page" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']/@subItemMappings[name='ClassTree%3A%3AClass']/@popupMenus.0/@menuItemDescriptions.5/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.0 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']/@subItemMappings[name='ClassTree%3A%3AClass']/@popupMenus.0/@menuItemDescriptions.5/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.1"/>
+                    <groups name="EntityPropertiesGroup" labelExpression="Group" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" extends="//@extensions.1/@categories.1/@groups.0">
+                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
+                    </groups>
+                    <groups name="TransferObjectPropertiesGroup" labelExpression="Group" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" extends="//@extensions.1/@categories.1/@groups.5">
+                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
+                    </groups>
+                  </subModelOperations>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </menuItemDescriptions>
+        </popupMenus>
       </subItemMappings>
     </ownedRepresentations>
     <ownedJavaExtensions qualifiedClassName="hu.blackbelt.judo.meta.esm.designer.Services"/>
@@ -3551,7 +3868,8 @@
       </groups>
     </categories>
     <categories name="Operation">
-      <pages name="OperationMain" labelExpression="Operation" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.0 //@extensions.1/@categories.1/@groups.5 //@extensions.1/@categories.1/@groups.6">
+      <pages name="OperationMain" labelExpression="Operation" domainClass="operation::InheritedOperationReference" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.0 //@extensions.1/@categories.1/@groups.5 //@extensions.1/@categories.1/@groups.6"/>
+      <pages name="OperationMain" labelExpression="Operation" domainClass="operation::Operation" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.0 //@extensions.1/@categories.1/@groups.5 //@extensions.1/@categories.1/@groups.6">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(operation::OperationReference).getMember().moveUp()"/>
@@ -3563,30 +3881,8 @@
           </initialOperation>
         </actions>
       </pages>
-      <pages name="OperationInputOutpuPage" labelExpression="Input/Output" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.1 //@extensions.1/@categories.1/@groups.2">
-        <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(operation::OperationReference).getMember().moveUp()"/>
-          </initialOperation>
-        </actions>
-        <actions tooltipExpression="Move down" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/down.gif">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(operation::OperationReference).getMember().moveDown()"/>
-          </initialOperation>
-        </actions>
-      </pages>
-      <pages name="OperationBodyPage" labelExpression="Body" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().operationType = operation::OperationType::INSTANCE or self.getMember().operationType = operation::OperationType::STATIC" groups="//@extensions.1/@categories.1/@groups.4">
-        <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(operation::OperationReference).getMember().moveUp()"/>
-          </initialOperation>
-        </actions>
-        <actions tooltipExpression="Move down" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/down.gif">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(operation::OperationReference).getMember().moveDown()"/>
-          </initialOperation>
-        </actions>
-      </pages>
+      <pages name="OperationInputOutpuPage" labelExpression="Input/Output" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.1 //@extensions.1/@categories.1/@groups.2"/>
+      <pages name="OperationBodyPage" labelExpression="Body" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().operationType = operation::OperationType::INSTANCE or self.getMember().operationType = operation::OperationType::STATIC" groups="//@extensions.1/@categories.1/@groups.4"/>
       <pages name="OperationFaultsPage" labelExpression="Faults" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:false" groups="//@extensions.1/@categories.1/@groups.3" indented="true"/>
       <groups name="Operation::EntityPropertiesGroup" labelExpression="aql:'Properties of ' + self.getMember().getDisplayLabel()" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType)">
         <controls xsi:type="properties:TextDescription" name="Operation::EntityPropertiesGroup::Name" labelExpression="Name:" helpExpression="The name is used for identification of the element within its container." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().name">
@@ -4241,7 +4537,8 @@
       </groups>
     </categories>
     <categories name="EntityAttribute">
-      <pages name="EntityAttribute::Main" labelExpression="Attribute" domainClass="structure::DataFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType)" groups="//@extensions.4/@categories.1/@groups.0 //@extensions.4/@categories.1/@groups.1 //@extensions.4/@categories.1/@groups.2">
+      <pages name="EntityInheritedAttribute::Main" labelExpression="Attribute" domainClass="structure::InheritedDataFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType)" groups="//@extensions.4/@categories.1/@groups.0 //@extensions.4/@categories.1/@groups.1 //@extensions.4/@categories.1/@groups.2"/>
+      <pages name="EntityAttribute::Main" labelExpression="Attribute" domainClass="structure::DataFeature" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType)" groups="//@extensions.4/@categories.1/@groups.0 //@extensions.4/@categories.1/@groups.1 //@extensions.4/@categories.1/@groups.2">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember().moveUp()"/>
@@ -4339,7 +4636,8 @@
       </groups>
     </categories>
     <categories name="OneWayRelation">
-      <pages name="OneWayRelation::Main" labelExpression="Relation" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.getMember().oclIsTypeOf(structure::OneWayRelationMember)" groups="//@extensions.4/@categories.2/@groups.0 //@extensions.4/@categories.2/@groups.2 //@extensions.4/@categories.2/@groups.1">
+      <pages name="OneWayInheritedRelation::Main" labelExpression="Relation" domainClass="structure::InheritedRelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.getMember().oclIsTypeOf(structure::OneWayRelationMember)" groups="//@extensions.4/@categories.2/@groups.0 //@extensions.4/@categories.2/@groups.2 //@extensions.4/@categories.2/@groups.1"/>
+      <pages name="OneWayRelation::Main" labelExpression="Relation" domainClass="structure::RelationFeature" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.getMember().oclIsTypeOf(structure::OneWayRelationMember)" groups="//@extensions.4/@categories.2/@groups.0 //@extensions.4/@categories.2/@groups.2 //@extensions.4/@categories.2/@groups.1">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember().moveUp()"/>
@@ -4351,18 +4649,7 @@
           </initialOperation>
         </actions>
       </pages>
-      <pages name="OneWayRelation::CRUD" labelExpression="CRUD" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.getMember().oclIsTypeOf(structure::OneWayRelationMember)" groups="//@extensions.4/@categories.2/@groups.3">
-        <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember().moveUp()"/>
-          </initialOperation>
-        </actions>
-        <actions tooltipExpression="Move down" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/down.gif">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember().moveDown()"/>
-          </initialOperation>
-        </actions>
-      </pages>
+      <pages name="OneWayRelation::CRUD" labelExpression="CRUD" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.getMember().oclIsTypeOf(structure::OneWayRelationMember)" groups="//@extensions.4/@categories.2/@groups.3"/>
       <groups name="OneWayRelation::BasicGroup" labelExpression="aql:'Properties of ' + self.getMember().getFQName() + ' ' + self.getMember().getCRUDLabel()" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:TextDescription" name="OneWayRelation::BasicGroup::Name" labelExpression="Name:" helpExpression="The name is used for identification of the association within the entity. The name of the association is commonly referred to as role name." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().name">
           <initialOperation>
@@ -4374,7 +4661,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:LabelDescription" name="OneWayRelation::BasicGroup::Target" labelExpression="Target:" helpExpression="The qualified name of the target entity." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().target.getFQName()">
+        <controls xsi:type="properties:LabelDescription" name="OneWayRelation::BasicGroup::Target" labelExpression="Target:" helpExpression="The qualified name of the target entity." valueExpression="aql:self.getMember().target.getFQName()">
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
@@ -4525,7 +4812,8 @@
       </groups>
     </categories>
     <categories name="TwoWayRelation">
-      <pages name="TwoWayRelation::Main" labelExpression="Relation" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.getMember().oclIsTypeOf(structure::TwoWayRelationMember)" groups="//@extensions.4/@categories.3/@groups.1 //@extensions.4/@categories.3/@groups.3">
+      <pages name="TwoWayInheritedRelation::Main" labelExpression="Relation" domainClass="structure::InheritedRelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.getMember().oclIsTypeOf(structure::TwoWayRelationMember)" groups="//@extensions.4/@categories.3/@groups.1 //@extensions.4/@categories.3/@groups.3"/>
+      <pages name="TwoWayRelation::Main" labelExpression="Relation" domainClass="structure::RelationFeature" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.getMember().oclIsTypeOf(structure::TwoWayRelationMember)" groups="//@extensions.4/@categories.3/@groups.1 //@extensions.4/@categories.3/@groups.3">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember().moveUp()"/>
@@ -4537,18 +4825,7 @@
           </initialOperation>
         </actions>
       </pages>
-      <pages name="TwoWayRelation::CRUD" labelExpression="CRUD" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.getMember().oclIsTypeOf(structure::TwoWayRelationMember)" groups="//@extensions.4/@categories.3/@groups.4 //@extensions.4/@categories.3/@groups.5">
-        <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember().moveUp()"/>
-          </initialOperation>
-        </actions>
-        <actions tooltipExpression="Move down" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/down.gif">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember().moveDown()"/>
-          </initialOperation>
-        </actions>
-      </pages>
+      <pages name="TwoWayRelation::CRUD" labelExpression="CRUD" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.getMember().oclIsTypeOf(structure::TwoWayRelationMember)" groups="//@extensions.4/@categories.3/@groups.4 //@extensions.4/@categories.3/@groups.5"/>
       <groups name="TwoWayRelation::BasicSourceGroup" labelExpression="aql:'Properties of ' + self.getMember().getFQName() + ' ' + self.getMember().getCRUDLabel()" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:TextDescription" name="TwoWayRelation::SourceGroup::Name" extends="//@extensions.4/@categories.2/@groups.0/@controls.0">
           <initialOperation>
@@ -4633,7 +4910,8 @@
       </groups>
     </categories>
     <categories name="TransferObjectAttribute">
-      <pages name="TransferObjectAttribute::Main" labelExpression="Attribute" domainClass="structure::DataFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.1/@groups.0 //@extensions.5/@categories.1/@groups.1 //@extensions.5/@categories.1/@groups.2 //@extensions.5/@categories.1/@groups.3 //@extensions.5/@categories.1/@groups.4">
+      <pages name="TransferObjectInheritedAttribute::Main" labelExpression="Attribute" domainClass="structure::InheritedDataFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.1/@groups.0 //@extensions.5/@categories.1/@groups.1 //@extensions.5/@categories.1/@groups.2 //@extensions.5/@categories.1/@groups.3 //@extensions.5/@categories.1/@groups.4"/>
+      <pages name="TransferObjectAttribute::Main" labelExpression="Attribute" domainClass="structure::DataFeature" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.1/@groups.0 //@extensions.5/@categories.1/@groups.1 //@extensions.5/@categories.1/@groups.2 //@extensions.5/@categories.1/@groups.3 //@extensions.5/@categories.1/@groups.4">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember().moveUp()"/>
@@ -4704,7 +4982,8 @@
       </groups>
     </categories>
     <categories name="TransferObjectRelation">
-      <pages name="TransferObjectRelation::Main" labelExpression="Relation" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.2/@groups.0 //@extensions.5/@categories.2/@groups.2 //@extensions.5/@categories.2/@groups.3 //@extensions.5/@categories.2/@groups.1">
+      <pages name="TransferObjectInheritedRelation::Main" labelExpression="Relation" domainClass="structure::InheritedRelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.2/@groups.0 //@extensions.5/@categories.2/@groups.2 //@extensions.5/@categories.2/@groups.3 //@extensions.5/@categories.2/@groups.1"/>
+      <pages name="TransferObjectRelation::Main" labelExpression="Relation" domainClass="structure::RelationFeature" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.2/@groups.0 //@extensions.5/@categories.2/@groups.2 //@extensions.5/@categories.2/@groups.3 //@extensions.5/@categories.2/@groups.1">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember().moveUp()"/>
@@ -4716,18 +4995,7 @@
           </initialOperation>
         </actions>
       </pages>
-      <pages name="TransferObjectRelation::CRUD" labelExpression="CRUD" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getMember().memberType &lt;> structure::MemberType::TRANSIENT" groups="//@extensions.5/@categories.2/@groups.4">
-        <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember().moveUp()"/>
-          </initialOperation>
-        </actions>
-        <actions tooltipExpression="Move down" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/down.gif">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember().moveDown()"/>
-          </initialOperation>
-        </actions>
-      </pages>
+      <pages name="TransferObjectRelation::CRUD" labelExpression="CRUD" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getMember().memberType &lt;> structure::MemberType::TRANSIENT" groups="//@extensions.5/@categories.2/@groups.4"/>
       <groups name="TransferObjectRelation::BasicGroup" labelExpression="aql:'Properties of ' + self.getMember().getFQName() + ' ' + self.getMember().getCRUDLabel()" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:TextDescription" name="TransferObjectRelation::BasicGroup::Name" helpExpression="The name is used for identification of the association within the transfer object. The name of the association is commonly referred to as role name." extends="//@extensions.4/@categories.2/@groups.0/@controls.0">
           <initialOperation>

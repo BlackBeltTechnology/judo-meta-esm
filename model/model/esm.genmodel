@@ -145,11 +145,11 @@
         <genOperations ecoreOperation="esm.ecore#//structure/ReferenceTypedElement/getCRUDLabel"
             body="String tmp = &quot;{&quot;;&#xA;if (this.isCreateAllowed()) tmp += &quot;C,&quot;;&#xA;tmp += &quot;R&quot;;&#xA;if (this.isUpdateAllowed()) tmp += &quot;,U&quot;;&#xA;if (this.isDeleteAllowed()) tmp += &quot;,D&quot;;&#xA;tmp += &quot;}&quot;; &#xA;&#xA;return tmp;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/ReferenceTypedElement/isCreateAllowed"
-            body="if (this.getTarget().isAbstract()) return false;&#xA;if (this.isTargetDefinedCRUD()) return this.getTarget().isCreateable();&#xA;return this.isCreateable();"/>
+            body="if (this.getTarget() == null) return false;&#xA;if (this.getTarget().isAbstract()) return false;&#xA;if (this.isTargetDefinedCRUD()) return this.getTarget().isCreateable();&#xA;return this.isCreateable();"/>
         <genOperations ecoreOperation="esm.ecore#//structure/ReferenceTypedElement/isUpdateAllowed"
-            body="if (this.isTargetDefinedCRUD()) return this.getTarget().isUpdateable();&#xA;return this.isUpdateable();"/>
+            body="if (this.getTarget() == null) return false;&#xA;if (this.isTargetDefinedCRUD()) return this.getTarget().isUpdateable();&#xA;return this.isUpdateable();"/>
         <genOperations ecoreOperation="esm.ecore#//structure/ReferenceTypedElement/isDeleteAllowed"
-            body="if (this.isTargetDefinedCRUD()) return this.getTarget().isDeleteable();&#xA;return this.isDeleteable();"/>
+            body="if (this.getTarget() == null) return false;&#xA;if (this.isTargetDefinedCRUD()) return this.getTarget().isDeleteable();&#xA;return this.isDeleteable();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/StaticNavigation">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/StaticNavigation/getterExpression"/>
