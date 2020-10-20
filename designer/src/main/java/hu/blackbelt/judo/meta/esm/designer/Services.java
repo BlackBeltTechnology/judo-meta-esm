@@ -1017,6 +1017,10 @@ public class Services {
 
 		if (target == null) return self;
 
+		if (!source.isMapped()) {
+			relation.setRelationKind(RelationKind.AGGREGATION);
+		}
+
 		if (!target.isMapped()) {
 			relation.setMemberType(MemberType.TRANSIENT);
 			relation.setRelationKind(RelationKind.AGGREGATION);
