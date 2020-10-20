@@ -143,7 +143,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/ReferenceTypedElement/deleteable"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/ReferenceTypedElement/targetDefinedCRUD"/>
         <genOperations ecoreOperation="esm.ecore#//structure/ReferenceTypedElement/getCRUDLabel"
-            body="String tmp = &quot;{&quot;;&#xA;if (this.isCreateAllowed()) tmp += &quot;C,&quot;;&#xA;tmp += &quot;R&quot;;&#xA;if (this.isUpdateAllowed()) tmp += &quot;,U&quot;;&#xA;if (this.isDeleteAllowed()) tmp += &quot;,D&quot;;&#xA;tmp += &quot;}&quot;; &#xA;&#xA;return tmp;"/>
+            body="String tmp = &quot;&quot;;&#xA;&#xA;if (this.isCreateAllowed() || this.isUpdateAllowed() || this.isDeleteAllowed()) {&#xA;&#x9;tmp += &quot;{&quot;;&#xA;&#x9;if (this.isCreateAllowed()) tmp += &quot;C&quot;;&#xA;&#x9;if (this.isCreateAllowed() &amp;&amp; (this.isUpdateAllowed() || this.isDeleteAllowed())) tmp += &quot;,&quot;;&#xA;&#xA;&#x9;if (this.isUpdateAllowed()) tmp += &quot;U&quot;;&#xA;&#x9;if (this.isUpdateAllowed() &amp;&amp; this.isDeleteAllowed()) tmp += &quot;,&quot;;&#xA;&#xA;&#x9;if (this.isDeleteAllowed()) tmp += &quot;D&quot;;&#xA;&#x9;tmp += &quot;}&quot;; &#xA;}&#xA;&#xA;return tmp;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/ReferenceTypedElement/isCreateAllowed"
             body="if (this.getTarget() == null) return false;&#xA;if (this.getTarget().isAbstract()) return false;&#xA;if (this.isTargetDefinedCRUD()) return this.getTarget().isCreateable();&#xA;return this.isCreateable();"/>
         <genOperations ecoreOperation="esm.ecore#//structure/ReferenceTypedElement/isUpdateAllowed"
@@ -217,7 +217,7 @@
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/getDisplayLabel"
             body="return this.getSimpleDisplayLabel();"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/getLineDisplayLabel"
-            body="String tmp = this.getCardinalityLabel() + System.lineSeparator();&#xA;if (this.getMemberType() == MemberType.DERIVED) tmp += &quot;/&quot;;&#xA;tmp += this.getName();&#xA;if (this.getMemberType() != MemberType.TRANSIENT &amp;&amp; !this.isTargetDefinedCRUD()) tmp += System.lineSeparator() + this.getCRUDLabel();&#xA;&#xA;return tmp;"/>
+            body="String tmp = this.getCardinalityLabel() + System.lineSeparator();&#xA;if (this.getMemberType() == MemberType.DERIVED) tmp += &quot;/&quot;;&#xA;tmp += this.getName();&#xA;if (this.getMemberType() != MemberType.TRANSIENT) tmp += System.lineSeparator() + this.getCRUDLabel();&#xA;&#xA;return tmp;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/getSeparator"
             body="return &quot;.&quot;;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/isReadOnly"
