@@ -424,7 +424,7 @@
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//accesspoint/Access">
         <genOperations ecoreOperation="esm.ecore#//accesspoint/Access/getLineDisplayLabel"
-            body="String tmp = this.getCardinalityLabel();&#xA;tmp += System.lineSeparator() + this.getName();&#xA;if (!this.isTargetDefinedCRUD()) tmp += System.lineSeparator() + this.getCRUDLabel();&#xA;&#xA;return tmp;"/>
+            body="String tmp = this.getCardinalityLabel();&#xA;tmp += System.lineSeparator() + this.getName();&#xA;tmp += System.lineSeparator() + this.getCRUDLabel();&#xA;&#xA;return tmp;"/>
         <genOperations ecoreOperation="esm.ecore#//accesspoint/Access/getSeparator"
             body="return &quot;.&quot;;"/>
       </genClasses>
