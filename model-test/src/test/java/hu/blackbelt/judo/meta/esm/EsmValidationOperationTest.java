@@ -154,7 +154,6 @@ public class EsmValidationOperationTest {
 		runEpsilon(ImmutableList.of("AbstractOperationIsValid|Operation: child.operation2 cannot be abstract, if it has non abstract bases.",
 				"AbstractOperationIsValid|Operation: child.operation1 cannot be abstract, if it has non abstract bases."),
 				ImmutableList.of("AbstractOperationCannotHaveImplementation|Abstract operation: child.operation4 should not have implementation.",
-						"AbstractOperationCannotHaveImplementation|Abstract operation: child.operation3 should not have implementation.",
 						"BindingIsNotDefinedIfAbstract|Abstract operation: child.operation5 should not have binding."));
 	}
 	
@@ -216,8 +215,7 @@ public class EsmValidationOperationTest {
 				"InstanceOperationBelongsToEntityType|Container of instance operation: unmapped.operation1 must be an entity type",
 				"AbstractOperationBelongsToEntityType|Container of abstract operation: unmapped.operation2 must be an abstract entity type"),
 				ImmutableList.of(
-						"MappedOperationShouldNotHaveImplementation|Mapped operation: mapped.operation3 should not have implementation.",
-						"AbstractOperationCannotHaveImplementation|Abstract operation: unmapped.operation2 should not have implementation."
+						"MappedOperationShouldNotHaveImplementation|Mapped operation: mapped.operation3 should not have implementation."
 						));
 	}
 	

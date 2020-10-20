@@ -20,7 +20,7 @@ context ESM!Operation {
     
     critique AbstractOperationCannotHaveImplementation {
 		guard: self.satisfies("AbstractOperationIsValid")
-		check: not self.customImplementation and (self.body.isUndefined() or self.body.trim().length() == 0)
+		check: self.body.isUndefined() or self.body.trim().length() == 0
 		message: "Abstract operation: " + self.eContainer.name + "." + self.name + " should not have implementation."
 	}
 	
