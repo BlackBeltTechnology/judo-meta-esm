@@ -1280,7 +1280,8 @@ public class EsmValidationStructureTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
-				"ContainerHasMappingIfMapped|Container of mapped one way relation: bound (in: transferObject) must have mapping."),
+				"ContainerHasMappingIfMapped|Container of mapped one way relation: bound (in: transferObject) must have mapping.",
+				"AggregationIfContainerIsUnmapped|Unmapped transfer object type: transferObject can only have aggregation kind relations. bound is not aggregation."),
 				Collections.emptyList());
 	}
 

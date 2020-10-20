@@ -40,5 +40,11 @@ context ESM!RelationFeature {
 		check: not self.target.mapping.target.isAbstract()
 		message: "Creatable relation's (" + self.name + ") target must be mapped to non abstract entity type: " + self.target.mapping.target.name
 	}
+  
+    constraint AggregationIfContainerIsUnmapped {
+		guard: not self.eContainer.isMapped()
+		check: self.isAggregation()
+		message: "Unmapped transfer object type: " + self.eContainer.name + " can only have aggregation kind relations. " + self.name + " is not aggregation."
+	}
 }
     
