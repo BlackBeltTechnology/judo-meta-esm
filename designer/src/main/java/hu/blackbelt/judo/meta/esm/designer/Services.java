@@ -876,6 +876,7 @@ public class Services {
 		
 		op.setBinding("");
 		op.setBody("");
+		op.setCustomImplementation(false);
 		
 		if (!(self instanceof EntityType)) {
 			op.setOperationType(OperationType.STATIC);

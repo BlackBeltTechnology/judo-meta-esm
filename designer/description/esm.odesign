@@ -332,10 +332,14 @@
                       </initialOperation>
                     </buttons>
                     <page name="Default Page" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.5/@ownedTools[name='createAction']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.0 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.5/@ownedTools[name='createAction']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.1"/>
-                    <groups name="EntityPropertiesGroup" labelExpression="Group" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" extends="//@extensions.1/@categories.1/@groups.0">
+                    <groups name="EntityPropertiesGroupXXXXXXXXX" labelExpression="Group" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType)">
+                      <controls xsi:type="properties:TextDescription" name="Operation::TransferObjectPropertiesGroup::Name" extends="//@extensions.1/@categories.1/@groups.0/@controls.0"/>
+                      <controls xsi:type="properties:RadioDescription" name="Operation::TransferObjectPropertiesGroup::Modifier" extends="//@extensions.1/@categories.1/@groups.0/@controls.1"/>
                       <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
                     </groups>
-                    <groups name="TransferObjectPropertiesGroup" labelExpression="Group" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" extends="//@extensions.1/@categories.1/@groups.5">
+                    <groups name="TransferObjectPropertiesGroupXXXXXXXXXXXXX" labelExpression="Group" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::TransferObjectType)">
+                      <controls xsi:type="properties:TextDescription" name="Operation::TransferObjectPropertiesGroup::Name" extends="//@extensions.1/@categories.1/@groups.5/@controls.0"/>
+                      <controls xsi:type="properties:RadioDescription" name="Operation::TransferObjectPropertiesGroup::Modifier" extends="//@extensions.1/@categories.1/@groups.5/@controls.1"/>
                       <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
                     </groups>
                   </subModelOperations>
@@ -369,12 +373,8 @@
                       </initialOperation>
                     </buttons>
                     <page name="Default Page" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.5/@ownedTools[name='createFunction']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.0 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.5/@ownedTools[name='createFunction']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.1"/>
-                    <groups name="EntityPropertiesGroup" labelExpression="Group" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" extends="//@extensions.1/@categories.1/@groups.0">
-                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
-                    </groups>
-                    <groups name="TransferObjectPropertiesGroup" labelExpression="Group" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" extends="//@extensions.1/@categories.1/@groups.5">
-                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
-                    </groups>
+                    <groups name="EntityPropertiesGroup" labelExpression="Group" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType)" extends="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.5/@ownedTools[name='createAction']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.0"/>
+                    <groups name="TransferObjectPropertiesGroup" labelExpression="Group" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::TransferObjectType)" extends="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.5/@ownedTools[name='createAction']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.1"/>
                   </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
@@ -591,7 +591,7 @@
             <itemDescriptions xsi:type="tool_1:OperationAction" name="editOperation" label="Edit operation body..." precondition="aql:views->size() = 1 and views->first().target.oclIsKindOf(operation::Operation)" icon="/hu.blackbelt.judo.meta.esm.designer/icons/update3.gif">
               <view name="views"/>
               <initialOperation>
-                <firstModelOperations xsi:type="tool_1:ExternalJavaActionCall" name="editOperationScript" precondition="aql:views->size() = 1 and views->first().target.oclIsKindOf(operation::Operation)" action="//@extensions.1/@categories.1/@groups.4/@controls.2/@initialOperation/@firstModelOperations"/>
+                <firstModelOperations xsi:type="tool_1:ExternalJavaActionCall" name="editOperationScript" precondition="aql:views->size() = 1 and views->first().target.oclIsKindOf(operation::Operation)"/>
               </initialOperation>
             </itemDescriptions>
           </ownedTools>
@@ -3674,12 +3674,8 @@
                       </initialOperation>
                     </buttons>
                     <page name="Default Page" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']/@subItemMappings[name='ClassTree%3A%3AClass']/@popupMenus.0/@menuItemDescriptions.4/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.0 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']/@subItemMappings[name='ClassTree%3A%3AClass']/@popupMenus.0/@menuItemDescriptions.4/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.1"/>
-                    <groups name="EntityPropertiesGroup" labelExpression="Group" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" extends="//@extensions.1/@categories.1/@groups.0">
-                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
-                    </groups>
-                    <groups name="TransferObjectPropertiesGroup" labelExpression="Group" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" extends="//@extensions.1/@categories.1/@groups.5">
-                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
-                    </groups>
+                    <groups name="EntityPropertiesGroup" extends="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.5/@ownedTools[name='createAction']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.0"/>
+                    <groups name="TransferObjectPropertiesGroup" extends="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.5/@ownedTools[name='createAction']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.1"/>
                   </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
@@ -3710,12 +3706,8 @@
                       </initialOperation>
                     </buttons>
                     <page name="Default Page" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']/@subItemMappings[name='ClassTree%3A%3AClass']/@popupMenus.0/@menuItemDescriptions.5/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.0 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']/@subItemMappings[name='ClassTree%3A%3AClass']/@popupMenus.0/@menuItemDescriptions.5/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.1"/>
-                    <groups name="EntityPropertiesGroup" labelExpression="Group" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" extends="//@extensions.1/@categories.1/@groups.0">
-                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
-                    </groups>
-                    <groups name="TransferObjectPropertiesGroup" labelExpression="Group" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" extends="//@extensions.1/@categories.1/@groups.5">
-                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
-                    </groups>
+                    <groups name="EntityPropertiesGroup" extends="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.5/@ownedTools[name='createAction']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.0"/>
+                    <groups name="TransferObjectPropertiesGroup" extends="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.5/@ownedTools[name='createAction']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.1"/>
                   </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
@@ -3882,7 +3874,7 @@
         </actions>
       </pages>
       <pages name="OperationInputOutpuPage" labelExpression="Input/Output" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.1 //@extensions.1/@categories.1/@groups.2"/>
-      <pages name="OperationBodyPage" labelExpression="Body" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().operationType = operation::OperationType::INSTANCE or self.getMember().operationType = operation::OperationType::STATIC" groups="//@extensions.1/@categories.1/@groups.4"/>
+      <pages name="OperationImplementationPage" labelExpression="Implementation" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().operationType = operation::OperationType::INSTANCE or self.getMember().operationType = operation::OperationType::STATIC" groups="//@extensions.1/@categories.1/@groups.4"/>
       <pages name="OperationFaultsPage" labelExpression="Faults" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:false" groups="//@extensions.1/@categories.1/@groups.3" indented="true"/>
       <groups name="Operation::EntityPropertiesGroup" labelExpression="aql:'Properties of ' + self.getMember().getDisplayLabel()" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType)">
         <controls xsi:type="properties:TextDescription" name="Operation::EntityPropertiesGroup::Name" labelExpression="Name:" helpExpression="The name is used for identification of the element within its container." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().name">
@@ -3917,6 +3909,11 @@
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
+        </controls>
+        <controls xsi:type="properties:ButtonDescription" name="editOperationBody" isEnabledExpression="aql:self.isEnabled() and not self.getMember().customImplementation and (self.getMember().operationType = operation::OperationType::STATIC or self.getMember().operationType = operation::OperationType::INSTANCE)" buttonLabelExpression="Edit operation body..." imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/update3.gif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ExternalJavaAction" name="open_script" id="hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor.ScriptEditorAction"/>
+          </initialOperation>
         </controls>
       </groups>
       <groups name="Operation::InputGroup" labelExpression="Input parameter" domainClass="operation::OperationReference" semanticCandidateExpression="aql:self">
@@ -4070,7 +4067,7 @@
           </actions>
         </controls>
       </groups>
-      <groups name="Operation::BodyGroup" labelExpression="aql:'Implementation of ' + self.getMember().getDisplayLabel()" domainClass="operation::OperationReference" semanticCandidateExpression="var:self">
+      <groups name="Operation::ImplementationGroup" labelExpression="aql:'Implementation of ' + self.getMember().getDisplayLabel()" domainClass="operation::OperationReference" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:RadioDescription" name="stateful" labelExpression="Stateful:" helpExpression="Stateful flag set to false indicates that the operation does not change, create or delete any entity instance. This flag helps the JUDO architecture to provide better performing application." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().stateful" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember()">
@@ -4090,11 +4087,6 @@
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
-        </controls>
-        <controls xsi:type="properties:ButtonDescription" name="editOperationBody" isEnabledExpression="aql:self.isEnabled() and not self.getMember().customImplementation" buttonLabelExpression="Edit operation body..." imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/update3.gif">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ExternalJavaAction" name="open_script" id="hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor.ScriptEditorAction"/>
-          </initialOperation>
         </controls>
         <controls xsi:type="properties:CustomDescription" name="operationBody" labelExpression="Body:" isEnabledExpression="aql:self.isEnabled() and not self.getMember().customImplementation">
           <customExpressions name="value" customExpression="aql:self.getMember().body"/>
@@ -4125,6 +4117,7 @@
             </firstModelOperations>
           </initialOperation>
         </controls>
+        <controls xsi:type="properties:ButtonDescription" name="editOperationBody" extends="//@extensions.1/@categories.1/@groups.0/@controls.3"/>
       </groups>
       <groups name="Operation::TransferObjectMappedGroup" labelExpression="aql:'Mapped properties'" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getMember().operationType = operation::OperationType::MAPPED">
         <controls xsi:type="properties:SelectDescription" name="Operation::TransferObjectPropertiesGroup::MappedOperation" labelExpression="Mapped operation:" helpExpression="The name of the operation in the entity to be mapped." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().binding" candidatesExpression="aql:self.getMember().eContainer().oclAsType(structure::TransferObjectType).mapping.target.oclAsType(structure::EntityType).getAllOperations()->select(o | o.isOperationCompatible(self.getMember()))->sortedBy(o | o.name).name->excluding(self.getMember().binding)->prepend(self.getMember().binding)" candidateDisplayExpression="aql:if self.getMember().eContainer().mapping.target.oclAsType(structure::EntityType).getOperationReferenceByName(candidate) &lt;> null then self.getMember().eContainer().mapping.target.oclAsType(structure::EntityType).getOperationReferenceByName(candidate).getMember().getDisplayLabel() else candidate endif">
