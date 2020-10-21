@@ -1389,6 +1389,45 @@ public class Services {
     	return (UniqueEList<TransferObjectType>)result;
     }
 
+    public static UniqueEList<TransferObjectType> getAccessibleTransferObjects(ActorType self) {
+    	UniqueEList<TransferObjectType> objects = new UniqueEList<>();
+    	
+    	objects.add(self.getPrincipal());
+    	getAccessibleTransferObjects(self.getPrincipal(), objects);
+    	
+    	for (Access access : self.getAccesses()) {
+    		TransferObjectType target = (TransferObjectType)access.getTarget();
+    		if (!objects.contains(target)) {
+    			objects.add(target);
+    			getAccessibleTransferObjects(target, objects);
+    		}
+    	}
+    	
+    	return objects;
+    }
+
+    public static UniqueEList<TransferObjectType> getAccessibleTransferObjects(TransferObjectType self, UniqueEList<TransferObjectType> objects) {
+    	for (RelationFeature relation : self.getAllRelations()) {
+    		TransferObjectType target = (TransferObjectType)relation.getTarget();
+    		if (!objects.contains(target)) {
+    			objects.add(target);
+    			getAccessibleTransferObjects(target, objects);
+    		}
+    	}
+    	
+    	for (Operation operation : self.getAllOperations()) {
+    		if (operation.getOutput() != null) {
+        		TransferObjectType target = (TransferObjectType)operation.getOutput().getTarget();
+        		if (!objects.contains(target)) {
+        			objects.add(target);
+        			getAccessibleTransferObjects(target, objects);
+        		}
+    		}
+    	}
+
+    	return objects;
+    }
+    
     /*
     public static UniqueEList<Operation> getAllOperations(TransferObjectType self) {
     	UniqueEList<Operation> result = new UniqueEList<>();

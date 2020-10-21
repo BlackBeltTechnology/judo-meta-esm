@@ -1929,6 +1929,21 @@
               <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:element.navigateToActorMenu()"/>
             </initialOperation>
           </ownedTools>
+          <ownedTools xsi:type="tool_1:OperationAction" name="addAllAccessible" label="Add all accessible objects to diagram" precondition="aql:views->size() = 1 and views->first().target.oclIsKindOf(accesspoint::ActorType)">
+            <view name="views"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:views->first().target">
+                <subModelOperations xsi:type="tool_1:For" expression="aql:self.oclAsType(accesspoint::ActorType).getAccessibleTransferObjects()" iteratorName="object">
+                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:object.oclIsTypeOf(structure::TransferObjectType)">
+                    <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" containerViewExpression="var:diagram"/>
+                  </subModelOperations>
+                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:object.oclIsTypeOf(structure::EntityType)">
+                    <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" containerViewExpression="var:diagram"/>
+                  </subModelOperations>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
         </toolSections>
         <toolSections name="deleteElements">
           <ownedTools xsi:type="tool:DeleteElementDescription" name="deletePrincipal">
