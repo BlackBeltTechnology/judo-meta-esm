@@ -48,7 +48,7 @@
         <description xmi:type="description_2:DiagramDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']"/>
         <target xmi:type="namespace:Package" href="northwind-esm.model#_JYmDYOq1EemUZMITjXqp8w"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_SqQT4T0mEeqIVaQvnDI9DA" name="services" repPath="#_SqKNQD0mEeqIVaQvnDI9DA" changeId="894b1f1a-bdfb-4ff8-b550-bdbbb9b34d08">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_SqQT4T0mEeqIVaQvnDI9DA" name="services" repPath="#_SqKNQD0mEeqIVaQvnDI9DA" changeId="62e56f0e-91c5-4307-aff2-de442d7b4b80">
         <description xmi:type="description_2:DiagramDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']"/>
         <target xmi:type="namespace:Package" href="northwind-esm.model#_JYpGxOq1EemUZMITjXqp8w"/>
       </ownedRepresentationDescriptors>
@@ -80,15 +80,15 @@
         <description xmi:type="description_3:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
         <target xmi:type="ui:TransferObjectView" href="northwind-esm.model#_sRGKUvKfEeqHK7TZJcAcOA"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_mLzT89fREeqyaPc5PkgjcQ" name="InternationalOrderInfoView" repPath="#_mLyF0NfREeqyaPc5PkgjcQ" changeId="b091e997-78eb-4304-a5ff-14957ae0cfb1">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_mLzT89fREeqyaPc5PkgjcQ" name="InternationalOrderInfoView" repPath="#_mLyF0NfREeqyaPc5PkgjcQ">
         <description xmi:type="description_3:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
         <target xmi:type="ui:TransferObjectView" href="northwind-esm.model#_sREVFvKfEeqHK7TZJcAcOA"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_pbfjE9fREeqyaPc5PkgjcQ" name="InternationalOrderInfoForm" repPath="#_pbeU8NfREeqyaPc5PkgjcQ" changeId="bda5ff0b-6c3e-44be-9b6e-2c0559591039">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_pbfjE9fREeqyaPc5PkgjcQ" name="InternationalOrderInfoForm" repPath="#_pbeU8NfREeqyaPc5PkgjcQ">
         <description xmi:type="description_3:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
         <target xmi:type="ui:TransferObjectForm" href="northwind-esm.model#_sREU9fKfEeqHK7TZJcAcOA"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_q8whg9fREeqyaPc5PkgjcQ" name="InternationalOrderInfoTable" repPath="#_q8uFQNfREeqyaPc5PkgjcQ" changeId="510d1c43-3462-442b-b035-982b1afc6c5d">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_q8whg9fREeqyaPc5PkgjcQ" name="InternationalOrderInfoTable" repPath="#_q8uFQNfREeqyaPc5PkgjcQ">
         <description xmi:type="description_3:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
         <target xmi:type="ui:TransferObjectTable" href="northwind-esm.model#_sREVD_KfEeqHK7TZJcAcOA"/>
       </ownedRepresentationDescriptors>
@@ -11211,6 +11211,12 @@
           <labelColor xmi:type="description:UserFixedColor" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@userColorsPalettes[name='Palette1']/@entries[name='TransferObjectMemberFont']"/>
           <color xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
         </computedStyleDescriptions>
+        <computedStyleDescriptions xmi:type="style:SquareDescription" xmi:id="_ClCVoLetEeq797uQ02TKzg" labelExpression="aql:self.getMember().getSimpleDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
+          <borderColor xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+          <labelFormat>bold</labelFormat>
+          <labelColor xmi:type="description:UserFixedColor" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@userColorsPalettes[name='Palette1']/@entries[name='TransferObjectMemberFont']"/>
+          <color xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+        </computedStyleDescriptions>
         <computedStyleDescriptions xmi:type="style:SquareDescription" xmi:id="_ClEx4retEeq797uQ02TKzg" labelExpression="aql:self.getMember().getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute_ro.png" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
           <borderColor xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
           <labelColor xmi:type="description:UserFixedColor" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@userColorsPalettes[name='Palette1']/@entries[name='TransferObjectMemberFont']"/>
@@ -11224,6 +11230,13 @@
         <computedStyleDescriptions xmi:type="style:EdgeStyleDescription" xmi:id="_Cl3cELetEeq797uQ02TKzg" sizeComputationExpression="2" routingStyle="manhattan">
           <strokeColor xmi:type="description:UserFixedColor" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@userColorsPalettes[name='Palette1']/@entries[name='Relation']"/>
           <endLabelStyleDescription xmi:type="style:EndLabelStyleDescription" xmi:id="_Cl3cEbetEeq797uQ02TKzg" showIcon="false" labelExpression="aql:self.getMember().getLineDisplayLabel()">
+            <labelColor xmi:type="description:UserFixedColor" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@userColorsPalettes[name='Palette1']/@entries[name='TransferRelationFont']"/>
+          </endLabelStyleDescription>
+        </computedStyleDescriptions>
+        <computedStyleDescriptions xmi:type="style:EdgeStyleDescription" xmi:id="_Cl5RQLetEeq797uQ02TKzg" sizeComputationExpression="2" routingStyle="manhattan">
+          <strokeColor xmi:type="description:UserFixedColor" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@userColorsPalettes[name='Palette1']/@entries[name='Relation']"/>
+          <endLabelStyleDescription xmi:type="style:EndLabelStyleDescription" xmi:id="_Cl5RQbetEeq797uQ02TKzg" showIcon="false" labelExpression="aql:self.getMember().getLineDisplayLabel()">
+            <labelFormat>bold</labelFormat>
             <labelColor xmi:type="description:UserFixedColor" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@userColorsPalettes[name='Palette1']/@entries[name='TransferRelationFont']"/>
           </endLabelStyleDescription>
         </computedStyleDescriptions>
@@ -11356,19 +11369,6 @@
           <strokeColor xmi:type="description:UserFixedColor" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@userColorsPalettes[name='Palette1']/@entries[name='InheritedRelation']"/>
           <endLabelStyleDescription xmi:type="style:EndLabelStyleDescription" xmi:id="_fo-GEQM0EeuXHYlV53KZ5Q" showIcon="false" labelExpression="aql:self.getMember().getLineDisplayLabel()">
             <labelColor xmi:type="description:UserFixedColor" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@userColorsPalettes[name='Palette1']/@entries[name='InheritedRelationFont']"/>
-          </endLabelStyleDescription>
-        </computedStyleDescriptions>
-        <computedStyleDescriptions xmi:type="style:SquareDescription" xmi:id="_eq9mYBMyEeuZpej9YoMsUg" labelExpression="aql:self.getMember().getSimpleDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
-          <borderColor xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
-          <labelFormat>bold</labelFormat>
-          <labelColor xmi:type="description:UserFixedColor" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@userColorsPalettes[name='Palette1']/@entries[name='TransferObjectMemberFont']"/>
-          <color xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
-        </computedStyleDescriptions>
-        <computedStyleDescriptions xmi:type="style:EdgeStyleDescription" xmi:id="_esG14hMyEeuZpej9YoMsUg" sourceArrow="Diamond" sizeComputationExpression="2" routingStyle="manhattan">
-          <strokeColor xmi:type="description:UserFixedColor" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@userColorsPalettes[name='Palette1']/@entries[name='Relation']"/>
-          <endLabelStyleDescription xmi:type="style:EndLabelStyleDescription" xmi:id="_esG14xMyEeuZpej9YoMsUg" showIcon="false" labelExpression="aql:self.getMember().getLineDisplayLabel()">
-            <labelFormat>bold</labelFormat>
-            <labelColor xmi:type="description:UserFixedColor" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@userColorsPalettes[name='Palette1']/@entries[name='TransferRelationFont']"/>
           </endLabelStyleDescription>
         </computedStyleDescriptions>
       </data>
@@ -12282,26 +12282,6 @@
               <styles xmi:type="notation:FontStyle" xmi:id="_EQ8vlwM1Eeue2oQCedDqCw" fontColor="4539717" fontName="Sans" fontHeight="8"/>
               <layoutConstraint xmi:type="notation:Location" xmi:id="_EQ8vmAM1Eeue2oQCedDqCw"/>
             </children>
-            <children xmi:type="notation:Node" xmi:id="_etO3QBMyEeuZpej9YoMsUg" type="3010" element="_erS9lBMyEeuZpej9YoMsUg">
-              <styles xmi:type="notation:FontStyle" xmi:id="_etO3QRMyEeuZpej9YoMsUg" fontColor="4539717" fontName=".AppleSystemUIFont" fontHeight="8"/>
-              <layoutConstraint xmi:type="notation:Location" xmi:id="_etO3QhMyEeuZpej9YoMsUg"/>
-            </children>
-            <children xmi:type="notation:Node" xmi:id="_etRTgBMyEeuZpej9YoMsUg" type="3010" element="_erTkoRMyEeuZpej9YoMsUg">
-              <styles xmi:type="notation:FontStyle" xmi:id="_etRTgRMyEeuZpej9YoMsUg" fontColor="4539717" fontName=".AppleSystemUIFont" fontHeight="8"/>
-              <layoutConstraint xmi:type="notation:Location" xmi:id="_etRTghMyEeuZpej9YoMsUg"/>
-            </children>
-            <children xmi:type="notation:Node" xmi:id="_etR6kBMyEeuZpej9YoMsUg" type="3010" element="_erULsRMyEeuZpej9YoMsUg">
-              <styles xmi:type="notation:FontStyle" xmi:id="_etR6kRMyEeuZpej9YoMsUg" fontColor="4539717" fontName=".AppleSystemUIFont" fontHeight="8"/>
-              <layoutConstraint xmi:type="notation:Location" xmi:id="_etR6khMyEeuZpej9YoMsUg"/>
-            </children>
-            <children xmi:type="notation:Node" xmi:id="_etR6kxMyEeuZpej9YoMsUg" type="3010" element="_erULsxMyEeuZpej9YoMsUg">
-              <styles xmi:type="notation:FontStyle" xmi:id="_etR6lBMyEeuZpej9YoMsUg" fontColor="4539717" fontName=".AppleSystemUIFont" fontHeight="8"/>
-              <layoutConstraint xmi:type="notation:Location" xmi:id="_etR6lRMyEeuZpej9YoMsUg"/>
-            </children>
-            <children xmi:type="notation:Node" xmi:id="_etR6lhMyEeuZpej9YoMsUg" type="3010" element="_erULtRMyEeuZpej9YoMsUg">
-              <styles xmi:type="notation:FontStyle" xmi:id="_etR6lxMyEeuZpej9YoMsUg" fontColor="4539717" fontName=".AppleSystemUIFont" fontHeight="8"/>
-              <layoutConstraint xmi:type="notation:Location" xmi:id="_etR6mBMyEeuZpej9YoMsUg"/>
-            </children>
             <styles xmi:type="notation:SortingStyle" xmi:id="_0thbEfzrEeqnGJV9BO3mwA"/>
             <styles xmi:type="notation:FilteringStyle" xmi:id="_0thbEvzrEeqnGJV9BO3mwA"/>
           </children>
@@ -12327,18 +12307,6 @@
               <styles xmi:type="notation:FontStyle" xmi:id="_AHcjkQM1Eeue2oQCedDqCw" fontColor="4539717" fontName="Sans" fontHeight="8"/>
               <layoutConstraint xmi:type="notation:Location" xmi:id="_AHcjkgM1Eeue2oQCedDqCw"/>
             </children>
-            <children xmi:type="notation:Node" xmi:id="_etU94BMyEeuZpej9YoMsUg" type="3010" element="_erUyxBMyEeuZpej9YoMsUg">
-              <styles xmi:type="notation:FontStyle" xmi:id="_etU94RMyEeuZpej9YoMsUg" fontColor="4539717" fontName=".AppleSystemUIFont" fontHeight="8"/>
-              <layoutConstraint xmi:type="notation:Location" xmi:id="_etU94hMyEeuZpej9YoMsUg"/>
-            </children>
-            <children xmi:type="notation:Node" xmi:id="_etVk8BMyEeuZpej9YoMsUg" type="3010" element="_erUyxhMyEeuZpej9YoMsUg">
-              <styles xmi:type="notation:FontStyle" xmi:id="_etVk8RMyEeuZpej9YoMsUg" fontColor="4539717" fontName=".AppleSystemUIFont" fontHeight="8"/>
-              <layoutConstraint xmi:type="notation:Location" xmi:id="_etVk8hMyEeuZpej9YoMsUg"/>
-            </children>
-            <children xmi:type="notation:Node" xmi:id="_etVk8xMyEeuZpej9YoMsUg" type="3010" element="_erVZ0RMyEeuZpej9YoMsUg">
-              <styles xmi:type="notation:FontStyle" xmi:id="_etVk9BMyEeuZpej9YoMsUg" fontColor="4539717" fontName=".AppleSystemUIFont" fontHeight="8"/>
-              <layoutConstraint xmi:type="notation:Location" xmi:id="_etVk9RMyEeuZpej9YoMsUg"/>
-            </children>
             <styles xmi:type="notation:SortingStyle" xmi:id="_1O5CwvzrEeqnGJV9BO3mwA"/>
             <styles xmi:type="notation:FilteringStyle" xmi:id="_1O5Cw_zrEeqnGJV9BO3mwA"/>
           </children>
@@ -12363,18 +12331,6 @@
             <children xmi:type="notation:Node" xmi:id="_BgbvwAM1Eeue2oQCedDqCw" type="3010" element="_BfG6FwM1Eeue2oQCedDqCw">
               <styles xmi:type="notation:FontStyle" xmi:id="_BgbvwQM1Eeue2oQCedDqCw" fontColor="4539717" fontName="Sans" fontHeight="8"/>
               <layoutConstraint xmi:type="notation:Location" xmi:id="_BgbvwgM1Eeue2oQCedDqCw"/>
-            </children>
-            <children xmi:type="notation:Node" xmi:id="_etWMABMyEeuZpej9YoMsUg" type="3010" element="_erWA4RMyEeuZpej9YoMsUg">
-              <styles xmi:type="notation:FontStyle" xmi:id="_etWMARMyEeuZpej9YoMsUg" fontColor="4539717" fontName=".AppleSystemUIFont" fontHeight="8"/>
-              <layoutConstraint xmi:type="notation:Location" xmi:id="_etWMAhMyEeuZpej9YoMsUg"/>
-            </children>
-            <children xmi:type="notation:Node" xmi:id="_etWMAxMyEeuZpej9YoMsUg" type="3010" element="_erWA4xMyEeuZpej9YoMsUg">
-              <styles xmi:type="notation:FontStyle" xmi:id="_etWMBBMyEeuZpej9YoMsUg" fontColor="4539717" fontName=".AppleSystemUIFont" fontHeight="8"/>
-              <layoutConstraint xmi:type="notation:Location" xmi:id="_etWMBRMyEeuZpej9YoMsUg"/>
-            </children>
-            <children xmi:type="notation:Node" xmi:id="_etWzEBMyEeuZpej9YoMsUg" type="3010" element="_erWA5RMyEeuZpej9YoMsUg">
-              <styles xmi:type="notation:FontStyle" xmi:id="_etWzERMyEeuZpej9YoMsUg" fontColor="4539717" fontName=".AppleSystemUIFont" fontHeight="8"/>
-              <layoutConstraint xmi:type="notation:Location" xmi:id="_etWzEhMyEeuZpej9YoMsUg"/>
             </children>
             <styles xmi:type="notation:SortingStyle" xmi:id="_8J7FxfzsEeqnGJV9BO3mwA"/>
             <styles xmi:type="notation:FilteringStyle" xmi:id="_8J7FxvzsEeqnGJV9BO3mwA"/>
@@ -13081,7 +13037,7 @@
         <ownedElements xmi:type="diagram:DNodeListElement" uid="_u3GSNT0oEeqIVaQvnDI9DA" name="category : CategoryInfo [1..1]" visible="false">
           <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#_s8D6-f8MEem4dONaAfrVDg"/>
           <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#_s8D6-f8MEem4dONaAfrVDg"/>
-          <ownedStyle xmi:type="diagram:Square" uid="_eq9mYhMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png" labelAlignment="LEFT" description="_eq9mYBMyEeuZpej9YoMsUg" labelPosition="node">
+          <ownedStyle xmi:type="diagram:Square" uid="_ClCVoretEeq797uQ02TKzg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png" labelAlignment="LEFT" description="_ClCVoLetEeq797uQ02TKzg" labelPosition="node">
             <labelFormat>bold</labelFormat>
           </ownedStyle>
           <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='TransferRelation']"/>
@@ -13101,8 +13057,8 @@
     <ownedDiagramElements xmi:type="diagram:DEdge" uid="_u3LxwD0oEeqIVaQvnDI9DA" incomingEdges="_ffdZQOefEeqw5MfUa6OlRA" sourceNode="_u3BZsD0oEeqIVaQvnDI9DA" targetNode="_txzeED0oEeqIVaQvnDI9DA" endLabel="[1..1]&#xA;category&#xA;{C,R,U,D}">
       <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#_s8D6-f8MEem4dONaAfrVDg"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#_s8D6-f8MEem4dONaAfrVDg"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_esG15BMyEeuZpej9YoMsUg" description="_esG14hMyEeuZpej9YoMsUg" sourceArrow="Diamond" size="2" routingStyle="manhattan" strokeColor="114,159,207">
-        <endLabelStyle xmi:type="diagram:EndLabelStyle" uid="_esG15RMyEeuZpej9YoMsUg" showIcon="false" labelColor="69,70,67">
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_Cl5RQretEeq797uQ02TKzg" description="_Cl5RQLetEeq797uQ02TKzg" size="2" routingStyle="manhattan" strokeColor="114,159,207">
+        <endLabelStyle xmi:type="diagram:EndLabelStyle" uid="_Cl5RQ7etEeq797uQ02TKzg" showIcon="false" labelColor="69,70,67">
           <labelFormat>bold</labelFormat>
         </endLabelStyle>
       </ownedStyle>
@@ -13376,7 +13332,7 @@
         <ownedElements xmi:type="diagram:DNodeListElement" uid="_KoUbAEZsEeqfN4U29GDffg" name="product : ProductInfo [1..1]" visible="false">
           <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#_sRFjS_KfEeqHK7TZJcAcOA"/>
           <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#_sRFjS_KfEeqHK7TZJcAcOA"/>
-          <ownedStyle xmi:type="diagram:Square" uid="_erEUERMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png" labelAlignment="LEFT" description="_eq9mYBMyEeuZpej9YoMsUg" labelPosition="node">
+          <ownedStyle xmi:type="diagram:Square" uid="_ClPJ8betEeq797uQ02TKzg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png" labelAlignment="LEFT" description="_ClCVoLetEeq797uQ02TKzg" labelPosition="node">
             <labelFormat>bold</labelFormat>
           </ownedStyle>
           <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='TransferRelation']"/>
@@ -13679,8 +13635,8 @@
     <ownedDiagramElements xmi:type="diagram:DEdge" uid="_KoI01kZsEeqfN4U29GDffg" sourceNode="_1TjYQD0oEeqIVaQvnDI9DA" targetNode="_u3BZsD0oEeqIVaQvnDI9DA" endLabel="[1..1]&#xA;product&#xA;{R}">
       <target xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#_sRFjS_KfEeqHK7TZJcAcOA"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="northwind-esm.model#_sRFjS_KfEeqHK7TZJcAcOA"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_esIECBMyEeuZpej9YoMsUg" description="_esG14hMyEeuZpej9YoMsUg" sourceArrow="Diamond" size="2" routingStyle="manhattan" strokeColor="114,159,207">
-        <endLabelStyle xmi:type="diagram:EndLabelStyle" uid="_esIECRMyEeuZpej9YoMsUg" showIcon="false" labelColor="69,70,67">
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_Cl7GdLetEeq797uQ02TKzg" description="_Cl5RQLetEeq797uQ02TKzg" size="2" routingStyle="manhattan" strokeColor="114,159,207">
+        <endLabelStyle xmi:type="diagram:EndLabelStyle" uid="_Cl7GdbetEeq797uQ02TKzg" showIcon="false" labelColor="69,70,67">
           <labelFormat>bold</labelFormat>
         </endLabelStyle>
       </ownedStyle>
@@ -14295,8 +14251,8 @@
         <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='Label']"/>
       </ownedElements>
       <ownedElements xmi:type="diagram:DNodeListElement" uid="_DCRV9AM1Eeue2oQCedDqCw" name="Dashboard">
-        <target xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#_1KlKKwP0EeubvcpwHCb3xg"/>
-        <semanticElements xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#_1KlKKwP0EeubvcpwHCb3xg"/>
+        <target xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#//@elements.11/@menuItems.0"/>
+        <semanticElements xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#//@elements.11/@menuItems.0"/>
         <ownedStyle xmi:type="diagram:Square" uid="_DCRV9QM1Eeue2oQCedDqCw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
           <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
         </ownedStyle>
@@ -14323,82 +14279,42 @@
         </ownedStyle>
         <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='Label']"/>
       </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_Dtmx8AM1Eeue2oQCedDqCw" name="Dashboard">
-        <target xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#//@elements.10/@menuItems.0"/>
-        <semanticElements xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#//@elements.10/@menuItems.0"/>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_Dtmx8AM1Eeue2oQCedDqCw" name="AllInternationalOrders">
+        <target xmi:type="ui:MenuItemAccess" href="northwind-esm.model#//@elements.10/@menuItems.0"/>
+        <semanticElements xmi:type="ui:MenuItemAccess" href="northwind-esm.model#//@elements.10/@menuItems.0"/>
         <ownedStyle xmi:type="diagram:Square" uid="_Dtmx8QM1Eeue2oQCedDqCw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
           <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
         </ownedStyle>
         <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
       </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_DtnZAAM1Eeue2oQCedDqCw" name="My allInternationalOrders">
-        <target xmi:type="ui:MenuItemRelation" href="northwind-esm.model#//@elements.10/@menuItems.1"/>
-        <semanticElements xmi:type="ui:MenuItemRelation" href="northwind-esm.model#//@elements.10/@menuItems.1"/>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_DtnZAAM1Eeue2oQCedDqCw" name="AllShippers">
+        <target xmi:type="ui:MenuItemAccess" href="northwind-esm.model#//@elements.10/@menuItems.1"/>
+        <semanticElements xmi:type="ui:MenuItemAccess" href="northwind-esm.model#//@elements.10/@menuItems.1"/>
         <ownedStyle xmi:type="diagram:Square" uid="_DtnZAQM1Eeue2oQCedDqCw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
           <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
         </ownedStyle>
         <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
       </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_EPmEvwM1Eeue2oQCedDqCw" name="My allShippers">
-        <target xmi:type="ui:MenuItemRelation" href="northwind-esm.model#//@elements.10/@menuItems.2"/>
-        <semanticElements xmi:type="ui:MenuItemRelation" href="northwind-esm.model#//@elements.10/@menuItems.2"/>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_EPmEvwM1Eeue2oQCedDqCw" name="Dashboard">
+        <target xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#//@elements.10/@menuItems.2"/>
+        <semanticElements xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#//@elements.10/@menuItems.2"/>
         <ownedStyle xmi:type="diagram:Square" uid="_EPmrwAM1Eeue2oQCedDqCw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
           <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
         </ownedStyle>
         <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
       </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_EPmrwQM1Eeue2oQCedDqCw" name="AllInternationalOrders">
-        <target xmi:type="ui:MenuItemAccess" href="northwind-esm.model#//@elements.10/@menuItems.3"/>
-        <semanticElements xmi:type="ui:MenuItemAccess" href="northwind-esm.model#//@elements.10/@menuItems.3"/>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_EPmrwQM1Eeue2oQCedDqCw" name="My allInternationalOrders">
+        <target xmi:type="ui:MenuItemRelation" href="northwind-esm.model#//@elements.10/@menuItems.3"/>
+        <semanticElements xmi:type="ui:MenuItemRelation" href="northwind-esm.model#//@elements.10/@menuItems.3"/>
         <ownedStyle xmi:type="diagram:Square" uid="_EPmrwgM1Eeue2oQCedDqCw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
           <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
         </ownedStyle>
         <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
       </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_EPmrwwM1Eeue2oQCedDqCw" name="AllShippers">
-        <target xmi:type="ui:MenuItemAccess" href="northwind-esm.model#//@elements.10/@menuItems.4"/>
-        <semanticElements xmi:type="ui:MenuItemAccess" href="northwind-esm.model#//@elements.10/@menuItems.4"/>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_EPmrwwM1Eeue2oQCedDqCw" name="My allShippers">
+        <target xmi:type="ui:MenuItemRelation" href="northwind-esm.model#//@elements.10/@menuItems.4"/>
+        <semanticElements xmi:type="ui:MenuItemRelation" href="northwind-esm.model#//@elements.10/@menuItems.4"/>
         <ownedStyle xmi:type="diagram:Square" uid="_EPmrxAM1Eeue2oQCedDqCw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
-          <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
-        </ownedStyle>
-        <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
-      </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_erS9lBMyEeuZpej9YoMsUg" name="AllInternationalOrders">
-        <target xmi:type="ui:MenuItemAccess" href="northwind-esm.model#_1KlKJgP0EeubvcpwHCb3xg"/>
-        <semanticElements xmi:type="ui:MenuItemAccess" href="northwind-esm.model#_1KlKJgP0EeubvcpwHCb3xg"/>
-        <ownedStyle xmi:type="diagram:Square" uid="_erTkoBMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
-          <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
-        </ownedStyle>
-        <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
-      </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_erTkoRMyEeuZpej9YoMsUg" name="AllShippers">
-        <target xmi:type="ui:MenuItemAccess" href="northwind-esm.model#_1KlKJwP0EeubvcpwHCb3xg"/>
-        <semanticElements xmi:type="ui:MenuItemAccess" href="northwind-esm.model#_1KlKJwP0EeubvcpwHCb3xg"/>
-        <ownedStyle xmi:type="diagram:Square" uid="_erULsBMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
-          <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
-        </ownedStyle>
-        <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
-      </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_erULsRMyEeuZpej9YoMsUg" name="Dashboard">
-        <target xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#_1KlKKAP0EeubvcpwHCb3xg"/>
-        <semanticElements xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#_1KlKKAP0EeubvcpwHCb3xg"/>
-        <ownedStyle xmi:type="diagram:Square" uid="_erULshMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
-          <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
-        </ownedStyle>
-        <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
-      </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_erULsxMyEeuZpej9YoMsUg" name="My allInternationalOrders">
-        <target xmi:type="ui:MenuItemRelation" href="northwind-esm.model#_1KlKKQP0EeubvcpwHCb3xg"/>
-        <semanticElements xmi:type="ui:MenuItemRelation" href="northwind-esm.model#_1KlKKQP0EeubvcpwHCb3xg"/>
-        <ownedStyle xmi:type="diagram:Square" uid="_erULtBMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
-          <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
-        </ownedStyle>
-        <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
-      </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_erULtRMyEeuZpej9YoMsUg" name="My allShippers">
-        <target xmi:type="ui:MenuItemRelation" href="northwind-esm.model#_1KlKKgP0EeubvcpwHCb3xg"/>
-        <semanticElements xmi:type="ui:MenuItemRelation" href="northwind-esm.model#_1KlKKgP0EeubvcpwHCb3xg"/>
-        <ownedStyle xmi:type="diagram:Square" uid="_erULthMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
           <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
         </ownedStyle>
         <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
@@ -14444,15 +14360,15 @@
         </ownedStyle>
         <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='Label']"/>
       </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="__JXKsAM0Eeue2oQCedDqCw" name="Dashboard">
-        <target xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#//@elements.9/@menuItems.0"/>
-        <semanticElements xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#//@elements.9/@menuItems.0"/>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="__JXKsAM0Eeue2oQCedDqCw" name="AllCategories">
+        <target xmi:type="ui:MenuItemAccess" href="northwind-esm.model#//@elements.9/@menuItems.0"/>
+        <semanticElements xmi:type="ui:MenuItemAccess" href="northwind-esm.model#//@elements.9/@menuItems.0"/>
         <ownedStyle xmi:type="diagram:Square" uid="__JXKsQM0Eeue2oQCedDqCw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
           <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
         </ownedStyle>
         <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
       </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="__JXxwAM0Eeue2oQCedDqCw" name="AllCategories">
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="__JXxwAM0Eeue2oQCedDqCw" name="AllProducts">
         <target xmi:type="ui:MenuItemAccess" href="northwind-esm.model#//@elements.9/@menuItems.1"/>
         <semanticElements xmi:type="ui:MenuItemAccess" href="northwind-esm.model#//@elements.9/@menuItems.1"/>
         <ownedStyle xmi:type="diagram:Square" uid="__JXxwQM0Eeue2oQCedDqCw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
@@ -14460,34 +14376,10 @@
         </ownedStyle>
         <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
       </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_AGCOVgM1Eeue2oQCedDqCw" name="AllProducts">
-        <target xmi:type="ui:MenuItemAccess" href="northwind-esm.model#//@elements.9/@menuItems.2"/>
-        <semanticElements xmi:type="ui:MenuItemAccess" href="northwind-esm.model#//@elements.9/@menuItems.2"/>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_AGCOVgM1Eeue2oQCedDqCw" name="Dashboard">
+        <target xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#//@elements.9/@menuItems.2"/>
+        <semanticElements xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#//@elements.9/@menuItems.2"/>
         <ownedStyle xmi:type="diagram:Square" uid="_AGCOVwM1Eeue2oQCedDqCw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
-          <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
-        </ownedStyle>
-        <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
-      </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_erUyxBMyEeuZpej9YoMsUg" name="AllCategories">
-        <target xmi:type="ui:MenuItemAccess" href="northwind-esm.model#_1KlKIwP0EeubvcpwHCb3xg"/>
-        <semanticElements xmi:type="ui:MenuItemAccess" href="northwind-esm.model#_1KlKIwP0EeubvcpwHCb3xg"/>
-        <ownedStyle xmi:type="diagram:Square" uid="_erUyxRMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
-          <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
-        </ownedStyle>
-        <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
-      </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_erUyxhMyEeuZpej9YoMsUg" name="AllProducts">
-        <target xmi:type="ui:MenuItemAccess" href="northwind-esm.model#_1KlKJAP0EeubvcpwHCb3xg"/>
-        <semanticElements xmi:type="ui:MenuItemAccess" href="northwind-esm.model#_1KlKJAP0EeubvcpwHCb3xg"/>
-        <ownedStyle xmi:type="diagram:Square" uid="_erVZ0BMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
-          <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
-        </ownedStyle>
-        <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
-      </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_erVZ0RMyEeuZpej9YoMsUg" name="Dashboard">
-        <target xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#_1KlKJQP0EeubvcpwHCb3xg"/>
-        <semanticElements xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#_1KlKJQP0EeubvcpwHCb3xg"/>
-        <ownedStyle xmi:type="diagram:Square" uid="_erVZ0hMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
           <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
         </ownedStyle>
         <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
@@ -14533,15 +14425,15 @@
         </ownedStyle>
         <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='Label']"/>
       </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_A67O8QM1Eeue2oQCedDqCw" name="Dashboard">
-        <target xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#//@elements.8/@menuItems.0"/>
-        <semanticElements xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#//@elements.8/@menuItems.0"/>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_A67O8QM1Eeue2oQCedDqCw" name="AllInternationalOrders">
+        <target xmi:type="ui:MenuItemAccess" href="northwind-esm.model#//@elements.8/@menuItems.0"/>
+        <semanticElements xmi:type="ui:MenuItemAccess" href="northwind-esm.model#//@elements.8/@menuItems.0"/>
         <ownedStyle xmi:type="diagram:Square" uid="_A67O8gM1Eeue2oQCedDqCw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
           <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
         </ownedStyle>
         <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
       </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_A67O8wM1Eeue2oQCedDqCw" name="AllInternationalOrders">
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_A67O8wM1Eeue2oQCedDqCw" name="AllShippers">
         <target xmi:type="ui:MenuItemAccess" href="northwind-esm.model#//@elements.8/@menuItems.1"/>
         <semanticElements xmi:type="ui:MenuItemAccess" href="northwind-esm.model#//@elements.8/@menuItems.1"/>
         <ownedStyle xmi:type="diagram:Square" uid="_A672AAM1Eeue2oQCedDqCw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
@@ -14549,34 +14441,10 @@
         </ownedStyle>
         <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
       </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_BfG6FwM1Eeue2oQCedDqCw" name="AllShippers">
-        <target xmi:type="ui:MenuItemAccess" href="northwind-esm.model#//@elements.8/@menuItems.2"/>
-        <semanticElements xmi:type="ui:MenuItemAccess" href="northwind-esm.model#//@elements.8/@menuItems.2"/>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_BfG6FwM1Eeue2oQCedDqCw" name="Dashboard">
+        <target xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#//@elements.8/@menuItems.2"/>
+        <semanticElements xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#//@elements.8/@menuItems.2"/>
         <ownedStyle xmi:type="diagram:Square" uid="_BfG6GAM1Eeue2oQCedDqCw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
-          <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
-        </ownedStyle>
-        <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
-      </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_erWA4RMyEeuZpej9YoMsUg" name="AllInternationalOrders">
-        <target xmi:type="ui:MenuItemAccess" href="northwind-esm.model#_1KlKIAP0EeubvcpwHCb3xg"/>
-        <semanticElements xmi:type="ui:MenuItemAccess" href="northwind-esm.model#_1KlKIAP0EeubvcpwHCb3xg"/>
-        <ownedStyle xmi:type="diagram:Square" uid="_erWA4hMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
-          <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
-        </ownedStyle>
-        <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
-      </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_erWA4xMyEeuZpej9YoMsUg" name="AllShippers">
-        <target xmi:type="ui:MenuItemAccess" href="northwind-esm.model#_1KlKIQP0EeubvcpwHCb3xg"/>
-        <semanticElements xmi:type="ui:MenuItemAccess" href="northwind-esm.model#_1KlKIQP0EeubvcpwHCb3xg"/>
-        <ownedStyle xmi:type="diagram:Square" uid="_erWA5BMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
-          <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
-        </ownedStyle>
-        <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
-      </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_erWA5RMyEeuZpej9YoMsUg" name="Dashboard">
-        <target xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#_1KlKIgP0EeubvcpwHCb3xg"/>
-        <semanticElements xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#_1KlKIgP0EeubvcpwHCb3xg"/>
-        <ownedStyle xmi:type="diagram:Square" uid="_erWA5hMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
           <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
         </ownedStyle>
         <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
@@ -14623,24 +14491,24 @@
         <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='Label']"/>
       </ownedElements>
       <ownedElements xmi:type="diagram:DNodeListElement" uid="_-cp1twM0Eeue2oQCedDqCw" name="Dashboard">
-        <target xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#_1KlKLQP0EeubvcpwHCb3xg"/>
-        <semanticElements xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#_1KlKLQP0EeubvcpwHCb3xg"/>
+        <target xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#//@elements.12/@menuItems.0"/>
+        <semanticElements xmi:type="ui:MenuItemPrincipal" href="northwind-esm.model#//@elements.12/@menuItems.0"/>
         <ownedStyle xmi:type="diagram:Square" uid="_-crD0AM0Eeue2oQCedDqCw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
           <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
         </ownedStyle>
         <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
       </ownedElements>
       <ownedElements xmi:type="diagram:DNodeListElement" uid="_-crD0QM0Eeue2oQCedDqCw" name="My allProducts">
-        <target xmi:type="ui:MenuItemRelation" href="northwind-esm.model#_1KlKLgP0EeubvcpwHCb3xg"/>
-        <semanticElements xmi:type="ui:MenuItemRelation" href="northwind-esm.model#_1KlKLgP0EeubvcpwHCb3xg"/>
+        <target xmi:type="ui:MenuItemRelation" href="northwind-esm.model#//@elements.12/@menuItems.1"/>
+        <semanticElements xmi:type="ui:MenuItemRelation" href="northwind-esm.model#//@elements.12/@menuItems.1"/>
         <ownedStyle xmi:type="diagram:Square" uid="_-crq4AM0Eeue2oQCedDqCw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
           <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
         </ownedStyle>
         <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
       </ownedElements>
       <ownedElements xmi:type="diagram:DNodeListElement" uid="_-crq4QM0Eeue2oQCedDqCw" name="My allCategories">
-        <target xmi:type="ui:MenuItemRelation" href="northwind-esm.model#_1KlKLwP0EeubvcpwHCb3xg"/>
-        <semanticElements xmi:type="ui:MenuItemRelation" href="northwind-esm.model#_1KlKLwP0EeubvcpwHCb3xg"/>
+        <target xmi:type="ui:MenuItemRelation" href="northwind-esm.model#//@elements.12/@menuItems.2"/>
+        <semanticElements xmi:type="ui:MenuItemRelation" href="northwind-esm.model#//@elements.12/@menuItems.2"/>
         <ownedStyle xmi:type="diagram:Square" uid="_-crq4gM0Eeue2oQCedDqCw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
           <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
         </ownedStyle>
@@ -15636,254 +15504,48 @@
   </tree:DTree>
   <tree:DTree uid="_mLyF0NfREeqyaPc5PkgjcQ">
     <target xmi:type="ui:TransferObjectView" href="northwind-esm.model#_sREVFvKfEeqHK7TZJcAcOA"/>
-    <ownedTreeItems xmi:type="tree:DTreeItem" uid="_1TWIgBMyEeuZpej9YoMsUg" name="InternationalOrderInfoView (H)   ▶   northwind::services::InternationalOrderInfo" expanded="true">
+    <ownedTreeItems xmi:type="tree:DTreeItem" uid="_mLys4NfREeqyaPc5PkgjcQ" name="InternationalOrderInfoView (H)   ▶   northwind::services::InternationalOrderInfo">
       <target xmi:type="ui:TransferObjectView" href="northwind-esm.model#_sREVFvKfEeqHK7TZJcAcOA"/>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_1TXWoBMyEeuZpej9YoMsUg" name="customsDescription   ▶   customsDescription : String">
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_mLzT8NfREeqyaPc5PkgjcQ">
         <target xmi:type="ui:DataField" href="northwind-esm.model#_sREVF_KfEeqHK7TZJcAcOA"/>
         <semanticElements xmi:type="ui:DataField" href="northwind-esm.model#_sREVF_KfEeqHK7TZJcAcOA"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_1TXWoRMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_2nIEkBMyEeuZpej9YoMsUg" name="exciseTax   ▶   exciseTax : Double">
-        <target xmi:type="ui:DataField" href="northwind-esm.model#_sREVGPKfEeqHK7TZJcAcOA"/>
-        <semanticElements xmi:type="ui:DataField" href="northwind-esm.model#_sREVGPKfEeqHK7TZJcAcOA"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_2nIEkRMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_6tNJIBMyEeuZpej9YoMsUg" name="OrderDate   ▶   orderDate : Timestamp">
-        <target xmi:type="ui:DataField" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.2"/>
-        <semanticElements xmi:type="ui:DataField" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.2"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_6tNJIRMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_6tNwMBMyEeuZpej9YoMsUg" name="ShipperName   ▶   shipperName : String">
-        <target xmi:type="ui:DataField" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.3"/>
-        <semanticElements xmi:type="ui:DataField" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.3"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_6tNwMRMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_6tNwMxMyEeuZpej9YoMsUg" name="TotalPrice   ▶   totalPrice : Double">
-        <target xmi:type="ui:DataField" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.4"/>
-        <semanticElements xmi:type="ui:DataField" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.4"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_6tNwNBMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_6tNwNhMyEeuZpej9YoMsUg" name="TotalWeight   ▶   totalWeight : MassStoredInKilograms">
-        <target xmi:type="ui:DataField" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.5"/>
-        <semanticElements xmi:type="ui:DataField" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.5"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_6tNwNxMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_6tNwORMyEeuZpej9YoMsUg" name="Categories   ▶   categories : CategoryInfo [0..*]">
-        <target xmi:type="ui:TabularReferenceField" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.6"/>
-        <semanticElements xmi:type="ui:TabularReferenceField" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.6"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_6tNwOhMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/button.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_6tNwPBMyEeuZpej9YoMsUg" name="Comments   ▶   comments : Comment [0..*]">
-        <target xmi:type="ui:TabularReferenceField" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.7"/>
-        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_7oUGgBMyEeuZpej9YoMsUg">
-          <target xmi:type="ui:DataColumn" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.7/@columns.0"/>
-          <semanticElements xmi:type="ui:DataColumn" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.7/@columns.0"/>
-          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_7oUGgRMyEeuZpej9YoMsUg" labelColor="209,209,209" backgroundColor="209,209,209"/>
-          <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='Column']"/>
-        </ownedTreeItems>
-        <semanticElements xmi:type="ui:TabularReferenceField" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.7"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_6tNwPRMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/referencefield.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_6tNwPxMyEeuZpej9YoMsUg" name="Items   ▶   items : OrderItem [0..*]">
-        <target xmi:type="ui:TabularReferenceField" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.8"/>
-        <semanticElements xmi:type="ui:TabularReferenceField" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.8"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_6tNwQBMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/referencefield.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_6tOXQBMyEeuZpej9YoMsUg" name="Shipper   ▶   shipper : ShipperInfo [0..1]">
-        <target xmi:type="ui:TabularReferenceField" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.9"/>
-        <semanticElements xmi:type="ui:TabularReferenceField" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.9"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_6tOXQRMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/referencefield.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_6tOXQxMyEeuZpej9YoMsUg" name="ChangeShipment   ▶   changeShipment(ShipmentChange[1..1]) : OrderInfo[1..1]">
-        <target xmi:type="ui:OperationForm" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.10"/>
-        <semanticElements xmi:type="ui:OperationForm" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.10"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_6tOXRBMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/operationform.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_6tOXRhMyEeuZpej9YoMsUg" name="DeleteAllCancelled   ▶   deleteAllCancelled()">
-        <target xmi:type="ui:OperationForm" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.11"/>
-        <semanticElements xmi:type="ui:OperationForm" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.11"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_6tOXRxMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/operationform.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_6tOXSRMyEeuZpej9YoMsUg" name="Ship   ▶   ship()">
-        <target xmi:type="ui:OperationForm" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.12"/>
-        <semanticElements xmi:type="ui:OperationForm" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.12"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_6tOXShMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/operationform.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_6tOXTBMyEeuZpej9YoMsUg" name="ShipAll   ▶   shipAll()">
-        <target xmi:type="ui:OperationForm" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.13"/>
-        <semanticElements xmi:type="ui:OperationForm" href="northwind-esm.model#//@elements.3/@elements.2/@view/@components.13"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_6tOXTRMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/operationform.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
+        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_mLzT8dfREeqyaPc5PkgjcQ" labelColor="209,209,209" backgroundColor="209,209,209"/>
+        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='Component']"/>
       </ownedTreeItems>
       <semanticElements xmi:type="ui:TransferObjectView" href="northwind-esm.model#_sREVFvKfEeqHK7TZJcAcOA"/>
-      <ownedStyle xmi:type="tree:TreeItemStyle" uid="_1TWIgRMyEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/view.gif">
+      <ownedStyle xmi:type="tree:TreeItemStyle" uid="_mLys4dfREeqyaPc5PkgjcQ" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/view.gif">
         <labelFormat>bold</labelFormat>
       </ownedStyle>
-      <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
+      <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='Component']"/>
     </ownedTreeItems>
     <description xmi:type="description_3:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
   </tree:DTree>
   <tree:DTree uid="_pbeU8NfREeqyaPc5PkgjcQ">
     <target xmi:type="ui:TransferObjectForm" href="northwind-esm.model#_sREU9fKfEeqHK7TZJcAcOA"/>
-    <ownedTreeItems xmi:type="tree:DTreeItem" uid="_GkdrABMzEeuZpej9YoMsUg" name="InternationalOrderInfoForm" expanded="true">
+    <ownedTreeItems xmi:type="tree:DTreeItem" uid="_pbe8ANfREeqyaPc5PkgjcQ" name="InternationalOrderInfoForm (H)   ▶   northwind::services::InternationalOrderInfo">
       <target xmi:type="ui:TransferObjectForm" href="northwind-esm.model#_sREU9fKfEeqHK7TZJcAcOA"/>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_GkdrAxMzEeuZpej9YoMsUg" name="Content (H)">
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_pbfjENfREeqyaPc5PkgjcQ">
         <target xmi:type="ui:Group" href="northwind-esm.model#_sREU9vKfEeqHK7TZJcAcOA"/>
-        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_Isa2FRMzEeuZpej9YoMsUg">
-          <target xmi:type="ui:DataField" href="northwind-esm.model#_sREU9_KfEeqHK7TZJcAcOA"/>
-          <semanticElements xmi:type="ui:DataField" href="northwind-esm.model#_sREU9_KfEeqHK7TZJcAcOA"/>
-          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_Isa2FhMzEeuZpej9YoMsUg" labelColor="209,209,209" backgroundColor="209,209,209"/>
-          <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-        </ownedTreeItems>
         <semanticElements xmi:type="ui:Group" href="northwind-esm.model#_sREU9vKfEeqHK7TZJcAcOA"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_GkdrBBMzEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/group.gif">
-          <labelFormat>bold</labelFormat>
-        </ownedStyle>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_IsaO8BMzEeuZpej9YoMsUg" name="Buttons (H)">
-        <target xmi:type="ui:Group" href="northwind-esm.model#_sREVDPKfEeqHK7TZJcAcOA"/>
-        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_IsbdEBMzEeuZpej9YoMsUg">
-          <target xmi:type="ui:ActionButton" href="northwind-esm.model#_sREVDfKfEeqHK7TZJcAcOA"/>
-          <semanticElements xmi:type="ui:ActionButton" href="northwind-esm.model#_sREVDfKfEeqHK7TZJcAcOA"/>
-          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_IsbdERMzEeuZpej9YoMsUg" labelColor="209,209,209" backgroundColor="209,209,209"/>
-          <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-        </ownedTreeItems>
-        <semanticElements xmi:type="ui:Group" href="northwind-esm.model#_sREVDPKfEeqHK7TZJcAcOA"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_IsaO8RMzEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/group.gif">
-          <labelFormat>bold</labelFormat>
-        </ownedStyle>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_IsaO8xMzEeuZpej9YoMsUg" name="OrderDate   ▶   orderDate : Timestamp">
-        <target xmi:type="ui:DataField" href="northwind-esm.model#//@elements.3/@elements.2/@form/@components.2"/>
-        <semanticElements xmi:type="ui:DataField" href="northwind-esm.model#//@elements.3/@elements.2/@form/@components.2"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_IsaO9BMzEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_IsaO9hMzEeuZpej9YoMsUg" name="ShipperName   ▶   shipperName : String">
-        <target xmi:type="ui:DataField" href="northwind-esm.model#//@elements.3/@elements.2/@form/@components.3"/>
-        <semanticElements xmi:type="ui:DataField" href="northwind-esm.model#//@elements.3/@elements.2/@form/@components.3"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_IsaO9xMzEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_IsaO-RMzEeuZpej9YoMsUg" name="TotalPrice   ▶   totalPrice : Double">
-        <target xmi:type="ui:DataField" href="northwind-esm.model#//@elements.3/@elements.2/@form/@components.4"/>
-        <semanticElements xmi:type="ui:DataField" href="northwind-esm.model#//@elements.3/@elements.2/@form/@components.4"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_IsaO-hMzEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_IsaO_BMzEeuZpej9YoMsUg" name="TotalWeight   ▶   totalWeight : MassStoredInKilograms">
-        <target xmi:type="ui:DataField" href="northwind-esm.model#//@elements.3/@elements.2/@form/@components.5"/>
-        <semanticElements xmi:type="ui:DataField" href="northwind-esm.model#//@elements.3/@elements.2/@form/@components.5"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_IsaO_RMzEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_IsaO_xMzEeuZpej9YoMsUg" name="Categories   ▶   categories : CategoryInfo [0..*]">
-        <target xmi:type="ui:TabularReferenceField" href="northwind-esm.model#//@elements.3/@elements.2/@form/@components.6"/>
-        <semanticElements xmi:type="ui:TabularReferenceField" href="northwind-esm.model#//@elements.3/@elements.2/@form/@components.6"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_IsaPABMzEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/button.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_Isa2ABMzEeuZpej9YoMsUg" name="Comments   ▶   comments : Comment [0..*]">
-        <target xmi:type="ui:TabularReferenceField" href="northwind-esm.model#//@elements.3/@elements.2/@form/@components.7"/>
-        <semanticElements xmi:type="ui:TabularReferenceField" href="northwind-esm.model#//@elements.3/@elements.2/@form/@components.7"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_Isa2ARMzEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/referencefield.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_Isa2AxMzEeuZpej9YoMsUg" name="Items   ▶   items : OrderItem [0..*]">
-        <target xmi:type="ui:TabularReferenceField" href="northwind-esm.model#//@elements.3/@elements.2/@form/@components.8"/>
-        <semanticElements xmi:type="ui:TabularReferenceField" href="northwind-esm.model#//@elements.3/@elements.2/@form/@components.8"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_Isa2BBMzEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/referencefield.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_Isa2BhMzEeuZpej9YoMsUg" name="Shipper   ▶   shipper : ShipperInfo [0..1]">
-        <target xmi:type="ui:TabularReferenceField" href="northwind-esm.model#//@elements.3/@elements.2/@form/@components.9"/>
-        <semanticElements xmi:type="ui:TabularReferenceField" href="northwind-esm.model#//@elements.3/@elements.2/@form/@components.9"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_Isa2BxMzEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/referencefield.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_Isa2CRMzEeuZpej9YoMsUg" name="ChangeShipment   ▶   changeShipment(ShipmentChange[1..1]) : OrderInfo[1..1]">
-        <target xmi:type="ui:OperationForm" href="northwind-esm.model#//@elements.3/@elements.2/@form/@components.10"/>
-        <semanticElements xmi:type="ui:OperationForm" href="northwind-esm.model#//@elements.3/@elements.2/@form/@components.10"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_Isa2ChMzEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/operationform.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_Isa2DBMzEeuZpej9YoMsUg" name="DeleteAllCancelled   ▶   deleteAllCancelled()">
-        <target xmi:type="ui:OperationForm" href="northwind-esm.model#//@elements.3/@elements.2/@form/@components.11"/>
-        <semanticElements xmi:type="ui:OperationForm" href="northwind-esm.model#//@elements.3/@elements.2/@form/@components.11"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_Isa2DRMzEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/operationform.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_Isa2DxMzEeuZpej9YoMsUg" name="Ship   ▶   ship()">
-        <target xmi:type="ui:OperationForm" href="northwind-esm.model#//@elements.3/@elements.2/@form/@components.12"/>
-        <semanticElements xmi:type="ui:OperationForm" href="northwind-esm.model#//@elements.3/@elements.2/@form/@components.12"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_Isa2EBMzEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/operationform.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_Isa2EhMzEeuZpej9YoMsUg" name="ShipAll   ▶   shipAll()">
-        <target xmi:type="ui:OperationForm" href="northwind-esm.model#//@elements.3/@elements.2/@form/@components.13"/>
-        <semanticElements xmi:type="ui:OperationForm" href="northwind-esm.model#//@elements.3/@elements.2/@form/@components.13"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_Isa2ExMzEeuZpej9YoMsUg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/operationform.gif"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
+        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_pbfjEdfREeqyaPc5PkgjcQ" labelColor="209,209,209" backgroundColor="209,209,209"/>
+        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='Component']"/>
       </ownedTreeItems>
       <semanticElements xmi:type="ui:TransferObjectForm" href="northwind-esm.model#_sREU9fKfEeqHK7TZJcAcOA"/>
-      <ownedStyle xmi:type="tree:TreeItemStyle" uid="_GkdrARMzEeuZpej9YoMsUg"/>
-      <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
+      <ownedStyle xmi:type="tree:TreeItemStyle" uid="_pbe8AdfREeqyaPc5PkgjcQ" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/view.gif">
+        <labelFormat>bold</labelFormat>
+      </ownedStyle>
+      <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='Component']"/>
     </ownedTreeItems>
     <description xmi:type="description_3:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
   </tree:DTree>
   <tree:DTree uid="_q8uFQNfREeqyaPc5PkgjcQ">
     <target xmi:type="ui:TransferObjectTable" href="northwind-esm.model#_sREVD_KfEeqHK7TZJcAcOA"/>
-    <ownedTreeItems xmi:type="tree:DTreeItem" uid="_q8v6cNfREeqyaPc5PkgjcQ" name="InternationalOrderInfoTable   ▶   northwind::services::InternationalOrderInfo" expanded="true">
+    <ownedTreeItems xmi:type="tree:DTreeItem" uid="_q8v6cNfREeqyaPc5PkgjcQ" name="InternationalOrderInfoTable   ▶   northwind::services::InternationalOrderInfo">
       <target xmi:type="ui:TransferObjectTable" href="northwind-esm.model#_sREVD_KfEeqHK7TZJcAcOA"/>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_q8whgNfREeqyaPc5PkgjcQ" name="customsDescription   ▶   customsDescription : String">
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_q8whgNfREeqyaPc5PkgjcQ">
         <target xmi:type="ui:DataColumn" href="northwind-esm.model#_sREVEPKfEeqHK7TZJcAcOA"/>
         <semanticElements xmi:type="ui:DataColumn" href="northwind-esm.model#_sREVEPKfEeqHK7TZJcAcOA"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_q8whgdfREeqyaPc5PkgjcQ"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']/@subItemMappings[name='Component']/@subItemMappings[name='Column']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="__Gy_kBMyEeuZpej9YoMsUg" name="exciseTax   ▶   exciseTax : Double">
-        <target xmi:type="ui:DataColumn" href="northwind-esm.model#_sREVEfKfEeqHK7TZJcAcOA"/>
-        <semanticElements xmi:type="ui:DataColumn" href="northwind-esm.model#_sREVEfKfEeqHK7TZJcAcOA"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="__Gy_kRMyEeuZpej9YoMsUg"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']/@subItemMappings[name='Component']/@subItemMappings[name='Column']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_BFA_wBMzEeuZpej9YoMsUg" name="OrderDate   ▶   orderDate : Timestamp">
-        <target xmi:type="ui:DataColumn" href="northwind-esm.model#//@elements.3/@elements.2/@table/@columns.2"/>
-        <semanticElements xmi:type="ui:DataColumn" href="northwind-esm.model#//@elements.3/@elements.2/@table/@columns.2"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_BFA_wRMzEeuZpej9YoMsUg"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']/@subItemMappings[name='Component']/@subItemMappings[name='Column']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_BFBm0BMzEeuZpej9YoMsUg" name="ShipperName   ▶   shipperName : String">
-        <target xmi:type="ui:DataColumn" href="northwind-esm.model#//@elements.3/@elements.2/@table/@columns.3"/>
-        <semanticElements xmi:type="ui:DataColumn" href="northwind-esm.model#//@elements.3/@elements.2/@table/@columns.3"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_BFBm0RMzEeuZpej9YoMsUg"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']/@subItemMappings[name='Component']/@subItemMappings[name='Column']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_BFBm0xMzEeuZpej9YoMsUg" name="TotalPrice   ▶   totalPrice : Double">
-        <target xmi:type="ui:DataColumn" href="northwind-esm.model#//@elements.3/@elements.2/@table/@columns.4"/>
-        <semanticElements xmi:type="ui:DataColumn" href="northwind-esm.model#//@elements.3/@elements.2/@table/@columns.4"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_BFBm1BMzEeuZpej9YoMsUg"/>
-        <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']/@subItemMappings[name='Component']/@subItemMappings[name='Column']"/>
-      </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_BFBm1hMzEeuZpej9YoMsUg" name="TotalWeight   ▶   totalWeight : MassStoredInKilograms">
-        <target xmi:type="ui:DataColumn" href="northwind-esm.model#//@elements.3/@elements.2/@table/@columns.5"/>
-        <semanticElements xmi:type="ui:DataColumn" href="northwind-esm.model#//@elements.3/@elements.2/@table/@columns.5"/>
-        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_BFBm1xMzEeuZpej9YoMsUg"/>
+        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_q8whgdfREeqyaPc5PkgjcQ" labelColor="209,209,209" backgroundColor="209,209,209"/>
         <actualMapping xmi:type="description_3:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']/@subItemMappings[name='Component']/@subItemMappings[name='Column']"/>
       </ownedTreeItems>
       <semanticElements xmi:type="ui:TransferObjectTable" href="northwind-esm.model#_sREVD_KfEeqHK7TZJcAcOA"/>
