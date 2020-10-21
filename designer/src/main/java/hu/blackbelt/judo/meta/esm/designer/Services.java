@@ -1193,6 +1193,83 @@ public class Services {
 		return true;
 	}
 
+	public static TwoWayRelationMember replaceOneWayRelation(OneWayRelationMember self) {
+		TwoWayRelationMember twoWayRelation = createTwoWayRelation((TransferObjectType)self.eContainer(), self.getTarget());
+		
+		twoWayRelation.setName(self.getName());
+		twoWayRelation.setLower(self.getLower());
+		twoWayRelation.setUpper(self.getUpper());
+		
+		twoWayRelation.setDefaultExpression(self.getDefaultExpression());
+		twoWayRelation.setRangeExpression(self.getRangeExpression());
+
+		twoWayRelation.setTargetDefinedCRUD(self.isTargetDefinedCRUD());
+		twoWayRelation.setCreateable(self.isCreateable());
+		twoWayRelation.setUpdateable(self.isUpdateable());
+		twoWayRelation.setDeleteable(self.isDeleteable());
+		
+		twoWayRelation.setReverseCascadeDelete(self.isReverseCascadeDelete());
+
+    	Collection<EStructuralFeature.Setting> usages = EcoreUtil.UsageCrossReferencer.find(self, self.eResource());
+
+    	for (EStructuralFeature.Setting use : usages) {
+    		if (use.getEObject() instanceof OneWayRelationMember && use.getEStructuralFeature().getName() == "binding") {
+    			((OneWayRelationMember)use.getEObject()).setBinding(twoWayRelation);
+    		}
+
+    		if (use.getEObject() instanceof MenuItemRelation && use.getEStructuralFeature().getName() == "relationFeature") {
+    			((MenuItemRelation)use.getEObject()).setRelationFeature(twoWayRelation);
+    		}
+
+    		if (use.getEObject() instanceof ReferenceField && use.getEStructuralFeature().getName() == "relationFeature") {
+    			((ReferenceField)use.getEObject()).setRelationFeature(twoWayRelation);
+    		}
+    	}
+
+    	deleteRelation(self);
+    	purifyRelation(twoWayRelation);
+
+    	return twoWayRelation;
+	}
+	
+	public static OneWayRelationMember replaceTwoWayRelation(TwoWayRelationMember self) {
+		OneWayRelationMember oneWayRelation = createOneWayRelation((TransferObjectType)self.eContainer(), self.getTarget());
+		
+		oneWayRelation.setName(self.getName());
+		oneWayRelation.setLower(self.getLower());
+		oneWayRelation.setUpper(self.getUpper());
+
+		oneWayRelation.setDefaultExpression(self.getDefaultExpression());
+		oneWayRelation.setRangeExpression(self.getRangeExpression());
+
+		oneWayRelation.setTargetDefinedCRUD(self.isTargetDefinedCRUD());
+		oneWayRelation.setCreateable(self.isCreateable());
+		oneWayRelation.setUpdateable(self.isUpdateable());
+		oneWayRelation.setDeleteable(self.isDeleteable());
+		
+		oneWayRelation.setReverseCascadeDelete(self.isReverseCascadeDelete());
+
+		Collection<EStructuralFeature.Setting> usages = EcoreUtil.UsageCrossReferencer.find(self, self.eResource());
+
+    	for (EStructuralFeature.Setting use : usages) {
+    		if (use.getEObject() instanceof OneWayRelationMember && use.getEStructuralFeature().getName() == "binding") {
+    			((OneWayRelationMember)use.getEObject()).setBinding(oneWayRelation);
+    		}
+
+    		if (use.getEObject() instanceof MenuItemRelation && use.getEStructuralFeature().getName() == "relationFeature") {
+    			((MenuItemRelation)use.getEObject()).setRelationFeature(oneWayRelation);
+    		}
+
+    		if (use.getEObject() instanceof ReferenceField && use.getEStructuralFeature().getName() == "relationFeature") {
+    			((ReferenceField)use.getEObject()).setRelationFeature(oneWayRelation);
+    		}
+    	}
+		
+    	deleteRelation(self);
+    	purifyRelation(oneWayRelation);
+    	
+		return oneWayRelation;
+	}
 
 	// deletes the unit and all of the definition terms that designate the unit
 	public static Boolean deleteUnit(Unit self) {

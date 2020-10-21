@@ -4727,6 +4727,11 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <actions tooltipExpression="Add other association end" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/create.gif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::OneWayRelationMember).replaceOneWayRelation()"/>
+          </initialOperation>
+        </actions>
       </groups>
       <groups name="OneWayRelation::StoredGroup" labelExpression="Stored properties" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().memberType = structure::MemberType::STORED">
         <controls xsi:type="properties:RadioDescription" name="OneWayRelation::StoredGroup::ReverseCascadeDelete" labelExpression="Cascade delete:" helpExpression="Cascade delete means that if the target end of an association is deleted, the referring end will be deleted. Cascade delete behavior are only allowed from endpoints having &quot;1&quot; in their upper bound." isEnabledExpression="aql:self.isEnabled() and not self.getMember().isComposition() and self.getMember().upper = 1" valueExpression="aql:self.getMember().reverseCascadeDelete" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
@@ -4868,6 +4873,11 @@
             </firstModelOperations>
           </initialOperation>
         </controls>
+        <actions tooltipExpression="Delete association end" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/delete.gif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::TwoWayRelationMember).partner.replaceTwoWayRelation()"/>
+          </initialOperation>
+        </actions>
       </groups>
       <groups name="TwoWayRelation::SourceGroup" extends="//@extensions.4/@categories.3/@groups.0">
         <controls xsi:type="properties:CustomDescription" name="TwoWayRelation::SourceGroup::DefaultExpression" extends="//@extensions.4/@categories.2/@groups.1/@controls.1"/>
