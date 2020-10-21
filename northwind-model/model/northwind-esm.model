@@ -666,6 +666,29 @@
         <components xsi:type="ui:Group" xmi:id="_sREU9vKfEeqHK7TZJcAcOA" name="Content">
           <components xsi:type="ui:DataField" xmi:id="_sREU9_KfEeqHK7TZJcAcOA" name="customsDescription" label="customsDescription" iconName="text_fields" dataFeature="_s8DT3_8MEem4dONaAfrVDg"/>
           <components xsi:type="ui:DataField" xmi:id="_sREU-PKfEeqHK7TZJcAcOA" name="exciseTax" label="exciseTax" iconName="dialpad" dataFeature="_s8DT4_8MEem4dONaAfrVDg"/>
+          <components xsi:type="ui:DataField" name="orderDate" iconName="schedule" dataFeature="_sRE8MfKfEeqHK7TZJcAcOA"/>
+          <components xsi:type="ui:DataField" name="shipperName" iconName="text_fields" dataFeature="_sRE8MvKfEeqHK7TZJcAcOA"/>
+          <components xsi:type="ui:DataField" name="totalPrice" iconName="dialpad" dataFeature="_sRE8NPKfEeqHK7TZJcAcOA"/>
+          <components xsi:type="ui:DataField" name="totalWeight" iconName="dialpad" dataFeature="_sRFjEfKfEeqHK7TZJcAcOA"/>
+          <components xsi:type="ui:TabularReferenceField" name="categories" relationFeature="_sRE8L_KfEeqHK7TZJcAcOA">
+            <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
+          </components>
+          <components xsi:type="ui:TabularReferenceField" name="comments" relationFeature="_sRE8MPKfEeqHK7TZJcAcOA" targetDefinedTabular="false">
+            <columns xsi:type="ui:DataColumn" name="note" label="note" dataFeature="_sRDt9fKfEeqHK7TZJcAcOA"/>
+            <columns xsi:type="ui:DataColumn" name="author" label="author" dataFeature="_sRDt9vKfEeqHK7TZJcAcOA"/>
+            <columns xsi:type="ui:DataColumn" name="timestamp" label="timestamp" dataFeature="_sRDt9_KfEeqHK7TZJcAcOA"/>
+          </components>
+          <components xsi:type="ui:TabularReferenceField" name="items" relationFeature="_sRE8LfKfEeqHK7TZJcAcOA">
+            <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" dataFeature="_sRFjUPKfEeqHK7TZJcAcOA"/>
+            <columns xsi:type="ui:DataColumn" name="quantity" label="quantity" dataFeature="_sRFjUvKfEeqHK7TZJcAcOA"/>
+            <columns xsi:type="ui:DataColumn" name="discount" label="discount" dataFeature="_sRFjVPKfEeqHK7TZJcAcOA"/>
+            <columns xsi:type="ui:DataColumn" name="productName" label="productName" dataFeature="_sRFjVvKfEeqHK7TZJcAcOA"/>
+            <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" dataFeature="_sRFjWPKfEeqHK7TZJcAcOA"/>
+            <columns xsi:type="ui:DataColumn" name="price" label="price" dataFeature="_sRFjWvKfEeqHK7TZJcAcOA"/>
+          </components>
+          <components xsi:type="ui:TabularReferenceField" name="shipper" relationFeature="_sRE8LvKfEeqHK7TZJcAcOA">
+            <columns xsi:type="ui:DataColumn" name="companyName" label="companyName" dataFeature="_sRE8IvKfEeqHK7TZJcAcOA"/>
+          </components>
         </components>
         <components xsi:type="ui:Group" xmi:id="_sREVDPKfEeqHK7TZJcAcOA" name="Buttons" horizontal="SPACE_AROUND" stretch="HORIZONTAL">
           <components xsi:type="ui:ActionButton" xmi:id="_sREVDfKfEeqHK7TZJcAcOA" name="cancelButton" label="Cancel" iconName="clear" action="CANCEL"/>
@@ -675,10 +698,49 @@
       <table xmi:id="_sREVD_KfEeqHK7TZJcAcOA" name="InternationalOrderInfoTable" label="InternationalOrderInfoTable">
         <columns xsi:type="ui:DataColumn" xmi:id="_sREVEPKfEeqHK7TZJcAcOA" name="customsDescription" label="customsDescription" dataFeature="_s8DT3_8MEem4dONaAfrVDg"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_sREVEfKfEeqHK7TZJcAcOA" name="exciseTax" label="exciseTax" dataFeature="_s8DT4_8MEem4dONaAfrVDg"/>
+        <columns xsi:type="ui:DataColumn" name="orderDate" dataFeature="_s8FJCv8MEem4dONaAfrVDg">
+          <columnReference/>
+        </columns>
+        <columns xsi:type="ui:DataColumn" name="shipperName" dataFeature="_s8FJDv8MEem4dONaAfrVDg">
+          <columnReference/>
+        </columns>
+        <columns xsi:type="ui:DataColumn" name="totalPrice" dataFeature="_sRE8M_KfEeqHK7TZJcAcOA">
+          <columnReference/>
+        </columns>
+        <columns xsi:type="ui:DataColumn" name="totalWeight" dataFeature="_sRFjEPKfEeqHK7TZJcAcOA">
+          <columnReference/>
+        </columns>
       </table>
       <view xmi:id="_sREVFvKfEeqHK7TZJcAcOA" name="InternationalOrderInfoView" label="InternationalOrderInfoView">
         <components xsi:type="ui:DataField" xmi:id="_sREVF_KfEeqHK7TZJcAcOA" name="customsDescription" label="customsDescription" iconName="text_fields" dataFeature="_s8DT3_8MEem4dONaAfrVDg"/>
         <components xsi:type="ui:DataField" xmi:id="_sREVGPKfEeqHK7TZJcAcOA" name="exciseTax" label="exciseTax" iconName="dialpad" dataFeature="_s8DT4_8MEem4dONaAfrVDg"/>
+        <components xsi:type="ui:DataField" name="orderDate" iconName="schedule" dataFeature="_sRE8MfKfEeqHK7TZJcAcOA"/>
+        <components xsi:type="ui:DataField" name="shipperName" iconName="text_fields" dataFeature="_sRE8MvKfEeqHK7TZJcAcOA"/>
+        <components xsi:type="ui:DataField" name="totalPrice" iconName="dialpad" dataFeature="_sRE8NPKfEeqHK7TZJcAcOA"/>
+        <components xsi:type="ui:DataField" name="totalWeight" iconName="dialpad" dataFeature="_sRFjEfKfEeqHK7TZJcAcOA"/>
+        <components xsi:type="ui:TabularReferenceField" name="categories" relationFeature="_sRE8L_KfEeqHK7TZJcAcOA">
+          <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" name="comments" relationFeature="_sRE8MPKfEeqHK7TZJcAcOA" targetDefinedTabular="false">
+          <columns xsi:type="ui:DataColumn" name="note" label="note" dataFeature="_sRDt9fKfEeqHK7TZJcAcOA"/>
+          <columns xsi:type="ui:DataColumn" name="author" label="author" dataFeature="_sRDt9vKfEeqHK7TZJcAcOA"/>
+          <columns xsi:type="ui:DataColumn" name="timestamp" label="timestamp" dataFeature="_sRDt9_KfEeqHK7TZJcAcOA"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" name="items" relationFeature="_sRE8LfKfEeqHK7TZJcAcOA">
+          <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" dataFeature="_sRFjUPKfEeqHK7TZJcAcOA"/>
+          <columns xsi:type="ui:DataColumn" name="quantity" label="quantity" dataFeature="_sRFjUvKfEeqHK7TZJcAcOA"/>
+          <columns xsi:type="ui:DataColumn" name="discount" label="discount" dataFeature="_sRFjVPKfEeqHK7TZJcAcOA"/>
+          <columns xsi:type="ui:DataColumn" name="productName" label="productName" dataFeature="_sRFjVvKfEeqHK7TZJcAcOA"/>
+          <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" dataFeature="_sRFjWPKfEeqHK7TZJcAcOA"/>
+          <columns xsi:type="ui:DataColumn" name="price" label="price" dataFeature="_sRFjWvKfEeqHK7TZJcAcOA"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" name="shipper" relationFeature="_sRE8LvKfEeqHK7TZJcAcOA">
+          <columns xsi:type="ui:DataColumn" name="companyName" label="companyName" dataFeature="_sRE8IvKfEeqHK7TZJcAcOA"/>
+        </components>
+        <components xsi:type="ui:OperationForm" name="changeShipment" operation="changeShipment"/>
+        <components xsi:type="ui:OperationForm" name="deleteAllCancelled" operation="deleteAllCancelled"/>
+        <components xsi:type="ui:OperationForm" name="ship" operation="ship"/>
+        <components xsi:type="ui:OperationForm" name="shipAll" operation="shipAll"/>
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8D6-P8MEem4dONaAfrVDg" name="ProductInfo">
