@@ -4658,8 +4658,8 @@
       </groups>
     </categories>
     <categories name="OneWayRelation">
-      <pages name="OneWayInheritedRelation::Main" labelExpression="Relation" domainClass="structure::InheritedRelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.getMember().oclIsTypeOf(structure::OneWayRelationMember)" groups="//@extensions.4/@categories.2/@groups.0 //@extensions.4/@categories.2/@groups.2 //@extensions.4/@categories.2/@groups.1"/>
-      <pages name="OneWayRelation::Main" labelExpression="Relation" domainClass="structure::RelationFeature" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.getMember().oclIsTypeOf(structure::OneWayRelationMember)" groups="//@extensions.4/@categories.2/@groups.0 //@extensions.4/@categories.2/@groups.2 //@extensions.4/@categories.2/@groups.1">
+      <pages name="OneWayInheritedRelation::Main" labelExpression="Relation" domainClass="structure::InheritedRelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.getMember().oclIsTypeOf(structure::OneWayRelationMember)" groups="//@extensions.4/@categories.2/@groups.0 //@extensions.4/@categories.2/@groups.3 //@extensions.4/@categories.2/@groups.2"/>
+      <pages name="OneWayRelation::Main" labelExpression="Relation" domainClass="structure::RelationFeature" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.getMember().oclIsTypeOf(structure::OneWayRelationMember)" groups="//@extensions.4/@categories.2/@groups.1 //@extensions.4/@categories.2/@groups.3 //@extensions.4/@categories.2/@groups.2">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember().moveUp()"/>
@@ -4671,7 +4671,7 @@
           </initialOperation>
         </actions>
       </pages>
-      <pages name="OneWayRelation::CRUD" labelExpression="CRUD" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.getMember().oclIsTypeOf(structure::OneWayRelationMember)" groups="//@extensions.4/@categories.2/@groups.3"/>
+      <pages name="OneWayRelation::CRUD" labelExpression="CRUD" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.getMember().oclIsTypeOf(structure::OneWayRelationMember)" groups="//@extensions.4/@categories.2/@groups.4"/>
       <groups name="OneWayRelation::BasicGroup" labelExpression="aql:'Properties of ' + self.getMember().getFQName() + ' ' + self.getMember().getCRUDLabel()" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:TextDescription" name="OneWayRelation::BasicGroup::Name" labelExpression="Name:" helpExpression="The name is used for identification of the association within the entity. The name of the association is commonly referred to as role name." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().name">
           <initialOperation>
@@ -4742,6 +4742,8 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+      </groups>
+      <groups name="OneWayRelation::BasicGroupWithToolbar" labelExpression="aql:'Properties of ' + self.getMember().getFQName() + ' ' + self.getMember().getCRUDLabel()" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" extends="//@extensions.4/@categories.2/@groups.0">
         <actions tooltipExpression="Add other association end" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/create.gif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::OneWayRelationMember).replaceOneWayRelation()"/>
@@ -4881,27 +4883,27 @@
             </firstModelOperations>
           </initialOperation>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="TwoWayRelation::SourceGroup::ReverseCascadeDelete" extends="//@extensions.4/@categories.2/@groups.1/@controls.0">
+        <controls xsi:type="properties:RadioDescription" name="TwoWayRelation::SourceGroup::ReverseCascadeDelete" extends="//@extensions.4/@categories.2/@groups.2/@controls.0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember().oclAsType(structure::RelationFeature)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="reverseCascadeDelete" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
         </controls>
+      </groups>
+      <groups name="TwoWayRelation::SourceGroup" extends="//@extensions.4/@categories.3/@groups.0">
+        <controls xsi:type="properties:CustomDescription" name="TwoWayRelation::SourceGroup::DefaultExpression" extends="//@extensions.4/@categories.2/@groups.2/@controls.1"/>
+        <controls xsi:type="properties:CustomDescription" name="TwoWayRelation::SourceGroup::RangeExpression" extends="//@extensions.4/@categories.2/@groups.2/@controls.2"/>
         <actions tooltipExpression="Delete association end" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/delete.gif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::TwoWayRelationMember).replaceTwoWayRelation()"/>
           </initialOperation>
         </actions>
       </groups>
-      <groups name="TwoWayRelation::SourceGroup" extends="//@extensions.4/@categories.3/@groups.0">
-        <controls xsi:type="properties:CustomDescription" name="TwoWayRelation::SourceGroup::DefaultExpression" extends="//@extensions.4/@categories.2/@groups.1/@controls.1"/>
-        <controls xsi:type="properties:CustomDescription" name="TwoWayRelation::SourceGroup::RangeExpression" extends="//@extensions.4/@categories.2/@groups.1/@controls.2"/>
-      </groups>
       <groups name="TwoWayRelation::BasicTargetGroup" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="aql:if self.oclAsType(structure::RelationFeatureReference).isEnabled() then self.oclAsType(structure::RelationFeatureReference).getMember().oclAsType(structure::TwoWayRelationMember).partner else self.oclAsType(structure::RelationFeatureReference).getMember().oclAsType(structure::TwoWayRelationMember).partner.inherited endif" extends="//@extensions.4/@categories.3/@groups.0"/>
       <groups name="TwoWayRelation::TargetGroup" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="aql:if self.oclAsType(structure::RelationFeatureReference).isEnabled() then self.oclAsType(structure::RelationFeatureReference).getMember().oclAsType(structure::TwoWayRelationMember).partner else self.oclAsType(structure::RelationFeatureReference).getMember().oclAsType(structure::TwoWayRelationMember).partner.inherited endif" extends="//@extensions.4/@categories.3/@groups.1"/>
-      <groups name="TwoWayRelation::SourceCRUDGroup" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" extends="//@extensions.4/@categories.2/@groups.3"/>
-      <groups name="TwoWayRelation::TargetCRUDGroup" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="aql:if self.oclAsType(structure::RelationFeatureReference).isEnabled() then self.oclAsType(structure::RelationFeatureReference).getMember().oclAsType(structure::TwoWayRelationMember).partner else self.oclAsType(structure::RelationFeatureReference).getMember().oclAsType(structure::TwoWayRelationMember).partner.inherited endif" extends="//@extensions.4/@categories.2/@groups.3"/>
+      <groups name="TwoWayRelation::SourceCRUDGroup" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" extends="//@extensions.4/@categories.2/@groups.4"/>
+      <groups name="TwoWayRelation::TargetCRUDGroup" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="aql:if self.oclAsType(structure::RelationFeatureReference).isEnabled() then self.oclAsType(structure::RelationFeatureReference).getMember().oclAsType(structure::TwoWayRelationMember).partner else self.oclAsType(structure::RelationFeatureReference).getMember().oclAsType(structure::TwoWayRelationMember).partner.inherited endif" extends="//@extensions.4/@categories.2/@groups.4"/>
     </categories>
   </extensions>
   <extensions xsi:type="properties:ViewExtensionDescription" name="TransferObject Properties">
@@ -5085,10 +5087,10 @@
         </controls>
       </groups>
       <groups name="TransferObjectRelation::TransientGroup" labelExpression="Transient properties" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().memberType = structure::MemberType::TRANSIENT">
-        <controls xsi:type="properties:CustomDescription" name="TransferObjectRelation::TransientGroup::DefaultExpression" extends="//@extensions.4/@categories.2/@groups.1/@controls.1"/>
-        <controls xsi:type="properties:CustomDescription" name="TransferObjectRelation::TransientGroup::RangeExpression" labelExpression="Range expression:" isEnabledExpression="aql:self.isEnabled()" extends="//@extensions.4/@categories.2/@groups.1/@controls.2"/>
+        <controls xsi:type="properties:CustomDescription" name="TransferObjectRelation::TransientGroup::DefaultExpression" extends="//@extensions.4/@categories.2/@groups.2/@controls.1"/>
+        <controls xsi:type="properties:CustomDescription" name="TransferObjectRelation::TransientGroup::RangeExpression" labelExpression="Range expression:" isEnabledExpression="aql:self.isEnabled()" extends="//@extensions.4/@categories.2/@groups.2/@controls.2"/>
       </groups>
-      <groups name="TransferObjectRelation::DerivedGroup" extends="//@extensions.4/@categories.2/@groups.2"/>
+      <groups name="TransferObjectRelation::DerivedGroup" extends="//@extensions.4/@categories.2/@groups.3"/>
       <groups name="TransferObjectRelation::MappedGroup" labelExpression="Mapped properties" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().memberType = structure::MemberType::MAPPED and self.getMember().isReadOnly()">
         <controls xsi:type="properties:SelectDescription" name="TransferObjectRelation::MappedGroup::Binding" labelExpression="Mapped to member:" helpExpression="The name of the association within the mapped entity to which the transfer association is mapped." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().getBinding()" candidatesExpression="aql:self.getMember().eContainer().oclAsType(structure::TransferObjectType).getMappableRelations()->select(e | e.oclAsType(structure::RelationFeature).lower = self.getMember().lower and e.oclAsType(structure::RelationFeature).upper = self.getMember().upper and e.oclAsType(structure::RelationFeature).target = self.getMember().target.oclAsType(structure::TransferObjectType).mapping.target)->sortedBy(e | e.name)->excluding(self.getMember().getBinding())->prepend(self.getMember().getBinding())" candidateDisplayExpression="aql:if candidate.oclIsKindOf(structure::RelationFeature) then candidate.oclAsType(structure::RelationFeature).getSimpleDisplayLabel() else '' endif">
           <initialOperation>
@@ -5103,11 +5105,11 @@
         <style expandedByDefault="true"/>
       </groups>
       <groups name="TransferObjectRelation::MappedWithDefaultGroup" labelExpression="Mapped properties" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().memberType = structure::MemberType::MAPPED and not self.getMember().isReadOnly()" extends="//@extensions.5/@categories.2/@groups.3">
-        <controls xsi:type="properties:CustomDescription" name="TransferObjectRelation::MappedGroup::DefaultExpression" isEnabledExpression="aql:self.isEnabled() and not self.getMember().isReadOnly()" extends="//@extensions.4/@categories.2/@groups.1/@controls.1"/>
-        <controls xsi:type="properties:CustomDescription" name="TransferObjectRelation::MappedGroup::RangeExpression" labelExpression="Range expression:" isEnabledExpression="aql:self.isEnabled() and not self.getMember().isReadOnly()" extends="//@extensions.4/@categories.2/@groups.1/@controls.2"/>
+        <controls xsi:type="properties:CustomDescription" name="TransferObjectRelation::MappedGroup::DefaultExpression" isEnabledExpression="aql:self.isEnabled() and not self.getMember().isReadOnly()" extends="//@extensions.4/@categories.2/@groups.2/@controls.1"/>
+        <controls xsi:type="properties:CustomDescription" name="TransferObjectRelation::MappedGroup::RangeExpression" labelExpression="Range expression:" isEnabledExpression="aql:self.isEnabled() and not self.getMember().isReadOnly()" extends="//@extensions.4/@categories.2/@groups.2/@controls.2"/>
         <style expandedByDefault="true"/>
       </groups>
-      <groups name="TransferObjectRelation::CRUDGroup" extends="//@extensions.4/@categories.2/@groups.3"/>
+      <groups name="TransferObjectRelation::CRUDGroup" extends="//@extensions.4/@categories.2/@groups.4"/>
     </categories>
   </extensions>
   <extensions xsi:type="properties:ViewExtensionDescription" name="Actor Properties">
@@ -5681,8 +5683,8 @@
   </extensions>
   <extensions xsi:type="properties:ViewExtensionDescription" name="UI Component Properties Old">
     <categories name="ReferenceField">
-      <pages name="OneWayRelation::ReferenceFieldMain" labelExpression="Relation" semanticCandidateExpression="aql:self.oclAsType(ui::ReferenceField).relationFeature" preconditionExpression="aql:false and self.oclIsKindOf(ui::ReferenceField) and self.relationFeature.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.relationFeature.getMember().oclIsTypeOf(structure::OneWayRelationMember)" groups="//@extensions.4/@categories.2/@groups.0 //@extensions.4/@categories.2/@groups.2 //@extensions.4/@categories.2/@groups.1"/>
-      <pages name="OneWayRelation::ReferenceFieldCRUD" labelExpression="CRUD" semanticCandidateExpression="aql:self.oclAsType(ui::ReferenceField).relationFeature" preconditionExpression="aql:false and self.oclIsKindOf(ui::ReferenceField) and self.relationFeature.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.relationFeature.getMember().oclIsTypeOf(structure::OneWayRelationMember)" groups="//@extensions.4/@categories.2/@groups.3"/>
+      <pages name="OneWayRelation::ReferenceFieldMain" labelExpression="Relation" semanticCandidateExpression="aql:self.oclAsType(ui::ReferenceField).relationFeature" preconditionExpression="aql:false and self.oclIsKindOf(ui::ReferenceField) and self.relationFeature.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.relationFeature.getMember().oclIsTypeOf(structure::OneWayRelationMember)" groups="//@extensions.4/@categories.2/@groups.0 //@extensions.4/@categories.2/@groups.3 //@extensions.4/@categories.2/@groups.2"/>
+      <pages name="OneWayRelation::ReferenceFieldCRUD" labelExpression="CRUD" semanticCandidateExpression="aql:self.oclAsType(ui::ReferenceField).relationFeature" preconditionExpression="aql:false and self.oclIsKindOf(ui::ReferenceField) and self.relationFeature.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.relationFeature.getMember().oclIsTypeOf(structure::OneWayRelationMember)" groups="//@extensions.4/@categories.2/@groups.4"/>
       <pages name="TwoWayRelation::ReferenceFieldMain" labelExpression="Relation" semanticCandidateExpression="aql:self.oclAsType(ui::ReferenceField).relationFeature" preconditionExpression="aql:false and self.oclIsKindOf(ui::ReferenceField) and self.relationFeature.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.relationFeature.getMember().oclIsTypeOf(structure::TwoWayRelationMember)" groups="//@extensions.4/@categories.3/@groups.1 //@extensions.4/@categories.3/@groups.3"/>
       <pages name="TwoWayRelation::ReferenceFieldCRUD" labelExpression="CRUD" semanticCandidateExpression="aql:self.oclAsType(ui::ReferenceField).relationFeature" preconditionExpression="aql:false and self.oclIsKindOf(ui::ReferenceField) and self.relationFeature.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.relationFeature.getMember().oclIsTypeOf(structure::TwoWayRelationMember)" groups="//@extensions.4/@categories.3/@groups.4 //@extensions.4/@categories.3/@groups.5"/>
       <pages name="TransferRelation::ReferenceFieldMain" labelExpression="Relation" semanticCandidateExpression="aql:self.oclAsType(ui::ReferenceField).relationFeature" preconditionExpression="aql:false and self.oclIsKindOf(ui::ReferenceField) and self.relationFeature.getMember().eContainer().oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.2/@groups.0 //@extensions.5/@categories.2/@groups.2 //@extensions.5/@categories.2/@groups.3 //@extensions.5/@categories.2/@groups.1"/>
