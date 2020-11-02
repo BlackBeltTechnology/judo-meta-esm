@@ -5474,6 +5474,12 @@
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
+        <controls xsi:type="properties:TextDescription" name="VisualElement::DataField::String::VisibleLines" labelExpression="Number of lines:" helpExpression="The number of the maximum visible lines in the text editor." isEnabledExpression="aql:self.textMultiLine" valueExpression="aql:if self.textMultiLine then self.lines else '' endif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="lines" valueExpression="var:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
       </groups>
       <groups name="VisualElement::DataField::Numeric" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::NumericType)" extends="//@extensions.7/@categories.1/@groups.1"/>
       <groups name="VisualElement::DataField::Date" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::DateType)" extends="//@extensions.7/@categories.1/@groups.1"/>
