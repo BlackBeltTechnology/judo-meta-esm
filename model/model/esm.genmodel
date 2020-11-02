@@ -526,13 +526,13 @@
         <genOperations ecoreOperation="esm.ecore#//operation/Operation/getInputType"
             body="if (this.getInput() == null) return null;&#xA;return (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.getInput().getTarget();"/>
         <genOperations ecoreOperation="esm.ecore#//operation/Operation/setInputType"
-            body="Parameter p = this.getInput();&#xA;if (newInputType == null) {&#xA;&#x9;if (p != null) org.eclipse.emf.ecore.util.EcoreUtil.remove(p);&#xA;} else {&#xA;&#x9;if (p == null) {&#xA;&#x9;&#x9;p = hu.blackbelt.judo.meta.esm.operation.OperationFactory.eINSTANCE.createParameter();&#xA;&#x9;&#x9;this.setInput(p);&#xA;&#x9;&#x9;this.setName(&quot;input&quot;);&#xA;&#x9;}&#xA;&#x9;p.setTarget(newInputType);&#xA;}">
+            body="Parameter p = this.getInput();&#xA;if (newInputType == null) {&#xA;&#x9;if (p != null) org.eclipse.emf.ecore.util.EcoreUtil.remove(p);&#xA;} else {&#xA;&#x9;if (p == null) {&#xA;&#x9;&#x9;p = hu.blackbelt.judo.meta.esm.operation.OperationFactory.eINSTANCE.createParameter();&#xA;&#x9;&#x9;this.setInput(p);&#xA;&#x9;&#x9;p.setName(&quot;input&quot;);&#xA;&#x9;}&#xA;&#x9;p.setTarget(newInputType);&#xA;}">
           <genParameters ecoreParameter="esm.ecore#//operation/Operation/setInputType/newInputType"/>
         </genOperations>
         <genOperations ecoreOperation="esm.ecore#//operation/Operation/getOutputType"
             body="if (this.getOutput() == null) return null;&#xA;return (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.getOutput().getTarget();"/>
         <genOperations ecoreOperation="esm.ecore#//operation/Operation/setOutputType"
-            body="Parameter p = this.getOutput();&#xA;if (newOutputType == null) {&#xA;&#x9;if (p != null) org.eclipse.emf.ecore.util.EcoreUtil.remove(p);&#xA;} else {&#xA;&#x9;if (p == null) {&#xA;&#x9;&#x9;p = hu.blackbelt.judo.meta.esm.operation.OperationFactory.eINSTANCE.createParameter();&#xA;&#x9;&#x9;this.setOutput(p);&#xA;&#x9;&#x9;this.setName(&quot;output&quot;);&#xA;&#x9;}&#xA;&#x9;p.setTarget(newOutputType);&#xA;}">
+            body="Parameter p = this.getOutput();&#xA;if (newOutputType == null) {&#xA;&#x9;if (p != null) org.eclipse.emf.ecore.util.EcoreUtil.remove(p);&#xA;} else {&#xA;&#x9;if (p == null) {&#xA;&#x9;&#x9;p = hu.blackbelt.judo.meta.esm.operation.OperationFactory.eINSTANCE.createParameter();&#xA;&#x9;&#x9;this.setOutput(p);&#xA;&#x9;&#x9;p.setName(&quot;output&quot;);&#xA;&#x9;}&#xA;&#x9;p.setTarget(newOutputType);&#xA;}">
           <genParameters ecoreParameter="esm.ecore#//operation/Operation/setOutputType/newOutputType"/>
         </genOperations>
       </genClasses>
