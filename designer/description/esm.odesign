@@ -1822,7 +1822,7 @@
               <color xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
             </style>
           </subNodeMappings>
-          <subNodeMappings name="MenuItem" preconditionExpression="aql:self.eContainer().kind = accesspoint::ActorKind::HUMAN" semanticCandidatesExpression="aql:self.menuItems" domainClass="ui::MenuItem">
+          <subNodeMappings name="MenuItem" preconditionExpression="aql:self.eContainer().kind = accesspoint::ActorKind::HUMAN" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" semanticCandidatesExpression="aql:self.menuItems" domainClass="ui::MenuItem">
             <style xsi:type="style:SquareDescription" labelExpression="aql:self.getEffectiveLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
               <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
               <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='dark_gray']"/>
@@ -2602,6 +2602,10 @@
             <foreGroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
           </style>
         </foregroundConditionalStyle>
+        <delete name="NoDelete">
+          <variables name="element" documentation="The semantic currently edited element."/>
+          <variables name="root" documentation="The semantic root element of the table."/>
+        </delete>
       </ownedLineMappings>
       <ownedColumnMappings name="label" headerLabelExpression="label" initialWidth="200" featureName="label" labelExpression="aql:self.getEffectiveLabel()"/>
       <ownedColumnMappings name="relation" headerLabelExpression="relation" initialWidth="200" canEdit="aql:false" featureName="name" labelExpression="aql:self.getRelationName()"/>
