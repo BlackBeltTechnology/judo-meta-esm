@@ -522,6 +522,7 @@
                 <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:copiedElement.oclIsTypeOf(structure::EntityType)">
                   <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:copiedElement.oclAsType(structure::EntityType)">
                     <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']" containerViewExpression="var:containerView"/>
+                    <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.eContainer().updateDemoActor()"/>
                   </subModelOperations>
                 </subModelOperations>
                 <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:copiedElement.oclIsTypeOf(type::EnumerationType)">
