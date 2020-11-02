@@ -371,8 +371,11 @@
           eType="#//ui/MenuItem" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="kind" lowerBound="1"
           eType="#//accesspoint/ActorKind" defaultValueLiteral="HUMAN"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="managed" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="true"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="Claim" eSuperTypes="#//namespace/NamedElement">
+    <eClassifiers xsi:type="ecore:EClass" name="Claim" eSuperTypes="#//namespace/Element">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="claimType" lowerBound="1"
           eType="#//accesspoint/ClaimType" defaultValueLiteral="UNDEFINED"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="attribute" lowerBound="1"
@@ -381,7 +384,6 @@
     <eClassifiers xsi:type="ecore:EEnum" name="ClaimType">
       <eLiterals name="UNDEFINED"/>
       <eLiterals name="EMAIL" value="1"/>
-      <eLiterals name="NAME" value="2"/>
       <eLiterals name="USERNAME" value="3"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Access" eSuperTypes="#//structure/ReferenceTypedElement">
