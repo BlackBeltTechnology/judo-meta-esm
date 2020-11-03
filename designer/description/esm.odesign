@@ -5094,7 +5094,7 @@
         </controls>
       </groups>
       <groups name="ActorType::RealmGroup" labelExpression="aql:'Realm of ' + self.getFQName()" domainClass="accesspoint::ActorType" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:RadioDescription" name="ActorType::RealmGroup::Anonymous" labelExpression="Anonymous:" helpExpression="If true the users can login anonymously." isEnabledExpression="aql:self.principal &lt;> null and not self.principal.isMapped()" valueExpression="aql:self.isEffectiveAnonymous()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="ActorType::RealmGroup::Anonymous" labelExpression="Anonymous:" helpExpression="If true the users can login anonymously." isEnabledExpression="aql:self.principal == null or not self.principal.isMapped()" valueExpression="aql:self.isEffectiveAnonymous()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="anonymous" valueExpression="aql:newValue"/>
