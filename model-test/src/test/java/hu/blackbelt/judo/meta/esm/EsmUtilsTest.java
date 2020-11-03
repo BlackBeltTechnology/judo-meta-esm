@@ -754,7 +754,6 @@ public class EsmUtilsTest {
 		Model model = newModelBuilder()
 				.withName("SimpleOrder")
 				.withElements(order,internationalOrder,returnedItem,donatedItem,application,actor)
-				.withDemoAccessPoint(false)
 				.build();
 		
 		return model;

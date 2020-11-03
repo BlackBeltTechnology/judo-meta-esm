@@ -33,7 +33,6 @@
       </genClasses>
       <genClasses image="false" ecoreClass="esm.ecore#//namespace/Namespace">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//namespace/Namespace/elements"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//namespace/Namespace/demoAccessPoint"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//namespace/Model">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//namespace/Model/metaVersion"/>
@@ -306,8 +305,6 @@
         </genOperations>
         <genOperations ecoreOperation="esm.ecore#//structure/TransferObjectType/isAccesspoint"
             body="return this.getActorType() != null;"/>
-        <genOperations ecoreOperation="esm.ecore#//structure/TransferObjectType/isDemoAccesspoint"
-            body="return this.isAccesspoint() &amp;&amp; this.getActorType().isDemo();"/>
         <genOperations ecoreOperation="esm.ecore#//structure/TransferObjectType/isAbstract"
             body="if (!this.isMapped()) return false;&#xA;return this.getMapping().getTarget().isAbstract();"/>
         <genOperations documentation="" ecoreOperation="esm.ecore#//structure/TransferObjectType/setMappedEntity"
@@ -400,7 +397,6 @@
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//accesspoint/ActorKind/SYSTEM"/>
       </genEnums>
       <genClasses ecoreClass="esm.ecore#//accesspoint/ActorType">
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/demo"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/realm"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//accesspoint/ActorType/claims"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"

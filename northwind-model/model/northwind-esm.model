@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ASCII"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xmi:id="_JYjAEOq1EemUZMITjXqp8w" demoAccessPoint="false" name="northwind" metaVersion="1.1.0.20200730_095346_44e0e04_develop">
-  <elements xsi:type="namespace:Package" xmi:id="_g0GS4B1REemwg4NgOjaKeA" demoAccessPoint="false" name="measures">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xmi:id="_JYjAEOq1EemUZMITjXqp8w" name="northwind" metaVersion="1.1.0.20200730_095346_44e0e04_develop">
+  <elements xsi:type="namespace:Package" xmi:id="_g0GS4B1REemwg4NgOjaKeA" name="measures">
     <elements xsi:type="measure:Measure" xmi:id="_oNT8IB1REemwg4NgOjaKeA" name="Mass">
       <units xmi:id="_2IFN4B1REemwg4NgOjaKeA" name="milligram" rateDividend="1.0E-6" rateDivisor="1.0" symbol="mg"/>
       <units xmi:id="__1ZnwB1REemwg4NgOjaKeA" name="gram" rateDividend="0.001" rateDivisor="1.0" symbol="g"/>
@@ -173,7 +173,7 @@
       <terms xmi:id="_1cs3YB86EemH1tWVVVMmqg" exponent="-1" unit="_eD5KMB1TEemwg4NgOjaKeA"/>
     </elements>
   </elements>
-  <elements xsi:type="namespace:Package" xmi:id="_2QomgEA7Eem_LZQW6prRcw" demoAccessPoint="false" name="types">
+  <elements xsi:type="namespace:Package" xmi:id="_2QomgEA7Eem_LZQW6prRcw" name="types">
     <elements xsi:type="type:StringType" xmi:id="_Nppx8IUcEeipmMyz9cMCRA" name="String" maxLength="255"/>
     <elements xsi:type="type:NumericType" xmi:id="_SZ-GUIUcEeipmMyz9cMCRA" name="Long" precision="18"/>
     <elements xsi:type="type:NumericType" xmi:id="_TXtg8IUcEeipmMyz9cMCRA" name="Integer" precision="9"/>
@@ -198,14 +198,14 @@
       <members xmi:id="_j3WXEI57EeioH6CUzUrG0Q" name="MR" ordinal="2"/>
       <members xmi:id="_kgvSUI57EeioH6CUzUrG0Q" name="DR" ordinal="3"/>
     </elements>
-    <elements xsi:type="namespace:Package" xmi:id="_zeDeUB1WEemwg4NgOjaKeA" demoAccessPoint="false" name="measured">
+    <elements xsi:type="namespace:Package" xmi:id="_zeDeUB1WEemwg4NgOjaKeA" name="measured">
       <elements xsi:type="measure:MeasuredType" xmi:id="_h2iYkB1XEemwg4NgOjaKeA" name="MassStoredInKilograms" precision="15" scale="4" storeUnit="_C8XYsB1SEemwg4NgOjaKeA"/>
       <elements xsi:type="measure:MeasuredType" xmi:id="_PGtxgB1ZEemwg4NgOjaKeA" name="TimeStoredInSeconds" precision="15" scale="4" storeUnit="_SlUs8B2GEemwg4NgOjaKeA"/>
       <elements xsi:type="measure:MeasuredType" xmi:id="_DTYUEB1eEemwg4NgOjaKeA" name="VolumeStoredInLitre" precision="15" scale="4" storeUnit="_CYY3AB1UEemwg4NgOjaKeA"/>
       <elements xsi:type="measure:MeasuredType" xmi:id="_bfc2gB1eEemwg4NgOjaKeA" name="VelocityStoredInKmPerHour" precision="15" scale="4" storeUnit="_zR6KoB1UEemwg4NgOjaKeA"/>
     </elements>
   </elements>
-  <elements xsi:type="namespace:Package" xmi:id="_JYmDYOq1EemUZMITjXqp8w" demoAccessPoint="false" name="entities">
+  <elements xsi:type="namespace:Package" xmi:id="_JYmDYOq1EemUZMITjXqp8w" name="entities">
     <elements xsi:type="structure:EntityType" xmi:id="_JYmDYeq1EemUZMITjXqp8w" name="Address" createable="false" updateable="false" deleteable="false">
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYmDYuq1EemUZMITjXqp8w" lower="1" upper="1" name="city" target="_JYmDfuq1EemUZMITjXqp8w" createable="false" updateable="false" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED">
         <inherited xmi:id="_sQ_ccPKfEeqHK7TZJcAcOA"/>
@@ -580,7 +580,7 @@
       </operations>
     </elements>
   </elements>
-  <elements xsi:type="namespace:Package" xmi:id="_JYpGxOq1EemUZMITjXqp8w" demoAccessPoint="false" name="services">
+  <elements xsi:type="namespace:Package" xmi:id="_JYpGxOq1EemUZMITjXqp8w" name="services">
     <elements xsi:type="structure:TransferObjectType" xmi:id="_JYpGxeq1EemUZMITjXqp8w" name="CategoryInfo" createable="false" updateable="false" deleteable="false">
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRDt4PKfEeqHK7TZJcAcOA" lower="0" upper="-1" name="products" target="_s8D6-P8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" rangeExpression="northwind::entities::Product" relationKind="ASSOCIATION" memberType="MAPPED" binding="_JYmDceq1EemUZMITjXqp8w" getterExpression="self.products">
         <inherited xmi:id="_sRDt4fKfEeqHK7TZJcAcOA"/>
@@ -1046,19 +1046,19 @@
     </attributes>
     <mapping xmi:id="_sRGxRfKfEeqHK7TZJcAcOA" target="_JYmqgOq1EemUZMITjXqp8w"/>
   </elements>
-  <elements xsi:type="accesspoint:ActorType" xmi:id="_CCOWHP0SEeqnGJV9BO3mwA" name="InternalUser" demo="false" realm="" anonymous="true" kind="HUMAN">
+  <elements xsi:type="accesspoint:ActorType" xmi:id="_CCOWHP0SEeqnGJV9BO3mwA" name="InternalUser" realm="" anonymous="true" kind="HUMAN">
     <accesses xmi:id="_CCOWHf0SEeqnGJV9BO3mwA" lower="0" upper="-1" name="allInternationalOrders" target="_s8DTzP8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false"/>
     <accesses xmi:id="_CCOWHv0SEeqnGJV9BO3mwA" lower="0" upper="-1" name="allShippers" target="_s8EiBv8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_1KlKIAP0EeubvcpwHCb3xg" name="Menu" hidden="false" access="_CCOWHf0SEeqnGJV9BO3mwA"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_1KlKIQP0EeubvcpwHCb3xg" name="Menu_2" hidden="false" access="_CCOWHv0SEeqnGJV9BO3mwA"/>
   </elements>
-  <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9If0SEeqnGJV9BO3mwA" name="ExternalUser" demo="false" realm="" anonymous="true" kind="HUMAN">
+  <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9If0SEeqnGJV9BO3mwA" name="ExternalUser" realm="" anonymous="true" kind="HUMAN">
     <accesses xmi:id="_CCO9Iv0SEeqnGJV9BO3mwA" lower="0" upper="-1" name="allCategories" target="_JYpGxeq1EemUZMITjXqp8w" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false"/>
     <accesses xmi:id="_CCO9I_0SEeqnGJV9BO3mwA" lower="0" upper="-1" name="allProducts" target="_s8D6-P8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_1KlKIwP0EeubvcpwHCb3xg" name="Menu" hidden="false" access="_CCO9Iv0SEeqnGJV9BO3mwA"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_1KlKJAP0EeubvcpwHCb3xg" name="Menu_2" hidden="false" access="_CCO9I_0SEeqnGJV9BO3mwA"/>
   </elements>
-  <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9J_0SEeqnGJV9BO3mwA" name="AuthInternalUser" demo="false" realm="sandbox" principal="_sRGxO_KfEeqHK7TZJcAcOA" anonymous="true" kind="HUMAN">
+  <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9J_0SEeqnGJV9BO3mwA" name="AuthInternalUser" realm="sandbox" principal="_sRGxO_KfEeqHK7TZJcAcOA" anonymous="true" kind="HUMAN">
     <claims xmi:id="_CCO9KP0SEeqnGJV9BO3mwA" claimType="EMAIL" attribute="_sRGxQPKfEeqHK7TZJcAcOA"/>
     <accesses xmi:id="_CCO9Kf0SEeqnGJV9BO3mwA" lower="0" upper="-1" name="allInternationalOrders" target="_s8DTzP8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false"/>
     <accesses xmi:id="_CCO9Kv0SEeqnGJV9BO3mwA" lower="0" upper="-1" name="allShippers" target="_s8EiBv8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false"/>
@@ -1068,11 +1068,11 @@
     <menuItems xsi:type="ui:MenuItemRelation" xmi:id="_1KlKKQP0EeubvcpwHCb3xg" name="Menu_4" hidden="false" relationFeature="_CCOWGP0SEeqnGJV9BO3mwA"/>
     <menuItems xsi:type="ui:MenuItemRelation" xmi:id="_1KlKKgP0EeubvcpwHCb3xg" name="Menu_5" hidden="false" relationFeature="_CCOWGv0SEeqnGJV9BO3mwA"/>
   </elements>
-  <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9MP0SEeqnGJV9BO3mwA" name="Admin" demo="false" realm="sandbox" principal="_sRGKK_KfEeqHK7TZJcAcOA" anonymous="true" kind="HUMAN">
+  <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9MP0SEeqnGJV9BO3mwA" name="Admin" realm="sandbox" principal="_sRGKK_KfEeqHK7TZJcAcOA" anonymous="true" kind="HUMAN">
     <claims xmi:id="_CCO9Mf0SEeqnGJV9BO3mwA" claimType="EMAIL" attribute="_sRGKNvKfEeqHK7TZJcAcOA"/>
     <menuItems xsi:type="ui:MenuItemPrincipal" xmi:id="_1KlKKwP0EeubvcpwHCb3xg" name="Menu" hidden="false" transferObjectType="_sRGKK_KfEeqHK7TZJcAcOA"/>
   </elements>
-  <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9M_0SEeqnGJV9BO3mwA" name="AuthExternalUser" demo="false" realm="sandbox" principal="_sRGxNfKfEeqHK7TZJcAcOA" anonymous="false" kind="HUMAN">
+  <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9M_0SEeqnGJV9BO3mwA" name="AuthExternalUser" realm="sandbox" principal="_sRGxNfKfEeqHK7TZJcAcOA" anonymous="false" kind="HUMAN">
     <claims xmi:id="_1KlKLAP0EeubvcpwHCb3xg" claimType="EMAIL" attribute="_sRGxOvKfEeqHK7TZJcAcOA"/>
     <menuItems xsi:type="ui:MenuItemPrincipal" xmi:id="_1KlKLQP0EeubvcpwHCb3xg" name="Menu" hidden="false" transferObjectType="_sRGxNfKfEeqHK7TZJcAcOA"/>
     <menuItems xsi:type="ui:MenuItemRelation" xmi:id="_1KlKLgP0EeubvcpwHCb3xg" name="Menu_2" hidden="false" relationFeature="_sRGxNvKfEeqHK7TZJcAcOA"/>
