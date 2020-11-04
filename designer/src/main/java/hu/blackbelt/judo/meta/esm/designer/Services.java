@@ -75,21 +75,6 @@ public class Services {
 	                }
                 }
 
-                if (notification.getNotifier() instanceof EntityType) {
-                	EntityType entity = (EntityType)notification.getNotifier();
-
-	                if (notification.getFeature() instanceof EAttribute) {
-	                	EAttribute attr = (EAttribute)notification.getFeature();
-	                	
-	                	if (attr.getName().equals("name")) {
-	                		if (notification.getEventType() == Notification.SET) {
-	                			Namespace ns = (Namespace)entity.eContainer();
-	                			updateDemoActor(ns);
-	                		}
-	                	}
-	                }
-	            }
-
                 if (notification.getNotifier() instanceof ActorType) {
                 	ActorType actor = (ActorType)notification.getNotifier();
                 	
@@ -200,8 +185,6 @@ public class Services {
 		entity.setMapping(mapping);
 		
 		addRepresentations(entity);
-		
-		updateDemoActor(self);
 		
         return entity;
 	}
@@ -460,89 +443,11 @@ public class Services {
     	
     	return true;
     }
-         
-    public static ActorType getDemoActor(Namespace self) {
-		return (ActorType)self.getElements().stream().filter(e -> e instanceof ActorType && ((ActorType)e).isDemo()).findAny().orElse(null);
-    }
-
-    public static boolean hasDemoActor(Namespace self) {
-    	return getDemoActor(self) != null;
-    }
-    
-    public static ActorType createDemoActor(Namespace self) {
-    	if (!hasDemoActor(self)) {
-    		TransferObjectType trObj = StructureFactory.eINSTANCE.createTransferObjectType();
-    		self.getElements().add(trObj);
-    		trObj.setName(trObj.getUniqueName("demo_ap"));
-    		
-    		ActorType actorType = AccesspointFactory.eINSTANCE.createActorType();
-    		self.getElements().add(actorType);
-    		actorType.setDemo(true);
-    		actorType.setName("demo_user");
-    		actorType.setPrincipal(trObj);
-
-    		updateDemoActorAccesses(self);
-    		
-    		return actorType;
-    	}
-
-    	return getDemoActor(self);
-    }
-
-    public static boolean deleteDemoActor(Namespace self) {
-    	if (hasDemoActor(self)) {
-    		ActorType demoActor = getDemoActor(self);
-    		EcoreUtil.remove(demoActor.getPrincipal());
-    		EcoreUtil.remove(demoActor);
-    	}
-    	
-    	return true;
-    }
-    
-    public static boolean updateDemoActorAccesses(Namespace self) {
-    	ActorType demoActor = getDemoActor(self);
-    	demoActor.getAccesses().clear();
-    	
-		Iterator<EntityType> iter = self.getElements().stream()
-													.filter(e -> e instanceof EntityType)
-													.map(e -> (EntityType) e)
-													.iterator();
-
-    	while (iter.hasNext()) {
-    		EntityType entityType = iter.next();
-    		Access access = AccesspointFactory.eINSTANCE.createAccess();
-    		demoActor.getAccesses().add(access);
-    		
-    		access.setName(entityType.getName());
-    		access.setTarget(entityType);
-    		access.setLower(0);
-    		access.setUpper(-1);
-    		if (!entityType.isAbstract()) access.setCreateable(true);
-    		access.setDeleteable(true);
-    		access.setUpdateable(true);
-    	}
-
-    	return true;
-    }
-
-    public static boolean updateDemoActor(Namespace self) {
-    	if (self.isDemoAccessPoint()) {
-    		createDemoActor(self);
-    		updateDemoActorAccesses(self);
-    	} else {
-    		deleteDemoActor(self);
-    	}
-    		
-    	return true;
-    }
-    
+             
     public static boolean setNamespace(NamespaceElement self, Namespace target) {
     	Namespace source = (Namespace)self.eContainer();
     	source.getElements().remove(self);
     	target.getElements().add(self);
-    	
-    	updateDemoActor(source);
-    	updateDemoActor(target);
     	
     	return true;
     }
@@ -712,7 +617,6 @@ public class Services {
     	}
     	
 		EcoreUtil.remove(self);
-    	updateDemoActor(ns);
 		
 		return true;
 	}

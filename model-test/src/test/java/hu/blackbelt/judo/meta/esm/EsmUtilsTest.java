@@ -264,7 +264,7 @@ public class EsmUtilsTest {
     	ap.getAttributes().add(boundId);
     	
     	ActorType actor = newActorTypeBuilder().withName("actor").withPrincipal(ap)
-    			.withClaims(newClaimBuilder().withName("id").withAttribute(boundId).build())
+    			.withClaims(newClaimBuilder().withAttribute(boundId).build())
     			.build();
     	useTransferObjectType(ap).withActorType(actor).build();
     	
@@ -424,7 +424,7 @@ public class EsmUtilsTest {
     			.withBinding(id).build();
     	ap.getAttributes().add(idMapped);
     	
-    	actor.getClaims().add(newClaimBuilder().withAttribute(idMapped).withName("id").build());
+    	actor.getClaims().add(newClaimBuilder().withAttribute(idMapped).build());
 		
 		TransferObjectType t1 = newTransferObjectTypeBuilder().withName("T1").build();
 		t1.setMapping(newMappingBuilder().withTarget(e1).build());
@@ -754,7 +754,6 @@ public class EsmUtilsTest {
 		Model model = newModelBuilder()
 				.withName("SimpleOrder")
 				.withElements(order,internationalOrder,returnedItem,donatedItem,application,actor)
-				.withDemoAccessPoint(false)
 				.build();
 		
 		return model;

@@ -1,18 +1,14 @@
 context ESM!ActorType {
-
-	constraint PrincipalIsDefined {
-        check: self.principal.isDefined()
-        message: "Principal of actor type: " + self.name + " must be defined."
-    }
     
     constraint AtLeastOneClaimAttributeIsIdentifier {
-    	guard: self.satisfies("PrincipalIsDefined")
+    	guard: self.principal.isDefined()
         check: self.principal.isMapped() implies self.getIdentifier().isDefined()
         message: "At least one claim of actor type: " + self.name + " must reference an identifier"
     }
     
     constraint ClaimAttributesAreMembersOfPrincipal {
-    	check: self.claims.forAll(c | self.principal.getAllAttributes().contains(c.attribute))
+    	guard: not self.claims.isEmpty()
+    	check: self.claims.forAll(c | self.principal.isDefined() and self.principal.getAllAttributes().contains(c.attribute))
     	message: "Attributes referenced by claims must be members of the principal of actor type: " + self.name
     }
     
