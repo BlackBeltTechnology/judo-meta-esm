@@ -130,7 +130,11 @@ public class Services {
 		access.setName(target.getName().substring(0, 1).toLowerCase() + target.getName().substring(1));
 		access.setLower(0);
 		access.setUpper(-1);
-		access.setTargetDefinedCRUD(true);
+
+		access.setTargetDefinedCRUD(false);
+		access.setCreateable(true);
+		access.setDeleteable(true);
+		access.setUpdateable(true);
 
 		self.getAccesses().add(access);
 		
@@ -593,7 +597,6 @@ public class Services {
     
     // deletes the class and all of the references that designate the class
 	public static Boolean deleteClass(Class self) {
-		Namespace ns = (Namespace)self.eContainer();
 		EList<Class> superClasses = self.getAllSuperClasses();
 		
     	for (EObject obj : getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("ClassReference"))) {
