@@ -579,11 +579,11 @@ public class Services {
     			createRelationBinding(trObj, relation);
     		}
         }
-        */
     	
     	for (Iterator<Operation> iterator = self.getAllOperations().iterator(); iterator.hasNext();) {
     		createOperationBinding(trObj, iterator.next());
         }
+        */
 
     	return trObj;
     }
