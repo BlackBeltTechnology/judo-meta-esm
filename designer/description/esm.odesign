@@ -829,15 +829,39 @@
             </initialOperation>
           </ownedTools>
           <ownedTools xsi:type="tool_1:GroupMenu" name="groupMenuEntityTypeAdd" locationURI="menu:root">
-            <itemDescriptions xsi:type="tool_1:OperationAction" name="addTransferObject" label="Add transfer object" precondition="aql:views->size() = 1 and self.getDiagramElementName(views->first()) = 'EntityType'">
+            <itemDescriptions xsi:type="tool_1:OperationAction" name="addTransferObject" label="Add transfer object">
               <view name="views"/>
               <initialOperation>
                 <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-                  <subModelOperations xsi:type="tool_1:For" expression="aql:views.target.oclAsType(structure::EntityType)">
-                    <subModelOperations xsi:type="tool_1:Let" variableName="trObject" valueExpression="aql:i.createTransferObjectType()">
-                      <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:trObject">
-                        <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" containerViewExpression="var:diagram">
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="semanticElements" valueExpression="trObject"/>
+                  <subModelOperations xsi:type="tool_1:Let" variableName="selectedEntities" valueExpression="aql:views.target.oclAsType(structure::EntityType)">
+                    <subModelOperations xsi:type="tool_1:Let" variableName="transferObjects" valueExpression="aql:Sequence{}">
+                      <subModelOperations xsi:type="tool_1:For" expression="aql:selectedEntities" iteratorName="entity">
+                        <subModelOperations xsi:type="tool_1:Let" variableName="trObject" valueExpression="aql:entity.createTransferObjectType(diagram.target)">
+                          <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:trObject">
+                            <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" containerViewExpression="var:diagram">
+                              <subModelOperations xsi:type="tool_1:SetValue" featureName="semanticElements" valueExpression="trObject"/>
+                            </subModelOperations>
+                          </subModelOperations>
+                          <subModelOperations xsi:type="tool_1:Let" variableName="transferObjects" valueExpression="aql:transferObjects->prepend(trObject)"/>
+                        </subModelOperations>
+                      </subModelOperations>
+                      <subModelOperations xsi:type="tool_1:For" expression="aql:transferObjects" iteratorName="transferObject">
+                        <subModelOperations xsi:type="tool_1:For" expression="aql:transferObject.oclAsType(structure::TransferObjectType).mappedEntity.relations" iteratorName="relation">
+                          <subModelOperations xsi:type="tool_1:Let" variableName="target" valueExpression="aql:transferObjects->any(i | i.oclAsType(structure::TransferObjectType).mappedEntity == relation.target)">
+                            <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:target &lt;> null">
+                              <subModelOperations xsi:type="tool_1:Let" variableName="mappedRelation" valueExpression="aql:transferObject.oclAsType(structure::TransferObjectType).createRelationBinding(relation)">
+                                <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:mappedRelation">
+                                  <subModelOperations xsi:type="tool_1:SetValue" featureName="target" valueExpression="aql:target"/>
+                                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.binding.relationKind == structure::RelationKind::COMPOSITION">
+                                    <subModelOperations xsi:type="tool_1:SetValue" featureName="relationKind" valueExpression="aql:structure::RelationKind::AGGREGATION"/>
+                                  </subModelOperations>
+                                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.binding.relationKind == structure::RelationKind::ASSOCIATION">
+                                    <subModelOperations xsi:type="tool_1:SetValue" featureName="relationKind" valueExpression="aql:structure::RelationKind::ASSOCIATION"/>
+                                  </subModelOperations>
+                                </subModelOperations>
+                              </subModelOperations>
+                            </subModelOperations>
+                          </subModelOperations>
                         </subModelOperations>
                       </subModelOperations>
                     </subModelOperations>

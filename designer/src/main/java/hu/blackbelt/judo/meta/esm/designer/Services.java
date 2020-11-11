@@ -557,13 +557,12 @@ public class Services {
     	return op;
     }
     
-    public static TransferObjectType createTransferObjectType(EntityType self) {
-    	Namespace ns = (Namespace)self.eContainer();
+    public static TransferObjectType createTransferObjectType(EntityType self, Namespace ns) {
     	TransferObjectType trObj = StructureFactory.eINSTANCE.createTransferObjectType();
     	Mapping mapping = StructureFactory.eINSTANCE.createMapping();
     	
     	ns.getElements().add(trObj);
-    	trObj.setName(trObj.getUniqueName("Transfer" + self.getName()));
+    	trObj.setName(trObj.getUniqueName(self.getName()));
 
     	mapping.setTarget(self);
     	trObj.setMapping(mapping);
@@ -572,9 +571,15 @@ public class Services {
         	createAttributeBinding(trObj, iterator.next());
         }
     	
+    	/*
+    	System.out.println("createTransferObjectType 1");
     	for (Iterator<RelationFeature> iterator = self.getAllRelations().iterator(); iterator.hasNext();) {
-        	createRelationBinding(trObj, iterator.next());
+    		RelationFeature relation = iterator.next();
+    		if (selectedEntities.contains(relation.getTarget())) {
+    			createRelationBinding(trObj, relation);
+    		}
         }
+        */
     	
     	for (Iterator<Operation> iterator = self.getAllOperations().iterator(); iterator.hasNext();) {
     		createOperationBinding(trObj, iterator.next());
