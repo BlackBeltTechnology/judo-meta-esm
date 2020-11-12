@@ -4898,7 +4898,7 @@
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//script"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//type"/>
     <categories name="TransferObjectType">
-      <pages name="TransferObjectType::Main" labelExpression="TransferObject" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.0/@groups.0 //@extensions.5/@categories.0/@groups.1" extends="//@extensions.7/@categories.0/@pages.1"/>
+      <pages name="TransferObjectType::Main" labelExpression="TransferObject" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.0/@groups.0" extends="//@extensions.7/@categories.0/@pages.1"/>
       <pages name="TransferObjectType::Mixins" labelExpression="Mixins" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.0/@groups.2" extends="//@extensions.7/@categories.0/@pages.1"/>
       <pages name="TransferObjectType::CRUD" labelExpression="CRUD" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType) and self.isMapped()" groups="//@extensions.4/@categories.0/@groups.2" extends="//@extensions.7/@categories.0/@pages.1"/>
       <groups name="TransferObjectType::PropertiesGroup" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
