@@ -19,7 +19,6 @@ import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.common.util.UniqueEList;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.resource.ResourceSet;
-import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -32,7 +31,6 @@ import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
-import hu.blackbelt.judo.meta.esm.operation.Parameter;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
@@ -51,7 +49,7 @@ public class EsmUtils {
     public static final String OPERATION_SEPARATOR = ".";
     public static final String FEATURE_SEPARATOR = ".";
 
-    private static final boolean GENERATE_CRUD_OPERATIONS_BASED_ON_FLAGS = false;
+    private static final boolean GENERATE_CRUD_OPERATIONS_BASED_ON_FLAGS = true;
 
     public EsmUtils() {
         // Dummy constructor for eclipse. It has to be defined in plugin.xml to be able to access the class itself,
@@ -1150,8 +1148,8 @@ public class EsmUtils {
     public static boolean isUpdateSupported(TransferObjectType transferObjectType) {
         return transferObjectType.getMapping() != null &&
                 (!GENERATE_CRUD_OPERATIONS_BASED_ON_FLAGS || getAllContents(transferObjectType, ReferenceTypedElement.class)
-                        .anyMatch(r -> EcoreUtil.equals(transferObjectType, r.getTarget()) &&
-                                r.isUpdateAllowed()
+                        .anyMatch(r -> r.getTarget().getSelfAndAllSuperClasses().contains(transferObjectType)
+                                && r.isUpdateAllowed()
                         ));
     }
 
@@ -1162,7 +1160,7 @@ public class EsmUtils {
     public static boolean isDeleteSupported(TransferObjectType transferObjectType) {
         return transferObjectType.getMapping() != null &&
                 (!GENERATE_CRUD_OPERATIONS_BASED_ON_FLAGS || getAllContents(transferObjectType, ReferenceTypedElement.class)
-                        .anyMatch(r -> EcoreUtil.equals(transferObjectType, r.getTarget())
+                        .anyMatch(r -> r.getTarget().getSelfAndAllSuperClasses().contains(transferObjectType)
                                 && r.isDeleteAllowed()
                                 && (r.getLower() < r.getUpper() || r.getUpper() == -1)
                         ));
@@ -1205,7 +1203,7 @@ public class EsmUtils {
         if (relationFeature.eContainer() instanceof TransferObjectType) {
             return (isUpdateSupported((TransferObjectType) relationFeature.eContainer()) ||
                     getAllContents(relationFeature, ReferenceTypedElement.class)
-                            .anyMatch(r -> EcoreUtil.equals(relationFeature.eContainer(), r.getTarget()) &&
+                            .anyMatch(r -> r.getTarget().getSelfAndAllSuperClasses().contains(relationFeature.eContainer()) &&
                                     isCreateSupported(r)
                             ))
                     && relationFeature.getRangeExpression() != null && !relationFeature.getRangeExpression().trim().isEmpty()
