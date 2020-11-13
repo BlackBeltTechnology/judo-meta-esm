@@ -1132,8 +1132,9 @@ public class EsmUtils {
                         ))
                         && (referenceTypedElement.eContainer() instanceof TransferObjectType)
                         && ((TransferObjectType) referenceTypedElement.eContainer()).getMapping() != null)
-                && (referenceTypedElement.getTarget() instanceof TransferObjectType) &&
-                ((TransferObjectType) referenceTypedElement.getTarget()).getMapping() != null
+                && (referenceTypedElement.getTarget() instanceof TransferObjectType)
+                && (referenceTypedElement.getLower() < referenceTypedElement.getUpper() || referenceTypedElement.getUpper() == -1)
+                && ((TransferObjectType) referenceTypedElement.getTarget()).getMapping() != null
                 && (!GENERATE_CRUD_OPERATIONS_BASED_ON_FLAGS || referenceTypedElement.isCreateAllowed())
                 && !referenceTypedElement.getTarget().isAbstract();
     }
@@ -1161,8 +1162,9 @@ public class EsmUtils {
     public static boolean isDeleteSupported(TransferObjectType transferObjectType) {
         return transferObjectType.getMapping() != null &&
                 (!GENERATE_CRUD_OPERATIONS_BASED_ON_FLAGS || getAllContents(transferObjectType, ReferenceTypedElement.class)
-                        .anyMatch(r -> EcoreUtil.equals(transferObjectType, r.getTarget()) &&
-                                r.isDeleteAllowed()
+                        .anyMatch(r -> EcoreUtil.equals(transferObjectType, r.getTarget())
+                                && r.isDeleteAllowed()
+                                && (r.getLower() < r.getUpper() || r.getUpper() == -1)
                         ));
     }
 
@@ -1182,19 +1184,21 @@ public class EsmUtils {
     }
 
     public static boolean isUnsetReferenceSupported(RelationFeature relationFeature) {
-        return isSetReferenceSupported(relationFeature) &&
-                relationFeature.getLower() == 0 &&
-                relationFeature.getUpper() == 1;
+        return isSetReferenceSupported(relationFeature)
+                && relationFeature.getLower() == 0
+                && relationFeature.getUpper() == 1;
     }
 
     public static boolean isAddReferenceSupported(RelationFeature relationFeature) {
-        return isSetReferenceSupported(relationFeature) &&
-                relationFeature.getUpper() != 1;
+        return isSetReferenceSupported(relationFeature)
+                && relationFeature.getUpper() != 1
+                && (relationFeature.getLower() < relationFeature.getUpper() || relationFeature.getUpper() == -1);
     }
 
     public static boolean isRemoveReferenceSupported(RelationFeature relationFeature) {
-        return isSetReferenceSupported(relationFeature) &&
-                relationFeature.getUpper() != 1;
+        return isSetReferenceSupported(relationFeature)
+                && relationFeature.getUpper() != 1
+                && (relationFeature.getLower() < relationFeature.getUpper() || relationFeature.getUpper() == -1);
     }
 
     public static boolean isGetRangeSupported(RelationFeature relationFeature) {
