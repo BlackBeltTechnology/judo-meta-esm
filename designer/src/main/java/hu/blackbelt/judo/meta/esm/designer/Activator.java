@@ -2,10 +2,11 @@ package hu.blackbelt.judo.meta.esm.designer;
 
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.eclipse.emf.ecore.resource.Resource;
-import org.eclipse.emf.transaction.RecordingCommand;
 import org.eclipse.emf.transaction.TransactionalEditingDomain;
 import org.eclipse.sirius.business.api.componentization.ViewpointRegistry;
 import org.eclipse.sirius.business.api.session.Session;
@@ -15,95 +16,137 @@ import org.eclipse.sirius.viewpoint.description.Viewpoint;
 import org.eclipse.ui.plugin.AbstractUIPlugin;
 import org.osgi.framework.BundleContext;
 
-class MySessionListener implements SessionManagerListener {
-    public void notify(final Session updated, final int notification) {
-    }
+class JudoResourceAdapterSessionListener implements SessionManagerListener {
+	Set<Session> sessions = ConcurrentHashMap.newKeySet();
+	Map<Session, Set<Resource>> trackedResources = new ConcurrentHashMap<Session, Set<Resource>>();
 
-    public void notifyRemoveSession(final Session removedSession) {
-    }
-
-    public void viewpointDeselected(final Viewpoint deselectedSirius) {
-    }
-
-    public void viewpointSelected(final Viewpoint selectedSirius) {
-    }
-
-    public void notifyAddSession(final Session newSession) {
-		TransactionalEditingDomain domain = newSession.getTransactionalEditingDomain();
-		
-		if (domain != null) {
-			newSession.getTransactionalEditingDomain().getCommandStack().execute(new RecordingCommand(domain) {
-				@Override
-				protected void doExecute() {
-					Iterator<Resource> iter = newSession.getSemanticResources().iterator();
-
-					while (iter.hasNext()) {
-						Resource resource = iter.next();
-						Services.buildListeners(resource);
-						resource.setModified(true);
-					}
-				}
-			});			
+	private void addSessionResources(Session session) {
+		if (!sessions.contains(session)) {
+			sessions.add(session);
+			trackedResources.put(session, ConcurrentHashMap.newKeySet());
 		}
-    }
-}
+		
+		TransactionalEditingDomain domain = session.getTransactionalEditingDomain();
 
+		if (domain != null) {
+
+			Iterator<Resource> iter = session.getSemanticResources().iterator();
+
+			while (iter.hasNext()) {
+				Resource resource = iter.next();
+				if (!trackedResources.get(session).contains(resource)) {
+					trackedResources.get(session).add(resource);
+					Services.buildListeners(resource);
+				}
+			}
+		}
+	}
+
+	private void removeSessionResources(Session session) {
+		if (!trackedResources.containsKey(session)) {
+			return;
+		}
+
+		TransactionalEditingDomain domain = session.getTransactionalEditingDomain();
+
+		if (domain != null) {
+			for (Resource resource : trackedResources.get(session)) {
+				Services.removeListeners(resource);
+			}
+		}
+	}
+
+	public void notify(final Session updated, final int notification) {
+		addSessionResources(updated);
+	}
+
+	public void notifyRemoveSession(final Session removedSession) {
+		removeSessionResources(removedSession);
+		sessions.remove(removedSession);
+		trackedResources.remove(removedSession);
+
+	}
+
+	public void viewpointDeselected(final Viewpoint deselectedSirius) {
+	}
+
+	public void viewpointSelected(final Viewpoint selectedSirius) {
+	}
+
+	public void notifyAddSession(final Session newSession) {
+		addSessionResources(newSession);
+	}
+}
 
 /**
  * The activator class controls the plug-in life cycle
  */
 public class Activator extends AbstractUIPlugin {
-    // The plug-in ID
-    public static final String PLUGIN_ID = "hu.blackbelt.judo.meta.esm.designer";
+	// The plug-in ID
+	public static final String PLUGIN_ID = "hu.blackbelt.judo.meta.esm.designer";
 
-    // The shared instance
-    private static Activator plugin;
+	// The shared instance
+	private static Activator plugin;
 
-    private static Set<Viewpoint> viewpoints; 
+	private static Set<Viewpoint> viewpoints;
 
-    /**
-     * The constructor
-     */
-    public Activator() {
-    }
+	private JudoResourceAdapterSessionListener judoResourceAdapterSessionListener;
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see org.eclipse.ui.plugin.AbstractUIPlugin#start(org.osgi.framework.BundleContext)
-     */
-    public void start(BundleContext context) throws Exception {
-      super.start(context);
-	  plugin = this;
-	  viewpoints = new HashSet<Viewpoint>();
-	  viewpoints.addAll(ViewpointRegistry.getInstance().registerFromPlugin(PLUGIN_ID + "/description/esm.odesign")); 
-
-  	  SessionManager.INSTANCE.addSessionsListener(new MySessionListener());
-    }
-
-    /*
-     * (non-Javadoc)
-     * 
-     * @see org.eclipse.ui.plugin.AbstractUIPlugin#stop(org.osgi.framework.BundleContext)
-     */
-    public void stop(BundleContext context) throws Exception {
-	plugin = null;
-	if (viewpoints != null) {
-	    for (final Viewpoint viewpoint: viewpoints) {
-		ViewpointRegistry.getInstance().disposeFromPlugin(viewpoint);
-	    }
-	    viewpoints.clear();
-	    viewpoints = null; 
+	/**
+	 * The constructor
+	 */
+	public Activator() {
 	}
-	super.stop(context);
-    }
 
-    /**
-     * Returns the shared instance
-     * 
-     * @return the shared instance
-     */
-    public static Activator getDefault() {
-	return plugin;
-    }
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see org.eclipse.ui.plugin.AbstractUIPlugin#start(org.osgi.framework.
+	 * BundleContext)
+	 */
+	public void start(BundleContext context) throws Exception {
+		super.start(context);
+		plugin = this;
+
+		viewpoints = new HashSet<Viewpoint>();
+		viewpoints.addAll(ViewpointRegistry.getInstance().registerFromPlugin(PLUGIN_ID + "/description/esm.odesign"));
+
+		JudoResourceAdapterSessionListener judoResourceAdapterSessionListener = new JudoResourceAdapterSessionListener();
+
+		for (Session session : SessionManager.INSTANCE.getSessions()) {
+			judoResourceAdapterSessionListener.notifyAddSession(session);
+		}
+		SessionManager.INSTANCE.addSessionsListener(judoResourceAdapterSessionListener);
+
+	}
+
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see
+	 * org.eclipse.ui.plugin.AbstractUIPlugin#stop(org.osgi.framework.BundleContext)
+	 */
+	public void stop(BundleContext context) throws Exception {
+		plugin = null;
+		if (judoResourceAdapterSessionListener != null) {
+			SessionManager.INSTANCE.removeSessionsListener(judoResourceAdapterSessionListener);
+		}
+		if (viewpoints != null) {
+			for (final Viewpoint viewpoint : viewpoints) {
+				ViewpointRegistry.getInstance().disposeFromPlugin(viewpoint);
+			}
+			viewpoints.clear();
+			viewpoints = null;
+		}
+		super.stop(context);
+	}
+
+	/**
+	 * Returns the shared instance
+	 * 
+	 * @return the shared instance
+	 */
+	public static Activator getDefault() {
+		return plugin;
+	}
 }

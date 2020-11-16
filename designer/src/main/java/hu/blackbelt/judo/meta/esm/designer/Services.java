@@ -6,6 +6,7 @@ import org.eclipse.emf.ecore.*;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.util.*;
 import org.eclipse.core.runtime.NullProgressMonitor;
+import org.eclipse.emf.common.notify.Adapter;
 import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.common.util.*;
 import org.eclipse.sirius.business.api.dialect.DialectManager;
@@ -51,79 +52,101 @@ public class Services {
 		return result;
 	}
 	
-	public static void buildListeners(Resource resource) {
-		EContentAdapter adapter = new EContentAdapter() {
-            public void notifyChanged(Notification notification) {
-                super.notifyChanged(notification);
+	private static class JudoDesignerResourceAdapter extends EContentAdapter {
+		@Override
+        public void notifyChanged(Notification notification) {
+            super.notifyChanged(notification);
 
-                if (notification.getNotifier() instanceof RelationFeature) {
-                	RelationFeature relation = (RelationFeature)notification.getNotifier();
+            if (notification.getNotifier() instanceof RelationFeature) {
+            	RelationFeature relation = (RelationFeature)notification.getNotifier();
+            	
+                if (notification.getFeature() instanceof EReference) {
+                	EReference reference = (EReference)notification.getFeature();
                 	
-	                if (notification.getFeature() instanceof EReference) {
-	                	EReference reference = (EReference)notification.getFeature();
-	                	
-	                	if (reference.getName().equals("target")) {
-	                		if (notification.getEventType() == Notification.SET) {
-	                			purifyRelation(relation);
-	                			
-	                			if (relation instanceof TwoWayRelationMember) {
-	                				TwoWayRelationMember twRelation = (TwoWayRelationMember)relation;
-	                				twRelation.getTarget().getRelations().add(twRelation.getPartner());
-	                			}
-	                		}
-	                	}
-	                }
-                }
-
-                if (notification.getNotifier() instanceof ActorType) {
-                	ActorType actor = (ActorType)notification.getNotifier();
-                	
-	                if (notification.getFeature() instanceof EReference) {
-	                	EReference reference = (EReference)notification.getFeature();
-	
-	                	if (reference.getName().equals("accesses") || reference.getName().equals("principal")) {
-	                		if (notification.getEventType() == Notification.REMOVE || notification.getEventType() == Notification.ADD ||
-	                			notification.getEventType() == Notification.SET || notification.getEventType() == Notification.UNSET) {
-	                			actor.buildMenu();
-	                		}
-	                	}
-	                }
-            	}
-
-            
-                if (notification.getNotifier() instanceof TransferObjectType) {
-                	TransferObjectType trobject = (TransferObjectType)notification.getNotifier();
-
-                	if (notification.getFeature() instanceof EReference) {
-	                	EReference reference = (EReference)notification.getFeature();
-	
-	                	if (reference.getName().equals("relations") || reference.getName().equals("generalizations")) {
-	                		if (notification.getEventType() == Notification.REMOVE || notification.getEventType() == Notification.ADD) {
-	            				for (Class cls : trobject.getSelfAndAllSubClasses()) {
-	            					TransferObjectType t = (TransferObjectType)cls;
-	            					
-	            					if (t.getActorType() != null) {
-	                					t.getActorType().buildMenu();
-	                				}
-	                			}
-	                		}
-	                	}
-	                	
-	                	if (reference.getName().equals("relations")) {
-	                		if (notification.getEventType() == Notification.ADD) {
-	                			if (notification.getNewValue() instanceof RelationFeature) {
-	                				purifyRelation((RelationFeature)notification.getNewValue());
-	                			}
-	                		}
-	                	}
-	                }
+                	if (reference.getName().equals("target")) {
+                		if (notification.getEventType() == Notification.SET) {
+                			purifyRelation(relation);
+                			
+                			if (relation instanceof TwoWayRelationMember) {
+                				TwoWayRelationMember twRelation = (TwoWayRelationMember)relation;
+                				twRelation.getTarget().getRelations().add(twRelation.getPartner());
+                			}
+                		}
+                	}
                 }
             }
-        };
 
-        resource.eAdapters().add(adapter);
+            if (notification.getNotifier() instanceof ActorType) {
+            	ActorType actor = (ActorType)notification.getNotifier();
+            	
+                if (notification.getFeature() instanceof EReference) {
+                	EReference reference = (EReference)notification.getFeature();
+
+                	if (reference.getName().equals("accesses") || reference.getName().equals("principal")) {
+                		if (notification.getEventType() == Notification.REMOVE || notification.getEventType() == Notification.ADD ||
+                			notification.getEventType() == Notification.SET || notification.getEventType() == Notification.UNSET) {
+                			actor.buildMenu();
+                		}
+                	}
+                }
+        	}
+
+        
+            if (notification.getNotifier() instanceof TransferObjectType) {
+            	TransferObjectType trobject = (TransferObjectType)notification.getNotifier();
+
+            	if (notification.getFeature() instanceof EReference) {
+                	EReference reference = (EReference)notification.getFeature();
+
+                	if (reference.getName().equals("relations") || reference.getName().equals("generalizations")) {
+                		if (notification.getEventType() == Notification.REMOVE || notification.getEventType() == Notification.ADD) {
+            				for (Class cls : trobject.getSelfAndAllSubClasses()) {
+            					TransferObjectType t = (TransferObjectType)cls;
+            					
+            					if (t.getActorType() != null) {
+                					t.getActorType().buildMenu();
+                				}
+                			}
+                		}
+                	}
+                	
+                	if (reference.getName().equals("relations")) {
+                		if (notification.getEventType() == Notification.ADD) {
+                			if (notification.getNewValue() instanceof RelationFeature) {
+                				purifyRelation((RelationFeature)notification.getNewValue());
+                			}
+                		}
+                	}
+                }
+            }
+        }
+	
+		
 	}
 	
+	
+	public static void buildListeners(Resource resource) {
+		boolean adapterAdded = false;
+		for (Adapter adapter : resource.eAdapters()) {
+			if (adapter instanceof JudoDesignerResourceAdapter) {
+				adapterAdded = true;
+			}
+		}
+		if (!adapterAdded) {
+	        resource.eAdapters().add(new JudoDesignerResourceAdapter());			
+		}
+	}
+
+	public static void removeListeners(Resource resource) {
+		Adapter removable = null;
+		for (Adapter adapter : resource.eAdapters()) {
+			if (adapter instanceof JudoDesignerResourceAdapter) {
+				removable = adapter;
+			}
+		}
+		resource.eAdapters().remove(removable);
+	}
+
 	public static Access createAccess(ActorType self, TransferObjectType target) {
 		Access access = AccesspointFactory.eINSTANCE.createAccess();
 		access.setTarget(target);
