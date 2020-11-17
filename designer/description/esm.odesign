@@ -5276,6 +5276,29 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:RadioDescription" name="Access::BasicGroup::AccessType" labelExpression="Access type:" helpExpression="aql:'ALL - All elements are listed.\nDERIVED - Only those elements are listed that are returned by the getter expression.'" valueExpression="aql:self.accessType" candidatesExpression="aql:Sequence{accesspoint::AccessType::ALL, accesspoint::AccessType::DERIVED}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::Access)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="accessType" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:CustomDescription" name="Access::BasicGroup::GetterExpression" labelExpression="Getter expression:" helpExpression="The getter expression is used to return the value of the access." isEnabledExpression="aql:self.accessType = accesspoint::AccessType::DERIVED">
+          <customExpressions name="value" customExpression="aql:self.oclAsType(accesspoint::Access).getterExpression"/>
+          <customOperations name="setValue">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::Access)">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="getterExpression" valueExpression="var:newValue"/>
+              </firstModelOperations>
+            </initialOperation>
+          </customOperations>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
       </groups>
       <groups name="Access::CRUDGroup" labelExpression="aql:'CRUD of ' + self.getFQName() + ' ' + self.getCRUDLabel()" domainClass="accesspoint::Access" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:RadioDescription" name="Access::CRUDGroup::TargetDefined" labelExpression="Defined by:" valueExpression="aql:self.targetDefinedCRUD" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Target' else 'Relation' endif ">
