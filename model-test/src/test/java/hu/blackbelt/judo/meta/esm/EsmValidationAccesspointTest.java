@@ -4,6 +4,8 @@ import com.google.common.collect.ImmutableList;
 import hu.blackbelt.epsilon.runtime.execution.api.Log;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
+import hu.blackbelt.judo.meta.esm.accesspoint.Access;
+import hu.blackbelt.judo.meta.esm.accesspoint.AccessType;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
@@ -30,8 +32,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 
-import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newActorTypeBuilder;
-import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newClaimBuilder;
+import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.*;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newPackageBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.*;
@@ -214,4 +215,57 @@ public class EsmValidationAccesspointTest {
         runEpsilon(ImmutableList.of("RealmIsDefinedIfNotAnonymous|Realm must be defined for non anonymous actor type: actor"),
                 Collections.emptyList());
     }
+
+	@Test
+	void testGetterMustBeSetIfTypeIsDerived() throws Exception {
+		log.info("Testing constraint: GetterMustBeSetIfTypeIsDerived");
+
+		final EntityType entity = newEntityTypeBuilder()
+				.withName("entity")
+				.build();
+		useEntityType(entity)
+				.withMapping(newMappingBuilder().withTarget(entity).build())
+				.build();
+
+		final TransferObjectType ap = newTransferObjectTypeBuilder()
+				.withName("AP")
+				.build();
+
+		ActorType actor = newActorTypeBuilder()
+				.withName("actor")
+				.withPrincipal(ap)
+				.withAnonymous(true)
+				.build();
+		useTransferObjectType(ap)
+				.withActorType(actor)
+				.build();
+
+		Access access1 = newAccessBuilder()
+				.withName("entity1")
+				.withLower(0)
+				.withUpper(-1)
+				.withTarget(entity)
+				.withAccessType(AccessType.DERIVED)
+				.withGetterExpression("")
+				.build();
+		Access access2 = newAccessBuilder()
+				.withName("entity2")
+				.withLower(0)
+				.withUpper(-1)
+				.withTarget(entity)
+				.withAccessType(AccessType.DERIVED)
+				.build();
+
+		useActorType(actor).withAccesses(access1,access2).build();
+
+		final Model model = newModelBuilder()
+				.withName("model")
+				.withElements(Arrays.asList(entity, ap, actor))
+				.build();
+
+		esmModel.addContent(model);
+		runEpsilon(ImmutableList.of("GetterMustBeSetIfTypeIsDerived|Getter expression must be set if access: entity1 is derived.",
+								"GetterMustBeSetIfTypeIsDerived|Getter expression must be set if access: entity2 is derived."),
+				Collections.emptyList());
+	}
 }

@@ -1,0 +1,8 @@
+context ESM!Access {
+
+    constraint GetterMustBeSetIfTypeIsDerived {
+    	guard: self.accessType == ESM!AccessType#DERIVED
+        check: self.getterExpression.isDefined() and self.getterExpression.trim().length() > 0
+        message: "Getter expression must be set if access: " + self.name + " is derived."
+    }
+}

@@ -396,6 +396,10 @@
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//accesspoint/ActorKind/HUMAN"/>
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//accesspoint/ActorKind/SYSTEM"/>
       </genEnums>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//accesspoint/AccessType">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//accesspoint/AccessType/ALL"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//accesspoint/AccessType/DERIVED"/>
+      </genEnums>
       <genClasses ecoreClass="esm.ecore#//accesspoint/ActorType">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/realm"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//accesspoint/ActorType/claims"/>
@@ -419,6 +423,8 @@
             ecoreFeature="ecore:EReference esm.ecore#//accesspoint/Claim/attribute"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//accesspoint/Access">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/Access/getterExpression"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/Access/accessType"/>
         <genOperations ecoreOperation="esm.ecore#//accesspoint/Access/getLineDisplayLabel"
             body="String tmp = this.getCardinalityLabel();&#xA;tmp += System.lineSeparator() + this.getName();&#xA;tmp += System.lineSeparator() + this.getCRUDLabel();&#xA;&#xA;return tmp;"/>
         <genOperations ecoreOperation="esm.ecore#//accesspoint/Access/getSeparator"
@@ -685,6 +691,10 @@
             body="return (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.eContainer();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectTable/getRoot"
             body="return this;"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectTable/includesFeature"
+            body="for (hu.blackbelt.judo.meta.esm.ui.Column column : this.getColumns()) {&#xA;&#x9;if (column.includesFeature(element)) return true;&#xA;}&#xA;return false;">
+          <genParameters ecoreParameter="esm.ecore#//ui/TransferObjectTable/includesFeature/element"/>
+        </genOperations>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/Column">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Column/visible"/>
@@ -723,6 +733,10 @@
         <genOperations ecoreOperation="esm.ecore#//ui/DataColumn/getDisplayLabel"
             body="return this.getEffectiveLabel() + &quot;   ▶   &quot; + this.getDataFeature().getMember().getDisplayLabel();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/DataColumn/getName" body="return this.getDataFeature().getMember().getName();"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/DataColumn/includesFeature"
+            body="if (!(element instanceof hu.blackbelt.judo.meta.esm.structure.DataFeatureReference)) return false;&#xA;return this.getDataFeature().getMember() == element;">
+          <genParameters ecoreParameter="esm.ecore#//ui/DataColumn/includesFeature/element"/>
+        </genOperations>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/Tabular">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//ui/Tabular/columns"/>

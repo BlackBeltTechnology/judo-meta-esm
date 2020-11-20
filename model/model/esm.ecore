@@ -382,10 +382,17 @@
     <eClassifiers xsi:type="ecore:EClass" name="Access" eSuperTypes="#//structure/ReferenceTypedElement">
       <eOperations name="getLineDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="getSeparator" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="getterExpression" eType="#//expression/ReferenceExpression"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="accessType" lowerBound="1"
+          eType="#//accesspoint/AccessType" defaultValueLiteral="ALL"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="ActorKind">
       <eLiterals name="HUMAN"/>
       <eLiterals name="SYSTEM" value="1"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="AccessType">
+      <eLiterals name="ALL"/>
+      <eLiterals name="DERIVED" value="1"/>
     </eClassifiers>
   </eSubpackages>
   <eSubpackages name="measure" nsURI="http://blackbelt.hu/judo/meta/esm/measure" nsPrefix="measure">
@@ -592,6 +599,9 @@
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="getColumnsOwner" eType="#//structure/TransferObjectType"/>
       <eOperations name="getRoot" eType="#//ui/VisualElement"/>
+      <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+        <eParameters name="element" eType="#//namespace/Element"/>
+      </eOperations>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="masterDetail" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
     </eClassifiers>
@@ -626,6 +636,9 @@
     <eClassifiers xsi:type="ecore:EClass" name="DataColumn" eSuperTypes="#//ui/Column">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="getName" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+        <eParameters name="element" eType="#//namespace/Element"/>
+      </eOperations>
       <eStructuralFeatures xsi:type="ecore:EReference" name="dataFeature" lowerBound="1"
           eType="#//structure/DataFeatureReference"/>
     </eClassifiers>
