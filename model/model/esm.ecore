@@ -599,6 +599,9 @@
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="getColumnsOwner" eType="#//structure/TransferObjectType"/>
       <eOperations name="getRoot" eType="#//ui/VisualElement"/>
+      <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+        <eParameters name="element" eType="#//namespace/Element"/>
+      </eOperations>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="masterDetail" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
     </eClassifiers>
@@ -633,6 +636,9 @@
     <eClassifiers xsi:type="ecore:EClass" name="DataColumn" eSuperTypes="#//ui/Column">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="getName" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+        <eParameters name="element" eType="#//namespace/Element"/>
+      </eOperations>
       <eStructuralFeatures xsi:type="ecore:EReference" name="dataFeature" lowerBound="1"
           eType="#//structure/DataFeatureReference"/>
     </eClassifiers>

@@ -761,7 +761,7 @@
               <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
             </style>
           </subContainerMappings>
-          <style xsi:type="style:FlatContainerStyleDescription" borderSizeComputationExpression="2" borderColor="//@userColorsPalettes[name='Palette1']/@entries[name='EntityBorder']" labelSize="10" labelExpression="aql:if view.eContainer().oclAsType(viewpoint::DSemanticDecorator).target &lt;> self.eContainer() then '(...)::' + self.getDisplayLabel() else self.getDisplayLabel() endif" labelColor="//@userColorsPalettes[name='Palette1']/@entries[name='EntityHeaderFont']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/entity.png" tooltipExpression="aql:self.oclAsType(namespace::NamedElement).getFQName()" roundedCorner="true" widthComputationExpression="15" backgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='EntityBody']" foregroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='EntityHeader']">
+          <style xsi:type="style:FlatContainerStyleDescription" borderSizeComputationExpression="2" borderColor="//@userColorsPalettes[name='Palette1']/@entries[name='EntityBorder']" labelSize="10" labelExpression="aql:if view &lt;> null and view.eContainer().oclAsType(viewpoint::DSemanticDecorator).target &lt;> self.eContainer() then '(...)::' + self.getDisplayLabel() else self.getDisplayLabel() endif" labelColor="//@userColorsPalettes[name='Palette1']/@entries[name='EntityHeaderFont']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/entity.png" tooltipExpression="aql:self.oclAsType(namespace::NamedElement).getFQName()" roundedCorner="true" widthComputationExpression="15" backgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='EntityBody']" foregroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='EntityHeader']">
             <labelFormat>bold</labelFormat>
           </style>
         </containerMappings>
@@ -778,7 +778,7 @@
               <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
             </style>
           </subContainerMappings>
-          <style xsi:type="style:FlatContainerStyleDescription" borderSizeComputationExpression="2" borderColor="//@userColorsPalettes[name='Palette1']/@entries[name='EnumBorder']" labelSize="10" labelExpression="aql:if view.eContainer().oclAsType(viewpoint::DSemanticDecorator).target &lt;> self.eContainer() then '(...)::' + self.name else self.name endif" labelColor="//@userColorsPalettes[name='Palette1']/@entries[name='EnumHeaderFont']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/enum.gif" tooltipExpression="aql:self.oclAsType(namespace::NamedElement).getFQName()" roundedCorner="true" widthComputationExpression="15" heightComputationExpression="8" backgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='EnumBody']" foregroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='EnumHeader']">
+          <style xsi:type="style:FlatContainerStyleDescription" borderSizeComputationExpression="2" borderColor="//@userColorsPalettes[name='Palette1']/@entries[name='EnumBorder']" labelSize="10" labelExpression="aql:if view &lt;> null and view.eContainer().oclAsType(viewpoint::DSemanticDecorator).target &lt;> self.eContainer() then '(...)::' + self.name else self.name endif" labelColor="//@userColorsPalettes[name='Palette1']/@entries[name='EnumHeaderFont']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/enum.gif" tooltipExpression="aql:self.oclAsType(namespace::NamedElement).getFQName()" roundedCorner="true" widthComputationExpression="15" heightComputationExpression="8" backgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='EnumBody']" foregroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='EnumHeader']">
             <labelFormat>bold</labelFormat>
           </style>
         </containerMappings>
@@ -829,18 +829,16 @@
             </initialOperation>
           </ownedTools>
           <ownedTools xsi:type="tool_1:GroupMenu" name="groupMenuEntityTypeAdd" locationURI="menu:root">
-            <itemDescriptions xsi:type="tool_1:OperationAction" name="addTransferObject" label="Add transfer object">
+            <itemDescriptions xsi:type="tool_1:OperationAction" name="addTransferObject" label="Add transfer object" precondition="aql:views.target->exists(i | i.oclIsTypeOf(structure::EntityType))">
               <view name="views"/>
               <initialOperation>
                 <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-                  <subModelOperations xsi:type="tool_1:Let" variableName="selectedEntities" valueExpression="aql:views.target.oclAsType(structure::EntityType)">
+                  <subModelOperations xsi:type="tool_1:Let" variableName="selectedEntities" valueExpression="aql:views.target->filter(structure::EntityType)->asOrderedSet()">
                     <subModelOperations xsi:type="tool_1:Let" variableName="transferObjects" valueExpression="aql:Sequence{}">
                       <subModelOperations xsi:type="tool_1:For" expression="aql:selectedEntities" iteratorName="entity">
-                        <subModelOperations xsi:type="tool_1:Let" variableName="trObject" valueExpression="aql:entity.createTransferObjectType(diagram.target)">
+                        <subModelOperations xsi:type="tool_1:Let" variableName="trObject" valueExpression="aql:entity.addTransferObjectType(diagram.target)">
                           <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:trObject">
-                            <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" containerViewExpression="var:diagram">
-                              <subModelOperations xsi:type="tool_1:SetValue" featureName="semanticElements" valueExpression="trObject"/>
-                            </subModelOperations>
+                            <subModelOperations xsi:type="tool:CreateView" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" containerViewExpression="var:diagram"/>
                           </subModelOperations>
                           <subModelOperations xsi:type="tool_1:Let" variableName="transferObjects" valueExpression="aql:transferObjects->prepend(trObject)"/>
                         </subModelOperations>
@@ -865,6 +863,19 @@
                         </subModelOperations>
                       </subModelOperations>
                     </subModelOperations>
+                  </subModelOperations>
+                </firstModelOperations>
+              </initialOperation>
+            </itemDescriptions>
+            <itemDescriptions xsi:type="tool_1:OperationAction" name="addFeaturesToRepresentations" label="Add features to representations" precondition="aql:views.target->exists(i | i.oclIsKindOf(structure::TransferObjectType))">
+              <view name="views"/>
+              <initialOperation>
+                <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
+                  <subModelOperations xsi:type="tool_1:Let" variableName="selectedElements" valueExpression="aql:views.target->filter(structure::TransferObjectType)->asOrderedSet()">
+                    <subModelOperations xsi:type="tool_1:For" expression="aql:selectedElements" iteratorName="element">
+                      <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:element.addFeaturesToRepresentations()"/>
+                    </subModelOperations>
+                    <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.showMessageDialog('Missing features added to the following elements\' representations:\n\n' + selectedElements->collect(i | i.getFQName() + '\n'))"/>
                   </subModelOperations>
                 </firstModelOperations>
               </initialOperation>
@@ -1403,7 +1414,7 @@
               <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
             </style>
           </subContainerMappings>
-          <style xsi:type="style:FlatContainerStyleDescription" borderSizeComputationExpression="2" borderColor="//@userColorsPalettes[name='Palette1']/@entries[name='TransferObjectBorder']" labelSize="10" labelExpression="aql:if view.eContainer().oclAsType(viewpoint::DSemanticDecorator).target &lt;> self.eContainer() then ' (...)::' + self.name else self.name endif" labelColor="//@userColorsPalettes[name='Palette1']/@entries[name='TransferObjectHeaderFont']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/unmappedtransferobject.png" tooltipExpression="aql:self.oclAsType(namespace::NamedElement).getFQName()" roundedCorner="true" widthComputationExpression="15" backgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='TransferObjectBody']" foregroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='TransferObjectHeader']">
+          <style xsi:type="style:FlatContainerStyleDescription" borderSizeComputationExpression="2" borderColor="//@userColorsPalettes[name='Palette1']/@entries[name='TransferObjectBorder']" labelSize="10" labelExpression="aql:if view &lt;> null and view.eContainer().oclAsType(viewpoint::DSemanticDecorator).target &lt;> self.eContainer() then ' (...)::' + self.name else self.name endif" labelColor="//@userColorsPalettes[name='Palette1']/@entries[name='TransferObjectHeaderFont']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/unmappedtransferobject.png" tooltipExpression="aql:self.oclAsType(namespace::NamedElement).getFQName()" roundedCorner="true" widthComputationExpression="15" backgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='TransferObjectBody']" foregroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='TransferObjectHeader']">
             <labelFormat>bold</labelFormat>
           </style>
         </containerMappings>
@@ -1829,7 +1840,7 @@
         </edgeMappings>
         <containerMappings name="Actor" createElements="false" doubleClickDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@toolSections.0/@ownedTools[name='ActorDoubleClick']" domainClass="accesspoint::ActorType" childrenPresentation="List">
           <subNodeMappings name="Label" semanticCandidatesExpression="aql:self" domainClass="accesspoint::ActorType">
-            <style xsi:type="style:SquareDescription" labelSize="10" showIcon="false" labelExpression="aql:if view.eContainer().eContainer().oclAsType(viewpoint::DSemanticDecorator).target &lt;> self.eContainer() then '(...)::' + self.getDisplayLabel() else self.getDisplayLabel() endif" labelAlignment="LEFT" labelPosition="node">
+            <style xsi:type="style:SquareDescription" labelSize="10" showIcon="false" labelExpression="aql:if view &lt;> null and view.eContainer().eContainer().oclAsType(viewpoint::DSemanticDecorator).target &lt;> self.eContainer() then '(...)::' + self.getDisplayLabel() else self.getDisplayLabel() endif" labelAlignment="LEFT" labelPosition="node">
               <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
               <labelFormat>bold</labelFormat>
               <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
@@ -5571,6 +5582,16 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectView::Main::Synchronized" labelExpression="Synchronized:" helpExpression="If true the new features of transfer object will appear immediately." valueExpression="aql:self.synchronized" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectView)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="synchronized" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelFontSizeExpression="9" labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
         <controls xsi:type="properties:TextDescription" name="TransferObjectView::Main::Name" extends="//@extensions.7/@categories.1/@groups.0/@controls.0"/>
         <controls xsi:type="properties:TextDescription" name="TransferObjectView::Main::Label" extends="//@extensions.7/@categories.1/@groups.0/@controls.1"/>
         <controls xsi:type="properties:TextDescription" name="TransferObjectView::Main::Icon" extends="//@extensions.7/@categories.1/@groups.0/@controls.2"/>
@@ -5584,6 +5605,16 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectForm::Main::Synchronized" labelExpression="Synchronized:" helpExpression="If true the new features of transfer object will appear immediately." valueExpression="aql:self.synchronized" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectForm)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="synchronized" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelFontSizeExpression="9" labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
         <controls xsi:type="properties:TextDescription" name="TransferObjectForm::Main::Name" extends="//@extensions.7/@categories.1/@groups.0/@controls.0"/>
         <controls xsi:type="properties:TextDescription" name="TransferObjectForm::Main::Label" extends="//@extensions.7/@categories.1/@groups.0/@controls.1"/>
         <controls xsi:type="properties:TextDescription" name="TransferObjectForm::Main::Icon" extends="//@extensions.7/@categories.1/@groups.0/@controls.2"/>
@@ -5594,6 +5625,16 @@
       <groups name="TransferObjectTable::Main" labelExpression="Widget properties" domainClass="ui::TransferObjectTable" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:LabelDescription" name="TransferObjectTable::Main::TransferObject" labelExpression="Transfer object:" helpExpression="The transfer object whose value is displayed." valueExpression="aql:self.eContainer().oclAsType(structure::TransferObjectType).getFQName()">
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectTable::Main::Synchronized" labelExpression="Synchronized:" helpExpression="If true the new features of transfer object will appear immediately." valueExpression="aql:self.synchronized" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectTable)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="synchronized" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelFontSizeExpression="9" labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>

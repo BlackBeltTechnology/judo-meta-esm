@@ -5,6 +5,7 @@ import java.util.*;
 import org.eclipse.emf.ecore.*;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.util.*;
+import org.eclipse.jface.dialogs.MessageDialog;
 import org.eclipse.core.runtime.NullProgressMonitor;
 import org.eclipse.emf.common.notify.Adapter;
 import org.eclipse.emf.common.notify.Notification;
@@ -19,6 +20,9 @@ import org.eclipse.sirius.ui.business.api.dialect.DialectUIManager;
 import org.eclipse.sirius.viewpoint.DRepresentation;
 import org.eclipse.sirius.viewpoint.description.RepresentationDescription;
 import org.eclipse.sirius.viewpoint.description.Viewpoint;
+import org.eclipse.swt.widgets.Display;
+import org.eclipse.swt.widgets.MessageBox;
+import org.eclipse.swt.widgets.Shell;
 
 import hu.blackbelt.judo.meta.esm.type.*;
 import hu.blackbelt.judo.meta.esm.ui.*;
@@ -35,6 +39,14 @@ import hu.blackbelt.judo.meta.esm.operation.*;
  */
 
 public class Services {
+	public static boolean showMessageDialog(EObject self, String msg) {
+		Display display = Display.getDefault();
+		Shell shell = display.getActiveShell();
+		MessageDialog.openInformation(shell, "Info", msg);
+		return true;
+	}
+
+
 	public static EList<AbstractColumnReference> getVisibleColumns(TabularReferenceField self) {
 		UniqueEList<AbstractColumnReference> result = new UniqueEList<>();
 		
@@ -493,6 +505,8 @@ public class Services {
     public static DataMember createAttributeBinding(TransferObjectType self, DataFeature dataFeature) {
     	DataMember attr = createAttribute(self);
     	
+    	System.out.println("createAttributeBinding 1");
+    	
     	attr.setName(dataFeature.getName());
     	attr.setDataType(dataFeature.getDataType());
     	attr.setRequired(dataFeature.isRequired());
@@ -501,8 +515,10 @@ public class Services {
     	attr.setGetterExpression("");
     	attr.setDefaultExpression("");
     	
-    	self.getAttributes().add(attr);
+    	System.out.println("createAttributeBinding 2");
+    	// self.getAttributes().add(attr);
     	
+    	System.out.println("createAttributeBinding 3");
     	return attr;
     }
     
@@ -580,8 +596,8 @@ public class Services {
     	return op;
     }
     
-    public static TransferObjectType createTransferObjectType(EntityType self, Namespace ns) {
-    	TransferObjectType trObj = StructureFactory.eINSTANCE.createTransferObjectType();
+    public static TransferObjectType addTransferObjectType(EntityType self, Namespace ns) {
+    	TransferObjectType trObj = createTransferObject(ns);
     	Mapping mapping = StructureFactory.eINSTANCE.createMapping();
     	
     	ns.getElements().add(trObj);
@@ -591,9 +607,13 @@ public class Services {
     	trObj.setMapping(mapping);
     	    	
     	for (Iterator<DataFeature> iterator = self.getAllAttributes().iterator(); iterator.hasNext();) {
-        	createAttributeBinding(trObj, iterator.next());
-        }
-    	
+    		DataFeature df = iterator.next();
+    		System.out.println(df.getFQName());
+        	createAttributeBinding(trObj, df);
+    		System.out.println("ready");
+       }
+
+
     	/*
     	System.out.println("createTransferObjectType 1");
     	for (Iterator<RelationFeature> iterator = self.getAllRelations().iterator(); iterator.hasNext();) {
@@ -727,6 +747,40 @@ public class Services {
 		return self;
 	}
 	
+	public static boolean addFeaturesToRepresentations(TransferObjectType self) {
+		for (DataFeature attr : self.getAllAttributes()) {
+			if (!self.getView().includesFeature(attr)) {
+				addDataField(self.getView(), attr);
+			}
+
+			if (!self.getForm().includesFeature(attr)) {
+				addDataField(self.getForm(), attr);
+			}
+
+			if (!self.getTable().includesFeature(attr)) {
+				addDataColumn(self.getTable(), attr);
+			}
+		}
+		
+		for (RelationFeature rel : self.getAllRelations()) {
+			if (!self.getView().includesFeature(rel)) {
+				addTabularReferenceField(self.getView(), rel);
+			}
+
+			if (!self.getForm().includesFeature(rel)) {
+				addTabularReferenceField(self.getForm(), rel);
+			}
+		}
+
+		for (Operation op : self.getAllOperations()) {
+			if (!self.getView().includesFeature(op)) {
+				addOperationForm(self.getView(), op);
+			}
+		}
+
+		return true;
+	}
+	
 	public static DataField addDataField(Container self, DataFeatureReference attrRef) {
 		TransferObjectType trObj = (TransferObjectType)self.getRoot().eContainer();	
 		DataField dataField = UiFactory.eINSTANCE.createDataField();
@@ -823,7 +877,7 @@ public class Services {
 	}
 
 	
-	public static DataMember createAttribute(Class self) {
+	public static DataMember createAttribute(TransferObjectType self) {
 		DataMember attr = StructureFactory.eINSTANCE.createDataMember();
 		self.getAttributes().add(attr);
 
@@ -846,7 +900,7 @@ public class Services {
 		}
 		
 		attr.setInherited(StructureFactory.eINSTANCE.createInheritedDataFeatureReference());
-		
+
 		return attr;
 	}
 	
