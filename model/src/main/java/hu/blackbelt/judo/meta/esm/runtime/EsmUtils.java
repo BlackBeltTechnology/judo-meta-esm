@@ -1219,7 +1219,7 @@ public class EsmUtils {
     }
 
     public static boolean isGetTemplateSupported(TransferObjectType transferObjectType) {
-            return getAllContents(transferObjectType, RelationFeature.class).anyMatch(r -> isCreateSupported(r) && r.getTarget().equals(transferObjectType));
+            return getAllContents(transferObjectType, ReferenceTypedElement.class).anyMatch(r -> isCreateSupported(r) && r.getTarget().equals(transferObjectType));
     }
 
     /**
