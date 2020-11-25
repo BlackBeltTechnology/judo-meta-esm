@@ -669,10 +669,10 @@
           <components xsi:type="ui:DataField" name="totalPrice" iconName="dialpad" basis="2" stretch="BOTH" dataFeature="_sRE8NPKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" lines="5"/>
           <components xsi:type="ui:DataField" name="exciseTax" label="exciseTax" iconName="dialpad" basis="2" stretch="BOTH" dataFeature="_s8DT4_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" lines="5"/>
           <components xsi:type="ui:DataField" name="customsDescription" label="customsDescription" iconName="text_fields" basis="4" stretch="BOTH" dataFeature="_s8DT3_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" lines="5"/>
-          <components xsi:type="ui:TabularReferenceField" name="shipper" label="Shipper" iconName="local_shipping" maxVisibleElements="1" basis="6" stretch="BOTH" relationFeature="_sRE8LvKfEeqHK7TZJcAcOA" targetDefinedTabular="true">
+          <components xsi:type="ui:TabularReferenceField" name="shipper" label="Shipper" iconName="local_shipping" maxVisibleElements="1" basis="6" stretch="BOTH" relationFeature="_sRE8LvKfEeqHK7TZJcAcOA" targetDefinedTabular="false">
             <columns xsi:type="ui:DataColumn" name="companyName" label="companyName" visible="true" dataFeature="_sRE8IvKfEeqHK7TZJcAcOA"/>
           </components>
-          <components xsi:type="ui:TabularReferenceField" name="items" maxVisibleElements="5" basis="12" stretch="BOTH" relationFeature="_sRE8LfKfEeqHK7TZJcAcOA" targetDefinedTabular="false">
+          <components xsi:type="ui:TabularReferenceField" name="items" label="Items" iconName="shopping_basket" maxVisibleElements="5" basis="12" stretch="BOTH" relationFeature="_sRE8LfKfEeqHK7TZJcAcOA" targetDefinedTabular="false">
             <columns xsi:type="ui:DataColumn" name="unitPrice" label="unitPrice" visible="true" dataFeature="_sRFjUPKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" name="quantity" label="quantity" visible="true" dataFeature="_sRFjUvKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" name="discount" label="discount" visible="true" dataFeature="_sRFjVPKfEeqHK7TZJcAcOA"/>
@@ -717,9 +717,6 @@
         <components xsi:type="ui:DataField" name="exciseTax" label="exciseTax" iconName="dialpad" basis="2" stretch="BOTH" dataFeature="_s8DT4_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" lines="5"/>
         <components xsi:type="ui:DataField" name="shipperName" iconName="text_fields" basis="4" stretch="BOTH" dataFeature="_sRE8MvKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" lines="5"/>
         <components xsi:type="ui:DataField" name="customsDescription" label="customsDescription" iconName="text_fields" basis="4" stretch="BOTH" dataFeature="_s8DT3_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" lines="5"/>
-        <components xsi:type="ui:TabularReferenceField" name="categories" label="Categories" iconName="category" maxVisibleElements="5" basis="15" stretch="BOTH" relationFeature="_sRE8L_KfEeqHK7TZJcAcOA" targetDefinedTabular="true">
-          <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" visible="true" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
-        </components>
         <components xsi:type="ui:TabularReferenceField" name="comments" label="Comments" iconName="comment" maxVisibleElements="2" basis="4" stretch="BOTH" relationFeature="_sRE8MPKfEeqHK7TZJcAcOA" targetDefinedTabular="false">
           <columns xsi:type="ui:DataColumn" name="timestamp" label="timestamp" visible="true" dataFeature="_sRDt9_KfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" name="author" label="author" visible="true" dataFeature="_sRDt9vKfEeqHK7TZJcAcOA"/>
@@ -732,6 +729,9 @@
           <columns xsi:type="ui:DataColumn" name="quantity" label="quantity" visible="true" dataFeature="_sRFjUvKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" name="discount" label="discount" visible="true" dataFeature="_sRFjVPKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" name="price" label="price" visible="true" dataFeature="_sRFjWvKfEeqHK7TZJcAcOA"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" name="categories" label="Categories" iconName="category" maxVisibleElements="5" basis="12" stretch="BOTH" relationFeature="_sRE8L_KfEeqHK7TZJcAcOA" targetDefinedTabular="true">
+          <columns xsi:type="ui:DataColumn" name="categoryName" label="categoryName" visible="true" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
         </components>
         <components xsi:type="ui:OperationForm" name="ship" basis="2" stretch="BOTH" operation="ship"/>
         <components xsi:type="ui:OperationForm" name="shipAll" basis="2" stretch="BOTH" operation="shipAll"/>
@@ -821,7 +821,7 @@
           <components xsi:type="ui:ActionButton" xmi:id="_sRE8KPKfEeqHK7TZJcAcOA" name="submitButton" label="Submit" iconName="done" basis="15" stretch="BOTH" action="SUBMIT"/>
         </components>
       </form>
-      <table xmi:id="_sRE8KfKfEeqHK7TZJcAcOA" name="ShipperInfoTable" label="ShipperInfoTable" maxVisibleElements="5">
+      <table xmi:id="_sRE8KfKfEeqHK7TZJcAcOA" name="ShipperInfoTable" label="Shippers" iconName="local_shipping" maxVisibleElements="5">
         <columns xsi:type="ui:DataColumn" xmi:id="_sRE8KvKfEeqHK7TZJcAcOA" name="companyName" label="companyName" visible="true" dataFeature="_s8EiB_8MEem4dONaAfrVDg"/>
       </table>
       <view xmi:id="_sRE8K_KfEeqHK7TZJcAcOA" name="ShipperInfoView" label="ShipperInfoView" layout="HORIZONTAL" wrap="true" horizontal="LEFT" vertical="TOP" frame="true">
