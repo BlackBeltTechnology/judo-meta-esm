@@ -1219,23 +1219,7 @@ public class EsmUtils {
     }
 
     public static boolean isGetTemplateSupported(TransferObjectType transferObjectType) {
-            return transferObjectType.getAllRelations().stream()
-                    .anyMatch(r -> r.getDefaultExpression() != null && !r.getDefaultExpression().trim().isEmpty()) ||
-
-                transferObjectType.getAllRelations().stream()
-                    .filter(r -> r instanceof OneWayRelationMember)
-                    .map(r -> (OneWayRelationMember)r)
-                    .anyMatch(r -> MemberType.MAPPED.equals(r.getMemberType()) && r.getBinding() != null &&
-                            r.getBinding().getDefaultExpression() != null && !r.getBinding().getDefaultExpression().trim().isEmpty()) ||
-
-                transferObjectType.getAllAttributes().stream()
-                    .anyMatch(a -> a.getDefaultExpression() != null && !a.getDefaultExpression().trim().isEmpty()) ||
-
-                transferObjectType.getAllAttributes().stream()
-                    .filter(a -> a instanceof DataMember)
-                    .map(a -> (DataMember)a)
-                    .anyMatch(a -> MemberType.MAPPED.equals(a.getMemberType()) && a.getBinding() != null &&
-                            a.getBinding().getDefaultExpression() != null && !a.getBinding().getDefaultExpression().trim().isEmpty());
+            return getAllContents(transferObjectType, RelationFeature.class).anyMatch(r -> isCreateSupported(r) && r.getTarget().equals(transferObjectType));
     }
 
     /**

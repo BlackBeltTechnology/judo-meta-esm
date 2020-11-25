@@ -786,44 +786,28 @@ public class EsmUtilsTest {
 		EntityType e0 = newEntityTypeBuilder().withName("e0").build();
 		useEntityType(e0).withMapping(newMappingBuilder().withTarget(e0).build()).build();
 		useTransferObjectType(t0).withMapping(newMappingBuilder().withTarget(e0).build()).build();
-		DataMember a0 = newDataMemberBuilder().withName("a0").withDataType(numeric)
-				.withMemberType(MemberType.STORED)
-				.build();
-		useEntityType(e0).withAttributes(a0).build();
 
 		TransferObjectType t1 = newTransferObjectTypeBuilder().withName("t1").build();
 		EntityType e1 = newEntityTypeBuilder().withName("e1").build();
 		useEntityType(e1).withMapping(newMappingBuilder().withTarget(e1).build()).build();
 		useTransferObjectType(t1).withMapping(newMappingBuilder().withTarget(e1).build()).build();
-		DataMember a1 = newDataMemberBuilder().withName("a1").withDataType(numeric)
-				.withMemberType(MemberType.STORED)
-				.withDefaultExpression("2")
-				.build();
-		useEntityType(e1).withAttributes(a1).build();
-		DataMember a2 = newDataMemberBuilder().withName("a2").withDataType(numeric)
-				.withMemberType(MemberType.MAPPED)
-				.withBinding(a1)
-				.build();
-		useTransferObjectType(t1).withAttributes(a2).build();
 
 		TransferObjectType t2 = newTransferObjectTypeBuilder().withName("t2").withGeneralizations(newGeneralizationBuilder().withTarget(t1).build()).build();
 		EntityType e2 = newEntityTypeBuilder().withName("e2").withGeneralizations(newGeneralizationBuilder().withTarget(e1).build()).build();
 		useEntityType(e2).withMapping(newMappingBuilder().withTarget(e2).build()).build();
 		useTransferObjectType(t2).withMapping(newMappingBuilder().withTarget(e2).build()).build();
-		DataMember a3 = newDataMemberBuilder().withName("a3").withDataType(numeric)
-				.withMemberType(MemberType.DERIVED)
-				.withDefaultExpression("2")
-				.build();
-		useTransferObjectType(t2).withAttributes(a3).build();
 
 		OneWayRelationMember r0 = newOneWayRelationMemberBuilder().withName("r0").withLower(0).withUpper(1)
-				.withTarget(e1).withMemberType(MemberType.STORED).build();
+				.withTarget(e1).withMemberType(MemberType.STORED)
+				.withCreateable(true).build();
 		useEntityType(e0).withRelations(r0).build();
 
 		OneWayRelationMember r1 = newOneWayRelationMemberBuilder().withName("r1").withLower(0).withUpper(-1)
-				.withTarget(e1)
-				.withMemberType(MemberType.DERIVED)
+				.withTarget(t1)
+				.withMemberType(MemberType.MAPPED)
+				.withBinding(r0)
 				.withDefaultExpression("test::e1")
+				.withCreateable(true)
 				.build();
 		useTransferObjectType(t0).withRelations(r1).build();
 
@@ -834,11 +818,11 @@ public class EsmUtilsTest {
 
 		esmModel.addContent(model);
 
-		assertTrue(EsmUtils.isGetTemplateSupported(t0));
+		assertFalse(EsmUtils.isGetTemplateSupported(t0));
 		assertFalse(EsmUtils.isGetTemplateSupported(e0));
 		assertTrue(EsmUtils.isGetTemplateSupported(t1));
 		assertTrue(EsmUtils.isGetTemplateSupported(e1));
-		assertTrue(EsmUtils.isGetTemplateSupported(e2));
-		assertTrue(EsmUtils.isGetTemplateSupported(t2));
+		assertFalse(EsmUtils.isGetTemplateSupported(e2));
+		assertFalse(EsmUtils.isGetTemplateSupported(t2));
 	}
 }
