@@ -4751,8 +4751,18 @@
             </initialOperation>
           </customOperations>
         </controls>
-        <controls xsi:type="properties:CustomDescription" name="OneWayRelation::StoredGroup::RangeExpression" labelExpression="Range expression:" helpExpression="The range expression is used to specify the possible values of the association." isEnabledExpression="aql:self.isEnabled()">
-          <customExpressions name="value" customExpression="aql:self.getMember().rangeExpression"/>
+        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::StoredGroup::RangeType" labelExpression="Range type:" helpExpression="aql:'ANY - The range request returns all relations’ target type transfer objects that exist in the system.s\nDERIVED - The range request returns the transfer objects defined by the range expression.'" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().rangeType" candidatesExpression="aql:Sequence{structure::RangeType::ANY, structure::RangeType::DERIVED}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="rangeType" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:CustomDescription" name="OneWayRelation::StoredGroup::RangeExpression" labelExpression="Range expression:" helpExpression="The range expression is used to specify the possible values of the association." isEnabledExpression="aql:self.isEnabled() and self.getMember().rangeType = structure::RangeType::DERIVED">
+          <customExpressions name="value" customExpression="aql:if self.getMember().rangeType == structure::RangeType::DERIVED then self.getMember().rangeExpression else '' endif"/>
           <customOperations name="setValue">
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
@@ -4885,7 +4895,8 @@
       </groups>
       <groups name="TwoWayRelation::SourceGroup" extends="//@extensions.4/@categories.3/@groups.0">
         <controls xsi:type="properties:CustomDescription" name="TwoWayRelation::SourceGroup::DefaultExpression" extends="//@extensions.4/@categories.2/@groups.2/@controls.0"/>
-        <controls xsi:type="properties:CustomDescription" name="TwoWayRelation::SourceGroup::RangeExpression" extends="//@extensions.4/@categories.2/@groups.2/@controls.1"/>
+        <controls xsi:type="properties:RadioDescription" name="TwoWayRelation::SourceGroup::RangeType" numberOfColumns="0" extends="//@extensions.4/@categories.2/@groups.2/@controls.1"/>
+        <controls xsi:type="properties:CustomDescription" name="TwoWayRelation::SourceGroup::RangeExpression" extends="//@extensions.4/@categories.2/@groups.2/@controls.2"/>
         <actions tooltipExpression="Delete association end" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/delete.gif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(structure::TwoWayRelationMember).replaceTwoWayRelation()"/>
@@ -5079,7 +5090,8 @@
       </groups>
       <groups name="TransferObjectRelation::TransientGroup" labelExpression="Transient properties" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().memberType = structure::MemberType::TRANSIENT">
         <controls xsi:type="properties:CustomDescription" name="TransferObjectRelation::TransientGroup::DefaultExpression" extends="//@extensions.4/@categories.2/@groups.2/@controls.0"/>
-        <controls xsi:type="properties:CustomDescription" name="TransferObjectRelation::TransientGroup::RangeExpression" labelExpression="Range expression:" isEnabledExpression="aql:self.isEnabled()" extends="//@extensions.4/@categories.2/@groups.2/@controls.1"/>
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectRelation::TransientGroup::RangeType" numberOfColumns="0" extends="//@extensions.4/@categories.2/@groups.2/@controls.1"/>
+        <controls xsi:type="properties:CustomDescription" name="TransferObjectRelation::TransientGroup::RangeExpression" labelExpression="Range expression:" extends="//@extensions.4/@categories.2/@groups.2/@controls.2"/>
       </groups>
       <groups name="TransferObjectRelation::DerivedGroup" extends="//@extensions.4/@categories.2/@groups.3"/>
       <groups name="TransferObjectRelation::MappedGroup" labelExpression="Mapped properties" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().memberType = structure::MemberType::MAPPED and self.getMember().isReadOnly()">
@@ -5096,8 +5108,9 @@
         <style expandedByDefault="true"/>
       </groups>
       <groups name="TransferObjectRelation::MappedWithDefaultGroup" labelExpression="Mapped properties" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().memberType = structure::MemberType::MAPPED and not self.getMember().isReadOnly()" extends="//@extensions.5/@categories.2/@groups.3">
-        <controls xsi:type="properties:CustomDescription" name="TransferObjectRelation::MappedGroup::DefaultExpression" isEnabledExpression="aql:self.isEnabled() and not self.getMember().isReadOnly()" extends="//@extensions.4/@categories.2/@groups.2/@controls.0"/>
-        <controls xsi:type="properties:CustomDescription" name="TransferObjectRelation::MappedGroup::RangeExpression" labelExpression="Range expression:" isEnabledExpression="aql:self.isEnabled() and not self.getMember().isReadOnly()" extends="//@extensions.4/@categories.2/@groups.2/@controls.1"/>
+        <controls xsi:type="properties:CustomDescription" name="TransferObjectRelation::MappedGroup::DefaultExpression" extends="//@extensions.4/@categories.2/@groups.2/@controls.0"/>
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectRelation::MappedGroup::RangeType" numberOfColumns="0" extends="//@extensions.4/@categories.2/@groups.2/@controls.1"/>
+        <controls xsi:type="properties:CustomDescription" name="TransferObjectRelation::MappedGroup::RangeExpression" labelExpression="Range expression:" extends="//@extensions.4/@categories.2/@groups.2/@controls.2"/>
         <style expandedByDefault="true"/>
       </groups>
       <groups name="TransferObjectRelation::CRUDGroup" extends="//@extensions.4/@categories.2/@groups.4"/>
