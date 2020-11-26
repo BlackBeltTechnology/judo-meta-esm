@@ -1819,7 +1819,7 @@
         </toolSections>
       </additionalLayers>
       <additionalLayers name="AccessLayer" optional="false">
-        <edgeMappings name="Access" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@toolSections.1/@ownedTools[name='deleteAccess']" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetFinderExpression="aql:self.target" sourceFinderExpression="aql:self.eContainer()" domainClass="accesspoint::Access" useDomainElement="true" reconnections="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@toolSections.3/@ownedTools[name='reconnectTargetRelation']">
+        <edgeMappings name="Access" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@toolSections.1/@ownedTools[name='deleteAccess']" sourceMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']" targetMapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" targetFinderExpression="aql:self.target" sourceFinderExpression="aql:self.eContainer()" domainClass="accesspoint::Access" useDomainElement="true" reconnections="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@toolSections.3/@ownedTools[name='reconnectAccess']">
           <style lineStyle="dash" sizeComputationExpression="2" routingStyle="manhattan">
             <strokeColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='dark_green']"/>
             <centerLabelStyleDescription showIcon="false" labelExpression="≪ access ≫">
@@ -2026,7 +2026,7 @@
           </ownedTools>
         </toolSections>
         <toolSections name="reconnectRelations">
-          <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectTargetRelation">
+          <ownedTools xsi:type="tool:ReconnectEdgeDescription" name="reconnectAccess">
             <source name="source"/>
             <target name="target"/>
             <sourceView name="sourceView"/>
