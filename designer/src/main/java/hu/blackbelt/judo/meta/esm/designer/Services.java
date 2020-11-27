@@ -21,7 +21,6 @@ import org.eclipse.sirius.viewpoint.DRepresentation;
 import org.eclipse.sirius.viewpoint.description.RepresentationDescription;
 import org.eclipse.sirius.viewpoint.description.Viewpoint;
 import org.eclipse.swt.widgets.Display;
-import org.eclipse.swt.widgets.MessageBox;
 import org.eclipse.swt.widgets.Shell;
 
 import hu.blackbelt.judo.meta.esm.type.*;
@@ -94,7 +93,7 @@ public class Services {
                 if (notification.getFeature() instanceof EReference) {
                 	EReference reference = (EReference)notification.getFeature();
 
-                	if (reference.getName().equals("accesses") || reference.getName().equals("principal")) {
+                	if (reference.getName().equals("accesses")) {
                 		if (notification.getEventType() == Notification.REMOVE || notification.getEventType() == Notification.ADD ||
                 			notification.getEventType() == Notification.SET || notification.getEventType() == Notification.UNSET) {
                 			actor.buildMenu();
@@ -105,22 +104,9 @@ public class Services {
 
         
             if (notification.getNotifier() instanceof TransferObjectType) {
-            	TransferObjectType trobject = (TransferObjectType)notification.getNotifier();
 
             	if (notification.getFeature() instanceof EReference) {
                 	EReference reference = (EReference)notification.getFeature();
-
-                	if (reference.getName().equals("relations") || reference.getName().equals("generalizations")) {
-                		if (notification.getEventType() == Notification.REMOVE || notification.getEventType() == Notification.ADD) {
-            				for (Class cls : trobject.getSelfAndAllSubClasses()) {
-            					TransferObjectType t = (TransferObjectType)cls;
-            					
-            					if (t.getActorType() != null) {
-                					t.getActorType().buildMenu();
-                				}
-                			}
-                		}
-                	}
                 	
                 	if (reference.getName().equals("relations")) {
                 		if (notification.getEventType() == Notification.ADD) {
@@ -504,9 +490,7 @@ public class Services {
     
     public static DataMember createAttributeBinding(TransferObjectType self, DataFeature dataFeature) {
     	DataMember attr = createAttribute(self);
-    	
-    	System.out.println("createAttributeBinding 1");
-    	
+    	    	
     	attr.setName(dataFeature.getName());
     	attr.setDataType(dataFeature.getDataType());
     	attr.setRequired(dataFeature.isRequired());
@@ -515,10 +499,8 @@ public class Services {
     	attr.setGetterExpression("");
     	attr.setDefaultExpression("");
     	
-    	System.out.println("createAttributeBinding 2");
     	// self.getAttributes().add(attr);
     	
-    	System.out.println("createAttributeBinding 3");
     	return attr;
     }
     
@@ -608,9 +590,7 @@ public class Services {
     	    	
     	for (Iterator<DataFeature> iterator = self.getAllAttributes().iterator(); iterator.hasNext();) {
     		DataFeature df = iterator.next();
-    		System.out.println(df.getFQName());
         	createAttributeBinding(trObj, df);
-    		System.out.println("ready");
        }
 
 

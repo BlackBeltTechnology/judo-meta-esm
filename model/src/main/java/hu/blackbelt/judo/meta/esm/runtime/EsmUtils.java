@@ -1218,6 +1218,10 @@ public class EsmUtils {
         }
     }
 
+    public static boolean isGetTemplateSupported(TransferObjectType transferObjectType) {
+            return getAllContents(transferObjectType, ReferenceTypedElement.class).anyMatch(r -> isCreateSupported(r) && r.getTarget().equals(transferObjectType));
+    }
+
     /**
      * Rate of two doubles. Used to check consistency of duration units.
      */
