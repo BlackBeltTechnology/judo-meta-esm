@@ -147,8 +147,9 @@ public class Services {
 
 	public static Access createAccess(ActorType self, TransferObjectType target) {
 		Access access = AccesspointFactory.eINSTANCE.createAccess();
+		self.getAccesses().add(access);
+
 		access.setTarget(target);
-		access.setName(target.getName().substring(0, 1).toLowerCase() + target.getName().substring(1));
 		access.setLower(0);
 		access.setUpper(-1);
 
@@ -157,8 +158,8 @@ public class Services {
 		access.setDeleteable(true);
 		access.setUpdateable(true);
 
-		self.getAccesses().add(access);
-		
+		access.setName(access.getUniqueName(target.getName().substring(0, 1).toLowerCase() + target.getName().substring(1)));
+
 		return access;
 	}
 	
@@ -858,16 +859,19 @@ public class Services {
 
 	
 	public static DataMember createAttribute(TransferObjectType self) {
+		Model model = getModel(self);
+		Primitive defaultPrimitive = model.getDefaultPrimitive();
+
+		if (defaultPrimitive == null)
+			defaultPrimitive = getAllInstancesOf(self, TypePackage.eINSTANCE.getEClassifier("Primitive")).stream().map(c -> (Primitive)c).sorted(Comparator.comparing(Primitive::getFQName)).findFirst().get();
+
+		if (defaultPrimitive == null)
+			return null;
+		
 		DataMember attr = StructureFactory.eINSTANCE.createDataMember();
 		self.getAttributes().add(attr);
 
 		attr.setName(attr.getUniqueName("attribute"));
-		
-		// aql:if self.getModel().getDefaultPrimitive() <> null then self.getModel().getDefaultPrimitive() else self.getAllInstancesOf(type::Primitive)->sortedBy(t | t.oclAsType(namespace::NamedElement).getFQName())->first() endif
-		Model model = getModel(self);
-		Primitive defaultPrimitive = model.getDefaultPrimitive();
-		if (defaultPrimitive == null)
-			defaultPrimitive = getAllInstancesOf(self, TypePackage.eINSTANCE.getEClassifier("Primitive")).stream().map(c -> (Primitive)c).sorted(Comparator.comparing(Primitive::getFQName)).findFirst().get();
 		attr.setDataType(defaultPrimitive);
 
 		attr.setDefaultExpression("");
