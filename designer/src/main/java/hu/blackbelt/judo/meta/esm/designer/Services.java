@@ -147,8 +147,9 @@ public class Services {
 
 	public static Access createAccess(ActorType self, TransferObjectType target) {
 		Access access = AccesspointFactory.eINSTANCE.createAccess();
+		self.getAccesses().add(access);
+
 		access.setTarget(target);
-		access.setName(target.getName().substring(0, 1).toLowerCase() + target.getName().substring(1));
 		access.setLower(0);
 		access.setUpper(-1);
 
@@ -157,8 +158,8 @@ public class Services {
 		access.setDeleteable(true);
 		access.setUpdateable(true);
 
-		self.getAccesses().add(access);
-		
+		access.setName(access.getUniqueName(target.getName().substring(0, 1).toLowerCase() + target.getName().substring(1)));
+
 		return access;
 	}
 	
