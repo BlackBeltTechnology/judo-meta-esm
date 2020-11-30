@@ -119,6 +119,13 @@
           eType="#//type/Primitive"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="required" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="dataTypeName" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
+          transient="true">
+        <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+          <details key="get" value="return this.getDataTypeNameImpl();"/>
+          <details key="set" value="// my impl"/>
+        </eAnnotations>
+      </eStructuralFeatures>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="ReferenceTypedElement" abstract="true"
         eSuperTypes="#//type/Cardinality #//namespace/NamedElement #//structure/ClassReference">
@@ -218,6 +225,7 @@
       <eOperations name="moveDown" lowerBound="1" eType="#//structure/DataFeature"/>
       <eOperations name="moveUp" lowerBound="1" eType="#//structure/DataFeature"/>
       <eOperations name="isIdentifier" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="getDataTypeName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="defaultExpression" eType="#//expression/DataExpression"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="inherited" eType="#//structure/InheritedDataFeatureReference"
           containment="true"/>
