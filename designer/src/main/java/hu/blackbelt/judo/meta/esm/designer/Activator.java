@@ -7,7 +7,9 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.eclipse.emf.ecore.resource.Resource;
+import org.eclipse.emf.transaction.RecordingCommand;
 import org.eclipse.emf.transaction.TransactionalEditingDomain;
+import org.eclipse.emf.transaction.util.TransactionUtil;
 import org.eclipse.sirius.business.api.componentization.ViewpointRegistry;
 import org.eclipse.sirius.business.api.session.Session;
 import org.eclipse.sirius.business.api.session.SessionManager;
@@ -15,6 +17,9 @@ import org.eclipse.sirius.business.api.session.SessionManagerListener;
 import org.eclipse.sirius.viewpoint.description.Viewpoint;
 import org.eclipse.ui.plugin.AbstractUIPlugin;
 import org.osgi.framework.BundleContext;
+
+import hu.blackbelt.judo.meta.esm.namespace.Model;
+import hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders;
 
 class JudoResourceAdapterSessionListener implements SessionManagerListener {
 	Set<Session> sessions = ConcurrentHashMap.newKeySet();
@@ -26,9 +31,9 @@ class JudoResourceAdapterSessionListener implements SessionManagerListener {
 			trackedResources.put(session, ConcurrentHashMap.newKeySet());
 		}
 		
-		TransactionalEditingDomain domain = session.getTransactionalEditingDomain();
+		TransactionalEditingDomain editor = session.getTransactionalEditingDomain();
 
-		if (domain != null) {
+		if (editor != null) {
 
 			Iterator<Resource> iter = session.getSemanticResources().iterator();
 
@@ -37,10 +42,31 @@ class JudoResourceAdapterSessionListener implements SessionManagerListener {
 				if (!trackedResources.get(session).contains(resource)) {
 					trackedResources.get(session).add(resource);
 					Services.buildListeners(resource);
+					updateMetaVersion(resource, editor);
 				}
 			}
 		}
 	}
+
+	
+	private static void updateMetaVersion(Resource resource, TransactionalEditingDomain editor) {
+		Model d = NamespaceBuilders.newModelBuilder().withName("defaultVersion").build();
+		resource.getAllContents().forEachRemaining(n -> {
+			if (n instanceof Model) {
+				Model m = (Model) n;
+				if (m.getMetaVersion() == null || m.getMetaVersion().trim().equals("") || !m.getMetaVersion().equals(d.getMetaVersion())) {
+				    editor.getCommandStack().execute(new RecordingCommand(editor) {
+				        @Override
+				        protected void doExecute() {
+							m.setMetaVersion(d.getMetaVersion());
+							resource.setModified(true);
+				        }
+				    });
+				}
+			}
+		});
+	}
+	
 
 	private void removeSessionResources(Session session) {
 		if (!trackedResources.containsKey(session)) {
