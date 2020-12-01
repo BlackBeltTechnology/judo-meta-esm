@@ -137,6 +137,12 @@
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//structure/PrimitiveTypedElement/dataType"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/PrimitiveTypedElement/required"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/PrimitiveTypedElement/dataTypeName"
+            get="return this.getDataTypeNameImpl();">
+          <genAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+            <details key="set" value="// my impl"/>
+          </genAnnotations>
+        </genFeatures>
         <genOperations ecoreOperation="esm.ecore#//structure/PrimitiveTypedElement/getDisplayLabel"
             body="String label = this.getName() + &quot; : &quot;;&#xA;if (this.getDataType() != null) label += this.getDataType().getDisplayLabel();&#xA;return label;"/>
       </genClasses>
@@ -257,6 +263,8 @@
         <genOperations ecoreOperation="esm.ecore#//structure/DataFeature/moveUp" body="hu.blackbelt.judo.meta.esm.structure.Class cls = (hu.blackbelt.judo.meta.esm.structure.Class)this.eContainer();&#xA;cls.getAttributes().move(cls.getAttributes().indexOf(this) - 1, this);&#xA;return this;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/DataFeature/isIdentifier"
             body="return false;"/>
+        <genOperations ecoreOperation="esm.ecore#//structure/DataFeature/getDataTypeName"
+            body="if (this.getDataType() != null) return this.getDataType().getFQName();&#xA;return (String)eDynamicGet(StructurePackage.PRIMITIVE_TYPED_ELEMENT__DATA_TYPE_NAME, StructurePackage.Literals.PRIMITIVE_TYPED_ELEMENT__DATA_TYPE_NAME, true, true);"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/DataMember">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"

@@ -41,7 +41,10 @@
         <filters xsi:type="filter:MappingFilter" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='Mixin']"/>
       </filters>
       <filters xsi:type="filter:CompositeFilterDescription" name="HideActors" label="Hide actors">
-        <filters xsi:type="filter:MappingFilter"/>
+        <filters xsi:type="filter:MappingFilter" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']"/>
+      </filters>
+      <filters xsi:type="filter:CompositeFilterDescription" name="HideMenu" label="Hide menu in actors">
+        <filters xsi:type="filter:MappingFilter" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
       </filters>
       <concerns>
         <ownedConcernDescriptions name="defaultFilterConcern" filters="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@filters[name='HideRelationCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@filters[name='HideInheritedAssociations'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@filters[name='HideInheritedOperationLines']"/>
@@ -507,15 +510,23 @@
                         <subModelOperations xsi:type="tool_1:RemoveElement"/>
                       </subModelOperations>
                     </subModelOperations>
+                    <subModelOperations xsi:type="tool_1:For" expression="aql:self.attributes">
+                      <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:i">
+                        <subModelOperations xsi:type="tool_1:Let" variableName="primitive" valueExpression="aql:self.getModel().getElementByName(self.dataTypeName.replace('(.*)::', self.getModel().name + '::'))">
+                          <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:primitive &lt;> null">
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="dataType" valueExpression="var:primitive"/>
+                          </subModelOperations>
+                          <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:primitive == null">
+                            <subModelOperations xsi:type="tool_1:RemoveElement"/>
+                          </subModelOperations>
+                        </subModelOperations>
+                      </subModelOperations>
+                    </subModelOperations>
                   </subModelOperations>
                 </subModelOperations>
                 <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:copiedElement.oclIsKindOf(structure::TransferObjectType)">
                   <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:copiedElement.oclAsType(structure::TransferObjectType)">
-                    <subModelOperations xsi:type="tool_1:For" expression="aql:self.mapping">
-                      <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:i.target = null">
-                        <subModelOperations xsi:type="tool_1:RemoveElement"/>
-                      </subModelOperations>
-                    </subModelOperations>
+                    <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.purifyTransferObject()"/>
                   </subModelOperations>
                 </subModelOperations>
                 <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:copiedElement.oclIsTypeOf(structure::TransferObjectType)">
@@ -546,18 +557,28 @@
             <copiedElement name="copiedElement"/>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:copiedElement.oclIsTypeOf(structure::DataMember) and copiedElement.memberType &lt;> structure::MemberType::MAPPED">
-                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.oclAsType(structure::Class)">
+                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:copiedElement.oclIsTypeOf(structure::DataMember) and (copiedElement.memberType == structure::MemberType::STORED or copiedElement.memberType == structure::MemberType::DERIVED)">
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.oclAsType(structure::EntityType)">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="attributes" valueExpression="aql:copiedElement"/>
+                    <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:copiedElement.oclAsType(structure::DataMember)">
+                      <subModelOperations xsi:type="tool_1:Let" variableName="primitive" valueExpression="aql:self.getModel().getElementByName(self.dataTypeName.replace('(.*)::', self.getModel().name + '::'))">
+                        <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:primitive &lt;> null">
+                          <subModelOperations xsi:type="tool_1:SetValue" featureName="dataType" valueExpression="var:primitive"/>
+                        </subModelOperations>
+                        <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:primitive == null">
+                          <subModelOperations xsi:type="tool_1:RemoveElement"/>
+                        </subModelOperations>
+                      </subModelOperations>
+                    </subModelOperations>
                   </subModelOperations>
                 </subModelOperations>
-                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:copiedElement.oclIsTypeOf(structure::OneWayRelationMember) and copiedElement.target.oclIsTypeOf(structure::EntityType) and copiedElement.memberType &lt;> structure::MemberType::MAPPED">
-                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.oclAsType(structure::Class)">
+                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:copiedElement.oclIsTypeOf(structure::OneWayRelationMember) and copiedElement.target &lt;> null and (copiedElement.memberType == structure::MemberType::STORED or copiedElement.memberType == structure::MemberType::DERIVED)">
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.oclAsType(structure::EntityType)">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="relations" valueExpression="aql:copiedElement"/>
                   </subModelOperations>
                 </subModelOperations>
                 <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:copiedElement.oclIsTypeOf(operation::Operation) and copiedElement.operationType &lt;> operation::OperationType::MAPPED">
-                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.oclAsType(structure::TransferObjectType)">
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.oclAsType(structure::EntityType)">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="operations" valueExpression="aql:copiedElement"/>
                   </subModelOperations>
                 </subModelOperations>
@@ -571,19 +592,32 @@
             <copiedElement name="copiedElement"/>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
-                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:copiedElement.oclIsTypeOf(structure::DataMember)">
-                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.oclAsType(structure::Class)">
+                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:copiedElement.oclIsTypeOf(structure::DataMember) and copiedElement.memberType &lt;> structure::MemberType::STORED">
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.oclAsType(structure::TransferObjectType)">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="attributes" valueExpression="aql:copiedElement"/>
+                    <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:copiedElement.oclAsType(structure::DataMember)">
+                      <subModelOperations xsi:type="tool_1:Let" variableName="primitive" valueExpression="aql:self.getModel().getElementByName(self.dataTypeName.replace('(.*)::', self.getModel().name + '::'))">
+                        <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:primitive &lt;> null">
+                          <subModelOperations xsi:type="tool_1:SetValue" featureName="dataType" valueExpression="var:primitive"/>
+                        </subModelOperations>
+                        <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:primitive == null">
+                          <subModelOperations xsi:type="tool_1:RemoveElement"/>
+                        </subModelOperations>
+                      </subModelOperations>
+                    </subModelOperations>
+                    <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.purifyTransferObject()"/>
                   </subModelOperations>
                 </subModelOperations>
-                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:copiedElement.oclIsTypeOf(structure::OneWayRelationMember)">
-                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.oclAsType(structure::Class)">
+                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:copiedElement.oclIsTypeOf(structure::OneWayRelationMember) and copiedElement.memberType &lt;> structure::MemberType::STORED">
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.oclAsType(structure::TransferObjectType)">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="relations" valueExpression="aql:copiedElement"/>
+                    <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.purifyTransferObject()"/>
                   </subModelOperations>
                 </subModelOperations>
-                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:copiedElement.oclIsTypeOf(operation::Operation)">
+                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:copiedElement.oclIsTypeOf(operation::Operation) and (copiedElement.operationType == operation::OperationType::MAPPED or copiedElement.operationType == operation::OperationType::STATIC)">
                   <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.oclAsType(structure::TransferObjectType)">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="operations" valueExpression="aql:copiedElement"/>
+                    <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.purifyTransferObject()"/>
                   </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
