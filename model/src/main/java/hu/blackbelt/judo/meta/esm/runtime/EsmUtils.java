@@ -1206,7 +1206,10 @@ public class EsmUtils {
                             .anyMatch(r -> r.getTarget().getSelfAndAllSuperClasses().contains(relationFeature.eContainer()) &&
                                     isCreateSupported(r)
                             ))
-                    && relationFeature.getRangeExpression() != null && !relationFeature.getRangeExpression().trim().isEmpty()
+                    && (relationFeature.getRangeType().equals(RangeType.DERIVED)
+                        && relationFeature.getRangeExpression() != null && !relationFeature.getRangeExpression().trim().isEmpty() ||
+                        relationFeature.getRangeType().equals(RangeType.ANY)
+                        && isExposedByHumanActorKind((TransferObjectType) relationFeature.eContainer()))
                     && (MemberType.STORED.equals(relationFeature.getMemberType())
                     && !relationFeature.isComposition() ||
                     MemberType.MAPPED.equals(relationFeature.getMemberType())

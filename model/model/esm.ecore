@@ -218,6 +218,8 @@
           eType="#//structure/RelationKind" defaultValueLiteral="ASSOCIATION"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="memberType" lowerBound="1"
           eType="#//structure/MemberType" defaultValueLiteral="STORED"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="rangeType" lowerBound="1"
+          eType="#//structure/RangeType" defaultValueLiteral="ANY"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="DataFeature" abstract="true" eSuperTypes="#//structure/PrimitiveTypedElement #//structure/DataFeatureReference">
       <eOperations name="getSeparator" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
@@ -339,6 +341,10 @@
         interface="true">
       <eStructuralFeatures xsi:type="ecore:EReference" name="mappedEntity" eType="#//structure/EntityType"
           transient="true"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="RangeType">
+      <eLiterals name="ANY"/>
+      <eLiterals name="DERIVED" value="1"/>
     </eClassifiers>
   </eSubpackages>
   <eSubpackages name="script" nsURI="http://blackbelt.hu/judo/meta/esm/script" nsPrefix="script">

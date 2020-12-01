@@ -113,6 +113,10 @@
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/RelationKind/COMPOSITION"/>
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/RelationKind/AGGREGATION"/>
       </genEnums>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//structure/RangeType">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/RangeType/ANY"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//structure/RangeType/DERIVED"/>
+      </genEnums>
       <genClasses ecoreClass="esm.ecore#//structure/EntityType">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/EntityType/abstract"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/EntityType/constraints"/>
@@ -216,6 +220,7 @@
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/RelationFeature/inherited"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/relationKind"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/memberType"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/rangeType"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/getBinding"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/containerIsEntity"
             body="return (this.eContainer() instanceof hu.blackbelt.judo.meta.esm.structure.EntityType);"/>
