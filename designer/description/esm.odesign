@@ -5787,7 +5787,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:SelectDescription" name="MenuItem::PropertiesGroup::Group" labelExpression="Group:" helpExpression="The name of the menu group where the menu item belongs to." valueExpression="aql:self.menuGroup" candidatesExpression="aql:self.eContainer().menuItems->filter(ui::MenuItemGroup)->sortedBy(i | i.name)->prepend(null)" candidateDisplayExpression="aql:candidate.name">
+        <controls xsi:type="properties:SelectDescription" name="MenuItem::PropertiesGroup::Group" labelExpression="Group:" helpExpression="The name of the menu group where the menu item belongs to." valueExpression="aql:self.menuGroup" candidatesExpression="aql:self.eContainer().menuItems->filter(ui::MenuItemGroup)->sortedBy(i | i.getEffectiveLabel())->prepend(null)" candidateDisplayExpression="aql:candidate.getEffectiveLabel()">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::MenuItem)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="menuGroup" valueExpression="var:newValue"/>
