@@ -782,7 +782,7 @@
         </genOperations>
         <genOperations ecoreOperation="esm.ecore#//ui/VisualElement/getEffectiveLabel"
             body="if (this.getLabel() == null || this.getLabel().equals(&quot;&quot;)) {&#xA;&#x9;return this.getName().substring(0, 1).toUpperCase() + this.getName().substring(1);&#xA;} else {&#xA;&#x9;return this.getLabel();&#xA;}"/>
-        <genOperations ecoreOperation="esm.ecore#//ui/VisualElement/isDangling"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/VisualElement/isDangling" body="return false;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/FormElement"/>
       <genClasses ecoreClass="esm.ecore#//ui/TextField">
@@ -798,10 +798,12 @@
       <genClasses ecoreClass="esm.ecore#//ui/Stepper"/>
       <genClasses ecoreClass="esm.ecore#//ui/MenuItem">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/MenuItem/hidden"/>
-        <genOperations ecoreOperation="esm.ecore#//ui/MenuItem/getTargetName"/>
-        <genOperations ecoreOperation="esm.ecore#//ui/MenuItem/getRelationName"/>
-        <genOperations ecoreOperation="esm.ecore#//ui/MenuItem/moveUp" body="hu.blackbelt.judo.meta.esm.accesspoint.ActorType actor = (hu.blackbelt.judo.meta.esm.accesspoint.ActorType)this.eContainer();&#xA;actor.getMenuItems().move(actor.getMenuItems().indexOf(this) - 1, this);&#xA;return this;"/>
-        <genOperations ecoreOperation="esm.ecore#//ui/MenuItem/moveDown" body="hu.blackbelt.judo.meta.esm.accesspoint.ActorType actor = (hu.blackbelt.judo.meta.esm.accesspoint.ActorType)this.eContainer();&#xA;actor.getMenuItems().move(actor.getMenuItems().indexOf(this) + 1, this);&#xA;return this;"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//ui/MenuItem/menuGroup"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/MenuItem/getTargetName" body="return &quot;&quot;;"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/MenuItem/getRelationName" body="return &quot;&quot;;"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/MenuItem/moveUp" body="if (this.getMenuGroup() == null) {&#xA;&#x9;hu.blackbelt.judo.meta.esm.accesspoint.ActorType actor = (hu.blackbelt.judo.meta.esm.accesspoint.ActorType)this.eContainer();&#xA;&#x9;int pos = actor.getMenuItems().indexOf(this);&#xA;&#x9;actor.getMenuItems().move(pos - 1, this);&#xA;&#x9;if (pos > 0 &amp;&amp; actor.getMenuItems().get(pos).getMenuGroup() != null) this.moveUp();&#xA;} else {&#xA;&#x9;this.getMenuGroup().getMenuItems().move(this.getMenuGroup().getMenuItems().indexOf(this) - 1, this);&#xA;}&#xA;&#xA;return this;"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/MenuItem/moveDown" body="if (this.getMenuGroup() == null) {&#xA;&#x9;hu.blackbelt.judo.meta.esm.accesspoint.ActorType actor = (hu.blackbelt.judo.meta.esm.accesspoint.ActorType)this.eContainer();&#xA;&#x9;int pos = actor.getMenuItems().indexOf(this);&#xA;&#x9;actor.getMenuItems().move(pos + 1, this);&#xA;&#x9;if (pos &lt; actor.getMenuItems().size() - 1 &amp;&amp; actor.getMenuItems().get(pos).getMenuGroup() != null) this.moveDown();&#xA;} else {&#xA;&#x9;this.getMenuGroup().getMenuItems().move(this.getMenuGroup().getMenuItems().indexOf(this) + 1, this);&#xA;}&#xA;&#xA;return this;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/MenuItemAccess">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
@@ -844,6 +846,10 @@
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/AbstractColumnReference">
         <genOperations ecoreOperation="esm.ecore#//ui/AbstractColumnReference/getColumn"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//ui/MenuItemGroup">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//ui/MenuItemGroup/menuItems"/>
       </genClasses>
     </nestedGenPackages>
   </genPackages>

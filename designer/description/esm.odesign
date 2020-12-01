@@ -1886,7 +1886,7 @@
               <color xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
             </style>
           </subNodeMappings>
-          <subNodeMappings name="MenuItem" preconditionExpression="aql:self.eContainer().kind = accesspoint::ActorKind::HUMAN" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" semanticCandidatesExpression="aql:self.menuItems" domainClass="ui::MenuItem">
+          <subNodeMappings name="MenuItem" preconditionExpression="aql:self.eContainer().kind = accesspoint::ActorKind::HUMAN" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" semanticCandidatesExpression="aql:self.menuItems->select(m | m.menuGroup == null)" domainClass="ui::MenuItem">
             <style xsi:type="style:SquareDescription" labelExpression="aql:self.getEffectiveLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
               <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
               <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='dark_gray']"/>
@@ -2659,21 +2659,30 @@
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//structure"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//type"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//ui"/>
-      <ownedLineMappings name="MenuItem" domainClass="ui::MenuItem" semanticCandidatesExpression="aql:self.menuItems" headerLabelExpression="aql:self.eContainer().oclAsType(accesspoint::ActorType).name">
+      <ownedLineMappings name="MenuItem" reusedSubLines="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='MenuTable']/@ownedLineMappings[name='MenuItem']" reusedInMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='MenuTable']/@ownedLineMappings[name='MenuItem']" domainClass="ui::MenuItem" semanticCandidatesExpression="aql:if self.oclIsTypeOf(accesspoint::ActorType) then self.menuItems->select(m | m.menuGroup == null) else self.menuItems endif" headerLabelExpression="aql:self.getEffectiveLabel()">
         <defaultForeground labelSize="10">
           <foreGroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
         </defaultForeground>
         <foregroundConditionalStyle predicateExpression="aql:self.hidden">
           <style labelSize="10">
+            <labelFormat>strike_through</labelFormat>
             <foreGroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
           </style>
         </foregroundConditionalStyle>
-        <delete name="NoDelete">
+        <delete name="Delete" precondition="aql:self.oclIsTypeOf(ui::MenuItemGroup)">
           <variables name="element" documentation="The semantic currently edited element."/>
           <variables name="root" documentation="The semantic root element of the table."/>
+          <firstModelOperation xsi:type="tool_1:RemoveElement"/>
         </delete>
       </ownedLineMappings>
-      <ownedColumnMappings name="label" headerLabelExpression="label" initialWidth="200" featureName="label" labelExpression="aql:self.getEffectiveLabel()"/>
+      <ownedCreateLine name="createMenuGroup" mapping="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='MenuTable']/@ownedLineMappings[name='MenuItem']">
+        <variables name="root" documentation="The semantic root element of the table."/>
+        <variables name="element" documentation="The semantic currently edited element."/>
+        <variables name="container" documentation="The semantic element corresponding to the view container."/>
+        <firstModelOperation xsi:type="tool_1:CreateInstance" typeName="ui::MenuItemGroup" referenceName="menuItems">
+          <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName('Group')"/>
+        </firstModelOperation>
+      </ownedCreateLine>
       <ownedColumnMappings name="relation" headerLabelExpression="relation" initialWidth="200" canEdit="aql:false" featureName="name" labelExpression="aql:self.getRelationName()"/>
       <ownedColumnMappings name="target" headerLabelExpression="target" initialWidth="200" canEdit="aql:false" featureName="name" labelExpression="aql:self.getTargetName()"/>
       <ownedColumnMappings name="hidden" headerLabelExpression="hidden" initialWidth="50" featureName="hidden"/>
@@ -5484,8 +5493,8 @@
           </style>
         </controls>
         <controls xsi:type="properties:TextDescription" name="VisualElement::DataField::Name" extends="//@extensions.7/@categories.1/@groups.0/@controls.0"/>
-        <controls xsi:type="properties:TextDescription" name="VisualElement::DataField::Name" extends="//@extensions.7/@categories.1/@groups.0/@controls.1"/>
-        <controls xsi:type="properties:TextDescription" name="VisualElement::DataField::Name" extends="//@extensions.7/@categories.1/@groups.0/@controls.2"/>
+        <controls xsi:type="properties:TextDescription" name="VisualElement::DataField::Label" extends="//@extensions.7/@categories.1/@groups.0/@controls.1"/>
+        <controls xsi:type="properties:TextDescription" name="VisualElement::DataField::Icon" extends="//@extensions.7/@categories.1/@groups.0/@controls.2"/>
       </groups>
       <groups name="VisualElement::OperationForm" labelExpression="Widget properties" domainClass="ui::OperationForm" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:LabelDescription" name="VisualElement::DataField::Operation" labelExpression="Operation:" helpExpression="The operation of the transfer object that will be invoked." valueExpression="aql:self.getOperationReference().getMember().getDisplayLabel()">
@@ -5494,8 +5503,8 @@
           </style>
         </controls>
         <controls xsi:type="properties:TextDescription" name="VisualElement::DataField::Name" extends="//@extensions.7/@categories.1/@groups.0/@controls.0"/>
-        <controls xsi:type="properties:TextDescription" name="VisualElement::DataField::Name" extends="//@extensions.7/@categories.1/@groups.0/@controls.1"/>
-        <controls xsi:type="properties:TextDescription" name="VisualElement::DataField::Name" extends="//@extensions.7/@categories.1/@groups.0/@controls.2"/>
+        <controls xsi:type="properties:TextDescription" name="VisualElement::DataField::Label" extends="//@extensions.7/@categories.1/@groups.0/@controls.1"/>
+        <controls xsi:type="properties:TextDescription" name="VisualElement::DataField::Icon" extends="//@extensions.7/@categories.1/@groups.0/@controls.2"/>
       </groups>
     </categories>
     <categories name="Widget">
@@ -5745,7 +5754,7 @@
       </groups>
     </categories>
     <categories name="Menu">
-      <pages name="MenuItem" labelExpression="Menu item" domainClass="ui::MenuItem" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.9/@groups.0">
+      <pages name="MenuItem" labelExpression="Menu item" domainClass="ui::MenuItem" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.9/@groups.0 //@extensions.7/@categories.9/@groups.1">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(ui::MenuItem).moveUp()"/>
@@ -5757,7 +5766,7 @@
           </initialOperation>
         </actions>
       </pages>
-      <groups name="MenuItem::PropertiesGroup" labelExpression="aql:'Properties of ' + self.getEffectiveLabel()" domainClass="ui::MenuItem" semanticCandidateExpression="var:self" extends="//@extensions.7/@categories.1/@groups.0">
+      <groups name="MenuItem::PropertiesGroup" labelExpression="aql:'Properties of ' + self.getEffectiveLabel()" domainClass="ui::MenuItem" semanticCandidateExpression="var:self" preconditionExpression="aql:not self.oclIsTypeOf(ui::MenuItemGroup)" extends="//@extensions.7/@categories.1/@groups.0">
         <controls xsi:type="properties:TextDescription" name="MenuItem::PropertiesGroup::Target" labelExpression="Target:" isEnabledExpression="aql:false" valueExpression="aql:self.getTargetName()">
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
@@ -5768,6 +5777,26 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:RadioDescription" name="MenuItem::PropertiesGroup::Hidden" labelExpression="Hidden:" helpExpression="If a menu item is hidden it will not ne available for the end user." valueExpression="aql:self.hidden" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::MenuItem)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="hidden" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:SelectDescription" name="MenuItem::PropertiesGroup::Group" labelExpression="Group:" helpExpression="The name of the menu group where the menu item belongs to." valueExpression="aql:self.menuGroup" candidatesExpression="aql:self.eContainer().menuItems->filter(ui::MenuItemGroup)->sortedBy(i | i.name)->prepend(null)" candidateDisplayExpression="aql:candidate.name">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::MenuItem)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="menuGroup" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+        </controls>
+        <style expandedByDefault="true"/>
+      </groups>
+      <groups name="MenuGroup::PropertiesGroup" labelExpression="aql:'Properties of ' + self.getEffectiveLabel()" domainClass="ui::MenuItem" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(ui::MenuItemGroup)" extends="//@extensions.7/@categories.1/@groups.0">
         <controls xsi:type="properties:RadioDescription" name="MenuItem::PropertiesGroup::Hidden" labelExpression="Hidden:" helpExpression="If a menu item is hidden it will not ne available for the end user." valueExpression="aql:self.hidden" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::MenuItem)">

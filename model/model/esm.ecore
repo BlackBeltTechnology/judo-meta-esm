@@ -756,6 +756,8 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="hidden" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="false"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="menuGroup" eType="#//ui/MenuItemGroup"
+          eOpposite="#//ui/MenuItemGroup/menuItems"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="MenuItemAccess" eSuperTypes="#//ui/MenuItem">
       <eOperations name="getRelationName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
@@ -783,6 +785,10 @@
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="AbstractColumnReference" abstract="true">
       <eOperations name="getColumn" lowerBound="1" eType="#//ui/Column"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="MenuItemGroup" eSuperTypes="#//ui/MenuItem">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="menuItems" upperBound="-1"
+          eType="#//ui/MenuItem" eOpposite="#//ui/MenuItem/menuGroup"/>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>
