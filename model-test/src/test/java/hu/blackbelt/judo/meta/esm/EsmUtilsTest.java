@@ -45,6 +45,7 @@ import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
+import hu.blackbelt.judo.meta.esm.structure.RangeType;
 import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
 import hu.blackbelt.judo.meta.esm.structure.RelationKind;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
@@ -222,6 +223,11 @@ public class EsmUtilsTest {
     	
     	esmModel.addContent(m);
     	
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
     	runEpsilon();
     	Set<String> actual = EsmUtils.getUnboundRequiredFeaturesOfMappingTarget(orderItem);
     	Set<String> expected = new HashSet<>();
@@ -303,72 +309,86 @@ public class EsmUtilsTest {
     	TransferObjectType t9 = newTransferObjectTypeBuilder().withName("T9").withGeneralizations(newGeneralizationBuilder().withTarget(t8).build()).build();
     	t9.setMapping(newMappingBuilder().withTarget(e9).build());
     	
-    	OneWayRelationMember e0e5 = newOneWayRelationMemberBuilder().withName("e0e5").withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember e0e5 = newOneWayRelationMemberBuilder().withName("e0e5")
+    			.withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(e5).build();
     	e0e5.setBinding(e0e5);
     	e0.getRelations().add(e0e5);
     	
-    	OneWayRelationMember e0e9 = newOneWayRelationMemberBuilder().withName("e0e9").withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember e0e9 = newOneWayRelationMemberBuilder().withName("e0e9")
+    			.withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(e9).build();
     	e0e9.setBinding(e0e9);
     	e0.getRelations().add(e0e9);
     	
-    	OneWayRelationMember e3e6 = newOneWayRelationMemberBuilder().withName("e3e6").withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember e3e6 = newOneWayRelationMemberBuilder().withName("e3e6")
+    			.withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(e6).build();
     	e3e6.setBinding(e3e6);
     	e3.getRelations().add(e3e6);
     	
-    	OneWayRelationMember e5e4 = newOneWayRelationMemberBuilder().withName("e5e4").withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember e5e4 = newOneWayRelationMemberBuilder().withName("e5e4")
+    			.withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(e4).build();
     	e5e4.setBinding(e5e4);
     	e5.getRelations().add(e5e4);
     	
-    	OneWayRelationMember e6e5 = newOneWayRelationMemberBuilder().withName("e6e5").withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember e6e5 = newOneWayRelationMemberBuilder().withName("e6e5")
+    			.withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(e5).build();
     	e6e5.setBinding(e6e5);
     	e6.getRelations().add(e6e5);
     	
-    	OneWayRelationMember e8e7 = newOneWayRelationMemberBuilder().withName("e0e9").withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember e8e7 = newOneWayRelationMemberBuilder().withName("e0e9")
+    			.withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(e7).build();
     	e8e7.setBinding(e8e7);
     	e8.getRelations().add(e8e7);
     	
-    	OneWayRelationMember e1e9 = newOneWayRelationMemberBuilder().withName("e1e9").withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember e1e9 = newOneWayRelationMemberBuilder().withName("e1e9")
+    			.withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(e9).build();
     	e1e9.setBinding(e1e9);
     	e1.getRelations().add(e1e9);
     	
-    	OneWayRelationMember t0t5 = newOneWayRelationMemberBuilder().withName("t0t5").withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember t0t5 = newOneWayRelationMemberBuilder().withName("t0t5")
+    			.withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(t5).build();
     	t0t5.setBinding(e0e5);
     	ap.getRelations().add(t0t5);
     	
-    	OneWayRelationMember t0t9 = newOneWayRelationMemberBuilder().withName("t0t9").withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember t0t9 = newOneWayRelationMemberBuilder().withName("t0t9")
+    			.withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(t9).build();
     	t0t9.setBinding(e0e9);
     	ap.getRelations().add(t0t9);
     	
-    	OneWayRelationMember t3t6 = newOneWayRelationMemberBuilder().withName("t3t6").withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember t3t6 = newOneWayRelationMemberBuilder().withName("t3t6")
+    			.withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(t6).build();
     	t3t6.setBinding(e3e6);
     	t3.getRelations().add(t3t6);
     	
-    	OneWayRelationMember t5t4 = newOneWayRelationMemberBuilder().withName("t5t4").withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember t5t4 = newOneWayRelationMemberBuilder().withName("t5t4")
+    			.withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(t4).build();
     	t5t4.setBinding(e5e4);
     	t5.getRelations().add(t5t4);
     	
-    	OneWayRelationMember t6t5 = newOneWayRelationMemberBuilder().withName("t6t5").withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember t6t5 = newOneWayRelationMemberBuilder().withName("t6t5")
+    			.withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(t5).build();
     	t6t5.setBinding(e6e5);
     	t6.getRelations().add(t6t5);
     	
-    	OneWayRelationMember t8t7 = newOneWayRelationMemberBuilder().withName("t8t7").withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember t8t7 = newOneWayRelationMemberBuilder().withName("t8t7")
+    			.withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(t7).build();
     	t8t7.setBinding(e8e7);
     	t8.getRelations().add(t8t7);
     	
-    	OneWayRelationMember t1t9 = newOneWayRelationMemberBuilder().withName("t1t9").withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember t1t9 = newOneWayRelationMemberBuilder().withName("t1t9")
+    			.withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(t9).build();
     	t1t9.setBinding(e1e9);
     	t1.getRelations().add(t1t9);
@@ -376,6 +396,11 @@ public class EsmUtilsTest {
     	Model m = newModelBuilder().withName("M").withElements(numeric,e0,e1,e2,e3,e4,e5,e6,e7,e8,e9,ap,actor,t1,t2,t3,t4,t5,t6,t7,t8,t9).build();
     	
     	esmModel.addContent(m);
+    	
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
     	
     	runEpsilon();
     	
@@ -515,7 +540,12 @@ public class EsmUtilsTest {
 
 		Model m = newModelBuilder().withName("M").withElements(ap, e0, e1, e2, e3, e4, e5, ap, t1, t2, t3, t4, t5, base1, base2, base3, baseT1, baseT2, baseT3, actor, numeric).build();
 		esmModel.addContent(m);
-
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon();
 
 		Map<RelationFeature, Set<TransferObjectType>> availableTransferObjects = EsmUtils.getAllTransferObjectTypesExposedByAccessPointRelations(ap);

@@ -40,6 +40,7 @@ import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
+import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntitySequence;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
@@ -47,6 +48,8 @@ import hu.blackbelt.judo.meta.esm.structure.Generalization;
 import hu.blackbelt.judo.meta.esm.structure.InvariantConstraint;
 import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
+import hu.blackbelt.judo.meta.esm.structure.RangeType;
+import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
 import hu.blackbelt.judo.meta.esm.structure.RelationKind;
 import hu.blackbelt.judo.meta.esm.structure.StaticData;
 import hu.blackbelt.judo.meta.esm.structure.StaticNavigation;
@@ -474,6 +477,12 @@ public class EsmValidationStructureTest {
 				.withElements(ImmutableList.of(type, parent1, parent2, str, target, entityType1, entityType2, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of("InheritingNamedElementsOfTheSameNameIsNotAllowed|type is inheriting named elements of the same name."), Collections.emptyList());
 	}
 
@@ -943,6 +952,12 @@ public class EsmValidationStructureTest {
 				.withElements(ImmutableList.of(entityType, statNav, target, transferTarget, mapping, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(
 				ImmutableList.of(
 						"CardinalityLowerIsGreaterThanOrEqualToZero|"
@@ -984,6 +999,12 @@ public class EsmValidationStructureTest {
 				.withElements(ImmutableList.of(entityType, statNav, target, transferTarget, mapping, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"LowerMustBeLessOrEqualToUpper|Lower (2) must be less or equal to upper (1)",
 				"LowerMustBeLessOrEqualToUpper|Lower (2) must be less or equal to upper (1)"),
@@ -1023,6 +1044,12 @@ public class EsmValidationStructureTest {
 				.withElements(ImmutableList.of(entityType, statNav, target, transferTarget, mapping, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of("CardinalityUpperIsAtLeastOne|Invalid upper attribute: 0",
 				"CardinalityUpperIsAtLeastOne|Invalid upper attribute: 0"), Collections.emptyList());
 	}
@@ -1105,6 +1132,12 @@ public class EsmValidationStructureTest {
 				.withElements(ImmutableList.of(grandParent, parent, child, target1, target2, target3, target4, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(
 				ImmutableList.of(
 						"InheritedNamesAndOwnRelationNameAreUnique|"
@@ -1143,6 +1176,12 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target, mapping, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of("RelationOfEntityTypeTargetsEntityType|"
 				+ "Target of relation: relation must be entity type, because its container is entity type."),
 				Collections.emptyList());
@@ -1171,6 +1210,12 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of("ReverseCascadeDeleteCardinalityIsValid|"
 				+ "Cascade delete behavior only allowed on endpoints if their upper cardinality is 1: relation"),
 				Collections.emptyList());
@@ -1201,6 +1246,12 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObjectType, target, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of("ReverseCascadeDeleteContainerIsValid|"
 				+ "Relation feature: relation (in: transferObjectType) cannot be reverse cascade delete, because container is transfer object type and not entity type."),
 				Collections.emptyList());
@@ -1232,6 +1283,12 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"NotReverseCascadeDeleteIfDerived|Derived relation: relation (in: entityType) cannot be reverse cascade delete."),
 				Collections.emptyList());
@@ -1260,6 +1317,12 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"NotCompositionIfDerived|Derived one way relation: relation (in: entityType) cannot be composition."),
 				Collections.emptyList());
@@ -1289,6 +1352,12 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of("GetterIsNotEmptyIfDerived|"
 				+ "Getter of derived one way relation: relation (in: entityType) cannot be empty."),
 				Collections.emptyList());
@@ -1315,6 +1384,12 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(Collections.emptyList(), ImmutableList.of("BindingIsSelfIfDerivedAndOwnerIsEntityType|"
 				+ "Derived one way relation: relation (in entity type: entityType) must bind itself."));
 	}
@@ -1341,6 +1416,12 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(Collections.emptyList(),
 				ImmutableList.of("BindingIsSelfIfStored|Stored one way relation: relation (in entity type: entityType) must bind itself."));
 	}
@@ -1368,6 +1449,12 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObjectType, target, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(
 				ImmutableList.of("BindingIsSetIfMapped|Binding of mapped one way relation: bound (in: transferObjectType) must be set."),
 				Collections.emptyList());
@@ -1408,6 +1495,12 @@ public class EsmValidationStructureTest {
 				.build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"ContainerHasMappingIfMapped|Container of mapped one way relation: bound (in: transferObject) must have mapping.",
 				"AggregationIfContainerIsUnmapped|Unmapped transfer object type: transferObject can only have aggregation kind relations. bound is not aggregation."),
@@ -1473,6 +1566,12 @@ public class EsmValidationStructureTest {
 				.withElements(ImmutableList.of(transferObject, entityType, target, wrongTarget, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of("BindingIsValid|Binding of one way relation: bound (in: transferObject) must match the container's mapping.",
 				"BindingIsNotMappedByOtherMappedRelation|Binding: binding2 (in: entityType) of mapped one way relation: bound2 (in: transferObject) is mapped by other mapped relations.",
 				"BindingIsNotMappedByOtherMappedRelation|Binding: binding2 (in: entityType) of mapped one way relation: bound3 (in: transferObject) is mapped by other mapped relations."),
@@ -1518,6 +1617,12 @@ public class EsmValidationStructureTest {
 				.withElements(ImmutableList.of(transferObject, entityType, target, wrongTarget, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"BindingTargetIsValid|Binding of one way relation: bound (in: transferObject) must reference the type of or supertype of the mapping of the relation's target."),
 				Collections.emptyList());
@@ -1562,6 +1667,12 @@ public class EsmValidationStructureTest {
 				.build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"CardinalityMatchesBindingCardinality|Cardinality of mapped one way relation: binding (in: transferObject) must match the cardinality of its binding."),
 				Collections.emptyList());
@@ -1599,6 +1710,12 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"ContainerIsNotEntityTypeIfMapped|One way relation: bound (in entity type: entityType) cannot be mapped."),
 				Collections.emptyList());
@@ -1630,6 +1747,12 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"NotContainmentAndNotReverseCascadeDelete|Reverse cascade delete one way relation: relation (in: entityType) cannot be containment."),
 				Collections.emptyList());
@@ -1660,6 +1783,12 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(
 				ImmutableList.of("PartnerIsNotSelf|Self partner relation found: thisRelation",
 						"ValidPartnerType|Invalid partner relation: thisRelation of relation: thisRelation"),
@@ -1700,6 +1829,12 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(
 				ImmutableList.of("ValidPartnerRelations|Opposite partner relation of thatRelation must be thisRelation",
 						"ValidPartnerRelations|Opposite partner relation of thisRelation must be otherRelation",
@@ -1738,6 +1873,12 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType, otherType, numeric)).build();
 
 		esmModel.addContent(m);
+    	
+		EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(
 				ImmutableList.of("ValidPartnerType|Invalid partner relation: thisRelation of relation: thatRelation",
 						"ValidPartnerType|Invalid partner relation: thatRelation of relation: thisRelation"),
@@ -1775,6 +1916,12 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(Collections.emptyList(), ImmutableList.of(
 				"AtLeastOneReferenceOfBidirectionalAssociationHasZeroLowerBound|"
 						+ "At least one reference of a bidirectional association should have lower bound with zero: thisRelation or thatRelation",
@@ -1816,6 +1963,12 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType, mapping, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"TwoWayRelationContainerIsEntityType|Container of bidirectional association: thatRelation must be entity type",
 				"RelationOfEntityTypeTargetsEntityType|"
@@ -1856,6 +2009,12 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(e1, e2, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of("TwoWayRelationIsNotComposition|Bidirectional association: thisRelation(in: e1) cannot be composition."),
 				Collections.emptyList());
 	}
@@ -1893,6 +2052,12 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"AggregationOnBothSidesAreNotAllowed|Partner of bidirectional association: thatRelation(in: that) cannot be aggregation.",
 				"AggregationOnBothSidesAreNotAllowed|Partner of bidirectional association: thisRelation(in: this) cannot be aggregation."),
@@ -2563,6 +2728,12 @@ public class EsmValidationStructureTest {
     			)).build();
     	
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"AllRequiredFeaturesHaveBindingIfCreatable|orderItem1 is used by create operation and excludes required features: unitPrice, quantity, products",
 				"BindingIsDefinedIfMapped|Mapped data member: quantity (in: orderItem2) must have binding."),
@@ -2619,6 +2790,12 @@ public class EsmValidationStructureTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType, thisTransfer, thatTransfer, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(
 				ImmutableList.of(
 						"AggregationOnBothSidesAreNotAllowed|Circular aggregation found on relation: M::thisTransfer.thisBound",
@@ -2667,6 +2844,12 @@ public class EsmValidationStructureTest {
     			order, orderDetail, orderInfo, orderItem, numeric)).build();
     	
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"TargetIsNotAbstractIfCreateable|Creatable relation's (items) target must be mapped to non abstract entity type: orderDetail"),
 				Collections.emptyList());
@@ -2712,6 +2895,12 @@ public class EsmValidationStructureTest {
     			order, orderDetail, str, numeric)).build();
     	
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"DerivedRelationIsSingleOrCollection|Derived relation relation in order can not be required.",
 				"DerivedDataMemberCannotBeRequired|Derived data member: nameToUpperCase in: order cannot be required."),

@@ -33,10 +33,13 @@ import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
+import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
+import hu.blackbelt.judo.meta.esm.structure.RangeType;
+import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
 import hu.blackbelt.judo.meta.esm.type.StringType;
@@ -817,6 +820,12 @@ public class EsmValidationOperationTest {
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, parent, str)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of("OperationNameIsNotGetter|Name of operation entityType.getRelation2 cannot be an attribute or relation getter.",
 				"OperationNameIsNotGetter|Name of operation entityType.getRelation1 cannot be an attribute or relation getter.",
 				"OperationNameIsNotSetter|Name of operation entityType.SETATTRIBUTE2 cannot be an attribute or relation setter.",
