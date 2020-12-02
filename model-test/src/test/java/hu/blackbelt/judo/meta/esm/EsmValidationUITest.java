@@ -91,6 +91,10 @@ public class EsmValidationUITest {
 
 		EntityType other = newEntityTypeBuilder().withName("other").build();
 		other.setMapping(newMappingBuilder().withTarget(other).build());
+		
+		DataMember attribute0 = newDataMemberBuilder().withName("attribute0").withDataType(str).withIdentifier(true).build();
+		attribute0.setBinding(attribute0);
+		other.getAttributes().add(attribute0);
 
 		EntityType parent = newEntityTypeBuilder().withName("parent").build();
 		parent.setMapping(newMappingBuilder().withTarget(parent).build());
@@ -99,7 +103,7 @@ public class EsmValidationUITest {
 				.withGeneralizations(newGeneralizationBuilder().withTarget(parent)).build();
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-		DataMember attribute1 = newDataMemberBuilder().withName("attribute1").withDataType(str).build();
+		DataMember attribute1 = newDataMemberBuilder().withName("attribute1").withDataType(str).withIdentifier(true).build();
 		attribute1.setBinding(attribute1);
 		parent.getAttributes().add(attribute1);
 

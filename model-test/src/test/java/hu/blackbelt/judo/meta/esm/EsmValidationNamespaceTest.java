@@ -157,7 +157,7 @@ public class EsmValidationNamespaceTest {
         logger.info("Testing constraint: NamedElementIsUniqueInItsContainer");
 
         StringType s = StringTypeBuilder.create().withName("S").withMaxLength(255).build();
-        DataMember x1 = newDataMemberBuilder().withDataType(s).withName("x1").build();
+        DataMember x1 = newDataMemberBuilder().withDataType(s).withName("x1").withIdentifier(true).build();
         DataMember x2 = newDataMemberBuilder().withDataType(s).withName("x1").build();
         EntityType e1 = newEntityTypeBuilder()
                 .withName("E1")
@@ -168,8 +168,11 @@ public class EsmValidationNamespaceTest {
         useDataMember(x1).withBinding(x1).build();
         useDataMember(x2).withBinding(x2).build();
 
+        DataMember x3 = newDataMemberBuilder().withDataType(s).withName("x1").withIdentifier(true).build();
+        useDataMember(x3).withBinding(x3).build();
         EntityType e2 = newEntityTypeBuilder()
                 .withName("E1")
+                .withAttributes(x3)
                 .build();
         useEntityType(e2).withMapping(newMappingBuilder().withTarget(e2).build()).build();
 

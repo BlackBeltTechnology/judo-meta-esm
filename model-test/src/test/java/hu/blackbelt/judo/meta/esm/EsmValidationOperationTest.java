@@ -9,7 +9,9 @@ import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilder
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newGeneralizationBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newMappingBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newTransferObjectTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.useEntityType;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newNumericTypeBuilder;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -36,6 +38,7 @@ import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
+import hu.blackbelt.judo.meta.esm.type.NumericType;
 import hu.blackbelt.judo.meta.esm.type.StringType;
 
 public class EsmValidationOperationTest {
@@ -72,15 +75,17 @@ public class EsmValidationOperationTest {
 	void testAbstractOperationBelongsToAbstractEntityType() throws Exception {
 		log.info("Testing constraint: AbstractOperationBelongsToAbstractEntityType");
 		
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(7).withScale(0).build();
 		EntityType entityType = newEntityTypeBuilder().withName("entityType").build();
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
+		decorateWithIdAttribute(entityType, numeric);
 		
 		Operation operation = newOperationBuilder().withName("operation")
 				.withOperationType(OperationType.ABSTRACT).withCustomImplementation(false).withBinding("")
 				.build();
 		entityType.getOperations().add(operation);
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, numeric)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of("AbstractOperationBelongsToAbstractEntityType|Container of abstract operation: entityType.operation must be an abstract entity type"),
@@ -180,6 +185,8 @@ public class EsmValidationOperationTest {
 	void testOperationInTransferObjectTypeIsValid() throws Exception {
 		log.info("Testing constraint: UnmappedTransferObjectTypeHasStaticOperations,MappedTransferObjectTypeHasStaticOrBoundOperations");
 		
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(7).withScale(0).build();
+		
 		TransferObjectType unmapped = newTransferObjectTypeBuilder().withName("unmapped").build();
 		
 		Operation operation1 = newOperationBuilder().withName("operation1")
@@ -199,6 +206,7 @@ public class EsmValidationOperationTest {
 		
 		EntityType entity = newEntityTypeBuilder().withName("entity").build();
 		entity.setMapping(newMappingBuilder().withTarget(entity).build());
+		decorateWithIdAttribute(entity, numeric);
 		TransferObjectType mapped = newTransferObjectTypeBuilder().withName("mapped").withMapping(newMappingBuilder().withTarget(entity).build()).build();
 		
 		Operation operation3 = newOperationBuilder().withName("operation3")
@@ -206,7 +214,7 @@ public class EsmValidationOperationTest {
 		mapped.getOperations().add(operation3);
 
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(
-					unmapped,mapped,entity)).build();
+					unmapped, mapped, entity, numeric)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of("UnmappedTransferObjectTypeHasStaticOperations|Operation: unmapped.operation1 must be static in unmapped transfer object type",
@@ -221,7 +229,7 @@ public class EsmValidationOperationTest {
 	
 	@Test
 	void testBindingIsValid() throws Exception {
-		log.info("Testing constraint: StaticBindingIsValid,NonStaticBindingIsValid");
+		log.info("Testing constraint: StaticBindingIsValid, NonStaticBindingIsValid");
 		
 		TransferObjectType type1 = newTransferObjectTypeBuilder()
 				.withName("type1")
@@ -436,18 +444,22 @@ public class EsmValidationOperationTest {
 	void testOverridingWithValidParameters() throws Exception {
 		log.info("Testing constraint: OverridingWithValidInputTarget");
 
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(7).withScale(0).build();
 		EntityType mapping = newEntityTypeBuilder().withName("mapping").build();
 		mapping.setMapping(newMappingBuilder().withTarget(mapping).build());
+		decorateWithIdAttribute(mapping, numeric);
 		
 		EntityType target = newEntityTypeBuilder()
 				.withName("target")
 				.build();
 		target.setMapping(newMappingBuilder().withTarget(target).build());
+		decorateWithIdAttribute(target, numeric);
 		
 		EntityType wrongTarget = newEntityTypeBuilder()
 				.withName("wrongTarget")
 				.build();
 		wrongTarget.setMapping(newMappingBuilder().withTarget(wrongTarget).build());
+		decorateWithIdAttribute(wrongTarget, numeric);
 
 		Operation operation1 = newOperationBuilder().withName("operation1").withOperationType(OperationType.INSTANCE)
 				.withInput(newParameterBuilder().withName("input").withTarget(target).build())
@@ -578,6 +590,7 @@ public class EsmValidationOperationTest {
 				.withOperations(ImmutableList.of(operation1, operation2, operation3, operation4, operation5, operation6, operation7, operation8, staticOp))
 				.build();
 		parent.setMapping(newMappingBuilder().withTarget(parent).build());
+		decorateWithIdAttribute(parent, numeric);
 
 		EntityType child = newEntityTypeBuilder().withName("child")
 				.withOperations(ImmutableList.of(overriden1, overriden1, overriden2, overriden3, overriden4, overriden5, overriden6, overriden7, overriden8, overridenStatic))
@@ -585,7 +598,7 @@ public class EsmValidationOperationTest {
 		child.setMapping(newMappingBuilder().withTarget(child).build());
 		child.getGeneralizations().add(newGeneralizationBuilder().withTarget(parent).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(parent,child,mapping, target, wrongTarget)).build();
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(parent,child,mapping, target, wrongTarget, numeric)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
@@ -605,9 +618,11 @@ public class EsmValidationOperationTest {
 		log.info("Testing constraint: InheritedNamesAndOwnStaticOperationNameAreUnique");
 
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(7).withScale(0).build();
 		
 		EntityType mapping = newEntityTypeBuilder().withName("mapping").build();
 		mapping.setMapping(newMappingBuilder().withTarget(mapping).build());
+		decorateWithIdAttribute(mapping, numeric);
 		Operation binding = newOperationBuilder().withName("binding").withOperationType(OperationType.INSTANCE)
 				.withBinding("")
 				.withCustomImplementation(false)
@@ -652,7 +667,7 @@ public class EsmValidationOperationTest {
 
 		child.getGeneralizations().add(newGeneralizationBuilder().withTarget(parent).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(parent,child,mapping,str)).build();
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(parent, child, mapping, str, numeric)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
@@ -664,13 +679,17 @@ public class EsmValidationOperationTest {
 	@Test
 	void testInitializerOperationIsValid() throws Exception {
 		log.info("Testing constraint: InitializerOperationIsValid");
-
+		
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(7).withScale(0).build();
+		
 		TransferObjectType type = newTransferObjectTypeBuilder()
 				.withName("type")
 				.build();
 		
 		EntityType mapping = newEntityTypeBuilder().withName("mapping").build();
 		mapping.setMapping(newMappingBuilder().withTarget(mapping).build());
+		decorateWithIdAttribute(mapping, numeric);
+		
 		Operation initOne = newOperationBuilder().withName("initOne").withOperationType(OperationType.INSTANCE)
 				.withInitializer(true)
 				.withCustomImplementation(false)
@@ -703,7 +722,7 @@ public class EsmValidationOperationTest {
 				.build();
 		transferObject.getOperations().add(initTwoStatic);
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(mapping,type,transferObject)).build();
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(mapping, type, transferObject, numeric)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
@@ -726,7 +745,7 @@ public class EsmValidationOperationTest {
 		EntityType parent = newEntityTypeBuilder().withName("parent").build();
 		parent.setMapping(newMappingBuilder().withTarget(parent).build());
 		
-		DataMember attribute1 = newDataMemberBuilder().withName("Attribute1").withDataType(str).build();
+		DataMember attribute1 = newDataMemberBuilder().withName("Attribute1").withDataType(str).withIdentifier(true).build();
 		attribute1.setBinding(attribute1);
 		parent.getAttributes().add(attribute1);
 		
@@ -807,5 +826,15 @@ public class EsmValidationOperationTest {
 				"OperationNameIsNotGetter|Name of operation entityType.getattribute1 cannot be an attribute or relation getter.",
 				"OperationNameIsNotSetter|Name of operation entityType.setRelation1 cannot be an attribute or relation setter."),
 				Collections.emptyList());
+	}
+	
+	private static void decorateWithIdAttribute(EntityType entityType, NumericType type) {
+		DataMember id = newDataMemberBuilder()
+				.withName(entityType.getName() + "ID")
+				.withDataType(type)
+				.withIdentifier(true)
+				.build();
+		id.setBinding(id);
+		useEntityType(entityType).withAttributes(id).build();
 	}
 }
