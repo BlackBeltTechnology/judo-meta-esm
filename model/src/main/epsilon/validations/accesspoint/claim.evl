@@ -1,0 +1,8 @@
+context ESM!Claim {
+        
+    constraint UsernameClaimAttributeIsIdentifierAndRequired {
+        guard: self.eContainer.satisfies("OnlyOneUsernameClaimIsDefined") and self.claimType == ESM!ClaimType#USERNAME
+        check: self.attribute.identifier and self.attribute.required
+        message: "Claim with type USERNAME (Actor: " + self.eContainer.name + ") must reference an attribute marked as identifier and required."
+    }
+}

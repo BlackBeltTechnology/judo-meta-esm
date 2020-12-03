@@ -349,16 +349,6 @@ public class EsmValidationAccesspointTest {
         		.withName("numeric")
         		.withMaxLength(256)
         		.build();
-        DataMember name = newDataMemberBuilder()
-        		.withName("id")
-        		.withDataType(str)
-        		.withMemberType(MemberType.STORED)
-        		.withRequired(true)
-        		.withIdentifier(true)
-        		.build();
-        useDataMember(name)
-        	.withBinding(name)
-        	.build();
         DataMember email = newDataMemberBuilder()
         		.withName("email")
         		.withDataType(str)
@@ -369,19 +359,19 @@ public class EsmValidationAccesspointTest {
         useDataMember(email)
         	.withBinding(email)
         	.build();
-        useEntityType(entity)
-        	.withAttributes(name,email)
-        	.build();
-        
-        DataMember nameMapping = newDataMemberBuilder()
-        		.withName("id")
+        DataMember username = newDataMemberBuilder()
+        		.withName("username")
         		.withDataType(str)
-        		.withMemberType(MemberType.MAPPED)
+        		.withMemberType(MemberType.STORED)
         		.withRequired(true)
         		.build();
-        useDataMember(nameMapping)
-        	.withBinding(name)
+        useDataMember(username)
+        	.withBinding(username)
         	.build();
+        useEntityType(entity)
+        	.withAttributes(email,username)
+        	.build();
+        
         DataMember emailMapping = newDataMemberBuilder()
         		.withName("email")
         		.withDataType(str)
@@ -391,11 +381,20 @@ public class EsmValidationAccesspointTest {
         useDataMember(emailMapping)
         	.withBinding(email)
         	.build();
+        DataMember usernameMapping = newDataMemberBuilder()
+        		.withName("id")
+        		.withDataType(str)
+        		.withMemberType(MemberType.MAPPED)
+        		.withRequired(true)
+        		.build();
+        useDataMember(usernameMapping)
+        	.withBinding(username)
+        	.build();
 
 		final TransferObjectType ap = newTransferObjectTypeBuilder()
 				.withName("AP")
 				.withMapping(newMappingBuilder().withTarget(entity).build())
-				.withAttributes(emailMapping, nameMapping)
+				.withAttributes(emailMapping, usernameMapping)
 				.build();
 
 		ActorType actor = newActorTypeBuilder()
@@ -403,7 +402,8 @@ public class EsmValidationAccesspointTest {
 				.withPrincipal(ap)
 				.withAnonymous(true)
 				.withClaims(newClaimBuilder().withClaimType(ClaimType.EMAIL).withAttribute(emailMapping).build(),
-						newClaimBuilder().withClaimType(ClaimType.UNDEFINED).withAttribute(emailMapping).build())
+						newClaimBuilder().withClaimType(ClaimType.UNDEFINED).withAttribute(emailMapping).build(),
+						newClaimBuilder().withClaimType(ClaimType.USERNAME).withAttribute(usernameMapping).build())
 				.build();
 		useTransferObjectType(ap)
 				.withActorType(actor)
@@ -415,7 +415,9 @@ public class EsmValidationAccesspointTest {
 				.build();
 
 		esmModel.addContent(model);
-		runEpsilon(ImmutableList.of("AllClaimsAreReferencingDifferentAttributes|EMAIL and UNDEFINED claims of actor type: model must reference different attributes, but the following attributes are referenced by more than one claims: AP.email"),
+		runEpsilon(ImmutableList.of(
+				"AllClaimsAreReferencingDifferentAttributes|EMAIL and UNDEFINED claims of actor type: model must reference different attributes, but the following attributes are referenced by more than one claims: AP.email",
+				"UsernameClaimAttributeIsIdentifierAndRequired|Claim with type USERNAME (Actor: actor) must reference an attribute marked as identifier and required."),
 				Collections.emptyList());
 	}
 	
@@ -539,8 +541,8 @@ public class EsmValidationAccesspointTest {
 				.build();
 
 		esmModel.addContent(model);
-		runEpsilon(ImmutableList.of("OnlyOneEmailClaimIsDefined|Only one EMAIL claim canbe defined, but actor type actor has more than one: AP.email, AP.id",
-				"OnlyOneUsernameClaimIsDefined|Only one USERNAME claim canbe defined, but actor type actor has more than one: AP.email2, AP.id2"),
+		runEpsilon(ImmutableList.of("OnlyOneEmailClaimIsDefined|Only one EMAIL claim can be defined, but actor type actor has more than one: AP.email, AP.id",
+				"OnlyOneUsernameClaimIsDefined|Only one USERNAME claim can be defined, but actor type actor has more than one: AP.email2, AP.id2"),
 				Collections.emptyList());
 	}
 }

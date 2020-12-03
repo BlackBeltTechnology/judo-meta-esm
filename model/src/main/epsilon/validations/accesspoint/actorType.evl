@@ -26,13 +26,13 @@ context ESM!ActorType {
 
     constraint OnlyOneEmailClaimIsDefined {
         check: self.claims.select(c | c.claimType == ESM!ClaimType#EMAIL).size() < 2
-        message: "Only one EMAIL claim canbe defined, but actor type " + self.name + " has more than one: "
+        message: "Only one EMAIL claim can be defined, but actor type " + self.name + " has more than one: "
             + self.claims.select(c | c.claimType == ESM!ClaimType#EMAIL).collect(c | c.attribute.eContainer.name + "." + c.attribute.name).concat(", ")
     }
 
     constraint OnlyOneUsernameClaimIsDefined {
         check: self.claims.select(c | c.claimType == ESM!ClaimType#USERNAME).size() < 2
-        message: "Only one USERNAME claim canbe defined, but actor type " + self.name + " has more than one: "
+        message: "Only one USERNAME claim can be defined, but actor type " + self.name + " has more than one: "
             + self.claims.select(c | c.claimType == ESM!ClaimType#USERNAME).collect(c | c.attribute.eContainer.name + "." + c.attribute.name).concat(", ")
     }
     
