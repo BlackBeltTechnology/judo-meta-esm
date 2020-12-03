@@ -1,5 +1,7 @@
 package hu.blackbelt.judo.meta.esm;
 
+import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newAccessBuilder;
+import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newActorTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newPackageBuilder;
 import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newOperationBuilder;
@@ -34,6 +36,9 @@ import com.google.common.collect.ImmutableList;
 import hu.blackbelt.epsilon.runtime.execution.api.Log;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
+import hu.blackbelt.judo.meta.esm.accesspoint.Access;
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorKind;
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
@@ -2905,6 +2910,57 @@ public class EsmValidationStructureTest {
 				"DerivedRelationIsSingleOrCollection|Derived relation relation in order can not be required.",
 				"DerivedDataMemberCannotBeRequired|Derived data member: nameToUpperCase in: order cannot be required."),
 				Collections.emptyList());
+	}
+	
+	@Test
+	void testAnyAndDerivedRangeValidation() throws Exception {
+		log.info("Testing: DerivedRangeHasRangeExpression, AnyRangeIsExposedByHumanActor");
+		
+		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
+		
+		EntityType order = newEntityTypeBuilder().withName("order").build();
+		order.setMapping(newMappingBuilder().withTarget(order).build());
+		
+		EntityType orderDetail = newEntityTypeBuilder().withName("orderDetail").build();
+		orderDetail.setMapping(newMappingBuilder().withTarget(orderDetail).build());
+		
+		OneWayRelationMember relation1 = newOneWayRelationMemberBuilder().withName("relation1")
+				.withMemberType(MemberType.STORED)
+				.withRangeType(RangeType.DERIVED)
+				.withCreateable(true).withDeleteable(true).withUpdateable(true)
+				.withLower(0).withUpper(-1)
+				.withTarget(orderDetail).build();
+		relation1.setBinding(relation1);
+		
+		OneWayRelationMember relation2 = newOneWayRelationMemberBuilder().withName("relation2")
+				.withMemberType(MemberType.STORED)
+				.withRangeType(RangeType.ANY)
+				.withCreateable(true).withDeleteable(true).withUpdateable(true)
+				.withLower(0).withUpper(-1)
+				.withTarget(orderDetail).build();
+		relation2.setBinding(relation2);
+
+		useEntityType(order).withRelations(relation1, relation2).build();
+		
+		Access access1 = newAccessBuilder().withName("orders").withCreateable(true).withUpdateable(true).withTarget(order).withUpper(-1).build();
+        ActorType actor = newActorTypeBuilder().withName("human").withKind(ActorKind.HUMAN).withAccesses(access1).build();
+        
+        Access access2 = newAccessBuilder().withName("orders").withCreateable(true).withUpdateable(true).withTarget(order).withUpper(-1).build();
+        ActorType systemActor = newActorTypeBuilder().withName("system").withKind(ActorKind.SYSTEM).withAccesses(access2).build();
+		
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(order, numeric);
+		decorateWithIdAttribute(orderDetail, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(
+    			order, orderDetail, str, numeric, actor, systemActor)).build();
+    	
+		esmModel.addContent(m);
+    	
+		runEpsilon(ImmutableList.of(
+				"DerivedRangeHasRangeExpression|Range expression of DERIVED range reference: order.relation1 must be defined"),
+				ImmutableList.of(
+						"AnyRangeIsExposedByHumanActor|ANY range reference: order.relation2 is exposed by both HUMAN and SYSTEM actors."));
 	}
 	
 	private static void decorateWithIdAttribute(EntityType entityType, NumericType type) {

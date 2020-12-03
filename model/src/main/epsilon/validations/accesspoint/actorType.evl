@@ -19,7 +19,7 @@ context ESM!ActorType {
     }
 
     constraint ManagedActorsUsernameOrEmailClaimIsSpecified {
-        guard: self.managed
+        guard: self.isEffectiveManaged()
         check: self.claims.exists(c | c.claimType == ESM!ClaimType#USERNAME or c.claimType == ESM!ClaimType#EMAIL)
         message: "Managed actor: " + self.name + " must have a USERNAME or an EMAIL claim specified."
     }

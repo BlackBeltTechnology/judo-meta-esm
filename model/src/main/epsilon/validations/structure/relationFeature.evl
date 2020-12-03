@@ -55,8 +55,8 @@ context ESM!RelationFeature {
 	
 	critique AnyRangeIsExposedByHumanActor {
        guard: self.rangeType == ESM!RangeType#ANY
-       check: esmUtils.isExposedByHumanActorKind(self.eContainer)
-       message: "ANY range reference: " + self.eContainer.name + "." + self.name + " should be exposed by HUMAN actor"
+       check: not (esmUtils.isExposedByHumanActorKind(self.eContainer) and esmUtils.isExposedBySystemActorKind(self.eContainer))
+       message: "ANY range reference: " + self.eContainer.name + "." + self.name + " is exposed by both HUMAN and SYSTEM actors."
     }
 }
     

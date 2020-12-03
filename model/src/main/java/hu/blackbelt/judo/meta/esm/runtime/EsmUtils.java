@@ -850,9 +850,35 @@ public class EsmUtils {
             	.anyMatch(o -> o.getOutput().getTarget().equals(transferObjectType)) : false;
     }
     
+    /**
+     * Check if a given transfer object type is exposed by a HUMAN actor type
+     *
+     * @param transferObjectType transfer object type
+     * @return true if transferObjectType is exposed by a HUMAN actor
+     */
     public static boolean isExposedByHumanActorKind(final TransferObjectType transferObjectType) {
     	return getAllContents(transferObjectType, ActorType.class)
         		.anyMatch(a -> a.getKind().equals(ActorKind.HUMAN) && 
+        				
+        				((a.getPrincipal() != null && 
+            					(a.getPrincipal().equals(transferObjectType) ||
+            							getAllTransferObjectTypesExposedByTransferObjectType(a.getPrincipal()).contains(transferObjectType)) ||
+            					
+            			(a.getAccesses().stream()
+            					.anyMatch(t -> t.getTarget().equals(transferObjectType) ||
+            							getAllTransferObjectTypesExposedByTransferObjectType((TransferObjectType)t.getTarget()).contains(transferObjectType))))
+            			));		
+    }
+    
+    /**
+     * Check if a given transfer object type is exposed by a SYSTEM actor type
+     *
+     * @param transferObjectType transfer object type
+     * @return true if transferObjectType is exposed by a SYSTEM actor
+     */
+    public static boolean isExposedBySystemActorKind(final TransferObjectType transferObjectType) {
+    	return getAllContents(transferObjectType, ActorType.class)
+        		.anyMatch(a -> a.getKind().equals(ActorKind.SYSTEM) && 
         				
         				((a.getPrincipal() != null && 
             					(a.getPrincipal().equals(transferObjectType) ||

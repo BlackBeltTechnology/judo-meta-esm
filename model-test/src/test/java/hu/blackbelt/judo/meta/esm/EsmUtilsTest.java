@@ -4,6 +4,7 @@ import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilder
 import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newOperationBuilder;
 import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newParameterBuilder;
 import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newActorTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newAccessBuilder;
 import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newClaimBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newDataMemberBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newEntityTypeBuilder;
@@ -33,6 +34,7 @@ import com.google.common.collect.ImmutableList;
 
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
+import hu.blackbelt.judo.meta.esm.accesspoint.Access;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorKind;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
@@ -751,6 +753,9 @@ public class EsmUtilsTest {
         
         ActorType actor = newActorTypeBuilder().withRealm("public").withKind(ActorKind.HUMAN).build();
         
+        Access access = newAccessBuilder().withName("order").withCreateable(true).withUpdateable(true).withTarget(internationalOrder).withUpper(-1).build();
+        ActorType systemActor = newActorTypeBuilder().withRealm("system").withKind(ActorKind.SYSTEM).withAccesses(access).build();
+        
         TransferObjectType application = newTransferObjectTypeBuilder()
                 .withName("OrderApplication")
                 .withActorType(actor)
@@ -814,14 +819,14 @@ public class EsmUtilsTest {
         
 		Model model = newModelBuilder()
 				.withName("SimpleOrder")
-				.withElements(order,internationalOrder,returnedItem,donatedItem,application,actor)
+				.withElements(order,internationalOrder,returnedItem,donatedItem,application,actor,systemActor)
 				.build();
 		
 		return model;
     }
     
     @Test
-	public void testIsInputOrOutputType() throws Exception {
+	public void testIsInputOrOutputTypeAndIsExposedByHumanOrSystemActorKind() throws Exception {
         
     	Model model = createSimpleOrderModelUtilsTesting();
     	
@@ -836,6 +841,9 @@ public class EsmUtilsTest {
 		assertTrue(esmUtils.isExposedByHumanActorKind(donatedItem));
 		assertTrue(esmUtils.isUiOutputType(donatedItem));
 		assertFalse(esmUtils.isUiInputType(donatedItem));
+		
+		TransferObjectType intOrder = EsmUtils.getAllContents(model,TransferObjectType.class).filter(t -> t.getName().equals("InternationalOrder")).findAny().get();
+		assertTrue(esmUtils.isExposedBySystemActorKind(intOrder));
     }
 
 	@Test

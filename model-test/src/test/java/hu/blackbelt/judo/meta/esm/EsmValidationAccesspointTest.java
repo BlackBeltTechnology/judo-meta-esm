@@ -283,8 +283,16 @@ public class EsmValidationAccesspointTest {
         	.withAttributes(id)
         	.build();
 
+        DataMember idAttribute = newDataMemberBuilder().withName("id").withDataType(numeric).withIdentifier(true).build();
+        idAttribute.setBinding(idAttribute);
+		EntityType mappedEntity = newEntityTypeBuilder().withName("mappedE")
+        		.withAttributes(idAttribute)
+        		.build();
+		mappedEntity.setMappedEntity(mappedEntity);
+        
 		final TransferObjectType ap = newTransferObjectTypeBuilder()
 				.withName("AP")
+				.withMapping(newMappingBuilder().withTarget(mappedEntity).build())
 				.build();
 
 		ActorType actor = newActorTypeBuilder()
@@ -316,13 +324,14 @@ public class EsmValidationAccesspointTest {
 
 		final Model model = newModelBuilder()
 				.withName("model")
-				.withElements(Arrays.asList(entity, ap, actor, numeric))
+				.withElements(Arrays.asList(entity, ap, actor, numeric, mappedEntity))
 				.build();
 
 		esmModel.addContent(model);
 		runEpsilon(ImmutableList.of("GetterMustBeSetIfTypeIsDerived|Getter expression must be set if access: entity1 is derived.",
 								"GetterMustBeSetIfTypeIsDerived|Getter expression must be set if access: entity2 is derived.",
-								"ManagedActorsUsernameOrEmailClaimIsSpecified|Managed actor: actor must have a USERNAME or an EMAIL claim specified."),
+								"ManagedActorsUsernameOrEmailClaimIsSpecified|Managed actor: actor must have a USERNAME or an EMAIL claim specified.",
+								"AtLeastOneClaimAttributeIsIdentifier|At least one claim of actor type: actor must reference an identifier"),
 				Collections.emptyList());
 	}
 	
