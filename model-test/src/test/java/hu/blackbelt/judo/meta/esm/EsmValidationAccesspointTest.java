@@ -7,6 +7,7 @@ import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
 import hu.blackbelt.judo.meta.esm.accesspoint.Access;
 import hu.blackbelt.judo.meta.esm.accesspoint.AccessType;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
+import hu.blackbelt.judo.meta.esm.accesspoint.ClaimType;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.namespace.util.builder.ModelBuilder;
@@ -108,6 +109,7 @@ public class EsmValidationAccesspointTest {
         		.withClaims(newClaimBuilder().withAttribute(id).build())
         		.withAnonymous(true)
         		.withPrincipal(entity)
+        		.withManaged(false)
         		.build();
     	useTransferObjectType(entity)
     		.withActorType(actor)
@@ -120,7 +122,7 @@ public class EsmValidationAccesspointTest {
 
         esmModel.addContent(model);
         runEpsilon(ImmutableList.of("AtLeastOneClaimAttributeIsIdentifier|At least one claim of actor type: actor must reference an identifier"),
-                Collections.emptyList());
+        		ImmutableList.of("NonAbstractTypeHasNoIdentifier|Entity type: entity should have an identifier attribute."));
     }
     
     @Test
@@ -134,6 +136,26 @@ public class EsmValidationAccesspointTest {
         	.withMapping(newMappingBuilder().withTarget(entity).build())
         	.build();
         
+        NumericType numeric = newNumericTypeBuilder()
+        		.withName("numeric")
+        		.withPrecision(2)
+        		.withScale(1)
+        		.build();
+        
+        DataMember id1 = newDataMemberBuilder()
+        		.withName("id")
+        		.withDataType(numeric)
+        		.withMemberType(MemberType.STORED)
+        		.withRequired(true)
+        		.withIdentifier(true)
+        		.build();
+        useDataMember(id1)
+        	.withBinding(id1)
+        	.build();
+        useEntityType(entity)
+        	.withAttributes(id1)
+        	.build();
+        
         final EntityType entity2 = newEntityTypeBuilder()
                 .withName("entity2")
                 .build();
@@ -141,12 +163,6 @@ public class EsmValidationAccesspointTest {
         	.withMapping(newMappingBuilder().withTarget(entity2).build())
         	.build();
 
-        NumericType numeric = newNumericTypeBuilder()
-        		.withName("numeric")
-        		.withPrecision(2)
-        		.withScale(1)
-        		.build();
-        
         DataMember id = newDataMemberBuilder()
         		.withName("id")
         		.withDataType(numeric)
@@ -166,6 +182,7 @@ public class EsmValidationAccesspointTest {
         		.withClaims(newClaimBuilder().withAttribute(id).build())
         		.withPrincipal(entity)
         		.withAnonymous(true)
+        		.withManaged(false)
         		.build();
     	useTransferObjectType(entity)
     		.withActorType(actor)
@@ -192,6 +209,26 @@ public class EsmValidationAccesspointTest {
         	.withMapping(newMappingBuilder().withTarget(entity).build())
         	.build();
         
+        NumericType numeric = newNumericTypeBuilder()
+        		.withName("numeric")
+        		.withPrecision(2)
+        		.withScale(1)
+        		.build();
+        
+        DataMember id = newDataMemberBuilder()
+        		.withName("id")
+        		.withDataType(numeric)
+        		.withMemberType(MemberType.STORED)
+        		.withRequired(true)
+        		.withIdentifier(true)
+        		.build();
+        useDataMember(id)
+        	.withBinding(id)
+        	.build();
+        useEntityType(entity)
+        	.withAttributes(id)
+        	.build();
+        
         final TransferObjectType ap = newTransferObjectTypeBuilder()
                 .withName("AP")
                 .build();
@@ -201,6 +238,7 @@ public class EsmValidationAccesspointTest {
         		.withPrincipal(ap)
         		.withAnonymous(false)
         		.withRealm("  ")
+        		.withManaged(false)
         		.build();
     	useTransferObjectType(ap)
     		.withActorType(actor)
@@ -208,7 +246,7 @@ public class EsmValidationAccesspointTest {
 
         final Model model = newModelBuilder()
         		.withName("model")
-                .withElements(Arrays.asList(entity, ap, actor))
+                .withElements(Arrays.asList(entity, ap, actor, numeric))
                 .build();
 
         esmModel.addContent(model);
@@ -218,7 +256,7 @@ public class EsmValidationAccesspointTest {
 
 	@Test
 	void testGetterMustBeSetIfTypeIsDerived() throws Exception {
-		log.info("Testing constraint: GetterMustBeSetIfTypeIsDerived");
+		log.info("Testing constraints: GetterMustBeSetIfTypeIsDerived, ManagedActorsUsernameOrEmailClaimIsSpecified");
 
 		final EntityType entity = newEntityTypeBuilder()
 				.withName("entity")
@@ -226,9 +264,35 @@ public class EsmValidationAccesspointTest {
 		useEntityType(entity)
 				.withMapping(newMappingBuilder().withTarget(entity).build())
 				.build();
+        NumericType numeric = newNumericTypeBuilder()
+        		.withName("numeric")
+        		.withPrecision(2)
+        		.withScale(1)
+        		.build();
+        DataMember id = newDataMemberBuilder()
+        		.withName("id")
+        		.withDataType(numeric)
+        		.withMemberType(MemberType.STORED)
+        		.withRequired(true)
+        		.withIdentifier(true)
+        		.build();
+        useDataMember(id)
+        	.withBinding(id)
+        	.build();
+        useEntityType(entity)
+        	.withAttributes(id)
+        	.build();
 
+        DataMember idAttribute = newDataMemberBuilder().withName("id").withDataType(numeric).withIdentifier(true).build();
+        idAttribute.setBinding(idAttribute);
+		EntityType mappedEntity = newEntityTypeBuilder().withName("mappedE")
+        		.withAttributes(idAttribute)
+        		.build();
+		mappedEntity.setMappedEntity(mappedEntity);
+        
 		final TransferObjectType ap = newTransferObjectTypeBuilder()
 				.withName("AP")
+				.withMapping(newMappingBuilder().withTarget(mappedEntity).build())
 				.build();
 
 		ActorType actor = newActorTypeBuilder()
@@ -260,12 +324,225 @@ public class EsmValidationAccesspointTest {
 
 		final Model model = newModelBuilder()
 				.withName("model")
-				.withElements(Arrays.asList(entity, ap, actor))
+				.withElements(Arrays.asList(entity, ap, actor, numeric, mappedEntity))
 				.build();
 
 		esmModel.addContent(model);
 		runEpsilon(ImmutableList.of("GetterMustBeSetIfTypeIsDerived|Getter expression must be set if access: entity1 is derived.",
-								"GetterMustBeSetIfTypeIsDerived|Getter expression must be set if access: entity2 is derived."),
+								"GetterMustBeSetIfTypeIsDerived|Getter expression must be set if access: entity2 is derived.",
+								"ManagedActorsUsernameOrEmailClaimIsSpecified|Managed actor: actor must have a USERNAME or an EMAIL claim specified.",
+								"AtLeastOneClaimAttributeIsIdentifier|At least one claim of actor type: actor must reference an identifier"),
+				Collections.emptyList());
+	}
+	
+	@Test
+	void testAllClaimsAreReferencingDifferentAttributes() throws Exception {
+		log.info("Testing constraints: AllClaimsAreReferencingDifferentAttributes, OnlyOneEmailClaimIsDefined, OnlyOneUsernameClaimIsDefined");
+
+		final EntityType entity = newEntityTypeBuilder()
+				.withName("entity")
+				.build();
+		useEntityType(entity)
+				.withMapping(newMappingBuilder().withTarget(entity).build())
+				.build();
+        StringType str = newStringTypeBuilder()
+        		.withName("numeric")
+        		.withMaxLength(256)
+        		.build();
+        DataMember email = newDataMemberBuilder()
+        		.withName("email")
+        		.withDataType(str)
+        		.withMemberType(MemberType.STORED)
+        		.withRequired(true)
+        		.withIdentifier(true)
+        		.build();
+        useDataMember(email)
+        	.withBinding(email)
+        	.build();
+        DataMember username = newDataMemberBuilder()
+        		.withName("username")
+        		.withDataType(str)
+        		.withMemberType(MemberType.STORED)
+        		.withRequired(true)
+        		.build();
+        useDataMember(username)
+        	.withBinding(username)
+        	.build();
+        useEntityType(entity)
+        	.withAttributes(email,username)
+        	.build();
+        
+        DataMember emailMapping = newDataMemberBuilder()
+        		.withName("email")
+        		.withDataType(str)
+        		.withMemberType(MemberType.MAPPED)
+        		.withRequired(true)
+        		.build();
+        useDataMember(emailMapping)
+        	.withBinding(email)
+        	.build();
+        DataMember usernameMapping = newDataMemberBuilder()
+        		.withName("id")
+        		.withDataType(str)
+        		.withMemberType(MemberType.MAPPED)
+        		.withRequired(true)
+        		.build();
+        useDataMember(usernameMapping)
+        	.withBinding(username)
+        	.build();
+
+		final TransferObjectType ap = newTransferObjectTypeBuilder()
+				.withName("AP")
+				.withMapping(newMappingBuilder().withTarget(entity).build())
+				.withAttributes(emailMapping, usernameMapping)
+				.build();
+
+		ActorType actor = newActorTypeBuilder()
+				.withName("actor")
+				.withPrincipal(ap)
+				.withAnonymous(true)
+				.withClaims(newClaimBuilder().withClaimType(ClaimType.EMAIL).withAttribute(emailMapping).build(),
+						newClaimBuilder().withClaimType(ClaimType.UNDEFINED).withAttribute(emailMapping).build(),
+						newClaimBuilder().withClaimType(ClaimType.USERNAME).withAttribute(usernameMapping).build())
+				.build();
+		useTransferObjectType(ap)
+				.withActorType(actor)
+				.build();
+		
+		final Model model = newModelBuilder()
+				.withName("model")
+				.withElements(Arrays.asList(entity, ap, actor, str))
+				.build();
+
+		esmModel.addContent(model);
+		runEpsilon(ImmutableList.of(
+				"AllClaimsAreReferencingDifferentAttributes|EMAIL and UNDEFINED claims of actor type: model must reference different attributes, but the following attributes are referenced by more than one claims: AP.email",
+				"UsernameClaimAttributeIsIdentifierAndRequired|Claim with type USERNAME (Actor: actor) must reference an attribute marked as identifier and required."),
+				Collections.emptyList());
+	}
+	
+	@Test
+	void testOnlyOneUsernameAndEmailClaimIsDefined() throws Exception {
+		log.info("Testing constraints: OnlyOneEmailClaimIsDefined, OnlyOneUsernameClaimIsDefined");
+
+		final EntityType entity = newEntityTypeBuilder()
+				.withName("entity")
+				.build();
+		useEntityType(entity)
+				.withMapping(newMappingBuilder().withTarget(entity).build())
+				.build();
+        StringType str = newStringTypeBuilder()
+        		.withName("numeric")
+        		.withMaxLength(256)
+        		.build();
+        DataMember name = newDataMemberBuilder()
+        		.withName("id")
+        		.withDataType(str)
+        		.withMemberType(MemberType.STORED)
+        		.withRequired(true)
+        		.withIdentifier(true)
+        		.build();
+        useDataMember(name)
+        	.withBinding(name)
+        	.build();
+        DataMember email = newDataMemberBuilder()
+        		.withName("email")
+        		.withDataType(str)
+        		.withMemberType(MemberType.STORED)
+        		.withRequired(true)
+        		.withIdentifier(true)
+        		.build();
+        useDataMember(email)
+        	.withBinding(email)
+        	.build();
+        DataMember name2 = newDataMemberBuilder()
+        		.withName("id2")
+        		.withDataType(str)
+        		.withMemberType(MemberType.STORED)
+        		.withRequired(true)
+        		.withIdentifier(true)
+        		.build();
+        useDataMember(name2)
+        	.withBinding(name2)
+        	.build();
+        DataMember email2 = newDataMemberBuilder()
+        		.withName("email2")
+        		.withDataType(str)
+        		.withMemberType(MemberType.STORED)
+        		.withRequired(true)
+        		.withIdentifier(true)
+        		.build();
+        useDataMember(email2)
+        	.withBinding(email2)
+        	.build();
+        useEntityType(entity)
+        	.withAttributes(name, email, name2, email2)
+        	.build();
+        
+        DataMember nameMapping = newDataMemberBuilder()
+        		.withName("id")
+        		.withDataType(str)
+        		.withMemberType(MemberType.MAPPED)
+        		.withRequired(true)
+        		.build();
+        useDataMember(nameMapping)
+        	.withBinding(name)
+        	.build();
+        DataMember emailMapping = newDataMemberBuilder()
+        		.withName("email")
+        		.withDataType(str)
+        		.withMemberType(MemberType.MAPPED)
+        		.withRequired(true)
+        		.build();
+        useDataMember(emailMapping)
+        	.withBinding(email)
+        	.build();
+        
+        DataMember nameMapping2 = newDataMemberBuilder()
+        		.withName("id2")
+        		.withDataType(str)
+        		.withMemberType(MemberType.MAPPED)
+        		.withRequired(true)
+        		.build();
+        useDataMember(nameMapping2)
+        	.withBinding(name2)
+        	.build();
+        DataMember emailMapping2 = newDataMemberBuilder()
+        		.withName("email2")
+        		.withDataType(str)
+        		.withMemberType(MemberType.MAPPED)
+        		.withRequired(true)
+        		.build();
+        useDataMember(emailMapping2)
+        	.withBinding(email2)
+        	.build();
+		final TransferObjectType ap = newTransferObjectTypeBuilder()
+				.withName("AP")
+				.withMapping(newMappingBuilder().withTarget(entity).build())
+				.withAttributes(emailMapping, nameMapping, emailMapping2, nameMapping2)
+				.build();
+
+		ActorType actor = newActorTypeBuilder()
+				.withName("actor")
+				.withPrincipal(ap)
+				.withAnonymous(true)
+				.withClaims(newClaimBuilder().withClaimType(ClaimType.EMAIL).withAttribute(emailMapping).build(),
+						newClaimBuilder().withClaimType(ClaimType.EMAIL).withAttribute(nameMapping).build(),
+						newClaimBuilder().withClaimType(ClaimType.USERNAME).withAttribute(emailMapping2).build(),
+						newClaimBuilder().withClaimType(ClaimType.USERNAME).withAttribute(nameMapping2).build())
+				.build();
+		useTransferObjectType(ap)
+				.withActorType(actor)
+				.build();
+		
+		final Model model = newModelBuilder()
+				.withName("model")
+				.withElements(Arrays.asList(entity, ap, actor, str))
+				.build();
+
+		esmModel.addContent(model);
+		runEpsilon(ImmutableList.of("OnlyOneEmailClaimIsDefined|Only one EMAIL claim can be defined, but actor type actor has more than one: AP.email, AP.id",
+				"OnlyOneUsernameClaimIsDefined|Only one USERNAME claim can be defined, but actor type actor has more than one: AP.email2, AP.id2"),
 				Collections.emptyList());
 	}
 }

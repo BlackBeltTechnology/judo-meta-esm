@@ -16,4 +16,10 @@ context ESM!EntityType {
 		check: esmUtils.getAllAbstractOperationsWithoutImplementation(self).size() > 0 implies self.abstract
 		message: "Entity type: " + self.name + " must be abstract if it has abstract operations: " + esmUtils.getAllAbstractOperationsWithoutImplementation(self).concat(",")
 	}
+
+    critique NonAbstractTypeHasNoIdentifier {
+        guard: not self.abstract and self.satisfies("InheritanceIsNotRecursive")
+        check: self.getAllAttributes().select(a | a.isKindOf(ESM!DataMember)).exists(a | a.identifier)
+        message: "Entity type: " + self.name + " should have an identifier attribute."
+    }
 }

@@ -17,4 +17,32 @@ context ESM!ActorType {
     	check: self.realm.isDefined() and self.realm.trim() <> ""
     	message: "Realm must be defined for non anonymous actor type: " + self.name
     }
+
+    constraint ManagedActorsUsernameOrEmailClaimIsSpecified {
+        guard: self.isEffectiveManaged()
+        check: self.claims.exists(c | c.claimType == ESM!ClaimType#USERNAME or c.claimType == ESM!ClaimType#EMAIL)
+        message: "Managed actor: " + self.name + " must have a USERNAME or an EMAIL claim specified."
+    }
+
+    constraint OnlyOneEmailClaimIsDefined {
+        check: self.claims.select(c | c.claimType == ESM!ClaimType#EMAIL).size() < 2
+        message: "Only one EMAIL claim can be defined, but actor type " + self.name + " has more than one: "
+            + self.claims.select(c | c.claimType == ESM!ClaimType#EMAIL).collect(c | c.attribute.eContainer.name + "." + c.attribute.name).concat(", ")
+    }
+
+    constraint OnlyOneUsernameClaimIsDefined {
+        check: self.claims.select(c | c.claimType == ESM!ClaimType#USERNAME).size() < 2
+        message: "Only one USERNAME claim can be defined, but actor type " + self.name + " has more than one: "
+            + self.claims.select(c | c.claimType == ESM!ClaimType#USERNAME).collect(c | c.attribute.eContainer.name + "." + c.attribute.name).concat(", ")
+    }
+    
+    constraint AllClaimsAreReferencingDifferentAttributes {
+        check: not self.claims.select(c | c.claimType <> ESM!ClaimType#USERNAME)
+            .exists(c | self.claims.select(c2 | c2.claimType <> ESM!ClaimType#USERNAME).excluding(c).exists(c2 | c2.attribute == c.attribute))
+        message: "EMAIL and UNDEFINED claims of actor type: " + self.eContainer.name + " must reference different attributes,"
+            + " but the following attributes are referenced by more than one claims: " + 
+            self.claims.select(c | c.claimType <> ESM!ClaimType#USERNAME)
+            .select(c | self.claims.select(c2 | c2.claimType <> ESM!ClaimType#USERNAME).excluding(c).exists(c2 | c2.attribute == c.attribute))
+            .collect(c | c.attribute.eContainer.name + "." + c.attribute.name).asSet().concat(", ")
+    }
 }

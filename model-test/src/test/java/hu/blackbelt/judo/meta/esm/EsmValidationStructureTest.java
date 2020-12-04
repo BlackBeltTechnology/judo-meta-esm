@@ -1,5 +1,7 @@
 package hu.blackbelt.judo.meta.esm;
 
+import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newAccessBuilder;
+import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newActorTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newPackageBuilder;
 import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newOperationBuilder;
@@ -34,12 +36,16 @@ import com.google.common.collect.ImmutableList;
 import hu.blackbelt.epsilon.runtime.execution.api.Log;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
+import hu.blackbelt.judo.meta.esm.accesspoint.Access;
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorKind;
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
+import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntitySequence;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
@@ -47,6 +53,8 @@ import hu.blackbelt.judo.meta.esm.structure.Generalization;
 import hu.blackbelt.judo.meta.esm.structure.InvariantConstraint;
 import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
+import hu.blackbelt.judo.meta.esm.structure.RangeType;
+import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
 import hu.blackbelt.judo.meta.esm.structure.RelationKind;
 import hu.blackbelt.judo.meta.esm.structure.StaticData;
 import hu.blackbelt.judo.meta.esm.structure.StaticNavigation;
@@ -97,8 +105,12 @@ public class EsmValidationStructureTest {
 
 		Package p1 = newPackageBuilder().withName("pkg1").withElements(entity1).build();
 		Package p2 = newPackageBuilder().withName("pkg2").withElements(entity2).build();
-
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(p1, p2)).build();
+		
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entity1, numeric);
+		decorateWithIdAttribute(entity2, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(p1, p2, numeric)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(Collections.emptyList(),
@@ -157,7 +169,10 @@ public class EsmValidationStructureTest {
 
 		EntityType entityType = newEntityTypeBuilder().withName("entityType").build();
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, numeric)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(
@@ -186,8 +201,11 @@ public class EsmValidationStructureTest {
 				.withBinding("")
 				.withBody("").build();
 		entityType1.getOperations().add(abstractOp);
-
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType1, entityType2, entityType3)).build();
+		
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType1, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType1, entityType2, entityType3, numeric)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(
@@ -216,7 +234,11 @@ public class EsmValidationStructureTest {
 		entityType3.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType).build());
 		entityType3.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType2).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, entityType2, entityType3))
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType, numeric);
+		decorateWithIdAttribute(entityType2, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, entityType2, entityType3, numeric))
 				.build();
 
 		esmModel.addContent(m);
@@ -244,7 +266,12 @@ public class EsmValidationStructureTest {
 		entityType3.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType).build());
 		entityType3.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType2).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, entityType2, entityType3))
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType, numeric);
+		decorateWithIdAttribute(entityType2, numeric);
+		decorateWithIdAttribute(entityType3, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, entityType2, entityType3, numeric))
 				.build();
 
 		esmModel.addContent(m);
@@ -269,7 +296,11 @@ public class EsmValidationStructureTest {
 		E1.getGeneralizations().add(newGeneralizationBuilder().withTarget(T1).build());
 		T2.getGeneralizations().add(newGeneralizationBuilder().withTarget(E2).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(E1, E2, T1, T2)).build();
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(E1, numeric);
+		decorateWithIdAttribute(E2, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(E1, E2, T1, T2, numeric)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
@@ -291,7 +322,10 @@ public class EsmValidationStructureTest {
 
 		T2.getGeneralizations().add(newGeneralizationBuilder().withTarget(T1).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(E1, T1, T2)).build();
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(E1, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(E1, T1, T2, numeric)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(
@@ -350,11 +384,18 @@ public class EsmValidationStructureTest {
 		wrongTransferObjectType2.getGeneralizations()
 				.add(newGeneralizationBuilder().withTarget(wrongTransferObjectType1).build());
 
+		
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(correctEntityType1, numeric);
+		decorateWithIdAttribute(correctEntityType3, numeric);
+		decorateWithIdAttribute(wrongEntityType1, numeric);
+		decorateWithIdAttribute(wrongEntityType2, numeric);
+		
 		Model m = newModelBuilder().withName("M")
 				.withElements(ImmutableList.of(correctEntityType1, correctEntityType2, correctTransferObjectType1,
 						correctTransferObjectType2, correctEntityType3, correctTransferObjectType3,
 						correctTransferObjectType4, wrongEntityType1, wrongEntityType2, wrongTransferObjectType1,
-						wrongTransferObjectType2))
+						wrongTransferObjectType2, numeric))
 				.build();
 
 		esmModel.addContent(m);
@@ -370,13 +411,20 @@ public class EsmValidationStructureTest {
 
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 		DataMember property1 = newDataMemberBuilder().withName("member").withDataType(str)
+				.withIdentifier(true)
 				.build();
 		property1.setBinding(property1);
 		EntityType parent1 = newEntityTypeBuilder().withName("parent1").withAttributes(property1).build();
 		parent1.setMapping(newMappingBuilder().withTarget(parent1).build());
 
 		EntitySequence sequence1 = newEntitySequenceBuilder().withName("member").build();
-		EntityType parent2 = newEntityTypeBuilder().withName("parent2").withSequences(sequence1).build();
+		
+		DataMember property2 = newDataMemberBuilder().withName("id").withDataType(str)
+				.withIdentifier(true)
+				.build();
+		property2.setBinding(property2);
+		
+		EntityType parent2 = newEntityTypeBuilder().withName("parent2").withSequences(sequence1).withAttributes(property2).build();
 		parent2.setMapping(newMappingBuilder().withTarget(parent2).build());
 
 		Generalization gen1 = newGeneralizationBuilder().withTarget(parent1).build();
@@ -426,10 +474,20 @@ public class EsmValidationStructureTest {
 				.withGeneralizations(ImmutableList.of(gen1, gen2)).build();
 		type.setMapping(newMappingBuilder().withTarget(entityType2).build());
 
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType1, numeric);
+		decorateWithIdAttribute(entityType2, numeric);
+		
 		Model m = newModelBuilder().withName("M")
-				.withElements(ImmutableList.of(type, parent1, parent2, str, target, entityType1, entityType2)).build();
+				.withElements(ImmutableList.of(type, parent1, parent2, str, target, entityType1, entityType2, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of("InheritingNamedElementsOfTheSameNameIsNotAllowed|type is inheriting named elements of the same name."), Collections.emptyList());
 	}
 
@@ -467,7 +525,10 @@ public class EsmValidationStructureTest {
 		child.getGeneralizations().add(newGeneralizationBuilder().withTarget(parent).build());
 		parent.getGeneralizations().add(newGeneralizationBuilder().withTarget(grandParent).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(grandParent, parent, child, str)).build();
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(grandParent, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(grandParent, parent, child, str, numeric)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
@@ -496,7 +557,10 @@ public class EsmValidationStructureTest {
 				.withAttributes(ImmutableList.of(member1, member2)).build();
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, str)).build();
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, str, numeric)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
@@ -546,7 +610,10 @@ public class EsmValidationStructureTest {
 				.withAttributes(ImmutableList.of(member1, member2)).build();
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, str)).build();
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, str, numeric)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(Collections.emptyList(), ImmutableList.of(
@@ -579,7 +646,10 @@ public class EsmValidationStructureTest {
 
 		entityType.getGeneralizations().add(newGeneralizationBuilder().withTarget(parent).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, str, parent)).build();
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(parent, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, str, parent, numeric)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
@@ -656,8 +726,11 @@ public class EsmValidationStructureTest {
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
 		entityType.getGeneralizations().add(newGeneralizationBuilder().withTarget(parent).build());
-
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, str, parent)).build();
+		
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(parent, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, str, parent, numeric)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(Collections.emptyList(), ImmutableList.of(
@@ -747,8 +820,12 @@ public class EsmValidationStructureTest {
 				.withAttributes(bound,bound2,bound3)
 				.build();
 
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType1, numeric);
+		decorateWithIdAttribute(entityType2, numeric);
+		
 		Model m = newModelBuilder().withName("M")
-				.withElements(ImmutableList.of(entityType1, entityType2, str, transferObject)).build();
+				.withElements(ImmutableList.of(entityType1, entityType2, str, transferObject, numeric)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(
@@ -793,8 +870,11 @@ public class EsmValidationStructureTest {
 		TransferObjectType transferObject = newTransferObjectTypeBuilder().withName("transferObject")
 				.withMapping(newMappingBuilder().withTarget(entityType).build()).withAttributes(ImmutableList.of(bound,boundRequired)).build();
 
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType, numeric);
+		
 		Model m = newModelBuilder().withName("M")
-				.withElements(ImmutableList.of(entityType, str1, str2, transferObject)).build();
+				.withElements(ImmutableList.of(entityType, str1, str2, transferObject, numeric)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of("BindingDataTypeIsValid|Data type of data member: bound (in: transferObject) must match the data type of its binding: attribute",
@@ -868,10 +948,21 @@ public class EsmValidationStructureTest {
 
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType, numeric);
+		decorateWithIdAttribute(target, numeric);
+		decorateWithIdAttribute(mapping, numeric);
+		
 		Model m = newModelBuilder().withName("M")
-				.withElements(ImmutableList.of(entityType, statNav, target, transferTarget, mapping)).build();
+				.withElements(ImmutableList.of(entityType, statNav, target, transferTarget, mapping, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(
 				ImmutableList.of(
 						"CardinalityLowerIsGreaterThanOrEqualToZero|"
@@ -904,10 +995,21 @@ public class EsmValidationStructureTest {
 
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType, numeric);
+		decorateWithIdAttribute(target, numeric);
+		decorateWithIdAttribute(mapping, numeric);
+		
 		Model m = newModelBuilder().withName("M")
-				.withElements(ImmutableList.of(entityType, statNav, target, transferTarget, mapping)).build();
+				.withElements(ImmutableList.of(entityType, statNav, target, transferTarget, mapping, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"LowerMustBeLessOrEqualToUpper|Lower (2) must be less or equal to upper (1)",
 				"LowerMustBeLessOrEqualToUpper|Lower (2) must be less or equal to upper (1)"),
@@ -937,11 +1039,22 @@ public class EsmValidationStructureTest {
 		EntityType entityType = newEntityTypeBuilder().withName("entityType").withRelations(relation).build();
 
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
-
+		
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(target, numeric);
+		decorateWithIdAttribute(entityType, numeric);
+		decorateWithIdAttribute(mapping, numeric);
+		
 		Model m = newModelBuilder().withName("M")
-				.withElements(ImmutableList.of(entityType, statNav, target, transferTarget, mapping)).build();
+				.withElements(ImmutableList.of(entityType, statNav, target, transferTarget, mapping, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of("CardinalityUpperIsAtLeastOne|Invalid upper attribute: 0",
 				"CardinalityUpperIsAtLeastOne|Invalid upper attribute: 0"), Collections.emptyList());
 	}
@@ -959,8 +1072,11 @@ public class EsmValidationStructureTest {
 				.withGetterExpression("")
 				.withTarget(transferTarget).build();
 
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(mapping, numeric);
+		
 		Model m = newModelBuilder().withName("M")
-				.withElements(ImmutableList.of(staticNavigation, transferTarget, mapping)).build();
+				.withElements(ImmutableList.of(staticNavigation, transferTarget, mapping, numeric)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
@@ -1010,10 +1126,23 @@ public class EsmValidationStructureTest {
 		child.getGeneralizations().add(newGeneralizationBuilder().withTarget(parent).build());
 		parent.getGeneralizations().add(newGeneralizationBuilder().withTarget(grandParent).build());
 
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(target1, numeric);
+		decorateWithIdAttribute(target2, numeric);
+		decorateWithIdAttribute(target3, numeric);
+		decorateWithIdAttribute(target4, numeric);
+		decorateWithIdAttribute(grandParent, numeric);
+		
 		Model m = newModelBuilder().withName("M")
-				.withElements(ImmutableList.of(grandParent, parent, child, target1, target2, target3, target4)).build();
+				.withElements(ImmutableList.of(grandParent, parent, child, target1, target2, target3, target4, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(
 				ImmutableList.of(
 						"InheritedNamesAndOwnRelationNameAreUnique|"
@@ -1045,9 +1174,19 @@ public class EsmValidationStructureTest {
 				.withRelationKind(RelationKind.AGGREGATION).withTarget(entityType).build();
 		target.getRelations().add(relation2);
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target, mapping)).build();
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType, numeric);
+		decorateWithIdAttribute(mapping, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target, mapping, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of("RelationOfEntityTypeTargetsEntityType|"
 				+ "Target of relation: relation must be entity type, because its container is entity type."),
 				Collections.emptyList());
@@ -1069,9 +1208,19 @@ public class EsmValidationStructureTest {
 
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target)).build();
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType, numeric);
+		decorateWithIdAttribute(target, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of("ReverseCascadeDeleteCardinalityIsValid|"
 				+ "Cascade delete behavior only allowed on endpoints if their upper cardinality is 1: relation"),
 				Collections.emptyList());
@@ -1095,9 +1244,19 @@ public class EsmValidationStructureTest {
 				.withRelations(relation).build();
 		transferObjectType.setMapping(newMappingBuilder().withTarget(target).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObjectType, target)).build();
+		
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(target, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObjectType, target, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of("ReverseCascadeDeleteContainerIsValid|"
 				+ "Relation feature: relation (in: transferObjectType) cannot be reverse cascade delete, because container is transfer object type and not entity type."),
 				Collections.emptyList());
@@ -1122,9 +1281,19 @@ public class EsmValidationStructureTest {
 
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target)).build();
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType, numeric);
+		decorateWithIdAttribute(target, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"NotReverseCascadeDeleteIfDerived|Derived relation: relation (in: entityType) cannot be reverse cascade delete."),
 				Collections.emptyList());
@@ -1145,10 +1314,20 @@ public class EsmValidationStructureTest {
 		EntityType entityType = newEntityTypeBuilder().withName("entityType").withRelations(relation).build();
 
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
-
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target)).build();
+		
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType, numeric);
+		decorateWithIdAttribute(target, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"NotCompositionIfDerived|Derived one way relation: relation (in: entityType) cannot be composition."),
 				Collections.emptyList());
@@ -1171,9 +1350,19 @@ public class EsmValidationStructureTest {
 
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target)).build();
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType, numeric);
+		decorateWithIdAttribute(target, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of("GetterIsNotEmptyIfDerived|"
 				+ "Getter of derived one way relation: relation (in: entityType) cannot be empty."),
 				Collections.emptyList());
@@ -1193,10 +1382,19 @@ public class EsmValidationStructureTest {
 
 		EntityType entityType = newEntityTypeBuilder().withName("entityType").withRelations(relation).build();
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
-
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target)).build();
+		
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(target, numeric);
+		decorateWithIdAttribute(entityType, numeric);
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(Collections.emptyList(), ImmutableList.of("BindingIsSelfIfDerivedAndOwnerIsEntityType|"
 				+ "Derived one way relation: relation (in entity type: entityType) must bind itself."));
 	}
@@ -1216,9 +1414,19 @@ public class EsmValidationStructureTest {
 		EntityType entityType = newEntityTypeBuilder().withName("entityType").withRelations(relation).build();
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target)).build();
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType, numeric);
+		decorateWithIdAttribute(target, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(Collections.emptyList(),
 				ImmutableList.of("BindingIsSelfIfStored|Stored one way relation: relation (in entity type: entityType) must bind itself."));
 	}
@@ -1240,9 +1448,18 @@ public class EsmValidationStructureTest {
 				.withRelations(bound).build();
 		transferObjectType.setMapping(newMappingBuilder().withTarget(target).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObjectType, target)).build();
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(target, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObjectType, target, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(
 				ImmutableList.of("BindingIsSetIfMapped|Binding of mapped one way relation: bound (in: transferObjectType) must be set."),
 				Collections.emptyList());
@@ -1274,11 +1491,21 @@ public class EsmValidationStructureTest {
 		bound.setBinding(binding);
 
 		transferObject.getRelations().add(bound);
-
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObject, entityType, target))
+		
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType, numeric);
+		decorateWithIdAttribute(target, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObject, entityType, target, numeric))
 				.build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"ContainerHasMappingIfMapped|Container of mapped one way relation: bound (in: transferObject) must have mapping.",
 				"AggregationIfContainerIsUnmapped|Unmapped transfer object type: transferObject can only have aggregation kind relations. bound is not aggregation."),
@@ -1335,10 +1562,21 @@ public class EsmValidationStructureTest {
 		transferObject.getRelations().add(bound3);
 		bound3.setBinding(binding2);
 
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType, numeric);
+		decorateWithIdAttribute(target, numeric);
+		decorateWithIdAttribute(wrongTarget, numeric);
+		
 		Model m = newModelBuilder().withName("M")
-				.withElements(ImmutableList.of(transferObject, entityType, target, wrongTarget)).build();
+				.withElements(ImmutableList.of(transferObject, entityType, target, wrongTarget, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of("BindingIsValid|Binding of one way relation: bound (in: transferObject) must match the container's mapping.",
 				"BindingIsNotMappedByOtherMappedRelation|Binding: binding2 (in: entityType) of mapped one way relation: bound2 (in: transferObject) is mapped by other mapped relations.",
 				"BindingIsNotMappedByOtherMappedRelation|Binding: binding2 (in: entityType) of mapped one way relation: bound3 (in: transferObject) is mapped by other mapped relations."),
@@ -1375,10 +1613,21 @@ public class EsmValidationStructureTest {
 		transferObject.getRelations().add(bound);
 		bound.setBinding(binding);
 
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType, numeric);
+		decorateWithIdAttribute(target, numeric);
+		decorateWithIdAttribute(wrongTarget, numeric);
+		
 		Model m = newModelBuilder().withName("M")
-				.withElements(ImmutableList.of(transferObject, entityType, target, wrongTarget)).build();
+				.withElements(ImmutableList.of(transferObject, entityType, target, wrongTarget, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"BindingTargetIsValid|Binding of one way relation: bound (in: transferObject) must reference the type of or supertype of the mapping of the relation's target."),
 				Collections.emptyList());
@@ -1415,10 +1664,20 @@ public class EsmValidationStructureTest {
 		entityType.getRelations().add(relation);
 		relation.setBinding(relation);
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObject, entityType, target, targetMapping))
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType, numeric);
+		decorateWithIdAttribute(targetMapping, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObject, entityType, target, targetMapping, numeric))
 				.build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"CardinalityMatchesBindingCardinality|Cardinality of mapped one way relation: binding (in: transferObject) must match the cardinality of its binding."),
 				Collections.emptyList());
@@ -1449,9 +1708,19 @@ public class EsmValidationStructureTest {
 		entityType.getRelations().add(bound);
 		bound.setBinding(binding);
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target)).build();
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType, numeric);
+		decorateWithIdAttribute(target, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"ContainerIsNotEntityTypeIfMapped|One way relation: bound (in entity type: entityType) cannot be mapped."),
 				Collections.emptyList());
@@ -1476,9 +1745,19 @@ public class EsmValidationStructureTest {
 
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target)).build();
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType, numeric);
+		decorateWithIdAttribute(target, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"NotContainmentAndNotReverseCascadeDelete|Reverse cascade delete one way relation: relation (in: entityType) cannot be containment."),
 				Collections.emptyList());
@@ -1502,9 +1781,19 @@ public class EsmValidationStructureTest {
 
 		thisRelation.setPartner(thisRelation);
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType)).build();
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(thisType, numeric);
+		decorateWithIdAttribute(thatType, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(
 				ImmutableList.of("PartnerIsNotSelf|Self partner relation found: thisRelation",
 						"ValidPartnerType|Invalid partner relation: thisRelation of relation: thisRelation"),
@@ -1538,9 +1827,19 @@ public class EsmValidationStructureTest {
 		thatRelation.setPartner(otherRelation);
 		otherRelation.setPartner(thisRelation);
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType)).build();
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(thisType, numeric);
+		decorateWithIdAttribute(thatType, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(
 				ImmutableList.of("ValidPartnerRelations|Opposite partner relation of thatRelation must be thisRelation",
 						"ValidPartnerRelations|Opposite partner relation of thisRelation must be otherRelation",
@@ -1553,15 +1852,17 @@ public class EsmValidationStructureTest {
 	void testValidPartnerType() throws Exception {
 		log.info("Testing constraint: ValidPartnerType");
 
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		
 		EntityType thisType = newEntityTypeBuilder().withName("this").build();
 		thisType.setMapping(newMappingBuilder().withTarget(thisType).build());
-
+		decorateWithIdAttribute(thisType, numeric);
 		EntityType thatType = newEntityTypeBuilder().withName("that").build();
 		thatType.setMapping(newMappingBuilder().withTarget(thatType).build());
-
+		decorateWithIdAttribute(thatType, numeric);
 		EntityType otherType = newEntityTypeBuilder().withName("other").build();
 		otherType.setMapping(newMappingBuilder().withTarget(otherType).build());
-
+		decorateWithIdAttribute(otherType, numeric);
 		TwoWayRelationMember thisRelation = newTwoWayRelationMemberBuilder().withName("thisRelation")
 				.withTarget(otherType).build();
 
@@ -1574,9 +1875,15 @@ public class EsmValidationStructureTest {
 		thisRelation.setPartner(thatRelation);
 		thatRelation.setPartner(thisRelation);
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType, otherType)).build();
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType, otherType, numeric)).build();
 
 		esmModel.addContent(m);
+    	
+		EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(
 				ImmutableList.of("ValidPartnerType|Invalid partner relation: thisRelation of relation: thatRelation",
 						"ValidPartnerType|Invalid partner relation: thatRelation of relation: thisRelation"),
@@ -1607,9 +1914,19 @@ public class EsmValidationStructureTest {
 		thisRelation.setPartner(thatRelation);
 		thatRelation.setPartner(thisRelation);
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType)).build();
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(thisType, numeric);
+		decorateWithIdAttribute(thatType, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(Collections.emptyList(), ImmutableList.of(
 				"AtLeastOneReferenceOfBidirectionalAssociationHasZeroLowerBound|"
 						+ "At least one reference of a bidirectional association should have lower bound with zero: thisRelation or thatRelation",
@@ -1644,9 +1961,19 @@ public class EsmValidationStructureTest {
 		thisRelation.setPartner(thatRelation);
 		thatRelation.setPartner(thisRelation);
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType, mapping)).build();
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(thisType, numeric);
+		decorateWithIdAttribute(mapping, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType, mapping, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"TwoWayRelationContainerIsEntityType|Container of bidirectional association: thatRelation must be entity type",
 				"RelationOfEntityTypeTargetsEntityType|"
@@ -1680,9 +2007,19 @@ public class EsmValidationStructureTest {
 		e1.getRelations().add(r1);
 		e2.getRelations().add(r2);
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(e1, e2)).build();
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(e1, numeric);
+		decorateWithIdAttribute(e2, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(e1, e2, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of("TwoWayRelationIsNotComposition|Bidirectional association: thisRelation(in: e1) cannot be composition."),
 				Collections.emptyList());
 	}
@@ -1713,9 +2050,19 @@ public class EsmValidationStructureTest {
 		thisRelation.setPartner(thatRelation);
 		thatRelation.setPartner(thisRelation);
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType)).build();
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(thisType, numeric);
+		decorateWithIdAttribute(thatType, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"AggregationOnBothSidesAreNotAllowed|Partner of bidirectional association: thatRelation(in: that) cannot be aggregation.",
 				"AggregationOnBothSidesAreNotAllowed|Partner of bidirectional association: thisRelation(in: this) cannot be aggregation."),
@@ -1728,7 +2075,7 @@ public class EsmValidationStructureTest {
 		log.info("Testing constraint: InheritedAndOwnSequenceNameIsUniqueInEntityType");
 
 		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
-		DataMember property1 = newDataMemberBuilder().withName("member1").withDataType(str)
+		DataMember property1 = newDataMemberBuilder().withName("member1").withDataType(str).withIdentifier(true)
 				.build();
 		property1.setBinding(property1);
 
@@ -1746,8 +2093,12 @@ public class EsmValidationStructureTest {
 		EntityType entityType = newEntityTypeBuilder().withName("entityType")
 				.withGeneralizations(ImmutableList.of(gen1, gen2)).withSequences(sequence2).build();
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
-
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, parent1, parent2, str))
+		
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(parent1, numeric);
+		decorateWithIdAttribute(parent2, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, parent1, parent2, str, numeric))
 				.build();
 
 		esmModel.addContent(m);
@@ -1767,8 +2118,11 @@ public class EsmValidationStructureTest {
 		EntitySequence sequence = newEntitySequenceBuilder().withName("sequence").withInitialValue(-5).build();
 
 		entityType.getSequences().add(sequence);
-
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
+		
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, numeric)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(
@@ -1788,7 +2142,10 @@ public class EsmValidationStructureTest {
 
 		entityType.getSequences().add(sequence);
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, numeric)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of("ValidIncrement|Increment of sequence: sequence must be greater than zero"),
@@ -1811,7 +2168,10 @@ public class EsmValidationStructureTest {
 		entityType.getSequences().add(sequence);
 		entityType.getSequences().add(sequence2);
 
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType)).build();
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(entityType, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, numeric)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(
@@ -1843,8 +2203,12 @@ public class EsmValidationStructureTest {
 		EntityType entityType = newEntityTypeBuilder().withName("entityType")
 				.withGeneralizations(ImmutableList.of(gen1, gen2)).withConstraints(constraint2).build();
 		entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
-
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, parent1, parent2, str))
+		
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(parent1, numeric);
+		decorateWithIdAttribute(parent2, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, parent1, parent2, str, numeric))
 				.build();
 
 		esmModel.addContent(m);
@@ -1997,8 +2361,13 @@ public class EsmValidationStructureTest {
 				newGeneralizationBuilder().withTarget(parent2).build(),
 				newGeneralizationBuilder().withTarget(parent3).build()));
 		
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(grandParent1, numeric);
+		decorateWithIdAttribute(grandParent2, numeric);
+		decorateWithIdAttribute(parent3, numeric);
+		
 		Model m = newModelBuilder().withName("M")
-				.withElements(ImmutableList.of(child1, child2, grandParent1, grandParent2, parent1, parent2, parent3, targetType))
+				.withElements(ImmutableList.of(child1, child2, grandParent1, grandParent2, parent1, parent2, parent3, targetType, numeric))
 				.build();
 
 		esmModel.addContent(m);
@@ -2255,9 +2624,14 @@ public class EsmValidationStructureTest {
 				newGeneralizationBuilder().withTarget(parentTO2).build(),
 				newGeneralizationBuilder().withTarget(parentTO3).build()));
 		
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(grandParent1, numeric);
+		decorateWithIdAttribute(grandParent2, numeric);
+		decorateWithIdAttribute(parent3, numeric);
+		
 		Model m = newModelBuilder().withName("M")
 				.withElements(ImmutableList.of(child1, child2, grandParent1, grandParent2, parent1, parent2, parent3, targetType,
-											childTO1, childTO2, grandParentTO1, grandParentTO2, parentTO1, parentTO2, parentTO3))
+											childTO1, childTO2, grandParentTO1, grandParentTO2, parentTO1, parentTO2, parentTO3, numeric))
 				.build();
 
 		esmModel.addContent(m);
@@ -2350,11 +2724,21 @@ public class EsmValidationStructureTest {
 				.build();
 		orderItem2.getAttributes().add(q);
 	
+		decorateWithIdAttribute(order, numeric);
+		decorateWithIdAttribute(orderDetailBase, numeric);
+		decorateWithIdAttribute(product, numeric);
+		
     	Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(
     			numeric, order, orderDetail, product, orderInfo, orderItem1, orderItem2, orderDetailBase
     			)).build();
     	
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"AllRequiredFeaturesHaveBindingIfCreatable|orderItem1 is used by create operation and excludes required features: unitPrice, quantity, products",
 				"BindingIsDefinedIfMapped|Mapped data member: quantity (in: orderItem2) must have binding."),
@@ -2404,9 +2788,19 @@ public class EsmValidationStructureTest {
 				.build();
 		thatTransfer.getRelations().add(thatBound);
 		
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType, thisTransfer, thatTransfer)).build();
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(thisType, numeric);
+		decorateWithIdAttribute(thatType, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(thisType, thatType, thisTransfer, thatTransfer, numeric)).build();
 
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(
 				ImmutableList.of(
 						"AggregationOnBothSidesAreNotAllowed|Circular aggregation found on relation: M::thisTransfer.thisBound",
@@ -2447,10 +2841,20 @@ public class EsmValidationStructureTest {
 		items.setBinding(details);
 		orderInfo.getRelations().add(items);
 		
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(order, numeric);
+		decorateWithIdAttribute(orderDetail, numeric);
+		
     	Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(
-    			order, orderDetail, orderInfo, orderItem)).build();
+    			order, orderDetail, orderInfo, orderItem, numeric)).build();
     	
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"TargetIsNotAbstractIfCreateable|Creatable relation's (items) target must be mapped to non abstract entity type: orderDetail"),
 				Collections.emptyList());
@@ -2488,13 +2892,84 @@ public class EsmValidationStructureTest {
 
 		useEntityType(order).withAttributes(member1,member2).withRelations(relation).build();
 		
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(order, numeric);
+		decorateWithIdAttribute(orderDetail, numeric);
+		
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(
-    			order, orderDetail, str)).build();
+    			order, orderDetail, str, numeric)).build();
     	
 		esmModel.addContent(m);
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon(ImmutableList.of(
 				"DerivedRelationIsSingleOrCollection|Derived relation relation in order can not be required.",
 				"DerivedDataMemberCannotBeRequired|Derived data member: nameToUpperCase in: order cannot be required."),
 				Collections.emptyList());
+	}
+	
+	@Test
+	void testAnyAndDerivedRangeValidation() throws Exception {
+		log.info("Testing: DerivedRangeHasRangeExpression, AnyRangeIsExposedByHumanActor");
+		
+		StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
+		
+		EntityType order = newEntityTypeBuilder().withName("order").build();
+		order.setMapping(newMappingBuilder().withTarget(order).build());
+		
+		EntityType orderDetail = newEntityTypeBuilder().withName("orderDetail").build();
+		orderDetail.setMapping(newMappingBuilder().withTarget(orderDetail).build());
+		
+		OneWayRelationMember relation1 = newOneWayRelationMemberBuilder().withName("relation1")
+				.withMemberType(MemberType.STORED)
+				.withRangeType(RangeType.DERIVED)
+				.withCreateable(true).withDeleteable(true).withUpdateable(true)
+				.withLower(0).withUpper(-1)
+				.withTarget(orderDetail).build();
+		relation1.setBinding(relation1);
+		
+		OneWayRelationMember relation2 = newOneWayRelationMemberBuilder().withName("relation2")
+				.withMemberType(MemberType.STORED)
+				.withRangeType(RangeType.ANY)
+				.withCreateable(true).withDeleteable(true).withUpdateable(true)
+				.withLower(0).withUpper(-1)
+				.withTarget(orderDetail).build();
+		relation2.setBinding(relation2);
+
+		useEntityType(order).withRelations(relation1, relation2).build();
+		
+		Access access1 = newAccessBuilder().withName("orders").withCreateable(true).withUpdateable(true).withTarget(order).withUpper(-1).build();
+        ActorType actor = newActorTypeBuilder().withName("human").withKind(ActorKind.HUMAN).withAccesses(access1).build();
+        
+        Access access2 = newAccessBuilder().withName("orders").withCreateable(true).withUpdateable(true).withTarget(order).withUpper(-1).build();
+        ActorType systemActor = newActorTypeBuilder().withName("system").withKind(ActorKind.SYSTEM).withAccesses(access2).build();
+		
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		decorateWithIdAttribute(order, numeric);
+		decorateWithIdAttribute(orderDetail, numeric);
+		
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(
+    			order, orderDetail, str, numeric, actor, systemActor)).build();
+    	
+		esmModel.addContent(m);
+    	
+		runEpsilon(ImmutableList.of(
+				"DerivedRangeHasRangeExpression|Range expression of DERIVED range reference: order.relation1 must be defined"),
+				ImmutableList.of(
+						"AnyRangeIsExposedByHumanActor|ANY range reference: order.relation2 is exposed by both HUMAN and SYSTEM actors."));
+	}
+	
+	private static void decorateWithIdAttribute(EntityType entityType, NumericType type) {
+		DataMember id = newDataMemberBuilder()
+				.withName(entityType.getName() + "ID")
+				.withDataType(type)
+				.withIdentifier(true)
+				.build();
+		id.setBinding(id);
+		useEntityType(entityType).withAttributes(id).build();
 	}
 }

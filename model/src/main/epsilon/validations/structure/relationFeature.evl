@@ -46,5 +46,17 @@ context ESM!RelationFeature {
 		check: self.isAggregation()
 		message: "Unmapped transfer object type: " + self.eContainer.name + " can only have aggregation kind relations. " + self.name + " is not aggregation."
 	}
+	
+	constraint DerivedRangeHasRangeExpression {
+	   guard: self.rangeType == ESM!RangeType#DERIVED
+	   check: self.rangeExpression.isDefined() and self.rangeExpression.trim().length() > 0
+	   message: "Range expression of DERIVED range reference: " + self.eContainer.name + "." + self.name + " must be defined"
+	}
+	
+	critique AnyRangeIsExposedByHumanActor {
+       guard: self.rangeType == ESM!RangeType#ANY
+       check: not (esmUtils.isExposedByHumanActorKind(self.eContainer) and esmUtils.isExposedBySystemActorKind(self.eContainer))
+       message: "ANY range reference: " + self.eContainer.name + "." + self.name + " is exposed by both HUMAN and SYSTEM actors."
+    }
 }
     

@@ -4,6 +4,7 @@ import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilder
 import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newOperationBuilder;
 import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newParameterBuilder;
 import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newActorTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newAccessBuilder;
 import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newClaimBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newDataMemberBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newEntityTypeBuilder;
@@ -33,6 +34,7 @@ import com.google.common.collect.ImmutableList;
 
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
+import hu.blackbelt.judo.meta.esm.accesspoint.Access;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorKind;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
@@ -45,11 +47,14 @@ import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
+import hu.blackbelt.judo.meta.esm.structure.RangeType;
 import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
 import hu.blackbelt.judo.meta.esm.structure.RelationKind;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
+import hu.blackbelt.judo.meta.esm.type.Type;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
@@ -83,7 +88,7 @@ public class EsmUtilsTest {
     void testGetInheritedOperationImplementationsByName() throws Exception {
 
         final String operationName = "operation";
-
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
         Operation operation0 = newOperationBuilder().withName(operationName)
                 .withOperationType(OperationType.ABSTRACT)
                 .withBinding("")
@@ -95,6 +100,7 @@ public class EsmUtilsTest {
         		.withAbstract_(true)
         		.build();
         base.setMapping(newMappingBuilder().withTarget(base).build());
+        decorateWithIdAttribute(base, numeric);
 
         Operation operation1 = newOperationBuilder().withName(operationName)
                 .withBody("//todo")
@@ -130,7 +136,7 @@ public class EsmUtilsTest {
         child.getGeneralizations().add(newGeneralizationBuilder().withTarget(parent1).build());
         child.getGeneralizations().add(newGeneralizationBuilder().withTarget(parent2).build());
 
-        Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(base, child, parent1, parent2)).build();
+        Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(base, child, parent1, parent2, numeric)).build();
 
         esmModel.addContent(m);
         
@@ -146,9 +152,11 @@ public class EsmUtilsTest {
     	
     	EntityType order = newEntityTypeBuilder().withName("order").build();
     	order.setMapping(newMappingBuilder().withTarget(order).build());
+    	decorateWithIdAttribute(order, numeric);
     	
     	EntityType orderDetailBase = newEntityTypeBuilder().withName("orderDetailBase").build();
     	orderDetailBase.setMapping(newMappingBuilder().withTarget(orderDetailBase).build());
+    	decorateWithIdAttribute(orderDetailBase, numeric);
     	
     	EntityType orderDetail = newEntityTypeBuilder().withName("orderDetail")
     			.withGeneralizations(newGeneralizationBuilder().withTarget(orderDetailBase)).build();
@@ -156,6 +164,7 @@ public class EsmUtilsTest {
     	
     	EntityType product = newEntityTypeBuilder().withName("product").build();
     	product.setMapping(newMappingBuilder().withTarget(product).build());
+    	decorateWithIdAttribute(product, numeric);
     	
     	TransferObjectType orderInfo = newTransferObjectTypeBuilder().withName("orderInfo").withMapping(newMappingBuilder().withTarget(order).build()).build();
     	TransferObjectType orderItemBase = newTransferObjectTypeBuilder().withName("orderItemBase").withMapping(newMappingBuilder().withTarget(orderDetailBase).build()).build();
@@ -216,6 +225,11 @@ public class EsmUtilsTest {
     	
     	esmModel.addContent(m);
     	
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
     	runEpsilon();
     	Set<String> actual = EsmUtils.getUnboundRequiredFeaturesOfMappingTarget(orderItem);
     	Set<String> expected = new HashSet<>();
@@ -227,28 +241,37 @@ public class EsmUtilsTest {
     void testGetAllExposedTransferObjectTypesFromAccessPoint() throws Exception {
     	
     	NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
-
     	
     	EntityType e0 = newEntityTypeBuilder().withName("E0").build();
     	e0.setMapping(newMappingBuilder().withTarget(e0).build());
+    	decorateWithIdAttribute(e0, numeric);
     	EntityType e1 = newEntityTypeBuilder().withName("E1").build();
     	e1.setMapping(newMappingBuilder().withTarget(e1).build());
+    	decorateWithIdAttribute(e1, numeric);
     	EntityType e2 = newEntityTypeBuilder().withName("E2").withGeneralizations(newGeneralizationBuilder().withTarget(e1).build()).build();
     	e2.setMapping(newMappingBuilder().withTarget(e2).build());
+    	decorateWithIdAttribute(e2, numeric);
     	EntityType e3 = newEntityTypeBuilder().withName("E3").build();
     	e3.setMapping(newMappingBuilder().withTarget(e3).build());
+    	decorateWithIdAttribute(e3, numeric);
     	EntityType e4 = newEntityTypeBuilder().withName("E4").withGeneralizations(newGeneralizationBuilder().withTarget(e3).build()).build();
     	e4.setMapping(newMappingBuilder().withTarget(e4).build());
+    	decorateWithIdAttribute(e4, numeric);
     	EntityType e5 = newEntityTypeBuilder().withName("E5").withGeneralizations(newGeneralizationBuilder().withTarget(e2).build(),newGeneralizationBuilder().withTarget(e4).build()).build();
     	e5.setMapping(newMappingBuilder().withTarget(e5).build());
+    	decorateWithIdAttribute(e5, numeric);
     	EntityType e6 = newEntityTypeBuilder().withName("E6").build();
     	e6.setMapping(newMappingBuilder().withTarget(e6).build());
+    	decorateWithIdAttribute(e6, numeric);
     	EntityType e7 = newEntityTypeBuilder().withName("E7").withGeneralizations(newGeneralizationBuilder().withTarget(e6).build()).build();
     	e7.setMapping(newMappingBuilder().withTarget(e7).build());
+    	decorateWithIdAttribute(e7, numeric);
     	EntityType e8 = newEntityTypeBuilder().withName("E8").build();
     	e8.setMapping(newMappingBuilder().withTarget(e8).build());
+    	decorateWithIdAttribute(e8, numeric);
     	EntityType e9 = newEntityTypeBuilder().withName("E9").withGeneralizations(newGeneralizationBuilder().withTarget(e8).build()).build();
     	e9.setMapping(newMappingBuilder().withTarget(e9).build());
+    	decorateWithIdAttribute(e9, numeric);
     	
     	TransferObjectType ap = newTransferObjectTypeBuilder().withName("AP").build();
     	ap.setMapping(newMappingBuilder().withTarget(e0).build());
@@ -265,6 +288,7 @@ public class EsmUtilsTest {
     	
     	ActorType actor = newActorTypeBuilder().withName("actor").withPrincipal(ap)
     			.withClaims(newClaimBuilder().withAttribute(boundId).build())
+    			.withManaged(false)
     			.build();
     	useTransferObjectType(ap).withActorType(actor).build();
     	
@@ -287,72 +311,86 @@ public class EsmUtilsTest {
     	TransferObjectType t9 = newTransferObjectTypeBuilder().withName("T9").withGeneralizations(newGeneralizationBuilder().withTarget(t8).build()).build();
     	t9.setMapping(newMappingBuilder().withTarget(e9).build());
     	
-    	OneWayRelationMember e0e5 = newOneWayRelationMemberBuilder().withName("e0e5").withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember e0e5 = newOneWayRelationMemberBuilder().withName("e0e5")
+    			.withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(e5).build();
     	e0e5.setBinding(e0e5);
     	e0.getRelations().add(e0e5);
     	
-    	OneWayRelationMember e0e9 = newOneWayRelationMemberBuilder().withName("e0e9").withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember e0e9 = newOneWayRelationMemberBuilder().withName("e0e9")
+    			.withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(e9).build();
     	e0e9.setBinding(e0e9);
     	e0.getRelations().add(e0e9);
     	
-    	OneWayRelationMember e3e6 = newOneWayRelationMemberBuilder().withName("e3e6").withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember e3e6 = newOneWayRelationMemberBuilder().withName("e3e6")
+    			.withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(e6).build();
     	e3e6.setBinding(e3e6);
     	e3.getRelations().add(e3e6);
     	
-    	OneWayRelationMember e5e4 = newOneWayRelationMemberBuilder().withName("e5e4").withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember e5e4 = newOneWayRelationMemberBuilder().withName("e5e4")
+    			.withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(e4).build();
     	e5e4.setBinding(e5e4);
     	e5.getRelations().add(e5e4);
     	
-    	OneWayRelationMember e6e5 = newOneWayRelationMemberBuilder().withName("e6e5").withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember e6e5 = newOneWayRelationMemberBuilder().withName("e6e5")
+    			.withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(e5).build();
     	e6e5.setBinding(e6e5);
     	e6.getRelations().add(e6e5);
     	
-    	OneWayRelationMember e8e7 = newOneWayRelationMemberBuilder().withName("e0e9").withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember e8e7 = newOneWayRelationMemberBuilder().withName("e0e9")
+    			.withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(e7).build();
     	e8e7.setBinding(e8e7);
     	e8.getRelations().add(e8e7);
     	
-    	OneWayRelationMember e1e9 = newOneWayRelationMemberBuilder().withName("e1e9").withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember e1e9 = newOneWayRelationMemberBuilder().withName("e1e9")
+    			.withMemberType(MemberType.STORED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(e9).build();
     	e1e9.setBinding(e1e9);
     	e1.getRelations().add(e1e9);
     	
-    	OneWayRelationMember t0t5 = newOneWayRelationMemberBuilder().withName("t0t5").withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember t0t5 = newOneWayRelationMemberBuilder().withName("t0t5")
+    			.withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(t5).build();
     	t0t5.setBinding(e0e5);
     	ap.getRelations().add(t0t5);
     	
-    	OneWayRelationMember t0t9 = newOneWayRelationMemberBuilder().withName("t0t9").withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember t0t9 = newOneWayRelationMemberBuilder().withName("t0t9")
+    			.withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(t9).build();
     	t0t9.setBinding(e0e9);
     	ap.getRelations().add(t0t9);
     	
-    	OneWayRelationMember t3t6 = newOneWayRelationMemberBuilder().withName("t3t6").withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember t3t6 = newOneWayRelationMemberBuilder().withName("t3t6")
+    			.withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(t6).build();
     	t3t6.setBinding(e3e6);
     	t3.getRelations().add(t3t6);
     	
-    	OneWayRelationMember t5t4 = newOneWayRelationMemberBuilder().withName("t5t4").withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember t5t4 = newOneWayRelationMemberBuilder().withName("t5t4")
+    			.withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(t4).build();
     	t5t4.setBinding(e5e4);
     	t5.getRelations().add(t5t4);
     	
-    	OneWayRelationMember t6t5 = newOneWayRelationMemberBuilder().withName("t6t5").withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember t6t5 = newOneWayRelationMemberBuilder().withName("t6t5")
+    			.withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(t5).build();
     	t6t5.setBinding(e6e5);
     	t6.getRelations().add(t6t5);
     	
-    	OneWayRelationMember t8t7 = newOneWayRelationMemberBuilder().withName("t8t7").withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember t8t7 = newOneWayRelationMemberBuilder().withName("t8t7")
+    			.withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(t7).build();
     	t8t7.setBinding(e8e7);
     	t8.getRelations().add(t8t7);
     	
-    	OneWayRelationMember t1t9 = newOneWayRelationMemberBuilder().withName("t1t9").withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
+    	OneWayRelationMember t1t9 = newOneWayRelationMemberBuilder().withName("t1t9")
+    			.withMemberType(MemberType.MAPPED).withRelationKind(RelationKind.ASSOCIATION).withLower(0).withUpper(1)
     			.withTarget(t9).build();
     	t1t9.setBinding(e1e9);
     	t1.getRelations().add(t1t9);
@@ -360,6 +398,11 @@ public class EsmUtilsTest {
     	Model m = newModelBuilder().withName("M").withElements(numeric,e0,e1,e2,e3,e4,e5,e6,e7,e8,e9,ap,actor,t1,t2,t3,t4,t5,t6,t7,t8,t9).build();
     	
     	esmModel.addContent(m);
+    	
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
     	
     	runEpsilon();
     	
@@ -378,21 +421,29 @@ public class EsmUtilsTest {
 	@Test
 	void testGetAllExposedTransferObjectRelationFromAccessPointRelation() throws Exception {
 
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+		
 		EntityType base1 = newEntityTypeBuilder().withName("base1").build();
 		base1.setMapping(newMappingBuilder().withTarget(base1).build());
+		decorateWithIdAttribute(base1, numeric);
 		EntityType base2 = newEntityTypeBuilder().withName("base2").build();
 		base2.setMapping(newMappingBuilder().withTarget(base2).build());
+		decorateWithIdAttribute(base2, numeric);
 		EntityType base3 = newEntityTypeBuilder().withName("base3").build();
 		base3.setMapping(newMappingBuilder().withTarget(base3).build());
+		decorateWithIdAttribute(base3, numeric);
 		
 		EntityType e0 = newEntityTypeBuilder().withName("E0").build();
 		e0.setMapping(newMappingBuilder().withTarget(e0).build());
 		EntityType e1 = newEntityTypeBuilder().withName("E1").build();
 		e1.setMapping(newMappingBuilder().withTarget(e1).build());
+		decorateWithIdAttribute(e1, numeric);
 		EntityType e2 = newEntityTypeBuilder().withName("E2").build();
 		e2.setMapping(newMappingBuilder().withTarget(e2).build());
+		decorateWithIdAttribute(e2, numeric);
 		EntityType e3 = newEntityTypeBuilder().withName("E3").build();
 		e3.setMapping(newMappingBuilder().withTarget(e3).build());
+		decorateWithIdAttribute(e3, numeric);
 		EntityType e4 = newEntityTypeBuilder().withName("E4").withGeneralizations(newGeneralizationBuilder().withTarget(base2).build()).build();
 		e4.setMapping(newMappingBuilder().withTarget(e4).build());
 		EntityType e5 = newEntityTypeBuilder().withName("E5").withGeneralizations(newGeneralizationBuilder().withTarget(base1).build(),newGeneralizationBuilder().withTarget(base3).build()).build();
@@ -412,10 +463,10 @@ public class EsmUtilsTest {
         		.withName("actor")
     			.withPrincipal(ap)
     			.withRealm("sandbox")
+    			.withManaged(false)
     			.build();
     	useTransferObjectType(ap).withActorType(actor).build();
 		
-    	NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
         DataMember id = newDataMemberBuilder().withName("id").withDataType(numeric).withMemberType(MemberType.STORED).withRequired(true).withIdentifier(true).build();
     	id.setBinding(id);
     	e0.getAttributes().add(id);
@@ -491,7 +542,12 @@ public class EsmUtilsTest {
 
 		Model m = newModelBuilder().withName("M").withElements(ap, e0, e1, e2, e3, e4, e5, ap, t1, t2, t3, t4, t5, base1, base2, base3, baseT1, baseT2, baseT3, actor, numeric).build();
 		esmModel.addContent(m);
-
+		
+    	EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+    		r.setRangeType(RangeType.DERIVED);
+    		r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+    	});
+    	
 		runEpsilon();
 
 		Map<RelationFeature, Set<TransferObjectType>> availableTransferObjects = EsmUtils.getAllTransferObjectTypesExposedByAccessPointRelations(ap);
@@ -555,16 +611,23 @@ public class EsmUtilsTest {
     @Test
     void testgetAllDescendantsOfTransferObjectType() throws Exception {
     	
+    	NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+    	
     	EntityType e1 = newEntityTypeBuilder().withName("E1").build();
     	e1.setMapping(newMappingBuilder().withTarget(e1).build());
+    	decorateWithIdAttribute(e1, numeric);
     	EntityType e2 = newEntityTypeBuilder().withName("E2").withGeneralizations(newGeneralizationBuilder().withTarget(e1).build()).build();
     	e2.setMapping(newMappingBuilder().withTarget(e2).build());
+    	decorateWithIdAttribute(e2, numeric);
     	EntityType e5 = newEntityTypeBuilder().withName("E5").withGeneralizations(newGeneralizationBuilder().withTarget(e2).build()).build();
     	e5.setMapping(newMappingBuilder().withTarget(e5).build());
+    	decorateWithIdAttribute(e5, numeric);
     	EntityType e6 = newEntityTypeBuilder().withName("E6").build();
     	e6.setMapping(newMappingBuilder().withTarget(e6).build());
+    	decorateWithIdAttribute(e6, numeric);
     	EntityType e7 = newEntityTypeBuilder().withName("E7").withGeneralizations(newGeneralizationBuilder().withTarget(e6).build()).build();
     	e7.setMapping(newMappingBuilder().withTarget(e7).build());
+    	decorateWithIdAttribute(e7, numeric);
 
     	TransferObjectType t1 = newTransferObjectTypeBuilder().withName("T1").build();
     	t1.setMapping(newMappingBuilder().withTarget(e1).build());
@@ -577,7 +640,7 @@ public class EsmUtilsTest {
     	TransferObjectType t7 = newTransferObjectTypeBuilder().withName("T7").withGeneralizations(newGeneralizationBuilder().withTarget(t6).build()).build();
     	t7.setMapping(newMappingBuilder().withTarget(e7).build());
     	
-    	Model m = newModelBuilder().withName("M").withElements(e1,e2,e5,e6,e7,t1,t2,t5,t6,t7).build();
+    	Model m = newModelBuilder().withName("M").withElements(e1,e2,e5,e6,e7,t1,t2,t5,t6,t7,numeric).build();
     	
     	esmModel.addContent(m);
     	
@@ -690,6 +753,9 @@ public class EsmUtilsTest {
         
         ActorType actor = newActorTypeBuilder().withRealm("public").withKind(ActorKind.HUMAN).build();
         
+        Access access = newAccessBuilder().withName("order").withCreateable(true).withUpdateable(true).withTarget(internationalOrder).withUpper(-1).build();
+        ActorType systemActor = newActorTypeBuilder().withRealm("system").withKind(ActorKind.SYSTEM).withAccesses(access).build();
+        
         TransferObjectType application = newTransferObjectTypeBuilder()
                 .withName("OrderApplication")
                 .withActorType(actor)
@@ -753,14 +819,14 @@ public class EsmUtilsTest {
         
 		Model model = newModelBuilder()
 				.withName("SimpleOrder")
-				.withElements(order,internationalOrder,returnedItem,donatedItem,application,actor)
+				.withElements(order,internationalOrder,returnedItem,donatedItem,application,actor,systemActor)
 				.build();
 		
 		return model;
     }
     
     @Test
-	public void testIsInputOrOutputType() throws Exception {
+	public void testIsInputOrOutputTypeAndIsExposedByHumanOrSystemActorKind() throws Exception {
         
     	Model model = createSimpleOrderModelUtilsTesting();
     	
@@ -775,6 +841,9 @@ public class EsmUtilsTest {
 		assertTrue(esmUtils.isExposedByHumanActorKind(donatedItem));
 		assertTrue(esmUtils.isUiOutputType(donatedItem));
 		assertFalse(esmUtils.isUiInputType(donatedItem));
+		
+		TransferObjectType intOrder = EsmUtils.getAllContents(model,TransferObjectType.class).filter(t -> t.getName().equals("InternationalOrder")).findAny().get();
+		assertTrue(esmUtils.isExposedBySystemActorKind(intOrder));
     }
 
 	@Test
@@ -824,5 +893,15 @@ public class EsmUtilsTest {
 		assertTrue(EsmUtils.isGetTemplateSupported(e1));
 		assertFalse(EsmUtils.isGetTemplateSupported(e2));
 		assertFalse(EsmUtils.isGetTemplateSupported(t2));
+	}
+	
+	private static void decorateWithIdAttribute(EntityType entityType, NumericType type) {
+		DataMember id = newDataMemberBuilder()
+				.withName(entityType.getName() + "ID")
+				.withDataType(type)
+				.withIdentifier(true)
+				.build();
+		id.setBinding(id);
+		useEntityType(entityType).withAttributes(id).build();
 	}
 }
