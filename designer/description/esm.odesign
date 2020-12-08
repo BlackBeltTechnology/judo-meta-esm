@@ -4201,16 +4201,6 @@
         </controls>
       </groups>
       <groups name="Operation::ImplementationGroup" labelExpression="aql:'Implementation of ' + self.getMember().getDisplayLabel()" domainClass="operation::OperationReference" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:RadioDescription" name="stateful" labelExpression="Stateful:" helpExpression="Stateful flag set to false indicates that the operation does not change, create or delete any entity instance. This flag helps the JUDO architecture to provide better performing application." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().stateful" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember()">
-              <subModelOperations xsi:type="tool_1:SetValue" featureName="stateful" valueExpression="var:newValue"/>
-            </firstModelOperations>
-          </initialOperation>
-          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
         <controls xsi:type="properties:RadioDescription" name="customImplementation" labelExpression="Custom implementation:" helpExpression="If custom implementation is set to yes, the operation body is required to be implemented in Java. If custom implementation is set to no, the operation is implemented as JCL in the Body property of the operation." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().customImplementation" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember()">
