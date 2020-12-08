@@ -387,7 +387,7 @@
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
-          <ownedTools xsi:type="tool:NodeCreationDescription" documentation="An operation that has no output value is called an action.&#xA;&#xA;The operation is a piece of code (script) that is executed when the operation is invoked." name="createInitializer" label="Initializer" nodeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='OperationCompartment']/@subNodeMappings[name='Operation']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/initializer.gif" extraMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']">
+          <ownedTools xsi:type="tool:NodeCreationDescription" documentation="An operation that has no output value is called an action.&#xA;&#xA;The operation is a piece of code (script) that is executed when the operation is invoked." name="createInitializer" label="Initializer" nodeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='OperationCompartment']/@subNodeMappings[name='Operation'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferOperationCompartment']/@subNodeMappings[name='TransferOperation']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/initializer.gif" extraMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']">
             <variable name="container"/>
             <viewVariable name="containerView"/>
             <initialOperation>
@@ -4247,8 +4247,16 @@
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="operationType" valueExpression="aql:newValue"/>
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.operationType &lt;> operation::OperationType::STATIC">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="initializer" valueExpression="aql:false"/>
+              </subModelOperations>
             </firstModelOperations>
           </initialOperation>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="Operation::TransferObjectPropertiesGroup::Initializer" extends="//@extensions.1/@categories.1/@groups.0/@controls.2">
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
         </controls>
         <controls xsi:type="properties:ButtonDescription" name="editOperationBody" extends="//@extensions.1/@categories.1/@groups.0/@controls.3"/>
       </groups>
