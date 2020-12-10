@@ -573,12 +573,6 @@
       </attributes>
       <mapping xmi:id="_JYpGw-q1EemUZMITjXqp8w" target="_JYpGu-q1EemUZMITjXqp8w" filter=""/>
     </elements>
-    <elements xsi:type="structure:EntityType" xmi:id="_sRDG2_KfEeqHK7TZJcAcOA" name="Initializer">
-      <mapping xmi:id="_sRDG3PKfEeqHK7TZJcAcOA" target="_sRDG2_KfEeqHK7TZJcAcOA"/>
-      <operations xmi:id="_sRDG3fKfEeqHK7TZJcAcOA" name="startupInitializer" body="" operationType="STATIC" binding="" initializer="true">
-        <inherited xmi:id="_sRDG3vKfEeqHK7TZJcAcOA"/>
-      </operations>
-    </elements>
   </elements>
   <elements xsi:type="namespace:Package" xmi:id="_JYpGxOq1EemUZMITjXqp8w" name="services">
     <elements xsi:type="structure:TransferObjectType" xmi:id="_JYpGxeq1EemUZMITjXqp8w" name="CategoryInfo">
@@ -656,7 +650,7 @@
       </attributes>
       <generalizations xmi:id="_sREU8PKfEeqHK7TZJcAcOA" target="_s8FI9f8MEem4dONaAfrVDg"/>
       <mapping xmi:id="_s8DT5_8MEem4dONaAfrVDg" target="_JYnRjeq1EemUZMITjXqp8w"/>
-      <operations xmi:id="_sREU8fKfEeqHK7TZJcAcOA" name="shipAll" operationType="STATIC" binding="">
+      <operations xmi:id="_sREU8fKfEeqHK7TZJcAcOA" name="shipAll" customImplementation="false" body="/* TODO */" operationType="STATIC" binding="">
         <inherited xmi:id="_sREU8vKfEeqHK7TZJcAcOA"/>
       </operations>
       <operations xmi:id="_sREU8_KfEeqHK7TZJcAcOA" name="deleteAllCancelled" customImplementation="false" body="/* TODO */" operationType="STATIC" binding="">
