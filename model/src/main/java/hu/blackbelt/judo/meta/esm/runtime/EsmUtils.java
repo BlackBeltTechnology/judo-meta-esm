@@ -39,6 +39,7 @@ import hu.blackbelt.judo.meta.esm.structure.RelationFeatureReference;
 import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
+import hu.blackbelt.judo.meta.esm.ui.Container;
 import hu.blackbelt.judo.meta.esm.ui.TabularReferenceField;
 
 public class EsmUtils {
@@ -1251,6 +1252,22 @@ public class EsmUtils {
             return getAllContents(transferObjectType, ReferenceTypedElement.class).anyMatch(r -> isCreateSupported(r) && r.getTarget().equals(transferObjectType));
     }
 
+    public static Set<Container> getAllInnerFrameContainers(final Container container) {
+        final Set<Container> found = new HashSet<>();
+        addInnerFrameContainers(container, found);
+        return found;
+    }
+
+    private static void addInnerFrameContainers(Container container, Set<Container> found) {
+        final Set<Container> newContainers = container.getComponents().stream()
+        		.filter(c -> c instanceof Container)
+                .map(c -> (Container) c)
+                .filter(c -> ((Container) c).isFrame())
+                .collect(Collectors.toSet());
+        found.addAll(newContainers);
+        newContainers.forEach(c -> addInnerFrameContainers(c, found));
+    }
+    
     /**
      * Rate of two doubles. Used to check consistency of duration units.
      */

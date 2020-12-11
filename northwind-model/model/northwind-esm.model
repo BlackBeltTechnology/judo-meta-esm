@@ -584,7 +584,7 @@
       </attributes>
       <mapping xmi:id="_s8Cswv8MEem4dONaAfrVDg" target="_JYmDcOq1EemUZMITjXqp8w" filter=""/>
       <form xmi:id="_sRDt4_KfEeqHK7TZJcAcOA" name="CategoryInfoForm" label="CategoryInfoForm" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
-        <components xsi:type="ui:Group" xmi:id="_sRDt5PKfEeqHK7TZJcAcOA" name="Content" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="15" stretch="BOTH">
+        <components xsi:type="ui:Group" xmi:id="_sRDt5PKfEeqHK7TZJcAcOA" name="Content" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="15" stretch="BOTH">
           <components xsi:type="ui:DataField" xmi:id="_sRDt5fKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" iconName="text_fields" col="15" stretch="BOTH" dataFeature="_s8Csvv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" row="5"/>
           <components xsi:type="ui:TabularReferenceField" xmi:id="_sRDt5vKfEeqHK7TZJcAcOA" name="products" label="products" row="5" col="15" stretch="BOTH" relationFeature="_sRDt4PKfEeqHK7TZJcAcOA" targetDefinedTabular="true">
             <columns xsi:type="ui:DataColumn" xmi:id="_sRDt5_KfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" visible="true" dataFeature="_sREVLfKfEeqHK7TZJcAcOA"/>
@@ -592,7 +592,7 @@
             <columns xsi:type="ui:DataColumn" xmi:id="_sRDt6fKfEeqHK7TZJcAcOA" name="weight" label="weight" visible="true" dataFeature="_sREVMPKfEeqHK7TZJcAcOA"/>
           </components>
         </components>
-        <components xsi:type="ui:Group" xmi:id="_sRDt6vKfEeqHK7TZJcAcOA" name="Buttons" layout="HORIZONTAL" horizontal="SPACE_AROUND" vertical="TOP" frame="true" col="15" stretch="HORIZONTAL">
+        <components xsi:type="ui:Group" xmi:id="_sRDt6vKfEeqHK7TZJcAcOA" name="Buttons" layout="HORIZONTAL" horizontal="SPACE_AROUND" vertical="TOP" frame="false" col="15" stretch="HORIZONTAL">
           <components xsi:type="ui:ActionButton" xmi:id="_sRDt6_KfEeqHK7TZJcAcOA" name="cancelButton" label="Cancel" iconName="clear" col="15" stretch="BOTH" action="CANCEL"/>
           <components xsi:type="ui:ActionButton" xmi:id="_sRDt7PKfEeqHK7TZJcAcOA" name="submitButton" label="Submit" iconName="done" col="15" stretch="BOTH" action="SUBMIT"/>
         </components>
@@ -600,7 +600,7 @@
       <table xmi:id="_sRDt7fKfEeqHK7TZJcAcOA" name="CategoryInfoTable" label="Categories" iconName="category">
         <columns xsi:type="ui:DataColumn" xmi:id="_sRDt7vKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" visible="true" dataFeature="_s8Csvv8MEem4dONaAfrVDg"/>
       </table>
-      <view xmi:id="_sRDt7_KfEeqHK7TZJcAcOA" name="CategoryView" label="CategoryView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
+      <view xmi:id="_sRDt7_KfEeqHK7TZJcAcOA" name="CategoryView" label="CategoryView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
         <components xsi:type="ui:DataField" xmi:id="_sRDt8PKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" iconName="text_fields" col="15" stretch="BOTH" dataFeature="_s8Csvv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" row="5"/>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_sRDt8fKfEeqHK7TZJcAcOA" name="products" label="products" row="5" col="15" stretch="BOTH" relationFeature="_sRDt4PKfEeqHK7TZJcAcOA" targetDefinedTabular="true">
           <columns xsi:type="ui:DataColumn" xmi:id="_sRDt8vKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" visible="true" dataFeature="_sREVLfKfEeqHK7TZJcAcOA"/>
@@ -620,12 +620,12 @@
         <inherited xmi:id="_sRDt9_KfEeqHK7TZJcAcOA"/>
       </attributes>
       <form xmi:id="_sRDt-PKfEeqHK7TZJcAcOA" name="CommentForm" label="CommentForm" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
-        <components xsi:type="ui:Group" xmi:id="_sRDt-fKfEeqHK7TZJcAcOA" name="Content" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="15" stretch="BOTH">
+        <components xsi:type="ui:Group" xmi:id="_sRDt-fKfEeqHK7TZJcAcOA" name="Content" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="15" stretch="BOTH">
           <components xsi:type="ui:DataField" xmi:id="_sRDt-vKfEeqHK7TZJcAcOA" name="note" label="note" iconName="text_fields" col="15" stretch="BOTH" dataFeature="_s8DTwP8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" row="5"/>
           <components xsi:type="ui:DataField" xmi:id="_sRDt-_KfEeqHK7TZJcAcOA" name="author" label="author" iconName="text_fields" col="15" stretch="BOTH" dataFeature="_s8DTxP8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" row="5"/>
           <components xsi:type="ui:DataField" xmi:id="_sRDt_PKfEeqHK7TZJcAcOA" name="timestamp" label="timestamp" iconName="schedule" col="15" stretch="BOTH" dataFeature="_s8DTyP8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" row="5"/>
         </components>
-        <components xsi:type="ui:Group" xmi:id="_sRDt_fKfEeqHK7TZJcAcOA" name="Buttons" layout="HORIZONTAL" horizontal="SPACE_AROUND" vertical="TOP" frame="true" col="15" stretch="HORIZONTAL">
+        <components xsi:type="ui:Group" xmi:id="_sRDt_fKfEeqHK7TZJcAcOA" name="Buttons" layout="HORIZONTAL" horizontal="SPACE_AROUND" vertical="TOP" frame="false" col="15" stretch="HORIZONTAL">
           <components xsi:type="ui:ActionButton" xmi:id="_sRDt_vKfEeqHK7TZJcAcOA" name="cancelButton" label="Cancel" iconName="clear" col="15" stretch="BOTH" action="CANCEL"/>
           <components xsi:type="ui:ActionButton" xmi:id="_sRDt__KfEeqHK7TZJcAcOA" name="submitButton" label="Submit" iconName="done" col="15" stretch="BOTH" action="SUBMIT"/>
         </components>
@@ -635,7 +635,7 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_sRDuAvKfEeqHK7TZJcAcOA" name="author" label="author" visible="true" dataFeature="_s8DTxP8MEem4dONaAfrVDg"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_sRDuA_KfEeqHK7TZJcAcOA" name="timestamp" label="timestamp" visible="true" dataFeature="_s8DTyP8MEem4dONaAfrVDg"/>
       </table>
-      <view xmi:id="_sRDuBPKfEeqHK7TZJcAcOA" name="CommentView" label="CommentView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
+      <view xmi:id="_sRDuBPKfEeqHK7TZJcAcOA" name="CommentView" label="CommentView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
         <components xsi:type="ui:DataField" xmi:id="_sRDuBfKfEeqHK7TZJcAcOA" name="note" label="note" iconName="text_fields" col="15" stretch="BOTH" dataFeature="_s8DTwP8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" row="5"/>
         <components xsi:type="ui:DataField" xmi:id="_sRDuBvKfEeqHK7TZJcAcOA" name="author" label="author" iconName="text_fields" col="15" stretch="BOTH" dataFeature="_s8DTxP8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" row="5"/>
         <components xsi:type="ui:DataField" xmi:id="_sRDuB_KfEeqHK7TZJcAcOA" name="timestamp" label="timestamp" iconName="schedule" col="15" stretch="BOTH" dataFeature="_s8DTyP8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" row="5"/>
@@ -657,7 +657,7 @@
         <inherited xmi:id="_sREU9PKfEeqHK7TZJcAcOA"/>
       </operations>
       <form xmi:id="_sREU9fKfEeqHK7TZJcAcOA" name="InternationalOrderInfoForm" label="InternationalOrderInfoForm" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
-        <components xsi:type="ui:Group" xmi:id="_sREU9vKfEeqHK7TZJcAcOA" name="Content" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="12" stretch="BOTH">
+        <components xsi:type="ui:Group" xmi:id="_sREU9vKfEeqHK7TZJcAcOA" name="Content" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="BOTH">
           <components xsi:type="ui:DataField" xmi:id="_bkKjsDSTEeuqJdxygIlDEw" name="orderDate" iconName="schedule" col="2" stretch="BOTH" dataFeature="_sRE8MfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" row="5"/>
           <components xsi:type="ui:DataField" xmi:id="_bkKjsTSTEeuqJdxygIlDEw" name="totalWeight" iconName="dialpad" col="2" stretch="BOTH" dataFeature="_sRFjEfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" row="5"/>
           <components xsi:type="ui:DataField" xmi:id="_bkKjsjSTEeuqJdxygIlDEw" name="totalPrice" iconName="dialpad" col="2" stretch="BOTH" dataFeature="_sRE8NPKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" row="5"/>
@@ -683,7 +683,7 @@
             <columns xsi:type="ui:DataColumn" xmi:id="_bkMY5TSTEeuqJdxygIlDEw" name="timestamp" label="timestamp" visible="true" dataFeature="_sRDt9_KfEeqHK7TZJcAcOA"/>
           </components>
         </components>
-        <components xsi:type="ui:Group" xmi:id="_sREVDPKfEeqHK7TZJcAcOA" name="Buttons" layout="HORIZONTAL" horizontal="SPACE_AROUND" vertical="TOP" frame="true" col="15" stretch="HORIZONTAL">
+        <components xsi:type="ui:Group" xmi:id="_sREVDPKfEeqHK7TZJcAcOA" name="Buttons" layout="HORIZONTAL" horizontal="SPACE_AROUND" vertical="TOP" frame="false" col="15" stretch="HORIZONTAL">
           <components xsi:type="ui:ActionButton" xmi:id="_sREVDfKfEeqHK7TZJcAcOA" name="cancelButton" label="Cancel" iconName="clear" col="2" stretch="BOTH" action="CANCEL"/>
           <components xsi:type="ui:ActionButton" xmi:id="_sREVDvKfEeqHK7TZJcAcOA" name="submitButton" label="Submit" iconName="done" col="2" stretch="BOTH" action="SUBMIT"/>
         </components>
@@ -704,7 +704,7 @@
           <columnReference xmi:id="_s5lz8R3VEeuA6bcKQY8GcQ"/>
         </columns>
       </table>
-      <view xmi:id="_sREVFvKfEeqHK7TZJcAcOA" name="InternationalOrderInfoView" label="InternationalOrderInfoView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
+      <view xmi:id="_sREVFvKfEeqHK7TZJcAcOA" name="InternationalOrderInfoView" label="InternationalOrderInfoView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
         <components xsi:type="ui:DataField" xmi:id="_bkM_8DSTEeuqJdxygIlDEw" name="orderDate" iconName="schedule" col="2" stretch="BOTH" dataFeature="_sRE8MfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" row="5"/>
         <components xsi:type="ui:DataField" xmi:id="_bkNnADSTEeuqJdxygIlDEw" name="totalWeight" iconName="dialpad" col="2" stretch="BOTH" dataFeature="_sRFjEfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" row="5"/>
         <components xsi:type="ui:DataField" xmi:id="_bkNnATSTEeuqJdxygIlDEw" name="totalPrice" iconName="dialpad" col="2" stretch="BOTH" dataFeature="_sRE8NPKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" row="5"/>
@@ -748,7 +748,7 @@
       </attributes>
       <mapping xmi:id="_s8Eh6_8MEem4dONaAfrVDg" target="_JYofpOq1EemUZMITjXqp8w" filter=""/>
       <form xmi:id="_sREVMfKfEeqHK7TZJcAcOA" name="ProductInfoForm" label="ProductInfoForm" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
-        <components xsi:type="ui:Group" xmi:id="_sRE8APKfEeqHK7TZJcAcOA" name="Content" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="15" stretch="BOTH">
+        <components xsi:type="ui:Group" xmi:id="_sRE8APKfEeqHK7TZJcAcOA" name="Content" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="15" stretch="BOTH">
           <components xsi:type="ui:DataField" xmi:id="_sRE8AfKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" iconName="dialpad" col="15" stretch="BOTH" dataFeature="_s8Eh4_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" row="5"/>
           <components xsi:type="ui:DataField" xmi:id="_sRE8AvKfEeqHK7TZJcAcOA" name="productName" label="productName" iconName="text_fields" col="15" stretch="BOTH" dataFeature="_s8Eh5_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" row="5"/>
           <components xsi:type="ui:DataField" xmi:id="_sRE8A_KfEeqHK7TZJcAcOA" name="weight" label="weight" iconName="dialpad" col="15" stretch="BOTH" dataFeature="_sREVL_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" row="5"/>
@@ -756,7 +756,7 @@
             <columns xsi:type="ui:DataColumn" xmi:id="_sRE8BfKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" visible="true" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
           </components>
         </components>
-        <components xsi:type="ui:Group" xmi:id="_sRE8BvKfEeqHK7TZJcAcOA" name="Buttons" layout="HORIZONTAL" horizontal="SPACE_AROUND" vertical="TOP" frame="true" col="15" stretch="HORIZONTAL">
+        <components xsi:type="ui:Group" xmi:id="_sRE8BvKfEeqHK7TZJcAcOA" name="Buttons" layout="HORIZONTAL" horizontal="SPACE_AROUND" vertical="TOP" frame="false" col="15" stretch="HORIZONTAL">
           <components xsi:type="ui:ActionButton" xmi:id="_sRE8B_KfEeqHK7TZJcAcOA" name="cancelButton" label="Cancel" iconName="clear" col="15" stretch="BOTH" action="CANCEL"/>
           <components xsi:type="ui:ActionButton" xmi:id="_sRE8CPKfEeqHK7TZJcAcOA" name="submitButton" label="Submit" iconName="done" col="15" stretch="BOTH" action="SUBMIT"/>
         </components>
@@ -766,7 +766,7 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_sRE8C_KfEeqHK7TZJcAcOA" name="productName" label="productName" visible="true" dataFeature="_s8Eh5_8MEem4dONaAfrVDg"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_sRE8DPKfEeqHK7TZJcAcOA" name="weight" label="weight" visible="true" dataFeature="_sREVL_KfEeqHK7TZJcAcOA"/>
       </table>
-      <view xmi:id="_sRE8DfKfEeqHK7TZJcAcOA" name="ProductInfoView" label="ProductInfoView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
+      <view xmi:id="_sRE8DfKfEeqHK7TZJcAcOA" name="ProductInfoView" label="ProductInfoView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
         <components xsi:type="ui:DataField" xmi:id="_sRE8DvKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" iconName="dialpad" col="15" stretch="BOTH" dataFeature="_s8Eh4_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" row="5"/>
         <components xsi:type="ui:DataField" xmi:id="_sRE8D_KfEeqHK7TZJcAcOA" name="productName" label="productName" iconName="text_fields" col="15" stretch="BOTH" dataFeature="_s8Eh5_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" row="5"/>
         <components xsi:type="ui:DataField" xmi:id="_sRE8EPKfEeqHK7TZJcAcOA" name="weight" label="weight" iconName="dialpad" col="15" stretch="BOTH" dataFeature="_sREVL_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" row="5"/>
@@ -783,11 +783,11 @@
         <inherited xmi:id="_sRE8FPKfEeqHK7TZJcAcOA"/>
       </attributes>
       <form xmi:id="_sRE8FfKfEeqHK7TZJcAcOA" name="ShipmentChangeForm" label="ShipmentChangeForm" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
-        <components xsi:type="ui:Group" xmi:id="_sRE8FvKfEeqHK7TZJcAcOA" name="Content" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="15" stretch="BOTH">
+        <components xsi:type="ui:Group" xmi:id="_sRE8FvKfEeqHK7TZJcAcOA" name="Content" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="15" stretch="BOTH">
           <components xsi:type="ui:DataField" xmi:id="_sRE8F_KfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" iconName="text_fields" col="15" stretch="BOTH" dataFeature="_s8Eh_v8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" row="5"/>
           <components xsi:type="ui:DataField" xmi:id="_sRE8GPKfEeqHK7TZJcAcOA" name="orderDate" label="orderDate" iconName="schedule" col="15" stretch="BOTH" dataFeature="_s8EiAv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" row="5"/>
         </components>
-        <components xsi:type="ui:Group" xmi:id="_sRE8GfKfEeqHK7TZJcAcOA" name="Buttons" layout="HORIZONTAL" horizontal="SPACE_AROUND" vertical="TOP" frame="true" col="15" stretch="HORIZONTAL">
+        <components xsi:type="ui:Group" xmi:id="_sRE8GfKfEeqHK7TZJcAcOA" name="Buttons" layout="HORIZONTAL" horizontal="SPACE_AROUND" vertical="TOP" frame="false" col="15" stretch="HORIZONTAL">
           <components xsi:type="ui:ActionButton" xmi:id="_sRE8GvKfEeqHK7TZJcAcOA" name="cancelButton" label="Cancel" iconName="clear" col="15" stretch="BOTH" action="CANCEL"/>
           <components xsi:type="ui:ActionButton" xmi:id="_sRE8G_KfEeqHK7TZJcAcOA" name="submitButton" label="Submit" iconName="done" col="15" stretch="BOTH" action="SUBMIT"/>
         </components>
@@ -796,7 +796,7 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_sRE8HfKfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" visible="true" dataFeature="_s8Eh_v8MEem4dONaAfrVDg"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_sRE8HvKfEeqHK7TZJcAcOA" name="orderDate" label="orderDate" visible="true" dataFeature="_s8EiAv8MEem4dONaAfrVDg"/>
       </table>
-      <view xmi:id="_sRE8H_KfEeqHK7TZJcAcOA" name="ShipmentChangeView" label="ShipmentChangeView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
+      <view xmi:id="_sRE8H_KfEeqHK7TZJcAcOA" name="ShipmentChangeView" label="ShipmentChangeView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
         <components xsi:type="ui:DataField" xmi:id="_sRE8IPKfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" iconName="text_fields" col="15" stretch="BOTH" dataFeature="_s8Eh_v8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" row="5"/>
         <components xsi:type="ui:DataField" xmi:id="_sRE8IfKfEeqHK7TZJcAcOA" name="orderDate" label="orderDate" iconName="schedule" col="15" stretch="BOTH" dataFeature="_s8EiAv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" row="5"/>
       </view>
@@ -807,10 +807,10 @@
       </attributes>
       <mapping xmi:id="_s8EiC_8MEem4dONaAfrVDg" target="_JYofyuq1EemUZMITjXqp8w" filter=""/>
       <form xmi:id="_sRE8I_KfEeqHK7TZJcAcOA" name="ShipperInfoForm" label="ShipperInfoForm" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
-        <components xsi:type="ui:Group" xmi:id="_sRE8JPKfEeqHK7TZJcAcOA" name="Content" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="15" stretch="BOTH">
+        <components xsi:type="ui:Group" xmi:id="_sRE8JPKfEeqHK7TZJcAcOA" name="Content" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="15" stretch="BOTH">
           <components xsi:type="ui:DataField" xmi:id="_sRE8JfKfEeqHK7TZJcAcOA" name="companyName" label="companyName" iconName="text_fields" col="15" stretch="BOTH" dataFeature="_s8EiB_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" row="5"/>
         </components>
-        <components xsi:type="ui:Group" xmi:id="_sRE8JvKfEeqHK7TZJcAcOA" name="Buttons" layout="HORIZONTAL" horizontal="SPACE_AROUND" vertical="TOP" frame="true" col="15" stretch="HORIZONTAL">
+        <components xsi:type="ui:Group" xmi:id="_sRE8JvKfEeqHK7TZJcAcOA" name="Buttons" layout="HORIZONTAL" horizontal="SPACE_AROUND" vertical="TOP" frame="false" col="15" stretch="HORIZONTAL">
           <components xsi:type="ui:ActionButton" xmi:id="_sRE8J_KfEeqHK7TZJcAcOA" name="cancelButton" label="Cancel" iconName="clear" col="15" stretch="BOTH" action="CANCEL"/>
           <components xsi:type="ui:ActionButton" xmi:id="_sRE8KPKfEeqHK7TZJcAcOA" name="submitButton" label="Submit" iconName="done" col="15" stretch="BOTH" action="SUBMIT"/>
         </components>
@@ -818,7 +818,7 @@
       <table xmi:id="_sRE8KfKfEeqHK7TZJcAcOA" name="ShipperInfoTable" label="Shippers" iconName="local_shipping">
         <columns xsi:type="ui:DataColumn" xmi:id="_sRE8KvKfEeqHK7TZJcAcOA" name="companyName" label="companyName" visible="true" dataFeature="_s8EiB_8MEem4dONaAfrVDg"/>
       </table>
-      <view xmi:id="_sRE8K_KfEeqHK7TZJcAcOA" name="ShipperInfoView" label="ShipperInfoView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
+      <view xmi:id="_sRE8K_KfEeqHK7TZJcAcOA" name="ShipperInfoView" label="ShipperInfoView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
         <components xsi:type="ui:DataField" xmi:id="_sRE8LPKfEeqHK7TZJcAcOA" name="companyName" label="companyName" iconName="text_fields" col="15" stretch="BOTH" dataFeature="_s8EiB_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" row="5"/>
       </view>
     </elements>
@@ -857,7 +857,7 @@
         <inherited xmi:id="_sRFjF_KfEeqHK7TZJcAcOA"/>
       </operations>
       <form xmi:id="_sRFjGPKfEeqHK7TZJcAcOA" name="OrderInfoForm" label="OrderInfoForm" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
-        <components xsi:type="ui:Group" xmi:id="_sRFjGfKfEeqHK7TZJcAcOA" name="Content" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="15" stretch="BOTH">
+        <components xsi:type="ui:Group" xmi:id="_sRFjGfKfEeqHK7TZJcAcOA" name="Content" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="15" stretch="BOTH">
           <components xsi:type="ui:DataField" xmi:id="_sRFjGvKfEeqHK7TZJcAcOA" name="orderDate" label="orderDate" iconName="schedule" col="15" stretch="BOTH" dataFeature="_s8FJCv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" row="5"/>
           <components xsi:type="ui:DataField" xmi:id="_sRFjG_KfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" iconName="text_fields" col="15" stretch="BOTH" dataFeature="_s8FJDv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" row="5"/>
           <components xsi:type="ui:DataField" xmi:id="_sRFjHPKfEeqHK7TZJcAcOA" name="totalPrice" label="totalPrice" iconName="dialpad" col="15" stretch="BOTH" dataFeature="_sRE8M_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" row="5"/>
@@ -882,7 +882,7 @@
             <columns xsi:type="ui:DataColumn" xmi:id="_CCNH-f0SEeqnGJV9BO3mwA" name="timestamp" label="timestamp" visible="true" dataFeature="_sRDt9_KfEeqHK7TZJcAcOA"/>
           </components>
         </components>
-        <components xsi:type="ui:Group" xmi:id="_sRFjLfKfEeqHK7TZJcAcOA" name="Buttons" layout="HORIZONTAL" horizontal="SPACE_AROUND" vertical="TOP" frame="true" col="15" stretch="HORIZONTAL">
+        <components xsi:type="ui:Group" xmi:id="_sRFjLfKfEeqHK7TZJcAcOA" name="Buttons" layout="HORIZONTAL" horizontal="SPACE_AROUND" vertical="TOP" frame="false" col="15" stretch="HORIZONTAL">
           <components xsi:type="ui:ActionButton" xmi:id="_sRFjLvKfEeqHK7TZJcAcOA" name="cancelButton" label="Cancel" iconName="clear" col="15" stretch="BOTH" action="CANCEL"/>
           <components xsi:type="ui:ActionButton" xmi:id="_sRFjL_KfEeqHK7TZJcAcOA" name="submitButton" label="Submit" iconName="done" col="15" stretch="BOTH" action="SUBMIT"/>
         </components>
@@ -893,7 +893,7 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_sRFjM_KfEeqHK7TZJcAcOA" name="totalPrice" label="totalPrice" visible="true" dataFeature="_sRE8M_KfEeqHK7TZJcAcOA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_sRFjNPKfEeqHK7TZJcAcOA" name="totalWeight" label="totalWeight" visible="true" dataFeature="_sRFjEPKfEeqHK7TZJcAcOA"/>
       </table>
-      <view xmi:id="_sRFjNfKfEeqHK7TZJcAcOA" name="OrderInfoView" label="OrderInfoView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
+      <view xmi:id="_sRFjNfKfEeqHK7TZJcAcOA" name="OrderInfoView" label="OrderInfoView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
         <components xsi:type="ui:DataField" xmi:id="_sRFjNvKfEeqHK7TZJcAcOA" name="orderDate" label="orderDate" iconName="schedule" col="15" stretch="BOTH" dataFeature="_s8FJCv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" row="5"/>
         <components xsi:type="ui:DataField" xmi:id="_sRFjN_KfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" iconName="text_fields" col="15" stretch="BOTH" dataFeature="_s8FJDv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" row="5"/>
         <components xsi:type="ui:DataField" xmi:id="_sRFjOPKfEeqHK7TZJcAcOA" name="totalPrice" label="totalPrice" iconName="dialpad" col="15" stretch="BOTH" dataFeature="_sRE8M_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" row="5"/>
@@ -948,7 +948,7 @@
       </attributes>
       <mapping xmi:id="_s8FwA_8MEem4dONaAfrVDg" target="_JYn4nuq1EemUZMITjXqp8w" filter=""/>
       <form xmi:id="_sRFjW_KfEeqHK7TZJcAcOA" name="OrderItemForm" label="OrderItemForm" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
-        <components xsi:type="ui:Group" xmi:id="_sRFjXPKfEeqHK7TZJcAcOA" name="Content" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="15" stretch="BOTH">
+        <components xsi:type="ui:Group" xmi:id="_sRFjXPKfEeqHK7TZJcAcOA" name="Content" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="15" stretch="BOTH">
           <components xsi:type="ui:DataField" xmi:id="_sRFjXfKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" iconName="dialpad" col="15" stretch="BOTH" dataFeature="_sRFjT_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" row="5"/>
           <components xsi:type="ui:DataField" xmi:id="_sRFjXvKfEeqHK7TZJcAcOA" name="quantity" label="quantity" iconName="dialpad" col="15" stretch="BOTH" dataFeature="_sRFjUfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" row="5"/>
           <components xsi:type="ui:DataField" xmi:id="_sRFjX_KfEeqHK7TZJcAcOA" name="discount" label="discount" iconName="dialpad" col="15" stretch="BOTH" dataFeature="_sRFjU_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" row="5"/>
@@ -964,7 +964,7 @@
             <columns xsi:type="ui:DataColumn" xmi:id="_sRFjaPKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" visible="true" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
           </components>
         </components>
-        <components xsi:type="ui:Group" xmi:id="_sRFjafKfEeqHK7TZJcAcOA" name="Buttons" layout="HORIZONTAL" horizontal="SPACE_AROUND" vertical="TOP" frame="true" col="15" stretch="HORIZONTAL">
+        <components xsi:type="ui:Group" xmi:id="_sRFjafKfEeqHK7TZJcAcOA" name="Buttons" layout="HORIZONTAL" horizontal="SPACE_AROUND" vertical="TOP" frame="false" col="15" stretch="HORIZONTAL">
           <components xsi:type="ui:ActionButton" xmi:id="_sRFjavKfEeqHK7TZJcAcOA" name="cancelButton" label="Cancel" iconName="clear" col="15" stretch="BOTH" action="CANCEL"/>
           <components xsi:type="ui:ActionButton" xmi:id="_sRFja_KfEeqHK7TZJcAcOA" name="submitButton" label="Submit" iconName="done" col="15" stretch="BOTH" action="SUBMIT"/>
         </components>
@@ -977,7 +977,7 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_sRFjcfKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" visible="true" dataFeature="_sRFjV_KfEeqHK7TZJcAcOA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_sRFjcvKfEeqHK7TZJcAcOA" name="price" label="price" visible="true" dataFeature="_sRFjWfKfEeqHK7TZJcAcOA"/>
       </table>
-      <view xmi:id="_sRFjc_KfEeqHK7TZJcAcOA" name="OrderItemView" label="OrderItemView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
+      <view xmi:id="_sRFjc_KfEeqHK7TZJcAcOA" name="OrderItemView" label="OrderItemView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
         <components xsi:type="ui:DataField" xmi:id="_sRFjdPKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" iconName="dialpad" col="15" stretch="BOTH" dataFeature="_sRFjT_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" row="5"/>
         <components xsi:type="ui:DataField" xmi:id="_sRGKIPKfEeqHK7TZJcAcOA" name="quantity" label="quantity" iconName="dialpad" col="15" stretch="BOTH" dataFeature="_sRFjUfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" row="5"/>
         <components xsi:type="ui:DataField" xmi:id="_sRGKIfKfEeqHK7TZJcAcOA" name="discount" label="discount" iconName="dialpad" col="15" stretch="BOTH" dataFeature="_sRFjU_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" row="5"/>
