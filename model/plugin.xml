@@ -88,7 +88,7 @@
       <!-- @generated esm -->
       <parser
             type="esm"
-            class="hu.blackbelt.judo.meta.esm.runtime.EsmResourceFactoryImpl"/>
+            class="hu.blackbelt.judo.meta.esm.util.EsmResourceFactoryImpl"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.generated_package">
@@ -103,7 +103,7 @@
       <!-- @generated esm -->
       <parser
             type="judo-meta-esm-namespace"
-            class="hu.blackbelt.judo.meta.esm.runtime.EsmResourceFactoryImpl"/>
+            class="hu.blackbelt.judo.meta.esm.namespace.util.NamespaceResourceFactoryImpl"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.generated_package">
@@ -118,7 +118,7 @@
       <!-- @generated esm -->
       <parser
             type="judo-meta-esm-type"
-            class="hu.blackbelt.judo.meta.esm.runtime.EsmResourceFactoryImpl"/>
+            class="hu.blackbelt.judo.meta.esm.type.util.TypeResourceFactoryImpl"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.generated_package">
@@ -133,7 +133,7 @@
       <!-- @generated esm -->
       <parser
             type="judo-meta-esm-structure"
-            class="hu.blackbelt.judo.meta.esm.runtime.EsmResourceFactoryImpl"/>
+            class="hu.blackbelt.judo.meta.esm.structure.util.StructureResourceFactoryImpl"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.generated_package">
@@ -148,7 +148,7 @@
       <!-- @generated esm -->
       <parser
             type="judo-meta-esm-script"
-            class="hu.blackbelt.judo.meta.esm.runtime.EsmResourceFactoryImpl"/>
+            class="hu.blackbelt.judo.meta.esm.script.util.ScriptResourceFactoryImpl"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.generated_package">
@@ -163,7 +163,7 @@
       <!-- @generated esm -->
       <parser
             type="judo-meta-esm-expression"
-            class="hu.blackbelt.judo.meta.esm.runtime.EsmResourceFactoryImpl"/>
+            class="hu.blackbelt.judo.meta.esm.expression.util.ExpressionResourceFactoryImpl"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.generated_package">
@@ -178,7 +178,7 @@
       <!-- @generated esm -->
       <parser
             type="judo-meta-esm-accesspoint"
-            class="hu.blackbelt.judo.meta.esm.runtime.EsmResourceFactoryImpl"/>
+            class="hu.blackbelt.judo.meta.esm.accesspoint.util.AccesspointResourceFactoryImpl"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.generated_package">
@@ -193,7 +193,7 @@
       <!-- @generated esm -->
       <parser
             type="judo-meta-esm-measure"
-            class="hu.blackbelt.judo.meta.esm.runtime.EsmResourceFactoryImpl"/>
+            class="hu.blackbelt.judo.meta.esm.measure.util.MeasureResourceFactoryImpl"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.generated_package">
@@ -208,7 +208,7 @@
       <!-- @generated esm -->
       <parser
             type="judo-meta-esm-operation"
-            class="hu.blackbelt.judo.meta.esm.runtime.EsmResourceFactoryImpl"/>
+            class="hu.blackbelt.judo.meta.esm.operation.util.OperationResourceFactoryImpl"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.generated_package">
@@ -223,7 +223,7 @@
       <!-- @generated esm -->
       <parser
             type="judo-meta-esm-ui"
-            class="hu.blackbelt.judo.meta.esm.runtime.EsmResourceFactoryImpl"/>
+            class="hu.blackbelt.judo.meta.esm.ui.util.UiResourceFactoryImpl"/>
    </extension>
 
 </plugin>

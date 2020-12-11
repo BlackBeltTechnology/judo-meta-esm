@@ -546,15 +546,11 @@
       <eOperations name="getEffectiveLayout" lowerBound="1" eType="#//ui/Layout"/>
       <eOperations name="getEffectiveJustify" lowerBound="1" eType="#//ui/Justify"/>
       <eOperations name="getEffectiveAlign" lowerBound="1" eType="#//ui/Align"/>
-      <eOperations name="getEffectiveWrap" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="getEffectiveFrame" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="layout" lowerBound="1"
           eType="#//ui/Layout" defaultValueLiteral="HORIZONTAL"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="components" upperBound="-1"
           eType="#//ui/Component" containment="true"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="wrap" lowerBound="1"
-          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
-          defaultValueLiteral="true"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="horizontal" lowerBound="1"
           eType="#//ui/Horizontal" defaultValueLiteral="LEFT"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="vertical" lowerBound="1"
@@ -567,15 +563,20 @@
       <eOperations name="moveUp" lowerBound="1" eType="#//ui/Component"/>
       <eOperations name="moveDown" lowerBound="1" eType="#//ui/Component"/>
       <eOperations name="getEffectiveBasis" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
-      <eOperations name="getEffectiveGrow" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="getEffectiveAlignSelf" lowerBound="1" eType="#//ui/Align"/>
       <eOperations name="getContainerLayout" lowerBound="1" eType="#//ui/Layout"/>
       <eOperations name="getContainerAlign" lowerBound="1" eType="#//ui/Align"/>
+      <eOperations name="isVerticalGrow" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="isHorizontalGrow" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="isVisible" eType="#//structure/DataFeature"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="basis" lowerBound="1"
-          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" defaultValueLiteral="2"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="col" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          defaultValueLiteral="4"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="stretch" lowerBound="1"
           eType="#//ui/Stretch" defaultValueLiteral="BOTH"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="row" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          defaultValueLiteral="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="fit" lowerBound="1" eType="#//ui/Fit"
+          defaultValueLiteral="LOOSE"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="Layout">
       <eLiterals name="HORIZONTAL"/>
@@ -597,8 +598,8 @@
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="false"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="textMask" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="lines" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
-          defaultValueLiteral="5"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="textWidget" lowerBound="1"
+          eType="#//ui/TextWidget" defaultValueLiteral="STATIC"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="OperationForm" eSuperTypes="#//ui/Widget">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
@@ -661,8 +662,6 @@
       <eOperations name="getColumnsOwner" eType="#//structure/TransferObjectType"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="columns" upperBound="-1"
           eType="#//ui/Column" containment="true"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxVisibleElements" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
-          defaultValueLiteral="5"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="SwitchView" abstract="true" eSuperTypes="#//ui/Component">
       <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
@@ -790,6 +789,14 @@
     <eClassifiers xsi:type="ecore:EClass" name="MenuItemGroup" eSuperTypes="#//ui/MenuItem">
       <eStructuralFeatures xsi:type="ecore:EReference" name="menuItems" upperBound="-1"
           eType="#//ui/MenuItem" eOpposite="#//ui/MenuItem/menuGroup"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="TextWidget">
+      <eLiterals name="STATIC"/>
+      <eLiterals name="FORMATTED" value="1"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="Fit">
+      <eLiterals name="LOOSE"/>
+      <eLiterals name="TIGHT" value="1"/>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>
