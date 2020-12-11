@@ -599,7 +599,7 @@
           defaultValueLiteral="false"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="textMask" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="textWidget" lowerBound="1"
-          eType="#//ui/TextWidget" defaultValueLiteral="STATIC"/>
+          eType="#//ui/TextWidget" defaultValueLiteral="TEXT"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="OperationForm" eSuperTypes="#//ui/Widget">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
@@ -791,8 +791,8 @@
           eType="#//ui/MenuItem" eOpposite="#//ui/MenuItem/menuGroup"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="TextWidget">
-      <eLiterals name="STATIC"/>
-      <eLiterals name="FORMATTED" value="1"/>
+      <eLiterals name="TEXT"/>
+      <eLiterals name="INPUT" value="1"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="Fit">
       <eLiterals name="LOOSE"/>
