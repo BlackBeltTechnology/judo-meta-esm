@@ -5464,6 +5464,16 @@
     </categories>
   </extensions>
   <extensions xsi:type="properties:ViewExtensionDescription" name="UI Component Properties">
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#/"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//expression"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//measure"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//operation"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//script"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//structure"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//type"/>
+    <metamodels href="http://blackbelt.hu/judo/meta/esm#//ui"/>
     <categories name="Componet">
       <pages name="Component" domainClass="ui::Component" semanticCandidateExpression="var:self" preconditionExpression="aql:false">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
@@ -5509,7 +5519,7 @@
       </pages>
     </categories>
     <categories name="VisualElement">
-      <groups name="VisualElement::PropertiesGroup" labelExpression="Widget properties" domainClass="ui::VisualElement" semanticCandidateExpression="var:self">
+      <groups name="VisualElement::PropertiesGroup" labelExpression="General widget properties" domainClass="ui::VisualElement" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:TextDescription" name="VisualElement::PropertiesGroup::Name" labelExpression="Name:" helpExpression="The name is used for identification of the element within its container." isEnabledExpression="aql:false" valueExpression="aql:self.name">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:newValue"/>
@@ -5537,9 +5547,6 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="VisualElement::DataField::Name" extends="//@extensions.7/@categories.1/@groups.0/@controls.0"/>
-        <controls xsi:type="properties:TextDescription" name="VisualElement::DataField::Label" extends="//@extensions.7/@categories.1/@groups.0/@controls.1"/>
-        <controls xsi:type="properties:TextDescription" name="VisualElement::DataField::Icon" extends="//@extensions.7/@categories.1/@groups.0/@controls.2"/>
       </groups>
       <groups name="VisualElement::OperationForm" labelExpression="Widget properties" domainClass="ui::OperationForm" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:LabelDescription" name="VisualElement::DataField::Operation" labelExpression="Operation:" helpExpression="The operation of the transfer object that will be invoked." valueExpression="aql:self.getOperationReference().getMember().getDisplayLabel()">
@@ -5547,14 +5554,11 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="VisualElement::DataField::Name" extends="//@extensions.7/@categories.1/@groups.0/@controls.0"/>
-        <controls xsi:type="properties:TextDescription" name="VisualElement::DataField::Label" extends="//@extensions.7/@categories.1/@groups.0/@controls.1"/>
-        <controls xsi:type="properties:TextDescription" name="VisualElement::DataField::Icon" extends="//@extensions.7/@categories.1/@groups.0/@controls.2"/>
       </groups>
     </categories>
     <categories name="Widget">
-      <pages name="Widget" labelExpression="Widget" domainClass="ui::Widget" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.2/@groups.1 //@extensions.7/@categories.2/@groups.0 //@extensions.7/@categories.2/@groups.5 //@extensions.7/@categories.2/@groups.3 //@extensions.7/@categories.2/@groups.6 //@extensions.7/@categories.2/@groups.2 //@extensions.7/@categories.2/@groups.4 //@extensions.7/@categories.2/@groups.7 //@extensions.7/@categories.2/@groups.8 //@extensions.7/@categories.2/@groups.9 //@extensions.7/@categories.2/@groups.12 //@extensions.7/@categories.1/@groups.2" extends="//@extensions.7/@categories.0/@pages.0"/>
-      <pages name="Column" labelExpression="Column" domainClass="ui::Column" semanticCandidateExpression="var:self" groups="//@extensions.7/@categories.2/@groups.10">
+      <pages name="Widget" labelExpression="Widget" domainClass="ui::Widget" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.2/@groups.1 //@extensions.7/@categories.2/@groups.0 //@extensions.7/@categories.2/@groups.5 //@extensions.7/@categories.2/@groups.3 //@extensions.7/@categories.2/@groups.6 //@extensions.7/@categories.2/@groups.2 //@extensions.7/@categories.2/@groups.4 //@extensions.7/@categories.2/@groups.7 //@extensions.7/@categories.2/@groups.8 //@extensions.7/@categories.2/@groups.9 //@extensions.7/@categories.1/@groups.2" extends="//@extensions.7/@categories.0/@pages.0"/>
+      <pages name="Column" labelExpression="Column" domainClass="ui::Column" semanticCandidateExpression="var:self" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.2/@groups.10">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(ui::Column).moveUp()"/>
@@ -5566,8 +5570,8 @@
           </initialOperation>
         </actions>
       </pages>
-      <pages name="ColumnReference" labelExpression="Column" domainClass="ui::ColumnReference" semanticCandidateExpression="var:self" groups="//@extensions.7/@categories.2/@groups.11"/>
-      <groups name="VisualElement::DataField::Enum" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::EnumerationType)" extends="//@extensions.7/@categories.1/@groups.1">
+      <pages name="ColumnReference" labelExpression="Column" domainClass="ui::ColumnReference" semanticCandidateExpression="var:self"/>
+      <groups name="VisualElement::DataField::Enum" labelExpression="Enumeration widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::EnumerationType)" extends="//@extensions.7/@categories.1/@groups.1">
         <controls xsi:type="properties:RadioDescription" name="VisualElement::DataField::Enum::EnumWidget" labelExpression="Widget type:" helpExpression="Sets whether radio buttons or combo box is used to list literals." valueExpression="aql:self.enumWidget" candidatesExpression="aql:Sequence{ui::EnumWidget::RADIO, ui::EnumWidget::COMBO}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="enumWidget" valueExpression="aql:newValue"/>
@@ -5575,7 +5579,7 @@
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
       </groups>
-      <groups name="VisualElement::DataField::String" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::StringType)" extends="//@extensions.7/@categories.1/@groups.1">
+      <groups name="VisualElement::DataField::String" labelExpression="String widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::StringType)" extends="//@extensions.7/@categories.1/@groups.1">
         <controls xsi:type="properties:RadioDescription" name="VisualElement::DataField::String::TextWidget" labelExpression="Widget type:" helpExpression="This defines the type of the widget to show. If Text is selected the widget is not editable, if Input is selected the widget is editable." valueExpression="aql:self.textWidget" candidatesExpression="aql:Sequence{ui::TextWidget::TEXT, ui::TextWidget::INPUT}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()" numberOfColumns="0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="textWidget" valueExpression="aql:newValue"/>
@@ -5597,11 +5601,11 @@
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
       </groups>
-      <groups name="VisualElement::DataField::Numeric" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::NumericType)" extends="//@extensions.7/@categories.1/@groups.1"/>
-      <groups name="VisualElement::DataField::Date" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::DateType)" extends="//@extensions.7/@categories.1/@groups.1"/>
-      <groups name="VisualElement::DataField::Timestamp" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::TimestampType)" extends="//@extensions.7/@categories.1/@groups.1"/>
-      <groups name="VisualElement::DataField::Boolean" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::BooleanType)" extends="//@extensions.7/@categories.1/@groups.1"/>
-      <groups name="VisualElement::DataField::Measured" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(measure::MeasuredType)" extends="//@extensions.7/@categories.1/@groups.1"/>
+      <groups name="VisualElement::DataField::Numeric" labelExpression="Numeric widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::NumericType)" extends="//@extensions.7/@categories.1/@groups.1"/>
+      <groups name="VisualElement::DataField::Date" labelExpression="Date widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::DateType)" extends="//@extensions.7/@categories.1/@groups.1"/>
+      <groups name="VisualElement::DataField::Timestamp" labelExpression="Timestamp widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::TimestampType)" extends="//@extensions.7/@categories.1/@groups.1"/>
+      <groups name="VisualElement::DataField::Boolean" labelExpression="Boolean widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::BooleanType)" extends="//@extensions.7/@categories.1/@groups.1"/>
+      <groups name="VisualElement::DataField::Measured" labelExpression="Measured widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(measure::MeasuredType)" extends="//@extensions.7/@categories.1/@groups.1"/>
       <groups name="VisualElement::Text" labelExpression="aql:'Text widget properties'" domainClass="ui::TextField" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:TextDescription" name="text" labelExpression="Text:" helpExpression="The text that is displayed on the form." valueExpression="aql:self.text">
           <initialOperation>
@@ -5625,33 +5629,19 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="VisualElement::TabluarReference::Name" extends="//@extensions.7/@categories.1/@groups.0/@controls.0"/>
-        <controls xsi:type="properties:TextDescription" name="VisualElement::TabluarReference::Name" extends="//@extensions.7/@categories.1/@groups.0/@controls.1"/>
-        <controls xsi:type="properties:TextDescription" name="VisualElement::TabluarReference::Name" extends="//@extensions.7/@categories.1/@groups.0/@controls.2"/>
-      </groups>
-      <groups name="VisualElement::DataColumn" labelExpression="Column properties" domainClass="ui::DataColumn" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:LabelDescription" name="VisualElement::DataColumn::Attribute" labelExpression="Attribute:" helpExpression="The attribute of the transfer object whose value is displayed." valueExpression="aql:self.dataFeature.getMember().getFQName() + ' : ' + self.dataFeature.getMember().dataType.name">
-          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
-        <controls xsi:type="properties:TextDescription" name="VisualElement::DataColumn::Name" extends="//@extensions.7/@categories.1/@groups.0/@controls.0"/>
-        <controls xsi:type="properties:TextDescription" name="VisualElement::DataColumn::Label" extends="//@extensions.7/@categories.1/@groups.0/@controls.1"/>
-        <controls xsi:type="properties:TextDescription" name="VisualElement::DataColumn::Icon" extends="//@extensions.7/@categories.1/@groups.0/@controls.2"/>
-      </groups>
-      <groups name="VisualElement::ColumnReference" labelExpression="Column properties" domainClass="ui::ColumnReference" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:LabelDescription" name="VisualElement::ColumnReference::Attribute" isEnabledExpression="aql:false" valueExpression="aql:self.getColumn().oclAsType(ui::DataColumn).dataFeature.getMember().getFQName() + ' : ' + self.getColumn().oclAsType(ui::DataColumn),dataFeature.getMember().dataType.name" extends="//@extensions.7/@categories.2/@groups.10/@controls.0"/>
-        <controls xsi:type="properties:TextDescription" name="VisualElement::ColumnReference::Name" isEnabledExpression="aql:false" valueExpression="aql:self.getColumn().name" extends="//@extensions.7/@categories.1/@groups.0/@controls.0"/>
-        <controls xsi:type="properties:TextDescription" name="VisualElement::ColumnReference::Name" isEnabledExpression="aql:false" valueExpression="aql:self.getColumn().label" extends="//@extensions.7/@categories.1/@groups.0/@controls.1"/>
-        <controls xsi:type="properties:TextDescription" name="VisualElement::ColumnReference::Name" isEnabledExpression="aql:false" valueExpression="aql:self.getColumn().iconName" extends="//@extensions.7/@categories.1/@groups.0/@controls.2"/>
-      </groups>
-      <groups name="VisualElement::TabluarReference::Columns" labelExpression="aql:'Relation columns properties'" domainClass="ui::TabularReferenceField" semanticCandidateExpression="var:self" preconditionExpression="aql:not self.isNavigation()">
-        <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::TargetDefined" labelExpression="Columns defined by:" valueExpression="aql:self.targetDefinedTabular" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Target' else 'Relation' endif ">
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::TargetDefined" labelExpression="Columns defined by:" helpExpression="If the columns are target defined the list of columns are received from the relations target table." valueExpression="aql:self.targetDefinedTabular" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Target' else 'Relation' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TabularReferenceField)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="targetDefinedTabular" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+      </groups>
+      <groups name="VisualElement::DataColumn" labelExpression="Column properties" domainClass="ui::DataColumn" semanticCandidateExpression="var:self">
+        <controls xsi:type="properties:LabelDescription" name="VisualElement::DataColumn::Attribute" labelExpression="Attribute:" helpExpression="The attribute of the transfer object whose value is displayed." valueExpression="aql:self.dataFeature.getMember().getFQName() + ' : ' + self.dataFeature.getMember().dataType.name">
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
@@ -5701,42 +5691,33 @@
       </groups>
     </categories>
     <categories name="TransferObjectView">
-      <pages name="TransferObjectView::Main" labelExpression="View" domainClass="ui::TransferObjectView" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.5/@groups.0" extends="//@extensions.7/@categories.0/@pages.1"/>
-      <groups name="TransferObjectView::Main" labelExpression="Widget properties" domainClass="ui::TransferObjectView" semanticCandidateExpression="var:self">
+      <pages name="TransferObjectView::Main" labelExpression="View" domainClass="ui::TransferObjectView" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.5/@groups.0" extends="//@extensions.7/@categories.0/@pages.1"/>
+      <groups name="TransferObjectView::Main" labelExpression="View widget properties" domainClass="ui::TransferObjectView" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:LabelDescription" name="TransferObjectView::Main::TransferObject" labelExpression="Transfer object:" helpExpression="The transfer object whose value is displayed." valueExpression="aql:self.eContainer().oclAsType(structure::TransferObjectType).getFQName()">
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="TransferObjectView::Main::Name" extends="//@extensions.7/@categories.1/@groups.0/@controls.0"/>
-        <controls xsi:type="properties:TextDescription" name="TransferObjectView::Main::Label" extends="//@extensions.7/@categories.1/@groups.0/@controls.1"/>
-        <controls xsi:type="properties:TextDescription" name="TransferObjectView::Main::Icon" extends="//@extensions.7/@categories.1/@groups.0/@controls.2"/>
       </groups>
     </categories>
     <categories name="TransferObjectForm">
-      <pages name="TransferObjectForm::Main" labelExpression="Form" domainClass="ui::TransferObjectForm" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.6/@groups.0" extends="//@extensions.7/@categories.0/@pages.1"/>
-      <groups name="TransferObjectForm::Main" labelExpression="Widget properties" domainClass="ui::TransferObjectForm" semanticCandidateExpression="var:self">
+      <pages name="TransferObjectForm::Main" labelExpression="Form" domainClass="ui::TransferObjectForm" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.6/@groups.0" extends="//@extensions.7/@categories.0/@pages.1"/>
+      <groups name="TransferObjectForm::Main" labelExpression="Form widget properties" domainClass="ui::TransferObjectForm" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:LabelDescription" name="TransferObjectForm::Main::TransferObject" labelExpression="Transfer object:" helpExpression="The transfer object whose value is displayed." valueExpression="aql:self.eContainer().oclAsType(structure::TransferObjectType).getFQName()">
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="TransferObjectForm::Main::Name" extends="//@extensions.7/@categories.1/@groups.0/@controls.0"/>
-        <controls xsi:type="properties:TextDescription" name="TransferObjectForm::Main::Label" extends="//@extensions.7/@categories.1/@groups.0/@controls.1"/>
-        <controls xsi:type="properties:TextDescription" name="TransferObjectForm::Main::Icon" extends="//@extensions.7/@categories.1/@groups.0/@controls.2"/>
       </groups>
     </categories>
     <categories name="TransferObjectTable">
-      <pages name="TransferObjectTable::Main" labelExpression="Table" domainClass="ui::TransferObjectTable" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.7/@groups.0" extends="//@extensions.7/@categories.0/@pages.1"/>
-      <groups name="TransferObjectTable::Main" labelExpression="Widget properties" domainClass="ui::TransferObjectTable" semanticCandidateExpression="var:self">
+      <pages name="TransferObjectTable::Main" labelExpression="Table" domainClass="ui::TransferObjectTable" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.7/@groups.0" extends="//@extensions.7/@categories.0/@pages.1"/>
+      <groups name="TransferObjectTable::Main" labelExpression="Table widget properties" domainClass="ui::TransferObjectTable" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:LabelDescription" name="TransferObjectTable::Main::TransferObject" labelExpression="Transfer object:" helpExpression="The transfer object whose value is displayed." valueExpression="aql:self.eContainer().oclAsType(structure::TransferObjectType).getFQName()">
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="TransferObjectTable::Main::Name" extends="//@extensions.7/@categories.1/@groups.0/@controls.0"/>
-        <controls xsi:type="properties:TextDescription" name="TransferObjectTable::Main::Label" extends="//@extensions.7/@categories.1/@groups.0/@controls.1"/>
-        <controls xsi:type="properties:TextDescription" name="TransferObjectTable::Main::Icon" extends="//@extensions.7/@categories.1/@groups.0/@controls.2"/>
       </groups>
     </categories>
     <categories name="Containments">
@@ -5793,11 +5774,17 @@
       </pages>
       <groups name="MenuItem::PropertiesGroup" labelExpression="aql:'Properties of ' + self.getEffectiveLabel()" domainClass="ui::MenuItem" semanticCandidateExpression="var:self" preconditionExpression="aql:not self.oclIsTypeOf(ui::MenuItemGroup)" extends="//@extensions.7/@categories.1/@groups.0">
         <controls xsi:type="properties:TextDescription" name="MenuItem::PropertiesGroup::Target" labelExpression="Target:" isEnabledExpression="aql:false" valueExpression="aql:self.getTargetName()">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
+          </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
         <controls xsi:type="properties:TextDescription" name="MenuItem::PropertiesGroup::Relation" labelExpression="Relation:" isEnabledExpression="aql:false" valueExpression="aql:self.getRelationName()">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
+          </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
@@ -5812,7 +5799,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:SelectDescription" name="MenuItem::PropertiesGroup::Group" labelExpression="Group:" helpExpression="The name of the menu group where the menu item belongs to." valueExpression="aql:self.menuGroup" candidatesExpression="aql:self.eContainer().menuItems->filter(ui::MenuItemGroup)->sortedBy(i | i.getEffectiveLabel())->prepend(null)" candidateDisplayExpression="aql:candidate.getEffectiveLabel()">
+        <controls xsi:type="properties:SelectDescription" name="MenuItem::PropertiesGroup::Group" labelExpression="Group:" helpExpression="The name of the menu group where the menu item belongs to." valueExpression="aql:self.menuGroup" candidatesExpression="aql:self.eContainer().oclAsType(accesspoint::ActorType).menuItems->filter(ui::MenuItemGroup)->sortedBy(i | i.getEffectiveLabel())->prepend(null)" candidateDisplayExpression="aql:candidate.getEffectiveLabel()">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::MenuItem)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="menuGroup" valueExpression="var:newValue"/>
