@@ -2872,9 +2872,9 @@
           <newViewContainer name="newViewContainer"/>
           <precedingSiblings name="precedingSiblings" documentation="The list of all the preceding siblings in a Drag and Drop operation"/>
         </dropTools>
-        <dropTools name="dropGroupToTabbar" precondition="aql:newContainer.oclIsTypeOf(ui::TabBar)" forceRefresh="true" elementsToSelect="aql:element">
-          <firstModelOperation xsi:type="tool_1:If" conditionExpression="aql:newContainer.oclIsTypeOf(ui::TabBar) and element.oclIsTypeOf(ui::Group)">
-            <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:newContainer.oclAsType(ui::TabBar)">
+        <dropTools name="dropGroupToSwitchView" precondition="aql:newContainer.oclIsKindOf(ui::SwitchView)" forceRefresh="true" elementsToSelect="aql:element">
+          <firstModelOperation xsi:type="tool_1:If" conditionExpression="aql:newContainer.oclIsKindOf(ui::SwitchView) and element.oclIsTypeOf(ui::Group)">
+            <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:newContainer.oclAsType(ui::SwitchView)">
               <subModelOperations xsi:type="tool_1:Let" variableName="position" valueExpression="aql:precedingSiblings->size() + 1">
                 <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.tabs->includes(element) and self.tabs->indexOf(element) &lt;= precedingSiblings->size()">
                   <subModelOperations xsi:type="tool_1:Let" variableName="position" valueExpression="aql:precedingSiblings->size()"/>
@@ -3244,9 +3244,9 @@
           <newViewContainer name="newViewContainer"/>
           <precedingSiblings name="precedingSiblings" documentation="The list of all the preceding siblings in a Drag and Drop operation"/>
         </dropTools>
-        <dropTools name="dropGroupToTabbar" precondition="aql:newContainer.oclIsTypeOf(ui::TabBar)" forceRefresh="true" elementsToSelect="aql:element">
-          <firstModelOperation xsi:type="tool_1:If" conditionExpression="aql:newContainer.oclIsTypeOf(ui::TabBar) and element.oclIsTypeOf(ui::Group)">
-            <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:newContainer.oclAsType(ui::TabBar)">
+        <dropTools name="dropGroupToSwitchView" precondition="aql:newContainer.oclIsKindOf(ui::SwitchView)" forceRefresh="true" elementsToSelect="aql:element">
+          <firstModelOperation xsi:type="tool_1:If" conditionExpression="aql:newContainer.oclIsKindOf(ui::SwitchView) and element.oclIsTypeOf(ui::Group)">
+            <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:newContainer.oclAsType(ui::SwitchView)">
               <subModelOperations xsi:type="tool_1:Let" variableName="position" valueExpression="aql:precedingSiblings->size() + 1">
                 <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.tabs->includes(element) and self.tabs->indexOf(element) &lt;= precedingSiblings->size()">
                   <subModelOperations xsi:type="tool_1:Let" variableName="position" valueExpression="aql:precedingSiblings->size()"/>
