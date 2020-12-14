@@ -1,0 +1,7 @@
+context ESM!Container {
+	
+	constraint FrameContainerCannotContainFrameContainer {
+		check: self.frame implies esmUtils.getAllInnerFrameContainers(self).isEmpty()
+		message: "Framed group: " + self.name + " cannot contain framed groups."
+	}
+}

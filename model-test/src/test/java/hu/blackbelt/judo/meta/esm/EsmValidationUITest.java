@@ -157,8 +157,8 @@ public class EsmValidationUITest {
 		entityType.setTable(table);
 		entityType.setView(view);
 
-		Group group1 = newGroupBuilder().withName("group1").build();
-		Group group2 = newGroupBuilder().withName("group2").build();
+		Group group1 = newGroupBuilder().withName("group1").withFrame(false).build();
+		Group group2 = newGroupBuilder().withName("group2").withFrame(false).build();
 
 		view.getComponents().add(group1);
 		group1.getComponents().add(group2);
