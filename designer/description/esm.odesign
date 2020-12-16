@@ -966,6 +966,19 @@
                 </firstModelOperations>
               </initialOperation>
             </itemDescriptions>
+            <itemDescriptions xsi:type="tool_1:OperationAction" name="addFeaturesToAllRepresentations" label="Add features to all representations" precondition="aql:views.target->exists(i | i.oclIsKindOf(namespace::Namespace))">
+              <view name="views"/>
+              <initialOperation>
+                <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
+                  <subModelOperations xsi:type="tool_1:Let" variableName="selectedElements" valueExpression="aql:self.getAllInstancesOf(structure::TransferObjectType)->asOrderedSet()">
+                    <subModelOperations xsi:type="tool_1:For" expression="aql:selectedElements" iteratorName="element">
+                      <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:element.addFeaturesToRepresentations()"/>
+                    </subModelOperations>
+                    <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.showMessageDialog('Missing features added to the following elements\' representations:\n\n' + selectedElements->collect(i | i.getFQName() + '\n'))"/>
+                  </subModelOperations>
+                </firstModelOperations>
+              </initialOperation>
+            </itemDescriptions>
           </ownedTools>
           <ownedTools xsi:type="tool_1:GroupMenu" name="groupMenuEntityTypeShow" locationURI="menu:root">
             <itemDescriptions xsi:type="tool_1:PopupMenu" name="showEntities" label="Show entities">
