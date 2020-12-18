@@ -1364,8 +1364,10 @@ public class Services {
     public static UniqueEList<TransferObjectType> getAccessibleTransferObjects(ActorType self) {
     	UniqueEList<TransferObjectType> objects = new UniqueEList<>();
     	
-    	objects.add(self.getPrincipal());
-    	getAccessibleTransferObjects(self.getPrincipal(), objects);
+    	if (self.getPrincipal() != null) {
+    		objects.add(self.getPrincipal());
+    		getAccessibleTransferObjects(self.getPrincipal(), objects);
+    	}
     	
     	for (Access access : self.getAccesses()) {
     		TransferObjectType target = (TransferObjectType)access.getTarget();
