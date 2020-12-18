@@ -5701,6 +5701,17 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <validationSet>
+          <propertyValidationRules name="widthMustBeGreater" level="ERROR" message="The minimum width must be greater than 0." targets="//@extensions.7/@categories.4/@groups.0/@controls.0">
+            <audits auditExpression="aql:self.oclAsType(ui::Component).col > 0"/>
+          </propertyValidationRules>
+          <propertyValidationRules name="widthMustBeLessOrEqual" level="ERROR" message="The minimum width must be less or equal to 12." targets="//@extensions.7/@categories.4/@groups.0/@controls.0">
+            <audits auditExpression="aql:self.oclAsType(ui::Component).col &lt;= 12"/>
+          </propertyValidationRules>
+          <propertyValidationRules name="hightMustBeGreater" level="ERROR" message="The minimum height must be greater than 0." targets="//@extensions.7/@categories.4/@groups.0/@controls.1">
+            <audits auditExpression="aql:self.oclAsType(ui::Component).row > 0"/>
+          </propertyValidationRules>
+        </validationSet>
       </groups>
     </categories>
     <categories name="TransferObjectView">
