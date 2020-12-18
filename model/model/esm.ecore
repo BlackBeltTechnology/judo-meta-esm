@@ -593,13 +593,13 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="dataFeature" lowerBound="1"
           eType="#//structure/DataFeatureReference"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="enumWidget" lowerBound="1"
-          eType="#//ui/EnumWidget" defaultValueLiteral="RADIO"/>
+          eType="#//ui/EnumWidget" defaultValueLiteral="COMBO"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="textMultiLine" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="false"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="textMask" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="textWidget" lowerBound="1"
-          eType="#//ui/TextWidget" defaultValueLiteral="TEXT"/>
+          eType="#//ui/TextWidget" defaultValueLiteral="INPUT"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="OperationForm" eSuperTypes="#//ui/Widget">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
