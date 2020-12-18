@@ -794,10 +794,6 @@ public class Services {
 		}
 
 		setDefaultIcon(dataField);
-		dataField.setCol(4);
-		dataField.setRow(1);
-		dataField.setStretch(Stretch.NONE);
-		dataField.setFit(Fit.TIGHT);
 
 		return dataField;
 	}
@@ -834,9 +830,6 @@ public class Services {
 		
 		tabularReferenceField.setIconName("table_rows");
 		tabularReferenceField.setCol(12);
-		tabularReferenceField.setRow(1);
-		tabularReferenceField.setStretch(Stretch.NONE);
-		tabularReferenceField.setFit(Fit.TIGHT);
 		
 		for (DataFeature attr : relRef.getMember().getTarget().getAllAttributes()) {
 			DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
