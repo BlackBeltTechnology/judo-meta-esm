@@ -3042,7 +3042,7 @@
               </firstModelOperations>
             </initialOperation>
           </menuItemDescriptions>
-          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="createStepper" label="Stepper" precondition="aql:self.oclIsKindOf(ui::Container)" icon="/hu.blackbelt.judo.meta.esm.designer/icons/stepper.gif">
+          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="createStepper" label="Stepper" precondition="aql:self.oclIsKindOf(ui::Container) and false" icon="/hu.blackbelt.judo.meta.esm.designer/icons/stepper.gif">
             <view name="views"/>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Container)">
