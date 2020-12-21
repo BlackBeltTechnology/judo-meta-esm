@@ -1198,15 +1198,13 @@ public class EsmUtils {
             final boolean result = isUpdateSupported((TransferObjectType) relationFeature.eContainer())
                     && (MemberType.STORED.equals(relationFeature.getMemberType())
                             && !relationFeature.isComposition() 
-                            && !(relationFeature instanceof TwoWayRelationMember && relationFeature.getLower() == 0 && relationFeature.getUpper() == 1
-                            		&& ((TwoWayRelationMember) relationFeature).getPartner() != null
+                            && !(relationFeature instanceof TwoWayRelationMember && ((TwoWayRelationMember) relationFeature).getPartner() != null
                             		&& ((TwoWayRelationMember) relationFeature).getPartner().getLower() == ((TwoWayRelationMember) relationFeature).getPartner().getUpper()) ||
                     MemberType.MAPPED.equals(relationFeature.getMemberType())
                             && relationFeature.getBinding() != null
                             && MemberType.STORED.equals(relationFeature.getBinding().getMemberType())
                             && !relationFeature.getBinding().isComposition()
-                            && !(relationFeature.getBinding() instanceof TwoWayRelationMember && relationFeature.getBinding().getLower() == 0 && relationFeature.getBinding().getUpper() == 1
-		                    		&& ((TwoWayRelationMember) relationFeature.getBinding()).getPartner() != null
+                            && !(relationFeature.getBinding() instanceof TwoWayRelationMember && ((TwoWayRelationMember) relationFeature.getBinding()).getPartner() != null
 		                    		&& ((TwoWayRelationMember) relationFeature.getBinding()).getPartner().getLower() == ((TwoWayRelationMember) relationFeature.getBinding()).getPartner().getUpper()));
             return result;
         } else {
