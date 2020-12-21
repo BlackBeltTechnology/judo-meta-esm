@@ -727,6 +727,26 @@ public class Services {
 		return self;
 	}
 	
+	public static DataColumn setDefaultIcon(DataColumn self) {
+		if (self.getDataFeature().getMember().getDataType() instanceof StringType) {
+			self.setIconName("text_fields");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof NumericType) {
+			self.setIconName("dialpad");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof TimestampType) {
+			self.setIconName("schedule");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof DateType) {
+			self.setIconName("calendar_today");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof PasswordType) {
+			self.setIconName("vpn_key");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof BooleanType) {
+			self.setIconName("check_box");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof EnumerationType) {
+			self.setIconName("list");
+		}
+
+		return self;
+	}
+
 	public static boolean addFeaturesToRepresentations(TransferObjectType self) {
 		for (DataFeature attr : self.getAllAttributes()) {
 			if (!self.getView().includesFeature(attr)) {
@@ -784,6 +804,7 @@ public class Services {
 		dataColumn.setColumnReference(UiFactory.eINSTANCE.createColumnReference());
 
 		self.getColumns().add(dataColumn);
+		setDefaultIcon(dataColumn);
 		
 		// if (trObj.getAttributes().contains(attrRef.getMember())) {
 		if (self instanceof TabularReferenceField) {
@@ -806,6 +827,9 @@ public class Services {
 		} else {
 			tabularReferenceField.setRelationFeature(relRef.getMember().getInherited());
 		}
+		
+		tabularReferenceField.setIconName("table_rows");
+		tabularReferenceField.setCol(12);
 		
 		for (DataFeature attr : relRef.getMember().getTarget().getAllAttributes()) {
 			DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
@@ -1364,8 +1388,10 @@ public class Services {
     public static UniqueEList<TransferObjectType> getAccessibleTransferObjects(ActorType self) {
     	UniqueEList<TransferObjectType> objects = new UniqueEList<>();
     	
-    	objects.add(self.getPrincipal());
-    	getAccessibleTransferObjects(self.getPrincipal(), objects);
+    	if (self.getPrincipal() != null) {
+    		objects.add(self.getPrincipal());
+    		getAccessibleTransferObjects(self.getPrincipal(), objects);
+    	}
     	
     	for (Access access : self.getAccesses()) {
     		TransferObjectType target = (TransferObjectType)access.getTarget();
