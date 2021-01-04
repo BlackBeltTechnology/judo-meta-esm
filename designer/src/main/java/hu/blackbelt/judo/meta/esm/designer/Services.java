@@ -799,6 +799,15 @@ public class Services {
 	}
 
 	public static DataColumn addDataColumn(Tabular self, DataFeatureReference attrRef) {
+		DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
+		self.getColumns().add(dataColumn);
+
+		dataColumn.setLabel(attrRef.getMember().getName());
+		dataColumn.setDataFeature(attrRef.getMember().getInherited());
+
+		setDefaultIcon(dataColumn);
+
+		/*
 		// TransferObjectType trObj = (TransferObjectType)self.getColumnsOwner();
 		DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
 		dataColumn.setColumnReference(UiFactory.eINSTANCE.createColumnReference());
@@ -812,6 +821,7 @@ public class Services {
 		} else {
 			dataColumn.setDataFeature(attrRef.getMember());
 		}
+		*/
 		
 		return dataColumn;
 	}
@@ -832,11 +842,14 @@ public class Services {
 		tabularReferenceField.setCol(12);
 		
 		for (DataFeature attr : relRef.getMember().getTarget().getAllAttributes()) {
+			addDataColumn(tabularReferenceField, attr);
+			/*
 			DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
 			tabularReferenceField.getColumns().add(dataColumn);
 
 			dataColumn.setLabel(attr.getName());
 			dataColumn.setDataFeature(attr.getInherited());
+			*/
 		}
 		
 		return tabularReferenceField;
