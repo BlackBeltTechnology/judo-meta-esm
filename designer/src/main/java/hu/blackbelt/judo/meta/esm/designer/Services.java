@@ -803,7 +803,7 @@ public class Services {
 		self.getColumns().add(dataColumn);
 
 		dataColumn.setLabel(attrRef.getMember().getName());
-		dataColumn.setDataFeature(attrRef.getMember().getInherited());
+		dataColumn.setDataFeature(attrRef.getMember());
 
 		setDefaultIcon(dataColumn);
 
