@@ -1197,11 +1197,15 @@ public class EsmUtils {
         if (relationFeature.eContainer() instanceof TransferObjectType) {
             final boolean result = isUpdateSupported((TransferObjectType) relationFeature.eContainer())
                     && (MemberType.STORED.equals(relationFeature.getMemberType())
-                            && !relationFeature.isComposition() ||
+                            && !relationFeature.isComposition() 
+                            && !(relationFeature instanceof TwoWayRelationMember && ((TwoWayRelationMember) relationFeature).getPartner() != null
+                            		&& ((TwoWayRelationMember) relationFeature).getPartner().getLower() == ((TwoWayRelationMember) relationFeature).getPartner().getUpper()) ||
                     MemberType.MAPPED.equals(relationFeature.getMemberType())
                             && relationFeature.getBinding() != null
                             && MemberType.STORED.equals(relationFeature.getBinding().getMemberType())
-                            && !relationFeature.getBinding().isComposition());
+                            && !relationFeature.getBinding().isComposition()
+                            && !(relationFeature.getBinding() instanceof TwoWayRelationMember && ((TwoWayRelationMember) relationFeature.getBinding()).getPartner() != null
+		                    		&& ((TwoWayRelationMember) relationFeature.getBinding()).getPartner().getLower() == ((TwoWayRelationMember) relationFeature.getBinding()).getPartner().getUpper()));
             return result;
         } else {
             throw new IllegalStateException("Unsupported reference type");
