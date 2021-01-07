@@ -179,7 +179,7 @@ public class EsmValidationAccesspointTest {
     	
         ActorType actor = newActorTypeBuilder()
         		.withName("actor")
-        		.withClaims(newClaimBuilder().withAttribute(id).build())
+        		.withClaims(newClaimBuilder().withAttribute(id).withClaimType(ClaimType.EMAIL).build())
         		.withPrincipal(entity)
         		.withAnonymous(true)
         		.withManaged(false)
