@@ -417,7 +417,7 @@ public class EsmValidationAccesspointTest {
 		esmModel.addContent(model);
 		runEpsilon(ImmutableList.of(
 				"AllClaimsAreReferencingDifferentAttributes|EMAIL and UNDEFINED claims of actor type: model must reference different attributes, but the following attributes are referenced by more than one claims: AP.email",
-				"ClaimAttributeIsValidMapped|Mapped attribute: id of USERNAME/EMAIL claim (Actor: actor) must bind a stored identifier or a derived attribute."),
+				"ClaimAttributeIsValidMapped|Mapped attribute: id of USERNAME claim (Actor: actor) must bind a stored identifier or a derived attribute."),
 				Collections.emptyList());
 	}
 	

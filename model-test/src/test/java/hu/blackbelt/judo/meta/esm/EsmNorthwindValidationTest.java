@@ -13,15 +13,12 @@ import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
 import hu.blackbelt.model.northwind.esm.NorthwindEsmModel;
 import org.eclipse.emf.common.util.URI;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 
 public class EsmNorthwindValidationTest {
 
-	//JNG-2186 - AuthExternalUser claim email references TRANSIENT attribute
-	@Disabled
     @Test
     public void testExposedFeatures() throws Exception {
         EsmModel northwindEsmModel = NorthwindEsmModel.fullDemo();
