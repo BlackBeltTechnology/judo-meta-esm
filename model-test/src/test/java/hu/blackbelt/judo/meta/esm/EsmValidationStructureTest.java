@@ -2803,8 +2803,8 @@ public class EsmValidationStructureTest {
     	
 		runEpsilon(
 				ImmutableList.of(
-						"AggregationOnBothSidesAreNotAllowed|Circular aggregation found on relation: M::thisTransfer.thisBound",
-						"AggregationOnBothSidesAreNotAllowed|Circular aggregation found on relation: M::thatTransfer.thatBound"),
+						"AggregationOnBothSidesAreNotAllowed|Circular aggregation found on relation: M::thisTransfer.thisBound <-> M::thatTransfer.thatBound referencing the same bidirectional association",
+						"AggregationOnBothSidesAreNotAllowed|Circular aggregation found on relation: M::thatTransfer.thatBound <-> M::thisTransfer.thisBound referencing the same bidirectional association"),
 				Collections.emptyList());
 	}
 	

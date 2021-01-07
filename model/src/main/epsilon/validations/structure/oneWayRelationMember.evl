@@ -149,7 +149,10 @@ context ESM!OneWayRelationMember {
     constraint AggregationOnBothSidesAreNotAllowed {
     	guard: self.satisfiesAll("BindingIsSetIfMapped","ContainerHasMappingIfMapped","BindingIsValid","BindingTargetIsValid")
     		and self.binding.isKindOf(ESM!TwoWayRelationMember) and self.isAggregation()
-    	check: not self.target.relations.exists(r | r.isAggregation() and r.binding.isDefined() and r.binding == self.binding.partner)
+    	check: not self.target.relations.exists(r | r.isAggregation() and r.binding.isDefined() and r.binding == self.binding.partner and r.target == self.eContainer())
     	message: "Circular aggregation found on relation: " + esmUtils.getOneWayRelationFQName(self)
+    	   + " <-> " 
+    	   + esmUtils.getOneWayRelationFQName(self.target.relations.selectOne(r | r.isAggregation() and r.binding.isDefined() and r.binding == self.binding.partner and r.target == self.eContainer()))
+    	   + " referencing the same bidirectional association"
     }
 }
