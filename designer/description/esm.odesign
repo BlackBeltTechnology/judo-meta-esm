@@ -2075,7 +2075,14 @@
             <elementView name="elementView"/>
             <containerView name="containerView"/>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:SetValue" featureName="principal" valueExpression="aql:null"/>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="principal" valueExpression="aql:null"/>
+                <subModelOperations xsi:type="tool_1:For" expression="aql:self.claims" iteratorName="claim">
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:claim">
+                    <subModelOperations xsi:type="tool_1:RemoveElement"/>
+                  </subModelOperations>
+                </subModelOperations>
+              </firstModelOperations>
             </initialOperation>
           </ownedTools>
           <ownedTools xsi:type="tool:DeleteElementDescription" name="deleteAccess">
@@ -5583,7 +5590,7 @@
           </initialOperation>
         </actions>
       </pages>
-      <pages name="ColumnReference" labelExpression="Column" domainClass="ui::ColumnReference" semanticCandidateExpression="var:self"/>
+      <pages name="ColumnReference" labelExpression="Column" domainClass="ui::ColumnReference" semanticCandidateExpression="var:self" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.2/@groups.10"/>
       <groups name="VisualElement::DataField::Enum" labelExpression="Enumeration widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::EnumerationType)" extends="//@extensions.7/@categories.1/@groups.1">
         <controls xsi:type="properties:RadioDescription" name="VisualElement::DataField::Enum::EnumWidget" labelExpression="Widget type:" helpExpression="Sets whether radio buttons or combo box is used to list literals." valueExpression="aql:self.enumWidget" candidatesExpression="aql:Sequence{ui::EnumWidget::RADIO, ui::EnumWidget::COMBO}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
           <initialOperation>

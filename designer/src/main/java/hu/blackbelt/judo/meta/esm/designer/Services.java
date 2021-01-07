@@ -943,7 +943,7 @@ public class Services {
     	usages.addAll(EcoreUtil.UsageCrossReferencer.find(self.getInherited(), self.eResource()));
     	
     	for (EStructuralFeature.Setting use : usages) {
-    		if (use.getEObject() instanceof DataField || use.getEObject() instanceof DataColumn) {
+    		if (use.getEObject() instanceof DataField || use.getEObject() instanceof DataColumn || use.getEObject() instanceof Claim) {
     			EcoreUtil.remove(use.getEObject());
     		}
     	}
