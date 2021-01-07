@@ -1,8 +1,23 @@
 context ESM!Claim {
-        
-    constraint UsernameClaimAttributeIsIdentifierAndRequired {
-        guard: self.eContainer.satisfies("OnlyOneUsernameClaimIsDefined") and self.claimType == ESM!ClaimType#USERNAME
-        check: self.attribute.identifier and self.attribute.required
-        message: "Claim with type USERNAME (Actor: " + self.eContainer.name + ") must reference an attribute marked as identifier and required."
+    
+    guard: self.claimType <> ESM!ClaimType#UNDEFINED
+    
+    constraint ClaimAttributeIsValidStored {
+        guard: self.attribute.memberType <> ESM!MemberType#DERIVED
+        check: self.attribute.memberType == ESM!MemberType#STORED implies self.attribute.identifier
+        message: "Stored attribute: " + self.attribute.name + " of USERNAME/EMAIL claim (Actor: " + self.eContainer.name + ") must be identifier."
+    }
+    
+    constraint ClaimAttributeIsValidMapped {
+        guard: self.attribute.memberType <> ESM!MemberType#DERIVED
+        check: self.attribute.memberType == ESM!MemberType#MAPPED implies (self.attribute.binding.isDefined()
+                and ((self.attribute.binding.memberType == ESM!MemberType#STORED and self.attribute.binding.identifier) or
+                    self.attribute.binding.memberType == ESM!MemberType#DERIVED))
+        message: "Mapped attribute: " + self.attribute.name + " of USERNAME/EMAIL claim (Actor: " + self.eContainer.name + ") must bind a stored identifier or a derived attribute."
+    }
+    
+    constraint ClaimAttributeIsNotTransient {
+        check: self.attribute.memberType <> ESM!MemberType#TRANSIENT
+        message: "Attribute: " + self.attribute.name + " of USERNAME/EMAIL claim (Actor: " + self.eContainer.name + ") cannot be transient."
     }
 }

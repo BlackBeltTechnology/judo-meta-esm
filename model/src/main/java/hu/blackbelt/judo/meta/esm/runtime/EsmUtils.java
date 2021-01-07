@@ -11,6 +11,8 @@ import java.util.stream.StreamSupport;
 import hu.blackbelt.judo.meta.esm.accesspoint.Access;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorKind;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
+import hu.blackbelt.judo.meta.esm.accesspoint.Claim;
+import hu.blackbelt.judo.meta.esm.accesspoint.ClaimType;
 import hu.blackbelt.judo.meta.esm.structure.*;
 import org.eclipse.emf.common.notify.Notifier;
 import org.eclipse.emf.common.util.BasicEList;
@@ -1254,6 +1256,20 @@ public class EsmUtils {
 
     public static boolean isGetTemplateSupported(TransferObjectType transferObjectType) {
             return getAllContents(transferObjectType, ReferenceTypedElement.class).anyMatch(r -> isCreateSupported(r) && r.getTarget().equals(transferObjectType));
+    }
+    
+    public static boolean isClaimAttributeValid(Claim claim) {
+        if (claim.getClaimType().equals(ClaimType.USERNAME) || claim.getClaimType().equals(ClaimType.EMAIL)) {
+        	return claim.getAttribute().getMemberType().equals(MemberType.STORED) && claim.getAttribute().isIdentifier()
+        			|| claim.getAttribute().getMemberType().equals(MemberType.MAPPED) && claim.getAttribute().getBinding() != null && 
+        					((DataMember) claim.getAttribute().getBinding()).getMemberType().equals(MemberType.STORED) &&
+        					((DataMember) claim.getAttribute().getBinding()).isIdentifier()
+        			|| claim.getAttribute().getMemberType().equals(MemberType.DERIVED)
+        			|| claim.getAttribute().getMemberType().equals(MemberType.MAPPED) && claim.getAttribute().getBinding() != null && 
+        					((DataMember) claim.getAttribute().getBinding()).getMemberType().equals(MemberType.DERIVED);
+        } else {
+        	return true;
+        }
     }
 
     public static Set<Container> getAllInnerFrameContainers(final Container container) {
