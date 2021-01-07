@@ -5393,7 +5393,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:SelectDescription" name="Access::BasicGroup::Cardinality" labelExpression="Cardinality:" helpExpression="Association has a cardinality that provides an inclusive interval to specify the allowable number of instances." valueExpression="aql:if self.upper &lt;> 1 then '0..*' else if self.lower = 0 then '0..1' else '1..1' endif endif" candidatesExpression="aql:Sequence{'0..*'}" candidateDisplayExpression="aql:candidate">
+        <controls xsi:type="properties:SelectDescription" name="Access::BasicGroup::Cardinality" labelExpression="Cardinality:" helpExpression="Association has a cardinality that provides an inclusive interval to specify the allowable number of instances." isEnabledExpression="aql:self.accessType = accesspoint::AccessType::DERIVED" valueExpression="aql:if self.upper &lt;> 1 then '0..*' else if self.lower = 0 then '0..1' else '1..1' endif endif" candidatesExpression="aql:Sequence{'0..1', '0..*'}" candidateDisplayExpression="aql:candidate">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::Access)">
               <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue = '0..1'">
@@ -5407,7 +5407,6 @@
               <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:newValue = '0..*'">
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="0"/>
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="upper" valueExpression="-1"/>
-                <subModelOperations xsi:type="tool_1:SetValue" featureName="reverseCascadeDelete" valueExpression="aql:false"/>
               </subModelOperations>
             </firstModelOperations>
           </initialOperation>
@@ -5419,6 +5418,10 @@
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::Access)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="accessType" valueExpression="aql:newValue"/>
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.accessType = accesspoint::AccessType::ALL">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="upper" valueExpression="-1"/>
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="0"/>
+              </subModelOperations>
             </firstModelOperations>
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
