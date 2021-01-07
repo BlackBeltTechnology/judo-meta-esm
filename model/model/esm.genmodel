@@ -424,7 +424,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/kind"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/managed"/>
         <genOperations ecoreOperation="esm.ecore#//accesspoint/ActorType/getIdentifier"
-            body="for (Claim claim : this.getClaims()) {&#xA;&#x9;if (claim.getClaimType() == hu.blackbelt.judo.meta.esm.accesspoint.ClaimType.USERNAME) return claim;&#xA;}&#xA;&#xA;for (Claim claim : this.getClaims()) {&#xA;&#x9;if (claim.getClaimType() == hu.blackbelt.judo.meta.esm.accesspoint.ClaimType.EMAIL) return claim;&#xA;}&#xA;&#xA;return null;"/>
+            body="for (Claim claim : this.getClaims()) {&#xA;&#x9;if (claim.getAttribute().isIdentifier()) return claim;&#xA;&#x9;if (claim.getAttribute().getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.MAPPED &amp;&amp; claim.getAttribute().getBinding().isIdentifier()) return claim;&#xA;}&#xA;return null;"/>
         <genOperations ecoreOperation="esm.ecore#//accesspoint/ActorType/isEffectiveAnonymous"
             body="if (this.getPrincipal() == null) return this.isAnonymous();&#xA;if (this.getPrincipal().isMapped()) return false;&#xA;return  this.isAnonymous();"/>
         <genOperations ecoreOperation="esm.ecore#//accesspoint/ActorType/buildMenu"
