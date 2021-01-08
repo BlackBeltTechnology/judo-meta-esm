@@ -179,7 +179,7 @@ public class EsmValidationAccesspointTest {
     	
         ActorType actor = newActorTypeBuilder()
         		.withName("actor")
-        		.withClaims(newClaimBuilder().withAttribute(id).build())
+        		.withClaims(newClaimBuilder().withAttribute(id).withClaimType(ClaimType.EMAIL).build())
         		.withPrincipal(entity)
         		.withAnonymous(true)
         		.withManaged(false)
@@ -417,7 +417,7 @@ public class EsmValidationAccesspointTest {
 		esmModel.addContent(model);
 		runEpsilon(ImmutableList.of(
 				"AllClaimsAreReferencingDifferentAttributes|EMAIL and UNDEFINED claims of actor type: model must reference different attributes, but the following attributes are referenced by more than one claims: AP.email",
-				"UsernameClaimAttributeIsIdentifierAndRequired|Claim with type USERNAME (Actor: actor) must reference an attribute marked as identifier and required."),
+				"ClaimOfMappedActorIsValidMapped|Claim attribute: id of mapped actor: model must be mapped to identifier or derived."),
 				Collections.emptyList());
 	}
 	

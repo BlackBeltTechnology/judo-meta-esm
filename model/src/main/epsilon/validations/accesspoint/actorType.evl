@@ -2,7 +2,7 @@ context ESM!ActorType {
     
     constraint AtLeastOneClaimAttributeIsIdentifier {
     	guard: self.principal.isDefined()
-        check: self.principal.isMapped() implies self.getIdentifier().isDefined()
+        check: self.principal.isMapped() implies self.getIdentifierClaim().isDefined()
         message: "At least one claim of actor type: " + self.name + " must reference an identifier"
     }
     
@@ -44,5 +44,27 @@ context ESM!ActorType {
             self.claims.select(c | c.claimType <> ESM!ClaimType#USERNAME)
             .select(c | self.claims.select(c2 | c2.claimType <> ESM!ClaimType#USERNAME).excluding(c).exists(c2 | c2.attribute == c.attribute))
             .collect(c | c.attribute.eContainer.name + "." + c.attribute.name).asSet().concat(", ")
+    }
+    
+    constraint ClaimOfMappedActorIsNotTransient {
+        guard: self.principal.isDefined() and self.principal.isMapped() and self.satisfies("AtLeastOneClaimAttributeIsIdentifier")
+        check: self.getIdentifierClaim().attribute.memberType <> ESM!MemberType#TRANSIENT
+        message: "Claim attribute: " + self.getIdentifierClaim().attribute.name + " of mapped actor: " + self.eContainer.name + " cannot be transient."
+    }
+    
+    constraint ClaimOfMappedActorIsValidMapped {
+        guard: self.principal.isDefined() and self.principal.isMapped() and self.satisfies("AtLeastOneClaimAttributeIsIdentifier")
+        check: (self.getIdentifierClaim().attribute.memberType == ESM!MemberType#MAPPED and 
+                    self.getIdentifierClaim().attribute.binding.isDefined() and
+                    self.getIdentifierClaim().attribute.binding.memberType == ESM!MemberType#STORED) implies 
+                self.getIdentifierClaim().attribute.binding.identifier
+        message: "Claim attribute: " + self.getIdentifierClaim().attribute.name + " of mapped actor: " + self.eContainer.name + " must be mapped to identifier or derived."
+    }
+    
+    constraint ClaimOfMappedActorIsValidStored {
+        guard: self.principal.isDefined() and self.principal.isMapped() and self.satisfies("AtLeastOneClaimAttributeIsIdentifier")
+        check: self.getIdentifierClaim().attribute.memberType == ESM!MemberType#STORED implies 
+                self.getIdentifierClaim().attribute.identifier
+        message: "Claim attribute: " + self.getIdentifierClaim().attribute.name + " of  mapped actor: " + self.eContainer.name + " must be identifier or derived."
     }
 }

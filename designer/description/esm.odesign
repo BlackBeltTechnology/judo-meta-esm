@@ -556,7 +556,7 @@
                     </subModelOperations>
                     <subModelOperations xsi:type="tool_1:For" expression="aql:self.attributes">
                       <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:i">
-                        <subModelOperations xsi:type="tool_1:Let" variableName="primitive" valueExpression="aql:self.getModel().getElementByName(self.dataTypeName.replace('(.*)::', self.getModel().name + '::'))">
+                        <subModelOperations xsi:type="tool_1:Let" variableName="primitive" valueExpression="aql:self.getModel().getElementByName(self.dataTypeName.replace('([^:]*)::', self.getModel().name + '::'))">
                           <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:primitive &lt;> null">
                             <subModelOperations xsi:type="tool_1:SetValue" featureName="dataType" valueExpression="var:primitive"/>
                           </subModelOperations>
@@ -605,7 +605,7 @@
                   <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.oclAsType(structure::EntityType)">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="attributes" valueExpression="aql:copiedElement"/>
                     <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:copiedElement.oclAsType(structure::DataMember)">
-                      <subModelOperations xsi:type="tool_1:Let" variableName="primitive" valueExpression="aql:self.getModel().getElementByName(self.dataTypeName.replace('(.*)::', self.getModel().name + '::'))">
+                      <subModelOperations xsi:type="tool_1:Let" variableName="primitive" valueExpression="aql:self.getModel().getElementByName(self.dataTypeName.replace('([^:]*)::', self.getModel().name + '::'))">
                         <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:primitive &lt;> null">
                           <subModelOperations xsi:type="tool_1:SetValue" featureName="dataType" valueExpression="var:primitive"/>
                         </subModelOperations>
@@ -640,7 +640,7 @@
                   <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.oclAsType(structure::TransferObjectType)">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="attributes" valueExpression="aql:copiedElement"/>
                     <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:copiedElement.oclAsType(structure::DataMember)">
-                      <subModelOperations xsi:type="tool_1:Let" variableName="primitive" valueExpression="aql:self.getModel().getElementByName(self.dataTypeName.replace('(.*)::', self.getModel().name + '::'))">
+                      <subModelOperations xsi:type="tool_1:Let" variableName="primitive" valueExpression="aql:self.getModel().getElementByName(self.dataTypeName.replace('([^:]*)::', self.getModel().name + '::'))">
                         <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:primitive &lt;> null">
                           <subModelOperations xsi:type="tool_1:SetValue" featureName="dataType" valueExpression="var:primitive"/>
                         </subModelOperations>
@@ -5269,7 +5269,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="ActorType::Identifier" labelExpression="Identified by:" helpExpression="The claim by which the prinicpal object is selected." isEnabledExpression="aql:false" valueExpression="aql:self.getIdentifier().claimType.toString()"/>
+        <controls xsi:type="properties:TextDescription" name="ActorType::Identifier" labelExpression="Identified by:" helpExpression="The claim by which the prinicpal object is selected." isEnabledExpression="aql:false" valueExpression="aql:self.getIdentifierClaim().claimType.toString()"/>
         <controls xsi:type="properties:TextDescription" name="ActorType::RealmGroup::Realm" labelExpression="Realm:" helpExpression="aql:'A realm manages a set of users. A user belongs to and logs into a realm. Realms are isolated from one another and can only manage and authenticate the users that they control.\n\nUse ´DEFAULT´ value to use JUDO default realm.'" isEnabledExpression="aql:not self.isEffectiveAnonymous()" valueExpression="aql:self.realm">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">

@@ -37,6 +37,7 @@ import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
 import hu.blackbelt.judo.meta.esm.accesspoint.Access;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorKind;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
+import hu.blackbelt.judo.meta.esm.accesspoint.ClaimType;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
@@ -276,7 +277,8 @@ public class EsmUtilsTest {
     	TransferObjectType ap = newTransferObjectTypeBuilder().withName("AP").build();
     	ap.setMapping(newMappingBuilder().withTarget(e0).build());
     	
-    	DataMember id = newDataMemberBuilder().withName("id").withDataType(numeric).withMemberType(MemberType.STORED).withRequired(true).withIdentifier(true).build();
+    	DataMember id = newDataMemberBuilder().withName("id").withDataType(numeric)
+    			.withMemberType(MemberType.STORED).withRequired(true).withIdentifier(true).build();
     	id.setBinding(id);
     	e0.getAttributes().add(id);
     	
@@ -287,7 +289,7 @@ public class EsmUtilsTest {
     	ap.getAttributes().add(boundId);
     	
     	ActorType actor = newActorTypeBuilder().withName("actor").withPrincipal(ap)
-    			.withClaims(newClaimBuilder().withAttribute(boundId).build())
+    			.withClaims(newClaimBuilder().withAttribute(boundId).withClaimType(ClaimType.EMAIL).build())
     			.withManaged(false)
     			.build();
     	useTransferObjectType(ap).withActorType(actor).build();
@@ -467,15 +469,18 @@ public class EsmUtilsTest {
     			.build();
     	useTransferObjectType(ap).withActorType(actor).build();
 		
-        DataMember id = newDataMemberBuilder().withName("id").withDataType(numeric).withMemberType(MemberType.STORED).withRequired(true).withIdentifier(true).build();
+        DataMember id = newDataMemberBuilder().withName("id").withDataType(numeric).withMemberType(MemberType.STORED)
+        		.withRequired(true).withIdentifier(true).build();
     	id.setBinding(id);
     	e0.getAttributes().add(id);
     	
-    	DataMember idMapped = newDataMemberBuilder().withName("id").withDataType(numeric).withRequired(true).withMemberType(MemberType.MAPPED)
+    	DataMember idMapped = newDataMemberBuilder().withName("id").withDataType(numeric)
+    			.withRequired(true)
+    			.withMemberType(MemberType.MAPPED)
     			.withBinding(id).build();
     	ap.getAttributes().add(idMapped);
     	
-    	actor.getClaims().add(newClaimBuilder().withAttribute(idMapped).build());
+    	actor.getClaims().add(newClaimBuilder().withAttribute(idMapped).withClaimType(ClaimType.EMAIL).build());
 		
 		TransferObjectType t1 = newTransferObjectTypeBuilder().withName("T1").build();
 		t1.setMapping(newMappingBuilder().withTarget(e1).build());
