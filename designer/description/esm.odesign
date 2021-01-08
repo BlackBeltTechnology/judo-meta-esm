@@ -5257,6 +5257,17 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:CustomDescription" name="ActorType::PropertiesGroup::Active" labelExpression="Active expression:" helpExpression="The active expression is used to return true if the principal object is active and the actor is allowed to login the application. Otherwise it should return false.">
+          <customExpressions name="value" customExpression="aql:self.isActiveExpression"/>
+          <customOperations name="setValue">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="isActiveExpression" valueExpression="var:newValue"/>
+              </firstModelOperations>
+            </initialOperation>
+          </customOperations>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
       </groups>
       <groups name="ActorType::RealmGroup" labelExpression="aql:'Realm of ' + self.getFQName()" domainClass="accesspoint::ActorType" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:RadioDescription" name="ActorType::RealmGroup::Anonymous" labelExpression="Anonymous:" helpExpression="If true the users can login anonymously." isEnabledExpression="aql:self.principal == null or not self.principal.isMapped()" valueExpression="aql:self.isEffectiveAnonymous()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">

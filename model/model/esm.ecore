@@ -382,6 +382,7 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="managed" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isActiveExpression" eType="#//expression/LogicalExpression"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Claim" eSuperTypes="#//namespace/Element">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="claimType" lowerBound="1"
