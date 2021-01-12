@@ -5257,7 +5257,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:CustomDescription" name="ActorType::PropertiesGroup::Active" labelExpression="Active expression:" helpExpression="The active expression is used to return true if the principal object is active and the actor is allowed to login the application. Otherwise it should return false.">
+        <controls xsi:type="properties:CustomDescription" name="ActorType::PropertiesGroup::IsActiveExpression" labelExpression="Is active expression:" helpExpression="The active expression is used to return true if the principal object is active and the actor is allowed to login the application. Otherwise it should return false.">
           <customExpressions name="value" customExpression="aql:self.isActiveExpression"/>
           <customOperations name="setValue">
             <initialOperation>
