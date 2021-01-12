@@ -15,9 +15,12 @@ import org.eclipse.sirius.business.api.session.Session;
 import org.eclipse.sirius.business.api.session.SessionManager;
 import org.eclipse.sirius.common.ui.tools.api.util.EclipseUIUtil;
 import org.eclipse.sirius.diagram.*;
+import org.eclipse.sirius.diagram.description.DiagramDescription;
 import org.eclipse.sirius.diagram.ui.tools.api.editor.DDiagramEditor;
+import org.eclipse.sirius.tree.business.internal.metamodel.spec.DTreeSpec;
 import org.eclipse.sirius.ui.business.api.dialect.DialectUIManager;
 import org.eclipse.sirius.viewpoint.DRepresentation;
+import org.eclipse.sirius.viewpoint.description.DAnnotation;
 import org.eclipse.sirius.viewpoint.description.RepresentationDescription;
 import org.eclipse.sirius.viewpoint.description.Viewpoint;
 import org.eclipse.swt.widgets.Display;
@@ -104,7 +107,31 @@ public class Services {
 
         
             if (notification.getNotifier() instanceof TransferObjectType) {
+            	TransferObjectType object = (TransferObjectType)notification.getNotifier();
+            	
+            	if (notification.getFeature() instanceof EAttribute) {
+                	EAttribute attr = (EAttribute)notification.getFeature();
+                	
+                	if (attr.getName().equals("name")) {
+                		if (notification.getEventType() == Notification.SET) {
+                			Session session = SessionManager.INSTANCE.getSession(object);
 
+                			if (object.getView() != null) {
+                				for (DRepresentation representation : DialectManager.INSTANCE.getRepresentations(object.getView(), session)) {
+            						System.out.println(representation.getClass().getName());
+            						System.out.println(representation.getName());
+            						
+            						for (DAnnotation a : representation.getEAnnotations()) {
+                						System.out.println(a.toString());
+                					}
+
+                					// repr.eSet(repr.eClass().getEStructuralFeature("name"), "View " + object.getName());
+                				}
+                			};
+                		}
+                	}
+            	}
+            	
             	if (notification.getFeature() instanceof EReference) {
                 	EReference reference = (EReference)notification.getFeature();
                 	
@@ -185,17 +212,17 @@ public class Services {
 		TransferObjectView objectView = UiFactory.eINSTANCE.createTransferObjectView();
 		self.setView(objectView);
 		objectView.setName("View");
-		createRepresentation(objectView, "TransferObjectViewTree", "View");
+		createRepresentation(objectView, "TransferObjectViewTree", "View " + self.getName());
 		
 		TransferObjectForm objectForm = UiFactory.eINSTANCE.createTransferObjectForm();
 		self.setForm(objectForm);
 		objectForm.setName("Form");
-		createRepresentation(objectForm, "TransferObjectFormTree", "Form");
+		createRepresentation(objectForm, "TransferObjectFormTree", "Form " + self.getName());
 
 		TransferObjectTable objectTable = UiFactory.eINSTANCE.createTransferObjectTable();
 		self.setTable(objectTable);
 		objectTable.setName("Table");
-		createRepresentation(objectTable, "TransferObjectTableTree", "Table");
+		createRepresentation(objectTable, "TransferObjectTableTree", "Table " + self.getName());
 
 		return self;
 	}
