@@ -144,6 +144,40 @@ public class Services {
 		resource.eAdapters().remove(removable);
 	}
 
+	public static EList<EClass> getNamedMetaClasses(EObject self)  {
+		UniqueEList<EClass> result = new UniqueEList<>();
+
+		TreeIterator<EObject> iter = hu.blackbelt.judo.meta.esm.EsmPackage.eINSTANCE.eAllContents();
+
+		while(iter.hasNext()) {
+			EObject e = iter.next();
+
+			if (e instanceof EClass) {
+				EClass clazz = (EClass)e;
+				if (clazz.getEAllSuperTypes().stream().anyMatch(c -> c.getName().equals("NamedElement"))) {
+					result.add(clazz);
+				};
+			}
+		}
+ 		
+		return result;
+	}
+	
+	public static EList<Annotation> getApplicableAnnotations(EObject self) {
+		UniqueEList<Annotation> result = new UniqueEList<>();
+
+		for (Annotation annotation : getModel(self).getAnnotations()) {
+			if (annotation.getClassName().equals("") ||
+				self.eClass().getInstanceClass().getName().equals(annotation.getClassName()) ||
+				self.eClass().getEAllSuperTypes().stream().anyMatch(c -> c.getInstanceClass().getName().equals(annotation.getClassName()))) {
+
+				result.add(annotation);
+			}
+		};
+		
+		return result;
+	}
+
 	public static Access createAccess(ActorType self, TransferObjectType target) {
 		Access access = AccesspointFactory.eINSTANCE.createAccess();
 		self.getAccesses().add(access);

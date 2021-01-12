@@ -16,6 +16,8 @@
         ecorePackage="esm.ecore#//namespace">
       <genClasses image="false" ecoreClass="esm.ecore#//namespace/NamedElement">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//namespace/NamedElement/name"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//namespace/NamedElement/appliedAnnotations"/>
         <genOperations ecoreOperation="esm.ecore#//namespace/NamedElement/getDisplayLabel"
             body="return this.getName();"/>
         <genOperations ecoreOperation="esm.ecore#//namespace/NamedElement/getFQName"
@@ -30,18 +32,27 @@
             body="int number = 1;&#xA;java.util.Optional&lt;org.eclipse.emf.ecore.EObject> collidingEObject;&#xA;String name;&#xA;&#xA;do {&#xA;&#x9;String candidate = namePrefix + (number == 1 ? &quot;&quot; : (&quot;_&quot; + number));&#xA;&#x9;name = candidate;&#xA;&#x9;number = number + 1;&#xA;&#xA;&#x9;collidingEObject = this.eContainer().eContents().stream()&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;.filter(eobj -> eobj instanceof NamedElement &amp;&amp; candidate.equalsIgnoreCase( ((NamedElement) eobj).getName() ))&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;.findAny();&#xA;} while (collidingEObject.isPresent());&#xA;&#xA;return name;">
           <genParameters ecoreParameter="esm.ecore#//namespace/NamedElement/getUniqueName/namePrefix"/>
         </genOperations>
+        <genOperations ecoreOperation="esm.ecore#//namespace/NamedElement/getAnnotationList"
+            body="String result = &quot;&quot;;&#xA;&#xA;for (Annotation annotation : this.getAppliedAnnotations()) {&#xA;&#x9;if (!result.equals(&quot;&quot;)) result += &quot;, &quot;;&#xA;&#x9;result += annotation.getName();&#xA;}&#xA;&#xA;return result;"/>
       </genClasses>
       <genClasses image="false" ecoreClass="esm.ecore#//namespace/Namespace">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//namespace/Namespace/elements"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//namespace/Model">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//namespace/Model/metaVersion"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//namespace/Model/annotations"/>
         <genOperations ecoreOperation="esm.ecore#//namespace/Model/getDefaultPrimitive"
             body="hu.blackbelt.judo.meta.esm.namespace.NamedElement result = this.getElementByName(this.getName() + &quot;::types::String&quot;);&#xA;if (result != null &amp;&amp; result instanceof hu.blackbelt.judo.meta.esm.type.Primitive) return (hu.blackbelt.judo.meta.esm.type.Primitive)result;&#xA;return null;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//namespace/Package"/>
       <genClasses image="false" ecoreClass="esm.ecore#//namespace/NamespaceElement"/>
       <genClasses image="false" ecoreClass="esm.ecore#//namespace/Element"/>
+      <genClasses ecoreClass="esm.ecore#//namespace/Annotation">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//namespace/Annotation/name"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//namespace/Annotation/className"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//namespace/Annotation/elements"/>
+      </genClasses>
     </nestedGenPackages>
     <nestedGenPackages prefix="Type" basePackage="hu.blackbelt.judo.meta.esm" resource="XMI"
         disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
