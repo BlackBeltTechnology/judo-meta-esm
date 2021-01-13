@@ -6,6 +6,7 @@ import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder
 import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newActorTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newAccessBuilder;
 import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newClaimBuilder;
+import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.useActorType;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newDataMemberBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newEntityTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newGeneralizationBuilder;
@@ -16,6 +17,8 @@ import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilder
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.useEntityType;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.useTransferObjectType;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newNumericTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.ui.util.builder.UiBuilders.*;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -31,6 +34,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableSet;
 
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
@@ -55,7 +59,14 @@ import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
+import hu.blackbelt.judo.meta.esm.type.StringType;
 import hu.blackbelt.judo.meta.esm.type.Type;
+import hu.blackbelt.judo.meta.esm.ui.DataField;
+import hu.blackbelt.judo.meta.esm.ui.OperationForm;
+import hu.blackbelt.judo.meta.esm.ui.ReferenceField;
+import hu.blackbelt.judo.meta.esm.ui.TabularReferenceField;
+import hu.blackbelt.judo.meta.esm.ui.TransferObjectForm;
+import hu.blackbelt.judo.meta.esm.ui.TransferObjectView;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
@@ -898,6 +909,201 @@ public class EsmUtilsTest {
 		assertTrue(EsmUtils.isGetTemplateSupported(e1));
 		assertFalse(EsmUtils.isGetTemplateSupported(e2));
 		assertFalse(EsmUtils.isGetTemplateSupported(t2));
+	}
+	
+	@Test
+	public void testGetAllWidgetsOfContainer() throws Exception {
+		
+        StringType str = newStringTypeBuilder().withName("string").withMaxLength(8).build();
+        
+        final String MODEL_NAME = "Model";
+        final String ENTITY_TYPE_NAME_1 = "E1";
+        final String ENTITY_TYPE_NAME_2 = "E2";
+        
+        final EntityType e1 = newEntityTypeBuilder()
+                .withName(ENTITY_TYPE_NAME_1)
+                .withCreateable(false)
+                .withUpdateable(false)
+                .withDeleteable(false)
+                .build();
+        useEntityType(e1).withMappedEntity(e1).build();
+        final EntityType e2 = newEntityTypeBuilder()
+                .withName(ENTITY_TYPE_NAME_2)
+                .withCreateable(false)
+                .withUpdateable(false)
+                .withDeleteable(false)
+                .build();
+        useEntityType(e2).withMappedEntity(e2).build();
+        
+        Operation op1 = newOperationBuilder().withName("operation1").withBinding("").withOperationType(OperationType.INSTANCE).withCustomImplementation(false)
+        		.withBody("//todo").build();
+        Operation op2 = newOperationBuilder().withName("operation2").withBinding("").withOperationType(OperationType.INSTANCE).withCustomImplementation(false)
+        		.withBody("//todo").build();
+        Operation op3 = newOperationBuilder().withName("operation3").withBinding("").withOperationType(OperationType.INSTANCE).withCustomImplementation(false)
+        		.withBody("//todo").build();
+        Operation op4 = newOperationBuilder().withName("operation4").withBinding("").withOperationType(OperationType.INSTANCE).withCustomImplementation(false)
+        		.withBody("//todo").build();
+        useEntityType(e1).withOperations(op1, op2, op3, op4).build();
+
+        OneWayRelationMember relation1 = newOneWayRelationMemberBuilder()
+        		.withName("relation1")
+        		.withLower(0)
+        		.withUpper(-1)
+        		.withTarget(e2)
+        		.withMemberType(MemberType.STORED)
+        		.withRelationKind(RelationKind.ASSOCIATION)
+        		.withCreateable(true)
+        		.build();
+        OneWayRelationMember relation2 = newOneWayRelationMemberBuilder()
+        		.withName("relation2")
+        		.withLower(0)
+        		.withUpper(-1)
+        		.withTarget(e2)
+        		.withMemberType(MemberType.STORED)
+        		.withRelationKind(RelationKind.COMPOSITION)
+        		.build();
+        OneWayRelationMember relation3 = newOneWayRelationMemberBuilder()
+        		.withName("relation3")
+        		.withLower(0)
+        		.withUpper(-1)
+        		.withTarget(e2)
+        		.withMemberType(MemberType.DERIVED)
+        		.withRelationKind(RelationKind.ASSOCIATION)
+        		.withDeleteable(true)
+        		.withGetterExpression(MODEL_NAME + "::" + ENTITY_TYPE_NAME_2)
+        		.build();
+        OneWayRelationMember relation4 = newOneWayRelationMemberBuilder()
+        		.withName("relation4")
+        		.withLower(0)
+        		.withUpper(1)
+        		.withTarget(e2)
+        		.withMemberType(MemberType.DERIVED)
+        		.withRelationKind(RelationKind.AGGREGATION)
+        		.withCreateable(true)
+        		.withUpdateable(true)
+        		.withGetterExpression(MODEL_NAME + "::" + ENTITY_TYPE_NAME_2)
+        		.build();
+        useEntityType(e1).withRelations(relation1, relation2, relation3, relation4).build();
+        
+        DataMember attribute1 = newDataMemberBuilder()
+        		.withName("attribute1")
+        		.withMemberType(MemberType.STORED)
+        		.withDataType(str)
+        		.build();
+        DataMember attribute2 = newDataMemberBuilder()
+        		.withName("attribute2")
+        		.withMemberType(MemberType.STORED)
+        		.withDataType(str)
+        		.build();
+        DataMember attribute3 = newDataMemberBuilder()
+        		.withName("attribute3")
+        		.withMemberType(MemberType.STORED)
+        		.withDataType(str)
+        		.build();
+        DataMember attribute4 = newDataMemberBuilder()
+        		.withName("attribute4")
+        		.withMemberType(MemberType.STORED)
+        		.withDataType(str)
+        		.build();
+        useEntityType(e1).withAttributes(attribute1, attribute2, attribute3, attribute4).build();
+        
+        DataMember attribute = newDataMemberBuilder()
+        		.withName("attribute")
+        		.withMemberType(MemberType.STORED)
+        		.withDataType(str)
+        		.build();
+        useEntityType(e2).withAttributes(attribute).build();
+        
+        TabularReferenceField tabular1 = newTabularReferenceFieldBuilder().withName(relation1.getName())
+				.withLabel(relation1.getName().toUpperCase()).withRelationFeature(relation1).withCol(12)
+				.withColumns(newDataColumnBuilder().withName(attribute.getName())
+					.withVisible(true).withDataFeature(attribute).build())
+				.withTargetDefinedTabular(false).build();
+        TabularReferenceField tabular2 = newTabularReferenceFieldBuilder().withName(relation2.getName())
+				.withLabel(relation2.getName().toUpperCase()).withRelationFeature(relation2).withCol(12)
+				.withColumns(newDataColumnBuilder().withName(attribute.getName())
+					.withVisible(true).withDataFeature(attribute).build())
+				.withTargetDefinedTabular(false).build();
+        TabularReferenceField tabular3 = newTabularReferenceFieldBuilder().withName(relation3.getName())
+				.withLabel(relation3.getName().toUpperCase()).withRelationFeature(relation3).withCol(12)
+				.withColumns(newDataColumnBuilder().withName(attribute.getName())
+					.withVisible(true).withDataFeature(attribute).build())
+				.withTargetDefinedTabular(false).build();
+        TabularReferenceField tabular4 = newTabularReferenceFieldBuilder().withName(relation4.getName())
+				.withLabel(relation4.getName().toUpperCase()).withRelationFeature(relation4).withCol(12)
+				.withColumns(newDataColumnBuilder().withName(attribute.getName())
+					.withVisible(true).withDataFeature(attribute).build())
+				.withTargetDefinedTabular(false).build();
+        
+        DataField dataField1 = newDataFieldBuilder().withName(attribute1.getName()+ "Field").withDataFeature(attribute1).build();
+        DataField dataField2 = newDataFieldBuilder().withName(attribute2.getName()+ "Field").withDataFeature(attribute2).build();
+        DataField dataField3 = newDataFieldBuilder().withName(attribute3.getName()+ "Field").withDataFeature(attribute3).build();
+        DataField dataField4 = newDataFieldBuilder().withName(attribute4.getName()+ "Field").withDataFeature(attribute4).build();
+        
+        OperationForm opForm1 = newOperationFormBuilder().withName(op1.getName()).withOperation(op1.getName()).build();
+        OperationForm opForm2 = newOperationFormBuilder().withName(op2.getName()).withOperation(op2.getName()).build();
+        OperationForm opForm3 = newOperationFormBuilder().withName(op3.getName()).withOperation(op3.getName()).build();
+        OperationForm opForm4 = newOperationFormBuilder().withName(op4.getName()).withOperation(op4.getName()).build();
+        
+        TransferObjectForm form = newTransferObjectFormBuilder()
+        		.withName(e1.getName() + "Form")
+        		.withFrame(false)
+        		.withComponents(dataField1,
+        				newGroupBuilder().withName("g1").withComponents(
+        						newGroupBuilder().withName("g2").withComponents(
+        								dataField2,
+        								tabular1
+        								).build(),
+        						opForm1,
+        						tabular2
+        						).build(),
+        				opForm2)
+        		.build();
+        useEntityType(e1).withForm(form).build();
+        
+        TransferObjectView view = newTransferObjectViewBuilder()
+        		.withName(e1.getName() + "View")
+        		.withFrame(false)
+        		.withComponents(opForm4,
+        				newGroupBuilder().withName("g1").withComponents(tabular3,
+        						dataField3,
+        						opForm3
+        						).build(),
+        				newGroupBuilder().withName("g2").withComponents(
+        						newGroupBuilder().withName("g3").withComponents(
+        								dataField4
+        								).build(),
+        						tabular4
+        						).build())
+        		.build();
+        useEntityType(e1).withView(view).build();
+
+        final Model model = newModelBuilder().withName(MODEL_NAME)
+                .withElements(e1, e2, str).build();
+        
+        esmModel.addContent(model);
+        
+        Set<DataField> expectedDataFieldsForm = ImmutableSet.of(dataField1, dataField2);
+        Set<ReferenceField> expectedReferenceFieldsForm = ImmutableSet.of(tabular1, tabular2);
+        Set<OperationForm> expectedOperationFormsForm = ImmutableSet.of(opForm1, opForm2);
+        
+        Set<DataField> expectedDataFieldsView = ImmutableSet.of(dataField3, dataField4);
+        Set<ReferenceField> expectedReferenceFieldsView = ImmutableSet.of(tabular3, tabular4);
+        Set<OperationForm> expectedOperationFormsView = ImmutableSet.of(opForm3, opForm4);
+        
+        Set<DataField> dataFields1 = EsmUtils.getAllDataFieldsOfContainer(form);
+        Set<DataField> dataFields2 = EsmUtils.getAllDataFieldsOfContainer(view);
+        Set<ReferenceField> referenceFields1 = EsmUtils.getAllReferenceFieldsOfContainer(form);
+        Set<ReferenceField> referenceFields2 = EsmUtils.getAllReferenceFieldsOfContainer(view);
+        Set<OperationForm> operationForms1 = EsmUtils.getAllOperationFormsOfContainer(form);
+        Set<OperationForm> operationForms2 = EsmUtils.getAllOperationFormsOfContainer(view);
+        
+        assertTrue(dataFields1.containsAll(expectedDataFieldsForm));
+        assertTrue(dataFields2.containsAll(expectedDataFieldsView));
+        assertTrue(referenceFields1.containsAll(expectedReferenceFieldsForm));
+        assertTrue(referenceFields2.containsAll(expectedReferenceFieldsView));
+        assertTrue(operationForms1.containsAll(expectedOperationFormsForm));
+        assertTrue(operationForms2.containsAll(expectedOperationFormsView));
 	}
 	
 	private static void decorateWithIdAttribute(EntityType entityType, NumericType type) {

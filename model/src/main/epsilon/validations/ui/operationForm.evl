@@ -4,4 +4,9 @@ context ESM!OperationForm {
 		check: self.getOperationReference() <> null
 		message: "Operation: " + self.`operation`  + " of operation form " + self.getFQName() + " must belong to the root type: " + self.getRoot().eContainer.name
 	}
+	
+	constraint OperationIsMappedToOneOperationForm {
+        check: not esmUtils.getAllOperationFormsOfContainer(self.getRoot()).excluding(self).exists(o | o.`operation` == self.`operation`)
+        message: "Operation: " + self.getRoot().eContainer.name + "." + self.`operation`  + " of operation form " + self.getFQName() + " is referenced by other operation forms."
+    }
 }
