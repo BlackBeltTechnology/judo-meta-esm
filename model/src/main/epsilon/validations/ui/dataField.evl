@@ -4,4 +4,9 @@ context ESM!DataField {
 		check: esmUtils.getAllDataMembers(self.getRoot().eContainer).includes(self.dataFeature.getMember())
 		message: "Attribute: " + self.dataFeature.getMember().name  + " of data field " + self.getFQName() + " must belong to the root type: " + self.getRoot().eContainer.name
 	}
+	
+	constraint DataFeatureIsMappedToOneDataField {
+        check: not esmUtils.getAllDataFieldsOfContainer(self.getRoot()).excluding(self).exists(d | d.dataFeature.getMember() == self.dataFeature.getMember())
+        message: "Attribute: " + self.dataFeature.getMember().name  + " of data field " + self.getFQName() + " is referenced by other data fields."
+    }
 }
