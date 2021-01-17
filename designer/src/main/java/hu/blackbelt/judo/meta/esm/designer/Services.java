@@ -45,6 +45,11 @@ public class Services {
 		return true;
 	}
 
+	public static boolean showConfirmDialog(EObject self, String msg) {
+		Display display = Display.getDefault();
+		Shell shell = display.getActiveShell();
+		return MessageDialog.openConfirm(shell, "Confirm", msg);
+	}
 
 	public static EList<AbstractColumnReference> getVisibleColumns(TabularReferenceField self) {
 		UniqueEList<AbstractColumnReference> result = new UniqueEList<>();
