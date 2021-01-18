@@ -158,4 +158,10 @@ context ESM!Operation {
 			implies (self.operationType == ESM!OperationType#STATIC or self.operationType == ESM!OperationType#MAPPED)
 		message: "Operation: " + self.eContainer.name + "." + self.name + " in mapped transfer object type must be static or mapped"
 	}
+	
+    constraint StaticOperationIsNotOverridenByNonStaticOperation {
+        guard: self.operationType <> ESM!OperationType#STATIC
+        check: esmUtils.getInheritedStaticOperationsByName(self.eContainer, self.name).isEmpty()
+        message: "Non-static operation: " + self.eContainer.name + "." + self.name + " cannot override static operation."
+    }
 }
