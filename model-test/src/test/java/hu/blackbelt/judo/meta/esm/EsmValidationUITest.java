@@ -7,6 +7,7 @@ import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilder
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newGeneralizationBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newMappingBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newOneWayRelationMemberBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.useEntityType;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.ui.util.builder.UiBuilders.newDataColumnBuilder;
 import static hu.blackbelt.judo.meta.esm.ui.util.builder.UiBuilders.newDataFieldBuilder;
@@ -40,9 +41,11 @@ import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.RangeType;
 import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
+import hu.blackbelt.judo.meta.esm.structure.RelationKind;
 import hu.blackbelt.judo.meta.esm.type.StringType;
 import hu.blackbelt.judo.meta.esm.ui.DataColumn;
 import hu.blackbelt.judo.meta.esm.ui.DataField;
@@ -61,7 +64,7 @@ public class EsmValidationUITest {
 	// EsmModelResourceSupport esmModelSupport;
 	private EsmModel esmModel;
 	private Log log = new Slf4jLog();
-	// private EsmUtils esmUtils;
+	private EsmUtils esmUtils;
 
 	@BeforeEach
 	void setUp() {
@@ -194,5 +197,112 @@ public class EsmValidationUITest {
 				ImmutableList.of(
 						"RelationFeatureTargetShouldHaveTableIfTargetDefinedTabular|Relation feature of target defined tabular: relation3 should reference a transfer object type with table."
 						));
+	}
+	
+	@Test
+	void testWidgets() throws Exception {
+		log.info("Testing constraint: DataFeatureIsMappedToOneDataField, OperationIsMappedToOneOperationForm, RelationFeatureIsMappedToOneReferenceField");
+		
+        StringType str = newStringTypeBuilder().withName("string").withMaxLength(8).build();
+        
+        final String MODEL_NAME = "Model";
+        final String ENTITY_TYPE_NAME_1 = "E1";
+        final String ENTITY_TYPE_NAME_2 = "E2";
+        
+        final EntityType e1 = newEntityTypeBuilder()
+                .withName(ENTITY_TYPE_NAME_1)
+                .withCreateable(false)
+                .withUpdateable(false)
+                .withDeleteable(false)
+                .build();
+        useEntityType(e1).withMappedEntity(e1).build();
+        final EntityType e2 = newEntityTypeBuilder()
+                .withName(ENTITY_TYPE_NAME_2)
+                .withCreateable(false)
+                .withUpdateable(false)
+                .withDeleteable(false)
+                .build();
+        useEntityType(e2).withMappedEntity(e2).build();
+        
+        Operation op1 = newOperationBuilder().withName("operation1").withBinding("").withOperationType(OperationType.INSTANCE).withCustomImplementation(false)
+        		.withBody("//todo").build();
+        useEntityType(e1).withOperations(op1).build();
+
+        OneWayRelationMember relation1 = newOneWayRelationMemberBuilder()
+        		.withName("relation1")
+        		.withLower(0)
+        		.withUpper(-1)
+        		.withTarget(e2)
+        		.withMemberType(MemberType.STORED)
+        		.withRelationKind(RelationKind.ASSOCIATION)
+        		.withCreateable(true)
+        		.build();
+        relation1.setBinding(relation1);
+        useEntityType(e1).withRelations(relation1).build();
+        
+        DataMember attribute1 = newDataMemberBuilder()
+        		.withName("attribute1")
+        		.withMemberType(MemberType.STORED)
+        		.withDataType(str)
+        		.withIdentifier(true)
+        		.build();
+        attribute1.setBinding(attribute1);
+        useEntityType(e1).withAttributes(attribute1).build();
+        
+        DataMember attribute = newDataMemberBuilder()
+        		.withName("attribute")
+        		.withMemberType(MemberType.STORED)
+        		.withDataType(str)
+        		.withIdentifier(true)
+        		.build();
+        attribute.setBinding(attribute);
+        useEntityType(e2).withAttributes(attribute).build();
+        
+        TabularReferenceField tabular1 = newTabularReferenceFieldBuilder().withName(relation1.getName())
+				.withLabel(relation1.getName().toUpperCase()).withRelationFeature(relation1).withCol(12)
+				.withColumns(newDataColumnBuilder().withName(attribute.getName())
+					.withVisible(true).withDataFeature(attribute).build())
+				.withTargetDefinedTabular(false).build();
+        TabularReferenceField tabular2 = newTabularReferenceFieldBuilder().withName(relation1.getName())
+				.withLabel(relation1.getName().toUpperCase()).withRelationFeature(relation1).withCol(12)
+				.withColumns(newDataColumnBuilder().withName(attribute.getName())
+					.withVisible(true).withDataFeature(attribute).build())
+				.withTargetDefinedTabular(false).build();
+        
+        DataField dataField1 = newDataFieldBuilder().withName(attribute1.getName()+ "Field").withDataFeature(attribute1).build();
+        DataField dataField2 = newDataFieldBuilder().withName(attribute1.getName()+ "Field").withDataFeature(attribute1).build();
+        
+        OperationForm opForm1 = newOperationFormBuilder().withName(op1.getName()).withOperation(op1.getName()).build();
+        OperationForm opForm2 = newOperationFormBuilder().withName(op1.getName()).withOperation(op1.getName()).build();
+        
+        TransferObjectForm form = newTransferObjectFormBuilder()
+        		.withName(e1.getName() + "Form")
+        		.withFrame(false)
+        		.withComponents(dataField1,
+        				newGroupBuilder().withName("g1").withComponents(
+        						newGroupBuilder().withName("g2").withComponents(
+        								dataField2,
+        								tabular1
+        								).build(),
+        						opForm1,
+        						tabular2
+        						).build(),
+        				opForm2)
+        		.build();
+        useEntityType(e1).withForm(form).build();
+
+        final Model model = newModelBuilder().withName(MODEL_NAME)
+                .withElements(e1, e2, str).build();
+        
+        esmModel.addContent(model);
+        
+		runEpsilon(ImmutableList.of(
+				"DataFeatureIsMappedToOneDataField|Attribute: attribute1 of data field Model::E1::E1Form::g1::g2::attribute1 is referenced by other data fields.",
+				"DataFeatureIsMappedToOneDataField|Attribute: attribute1 of data field Model::E1::E1Form::attribute1 is referenced by other data fields.",
+				"RelationFeatureIsMappedToOneReferenceField|Reference: relation1 of reference field Model::E1::E1Form::g1::g2::relation1 is referenced by other reference fields.",
+				"OperationIsMappedToOneOperationForm|Operation: E1.operation1 of operation form Model::E1::E1Form::g1::operation1 is referenced by other operation forms.",
+				"RelationFeatureIsMappedToOneReferenceField|Reference: relation1 of reference field Model::E1::E1Form::g1::relation1 is referenced by other reference fields.",
+				"OperationIsMappedToOneOperationForm|Operation: E1.operation1 of operation form Model::E1::E1Form::operation1 is referenced by other operation forms."),
+				Collections.emptyList());
 	}
 }

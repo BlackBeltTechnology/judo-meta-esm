@@ -40,6 +40,9 @@ import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
 import hu.blackbelt.judo.meta.esm.ui.Container;
+import hu.blackbelt.judo.meta.esm.ui.DataField;
+import hu.blackbelt.judo.meta.esm.ui.OperationForm;
+import hu.blackbelt.judo.meta.esm.ui.ReferenceField;
 import hu.blackbelt.judo.meta.esm.ui.TabularReferenceField;
 
 public class EsmUtils {
@@ -1270,6 +1273,54 @@ public class EsmUtils {
                 .collect(Collectors.toSet());
         found.addAll(newContainers);
         newContainers.forEach(c -> addInnerFrameContainers(c, found));
+    }
+    
+    public static Set<DataField> getAllDataFieldsOfContainer(final Container container) {
+        final Set<DataField> dataFields = new HashSet<>();
+        addDataFieldsOfContainer(container, dataFields);
+        return dataFields;
+    }
+    
+    private static void addDataFieldsOfContainer(Container container, Set<DataField> dataFields) {
+    	container.getComponents().stream().forEach(c -> {
+    		if (c instanceof Container) {
+    			addDataFieldsOfContainer((Container) c, dataFields);
+    		} else if (c instanceof DataField) {
+    			dataFields.add((DataField)c);
+    		}
+    	});
+    }
+    
+    public static Set<ReferenceField> getAllReferenceFieldsOfContainer(final Container container) {
+        final Set<ReferenceField> referenceFields = new HashSet<>();
+        addReferenceFieldsOfContainer(container, referenceFields);
+        return referenceFields;
+    }
+    
+    private static void addReferenceFieldsOfContainer(Container container, Set<ReferenceField> referenceFields) {
+    	container.getComponents().stream().forEach(c -> {
+    		if (c instanceof Container) {
+    			addReferenceFieldsOfContainer((Container) c, referenceFields);
+    		} else if (c instanceof ReferenceField) {
+    			referenceFields.add((ReferenceField) c);
+    		}
+    	});
+    }
+    
+    public static Set<OperationForm> getAllOperationFormsOfContainer(final Container container) {
+        final Set<OperationForm> operationForms = new HashSet<>();
+        addOperationFormsOfContainer(container, operationForms);
+        return operationForms;
+    }
+    
+    private static void addOperationFormsOfContainer(Container container, Set<OperationForm> operationForms) {
+    	container.getComponents().stream().forEach(c -> {
+    		if (c instanceof Container) {
+    			addOperationFormsOfContainer((Container) c, operationForms);
+    		} else if (c instanceof OperationForm) {
+    			operationForms.add((OperationForm) c);
+    		}
+    	});
     }
     
     /**

@@ -837,6 +837,55 @@ public class EsmValidationOperationTest {
 				Collections.emptyList());
 	}
 	
+	@Test
+	void testStaticOperationIsNotOverridenByNonStaticOperation() throws Exception {
+		log.info("Testing constraint: StaticOperationIsNotOverridenByNonStaticOperation");
+
+		NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(7).withScale(0).build();
+		
+		Operation binding = newOperationBuilder().withName("binding").withOperationType(OperationType.INSTANCE)
+				.withBinding("")
+				.withCustomImplementation(false)
+				.withBody("//todo")
+				.build();
+		EntityType e1 = newEntityTypeBuilder().withName("e1").build();
+		e1.setMapping(newMappingBuilder().withTarget(e1).build());
+		decorateWithIdAttribute(e1, numeric);
+		e1.getOperations().add(binding);
+		EntityType e2 = newEntityTypeBuilder().withName("e2").withGeneralizations(newGeneralizationBuilder().withTarget(e1).build())
+				.withOperations(binding).build();
+		e2.setMapping(newMappingBuilder().withTarget(e2).build());
+		decorateWithIdAttribute(e2, numeric);
+		
+		Operation staticOperation = newOperationBuilder().withName("static").withOperationType(OperationType.STATIC)
+				.withBinding("")
+				.withCustomImplementation(false)
+				.withBody("//todo")
+				.build();
+
+		Operation operation = newOperationBuilder().withName("static").withOperationType(OperationType.MAPPED)
+				.withBinding("binding")
+				.withCustomImplementation(false)
+				.withBody("")
+				.build();
+
+		TransferObjectType parent = newTransferObjectTypeBuilder().withName("parent").withOperations(staticOperation)
+				.withMapping(newMappingBuilder().withTarget(e1).build())
+				.build();
+
+		TransferObjectType child = newTransferObjectTypeBuilder().withName("child").withOperations(operation)
+				.withMapping(newMappingBuilder().withTarget(e2).build())
+				.withGeneralizations(newGeneralizationBuilder().withTarget(parent).build())
+				.build();
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(parent, child, e1, e2, numeric)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(ImmutableList.of(
+				"StaticOperationIsNotOverridenByNonStaticOperation|Non-static operation: child.static cannot override static operation."),
+				Collections.emptyList());
+	}
+	
 	private static void decorateWithIdAttribute(EntityType entityType, NumericType type) {
 		DataMember id = newDataMemberBuilder()
 				.withName(entityType.getName() + "ID")
