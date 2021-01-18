@@ -1550,7 +1550,7 @@
                 <color xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
               </style>
             </subNodeMappings>
-            <subNodeMappings name="InheritedTransferOperation" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" semanticCandidatesExpression="aql:self.getVisibleInheritedOperationReferences()" domainClass="operation::OperationReference">
+            <subNodeMappings name="InheritedTransferOperation" deletionDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.0/@ownedTools[name='noDelete']" semanticCandidatesExpression="aql:self.getVisibleInheritedOperationReferences()" doubleClickDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@toolSections.1/@ownedTools[name='InheritedOperationDoubleClick']" domainClass="operation::OperationReference">
               <style xsi:type="style:SquareDescription" labelExpression="aql:self.getMember().getDisplayLabel() + ' from ' + self.getMember().eContainer().oclAsType(structure::TransferObjectType).name" labelColor="//@userColorsPalettes[name='Palette1']/@entries[name='TransferObjectInheritedMemberFont']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/action.png" labelAlignment="LEFT" labelPosition="node" resizeKind="NSEW">
                 <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
                 <color xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
@@ -1866,6 +1866,46 @@
                 <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.operationType == operation::OperationType::STATIC">
                   <subModelOperations xsi:type="tool_1:ExternalJavaAction" name="open_script" id="hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor.ScriptEditorAction">
                     <parameters name="currentOperation" value="var:self"/>
+                  </subModelOperations>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:DoubleClickDescription" name="InheritedOperationDoubleClick" mappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferOperationCompartment']/@subNodeMappings[name='InheritedTransferOperation']">
+            <element name="element"/>
+            <elementView name="elementView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:element">
+                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.getMember().operationType == operation::OperationType::MAPPED">
+                  <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.showMessageDialog('Mapped operation can not have implementation.')"/>
+                </subModelOperations>
+                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.getMember().operationType == operation::OperationType::STATIC">
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:elementView.eContainer().target.oclAsType(structure::TransferObjectType)">
+                    <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.showConfirmDialog('This will add a new operation to ' + self.getFQName() + '.')">
+                      <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.createOperation(null)">
+                        <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:element.getMember().name"/>
+                        <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.getMember().operationType == operation::OperationType::STATIC">
+                          <subModelOperations xsi:type="tool_1:SetValue" featureName="operationType" valueExpression="aql:operation::OperationType::STATIC"/>
+                        </subModelOperations>
+                        <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.getMember().input &lt;> null">
+                          <subModelOperations xsi:type="tool_1:SetValue" featureName="inputType" valueExpression="aql:element.getMember().inputType"/>
+                          <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.input">
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="aql:element.getMember().input.lower"/>
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="upper" valueExpression="aql:element.getMember().input.upper"/>
+                          </subModelOperations>
+                        </subModelOperations>
+                        <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.getMember().output &lt;> null">
+                          <subModelOperations xsi:type="tool_1:SetValue" featureName="outputType" valueExpression="aql:element.getMember().outputType"/>
+                          <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.output">
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="aql:element.getMember().output.lower"/>
+                            <subModelOperations xsi:type="tool_1:SetValue" featureName="upper" valueExpression="aql:element.getMember().output.upper"/>
+                          </subModelOperations>
+                        </subModelOperations>
+                        <subModelOperations xsi:type="tool_1:ExternalJavaAction" name="open_script" id="hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor.ScriptEditorAction">
+                          <parameters name="currentOperation" value="var:self"/>
+                        </subModelOperations>
+                      </subModelOperations>
+                    </subModelOperations>
                   </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
