@@ -92,22 +92,6 @@ public class Services {
                 }
             }
 
-            if (notification.getNotifier() instanceof ActorType) {
-            	ActorType actor = (ActorType)notification.getNotifier();
-            	
-                if (notification.getFeature() instanceof EReference) {
-                	EReference reference = (EReference)notification.getFeature();
-
-                	if (reference.getName().equals("accesses")) {
-                		if (notification.getEventType() == Notification.REMOVE || notification.getEventType() == Notification.ADD ||
-                			notification.getEventType() == Notification.SET || notification.getEventType() == Notification.UNSET) {
-                			actor.buildMenu();
-                		}
-                	}
-                }
-        	}
-
-        
             if (notification.getNotifier() instanceof TransferObjectType) {
 
             	if (notification.getFeature() instanceof EReference) {
@@ -198,9 +182,37 @@ public class Services {
 
 		access.setName(access.getUniqueName(target.getName().substring(0, 1).toLowerCase() + target.getName().substring(1)));
 
+		MenuItemAccess miAccess = UiFactory.eINSTANCE.createMenuItemAccess();
+		miAccess.setAccess(access);
+		self.getMenuItems().add(miAccess);
+		miAccess.setName(miAccess.getUniqueName("Menu"));
+
 		return access;
 	}
 	
+	public static boolean deleteAccess(Access self) {
+		ActorType actor = (ActorType)self.eContainer();
+
+		Iterator<MenuItem> iter = actor.getMenuItems().iterator();
+		
+		while (iter.hasNext()) {
+			MenuItem menuItem = iter.next();
+
+   			if (menuItem instanceof MenuItemAccess) {
+   				MenuItemAccess menuItemAccess = (MenuItemAccess)menuItem;
+   				
+   				if (menuItemAccess.getAccess() == null || menuItemAccess.getAccess().isIdentical(self)) {
+   					iter.remove();
+   					EcoreUtil.remove(menuItem);
+   				}
+   			}
+		}
+
+   		EcoreUtil.remove(self);
+
+		return true;
+	}
+
 	public static ActorType createActor(Namespace self) {
 		ActorType actor = AccesspointFactory.eINSTANCE.createActorType();
 		self.getElements().add(actor);
@@ -520,7 +532,7 @@ public class Services {
     	for (Iterator<DataFeature> iterator = self.getAllAttributes().iterator(); iterator.hasNext();) {
     		DataMember attr = (DataMember)iterator.next();
     		
-    		if (attr.getMemberType() == MemberType.MAPPED && attr.getBinding() == dataFeature) {
+    		if (attr.getMemberType() == MemberType.MAPPED && attr.getBinding().isIdentical(dataFeature)) {
     			return true;
     		}
         }    	
@@ -547,7 +559,7 @@ public class Services {
     	for (Iterator<RelationFeature> iterator = self.getAllRelations().iterator(); iterator.hasNext();) {
     		OneWayRelationMember relation = (OneWayRelationMember)iterator.next();
     		
-    		if (relation.getMemberType() == MemberType.MAPPED && relation.getBinding() == relationFeature) {
+    		if (relation.getMemberType() == MemberType.MAPPED && relation.getBinding().isIdentical(relationFeature)) {
     			return true;
     		}
         }    	
@@ -655,7 +667,9 @@ public class Services {
     		TransferObjectType owner = (TransferObjectType)self.eContainer();
     		EcoreUtil.remove(self);
     		purifyTransferObject(owner);
-    	} else {
+    	} else if (self instanceof Access) {
+			deleteAccess((Access)self);
+		} else {
     		EcoreUtil.remove(self);
     	}
     		
@@ -669,7 +683,7 @@ public class Services {
     	for (EObject obj : getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("ClassReference"))) {
     		ClassReference reference = (ClassReference)obj;
     		
-    		if (reference.getTarget() == self) {
+    		if (reference.getTarget().isIdentical(self)) {
     			deleteReference(reference);
     		}
     	}
@@ -825,7 +839,7 @@ public class Services {
 		DataField dataField = UiFactory.eINSTANCE.createDataField();
 
 		self.getComponents().add(dataField);
-				
+		
 		if (trObj.getAttributes().contains(attrRef.getMember())) {
 			dataField.setDataFeature(attrRef.getMember());
 		} else {
@@ -1000,7 +1014,7 @@ public class Services {
 			self.setBinding(null);
 		}
 		
-		if (self.getMemberType() == MemberType.MAPPED && self.getBinding() != null) {		
+		if (self.getMemberType() == MemberType.MAPPED && self.getBinding() != null) {
 			if (!owner.getMapping().getTarget().getAllAttributes().contains(self.getBinding())) {
 				// || self.getDataType() != self.getBinding().getDataType()) {
 				self.setBinding(null);
@@ -1018,7 +1032,8 @@ public class Services {
 
     	for (EStructuralFeature.Setting use : usages) {
     		if (use.getEObject() instanceof DataMember) {
-    			if (((DataMember) use.getEObject()).getBinding() == self) {
+    			DataMember dataMember = (DataMember) use.getEObject();
+    			if (dataMember.getBinding() != null && dataMember.getBinding().isIdentical(self)) {
     				fixAttributeProperties((DataMember) use.getEObject());
     			}
     		}
@@ -1108,7 +1123,8 @@ public class Services {
 
     	for (EStructuralFeature.Setting use : usages) {
     		if (use.getEObject() instanceof OneWayRelationMember) {
-    			if (((OneWayRelationMember) use.getEObject()).getBinding() == self) {
+    			OneWayRelationMember oneWayRelationMember = (OneWayRelationMember) use.getEObject();
+    			if (oneWayRelationMember.getBinding() != null && oneWayRelationMember.getBinding().isIdentical(self)) {
     		    	fixRelationProperties((RelationFeature) use.getEObject());
     			}
     		}
@@ -1261,15 +1277,15 @@ public class Services {
     	Collection<EStructuralFeature.Setting> usages = EcoreUtil.UsageCrossReferencer.find(self, self.eResource());
 
     	for (EStructuralFeature.Setting use : usages) {
-    		if (use.getEObject() instanceof OneWayRelationMember && use.getEStructuralFeature().getName() == "binding") {
+    		if (use.getEObject() instanceof OneWayRelationMember && use.getEStructuralFeature().getName().equals("binding")) {
     			((OneWayRelationMember)use.getEObject()).setBinding(twoWayRelation);
     		}
 
-    		if (use.getEObject() instanceof MenuItemRelation && use.getEStructuralFeature().getName() == "relationFeature") {
+    		if (use.getEObject() instanceof MenuItemRelation && use.getEStructuralFeature().getName().equals("relationFeature")) {
     			((MenuItemRelation)use.getEObject()).setRelationFeature(twoWayRelation);
     		}
 
-    		if (use.getEObject() instanceof ReferenceField && use.getEStructuralFeature().getName() == "relationFeature") {
+    		if (use.getEObject() instanceof ReferenceField && use.getEStructuralFeature().getName().equals("relationFeature")) {
     			((ReferenceField)use.getEObject()).setRelationFeature(twoWayRelation);
     		}
     	}
@@ -1300,15 +1316,15 @@ public class Services {
 		Collection<EStructuralFeature.Setting> usages = EcoreUtil.UsageCrossReferencer.find(self, self.eResource());
 
     	for (EStructuralFeature.Setting use : usages) {
-    		if (use.getEObject() instanceof OneWayRelationMember && use.getEStructuralFeature().getName() == "binding") {
+    		if (use.getEObject() instanceof OneWayRelationMember && use.getEStructuralFeature().getName().equals("binding")) {
     			((OneWayRelationMember)use.getEObject()).setBinding(oneWayRelation);
     		}
 
-    		if (use.getEObject() instanceof MenuItemRelation && use.getEStructuralFeature().getName() == "relationFeature") {
+    		if (use.getEObject() instanceof MenuItemRelation && use.getEStructuralFeature().getName().equals("relationFeature")) {
     			((MenuItemRelation)use.getEObject()).setRelationFeature(oneWayRelation);
     		}
 
-    		if (use.getEObject() instanceof ReferenceField && use.getEStructuralFeature().getName() == "relationFeature") {
+    		if (use.getEObject() instanceof ReferenceField && use.getEStructuralFeature().getName().equals("relationFeature")) {
     			((ReferenceField)use.getEObject()).setRelationFeature(oneWayRelation);
     		}
     	}
@@ -1327,7 +1343,7 @@ public class Services {
     	while (iter.hasNext()) {
     		MeasureDefinitionTerm term = (MeasureDefinitionTerm)iter.next();
     		
-    		if (term.getUnit() == self) {
+    		if (term.getUnit() != null && term.getUnit().isIdentical(self)) {
     			EcoreUtil.remove(term);
     		}
     	}
@@ -1361,7 +1377,7 @@ public class Services {
     	while (iter.hasNext()) {
     		PrimitiveTypedElement reference = (PrimitiveTypedElement)iter.next();
     		
-    		if (reference.getDataType() == self) {
+    		if (reference.getDataType() != null && reference.getDataType().isIdentical(self)) {
     			return true;
     		}
     	}
@@ -1378,7 +1394,7 @@ public class Services {
     	while (iter.hasNext()) {
     		MeasuredType reference = (MeasuredType)iter.next();
     		
-    		if (reference.getStoreUnit() == self) {
+    		if (reference.getStoreUnit() != null && reference.getStoreUnit().isIdentical(self)) {
     			return true;
     		}
     	}
@@ -1426,7 +1442,7 @@ public class Services {
             		if (use.getEObject() instanceof TransferObjectType) {
             			TransferObjectType obj = (TransferObjectType) use.getEObject();
             			
-            			if (obj.isMapped() && obj.getMapping().getTarget() == entity) {
+            			if (obj.isMapped() && obj.getMapping().getTarget().isIdentical(entity)) {
             				result.add(obj);
             			}
             		}

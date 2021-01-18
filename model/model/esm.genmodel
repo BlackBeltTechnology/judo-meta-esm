@@ -46,7 +46,12 @@
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//namespace/Package"/>
       <genClasses image="false" ecoreClass="esm.ecore#//namespace/NamespaceElement"/>
-      <genClasses image="false" ecoreClass="esm.ecore#//namespace/Element"/>
+      <genClasses image="false" ecoreClass="esm.ecore#//namespace/Element">
+        <genOperations ecoreOperation="esm.ecore#//namespace/Element/isIdentical"
+            body="return ((org.eclipse.emf.ecore.xmi.XMLResource)this.eResource()).getID(this).equals( ((org.eclipse.emf.ecore.xmi.XMLResource)other.eResource()).getID(other) );">
+          <genParameters ecoreParameter="esm.ecore#//namespace/Element/isIdentical/other"/>
+        </genOperations>
+      </genClasses>
       <genClasses ecoreClass="esm.ecore#//namespace/Annotation">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//namespace/Annotation/name"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//namespace/Annotation/className"/>
@@ -439,8 +444,6 @@
             body="if (this.getPrincipal() == null || !this.getPrincipal().isMapped()) return null;&#xA;&#xA;for (Claim claim : this.getClaims()) {&#xA;&#x9;if (claim.getClaimType() == hu.blackbelt.judo.meta.esm.accesspoint.ClaimType.USERNAME) return claim;&#xA;}&#xA;&#xA;for (Claim claim : this.getClaims()) {&#xA;&#x9;if (claim.getClaimType() == hu.blackbelt.judo.meta.esm.accesspoint.ClaimType.EMAIL) return claim;&#xA;}&#xA;&#xA;return null;"/>
         <genOperations ecoreOperation="esm.ecore#//accesspoint/ActorType/isEffectiveAnonymous"
             body="if (this.getPrincipal() == null) return this.isAnonymous();&#xA;if (this.getPrincipal().isMapped()) return false;&#xA;return  this.isAnonymous();"/>
-        <genOperations ecoreOperation="esm.ecore#//accesspoint/ActorType/buildMenu"
-            body="// this.getMenuItems().removeIf(m -> m.isDangling());&#xA;this.getMenuItems().stream().filter(m -> m.isDangling()).collect(java.util.stream.Collectors.toSet()).forEach(m -> org.eclipse.emf.ecore.util.EcoreUtil.remove(m));&#xA;&#xA;/*&#xA;if (this.getPrincipal() != null) {&#xA;&#x9;if (this.getMenuItems().stream().noneMatch(m -> m instanceof hu.blackbelt.judo.meta.esm.ui.MenuItemPrincipal)) {&#xA;&#x9;&#x9;hu.blackbelt.judo.meta.esm.ui.MenuItemPrincipal miPrincipal = hu.blackbelt.judo.meta.esm.ui.UiFactory.eINSTANCE.createMenuItemPrincipal();&#xA;&#x9;&#x9;miPrincipal.setTransferObjectType(this.getPrincipal());&#xA;&#x9;&#x9;this.getMenuItems().add(miPrincipal);&#xA;&#x9;&#x9;miPrincipal.setName(miPrincipal.getUniqueName(&quot;Menu&quot;));&#xA;&#x9;}&#xA;&#xA;&#x9;for (hu.blackbelt.judo.meta.esm.structure.RelationFeature relation : this.getPrincipal().getAllRelations()) {&#xA;&#x9;&#x9;if (this.getMenuItems().stream().filter(m -> m instanceof hu.blackbelt.judo.meta.esm.ui.MenuItemRelation)&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;.map(m -> (hu.blackbelt.judo.meta.esm.ui.MenuItemRelation) m).noneMatch(m -> m.getRelationFeature() == relation)) {&#xA;&#x9;&#x9;&#x9;hu.blackbelt.judo.meta.esm.ui.MenuItemRelation miRelation = hu.blackbelt.judo.meta.esm.ui.UiFactory.eINSTANCE.createMenuItemRelation();&#xA;&#x9;&#x9;&#x9;miRelation.setRelationFeature(relation);&#xA;&#x9;&#x9;&#x9;this.getMenuItems().add(miRelation);&#xA;&#x9;&#x9;&#x9;miRelation.setName(miRelation.getUniqueName(&quot;Menu&quot;));&#xA;&#x9;&#x9;}&#xA;&#x9;}&#xA;}&#xA;*/&#xA;&#xA;for (Access access : this.getAccesses()) {&#xA;&#x9;if (this.getMenuItems().stream().filter(m -> m instanceof hu.blackbelt.judo.meta.esm.ui.MenuItemAccess)&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;.map(m -> (hu.blackbelt.judo.meta.esm.ui.MenuItemAccess) m)&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;.noneMatch(m -> m.getAccess() == access)) {&#xA;&#x9;&#x9;hu.blackbelt.judo.meta.esm.ui.MenuItemAccess miAccess = hu.blackbelt.judo.meta.esm.ui.UiFactory.eINSTANCE.createMenuItemAccess();&#xA;&#x9;&#x9;miAccess.setAccess(access);&#xA;&#x9;&#x9;this.getMenuItems().add(miAccess);&#xA;&#x9;&#x9;miAccess.setName(miAccess.getUniqueName(&quot;Menu&quot;));&#xA;&#x9;}&#xA;}&#xA;&#xA;return true;"/>
         <genOperations ecoreOperation="esm.ecore#//accesspoint/ActorType/isEffectiveManaged"
             body="if (this.getPrincipal() == null) return false;&#xA;if (!this.getPrincipal().isMapped()) return false;&#xA;return  this.isManaged();"/>
       </genClasses>
@@ -803,7 +806,6 @@
         </genOperations>
         <genOperations ecoreOperation="esm.ecore#//ui/VisualElement/getEffectiveLabel"
             body="if (this.getLabel() == null || this.getLabel().equals(&quot;&quot;)) {&#xA;&#x9;return this.getName().substring(0, 1).toUpperCase() + this.getName().substring(1);&#xA;} else {&#xA;&#x9;return this.getLabel();&#xA;}"/>
-        <genOperations ecoreOperation="esm.ecore#//ui/VisualElement/isDangling" body="return false;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/FormElement"/>
       <genClasses ecoreClass="esm.ecore#//ui/TextField">
@@ -835,8 +837,6 @@
             body="return  this.getAccess().getTarget().getFQName();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/MenuItemAccess/getEffectiveLabel"
             body="if (this.getLabel() == null || this.getLabel().equals(&quot;&quot;)) {&#xA;&#x9;return this.getAccess().getName().substring(0, 1).toUpperCase() + this.getAccess().getName().substring(1);&#xA;} else {&#xA;&#x9;return this.getLabel();&#xA;}"/>
-        <genOperations documentation="" ecoreOperation="esm.ecore#//ui/MenuItemAccess/isDangling"
-            body="hu.blackbelt.judo.meta.esm.accesspoint.ActorType actor = (hu.blackbelt.judo.meta.esm.accesspoint.ActorType)this.eContainer();&#xA;return actor.getPrincipal() == null || this.getAccess() == null || !actor.getAccesses().contains(this.getAccess());"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/MenuItemRelation">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
@@ -847,8 +847,6 @@
             body="return  this.getRelationFeature().getMember().getTarget().getFQName();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/MenuItemRelation/getEffectiveLabel"
             body="if (this.getLabel() == null || this.getLabel().equals(&quot;&quot;)) {&#xA;&#x9;return &quot;My &quot; + this.getRelationFeature().getName();&#xA;} else {&#xA;&#x9;return this.getLabel();&#xA;}"/>
-        <genOperations ecoreOperation="esm.ecore#//ui/MenuItemRelation/isDangling"
-            body="hu.blackbelt.judo.meta.esm.accesspoint.ActorType actor = (hu.blackbelt.judo.meta.esm.accesspoint.ActorType)this.eContainer();&#xA;return actor.getPrincipal() == null || this.getRelationFeature() == null || !actor.getPrincipal().getAllRelations().contains(this.getRelationFeature());"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/MenuItemPrincipal">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
@@ -859,8 +857,6 @@
             body="return &quot;principal&quot;;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/MenuItemPrincipal/getEffectiveLabel"
             body="if (this.getLabel() == null || this.getLabel().equals(&quot;&quot;)) {&#xA;&#x9;return &quot;Dashboard&quot;;&#xA;} else {&#xA;&#x9;return this.getLabel();&#xA;}"/>
-        <genOperations ecoreOperation="esm.ecore#//ui/MenuItemPrincipal/isDangling"
-            body="hu.blackbelt.judo.meta.esm.accesspoint.ActorType actor = (hu.blackbelt.judo.meta.esm.accesspoint.ActorType)this.eContainer();&#xA;return actor.getPrincipal() == null || this.getTransferObjectType() == null || actor.getPrincipal() != this.getTransferObjectType();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/ColumnReference">
         <genOperations ecoreOperation="esm.ecore#//ui/ColumnReference/getColumn" body="return (hu.blackbelt.judo.meta.esm.ui.Column)this.eContainer();"/>
