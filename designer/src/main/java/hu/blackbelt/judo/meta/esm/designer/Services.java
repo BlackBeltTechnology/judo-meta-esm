@@ -60,7 +60,8 @@ public class Services {
 			if (self.isTargetDefinedTabular()) {
 				TransferObjectType target = (TransferObjectType)self.getRelationFeature().getMember().getTarget();
 				if (target.getTable() != null) {
-					target.getTable().getColumns().stream().map(c -> c.getColumnReference()).forEach(result::add);
+					// target.getTable().getColumns().stream().map(c -> c.getColumnReference()).forEach(result::add);
+					result.addAll(target.getTable().getColumns());
 				}
 			} else {
 				result.addAll(self.getColumns());
@@ -321,19 +322,6 @@ public class Services {
 		
 		DialectUIManager.INSTANCE.openEditor(session, representation, new NullProgressMonitor());
 		
-		return true;
-	}
-
-	public static boolean printSelectedElement(EObject self) {
-		DDiagram diagram = getActiveDiagram();
-		Session session = SessionManager.INSTANCE.getSession(self);
-		
-		for (DView view : session.getSelectedViews()) {
-			for (EObject object : view.getModels()) {
-				System.out.println(object);
-			}
-		}
-				
 		return true;
 	}
 	
@@ -684,6 +672,8 @@ public class Services {
     		purifyTransferObject(owner);
     	} else if (self instanceof Access) {
 			deleteAccess((Access)self);
+    	} else if (self instanceof RelationFeature) {
+    		deleteRelation((RelationFeature)self);
 		} else {
     		EcoreUtil.remove(self);
     	}
@@ -695,14 +685,6 @@ public class Services {
 	public static Boolean deleteClass(Class self) {
 		EList<Class> superClasses = self.getAllSuperClasses();
 		
-    	for (EObject obj : getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("ClassReference"))) {
-    		ClassReference reference = (ClassReference)obj;
-    		
-    		if (reference.getTarget().isIdentical(self)) {
-    			deleteReference(reference);
-    		}
-    	}
-    	
     	for (DataFeature attr: new UniqueEList<>(self.getAttributes())) {
     		deleteAttribute(attr);
     	}
@@ -711,6 +693,14 @@ public class Services {
     		deleteRelation(relation);
     	}
 
+    	for (EObject obj : getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("ClassReference"))) {
+    		ClassReference reference = (ClassReference)obj;
+    		
+    		if (reference.getTarget().isIdentical(self)) {
+    			deleteReference(reference);
+    		}
+    	}
+    	
     	for (Class superClass : superClasses) {
     		purifyTransferObject((TransferObjectType)superClass);
     	}
@@ -869,6 +859,8 @@ public class Services {
 	public static DataColumn addDataColumn(Tabular self, DataFeatureReference attrRef) {
 		DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
 		self.getColumns().add(dataColumn);
+
+		// dataColumn.setColumnReference(UiFactory.eINSTANCE.createColumnReference());
 
 		dataColumn.setLabel(attrRef.getMember().getName());
 		dataColumn.setDataFeature(attrRef.getMember());
@@ -1138,8 +1130,6 @@ public class Services {
 
 		if (relation.getMemberType() == MemberType.MAPPED && relation.getBinding() != null) {
 			if (!source.getMapping().getTarget().getAllRelations().contains(relation.getBinding())) {		
-				// || relation.getBinding().getTarget() != target.getMapping().getTarget()) {
-
 				relation.setBinding(null);
 			}
 		}
