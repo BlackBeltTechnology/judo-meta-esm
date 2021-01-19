@@ -16,8 +16,10 @@ import org.eclipse.sirius.business.api.session.SessionManager;
 import org.eclipse.sirius.common.ui.tools.api.util.EclipseUIUtil;
 import org.eclipse.sirius.diagram.*;
 import org.eclipse.sirius.diagram.ui.tools.api.editor.DDiagramEditor;
+import org.eclipse.sirius.ui.business.api.dialect.DialectEditor;
 import org.eclipse.sirius.ui.business.api.dialect.DialectUIManager;
 import org.eclipse.sirius.viewpoint.DRepresentation;
+import org.eclipse.sirius.viewpoint.DView;
 import org.eclipse.sirius.viewpoint.description.RepresentationDescription;
 import org.eclipse.sirius.viewpoint.description.Viewpoint;
 import org.eclipse.swt.widgets.Display;
@@ -322,6 +324,19 @@ public class Services {
 		return true;
 	}
 
+	public static boolean printSelectedElement(EObject self) {
+		DDiagram diagram = getActiveDiagram();
+		Session session = SessionManager.INSTANCE.getSession(self);
+		
+		for (DView view : session.getSelectedViews()) {
+			for (EObject object : view.getModels()) {
+				System.out.println(object);
+			}
+		}
+				
+		return true;
+	}
+	
 	public static DRepresentation createRepresentation(EObject self, final String representation, final String name) {
 		Session session = SessionManager.INSTANCE.getSession(self);
 		return DialectManager.INSTANCE.createRepresentation(name, self, findRepresentationDescription(session, representation), session, new NullProgressMonitor());
@@ -946,7 +961,31 @@ public class Services {
 		return op;
 	}
 
-	
+	public static Operation overrideOperation(TransferObjectType self, InheritedOperationReference inheritedOperation) {
+		Operation superOperation = inheritedOperation.getMember();
+		Operation operation = createOperation(self, null);
+		
+		operation.setName(superOperation.getName());
+		
+		if (superOperation.getOperationType() == OperationType.STATIC) {
+			operation.setOperationType(OperationType.STATIC);
+		}
+		
+		if (superOperation.getInput() != null) {
+			operation.setInputType(superOperation.getInputType());
+			operation.getInput().setLower(superOperation.getInput().getLower());
+			operation.getInput().setUpper(superOperation.getInput().getUpper());
+		}
+		
+		if (superOperation.getOutput() != null) {
+			operation.setOutputType(superOperation.getOutputType());
+			operation.getOutput().setLower(superOperation.getOutput().getLower());
+			operation.getOutput().setUpper(superOperation.getOutput().getUpper());
+		}
+
+		return operation;
+	}
+		
 	public static DataMember createAttribute(TransferObjectType self) {
 		Model model = getModel(self);
 		Primitive defaultPrimitive = model.getDefaultPrimitive();

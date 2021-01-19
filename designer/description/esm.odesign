@@ -1154,25 +1154,7 @@
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:elementView.eContainer().target.oclAsType(structure::EntityType)">
                 <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.showConfirmDialog('This will add a new operation to ' + self.getFQName() + '.')">
-                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.createOperation(null)">
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:element.getMember().name"/>
-                    <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.getMember().operationType == operation::OperationType::STATIC">
-                      <subModelOperations xsi:type="tool_1:SetValue" featureName="operationType" valueExpression="aql:operation::OperationType::STATIC"/>
-                    </subModelOperations>
-                    <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.getMember().input &lt;> null">
-                      <subModelOperations xsi:type="tool_1:SetValue" featureName="inputType" valueExpression="aql:element.getMember().inputType"/>
-                      <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.input">
-                        <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="aql:element.getMember().input.lower"/>
-                        <subModelOperations xsi:type="tool_1:SetValue" featureName="upper" valueExpression="aql:element.getMember().input.upper"/>
-                      </subModelOperations>
-                    </subModelOperations>
-                    <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.getMember().output &lt;> null">
-                      <subModelOperations xsi:type="tool_1:SetValue" featureName="outputType" valueExpression="aql:element.getMember().outputType"/>
-                      <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.output">
-                        <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="aql:element.getMember().output.lower"/>
-                        <subModelOperations xsi:type="tool_1:SetValue" featureName="upper" valueExpression="aql:element.getMember().output.upper"/>
-                      </subModelOperations>
-                    </subModelOperations>
+                  <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.overrideOperation(element)">
                     <subModelOperations xsi:type="tool_1:ExternalJavaAction" name="open_script" id="hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor.ScriptEditorAction">
                       <parameters name="currentOperation" value="var:self"/>
                     </subModelOperations>
@@ -1882,25 +1864,7 @@
                 <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.getMember().operationType == operation::OperationType::STATIC">
                   <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:elementView.eContainer().target.oclAsType(structure::TransferObjectType)">
                     <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.showConfirmDialog('This will add a new operation to ' + self.getFQName() + '.')">
-                      <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.createOperation(null)">
-                        <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:element.getMember().name"/>
-                        <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.getMember().operationType == operation::OperationType::STATIC">
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="operationType" valueExpression="aql:operation::OperationType::STATIC"/>
-                        </subModelOperations>
-                        <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.getMember().input &lt;> null">
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="inputType" valueExpression="aql:element.getMember().inputType"/>
-                          <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.input">
-                            <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="aql:element.getMember().input.lower"/>
-                            <subModelOperations xsi:type="tool_1:SetValue" featureName="upper" valueExpression="aql:element.getMember().input.upper"/>
-                          </subModelOperations>
-                        </subModelOperations>
-                        <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:element.getMember().output &lt;> null">
-                          <subModelOperations xsi:type="tool_1:SetValue" featureName="outputType" valueExpression="aql:element.getMember().outputType"/>
-                          <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.output">
-                            <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="aql:element.getMember().output.lower"/>
-                            <subModelOperations xsi:type="tool_1:SetValue" featureName="upper" valueExpression="aql:element.getMember().output.upper"/>
-                          </subModelOperations>
-                        </subModelOperations>
+                      <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.overrideOperation(element)">
                         <subModelOperations xsi:type="tool_1:ExternalJavaAction" name="open_script" id="hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor.ScriptEditorAction">
                           <parameters name="currentOperation" value="var:self"/>
                         </subModelOperations>
@@ -4204,9 +4168,26 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:ButtonDescription" name="editOperationBody" isEnabledExpression="aql:self.isEnabled() and (self.getMember().operationType = operation::OperationType::STATIC or self.getMember().operationType = operation::OperationType::INSTANCE)" buttonLabelExpression="Edit operation body..." imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/update3.gif">
+        <controls xsi:type="properties:ButtonDescription" name="editOperationBody" isEnabledExpression="aql:self.getMember().operationType = operation::OperationType::STATIC or self.getMember().operationType = operation::OperationType::INSTANCE" buttonLabelExpression="Edit operation body..." imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/update3.gif">
           <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ExternalJavaAction" name="open_script" id="hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor.ScriptEditorAction"/>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.oclIsKindOf(operation::InheritedOperationReference)">
+                <subModelOperations xsi:type="tool_1:Let" variableName="currentSelection" valueExpression="aql:input.context().semanticDecorator().eContainer().eContainer().target.oclAsType(structure::EntityType)">
+                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:currentSelection.oclAsType(structure::EntityType).showConfirmDialog('This will add a new operation to ' + currentSelection.oclAsType(structure::EntityType).getFQName() + '.')">
+                    <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:currentSelection.oclAsType(structure::EntityType).overrideOperation(self)">
+                      <subModelOperations xsi:type="tool_1:ExternalJavaAction" name="open_script" id="hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor.ScriptEditorAction">
+                        <parameters name="currentOperation" value="var:self"/>
+                      </subModelOperations>
+                    </subModelOperations>
+                  </subModelOperations>
+                </subModelOperations>
+              </subModelOperations>
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.oclIsKindOf(operation::Operation)">
+                <subModelOperations xsi:type="tool_1:ExternalJavaAction" name="open_script" id="hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor.ScriptEditorAction">
+                  <parameters name="currentOperation" value="var:self"/>
+                </subModelOperations>
+              </subModelOperations>
+            </firstModelOperations>
           </initialOperation>
         </controls>
       </groups>
@@ -4409,7 +4390,28 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:ButtonDescription" name="editOperationBody" extends="//@extensions.1/@categories.1/@groups.0/@controls.3"/>
+        <controls xsi:type="properties:ButtonDescription" name="editOperationBody" isEnabledExpression="aql:self.getMember().operationType = operation::OperationType::STATIC" buttonLabelExpression="Edit operation body..." imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/update3.gif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext">
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.oclIsKindOf(operation::InheritedOperationReference)">
+                <subModelOperations xsi:type="tool_1:Let" variableName="currentSelection" valueExpression="aql:input.context().semanticDecorator().eContainer().eContainer().target.oclAsType(structure::TransferObjectType)">
+                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:currentSelection.oclAsType(structure::TransferObjectType).showConfirmDialog('This will add a new operation to ' + currentSelection.oclAsType(structure::TransferObjectType).getFQName() + '.')">
+                    <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:currentSelection.oclAsType(structure::TransferObjectType).overrideOperation(self)">
+                      <subModelOperations xsi:type="tool_1:ExternalJavaAction" name="open_script" id="hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor.ScriptEditorAction">
+                        <parameters name="currentOperation" value="var:self"/>
+                      </subModelOperations>
+                    </subModelOperations>
+                  </subModelOperations>
+                </subModelOperations>
+              </subModelOperations>
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.oclIsKindOf(operation::Operation)">
+                <subModelOperations xsi:type="tool_1:ExternalJavaAction" name="open_script" id="hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor.ScriptEditorAction">
+                  <parameters name="currentOperation" value="var:self"/>
+                </subModelOperations>
+              </subModelOperations>
+            </firstModelOperations>
+          </initialOperation>
+        </controls>
       </groups>
       <groups name="Operation::TransferObjectMappedGroup" labelExpression="aql:'Mapped properties'" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::TransferObjectType) and self.getMember().operationType = operation::OperationType::MAPPED">
         <controls xsi:type="properties:SelectDescription" name="Operation::TransferObjectPropertiesGroup::MappedOperation" labelExpression="Mapped operation:" helpExpression="The name of the operation in the entity to be mapped." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().binding" candidatesExpression="aql:self.getMember().eContainer().oclAsType(structure::TransferObjectType).mapping.target.oclAsType(structure::EntityType).getAllOperations()->select(o | o.isOperationCompatible(self.getMember()))->sortedBy(o | o.name).name->excluding(self.getMember().binding)->prepend(self.getMember().binding)" candidateDisplayExpression="aql:if self.getMember().eContainer().mapping.target.oclAsType(structure::EntityType).getOperationReferenceByName(candidate) &lt;> null then self.getMember().eContainer().mapping.target.oclAsType(structure::EntityType).getOperationReferenceByName(candidate).getMember().getDisplayLabel() else candidate endif">

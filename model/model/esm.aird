@@ -13,7 +13,7 @@
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="esm.ecore#//accesspoint"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_J8TsUUQgEem1b-HAsF4vzg" name="operation CD" repPath="#_J8QB8EQgEem1b-HAsF4vzg" changeId="3c50f61b-b3a9-4fcf-9816-9ad03b1a9723">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_J8TsUUQgEem1b-HAsF4vzg" name="operation CD" repPath="#_J8QB8EQgEem1b-HAsF4vzg" changeId="fd781bf3-5d58-40f9-bd30-a1d722afdf88">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="esm.ecore#//operation"/>
       </ownedRepresentationDescriptors>
@@ -1756,11 +1756,19 @@
               <styles xmi:type="notation:FontStyle" xmi:id="_IwYHsf3kEeq3tZ2uvGXFpw" fontName="Sans" fontHeight="8"/>
               <layoutConstraint xmi:type="notation:Location" xmi:id="_IwYHsv3kEeq3tZ2uvGXFpw"/>
             </children>
+            <children xmi:type="notation:Node" xmi:id="_G_mGoFnmEeufW4va9vbMJA" type="3010" element="_G_fY-lnmEeufW4va9vbMJA">
+              <styles xmi:type="notation:FontStyle" xmi:id="_G_mGoVnmEeufW4va9vbMJA" fontName="Sans" fontHeight="8"/>
+              <layoutConstraint xmi:type="notation:Location" xmi:id="_G_mGolnmEeufW4va9vbMJA"/>
+            </children>
+            <children xmi:type="notation:Node" xmi:id="_G_mtsFnmEeufW4va9vbMJA" type="3010" element="_G_gAAVnmEeufW4va9vbMJA">
+              <styles xmi:type="notation:FontStyle" xmi:id="_G_mtsVnmEeufW4va9vbMJA" fontName="Sans" fontHeight="8"/>
+              <layoutConstraint xmi:type="notation:Location" xmi:id="_G_mtslnmEeufW4va9vbMJA"/>
+            </children>
             <styles xmi:type="notation:SortingStyle" xmi:id="_nWEmMkQhEem1b-HAsF4vzg"/>
             <styles xmi:type="notation:FilteringStyle" xmi:id="_nWEmM0QhEem1b-HAsF4vzg"/>
           </children>
           <styles xmi:type="notation:ShapeStyle" xmi:id="_nWD_IUQhEem1b-HAsF4vzg" fontName="Sans" fontHeight="8" italic="true"/>
-          <layoutConstraint xmi:type="notation:Bounds" xmi:id="_nWD_IkQhEem1b-HAsF4vzg" x="864" y="216"/>
+          <layoutConstraint xmi:type="notation:Bounds" xmi:id="_nWD_IkQhEem1b-HAsF4vzg" x="816" y="144"/>
         </children>
         <children xmi:type="notation:Node" xmi:id="_-jRKkEZbEemcbscZB728vw" type="2003" element="_-iw0QEZbEemcbscZB728vw">
           <children xmi:type="notation:Node" xmi:id="_-jRxoEZbEemcbscZB728vw" type="5007"/>
@@ -2423,6 +2431,22 @@
           <description xmi:type="style:BundledImageDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']/@style"/>
         </ownedStyle>
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']"/>
+      </ownedElements>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_G_fY-lnmEeufW4va9vbMJA" name="getAnnotationList() : EString" tooltipText="getAnnotationList() : EString">
+        <target xmi:type="ecore:EOperation" href="esm.ecore#//namespace/NamedElement/getAnnotationList"/>
+        <semanticElements xmi:type="ecore:EOperation" href="esm.ecore#//namespace/NamedElement/getAnnotationList"/>
+        <ownedStyle xmi:type="diagram:BundledImage" uid="_G_gAAFnmEeufW4va9vbMJA" labelAlignment="LEFT">
+          <description xmi:type="style:BundledImageDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']/@style"/>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']"/>
+      </ownedElements>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_G_gAAVnmEeufW4va9vbMJA" name=" appliedAnnotations : Annotation" tooltipText="">
+        <target xmi:type="ecore:EReference" href="esm.ecore#//namespace/NamedElement/appliedAnnotations"/>
+        <semanticElements xmi:type="ecore:EReference" href="esm.ecore#//namespace/NamedElement/appliedAnnotations"/>
+        <ownedStyle xmi:type="diagram:BundledImage" uid="_G_gAAlnmEeufW4va9vbMJA" labelAlignment="LEFT" color="114,159,207">
+          <description xmi:type="style:BundledImageDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='EC%20EReferenceNode']/@style"/>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='EC%20EReferenceNode']"/>
       </ownedElements>
     </ownedDiagramElements>
     <ownedDiagramElements xmi:type="diagram:DEdge" uid="_rLBegEQhEem1b-HAsF4vzg" sourceNode="_7SaQYDuIEeq5mq2ZoWBupA" targetNode="_nV8DUEQhEem1b-HAsF4vzg">
