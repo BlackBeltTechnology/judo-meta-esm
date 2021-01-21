@@ -5721,6 +5721,14 @@
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
+        <controls xsi:type="properties:SelectDescription" name="VisualElement::PropertiesGroup::EnabledBy" labelExpression="Enabled by:" helpExpression="Select a boolean attribute." valueExpression="aql:self.oclAsType(ui::Component).enabledBy" candidatesExpression="aql:self.getRoot().eContainer().getAllAttributes()->select(a | a.dataType.oclIsKindOf(type::BooleanType))->prepend(null)" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Component)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="enabledBy" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
       </groups>
       <groups name="VisualElement::DataField" labelExpression="Widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:LabelDescription" name="VisualElement::DataField::Attribute" labelExpression="Attribute:" helpExpression="The attribute of the transfer object whose value is displayed." valueExpression="aql:self.dataFeature.getMember().getDisplayLabel()">
@@ -5730,15 +5738,43 @@
         </controls>
       </groups>
       <groups name="VisualElement::OperationForm" labelExpression="Widget properties" domainClass="ui::OperationForm" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:LabelDescription" name="VisualElement::DataField::Operation" labelExpression="Operation:" helpExpression="The operation of the transfer object that will be invoked." valueExpression="aql:self.getOperationReference().getMember().getDisplayLabel()">
+        <controls xsi:type="properties:LabelDescription" name="VisualElement::OperationForm::Operation" labelExpression="Operation:" helpExpression="The operation of the transfer object that will be invoked." valueExpression="aql:self.getOperationReference().getMember().getDisplayLabel()">
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::OperationForm::ConfirmationType" labelExpression="Confirmation dialog:" helpExpression="aql:'NONE - The operation is executed without prior confirmation.\nCONDITIONAL - A dialog will be displayed accordingly to the value of the selected boolean data.\nMANDATORY - A confirmation dialog will be displayed before the operation execution.'" valueExpression="aql:self.confirmationType" candidatesExpression="aql:Sequence{ui::ConfirmationType::NONE, ui::ConfirmationType::CONDITIONAL, ui::ConfirmationType::MANDATORY}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::OperationForm)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="confirmationType" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:TextAreaDescription" name="VisualElement::OperationForm::ConfirmationMessage" labelExpression="Confirmation message:" helpExpression="The message to display before the operation execution." isEnabledExpression="aql:self.confirmationType &lt;> ui::ConfirmationType::NONE" valueExpression="aql:if (self.confirmationType &lt;> ui::ConfirmationType::NONE) then self.confirmationMessage else '' endif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::OperationForm)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="confirmationMessage" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+        </controls>
+      </groups>
+      <groups name="VisualElement::OperationForm::ConfirmationCondition" labelExpression="Widget properties" domainClass="ui::OperationForm" semanticCandidateExpression="var:self" preconditionExpression="aql:self.confirmationType == ui::ConfirmationType::CONDITIONAL">
+        <controls xsi:type="properties:SelectDescription" name="VisualElement::OperationForm::ConfirmationCondition" labelExpression="Confirmation condition:" helpExpression="Select a boolean attribute." valueExpression="aql:self.confirmationCondition" candidatesExpression="aql:self.getRoot().eContainer().getAllAttributes()->select(a | a.dataType.oclIsKindOf(type::BooleanType))" candidateDisplayExpression="aql:candidate.name">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::OperationForm)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="confirmationCondition" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
+        <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
       </groups>
     </categories>
     <categories name="Widget">
-      <pages name="Widget" labelExpression="Widget" domainClass="ui::Widget" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.2/@groups.1 //@extensions.7/@categories.2/@groups.0 //@extensions.7/@categories.2/@groups.5 //@extensions.7/@categories.2/@groups.3 //@extensions.7/@categories.2/@groups.6 //@extensions.7/@categories.2/@groups.2 //@extensions.7/@categories.2/@groups.4 //@extensions.7/@categories.2/@groups.7 //@extensions.7/@categories.2/@groups.8 //@extensions.7/@categories.2/@groups.9 //@extensions.7/@categories.1/@groups.2" extends="//@extensions.7/@categories.0/@pages.0"/>
+      <pages name="Widget" labelExpression="Widget" domainClass="ui::Widget" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.2/@groups.1 //@extensions.7/@categories.2/@groups.0 //@extensions.7/@categories.2/@groups.5 //@extensions.7/@categories.2/@groups.3 //@extensions.7/@categories.2/@groups.6 //@extensions.7/@categories.2/@groups.2 //@extensions.7/@categories.2/@groups.4 //@extensions.7/@categories.2/@groups.7 //@extensions.7/@categories.2/@groups.8 //@extensions.7/@categories.2/@groups.9 //@extensions.7/@categories.1/@groups.2 //@extensions.7/@categories.1/@groups.3" extends="//@extensions.7/@categories.0/@pages.0"/>
       <groups name="VisualElement::DataField::Enum" labelExpression="Enumeration widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::EnumerationType)" extends="//@extensions.7/@categories.1/@groups.1">
         <controls xsi:type="properties:RadioDescription" name="VisualElement::DataField::Enum::EnumWidget" labelExpression="Widget type:" helpExpression="Sets whether radio buttons or combo box is used to list literals." valueExpression="aql:self.enumWidget" candidatesExpression="aql:Sequence{ui::EnumWidget::RADIO, ui::EnumWidget::COMBO}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
           <initialOperation>
@@ -5781,8 +5817,8 @@
           </initialOperation>
         </controls>
       </groups>
-      <groups name="VisualElement::ActionButton" labelExpression="aql:'Action button properties'" domainClass="ui::ActionButton" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:RadioDescription" name="action" labelExpression="Action:" helpExpression="aql:'SUBMIT - Invokes the operation with the parameters specified on the form.\nCANCEL - Exits the form without invoking any action.'" valueExpression="aql:self.action" candidatesExpression="aql:Sequence{ui::Action::SUBMIT, ui::Action::CANCEL}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
+      <groups name="VisualElement::ActionButton" labelExpression="aql:'Action button properties'" domainClass="ui::" semanticCandidateExpression="var:self">
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::ActionButton::Action" labelExpression="Action:" helpExpression="aql:'SUBMIT - Invokes the operation with the parameters specified on the form.\nCANCEL - Exits the form without invoking any action.'" valueExpression="aql:self.action" candidatesExpression="aql:Sequence{ui::Action::SUBMIT, ui::Action::CANCEL}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="action" valueExpression="aql:newValue"/>
           </initialOperation>

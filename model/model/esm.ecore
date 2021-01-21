@@ -590,7 +590,7 @@
       <eOperations name="getContainerAlign" lowerBound="1" eType="#//ui/Align"/>
       <eOperations name="isVerticalGrow" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isHorizontalGrow" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="isVisible" eType="#//structure/DataFeature"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="enabledBy" eType="#//structure/DataFeature"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="col" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
           defaultValueLiteral="4"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="stretch" lowerBound="1"
@@ -632,6 +632,12 @@
       <eOperations name="getName" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="operation" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="confirmationMessage"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="confirmationType" lowerBound="1"
+          eType="#//ui/ConfirmationType"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="confirmationCondition"
+          eType="#//structure/DataFeature"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="TransferObjectTable" eSuperTypes="#//ui/Tabular #//ui/VisualElement">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
@@ -815,6 +821,11 @@
     <eClassifiers xsi:type="ecore:EEnum" name="Fit">
       <eLiterals name="LOOSE"/>
       <eLiterals name="TIGHT" value="1"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="ConfirmationType">
+      <eLiterals name="NONE"/>
+      <eLiterals name="CONDITIONAL" value="1"/>
+      <eLiterals name="MANDATORY" value="2"/>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>
