@@ -76,6 +76,18 @@ public class Services {
         public void notifyChanged(Notification notification) {
             super.notifyChanged(notification);
 
+            if (notification.getNotifier() instanceof EObject) {
+            	EObject object = (EObject)notification.getNotifier();
+
+            	if (object.eResource() == null) {
+            		return;
+            	}
+            	
+            	if (!object.eResource().isLoaded()) {
+            		return;
+            	}
+            }
+
             if (notification.getNotifier() instanceof RelationFeature) {
             	RelationFeature relation = (RelationFeature)notification.getNotifier();
             	
