@@ -859,26 +859,6 @@
         <genOperations ecoreOperation="esm.ecore#//ui/MenuItemAccess/getEffectiveLabel"
             body="if (this.getLabel() == null || this.getLabel().equals(&quot;&quot;)) {&#xA;&#x9;return this.getAccess().getName().substring(0, 1).toUpperCase() + this.getAccess().getName().substring(1);&#xA;} else {&#xA;&#x9;return this.getLabel();&#xA;}"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//ui/MenuItemRelation">
-        <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//ui/MenuItemRelation/relationFeature"/>
-        <genOperations ecoreOperation="esm.ecore#//ui/MenuItemRelation/getRelationName"
-            body="return this.getRelationFeature().getMember().getFQName();"/>
-        <genOperations ecoreOperation="esm.ecore#//ui/MenuItemRelation/getTargetName"
-            body="return  this.getRelationFeature().getMember().getTarget().getFQName();"/>
-        <genOperations ecoreOperation="esm.ecore#//ui/MenuItemRelation/getEffectiveLabel"
-            body="if (this.getLabel() == null || this.getLabel().equals(&quot;&quot;)) {&#xA;&#x9;return &quot;My &quot; + this.getRelationFeature().getName();&#xA;} else {&#xA;&#x9;return this.getLabel();&#xA;}"/>
-      </genClasses>
-      <genClasses ecoreClass="esm.ecore#//ui/MenuItemPrincipal">
-        <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//ui/MenuItemPrincipal/transferObjectType"/>
-        <genOperations ecoreOperation="esm.ecore#//ui/MenuItemPrincipal/getTargetName"
-            body="return this.getTransferObjectType().getFQName();"/>
-        <genOperations ecoreOperation="esm.ecore#//ui/MenuItemPrincipal/getRelationName"
-            body="return &quot;principal&quot;;"/>
-        <genOperations ecoreOperation="esm.ecore#//ui/MenuItemPrincipal/getEffectiveLabel"
-            body="if (this.getLabel() == null || this.getLabel().equals(&quot;&quot;)) {&#xA;&#x9;return &quot;Dashboard&quot;;&#xA;} else {&#xA;&#x9;return this.getLabel();&#xA;}"/>
-      </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/ColumnReference">
         <genOperations ecoreOperation="esm.ecore#//ui/ColumnReference/getColumn" body="return (hu.blackbelt.judo.meta.esm.ui.Column)this.eContainer();"/>
       </genClasses>

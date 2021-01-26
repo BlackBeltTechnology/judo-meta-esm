@@ -792,18 +792,6 @@
       <eOperations name="getEffectiveLabel" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="access" eType="#//accesspoint/Access"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="MenuItemRelation" eSuperTypes="#//ui/MenuItem">
-      <eOperations name="getRelationName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-      <eOperations name="getTargetName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-      <eOperations name="getEffectiveLabel" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="relationFeature" eType="#//structure/RelationFeature"/>
-    </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="MenuItemPrincipal" eSuperTypes="#//ui/MenuItem">
-      <eOperations name="getTargetName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-      <eOperations name="getRelationName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-      <eOperations name="getEffectiveLabel" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="transferObjectType" eType="#//structure/TransferObjectType"/>
-    </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="ColumnReference" eSuperTypes="#//ui/AbstractColumnReference">
       <eOperations name="getColumn" lowerBound="1" eType="#//ui/Column"/>
     </eClassifiers>
