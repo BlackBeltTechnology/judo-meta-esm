@@ -1322,9 +1322,9 @@ public class Services {
     			((OneWayRelationMember)use.getEObject()).setBinding(twoWayRelation);
     		}
 
-    		if (use.getEObject() instanceof MenuItemRelation && use.getEStructuralFeature().getName().equals("relationFeature")) {
-    			((MenuItemRelation)use.getEObject()).setRelationFeature(twoWayRelation);
-    		}
+//    		if (use.getEObject() instanceof MenuItemRelation && use.getEStructuralFeature().getName().equals("relationFeature")) {
+//    			((MenuItemRelation)use.getEObject()).setRelationFeature(twoWayRelation);
+//    		}
 
     		if (use.getEObject() instanceof ReferenceField && use.getEStructuralFeature().getName().equals("relationFeature")) {
     			((ReferenceField)use.getEObject()).setRelationFeature(twoWayRelation);
@@ -1361,9 +1361,9 @@ public class Services {
     			((OneWayRelationMember)use.getEObject()).setBinding(oneWayRelation);
     		}
 
-    		if (use.getEObject() instanceof MenuItemRelation && use.getEStructuralFeature().getName().equals("relationFeature")) {
-    			((MenuItemRelation)use.getEObject()).setRelationFeature(oneWayRelation);
-    		}
+//    		if (use.getEObject() instanceof MenuItemRelation && use.getEStructuralFeature().getName().equals("relationFeature")) {
+//    			((MenuItemRelation)use.getEObject()).setRelationFeature(oneWayRelation);
+//    		}
 
     		if (use.getEObject() instanceof ReferenceField && use.getEStructuralFeature().getName().equals("relationFeature")) {
     			((ReferenceField)use.getEObject()).setRelationFeature(oneWayRelation);
