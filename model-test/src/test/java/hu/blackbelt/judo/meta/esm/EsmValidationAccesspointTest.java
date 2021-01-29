@@ -72,59 +72,7 @@ public class EsmValidationAccesspointTest {
             throw ex;
         }
     }
-
-    @Test
-    void testAtLeastOneClaimAttributeIsIdentifier() throws Exception {
-        log.info("Testing constraint: AtLeastOneClaimAttributeIsIdentifier");
-
-        final EntityType entity = newEntityTypeBuilder()
-                .withName("entity")
-                .build();
-        useEntityType(entity)
-        	.withMapping(newMappingBuilder().withTarget(entity).build())
-        	.build();
-
-        NumericType numeric = newNumericTypeBuilder()
-        		.withName("numeric")
-        		.withPrecision(2)
-        		.withScale(1)
-        		.build();
         
-        DataMember id = newDataMemberBuilder()
-        		.withName("id")
-        		.withDataType(numeric)
-        		.withMemberType(MemberType.STORED)
-        		.withRequired(true)
-        		.withIdentifier(false)
-        		.build();
-        useDataMember(id)
-        	.withBinding(id)
-        	.build();
-        useEntityType(entity)
-        	.withAttributes(id)
-        	.build();
-    	
-        ActorType actor = newActorTypeBuilder()
-        		.withName("actor")
-        		.withClaims(newClaimBuilder().withAttribute(id).build())
-        		.withAnonymous(true)
-        		.withPrincipal(entity)
-        		.withManaged(false)
-        		.build();
-    	useTransferObjectType(entity)
-    		.withActorType(actor)
-    		.build();
-
-        final Model model = newModelBuilder()
-        		.withName("model")
-                .withElements(Arrays.asList(entity, numeric, actor))
-                .build();
-
-        esmModel.addContent(model);
-        runEpsilon(ImmutableList.of("AtLeastOneClaimAttributeIsIdentifier|At least one claim of actor type: actor must reference an identifier"),
-        		ImmutableList.of("NonAbstractTypeHasNoIdentifier|Entity type: entity should have an identifier attribute."));
-    }
-    
     @Test
     void testClaimAttributesAreMembersOfPrincipal() throws Exception {
         log.info("Testing constraint: ClaimAttributesAreMembersOfPrincipal");
