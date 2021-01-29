@@ -1235,21 +1235,24 @@ public class EsmUtils {
 
     public static boolean isGetRangeSupported(RelationFeature relationFeature) {
         if (relationFeature.eContainer() instanceof TransferObjectType) {
-            return (isUpdateSupported((TransferObjectType) relationFeature.eContainer()) ||
+            return (((isUpdateSupported((TransferObjectType) relationFeature.eContainer()) ||
                     getAllContents(relationFeature, ReferenceTypedElement.class)
                             .anyMatch(r -> r.getTarget().getSelfAndAllSuperClasses().contains(relationFeature.eContainer()) &&
                                     isCreateSupported(r)
                             ))
-                    && (relationFeature.getRangeType().equals(RangeType.DERIVED)
-                        && relationFeature.getRangeExpression() != null && !relationFeature.getRangeExpression().trim().isEmpty() ||
-                        relationFeature.getRangeType().equals(RangeType.ANY)
-                        && isExposedByHumanActorKind((TransferObjectType) relationFeature.eContainer()))
                     && (MemberType.STORED.equals(relationFeature.getMemberType())
                     && !relationFeature.isComposition() ||
                     MemberType.MAPPED.equals(relationFeature.getMemberType())
                             && relationFeature.getBinding() != null
                             && MemberType.STORED.equals(relationFeature.getBinding().getMemberType())
-                            && !relationFeature.getBinding().isComposition());
+                            && !relationFeature.getBinding().isComposition())) ||
+            		
+            		isUiInputType((TransferObjectType) relationFeature.eContainer()))
+            		
+            		&& (relationFeature.getRangeType().equals(RangeType.DERIVED)
+                            && relationFeature.getRangeExpression() != null && !relationFeature.getRangeExpression().trim().isEmpty() ||
+                            relationFeature.getRangeType().equals(RangeType.ANY)
+                            && isExposedByHumanActorKind((TransferObjectType) relationFeature.eContainer()));
         } else {
             throw new IllegalStateException("Unsupported reference type");
         }
