@@ -1,0 +1,16 @@
+context ESM!Component {
+
+	constraint EnabledByIsValid {
+    	guard: self.enabledBy.isDefined()
+		check: self.getRoot().eContainer.getAllAttributes().exists(a | a == self.enabledBy)
+		message: "Enabled By condition must be an attribute of the root type: " + 
+			self.getRoot().eContainer.name + " (component: " + self.getFQName() + ")"
+	}
+	
+	constraint EnabledByIsBooleanType {
+    	guard: self.enabledBy.isDefined()
+		check: self.enabledBy.dataType.isKindOf(ESM!BooleanType)
+		message: "Enabled By condition must be a boolean attribute of the root type: " + 
+			self.getRoot().eContainer.name + " (component: " + self.getFQName() + ")"
+	}
+}
