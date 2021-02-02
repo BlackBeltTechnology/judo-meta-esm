@@ -5,16 +5,4 @@ context ESM!Access {
         check: self.getterExpression.isDefined() and self.getterExpression.trim().length() > 0
         message: "Getter expression must be set if access: " + self.name + " is derived."
     }
-    
-    constraint DashboardAnnotationIsValid {
-    	guard: self.appliedAnnotations.exists(a | a.name == "dashboard")
-        check: self.upper == 1
-        message: "Dashboard annotation can only be added to single access. Access " + self.eContainer.name + "." + self.name + " is not single."
-    }
-    
-    constraint DashboardAnnotationIsViewIsDefined {
-    	guard: self.appliedAnnotations.exists(a | a.name == "dashboard")
-        check: self.target.view.isDefined()
-        message: "View of dashboard annotated access' target must be defined. Target access " + self.eContainer.name + "." + self.name + " doesn't have View defined."
-    }
 }
