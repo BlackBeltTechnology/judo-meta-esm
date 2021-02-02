@@ -8,6 +8,7 @@ import hu.blackbelt.judo.meta.esm.accesspoint.Access;
 import hu.blackbelt.judo.meta.esm.accesspoint.AccessType;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.accesspoint.ClaimType;
+import hu.blackbelt.judo.meta.esm.namespace.Annotation;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.namespace.util.builder.ModelBuilder;
@@ -22,6 +23,7 @@ import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
 import hu.blackbelt.judo.meta.esm.type.StringType;
 import hu.blackbelt.judo.meta.esm.type.util.builder.StringTypeBuilder;
+import hu.blackbelt.judo.meta.esm.ui.util.builder.UiBuilders;
 import org.eclipse.emf.common.util.URI;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -34,8 +36,7 @@ import java.util.Collection;
 import java.util.Collections;
 
 import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.*;
-import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
-import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newPackageBuilder;
+import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.*;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.*;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newNumericTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
@@ -491,6 +492,95 @@ public class EsmValidationAccesspointTest {
 		esmModel.addContent(model);
 		runEpsilon(ImmutableList.of("OnlyOneEmailClaimIsDefined|Only one EMAIL claim can be defined, but actor type actor has more than one: AP.email, AP.id",
 				"OnlyOneUsernameClaimIsDefined|Only one USERNAME claim can be defined, but actor type actor has more than one: AP.email2, AP.id2"),
+				Collections.emptyList());
+	}
+
+	@Test
+	void testDashboardAnnotations() throws Exception {
+		log.info("Testing constraints: DashboardAnnotationIsValid, DashboardAnnotationIsViewIsDefined, DashboardAnnotationIsUnique");
+
+		final Annotation annotation = newAnnotationBuilder().withName("dashboard").build();
+
+		//collection
+		final EntityType entity = newEntityTypeBuilder().withName("entity")
+				.withView(UiBuilders.newTransferObjectViewBuilder().withName("View").build())
+				.build();
+		entity.setMappedEntity(entity);
+
+		//view undefined
+		final EntityType entity2 = newEntityTypeBuilder().withName("entity2")
+				.build();
+		entity2.setMappedEntity(entity2);
+
+		//two dashboards
+		final EntityType entity3 = newEntityTypeBuilder().withName("entity3")
+				.withView(UiBuilders.newTransferObjectViewBuilder().withName("View").build())
+				.build();
+		entity3.setMappedEntity(entity3);
+		final EntityType entity4 = newEntityTypeBuilder().withName("entity4")
+				.withView(UiBuilders.newTransferObjectViewBuilder().withName("View").build())
+				.build();
+		entity4.setMappedEntity(entity4);
+
+		Access access1 = newAccessBuilder()
+				.withName("collection")
+				.withLower(0)
+				.withUpper(-1)
+				.withTarget(entity)
+				.withAppliedAnnotations(annotation)
+				.build();
+		Access access2 = newAccessBuilder()
+				.withName("singleWithoutView")
+				.withLower(0)
+				.withUpper(1)
+				.withTarget(entity2)
+				.withAppliedAnnotations(annotation)
+				.build();
+
+		Access access3 = newAccessBuilder()
+				.withName("twoAnnotated1")
+				.withLower(0)
+				.withUpper(1)
+				.withTarget(entity3)
+				.withAppliedAnnotations(annotation)
+				.build();
+
+		Access access4 = newAccessBuilder()
+				.withName("twoAnnotated2")
+				.withLower(0)
+				.withUpper(1)
+				.withTarget(entity4)
+				.withAppliedAnnotations(annotation)
+				.build();
+
+		ActorType actor = newActorTypeBuilder()
+				.withName("actor1")
+				.withAnonymous(true)
+				.withAccesses(access1)
+				.build();
+
+		ActorType actor2 = newActorTypeBuilder()
+				.withName("actor2")
+				.withAnonymous(true)
+				.withAccesses(access2)
+				.build();
+
+		ActorType actor3 = newActorTypeBuilder()
+				.withName("actor3")
+				.withAnonymous(true)
+				.withAccesses(access3, access4)
+				.build();
+
+		final Model model = newModelBuilder()
+				.withName("model")
+				.withElements(Arrays.asList(entity, entity2, entity3, entity4, actor, actor2, actor3))
+				.withAnnotations(annotation)
+				.build();
+
+		esmModel.addContent(model);
+		runEpsilon(ImmutableList.of("DashboardAnnotationIsViewIsDefined|View of dashboard annotated access' target must be defined. Target access actor2.singleWithoutView doesn't have View defined.",
+				"DashboardAnnotationIsValid|Dashboard annotation can only be added to single access. Access actor1.collection is not single.",
+				"DashboardAnnotationIsUnique|One actor can only have one dashboard annotated access. Dashboard accesses of actor3: twoAnnotated1, twoAnnotated2"),
 				Collections.emptyList());
 	}
 }

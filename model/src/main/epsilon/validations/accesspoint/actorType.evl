@@ -67,4 +67,10 @@ context ESM!ActorType {
                 self.getIdentifierClaim().attribute.identifier
         message: "Claim attribute: " + self.getIdentifierClaim().attribute.name + " of  mapped actor: " + self.eContainer.name + " must be identifier or derived."
     }
+    
+    constraint DashboardAnnotationIsUnique {
+    	check: self.accesses.select(a | a.appliedAnnotations.exists(annotation | annotation.name == "dashboard")).size() < 2
+        message: "One actor can only have one dashboard annotated access. Dashboard accesses of " + self.name + ": " + 
+        		self.accesses.select(a | a.appliedAnnotations.exists(annotation | annotation.name == "dashboard")).collect(a | a.name).concat(", ")
+    }
 }
