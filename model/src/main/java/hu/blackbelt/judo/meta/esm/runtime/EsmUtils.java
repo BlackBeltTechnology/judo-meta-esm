@@ -231,10 +231,10 @@ public class EsmUtils {
         if (transferObject instanceof EntityType || !transferObject.isMapped()) return new HashSet<String>();
 
         Stream<String> rNames = getAllRelationFeatures(transferObject.getMapping().getTarget()).stream()
-                .filter(r -> r.getLower() > 0 && isStored(r))
+                .filter(r -> r.getLower() > 0 && isStored(r) && (r.getDefaultExpression() == null || r.getDefaultExpression().trim().isEmpty()))
                 .map(r -> r.getName());
         Stream<String> aNames = getAllDataMembers(transferObject.getMapping().getTarget()).stream()
-                .filter(a -> a.isRequired() && isStored(a))
+                .filter(a -> a.isRequired() && isStored(a) && (a.getDefaultExpression() == null || a.getDefaultExpression().trim().isEmpty()))
                 .map(r -> r.getName());
 
         Set<OneWayRelationMember> boundRelations = getAllOneWayRelationMembers(transferObject).stream()

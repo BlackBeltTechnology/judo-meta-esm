@@ -193,6 +193,13 @@ public class EsmUtilsTest {
     	DataMember quantity = newDataMemberBuilder().withName("quantity").withDataType(numeric).withMemberType(MemberType.STORED).withRequired(true).build();
     	quantity.setBinding(quantity);
     	orderDetail.getAttributes().add(quantity);
+
+		DataMember quantityWithDefault = newDataMemberBuilder().withName("quantityWithDefault").withDataType(numeric)
+				.withMemberType(MemberType.STORED).withRequired(true)
+				.withDefaultExpression("5")
+				.build();
+		quantityWithDefault.setBinding(quantityWithDefault);
+		orderDetail.getAttributes().add(quantityWithDefault);
     	
     	OneWayRelationMember details = newOneWayRelationMemberBuilder().withName("details").withTarget(orderDetail).withRelationKind(RelationKind.COMPOSITION).build();
     	details.setBinding(details);
@@ -229,8 +236,7 @@ public class EsmUtilsTest {
     			.withBinding(products)
     			.withLower(1).withUpper(1).build();
     	orderItem.getRelations().add(productInfos);
-    	
-    	
+
     	Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(
     			numeric, order, orderDetail, product, orderInfo, orderItem, orderItemBase, orderDetailBase, productInfo
     			)).build();
