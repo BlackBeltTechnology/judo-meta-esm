@@ -8,6 +8,7 @@ import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilder
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newMappingBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newOneWayRelationMemberBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.useEntityType;
+import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newBooleanTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.ui.util.builder.UiBuilders.newDataColumnBuilder;
 import static hu.blackbelt.judo.meta.esm.ui.util.builder.UiBuilders.newDataFieldBuilder;
@@ -21,6 +22,8 @@ import static hu.blackbelt.judo.meta.esm.ui.util.builder.UiBuilders.newTransferO
 import java.util.Collection;
 import java.util.Collections;
 
+import hu.blackbelt.judo.meta.esm.type.BooleanType;
+import hu.blackbelt.judo.meta.esm.ui.*;
 import org.eclipse.emf.common.util.URI;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -47,14 +50,6 @@ import hu.blackbelt.judo.meta.esm.structure.RangeType;
 import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
 import hu.blackbelt.judo.meta.esm.structure.RelationKind;
 import hu.blackbelt.judo.meta.esm.type.StringType;
-import hu.blackbelt.judo.meta.esm.ui.DataColumn;
-import hu.blackbelt.judo.meta.esm.ui.DataField;
-import hu.blackbelt.judo.meta.esm.ui.Group;
-import hu.blackbelt.judo.meta.esm.ui.OperationForm;
-import hu.blackbelt.judo.meta.esm.ui.TabularReferenceField;
-import hu.blackbelt.judo.meta.esm.ui.TransferObjectForm;
-import hu.blackbelt.judo.meta.esm.ui.TransferObjectTable;
-import hu.blackbelt.judo.meta.esm.ui.TransferObjectView;
 
 public class EsmValidationUITest {
 
@@ -303,6 +298,147 @@ public class EsmValidationUITest {
 				"OperationIsMappedToOneOperationForm|Operation: E1.operation1 of operation form Model::E1::E1Form::g1::operation1 is referenced by other operation forms.",
 				"RelationFeatureIsMappedToOneReferenceField|Reference: relation1 of reference field Model::E1::E1Form::g1::relation1 is referenced by other reference fields.",
 				"OperationIsMappedToOneOperationForm|Operation: E1.operation1 of operation form Model::E1::E1Form::operation1 is referenced by other operation forms."),
+				Collections.emptyList());
+	}
+
+	@Test
+	void testConfirmationTypeAndEnabledBy() throws Exception {
+		log.info("Testing constraint: ConfirmationConditionIsSet, ConfirmationConditionIsValid, ConfirmationConditionIsBooleanType, ConfirmationMessageIsSetForConditional, ConfirmationMessageIsSetForMandatory, EnabledByIsValid, EnabledByIsBooleanType");
+
+		StringType str = newStringTypeBuilder().withName("string").withMaxLength(8).build();
+		BooleanType booleanType = newBooleanTypeBuilder().withName("bool").build();
+
+		final String MODEL_NAME = "Model";
+		final String ENTITY_TYPE_NAME_1 = "E1";
+		final String ENTITY_TYPE_NAME_2 = "E2";
+
+		final EntityType e1 = newEntityTypeBuilder()
+				.withName(ENTITY_TYPE_NAME_1)
+				.build();
+		useEntityType(e1).withMappedEntity(e1).build();
+		final EntityType e2 = newEntityTypeBuilder()
+				.withName(ENTITY_TYPE_NAME_2)
+				.build();
+		useEntityType(e2).withMappedEntity(e2).build();
+
+		Operation op1 = newOperationBuilder().withName("operation1").withBinding("").withOperationType(OperationType.INSTANCE).withCustomImplementation(false)
+				.withBody("//todo").build();
+		Operation op2 = newOperationBuilder().withName("operation2").withBinding("").withOperationType(OperationType.INSTANCE).withCustomImplementation(false)
+				.withBody("//todo").build();
+		Operation op3 = newOperationBuilder().withName("operation3").withBinding("").withOperationType(OperationType.INSTANCE).withCustomImplementation(false)
+				.withBody("//todo").build();
+		Operation op4 = newOperationBuilder().withName("operation4").withBinding("").withOperationType(OperationType.INSTANCE).withCustomImplementation(false)
+				.withBody("//todo").build();
+		Operation op5 = newOperationBuilder().withName("operation5").withBinding("").withOperationType(OperationType.INSTANCE).withCustomImplementation(false)
+				.withBody("//todo").build();
+		useEntityType(e1).withOperations(op1, op2, op3, op4, op5).build();
+
+		OneWayRelationMember relation1 = newOneWayRelationMemberBuilder()
+				.withName("relation1")
+				.withLower(0)
+				.withUpper(-1)
+				.withTarget(e2)
+				.withMemberType(MemberType.STORED)
+				.withRelationKind(RelationKind.ASSOCIATION)
+				.withCreateable(true)
+				.build();
+		relation1.setBinding(relation1);
+		useEntityType(e1).withRelations(relation1).build();
+
+		DataMember boolAttribute = newDataMemberBuilder()
+				.withName("enabler")
+				.withMemberType(MemberType.STORED)
+				.withDataType(booleanType)
+				.build();
+		boolAttribute.setBinding(boolAttribute);
+		DataMember attribute1 = newDataMemberBuilder()
+				.withName("attribute")
+				.withMemberType(MemberType.STORED)
+				.withDataType(str)
+				.withIdentifier(true)
+				.build();
+		attribute1.setBinding(attribute1);
+		useEntityType(e1).withAttributes(attribute1, boolAttribute).build();
+
+		DataMember boolAttribute2 = newDataMemberBuilder()
+				.withName("enabler")
+				.withMemberType(MemberType.STORED)
+				.withDataType(booleanType)
+				.build();
+		boolAttribute2.setBinding(boolAttribute2);
+		DataMember attribute2 = newDataMemberBuilder()
+				.withName("attribute")
+				.withMemberType(MemberType.STORED)
+				.withDataType(str)
+				.withIdentifier(true)
+				.build();
+		attribute2.setBinding(attribute2);
+		useEntityType(e2).withAttributes(attribute2, boolAttribute2).build();
+
+		TabularReferenceField tabular1 = newTabularReferenceFieldBuilder().withName(relation1.getName())
+				.withLabel(relation1.getName().toUpperCase()).withRelationFeature(relation1).withCol(12)
+				.withColumns(newDataColumnBuilder().withName(attribute2.getName())
+						.withVisible(true).withDataFeature(attribute2).build())
+				.withTargetDefinedTabular(false)
+				.withEnabledBy(attribute1) //wrong type
+				.build();
+
+		DataField dataField1 = newDataFieldBuilder().withName(attribute1.getName()+ "Field").withDataFeature(attribute1).withEnabledBy(attribute2).build(); //wrong type, wrong place
+		DataField dataField2 = newDataFieldBuilder().withName(boolAttribute.getName()+ "Field").withDataFeature(boolAttribute).withEnabledBy(boolAttribute2).build(); //wrong place
+
+		OperationForm opForm1 = newOperationFormBuilder().withName(op1.getName()).withOperation(op1.getName())
+				.withEnabledBy(boolAttribute)
+				.withConfirmationType(ConfirmationType.CONDITIONAL) //no condition and message defined
+				.build();
+		OperationForm opForm2 = newOperationFormBuilder().withName(op2.getName()).withOperation(op2.getName())
+				.withEnabledBy(boolAttribute)
+				.withConfirmationType(ConfirmationType.CONDITIONAL)
+				.withConfirmationCondition(attribute1) //wrong condition type
+				.withConfirmationMessage("are you sure?")
+				.build();
+		OperationForm opForm3 = newOperationFormBuilder().withName(op3.getName()).withOperation(op3.getName())
+				.withEnabledBy(boolAttribute)
+				.withConfirmationType(ConfirmationType.CONDITIONAL)
+				.withConfirmationCondition(boolAttribute2) //wrong condition place
+				.withConfirmationMessage("are you sure?")
+				.build();
+		OperationForm opForm4 = newOperationFormBuilder().withName(op4.getName()).withOperation(op4.getName())
+				.withEnabledBy(boolAttribute)
+				.withConfirmationType(ConfirmationType.CONDITIONAL)
+				.withConfirmationCondition(attribute2) //wrong condition place and type
+				.withConfirmationMessage("are you sure?")
+				.build();
+
+		OperationForm opForm5 = newOperationFormBuilder().withName(op5.getName()).withOperation(op5.getName())
+				.withEnabledBy(boolAttribute)
+				.withConfirmationType(ConfirmationType.MANDATORY) //no confirmation message
+				.build();
+
+		TransferObjectView view = newTransferObjectViewBuilder()
+				.withName(e1.getName() + "View")
+				.withFrame(false)
+				.withComponents(dataField1, dataField2, tabular1, opForm1, opForm2, opForm3, opForm4, opForm5)
+				.build();
+		useEntityType(e1).withView(view).build();
+
+		final Model model = newModelBuilder().withName(MODEL_NAME)
+				.withElements(e1, e2, str, booleanType).build();
+
+		esmModel.addContent(model);
+
+		runEpsilon(ImmutableList.of(
+				"ConfirmationConditionIsSet|Confirmation condition must be set, because confirmation type is CONDITIONAL (operation: E1.operation1 of operation form: Model::E1::E1View::operation1)",
+				"ConfirmationConditionIsBooleanType|Confirmation condition must be a boolean attribute of the root type (operation: E1.operation4 of operation form: Model::E1::E1View::operation4)",
+				"ConfirmationMessageIsSetForConditional|Confirmation message must be set, because confirmation type is CONDITIONAL (operation: E1.operation1 of operation form: Model::E1::E1View::operation1)",
+				"ConfirmationConditionIsValid|Confirmation condition must be an attribute of the root type (operation: E1.operation4 of operation form: Model::E1::E1View::operation4)",
+				"ConfirmationConditionIsValid|Confirmation condition must be an attribute of the root type (operation: E1.operation3 of operation form: Model::E1::E1View::operation3)",
+				"ConfirmationMessageIsSetForMandatory|Confirmation message must be set, because confirmation type is MANDATORY (operation: E1.operation5 of operation form: Model::E1::E1View::operation5)",
+				"ConfirmationConditionIsBooleanType|Confirmation condition must be a boolean attribute of the root type (operation: E1.operation2 of operation form: Model::E1::E1View::operation2)",
+				"EnabledByIsValid|Enabled By condition must be an attribute of the root type: E1 (component: Model::E1::E1View::attribute)",
+				"EnabledByIsBooleanType|Enabled By condition must be a boolean attribute of the root type: E1 (component: Model::E1::E1View::relation1)",
+				"EnabledByIsBooleanType|Enabled By condition must be a boolean attribute of the root type: E1 (component: Model::E1::E1View::attribute)",
+				"EnabledByIsValid|Enabled By condition must be an attribute of the root type: E1 (component: Model::E1::E1View::enabler)"),
+
 				Collections.emptyList());
 	}
 }
