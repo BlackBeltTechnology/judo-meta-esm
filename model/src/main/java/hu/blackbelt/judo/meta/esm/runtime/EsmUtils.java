@@ -1283,7 +1283,8 @@ public class EsmUtils {
                             && relationFeature.getBinding() != null
                             && MemberType.STORED.equals(relationFeature.getBinding().getMemberType())
                             && !relationFeature.getBinding().isComposition() ||
-                    MemberType.TRANSIENT.equals(relationFeature.getMemberType()) && relationFeature.getTarget().isMapped());
+                    MemberType.TRANSIENT.equals(relationFeature.getMemberType()))
+                    && relationFeature.getTarget().isMapped();
         } else {
             throw new IllegalStateException("Unsupported reference type");
         }
