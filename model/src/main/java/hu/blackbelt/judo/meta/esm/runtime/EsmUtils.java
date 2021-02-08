@@ -893,8 +893,52 @@ public class EsmUtils {
             							getAllTransferObjectTypesExposedByTransferObjectType((TransferObjectType)t.getTarget()).contains(transferObjectType))))
             			));		
     }
+    
+    /**
+     * Check if a given transfer object type is an input type itself or is aggregated (recursively) by an input parameter type.
+     *
+     * @param transferObjectType transfer object type
+     * @return true if transferObjectType is aggregated (recursively) by an input parameter type
+     */
+    public static boolean isAggregatedByInputType(final TransferObjectType transferObjectType) {
+    	return getAllContents(transferObjectType, Operation.class)
+        		.anyMatch(o -> o.getInput() != null && 
+        			(getAllAggregatedTypes((TransferObjectType) o.getInput().getTarget()).contains(transferObjectType) || 
+        					o.getInput().getTarget().equals(transferObjectType)));		
+    }
 
     /**
+     * Get all transfer object types aggregated (recursively) by a given transfer object type.
+     *
+     * @param transferObjectType transfer object type
+     * @return a set of transfer object types that are recursively aggregation by the given transfer object type
+     */
+    private static Set<TransferObjectType> getAllAggregatedTypes(TransferObjectType transferObjectType) {
+    	final Set<TransferObjectType> foundTransferObjectTypes = new HashSet<>();
+    	addAggregatedTypes(transferObjectType, foundTransferObjectTypes);
+        return foundTransferObjectTypes;
+	}
+
+    /**
+     * Add aggregated transfer object types of the given transfer object type to the given set.
+     *
+     * @param transferObjectType type
+     * @param foundTransferObjectTypes set of transfer object types
+     */
+	private static void addAggregatedTypes(final TransferObjectType type,
+			final Set<TransferObjectType> foundTransferObjectTypes) {
+		final Set<TransferObjectType> newTransferObjectTypes = type.getAllRelations().stream()
+				.filter(r -> r.isAggregation())
+				.map(r -> (TransferObjectType) r.getTarget())
+				.filter(t -> !foundTransferObjectTypes.contains(t))
+				.collect(Collectors.toSet());
+		foundTransferObjectTypes.addAll(newTransferObjectTypes);
+		
+		newTransferObjectTypes
+				.forEach(t -> addAggregatedTypes(t, foundTransferObjectTypes));
+	}
+
+	/**
      * Get all transfer object types by each relation of an access point.
      *
      * @param accessPoint transfer object type
@@ -1232,14 +1276,14 @@ public class EsmUtils {
                 && relationFeature.getUpper() != 1
                 && (relationFeature.getLower() < relationFeature.getUpper() || relationFeature.getUpper() == -1);
     }
-
+    
     public static boolean isGetRangeSupported(RelationFeature relationFeature) {
         if (relationFeature.eContainer() instanceof TransferObjectType) {
-            return (isUpdateSupported((TransferObjectType) relationFeature.eContainer()) ||
+        	return (isUpdateSupported((TransferObjectType) relationFeature.eContainer()) ||
                     getAllContents(relationFeature, ReferenceTypedElement.class)
                             .anyMatch(r -> r.getTarget().getSelfAndAllSuperClasses().contains(relationFeature.eContainer()) &&
-                                    isCreateSupported(r)
-                            ))
+                                    isCreateSupported(r)) ||
+                    isAggregatedByInputType((TransferObjectType) relationFeature.eContainer()))
                     && (relationFeature.getRangeType().equals(RangeType.DERIVED)
                         && relationFeature.getRangeExpression() != null && !relationFeature.getRangeExpression().trim().isEmpty() ||
                         relationFeature.getRangeType().equals(RangeType.ANY)
@@ -1249,7 +1293,9 @@ public class EsmUtils {
                     MemberType.MAPPED.equals(relationFeature.getMemberType())
                             && relationFeature.getBinding() != null
                             && MemberType.STORED.equals(relationFeature.getBinding().getMemberType())
-                            && !relationFeature.getBinding().isComposition());
+                            && !relationFeature.getBinding().isComposition() ||
+                    MemberType.TRANSIENT.equals(relationFeature.getMemberType()))
+                    && relationFeature.getTarget().isMapped();
         } else {
             throw new IllegalStateException("Unsupported reference type");
         }
