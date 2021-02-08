@@ -1111,6 +1111,209 @@ public class EsmUtilsTest {
         assertTrue(operationForms1.containsAll(expectedOperationFormsForm));
         assertTrue(operationForms2.containsAll(expectedOperationFormsView));
 	}
+
+	@Test
+	public void testIsAggregatedByInputType() throws Exception {
+
+		TransferObjectType type1 = newTransferObjectTypeBuilder().withName("type1").build();
+		TransferObjectType type2 = newTransferObjectTypeBuilder().withName("type2").build();
+
+		EntityType entity1 = newEntityTypeBuilder().withName("entity1").build();
+		entity1.setMapping(newMappingBuilder().withTarget(entity1).build());
+		TransferObjectType mapping1 = newTransferObjectTypeBuilder().withName("mapping1")
+				.withMappedEntity(entity1).build();
+
+		EntityType entity2 = newEntityTypeBuilder().withName("entity2").build();
+		entity2.setMapping(newMappingBuilder().withTarget(entity2).build());
+		TransferObjectType mapping2 = newTransferObjectTypeBuilder().withName("mapping2")
+				.withMappedEntity(entity2).build();
+
+		EntityType entity3 = newEntityTypeBuilder().withName("entity3").build();
+		entity3.setMapping(newMappingBuilder().withTarget(entity3).build());
+		TransferObjectType mapping3 = newTransferObjectTypeBuilder().withName("mapping3")
+				.withMappedEntity(entity3).build();
+
+		EntityType entity4 = newEntityTypeBuilder().withName("entity4").build();
+		entity4.setMapping(newMappingBuilder().withTarget(entity4).build());
+		TransferObjectType mapping4 = newTransferObjectTypeBuilder().withName("mapping4")
+				.withMappedEntity(entity4).build();
+
+		EntityType entity5 = newEntityTypeBuilder().withName("entity5").build();
+		entity5.setMapping(newMappingBuilder().withTarget(entity5).build());
+		TransferObjectType mapping5 = newTransferObjectTypeBuilder().withName("mapping5")
+				.withMappedEntity(entity5).build();
+
+		EntityType entity6 = newEntityTypeBuilder().withName("entity6").build();
+		entity6.setMapping(newMappingBuilder().withTarget(entity6).build());
+
+		TransferObjectType mapping6 = newTransferObjectTypeBuilder().withName("mapping6")
+				.withMappedEntity(entity6).build();
+
+		Operation op1 = newOperationBuilder()
+				.withName("operation2")
+				.withOperationType(OperationType.INSTANCE)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(type1).build())
+				.withCustomImplementation(false)
+				.withBody("//todo")
+				.build();
+		entity1.getOperations().add(op1);
+
+		Operation op2 = newOperationBuilder()
+				.withName("operation2")
+				.withOperationType(OperationType.INSTANCE)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(type2).build())
+				.withCustomImplementation(false)
+				.withBody("//todo")
+				.build();
+		entity2.getOperations().add(op2);
+
+		OneWayRelationMember relation1 = newOneWayRelationMemberBuilder()
+				.withName("relation1")
+				.withLower(0)
+				.withUpper(-1)
+				.withTarget(mapping1)
+				.withMemberType(MemberType.TRANSIENT)
+				.withRelationKind(RelationKind.AGGREGATION)
+				.build();
+		type1.getRelations().add(relation1);
+		OneWayRelationMember relation2 = newOneWayRelationMemberBuilder()
+				.withName("relation2")
+				.withLower(0)
+				.withUpper(-1)
+				.withTarget(mapping6)
+				.withMemberType(MemberType.TRANSIENT)
+				.withRelationKind(RelationKind.AGGREGATION)
+				.build();
+		type2.getRelations().add(relation2);
+
+		OneWayRelationMember relation3 = newOneWayRelationMemberBuilder()
+				.withName("relation3")
+				.withLower(0)
+				.withUpper(-1)
+				.withTarget(entity2)
+				.withMemberType(MemberType.STORED)
+				.withRelationKind(RelationKind.ASSOCIATION)
+				.build();
+		entity1.getRelations().add(relation3);
+		OneWayRelationMember relation4 = newOneWayRelationMemberBuilder()
+				.withName("relation4")
+				.withLower(0)
+				.withUpper(-1)
+				.withTarget(entity3)
+				.withMemberType(MemberType.STORED)
+				.withRelationKind(RelationKind.COMPOSITION)
+				.build();
+		entity2.getRelations().add(relation4);
+		OneWayRelationMember relation5 = newOneWayRelationMemberBuilder()
+				.withName("relation5")
+				.withLower(0)
+				.withUpper(-1)
+				.withTarget(entity4)
+				.withMemberType(MemberType.STORED)
+				.withRelationKind(RelationKind.ASSOCIATION)
+				.build();
+		entity3.getRelations().add(relation5);
+		OneWayRelationMember relation6 = newOneWayRelationMemberBuilder()
+				.withName("relation6")
+				.withLower(0)
+				.withUpper(-1)
+				.withTarget(entity5)
+				.withMemberType(MemberType.STORED)
+				.withRelationKind(RelationKind.ASSOCIATION)
+				.build();
+		entity4.getRelations().add(relation6);
+		OneWayRelationMember relation7 = newOneWayRelationMemberBuilder()
+				.withName("relation7")
+				.withLower(0)
+				.withUpper(-1)
+				.withTarget(entity3)
+				.withMemberType(MemberType.STORED)
+				.withRelationKind(RelationKind.ASSOCIATION)
+				.build();
+		entity5.getRelations().add(relation7);
+
+		OneWayRelationMember relation8 = newOneWayRelationMemberBuilder()
+				.withName("relation3")
+				.withBinding(relation3)
+				.withLower(0)
+				.withUpper(-1)
+				.withTarget(mapping2)
+				.withMemberType(MemberType.MAPPED)
+				.withRelationKind(RelationKind.AGGREGATION)
+				.build();
+		mapping1.getRelations().add(relation8);
+		OneWayRelationMember relation9 = newOneWayRelationMemberBuilder()
+				.withName("relation4")
+				.withBinding(relation4)
+				.withLower(0)
+				.withUpper(-1)
+				.withTarget(mapping3)
+				.withMemberType(MemberType.MAPPED)
+				.withRelationKind(RelationKind.AGGREGATION)
+				.build();
+		mapping2.getRelations().add(relation9);
+		OneWayRelationMember relation10 = newOneWayRelationMemberBuilder()
+				.withName("relation5")
+				.withBinding(relation5)
+				.withLower(0)
+				.withUpper(-1)
+				.withTarget(mapping4)
+				.withMemberType(MemberType.MAPPED)
+				.withRelationKind(RelationKind.AGGREGATION)
+				.build();
+		mapping3.getRelations().add(relation10);
+		OneWayRelationMember relation11 = newOneWayRelationMemberBuilder()
+				.withName("relation6")
+				.withBinding(relation6)
+				.withLower(0)
+				.withUpper(-1)
+				.withTarget(mapping5)
+				.withMemberType(MemberType.MAPPED)
+				.withRelationKind(RelationKind.AGGREGATION)
+				.build();
+		mapping4.getRelations().add(relation11);
+		OneWayRelationMember relation12 = newOneWayRelationMemberBuilder()
+				.withName("relation7")
+				.withBinding(relation7)
+				.withLower(0)
+				.withUpper(-1)
+				.withTarget(mapping3)
+				.withMemberType(MemberType.MAPPED)
+				.withRelationKind(RelationKind.AGGREGATION)
+				.build();
+		mapping5.getRelations().add(relation12);
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(
+				entity1,
+				entity2,
+				entity3,
+				entity4,
+				entity5,
+				entity6,
+				mapping1,
+				mapping2,
+				mapping3,
+				mapping4,
+				mapping5,
+				mapping6,
+				type1,
+				type2
+				)).build();
+
+		esmModel.addContent(m);
+
+		assertTrue(esmUtils.isAggregatedByInputType(type1));
+		assertTrue(esmUtils.isAggregatedByInputType(type2));
+		assertTrue(esmUtils.isAggregatedByInputType(mapping1));
+		assertTrue(esmUtils.isAggregatedByInputType(mapping2));
+		assertTrue(esmUtils.isAggregatedByInputType(mapping3));
+		assertTrue(esmUtils.isAggregatedByInputType(mapping4));
+		assertTrue(esmUtils.isAggregatedByInputType(mapping5));
+		assertTrue(esmUtils.isAggregatedByInputType(mapping6));
+
+	}
 	
 	private static void decorateWithIdAttribute(EntityType entityType, NumericType type) {
 		DataMember id = newDataMemberBuilder()

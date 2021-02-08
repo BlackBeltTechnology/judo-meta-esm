@@ -895,10 +895,10 @@ public class EsmUtils {
     }
     
     /**
-     * Check if a given transfer object type is exposed by a SYSTEM actor type
+     * Check if a given transfer object type is an input type itself or is aggregated (recursively) by an input parameter type.
      *
      * @param transferObjectType transfer object type
-     * @return true if transferObjectType is exposed by a SYSTEM actor
+     * @return true if transferObjectType is aggregated (recursively) by an input parameter type
      */
     public static boolean isAggregatedByInputType(final TransferObjectType transferObjectType) {
     	return getAllContents(transferObjectType, Operation.class)
@@ -907,12 +907,24 @@ public class EsmUtils {
         					o.getInput().getTarget().equals(transferObjectType)));		
     }
 
+    /**
+     * Get all transfer object types aggregated (recursively) by a given transfer object type.
+     *
+     * @param transferObjectType transfer object type
+     * @return a set of transfer object types that are recursively aggregation by the given transfer object type
+     */
     private static Set<TransferObjectType> getAllAggregatedTypes(TransferObjectType transferObjectType) {
     	final Set<TransferObjectType> foundTransferObjectTypes = new HashSet<>();
     	addAggregatedTypes(transferObjectType, foundTransferObjectTypes);
         return foundTransferObjectTypes;
 	}
 
+    /**
+     * Add aggregated transfer object types of the given transfer object type to the given set.
+     *
+     * @param transferObjectType type
+     * @param foundTransferObjectTypes set of transfer object types
+     */
 	private static void addAggregatedTypes(final TransferObjectType type,
 			final Set<TransferObjectType> foundTransferObjectTypes) {
 		final Set<TransferObjectType> newTransferObjectTypes = type.getAllRelations().stream()
@@ -925,7 +937,6 @@ public class EsmUtils {
 		newTransferObjectTypes
 				.forEach(t -> addAggregatedTypes(t, foundTransferObjectTypes));
 	}
-    
 
 	/**
      * Get all transfer object types by each relation of an access point.
