@@ -866,11 +866,11 @@ public class EsmUtils {
         				
         				((a.getPrincipal() != null && 
             					(a.getPrincipal().equals(transferObjectType) ||
-            							getAllTransferObjectTypesExposedByTransferObjectType(a.getPrincipal()).contains(transferObjectType)) ||
+            							getAllTransferObjectTypesExposedByTransferObjectType(a.getPrincipal()).stream().anyMatch(type -> transferObjectType.getSelfAndAllSubClasses().contains(type))) ||
             					
             			(a.getAccesses().stream()
             					.anyMatch(t -> t.getTarget().equals(transferObjectType) ||
-            							getAllTransferObjectTypesExposedByTransferObjectType((TransferObjectType)t.getTarget()).contains(transferObjectType))))
+            							getAllTransferObjectTypesExposedByTransferObjectType((TransferObjectType)t.getTarget()).stream().anyMatch(type -> transferObjectType.getSelfAndAllSubClasses().contains(type)))))
             			));		
     }
     
@@ -886,11 +886,13 @@ public class EsmUtils {
         				
         				((a.getPrincipal() != null && 
             					(a.getPrincipal().equals(transferObjectType) ||
-            							getAllTransferObjectTypesExposedByTransferObjectType(a.getPrincipal()).contains(transferObjectType)) ||
+            							getAllTransferObjectTypesExposedByTransferObjectType(a.getPrincipal())
+                                                .stream().anyMatch(type -> transferObjectType.getSelfAndAllSubClasses().contains(type))) ||
             					
             			(a.getAccesses().stream()
             					.anyMatch(t -> t.getTarget().equals(transferObjectType) ||
-            							getAllTransferObjectTypesExposedByTransferObjectType((TransferObjectType)t.getTarget()).contains(transferObjectType))))
+            							getAllTransferObjectTypesExposedByTransferObjectType((TransferObjectType)t.getTarget())
+                                                .stream().anyMatch(type -> transferObjectType.getSelfAndAllSubClasses().contains(type)))))
             			));		
     }
     
@@ -904,7 +906,7 @@ public class EsmUtils {
     	return getAllContents(transferObjectType, Operation.class)
         		.anyMatch(o -> o.getInput() != null && 
         			(getAllAggregatedTypes((TransferObjectType) o.getInput().getTarget()).contains(transferObjectType) || 
-        					o.getInput().getTarget().equals(transferObjectType)));		
+        					o.getInput().getTarget().getSelfAndAllSuperClasses().contains(transferObjectType)));
     }
 
     /**
