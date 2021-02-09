@@ -1,17 +1,19 @@
 package hu.blackbelt.judo.meta.esm.runtime;
 
-import java.lang.Class;
-import java.util.*;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
-import hu.blackbelt.judo.meta.esm.accesspoint.Access;
-import hu.blackbelt.judo.meta.esm.accesspoint.ActorKind;
-import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
-import hu.blackbelt.judo.meta.esm.structure.*;
 import org.eclipse.emf.common.notify.Notifier;
 import org.eclipse.emf.common.util.BasicEList;
 import org.eclipse.emf.common.util.ECollections;
@@ -22,6 +24,9 @@ import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import hu.blackbelt.judo.meta.esm.accesspoint.Access;
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorKind;
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.measure.DurationType;
 import hu.blackbelt.judo.meta.esm.measure.DurationUnit;
 import hu.blackbelt.judo.meta.esm.measure.Measure;
@@ -30,20 +35,36 @@ import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
+import hu.blackbelt.judo.meta.esm.operation.OperationReference;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
+import hu.blackbelt.judo.meta.esm.structure.DataFeature;
+import hu.blackbelt.judo.meta.esm.structure.DataFeatureReference;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
+import hu.blackbelt.judo.meta.esm.structure.RangeType;
+import hu.blackbelt.judo.meta.esm.structure.ReferenceTypedElement;
 import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
 import hu.blackbelt.judo.meta.esm.structure.RelationFeatureReference;
-import hu.blackbelt.judo.meta.esm.structure.MemberType;
+import hu.blackbelt.judo.meta.esm.structure.RelationKind;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
+import hu.blackbelt.judo.meta.esm.type.BooleanType;
+import hu.blackbelt.judo.meta.esm.type.DateType;
+import hu.blackbelt.judo.meta.esm.type.EnumerationType;
+import hu.blackbelt.judo.meta.esm.type.NumericType;
+import hu.blackbelt.judo.meta.esm.type.PasswordType;
+import hu.blackbelt.judo.meta.esm.type.StringType;
+import hu.blackbelt.judo.meta.esm.type.TimestampType;
 import hu.blackbelt.judo.meta.esm.ui.Container;
+import hu.blackbelt.judo.meta.esm.ui.DataColumn;
 import hu.blackbelt.judo.meta.esm.ui.DataField;
 import hu.blackbelt.judo.meta.esm.ui.OperationForm;
 import hu.blackbelt.judo.meta.esm.ui.ReferenceField;
+import hu.blackbelt.judo.meta.esm.ui.Tabular;
 import hu.blackbelt.judo.meta.esm.ui.TabularReferenceField;
+import hu.blackbelt.judo.meta.esm.ui.UiFactory;
 
 public class EsmUtils {
 
@@ -1397,4 +1418,138 @@ public class EsmUtils {
             return dividend + "/" + divisor;
         }
     }
+
+	public static boolean addFeaturesToRepresentations(TransferObjectType self) {
+		for (DataFeature attr : self.getAllAttributes()) {
+			if (!self.getView().includesFeature(attr)) {
+				addDataField(self.getView(), attr);
+			}
+	
+			if (!self.getForm().includesFeature(attr)) {
+				addDataField(self.getForm(), attr);
+			}
+	
+			if (!self.getTable().includesFeature(attr)) {
+				addDataColumn(self.getTable(), attr);
+			}
+		}
+		
+		for (RelationFeature rel : self.getAllRelations()) {
+			if (!self.getView().includesFeature(rel)) {
+				addTabularReferenceField(self.getView(), rel);
+			}
+	
+			if (!self.getForm().includesFeature(rel)) {
+				addTabularReferenceField(self.getForm(), rel);
+			}
+		}
+	
+		for (Operation op : self.getAllOperations()) {
+			if (!self.getView().includesFeature(op)) {
+				addOperationForm(self.getView(), op);
+			}
+		}
+	
+		return true;
+	}
+
+	public static DataField addDataField(Container self, DataFeatureReference attrRef) {
+		TransferObjectType trObj = (TransferObjectType)self.getRoot().eContainer();	
+		DataField dataField = UiFactory.eINSTANCE.createDataField();
+	
+		self.getComponents().add(dataField);
+		
+		if (trObj.getAttributes().contains(attrRef.getMember())) {
+			dataField.setDataFeature(attrRef.getMember());
+		} else {
+			dataField.setDataFeature(attrRef.getMember().getInherited());
+		}
+	
+		setDefaultIcon(dataField);
+	
+		return dataField;
+	}
+
+	public static DataColumn addDataColumn(Tabular self, DataFeatureReference attrRef) {
+		DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
+		self.getColumns().add(dataColumn);
+		
+		dataColumn.setLabel(attrRef.getMember().getName());
+		dataColumn.setDataFeature(attrRef.getMember());
+	
+		setDefaultIcon(dataColumn);
+		
+		return dataColumn;
+	}
+
+	public static TabularReferenceField addTabularReferenceField(Container self, RelationFeatureReference relRef) {
+		TransferObjectType trObj = (TransferObjectType)self.getRoot().eContainer();	
+		TabularReferenceField tabularReferenceField = UiFactory.eINSTANCE.createTabularReferenceField();
+	
+		self.getComponents().add(tabularReferenceField);
+		
+		if (trObj.getRelations().contains(relRef.getMember())) {
+			tabularReferenceField.setRelationFeature(relRef.getMember());
+		} else {
+			tabularReferenceField.setRelationFeature(relRef.getMember().getInherited());
+		}
+		
+		tabularReferenceField.setIconName("table_rows");
+		tabularReferenceField.setCol(12);
+		
+		for (DataFeature attr : relRef.getMember().getTarget().getAllAttributes()) {
+			addDataColumn(tabularReferenceField, attr);
+		}
+		
+		return tabularReferenceField;
+	}
+
+	public static OperationForm addOperationForm(Container self, OperationReference opRef) {
+		OperationForm opForm = UiFactory.eINSTANCE.createOperationForm();
+	
+		self.getComponents().add(opForm);
+		opForm.setOperation(opRef.getMember().getName());
+		
+		return opForm;
+	}
+
+	public static DataField setDefaultIcon(DataField self) {
+		if (self.getDataFeature().getMember().getDataType() instanceof StringType) {
+			self.setIconName("text_fields");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof NumericType) {
+			self.setIconName("dialpad");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof TimestampType) {
+			self.setIconName("schedule");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof DateType) {
+			self.setIconName("calendar_today");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof PasswordType) {
+			self.setIconName("vpn_key");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof BooleanType) {
+			self.setIconName("check_box");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof EnumerationType) {
+			self.setIconName("list");
+		}
+	
+		return self;
+	}
+
+	public static DataColumn setDefaultIcon(DataColumn self) {
+		if (self.getDataFeature().getMember().getDataType() instanceof StringType) {
+			self.setIconName("text_fields");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof NumericType) {
+			self.setIconName("dialpad");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof TimestampType) {
+			self.setIconName("schedule");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof DateType) {
+			self.setIconName("calendar_today");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof PasswordType) {
+			self.setIconName("vpn_key");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof BooleanType) {
+			self.setIconName("check_box");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof EnumerationType) {
+			self.setIconName("list");
+		}
+	
+		return self;
+	}
 }
