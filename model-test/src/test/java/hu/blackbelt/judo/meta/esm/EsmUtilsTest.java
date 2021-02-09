@@ -1116,6 +1116,7 @@ public class EsmUtilsTest {
 	public void testIsAggregatedByInputType() throws Exception {
 
 		TransferObjectType type1 = newTransferObjectTypeBuilder().withName("type1").build();
+		TransferObjectType type1child = newTransferObjectTypeBuilder().withName("type1child").withGeneralizations(newGeneralizationBuilder().withTarget(type1).build()).build();
 		TransferObjectType type2 = newTransferObjectTypeBuilder().withName("type2").build();
 
 		EntityType entity1 = newEntityTypeBuilder().withName("entity1").build();
@@ -1153,7 +1154,7 @@ public class EsmUtilsTest {
 				.withName("operation2")
 				.withOperationType(OperationType.INSTANCE)
 				.withBinding("")
-				.withInput(newParameterBuilder().withName("input").withTarget(type1).build())
+				.withInput(newParameterBuilder().withName("input").withTarget(type1child).build())
 				.withCustomImplementation(false)
 				.withBody("//todo")
 				.build();
@@ -1285,6 +1286,12 @@ public class EsmUtilsTest {
 				.build();
 		mapping5.getRelations().add(relation12);
 
+
+		ActorType actor = newActorTypeBuilder().withName("actor").withKind(ActorKind.HUMAN)
+				.withAccesses(newAccessBuilder().withName("entity1s").withTarget(entity1).build())
+				.withManaged(false)
+				.build();
+
 		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(
 				entity1,
 				entity2,
@@ -1299,12 +1306,14 @@ public class EsmUtilsTest {
 				mapping5,
 				mapping6,
 				type1,
-				type2
+				type2,
+				actor,
+				type1child
 				)).build();
 
 		esmModel.addContent(m);
 
-		assertTrue(esmUtils.isAggregatedByInputType(type1));
+		assertTrue(esmUtils.isAggregatedByInputType(type1child));
 		assertTrue(esmUtils.isAggregatedByInputType(type2));
 		assertTrue(esmUtils.isAggregatedByInputType(mapping1));
 		assertTrue(esmUtils.isAggregatedByInputType(mapping2));
@@ -1313,6 +1322,10 @@ public class EsmUtilsTest {
 		assertTrue(esmUtils.isAggregatedByInputType(mapping5));
 		assertTrue(esmUtils.isAggregatedByInputType(mapping6));
 
+		assertTrue(esmUtils.isExposedByHumanActorKind(entity1));
+		assertTrue(esmUtils.isExposedByHumanActorKind(type1));
+
+		assertTrue(esmUtils.isGetRangeSupported(relation1));
 	}
 	
 	private static void decorateWithIdAttribute(EntityType entityType, NumericType type) {
