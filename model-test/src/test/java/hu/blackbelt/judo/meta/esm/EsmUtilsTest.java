@@ -1147,6 +1147,9 @@ public class EsmUtilsTest {
 		EntityType entity6 = newEntityTypeBuilder().withName("entity6").build();
 		entity6.setMapping(newMappingBuilder().withTarget(entity6).build());
 
+		EntityType entity7 = newEntityTypeBuilder().withName("entity7").build();
+		entity7.setMapping(newMappingBuilder().withTarget(entity7).build());
+
 		TransferObjectType mapping6 = newTransferObjectTypeBuilder().withName("mapping6")
 				.withMappedEntity(entity6).build();
 
@@ -1169,6 +1172,16 @@ public class EsmUtilsTest {
 				.withBody("//todo")
 				.build();
 		entity2.getOperations().add(op2);
+
+		Operation op3 = newOperationBuilder()
+				.withName("operation3")
+				.withOperationType(OperationType.INSTANCE)
+				.withBinding("")
+				.withInput(newParameterBuilder().withName("input").withTarget(entity7).build())
+				.withCustomImplementation(false)
+				.withBody("//todo")
+				.build();
+		entity1.getOperations().add(op3);
 
 		OneWayRelationMember relation1 = newOneWayRelationMemberBuilder()
 				.withName("relation1")
@@ -1207,6 +1220,37 @@ public class EsmUtilsTest {
 				.withRelationKind(RelationKind.COMPOSITION)
 				.build();
 		entity2.getRelations().add(relation4);
+
+		OneWayRelationMember relation15 = newOneWayRelationMemberBuilder()
+				.withName("relation15")
+				.withLower(0)
+				.withUpper(-1)
+				.withTarget(entity3)
+				.withMemberType(MemberType.STORED)
+				.withRelationKind(RelationKind.COMPOSITION)
+				.build();
+		entity7.getRelations().add(relation15);
+
+		OneWayRelationMember relation13 = newOneWayRelationMemberBuilder()
+				.withName("relation13")
+				.withLower(0)
+				.withUpper(-1)
+				.withTarget(entity4)
+				.withMemberType(MemberType.STORED)
+				.withRelationKind(RelationKind.COMPOSITION)
+				.build();
+		entity3.getRelations().add(relation13);
+
+		OneWayRelationMember relation14 = newOneWayRelationMemberBuilder()
+				.withName("relation14")
+				.withLower(0)
+				.withUpper(-1)
+				.withTarget(entity4)
+				.withMemberType(MemberType.STORED)
+				.withRelationKind(RelationKind.COMPOSITION)
+				.build();
+		entity4.getRelations().add(relation14);
+
 		OneWayRelationMember relation5 = newOneWayRelationMemberBuilder()
 				.withName("relation5")
 				.withLower(0)
@@ -1305,6 +1349,7 @@ public class EsmUtilsTest {
 				mapping4,
 				mapping5,
 				mapping6,
+				entity7,
 				type1,
 				type2,
 				actor,
@@ -1322,10 +1367,17 @@ public class EsmUtilsTest {
 		assertTrue(esmUtils.isAggregatedByInputType(mapping5));
 		assertTrue(esmUtils.isAggregatedByInputType(mapping6));
 
+		assertTrue(esmUtils.isAggregatedByInputType(entity7));
+		assertTrue(esmUtils.isAggregatedByInputType(entity3));
+		assertTrue(esmUtils.isAggregatedByInputType(entity4));
+
 		assertTrue(esmUtils.isExposedByHumanActorKind(entity1));
 		assertTrue(esmUtils.isExposedByHumanActorKind(type1));
 
 		assertTrue(esmUtils.isGetRangeSupported(relation1));
+		assertTrue(esmUtils.isGetRangeSupported(relation13));
+		assertTrue(esmUtils.isGetRangeSupported(relation14));
+		assertTrue(esmUtils.isGetRangeSupported(relation15));
 	}
 	
 	private static void decorateWithIdAttribute(EntityType entityType, NumericType type) {
