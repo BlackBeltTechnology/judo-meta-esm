@@ -55,6 +55,7 @@ import hu.blackbelt.judo.meta.esm.type.DateType;
 import hu.blackbelt.judo.meta.esm.type.EnumerationType;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
 import hu.blackbelt.judo.meta.esm.type.PasswordType;
+import hu.blackbelt.judo.meta.esm.type.Primitive;
 import hu.blackbelt.judo.meta.esm.type.StringType;
 import hu.blackbelt.judo.meta.esm.type.TimestampType;
 import hu.blackbelt.judo.meta.esm.ui.Container;
@@ -1512,19 +1513,26 @@ public class EsmUtils {
 	}
 
 	public static DataField setDefaultIcon(DataField self) {
-		if (self.getDataFeature().getMember().getDataType() instanceof StringType) {
+		final Primitive type;
+		try {
+			type = self.getDataFeature().getMember().getDataType();
+			if (type == null) return self;
+		} catch (NullPointerException e) {
+			return self;
+		}
+		if (type instanceof StringType) {
 			self.setIconName("text_fields");
-		} else if (self.getDataFeature().getMember().getDataType() instanceof NumericType) {
+		} else if (type instanceof NumericType) {
 			self.setIconName("dialpad");
-		} else if (self.getDataFeature().getMember().getDataType() instanceof TimestampType) {
+		} else if (type instanceof TimestampType) {
 			self.setIconName("schedule");
-		} else if (self.getDataFeature().getMember().getDataType() instanceof DateType) {
+		} else if (type instanceof DateType) {
 			self.setIconName("calendar_today");
-		} else if (self.getDataFeature().getMember().getDataType() instanceof PasswordType) {
+		} else if (type instanceof PasswordType) {
 			self.setIconName("vpn_key");
-		} else if (self.getDataFeature().getMember().getDataType() instanceof BooleanType) {
+		} else if (type instanceof BooleanType) {
 			self.setIconName("check_box");
-		} else if (self.getDataFeature().getMember().getDataType() instanceof EnumerationType) {
+		} else if (type instanceof EnumerationType) {
 			self.setIconName("list");
 		}
 	
@@ -1532,19 +1540,26 @@ public class EsmUtils {
 	}
 
 	public static DataColumn setDefaultIcon(DataColumn self) {
-		if (self.getDataFeature().getMember().getDataType() instanceof StringType) {
+		final Primitive type;
+		try {
+			type = self.getDataFeature().getMember().getDataType();
+			if (type == null) return self;
+		} catch (NullPointerException e) {
+			return self;
+		}
+		if (type instanceof StringType) {
 			self.setIconName("text_fields");
-		} else if (self.getDataFeature().getMember().getDataType() instanceof NumericType) {
+		} else if (type instanceof NumericType) {
 			self.setIconName("dialpad");
-		} else if (self.getDataFeature().getMember().getDataType() instanceof TimestampType) {
+		} else if (type instanceof TimestampType) {
 			self.setIconName("schedule");
-		} else if (self.getDataFeature().getMember().getDataType() instanceof DateType) {
+		} else if (type instanceof DateType) {
 			self.setIconName("calendar_today");
-		} else if (self.getDataFeature().getMember().getDataType() instanceof PasswordType) {
+		} else if (type instanceof PasswordType) {
 			self.setIconName("vpn_key");
-		} else if (self.getDataFeature().getMember().getDataType() instanceof BooleanType) {
+		} else if (type instanceof BooleanType) {
 			self.setIconName("check_box");
-		} else if (self.getDataFeature().getMember().getDataType() instanceof EnumerationType) {
+		} else if (type instanceof EnumerationType) {
 			self.setIconName("list");
 		}
 	
