@@ -2958,9 +2958,9 @@ public class EsmValidationStructureTest {
 		esmModel.addContent(m);
     	
 		runEpsilon(ImmutableList.of(
-				"DerivedRangeHasRangeExpression|Range expression of DERIVED range reference: order.relation1 must be defined"),
+				"DerivedRangeHasRangeExpression|Derived range expression: order.relation1 must be defined."),
 				ImmutableList.of(
-						"AnyRangeIsExposedByHumanActor|ANY range reference: order.relation2 is exposed by both HUMAN and SYSTEM actors."));
+						"AnyRangeIsExposedByHumanActor|Reference with 'any' range type: order.relation2 is exposed by both HUMAN and SYSTEM actors."));
 	}
 	
 	private static void decorateWithIdAttribute(EntityType entityType, NumericType type) {
