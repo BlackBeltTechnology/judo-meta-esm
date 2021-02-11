@@ -48,13 +48,13 @@ context ESM!RelationFeature {
 	}
 	
 	constraint DerivedRangeHasRangeExpression {
-	   guard: self.rangeType == ESM!RangeType#DERIVED and self.memberType <> ESM!MemberType#DERIVED
+	   guard: self.rangeType == ESM!RangeType#DERIVED and self.memberType <> ESM!MemberType#DERIVED and self.memberType <> ESM!MemberType#MAPPED
 	   check: self.rangeExpression.isDefined() and self.rangeExpression.trim().length() > 0
 	   message: "Derived range expression: " + self.eContainer.name + "." + self.name + " must be defined."
 	}
 	
 	critique AnyRangeIsExposedByHumanActor {
-       guard: self.rangeType == ESM!RangeType#ANY and self.memberType <> ESM!MemberType#DERIVED
+       guard: self.rangeType == ESM!RangeType#ANY and self.memberType <> ESM!MemberType#DERIVED and self.memberType <> ESM!MemberType#MAPPED
        check: not (esmUtils.isExposedByHumanActorKind(self.eContainer) and esmUtils.isExposedBySystemActorKind(self.eContainer))
        message: "Reference with 'any' range type: " + self.eContainer.name + "." + self.name + " is exposed by both HUMAN and SYSTEM actors."
     }
