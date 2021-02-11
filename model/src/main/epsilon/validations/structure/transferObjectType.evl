@@ -89,7 +89,7 @@ context ESM!TransferObjectType {
     }
         
     critique AbstractTypeHasNonAbstractSubType {
-        guard: self.isAbstract() and not esmUtils.isTargetOfRequiredRelation(self)
+        guard: self.isAbstract()
         check: self.getSubClasses().exists(c | not c.isAbstract())
         message: "Abstract type: " + self.name + " should have a non abstract sub type."
     }

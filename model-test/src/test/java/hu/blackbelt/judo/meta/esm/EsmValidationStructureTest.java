@@ -251,7 +251,9 @@ public class EsmValidationStructureTest {
 				ImmutableList.of("RequiredAbstractTypeHasNonAbstractSubType|Required abstract type: entityType2 must have a non abstract sub type.",
 						"RequiredAbstractTypeHasNonAbstractSubType|Required abstract type: entityInfo2 must have a non abstract sub type."),
 				ImmutableList.of("AbstractTypeHasNonAbstractSubType|Abstract type: entityType1 should have a non abstract sub type.",
-						"AbstractTypeHasNonAbstractSubType|Abstract type: entityInfo1 should have a non abstract sub type."));
+						"AbstractTypeHasNonAbstractSubType|Abstract type: entityInfo1 should have a non abstract sub type.",
+						"AbstractTypeHasNonAbstractSubType|Abstract type: entityInfo2 should have a non abstract sub type.",
+						"AbstractTypeHasNonAbstractSubType|Abstract type: entityType2 should have a non abstract sub type."));
 	}
 
 	@Test
