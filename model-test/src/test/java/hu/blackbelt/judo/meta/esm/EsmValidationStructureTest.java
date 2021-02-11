@@ -2866,6 +2866,16 @@ public class EsmValidationStructureTest {
 				.withName("orderItem")
 				.withMapping(newMappingBuilder().withTarget(orderDetail).build())
 				.build();
+
+		EntityType orderDetailImpl = newEntityTypeBuilder().withName("orderDetailImpl")
+				.withGeneralizations(newGeneralizationBuilder().withTarget(orderDetail).build()).build();
+		orderDetailImpl.setMapping(newMappingBuilder().withTarget(orderDetailImpl).build());
+
+		TransferObjectType orderInfoImpl = newTransferObjectTypeBuilder()
+				.withName("orderInfoImpl")
+				.withGeneralizations(newGeneralizationBuilder().withTarget(orderItem).build())
+				.withMapping(newMappingBuilder().withTarget(orderDetailImpl).build())
+				.build();
 		
 		OneWayRelationMember details = newOneWayRelationMemberBuilder().withName("details").withTarget(orderDetail)
 				.withRelationKind(RelationKind.COMPOSITION).build();
@@ -2885,7 +2895,7 @@ public class EsmValidationStructureTest {
 		decorateWithIdAttribute(orderDetail, numeric);
 		
     	Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(
-    			order, orderDetail, orderInfo, orderItem, numeric)).build();
+    			order, orderDetail, orderInfo, orderItem, numeric, orderDetailImpl, orderInfoImpl)).build();
     	
 		esmModel.addContent(m);
 		
