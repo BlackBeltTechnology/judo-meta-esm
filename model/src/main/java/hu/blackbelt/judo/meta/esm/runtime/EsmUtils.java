@@ -888,7 +888,7 @@ public class EsmUtils {
         				
         				((a.getPrincipal() != null && 
             					(a.getPrincipal().equals(transferObjectType) ||
-            							getAllTransferObjectTypesExposedByTransferObjectType(a.getPrincipal()).stream().anyMatch(type -> transferObjectType.getSelfAndAllSubClasses().contains(type))) ||
+            							getAllTransferObjectTypesExposedByTransferObjectType(a.getPrincipal()).contains(transferObjectType)) ||
             					
             			(a.getAccesses().stream()
             					.anyMatch(t -> t.getTarget().equals(transferObjectType) ||
