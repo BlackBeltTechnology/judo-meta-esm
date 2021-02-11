@@ -74,7 +74,7 @@ context ESM!Operation {
 		message: "Implementation of abstract operation: " + self.eContainer.name + "." + self.name + " must be stateful."
 	}
 	
-	constraint ImplementationOfAbstractOperationIsStateful {
+	constraint StatefulFlagIsValid {
 		check: esmUtils.getInheritedNonAbstractOperationsByName(self.eContainer, self.name).forAll(o | o.stateful == self.stateful)
 		message: "Stateful flag of operation " + self.eContainer.name + "." + self.name + " must match the stateful flag of overloaded operations."
 	}
