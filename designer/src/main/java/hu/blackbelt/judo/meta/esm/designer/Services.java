@@ -34,6 +34,7 @@ import hu.blackbelt.judo.meta.esm.namespace.*;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.accesspoint.*;
 import hu.blackbelt.judo.meta.esm.operation.*;
+import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 
 /**
  * The services class used by VSM.
@@ -777,165 +778,40 @@ public class Services {
 		return true;
 	}
 
-	public static DataField setDefaultIcon(DataField self) {
-		if (self.getDataFeature().getMember().getDataType() instanceof StringType) {
-			self.setIconName("text_fields");
-		} else if (self.getDataFeature().getMember().getDataType() instanceof NumericType) {
-			self.setIconName("dialpad");
-		} else if (self.getDataFeature().getMember().getDataType() instanceof TimestampType) {
-			self.setIconName("schedule");
-		} else if (self.getDataFeature().getMember().getDataType() instanceof DateType) {
-			self.setIconName("calendar_today");
-		} else if (self.getDataFeature().getMember().getDataType() instanceof PasswordType) {
-			self.setIconName("vpn_key");
-		} else if (self.getDataFeature().getMember().getDataType() instanceof BooleanType) {
-			self.setIconName("check_box");
-		} else if (self.getDataFeature().getMember().getDataType() instanceof EnumerationType) {
-			self.setIconName("list");
-		}
+	/////////////////////////////////////////////////////////////////////////////////
+	// TODO: Remove these operations if odesign can reference to EsmUtils, too
 
-		return self;
+	public static DataField setDefaultIcon(DataField self) {
+		return EsmUtils.setDefaultIcon(self);
 	}
 	
 	public static DataColumn setDefaultIcon(DataColumn self) {
-		if (self.getDataFeature().getMember().getDataType() instanceof StringType) {
-			self.setIconName("text_fields");
-		} else if (self.getDataFeature().getMember().getDataType() instanceof NumericType) {
-			self.setIconName("dialpad");
-		} else if (self.getDataFeature().getMember().getDataType() instanceof TimestampType) {
-			self.setIconName("schedule");
-		} else if (self.getDataFeature().getMember().getDataType() instanceof DateType) {
-			self.setIconName("calendar_today");
-		} else if (self.getDataFeature().getMember().getDataType() instanceof PasswordType) {
-			self.setIconName("vpn_key");
-		} else if (self.getDataFeature().getMember().getDataType() instanceof BooleanType) {
-			self.setIconName("check_box");
-		} else if (self.getDataFeature().getMember().getDataType() instanceof EnumerationType) {
-			self.setIconName("list");
-		}
-
-		return self;
+		return EsmUtils.setDefaultIcon(self);
 	}
 
 	public static boolean addFeaturesToRepresentations(TransferObjectType self) {
-		for (DataFeature attr : self.getAllAttributes()) {
-			if (!self.getView().includesFeature(attr)) {
-				addDataField(self.getView(), attr);
-			}
-
-			if (!self.getForm().includesFeature(attr)) {
-				addDataField(self.getForm(), attr);
-			}
-
-			if (!self.getTable().includesFeature(attr)) {
-				addDataColumn(self.getTable(), attr);
-			}
-		}
-		
-		for (RelationFeature rel : self.getAllRelations()) {
-			if (!self.getView().includesFeature(rel)) {
-				addTabularReferenceField(self.getView(), rel);
-			}
-
-			if (!self.getForm().includesFeature(rel)) {
-				addTabularReferenceField(self.getForm(), rel);
-			}
-		}
-
-		for (Operation op : self.getAllOperations()) {
-			if (!self.getView().includesFeature(op)) {
-				addOperationForm(self.getView(), op);
-			}
-		}
-
-		return true;
+		return EsmUtils.addFeaturesToRepresentations(self);
 	}
 	
 	public static DataField addDataField(Container self, DataFeatureReference attrRef) {
-		TransferObjectType trObj = (TransferObjectType)self.getRoot().eContainer();	
-		DataField dataField = UiFactory.eINSTANCE.createDataField();
-
-		self.getComponents().add(dataField);
-		
-		if (trObj.getAttributes().contains(attrRef.getMember())) {
-			dataField.setDataFeature(attrRef.getMember());
-		} else {
-			dataField.setDataFeature(attrRef.getMember().getInherited());
-		}
-
-		setDefaultIcon(dataField);
-
-		return dataField;
+		return EsmUtils.addDataField(self, attrRef);
 	}
 
 	public static DataColumn addDataColumn(Tabular self, DataFeatureReference attrRef) {
-		DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
-		self.getColumns().add(dataColumn);
-
-		// dataColumn.setColumnReference(UiFactory.eINSTANCE.createColumnReference());
-
-		dataColumn.setLabel(attrRef.getMember().getName());
-		dataColumn.setDataFeature(attrRef.getMember());
-
-		setDefaultIcon(dataColumn);
-
-		/*
-		// TransferObjectType trObj = (TransferObjectType)self.getColumnsOwner();
-		DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
-		dataColumn.setColumnReference(UiFactory.eINSTANCE.createColumnReference());
-
-		self.getColumns().add(dataColumn);
-		setDefaultIcon(dataColumn);
-		
-		// if (trObj.getAttributes().contains(attrRef.getMember())) {
-		if (self instanceof TabularReferenceField) {
-			dataColumn.setDataFeature(attrRef.getMember().getInherited());
-		} else {
-			dataColumn.setDataFeature(attrRef.getMember());
-		}
-		*/
-		
-		return dataColumn;
+		return EsmUtils.addDataColumn(self, attrRef);
 	}
 	
 	public static TabularReferenceField addTabularReferenceField(Container self, RelationFeatureReference relRef) {
-		TransferObjectType trObj = (TransferObjectType)self.getRoot().eContainer();	
-		TabularReferenceField tabularReferenceField = UiFactory.eINSTANCE.createTabularReferenceField();
-
-		self.getComponents().add(tabularReferenceField);
-		
-		if (trObj.getRelations().contains(relRef.getMember())) {
-			tabularReferenceField.setRelationFeature(relRef.getMember());
-		} else {
-			tabularReferenceField.setRelationFeature(relRef.getMember().getInherited());
-		}
-		
-		tabularReferenceField.setIconName("table_rows");
-		tabularReferenceField.setCol(12);
-		
-		for (DataFeature attr : relRef.getMember().getTarget().getAllAttributes()) {
-			addDataColumn(tabularReferenceField, attr);
-			/*
-			DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
-			tabularReferenceField.getColumns().add(dataColumn);
-
-			dataColumn.setLabel(attr.getName());
-			dataColumn.setDataFeature(attr.getInherited());
-			*/
-		}
-		
-		return tabularReferenceField;
+		return EsmUtils.addTabularReferenceField(self, relRef);
 	}
 
 	public static OperationForm addOperationForm(Container self, OperationReference opRef) {
-		OperationForm opForm = UiFactory.eINSTANCE.createOperationForm();
-
-		self.getComponents().add(opForm);
-		opForm.setOperation(opRef.getMember().getName());
-		
-		return opForm;
+		return EsmUtils.addOperationForm(self, opRef);
 	}
 
+	// TODO: Remove these operations if odesign can reference to EsmUtils, too
+	/////////////////////////////////////////////////////////////////////////////////
+	
 	public static Operation createOperation(TransferObjectType self, Class target) {
 		Operation op = OperationFactory.eINSTANCE.createOperation();
 		self.getOperations().add(op);

@@ -1455,19 +1455,12 @@ public class EsmUtils {
 	}
 
 	public static DataField addDataField(Container self, DataFeatureReference attrRef) {
-		TransferObjectType trObj = (TransferObjectType)self.getRoot().eContainer();	
 		DataField dataField = UiFactory.eINSTANCE.createDataField();
-	
-		self.getComponents().add(dataField);
-		
-		if (trObj.getAttributes().contains(attrRef.getMember())) {
-			dataField.setDataFeature(attrRef.getMember());
-		} else {
-			dataField.setDataFeature(attrRef.getMember().getInherited());
-		}
-	
+		dataField.setDataFeature(attrRef.getMember());
+        self.getComponents().add(dataField);
+
 		setDefaultIcon(dataField);
-	
+
 		return dataField;
 	}
 
@@ -1484,20 +1477,13 @@ public class EsmUtils {
 	}
 
 	public static TabularReferenceField addTabularReferenceField(Container self, RelationFeatureReference relRef) {
-		TransferObjectType trObj = (TransferObjectType)self.getRoot().eContainer();	
 		TabularReferenceField tabularReferenceField = UiFactory.eINSTANCE.createTabularReferenceField();
-	
-		self.getComponents().add(tabularReferenceField);
-		
-		if (trObj.getRelations().contains(relRef.getMember())) {
-			tabularReferenceField.setRelationFeature(relRef.getMember());
-		} else {
-			tabularReferenceField.setRelationFeature(relRef.getMember().getInherited());
-		}
-		
-		tabularReferenceField.setIconName("table_rows");
-		tabularReferenceField.setCol(12);
-		
+        tabularReferenceField.setRelationFeature(relRef.getMember());
+        tabularReferenceField.setIconName("table_rows");
+        tabularReferenceField.setCol(12);
+
+        self.getComponents().add(tabularReferenceField);
+
 		for (DataFeature attr : relRef.getMember().getTarget().getAllAttributes()) {
 			addDataColumn(tabularReferenceField, attr);
 		}
@@ -1515,13 +1501,8 @@ public class EsmUtils {
 	}
 
 	public static DataField setDefaultIcon(DataField self) {
-		final Primitive type;
-		try {
-			type = self.getDataFeature().getMember().getDataType();
-			if (type == null) return self;
-		} catch (NullPointerException e) {
-			return self;
-		}
+		final Primitive type = self.getDataFeature().getMember().getDataType();
+		
 		if (type instanceof StringType) {
 			self.setIconName("text_fields");
 		} else if (type instanceof NumericType) {
@@ -1542,13 +1523,8 @@ public class EsmUtils {
 	}
 
 	public static DataColumn setDefaultIcon(DataColumn self) {
-		final Primitive type;
-		try {
-			type = self.getDataFeature().getMember().getDataType();
-			if (type == null) return self;
-		} catch (NullPointerException e) {
-			return self;
-		}
+		final Primitive type = self.getDataFeature().getMember().getDataType();
+		
 		if (type instanceof StringType) {
 			self.setIconName("text_fields");
 		} else if (type instanceof NumericType) {
