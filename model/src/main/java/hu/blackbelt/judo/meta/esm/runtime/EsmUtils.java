@@ -249,6 +249,10 @@ public class EsmUtils {
         return names;
     }
 
+    public static boolean isTargetOfRequiredRelation(final TransferObjectType transferObjectType) {
+        return getAllContents(transferObjectType, RelationFeature.class).anyMatch(r -> r.getTarget().equals(transferObjectType) && r.getLower() > 0);
+    }
+
     /**
      * Get set of all inherited attribute names of a given type.
      *
