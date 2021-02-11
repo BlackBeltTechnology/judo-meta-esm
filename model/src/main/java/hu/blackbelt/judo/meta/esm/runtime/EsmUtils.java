@@ -249,6 +249,10 @@ public class EsmUtils {
         return names;
     }
 
+    public static boolean isTargetOfRequiredRelation(final TransferObjectType transferObjectType) {
+        return getAllContents(transferObjectType, RelationFeature.class).anyMatch(r -> r.getTarget().equals(transferObjectType) && r.getLower() > 0);
+    }
+
     /**
      * Get set of all inherited attribute names of a given type.
      *
@@ -1278,18 +1282,18 @@ public class EsmUtils {
                 && relationFeature.getUpper() != 1
                 && (relationFeature.getLower() < relationFeature.getUpper() || relationFeature.getUpper() == -1);
     }
-    
+
     public static boolean isGetRangeSupported(RelationFeature relationFeature) {
         if (relationFeature.eContainer() instanceof TransferObjectType) {
-        	return (isUpdateSupported((TransferObjectType) relationFeature.eContainer()) ||
+            return (isUpdateSupported((TransferObjectType) relationFeature.eContainer()) ||
                     getAllContents(relationFeature, ReferenceTypedElement.class)
                             .anyMatch(r -> r.getTarget().getSelfAndAllSuperClasses().contains(relationFeature.eContainer()) &&
                                     isCreateSupported(r)) ||
                     isAggregatedByInputType((TransferObjectType) relationFeature.eContainer()))
                     && (relationFeature.getRangeType().equals(RangeType.DERIVED)
-                        && relationFeature.getRangeExpression() != null && !relationFeature.getRangeExpression().trim().isEmpty() ||
-                        relationFeature.getRangeType().equals(RangeType.ANY)
-                        && isExposedByHumanActorKind((TransferObjectType) relationFeature.eContainer()))
+                    && relationFeature.getRangeExpression() != null && !relationFeature.getRangeExpression().trim().isEmpty() ||
+                    relationFeature.getRangeType().equals(RangeType.ANY)
+                            && isExposedByHumanActorKind((TransferObjectType) relationFeature.eContainer()))
                     && (MemberType.STORED.equals(relationFeature.getMemberType())
                     && !relationFeature.isComposition() ||
                     MemberType.MAPPED.equals(relationFeature.getMemberType())

@@ -48,15 +48,17 @@ context ESM!RelationFeature {
 	}
 	
 	constraint DerivedRangeHasRangeExpression {
-	   guard: self.rangeType == ESM!RangeType#DERIVED
+	   guard: self.rangeType == ESM!RangeType#DERIVED and self.memberType <> ESM!MemberType#DERIVED
+	   	and ((self.isKindOf(ESM!OneWayRelationMember) and self.memberType == ESM!MemberType#MAPPED and self.binding.isDefined()) implies self.binding.memberType <> ESM!MemberType#DERIVED)
 	   check: self.rangeExpression.isDefined() and self.rangeExpression.trim().length() > 0
-	   message: "Range expression of DERIVED range reference: " + self.eContainer.name + "." + self.name + " must be defined"
+	   message: "Derived range expression: " + self.eContainer.name + "." + self.name + " must be defined."
 	}
 	
 	critique AnyRangeIsExposedByHumanActor {
-       guard: self.rangeType == ESM!RangeType#ANY
+       guard: self.rangeType == ESM!RangeType#ANY and self.memberType <> ESM!MemberType#DERIVED
+	   	and ((self.isKindOf(ESM!OneWayRelationMember) and self.memberType == ESM!MemberType#MAPPED and self.binding.isDefined()) implies self.binding.memberType <> ESM!MemberType#DERIVED)
        check: not (esmUtils.isExposedByHumanActorKind(self.eContainer) and esmUtils.isExposedBySystemActorKind(self.eContainer))
-       message: "ANY range reference: " + self.eContainer.name + "." + self.name + " is exposed by both HUMAN and SYSTEM actors."
+       message: "Reference with 'any' range type: " + self.eContainer.name + "." + self.name + " is exposed by both HUMAN and SYSTEM actors."
     }
 }
     

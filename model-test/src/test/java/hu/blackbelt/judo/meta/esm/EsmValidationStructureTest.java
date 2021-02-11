@@ -216,6 +216,47 @@ public class EsmValidationStructureTest {
 	}
 
 	@Test
+	void testAbstractTypeHasImplementation() throws Exception {
+		log.info("Testing constraint: RequiredAbstractTypeHasNonAbstractSubType");
+		log.info("Testing critique: AbstractTypeHasNonAbstractSubType");
+
+		EntityType entityType0 = newEntityTypeBuilder().withName("entityType0").withAbstract_(true).build();
+		entityType0.setMapping(newMappingBuilder().withTarget(entityType0).build());
+
+		EntityType entityType1 = newEntityTypeBuilder().withName("entityType1").withAbstract_(true).build();
+		entityType1.setMapping(newMappingBuilder().withTarget(entityType1).build());
+		TransferObjectType transferObjectType = newTransferObjectTypeBuilder().withName("entityInfo1").withMappedEntity(entityType1).build();
+
+		EntityType entityType2 = newEntityTypeBuilder().withName("entityType2").withAbstract_(true).build();
+		entityType2.setMapping(newMappingBuilder().withTarget(entityType2).build());
+		TransferObjectType transferObjectType2 = newTransferObjectTypeBuilder().withName("entityInfo2").withMappedEntity(entityType2).build();
+
+		OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("entity").withLower(1).withUpper(1).withTarget(entityType2).build();
+		relation.setBinding(relation);
+		EntityType entityType3 = newEntityTypeBuilder().withName("entityType3")
+				.withRelations(relation)
+				.build();
+		entityType3.setMapping(newMappingBuilder().withTarget(entityType3).build());
+
+
+		OneWayRelationMember mapping = newOneWayRelationMemberBuilder().withName("entity").withTarget(transferObjectType2).withMemberType(MemberType.MAPPED)
+				.withBinding(relation).withLower(1).withUpper(1).build();
+		TransferObjectType transferObjectType3 = newTransferObjectTypeBuilder().withName("entityInfo3").withMappedEntity(entityType3)
+				.withRelations(mapping).build();
+
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType1, entityType2, entityType3, transferObjectType, transferObjectType2, transferObjectType3)).build();
+
+		esmModel.addContent(m);
+		runEpsilon(
+				ImmutableList.of("RequiredAbstractTypeHasNonAbstractSubType|Required abstract type: entityType2 must have a non abstract sub type.",
+						"RequiredAbstractTypeHasNonAbstractSubType|Required abstract type: entityInfo2 must have a non abstract sub type."),
+				ImmutableList.of("AbstractTypeHasNonAbstractSubType|Abstract type: entityType1 should have a non abstract sub type.",
+						"AbstractTypeHasNonAbstractSubType|Abstract type: entityInfo1 should have a non abstract sub type.",
+						"AbstractTypeHasNonAbstractSubType|Abstract type: entityInfo2 should have a non abstract sub type.",
+						"AbstractTypeHasNonAbstractSubType|Abstract type: entityType2 should have a non abstract sub type."));
+	}
+
+	@Test
 	void testInheritedOperationAndSequenceNamesAreUnique() throws Exception {
 		log.info("Testing constraint: InheritedOperationAndSequenceNamesAreUnique");
 
@@ -2827,6 +2868,16 @@ public class EsmValidationStructureTest {
 				.withName("orderItem")
 				.withMapping(newMappingBuilder().withTarget(orderDetail).build())
 				.build();
+
+		EntityType orderDetailImpl = newEntityTypeBuilder().withName("orderDetailImpl")
+				.withGeneralizations(newGeneralizationBuilder().withTarget(orderDetail).build()).build();
+		orderDetailImpl.setMapping(newMappingBuilder().withTarget(orderDetailImpl).build());
+
+		TransferObjectType orderInfoImpl = newTransferObjectTypeBuilder()
+				.withName("orderInfoImpl")
+				.withGeneralizations(newGeneralizationBuilder().withTarget(orderItem).build())
+				.withMapping(newMappingBuilder().withTarget(orderDetailImpl).build())
+				.build();
 		
 		OneWayRelationMember details = newOneWayRelationMemberBuilder().withName("details").withTarget(orderDetail)
 				.withRelationKind(RelationKind.COMPOSITION).build();
@@ -2846,7 +2897,7 @@ public class EsmValidationStructureTest {
 		decorateWithIdAttribute(orderDetail, numeric);
 		
     	Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(
-    			order, orderDetail, orderInfo, orderItem, numeric)).build();
+    			order, orderDetail, orderInfo, orderItem, numeric, orderDetailImpl, orderInfoImpl)).build();
     	
 		esmModel.addContent(m);
 		
@@ -2958,9 +3009,9 @@ public class EsmValidationStructureTest {
 		esmModel.addContent(m);
     	
 		runEpsilon(ImmutableList.of(
-				"DerivedRangeHasRangeExpression|Range expression of DERIVED range reference: order.relation1 must be defined"),
+				"DerivedRangeHasRangeExpression|Derived range expression: order.relation1 must be defined."),
 				ImmutableList.of(
-						"AnyRangeIsExposedByHumanActor|ANY range reference: order.relation2 is exposed by both HUMAN and SYSTEM actors."));
+						"AnyRangeIsExposedByHumanActor|Reference with 'any' range type: order.relation2 is exposed by both HUMAN and SYSTEM actors."));
 	}
 	
 	private static void decorateWithIdAttribute(EntityType entityType, NumericType type) {

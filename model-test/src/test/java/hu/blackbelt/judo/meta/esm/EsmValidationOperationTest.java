@@ -162,7 +162,11 @@ public class EsmValidationOperationTest {
 		runEpsilon(ImmutableList.of("AbstractOperationIsValid|Operation: child.operation2 cannot be abstract, if it has non abstract bases.",
 				"AbstractOperationIsValid|Operation: child.operation1 cannot be abstract, if it has non abstract bases."),
 				ImmutableList.of("AbstractOperationCannotHaveImplementation|Abstract operation: child.operation4 should not have implementation.",
-						"BindingIsNotDefinedIfAbstract|Abstract operation: child.operation5 should not have binding."));
+						"BindingIsNotDefinedIfAbstract|Abstract operation: child.operation5 should not have binding.",
+						"AbstractTypeHasNonAbstractSubType|Abstract type: grandParent should have a non abstract sub type.",
+						"AbstractTypeHasNonAbstractSubType|Abstract type: parent1 should have a non abstract sub type.",
+						"AbstractTypeHasNonAbstractSubType|Abstract type: child should have a non abstract sub type.",
+						"AbstractTypeHasNonAbstractSubType|Abstract type: parent2 should have a non abstract sub type."));
 	}
 	
 	@Test
@@ -181,7 +185,7 @@ public class EsmValidationOperationTest {
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of("InstanceOperationHasImplementation|Instance operation: entity.operation1 must have implementation"),
-				Collections.emptyList());
+				ImmutableList.of("AbstractTypeHasNonAbstractSubType|Abstract type: entity should have a non abstract sub type."));
 	}
 	
 	@Test
@@ -244,14 +248,32 @@ public class EsmValidationOperationTest {
 		
 		EntityType other = newEntityTypeBuilder().withName("other").withAbstract_(true).build();
 		other.setMapping(newMappingBuilder().withTarget(other).build());
-		
+		EntityType otherImpl = newEntityTypeBuilder().withName("otherImpl")
+				.withGeneralizations(newGeneralizationBuilder().withTarget(other).build())
+				.withOperations(newOperationBuilder().withName("operation1")
+						.withOperationType(OperationType.INSTANCE)
+						.withCustomImplementation(false)
+						.withBinding("")
+						.withBody("//todo")
+						.build())
+				.build();
+		otherImpl.setMapping(newMappingBuilder().withTarget(otherImpl).build());
+
 		TransferObjectType unmapped = newTransferObjectTypeBuilder().withName("unmapped").build();
 		
 		EntityType entity = newEntityTypeBuilder().withName("entity").withAbstract_(true).build();
 		entity.setMapping(newMappingBuilder().withTarget(entity).build());
 		
 		TransferObjectType mapped = newTransferObjectTypeBuilder().withName("mapped").withMapping(newMappingBuilder().withTarget(entity).build()).build();
-		
+
+		EntityType entityImpl = newEntityTypeBuilder().withName("entityImpl")
+				.withGeneralizations(newGeneralizationBuilder().withTarget(entity).build())
+				.build();
+		entityImpl.setMapping(newMappingBuilder().withTarget(entityImpl).build());
+		TransferObjectType mappedImpl = newTransferObjectTypeBuilder().withName("mappedImpl").withMapping(newMappingBuilder().withTarget(entityImpl).build())
+				.withGeneralizations(newGeneralizationBuilder().withTarget(mapped).build())
+				.build();
+
 		Operation op1 = newOperationBuilder().withName("operation1")
 				.withOperationType(OperationType.ABSTRACT)
 				.withCustomImplementation(false)
@@ -427,7 +449,7 @@ public class EsmValidationOperationTest {
 				.build();
 		mapped.getOperations().add(bound3c);
 		
-		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(mapped,entity,unmapped,other,type1,type2)).build();
+		Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(mapped,entity,unmapped,other,type1,type2,entityImpl, otherImpl, mappedImpl)).build();
 
 		esmModel.addContent(m);
 		runEpsilon(ImmutableList.of(

@@ -67,6 +67,17 @@ context ESM!Operation {
 			.forAll(o | esmUtils.parametersAreCompatible(o,self))
 		message: "Operation: " + self.eContainer.name + "." + self.name + " cannot override operations."
 	}
+	
+	constraint ImplementationOfAbstractOperationIsStateful {
+		guard: esmUtils.getInheritedAbstractOperationsByName(self.eContainer, self.name).notEmpty()
+		check: self.stateful
+		message: "Implementation of abstract operation: " + self.eContainer.name + "." + self.name + " must be stateful."
+	}
+	
+	constraint StatefulFlagIsValid {
+		check: esmUtils.getInheritedNonAbstractOperationsByName(self.eContainer, self.name).forAll(o | o.stateful == self.stateful)
+		message: "Stateful flag of operation " + self.eContainer.name + "." + self.name + " must match the stateful flag of overloaded operations."
+	}
 }
 
 context ESM!Operation {
