@@ -930,7 +930,7 @@ public class EsmUtils {
 	private static void addAggregatedTypes(final TransferObjectType type,
 			final Set<TransferObjectType> foundTransferObjectTypes) {
 		final Set<TransferObjectType> newTransferObjectTypes = type.getAllRelations().stream()
-				.filter(r -> r.isAggregation() || r.isComposition())
+				.filter(r -> r.isAggregation())
 				.map(r -> (TransferObjectType) r.getTarget())
 				.filter(t -> !foundTransferObjectTypes.contains(t))
 				.collect(Collectors.toSet());
@@ -1278,28 +1278,25 @@ public class EsmUtils {
                 && relationFeature.getUpper() != 1
                 && (relationFeature.getLower() < relationFeature.getUpper() || relationFeature.getUpper() == -1);
     }
-    
+
     public static boolean isGetRangeSupported(RelationFeature relationFeature) {
         if (relationFeature.eContainer() instanceof TransferObjectType) {
-        	return ((isUpdateSupported((TransferObjectType) relationFeature.eContainer()) ||
+            return (isUpdateSupported((TransferObjectType) relationFeature.eContainer()) ||
                     getAllContents(relationFeature, ReferenceTypedElement.class)
                             .anyMatch(r -> r.getTarget().getSelfAndAllSuperClasses().contains(relationFeature.eContainer()) &&
-                                    isCreateSupported(r)))
+                                    isCreateSupported(r)) ||
+                    isAggregatedByInputType((TransferObjectType) relationFeature.eContainer()))
+                    && (relationFeature.getRangeType().equals(RangeType.DERIVED)
+                    && relationFeature.getRangeExpression() != null && !relationFeature.getRangeExpression().trim().isEmpty() ||
+                    relationFeature.getRangeType().equals(RangeType.ANY)
+                            && isExposedByHumanActorKind((TransferObjectType) relationFeature.eContainer()))
                     && (MemberType.STORED.equals(relationFeature.getMemberType())
-                            && !relationFeature.isComposition() ||
-                        MemberType.MAPPED.equals(relationFeature.getMemberType())
+                    && !relationFeature.isComposition() ||
+                    MemberType.MAPPED.equals(relationFeature.getMemberType())
                             && relationFeature.getBinding() != null
                             && MemberType.STORED.equals(relationFeature.getBinding().getMemberType())
-                            && !relationFeature.getBinding().isComposition()) ||
-                    isAggregatedByInputType((TransferObjectType) relationFeature.eContainer())
-                    && !MemberType.DERIVED.equals(relationFeature.getMemberType())
-                    && !(MemberType.MAPPED.equals(relationFeature.getMemberType())
-                        && relationFeature.getBinding() != null
-                        && MemberType.DERIVED.equals(relationFeature.getBinding().getMemberType())))
-                    && (relationFeature.getRangeType().equals(RangeType.DERIVED)
-                        && relationFeature.getRangeExpression() != null && !relationFeature.getRangeExpression().trim().isEmpty() ||
-                        relationFeature.getRangeType().equals(RangeType.ANY)
-                        && isExposedByHumanActorKind((TransferObjectType) relationFeature.eContainer()))
+                            && !relationFeature.getBinding().isComposition() ||
+                    MemberType.TRANSIENT.equals(relationFeature.getMemberType()))
                     && relationFeature.getTarget().isMapped();
         } else {
             throw new IllegalStateException("Unsupported reference type");
