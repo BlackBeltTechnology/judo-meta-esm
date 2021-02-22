@@ -6,9 +6,11 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
+import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.transaction.RecordingCommand;
 import org.eclipse.emf.transaction.TransactionalEditingDomain;
+import org.eclipse.emf.transaction.util.TransactionUtil;
 import org.eclipse.sirius.business.api.componentization.ViewpointRegistry;
 import org.eclipse.sirius.business.api.session.Session;
 import org.eclipse.sirius.business.api.session.SessionManager;
@@ -19,6 +21,9 @@ import org.osgi.framework.BundleContext;
 
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders;
+import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
+import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
+import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
 
 class JudoResourceAdapterSessionListener implements SessionManagerListener {
 	Set<Session> sessions = ConcurrentHashMap.newKeySet();
@@ -30,37 +35,34 @@ class JudoResourceAdapterSessionListener implements SessionManagerListener {
 			trackedResources.put(session, ConcurrentHashMap.newKeySet());
 		}
 		
-		TransactionalEditingDomain editor = session.getTransactionalEditingDomain();
+		Iterator<Resource> iter = session.getSemanticResources().iterator();
 
-		if (editor != null) {
-
-			Iterator<Resource> iter = session.getSemanticResources().iterator();
-
-			while (iter.hasNext()) {
-				Resource resource = iter.next();
-				if (!trackedResources.get(session).contains(resource)) {
-					trackedResources.get(session).add(resource);
-					Services.buildListeners(resource);
-					updateMetaVersion(resource, editor);
-				}
+		while (iter.hasNext()) {
+			Resource resource = iter.next();
+			if (!trackedResources.get(session).contains(resource)) {
+				trackedResources.get(session).add(resource);
+				Services.buildListeners(resource);
+				updateMetaVersion(resource);
 			}
 		}
 	}
 
 	
-	private static void updateMetaVersion(Resource resource, TransactionalEditingDomain editor) {
+	private static void updateMetaVersion(Resource resource) {
 		Model d = NamespaceBuilders.newModelBuilder().withName("defaultVersion").build();
 		resource.getAllContents().forEachRemaining(n -> {
 			if (n instanceof Model) {
 				Model m = (Model) n;
 				if (m.getMetaVersion() == null || m.getMetaVersion().trim().equals("") || !m.getMetaVersion().equals(d.getMetaVersion())) {
-				    editor.getCommandStack().execute(new RecordingCommand(editor) {
-				        @Override
-				        protected void doExecute() {
+
+		            TransactionalEditingDomain domain = TransactionUtil.getEditingDomain(m);
+		            domain.getCommandStack().execute(new RecordingCommand(domain) {
+
+		                @Override
+		                protected void doExecute() {
 							m.setMetaVersion(d.getMetaVersion());
-							resource.setModified(true);
-				        }
-				    });
+		                }
+		            });            
 				}
 			}
 		});

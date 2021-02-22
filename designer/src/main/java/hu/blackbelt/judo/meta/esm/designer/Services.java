@@ -5,6 +5,9 @@ import java.util.*;
 import org.eclipse.emf.ecore.*;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.util.*;
+import org.eclipse.emf.transaction.RecordingCommand;
+import org.eclipse.emf.transaction.TransactionalEditingDomain;
+import org.eclipse.emf.transaction.util.TransactionUtil;
 import org.eclipse.jface.dialogs.MessageDialog;
 import org.eclipse.core.runtime.NullProgressMonitor;
 import org.eclipse.emf.common.notify.Adapter;
@@ -73,57 +76,67 @@ public class Services {
 	
 	private static class JudoDesignerResourceAdapter extends EContentAdapter {
 		@Override
-        public void notifyChanged(Notification notification) {
+        public void notifyChanged(final Notification notification) {
             super.notifyChanged(notification);
 
+            final EObject notificationObject;
+       
+            // The notification instance 
             if (notification.getNotifier() instanceof EObject) {
-            	EObject object = (EObject)notification.getNotifier();
+            	notificationObject = (EObject)notification.getNotifier();
 
-            	if (object.eResource() == null) {
+            	if (notificationObject.eResource() == null) {
             		return;
             	}
             	
-            	if (!object.eResource().isLoaded()) {
+            	if (!notificationObject.eResource().isLoaded()) {
             		return;
             	}
+            } else {
+            	return;
             }
 
-            if (notification.getNotifier() instanceof RelationFeature) {
-            	RelationFeature relation = (RelationFeature)notification.getNotifier();
-            	
-                if (notification.getFeature() instanceof EReference) {
-                	EReference reference = (EReference)notification.getFeature();
-                	
-                	if (reference.getName().equals("target")) {
-                		if (notification.getEventType() == Notification.SET) {
-                			purifyRelation(relation);
-                			
-                			if (relation instanceof TwoWayRelationMember) {
-                				TwoWayRelationMember twRelation = (TwoWayRelationMember)relation;
-                				twRelation.getTarget().getRelations().add(twRelation.getPartner());
-                			}
-                		}
-                	}
+            // This notification belongs to a feature
+            final EReference notificationReference;
+
+            if (notification.getFeature() instanceof EReference) {
+            	notificationReference = (EReference) notification.getFeature();            	
+            } else {
+            	return;
+            }
+
+           
+            TransactionalEditingDomain domain = TransactionUtil.getEditingDomain(notificationObject);
+            domain.getCommandStack().execute(new RecordingCommand(domain) {
+
+                @Override
+                protected void doExecute() {
+                    if (notificationObject instanceof RelationFeature) {
+                    	RelationFeature relation = (RelationFeature) notificationObject;                    	
+                    	if (notificationReference.getName().equals("target")) {
+                    		if (notification.getEventType() == Notification.SET) {
+                    			purifyRelation(relation);
+                    			
+                    			if (relation instanceof TwoWayRelationMember) {
+                    				TwoWayRelationMember twRelation = (TwoWayRelationMember) relation;
+                    				twRelation.getTarget().getRelations().add(twRelation.getPartner());
+                    			}
+                    		}
+                    	}
+                    }
+
+                    if (notificationObject instanceof TransferObjectType) {
+                    	if (notificationReference.getName().equals("relations")) {
+                    		if (notification.getEventType() == Notification.ADD) {
+                    			if (notification.getNewValue() instanceof RelationFeature) {
+                    				purifyRelation((RelationFeature) notification.getNewValue());
+                    			}
+                    		}
+                    	}
+                    }
                 }
-            }
-
-            if (notification.getNotifier() instanceof TransferObjectType) {
-
-            	if (notification.getFeature() instanceof EReference) {
-                	EReference reference = (EReference)notification.getFeature();
-                	
-                	if (reference.getName().equals("relations")) {
-                		if (notification.getEventType() == Notification.ADD) {
-                			if (notification.getNewValue() instanceof RelationFeature) {
-                				purifyRelation((RelationFeature)notification.getNewValue());
-                			}
-                		}
-                	}
-                }
-            }
-        }
-	
-		
+            });            
+        }	
 	}
 	
 	public static void buildListeners(Resource resource) {
