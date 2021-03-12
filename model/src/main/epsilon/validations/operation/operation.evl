@@ -25,13 +25,18 @@ context ESM!Operation {
 	}
 	
 	constraint OverridingAbstractOperationWithValidParameters {
-		guard: self.satisfiesAll("AbstractOperationBelongsToAbstractEntityType","AbstractOperationIsValid","AbstractOperationCannotHaveImplementation")
+		guard: self.satisfies("AbstractOperationBelongsToAbstractEntityType") 
+				and self.satisfies("AbstractOperationIsValid") 
+				and self.satisfies("AbstractOperationCannotHaveImplementation")
 		check: esmUtils.getInheritedAbstractOperationsByName(self.eContainer, self.name).forAll(o | esmUtils.parametersAreCompatible(o,self))
 		message:  "Abstract operation: " + self.eContainer.name + "." + self.name + " cannot override operations."
 	}
 	
 	critique OverridingAbstractOperationWithValidParameters {
-		guard: self.satisfiesAll("AbstractOperationBelongsToAbstractEntityType","AbstractOperationIsValid","AbstractOperationCannotHaveImplementation","OverridingAbstractOperationWithValidParameters")
+		guard: self.satisfies("AbstractOperationBelongsToAbstractEntityType") 
+				and self.satisfies("AbstractOperationIsValid") 
+				and self.satisfies("AbstractOperationCannotHaveImplementation") 
+				and self.satisfies("OverridingAbstractOperationWithValidParameters")
 		check: esmUtils.getInheritedAbstractOperationsByName(self.eContainer, self.name).size() == 0
 		message:  "Abstract operation: " + self.eContainer.name + "." + self.name + " is overriding an abstract operation."
 	}
@@ -90,13 +95,13 @@ context ESM!Operation {
 	}
 	
 	constraint BindingOfMappedOperationIsValid {
-		guard: self.satisfiesAll("MappedOperationContainerIsMapped")
+		guard: self.satisfies("MappedOperationContainerIsMapped")
 		check: self.binding.isDefined() and self.binding.trim().length() > 0 and esmUtils.resolveBindingOfOperation(self.eContainer, self).isPresent()
 		message:  "Binding of mapped operation: " + self.eContainer.name + "." + self.name + " must be the name of a non static operation in the mapping of the referencing transfer object type"
 	}
 	
 	constraint BindingParametersOfMappedOperationAreValid {
-    	guard: self.satisfiesAll("MappedOperationContainerIsMapped","BindingOfMappedOperationIsValid")
+    	guard: self.satisfies("MappedOperationContainerIsMapped") and self.satisfies("BindingOfMappedOperationIsValid")
     	check: esmUtils.bindingParametersAreCompatible(self.eContainer, self)
     	message: "Binding of mapped operation: " + self.eContainer.name + "." + self.name + " must match the parameters of its binding"
     }
