@@ -56,7 +56,7 @@ context ESM!DataMember {
     
     //binding must be one of the attributes of the target of mapping of its container
     constraint BindingIsValid {
-        guard: self.satisfiesAll("BindingIsDefinedIfMapped","ContainerHasMappingIfMapped")
+        guard: self.satisfies("BindingIsDefinedIfMapped") and self.satisfies("ContainerHasMappingIfMapped")
         check: esmUtils.getAllSuperTypes(self.eContainer.mapping.target).including(self.eContainer.mapping.target)
                 .collect(t | t.attributes).flatten().includes(self.binding)
         message: "Binding of data member: " + self.name + " (in: " + self.eContainer.name + ") must match the container's mapping."
@@ -70,13 +70,17 @@ context ESM!DataMember {
     
     //data type of binding must match data type of data member
     constraint BindingDataTypeIsValid {
-        guard: self.satisfiesAll("BindingIsDefinedIfMapped","BindingIsValid","ContainerHasMappingIfMapped")
+        guard: self.satisfies("BindingIsDefinedIfMapped") 
+        		and self.satisfies("BindingIsValid") 
+        		and self.satisfies("ContainerHasMappingIfMapped")
         check: self.binding.dataType == self.dataType
         message: "Data type of data member: " + self.name + " (in: " + self.eContainer.name + ") must match the data type of its binding: " + self.binding.name
     }
     
     constraint MappedAttributeRequiredMatchesBindingRequired {
-        guard: self.satisfiesAll("BindingIsDefinedIfMapped","BindingIsValid","ContainerHasMappingIfMapped")
+        guard: self.satisfies("BindingIsDefinedIfMapped") 
+        		and self.satisfies("BindingIsValid") 
+        		and self.satisfies("ContainerHasMappingIfMapped")
         check: self.binding.required == self.required
         message: "Required flag of data member: " + self.name + " (in: " + self.eContainer.name + ") must match the required flag of its binding"
     }
