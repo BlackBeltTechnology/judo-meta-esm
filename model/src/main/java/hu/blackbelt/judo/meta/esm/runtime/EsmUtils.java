@@ -693,7 +693,7 @@ public class EsmUtils {
     /**
      * Compares input, output and fault parameters of two operations.
      *
-     * @param op1 operation, op2	operation
+     * @param op1 operation, op2    operation
      * @return true if the input, output and fault types and cardinalities are the same for both operations
      */
     public static boolean parametersAreCompatible(final Operation op1, final Operation op2) {
@@ -782,7 +782,7 @@ public class EsmUtils {
     private static void addTransferObjectTypesExposedByTransferObjectType(final TransferObjectType type,
                                                       final Set<TransferObjectType> foundTransferObjectTypes) {
         final Set<TransferObjectType> newTransferObjectTypes = type.getAllRelations().stream()
-        				.filter(r -> !(!type.isMapped() && r.getRelationKind().equals(RelationKind.ASSOCIATION) && r.getMemberType().equals(MemberType.DERIVED)))
+                        .filter(r -> !(!type.isMapped() && r.getRelationKind().equals(RelationKind.ASSOCIATION) && r.getMemberType().equals(MemberType.DERIVED)))
                         .map(r -> (TransferObjectType) r.getTarget())
                         .filter(t -> !foundTransferObjectTypes.contains(t))
                         .collect(Collectors.toSet());
@@ -790,7 +790,7 @@ public class EsmUtils {
         
         final Set<TransferObjectType> newTransferObjectTypesFromOperationsInput =
                 type.getAllOperations().stream()
-                		.filter(o -> o.getInput() != null)
+                        .filter(o -> o.getInput() != null)
                         .map(o -> (TransferObjectType) o.getInput().getTarget())
                         .filter(t -> !foundTransferObjectTypes.contains(t))
                         .collect(Collectors.toSet());
@@ -799,7 +799,7 @@ public class EsmUtils {
 
         final Set<TransferObjectType> newTransferObjectTypesFromOperationsOutput =
                 type.getAllOperations().stream()
-                		.filter(o -> o.getOutput() != null)
+                        .filter(o -> o.getOutput() != null)
                         .map(o -> (TransferObjectType) o.getOutput().getTarget())
                         .filter(t -> !foundTransferObjectTypes.contains(t))
                         .collect(Collectors.toSet());
@@ -839,8 +839,8 @@ public class EsmUtils {
      * @return true if transferObjectType is used as an input type
      */
     public static boolean isUiInputType(final TransferObjectType transferObjectType) {
-    	return isExposedByHumanActorKind(transferObjectType)? 
-	    	getAllContents(transferObjectType, Operation.class)
+        return isExposedByHumanActorKind(transferObjectType)?
+            getAllContents(transferObjectType, Operation.class)
                 .filter(o -> o.getInput() != null)
                 .anyMatch(o -> o.getInput().getTarget().equals(transferObjectType)) : false;
     }
@@ -852,10 +852,10 @@ public class EsmUtils {
      * @return true if transferObjectType is used as an output type
      */
     public static boolean isUiOutputType(final TransferObjectType transferObjectType) {
-    	return isExposedByHumanActorKind(transferObjectType) ? 
-			getAllContents(transferObjectType, Operation.class)
-            	.filter(o -> o.getOutput() != null)
-            	.anyMatch(o -> o.getOutput().getTarget().equals(transferObjectType)) : false;
+        return isExposedByHumanActorKind(transferObjectType) ?
+            getAllContents(transferObjectType, Operation.class)
+                .filter(o -> o.getOutput() != null)
+                .anyMatch(o -> o.getOutput().getTarget().equals(transferObjectType)) : false;
     }
     
     /**
@@ -865,17 +865,7 @@ public class EsmUtils {
      * @return true if transferObjectType is exposed by a HUMAN actor
      */
     public static boolean isExposedByHumanActorKind(final TransferObjectType transferObjectType) {
-    	return getAllContents(transferObjectType, ActorType.class)
-        		.anyMatch(a -> a.getKind().equals(ActorKind.HUMAN) && 
-        				
-        				((a.getPrincipal() != null && 
-            					(a.getPrincipal().equals(transferObjectType) ||
-            							getAllTransferObjectTypesExposedByTransferObjectType(a.getPrincipal()).stream().anyMatch(type -> transferObjectType.getSelfAndAllSubClasses().contains(type))) ||
-            					
-            			(a.getAccesses().stream()
-            					.anyMatch(t -> t.getTarget().equals(transferObjectType) ||
-            							getAllTransferObjectTypesExposedByTransferObjectType((TransferObjectType)t.getTarget()).stream().anyMatch(type -> transferObjectType.getSelfAndAllSubClasses().contains(type)))))
-            			));		
+        return getAllActorTypesOfTransferObjectType(transferObjectType).stream().anyMatch(a -> a.getKind().equals(ActorKind.HUMAN));
     }
     
     /**
@@ -885,19 +875,54 @@ public class EsmUtils {
      * @return true if transferObjectType is exposed by a SYSTEM actor
      */
     public static boolean isExposedBySystemActorKind(final TransferObjectType transferObjectType) {
-    	return getAllContents(transferObjectType, ActorType.class)
-        		.anyMatch(a -> a.getKind().equals(ActorKind.SYSTEM) && 
-        				
-        				((a.getPrincipal() != null && 
-            					(a.getPrincipal().equals(transferObjectType) ||
-            							getAllTransferObjectTypesExposedByTransferObjectType(a.getPrincipal())
-                                                .stream().anyMatch(type -> transferObjectType.getSelfAndAllSubClasses().contains(type))) ||
-            					
-            			(a.getAccesses().stream()
-            					.anyMatch(t -> t.getTarget().equals(transferObjectType) ||
-            							getAllTransferObjectTypesExposedByTransferObjectType((TransferObjectType)t.getTarget())
-                                                .stream().anyMatch(type -> transferObjectType.getSelfAndAllSubClasses().contains(type)))))
-            			));		
+        return getAllActorTypesOfTransferObjectType(transferObjectType).stream().anyMatch(a -> a.getKind().equals(ActorKind.SYSTEM));
+    }
+
+    /**
+     * Check if a relation feature's container or any of its sub classes is exposed by a SYSTEM actor type
+     *
+     * @param relationFeature relation feature
+     * @return true if relation feature's container or any of its sub classes is exposed by a SYSTEM actor
+     */
+    public static boolean isExposedByHumanActorKind(final RelationFeature relationFeature) {
+        return ((TransferObjectType)relationFeature.eContainer()).getSelfAndAllSubClasses().stream().anyMatch(t -> isExposedByHumanActorKind((TransferObjectType) t));
+    }
+
+    /**
+     * Get the set of all transfer object types that can be reached from an actor type
+     *
+     * @param actorType actor type
+     * @return set of all transfer object types that can be reached from an actor type
+     */
+    public static Set<TransferObjectType> getAllTransferObjectTypesExposedByActorType(final ActorType actorType) {
+        Set<TransferObjectType> exposedTypes = new HashSet<>();
+        if (actorType.getPrincipal() != null) {
+            exposedTypes.add(actorType.getPrincipal());
+            addTransferObjectTypesExposedByTransferObjectType(actorType.getPrincipal(), exposedTypes);
+        }
+        actorType.getAccesses().stream()
+                .forEach(a -> {
+                    exposedTypes.add((TransferObjectType) a.getTarget());
+                    addTransferObjectTypesExposedByTransferObjectType((TransferObjectType) a.getTarget(), exposedTypes);
+                });
+        return exposedTypes;
+    }
+
+    /**
+     * Get the set of all actor types that expose a given transfer object type
+     *
+     * @param transferObjectType transfer object type
+     * @return set of all actor types that expose a given transfer object type
+     */
+    public static Set<ActorType> getAllActorTypesOfTransferObjectType(final TransferObjectType transferObjectType) {
+        Set<ActorType> actorTypes = new HashSet<>();
+        getAllContents(transferObjectType, ActorType.class)
+                .forEach(a -> {
+                    if (getAllTransferObjectTypesExposedByActorType(a).contains(transferObjectType)) {
+                        actorTypes.add(a);
+                    }
+                });
+        return actorTypes;
     }
     
     /**
@@ -907,10 +932,10 @@ public class EsmUtils {
      * @return true if transferObjectType is aggregated (recursively) by an input parameter type
      */
     public static boolean isAggregatedByInputType(final TransferObjectType transferObjectType) {
-    	return getAllContents(transferObjectType, Operation.class)
-        		.anyMatch(o -> o.getInput() != null && 
-        			(getAllAggregatedTypes((TransferObjectType) o.getInput().getTarget()).contains(transferObjectType) || 
-        					o.getInput().getTarget().getSelfAndAllSuperClasses().contains(transferObjectType)));
+        return getAllContents(transferObjectType, Operation.class)
+                .anyMatch(o -> o.getInput() != null && 
+                    (getAllAggregatedTypes((TransferObjectType) o.getInput().getTarget()).contains(transferObjectType) || 
+                            o.getInput().getTarget().getSelfAndAllSuperClasses().contains(transferObjectType)));
     }
 
     /**
@@ -920,10 +945,10 @@ public class EsmUtils {
      * @return a set of transfer object types that are recursively aggregation by the given transfer object type
      */
     private static Set<TransferObjectType> getAllAggregatedTypes(TransferObjectType transferObjectType) {
-    	final Set<TransferObjectType> foundTransferObjectTypes = new HashSet<>();
-    	addAggregatedTypes(transferObjectType, foundTransferObjectTypes);
+        final Set<TransferObjectType> foundTransferObjectTypes = new HashSet<>();
+        addAggregatedTypes(transferObjectType, foundTransferObjectTypes);
         return foundTransferObjectTypes;
-	}
+    }
 
     /**
      * Add aggregated transfer object types of the given transfer object type to the given set.
@@ -931,20 +956,20 @@ public class EsmUtils {
      * @param transferObjectType type
      * @param foundTransferObjectTypes set of transfer object types
      */
-	private static void addAggregatedTypes(final TransferObjectType type,
-			final Set<TransferObjectType> foundTransferObjectTypes) {
-		final Set<TransferObjectType> newTransferObjectTypes = type.getAllRelations().stream()
-				.filter(r -> r.isAggregation())
-				.map(r -> (TransferObjectType) r.getTarget())
-				.filter(t -> !foundTransferObjectTypes.contains(t))
-				.collect(Collectors.toSet());
-		foundTransferObjectTypes.addAll(newTransferObjectTypes);
-		
-		newTransferObjectTypes
-				.forEach(t -> addAggregatedTypes(t, foundTransferObjectTypes));
-	}
+    private static void addAggregatedTypes(final TransferObjectType type,
+            final Set<TransferObjectType> foundTransferObjectTypes) {
+        final Set<TransferObjectType> newTransferObjectTypes = type.getAllRelations().stream()
+                .filter(r -> r.isAggregation())
+                .map(r -> (TransferObjectType) r.getTarget())
+                .filter(t -> !foundTransferObjectTypes.contains(t))
+                .collect(Collectors.toSet());
+        foundTransferObjectTypes.addAll(newTransferObjectTypes);
+        
+        newTransferObjectTypes
+                .forEach(t -> addAggregatedTypes(t, foundTransferObjectTypes));
+    }
 
-	/**
+    /**
      * Get all transfer object types by each relation of an access point.
      *
      * @param accessPoint transfer object type
@@ -1183,7 +1208,7 @@ public class EsmUtils {
     }
 
     public static Optional<TabularReferenceField> getTabularOfRelation(RelationFeatureReference relation) {
-    	return getAllContents(relation, TabularReferenceField.class).filter(table -> table.getRelationFeature().getMember().equals(relation)).findAny();
+        return getAllContents(relation, TabularReferenceField.class).filter(table -> table.getRelationFeature().getMember().equals(relation)).findAny();
     }
 
     public static boolean isListSupported(ReferenceTypedElement referenceTypedElement) {
@@ -1252,13 +1277,13 @@ public class EsmUtils {
                     && (MemberType.STORED.equals(relationFeature.getMemberType())
                             && !relationFeature.isComposition() 
                             && !(relationFeature instanceof TwoWayRelationMember && ((TwoWayRelationMember) relationFeature).getPartner() != null
-                            		&& ((TwoWayRelationMember) relationFeature).getPartner().getLower() == ((TwoWayRelationMember) relationFeature).getPartner().getUpper()) ||
+                                    && ((TwoWayRelationMember) relationFeature).getPartner().getLower() == ((TwoWayRelationMember) relationFeature).getPartner().getUpper()) ||
                     MemberType.MAPPED.equals(relationFeature.getMemberType())
                             && relationFeature.getBinding() != null
                             && MemberType.STORED.equals(relationFeature.getBinding().getMemberType())
                             && !relationFeature.getBinding().isComposition()
                             && !(relationFeature.getBinding() instanceof TwoWayRelationMember && ((TwoWayRelationMember) relationFeature.getBinding()).getPartner() != null
-		                    		&& ((TwoWayRelationMember) relationFeature.getBinding()).getPartner().getLower() == ((TwoWayRelationMember) relationFeature.getBinding()).getPartner().getUpper()));
+                                    && ((TwoWayRelationMember) relationFeature.getBinding()).getPartner().getLower() == ((TwoWayRelationMember) relationFeature.getBinding()).getPartner().getUpper()));
             return result;
         } else {
             throw new IllegalStateException("Unsupported reference type");
@@ -1293,7 +1318,7 @@ public class EsmUtils {
                     && (relationFeature.getRangeType().equals(RangeType.DERIVED)
                     && relationFeature.getRangeExpression() != null && !relationFeature.getRangeExpression().trim().isEmpty() ||
                     relationFeature.getRangeType().equals(RangeType.ANY)
-                            && isExposedByHumanActorKind((TransferObjectType) relationFeature.eContainer()))
+                            && isExposedByHumanActorKind(relationFeature))
                     && (MemberType.STORED.equals(relationFeature.getMemberType())
                     && !relationFeature.isComposition() ||
                     MemberType.MAPPED.equals(relationFeature.getMemberType())
@@ -1319,7 +1344,7 @@ public class EsmUtils {
 
     private static void addInnerFrameContainers(Container container, Set<Container> found) {
         final Set<Container> newContainers = container.getComponents().stream()
-        		.filter(c -> c instanceof Container)
+                .filter(c -> c instanceof Container)
                 .map(c -> (Container) c)
                 .filter(c -> ((Container) c).isFrame())
                 .collect(Collectors.toSet());
@@ -1334,13 +1359,13 @@ public class EsmUtils {
     }
     
     private static void addDataFieldsOfContainer(Container container, Set<DataField> dataFields) {
-    	container.getComponents().stream().forEach(c -> {
-    		if (c instanceof Container) {
-    			addDataFieldsOfContainer((Container) c, dataFields);
-    		} else if (c instanceof DataField) {
-    			dataFields.add((DataField)c);
-    		}
-    	});
+        container.getComponents().stream().forEach(c -> {
+            if (c instanceof Container) {
+                addDataFieldsOfContainer((Container) c, dataFields);
+            } else if (c instanceof DataField) {
+                dataFields.add((DataField)c);
+            }
+        });
     }
     
     public static Set<ReferenceField> getAllReferenceFieldsOfContainer(final Container container) {
@@ -1350,13 +1375,13 @@ public class EsmUtils {
     }
     
     private static void addReferenceFieldsOfContainer(Container container, Set<ReferenceField> referenceFields) {
-    	container.getComponents().stream().forEach(c -> {
-    		if (c instanceof Container) {
-    			addReferenceFieldsOfContainer((Container) c, referenceFields);
-    		} else if (c instanceof ReferenceField) {
-    			referenceFields.add((ReferenceField) c);
-    		}
-    	});
+        container.getComponents().stream().forEach(c -> {
+            if (c instanceof Container) {
+                addReferenceFieldsOfContainer((Container) c, referenceFields);
+            } else if (c instanceof ReferenceField) {
+                referenceFields.add((ReferenceField) c);
+            }
+        });
     }
     
     public static Set<OperationForm> getAllOperationFormsOfContainer(final Container container) {
@@ -1366,13 +1391,13 @@ public class EsmUtils {
     }
     
     private static void addOperationFormsOfContainer(Container container, Set<OperationForm> operationForms) {
-    	container.getComponents().stream().forEach(c -> {
-    		if (c instanceof Container) {
-    			addOperationFormsOfContainer((Container) c, operationForms);
-    		} else if (c instanceof OperationForm) {
-    			operationForms.add((OperationForm) c);
-    		}
-    	});
+        container.getComponents().stream().forEach(c -> {
+            if (c instanceof Container) {
+                addOperationFormsOfContainer((Container) c, operationForms);
+            } else if (c instanceof OperationForm) {
+                operationForms.add((OperationForm) c);
+            }
+        });
     }
     
     /**
