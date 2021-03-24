@@ -1323,7 +1323,8 @@ public class EsmUtilsTest {
 		assertTrue(esmUtils.isAggregatedByInputType(mapping6));
 
 		assertTrue(esmUtils.isExposedByHumanActorKind(entity1));
-		assertTrue(esmUtils.isExposedByHumanActorKind(type1));
+		assertFalse(esmUtils.isExposedByHumanActorKind(type1));
+		assertTrue(esmUtils.isExposedByHumanActorKind(relation1));
 
 		assertTrue(esmUtils.isGetRangeSupported(relation1));
 	}
