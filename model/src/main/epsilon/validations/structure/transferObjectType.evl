@@ -34,7 +34,7 @@ context ESM!TransferObjectType {
     }
     
     constraint NeedToOverrideMultipleNonStaticOperationImplementations {
-        guard: self.satisfiesAll("InheritanceIsNotRecursive") and esmUtils.getAllSuperTypes(self).excluding(self).forAll(s | s.satisfies("NeedToOverrideMultipleNonStaticOperationImplementations"))
+        guard: self.satisfies("InheritanceIsNotRecursive") and esmUtils.getAllSuperTypes(self).excluding(self).forAll(s | s.satisfies("NeedToOverrideMultipleNonStaticOperationImplementations"))
         check: esmUtils.getAllMultipleInheritedOperationsWithoutImplementation(self).isEmpty()
         message: "Operations in " + self.name + " must be implemented, because more than one implementations of the same operations are inherited: " + 
         esmUtils.getAllMultipleInheritedOperationsWithoutImplementation(self).concat(", ")

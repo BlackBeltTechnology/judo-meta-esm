@@ -120,7 +120,7 @@ context ESM!OneWayRelationMember {
     
     //binding must be one of the relation type one way relation members of the target of mapping of its container
     constraint BindingIsValid {
-        guard: self.satisfiesAll("BindingIsSetIfMapped","ContainerHasMappingIfMapped")
+        guard: self.satisfies("BindingIsSetIfMapped") and self.satisfies("ContainerHasMappingIfMapped")
         check: esmUtils.getAllSuperTypes(self.eContainer.mapping.target).including(self.eContainer.mapping.target)
                 .collect(t | t.relations).flatten().includes(self.binding)
         message: "Binding of one way relation: " + self.name + " (in: " + self.eContainer.name + ") must match the container's mapping."
@@ -128,7 +128,7 @@ context ESM!OneWayRelationMember {
     
     //target of binding must be type of the target of one way relation member
     constraint BindingTargetIsValid {
-        guard: self.satisfiesAll("BindingIsSetIfMapped","ContainerHasMappingIfMapped","BindingIsValid")
+        guard: self.satisfies("BindingIsSetIfMapped") and self.satisfies("ContainerHasMappingIfMapped") and self.satisfies("BindingIsValid")
         check: esmUtils.getAllSuperTypes(self.binding.target).including(self.binding.target).includes(self.target.mapping.target)
         message: "Binding of one way relation: " + self.name 
                 + " (in: " + self.eContainer.name + ") must reference the type of or supertype of the mapping of the relation's target."
@@ -147,7 +147,7 @@ context ESM!OneWayRelationMember {
     }
     
     constraint AggregationOnBothSidesAreNotAllowed {
-    	guard: self.satisfiesAll("BindingIsSetIfMapped","ContainerHasMappingIfMapped","BindingIsValid","BindingTargetIsValid")
+    	guard: self.satisfies("BindingIsSetIfMapped") and self.satisfies("ContainerHasMappingIfMapped") and self.satisfies("BindingIsValid") and self.satisfies("BindingTargetIsValid")
     		and self.binding.isKindOf(ESM!TwoWayRelationMember) and self.isAggregation()
     	check: not self.target.relations.exists(r | r.isAggregation() and r.binding.isDefined() and r.binding == self.binding.partner and r.target == self.eContainer())
     	message: "Circular aggregation found on relation: " + esmUtils.getOneWayRelationFQName(self)
