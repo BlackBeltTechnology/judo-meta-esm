@@ -888,6 +888,30 @@ public class EsmUtilsTest {
         useEntityType(e2).withMapping(newMappingBuilder().withTarget(e2).build()).build();
         useTransferObjectType(t2).withMapping(newMappingBuilder().withTarget(e2).build()).build();
 
+        TransferObjectType t3 = newTransferObjectTypeBuilder().withName("t3").build();
+        EntityType e3 = newEntityTypeBuilder().withName("e3").build();
+        useEntityType(e3).withMapping(newMappingBuilder().withTarget(e3).build()).build();
+        useTransferObjectType(t3).withMapping(newMappingBuilder().withTarget(e3).build()).build();
+
+        EntityType inputType = newEntityTypeBuilder().withName("input").build();
+        useEntityType(inputType).withMapping(newMappingBuilder().withTarget(inputType).build()).build();
+
+        Operation op = newOperationBuilder().withName("operation").withInput(
+                newParameterBuilder().withName("input").withTarget(inputType).build())
+                .withBody("//todo")
+                .withOperationType(OperationType.INSTANCE)
+                .build();
+
+        Operation mappedOp = newOperationBuilder().withName("operation").withInput(
+                newParameterBuilder().withName("input").withTarget(inputType).build())
+                .withBody("//todo")
+                .withOperationType(OperationType.MAPPED)
+                .withBinding("operation")
+                .build();
+
+        useEntityType(e3).withOperations(op).build();
+        useTransferObjectType(t3).withOperations(mappedOp).build();
+
         OneWayRelationMember r0 = newOneWayRelationMemberBuilder().withName("r0").withLower(0).withUpper(1)
                 .withTarget(e1).withMemberType(MemberType.STORED)
                 .withCreateable(true).build();
@@ -904,7 +928,7 @@ public class EsmUtilsTest {
 
         Model model = newModelBuilder()
                 .withName("test")
-                .withElements(numeric, t0, t1, t2, e0, e1, e2)
+                .withElements(numeric, t0, t1, t2, e0, e1, e2, e3, t3, inputType)
                 .build();
 
         esmModel.addContent(model);
@@ -915,6 +939,9 @@ public class EsmUtilsTest {
         assertTrue(EsmUtils.isGetTemplateSupported(e1));
         assertFalse(EsmUtils.isGetTemplateSupported(e2));
         assertFalse(EsmUtils.isGetTemplateSupported(t2));
+        assertFalse(EsmUtils.isGetTemplateSupported(t3));
+        assertFalse(EsmUtils.isGetTemplateSupported(e3));
+        assertTrue(EsmUtils.isGetTemplateSupported(inputType));
     }
 
     @Test
@@ -1313,17 +1340,12 @@ public class EsmUtilsTest {
 
         esmModel.addContent(m);
 
-        assertTrue(esmUtils.isAggregatedByInputType(type1child));
-        assertTrue(esmUtils.isAggregatedByInputType(type2));
-        assertTrue(esmUtils.isAggregatedByInputType(mapping1));
+        assertTrue(esmUtils.isAggregatedByInputType(relation2));
         assertTrue(esmUtils.isAggregatedByInputType(relation8));
-        assertTrue(esmUtils.isAggregatedByInputType(mapping2));
         assertTrue(esmUtils.isAggregatedByInputType(relation9));
-        assertTrue(esmUtils.isAggregatedByInputType(mapping3));
-        assertTrue(esmUtils.isAggregatedByInputType(mapping4));
-        assertTrue(esmUtils.isAggregatedByInputType(mapping5));
-        assertTrue(esmUtils.isAggregatedByInputType(mapping6));
-        assertFalse(esmUtils.isAggregatedByInputType(type1));
+        assertTrue(esmUtils.isAggregatedByInputType(relation10));
+        assertTrue(esmUtils.isAggregatedByInputType(relation11));
+        assertTrue(esmUtils.isAggregatedByInputType(relation12));
         assertTrue(esmUtils.isAggregatedByInputType(relation1));
 
         assertTrue(esmUtils.isExposedByHumanActorKind(entity1));

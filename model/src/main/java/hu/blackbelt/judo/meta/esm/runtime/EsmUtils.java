@@ -940,16 +940,15 @@ public class EsmUtils {
     }
 
     /**
-     * Check if a given transfer object type is an input type itself or is aggregated (recursively) by an input parameter type.
+     * Check if a given transfer object type is used as an input type.
      *
      * @param transferObjectType transfer object type
-     * @return true if transferObjectType is aggregated (recursively) by an input parameter type
+     * @return true if transferObjectType is used as an input parameter type
      */
-    public static boolean isAggregatedByInputType(final TransferObjectType transferObjectType) {
+    public static boolean isInputType(final TransferObjectType transferObjectType) {
         return getAllContents(transferObjectType, Operation.class)
                 .anyMatch(o -> o.getInput() != null &&
-                        (getAllAggregatedTypes((TransferObjectType) o.getInput().getTarget()).contains(transferObjectType) ||
-                                o.getInput().getTarget().equals(transferObjectType)));
+                        o.getInput().getTarget().equals(transferObjectType));
     }
 
     /**
@@ -967,7 +966,7 @@ public class EsmUtils {
     /**
      * Add aggregated transfer object types of the given transfer object type to the given set.
      *
-     * @param type                     type
+     * @param type transfer object type
      * @param foundTransferObjectTypes set of transfer object types
      */
     private static void addAggregatedTypes(final TransferObjectType type,
@@ -1348,7 +1347,7 @@ public class EsmUtils {
 
     public static boolean isGetTemplateSupported(TransferObjectType transferObjectType) {
         return getAllContents(transferObjectType, ReferenceTypedElement.class).anyMatch(r -> isCreateSupported(r) && r.getTarget().equals(transferObjectType)) ||
-                isAggregatedByInputType(transferObjectType);
+                isInputType(transferObjectType);
     }
 
     public static Set<Container> getAllInnerFrameContainers(final Container container) {
