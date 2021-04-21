@@ -18,6 +18,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//namespace/NamedElement/name"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//namespace/NamedElement/appliedAnnotations"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//namespace/NamedElement/documentation"/>
         <genOperations ecoreOperation="esm.ecore#//namespace/NamedElement/getDisplayLabel"
             body="return this.getName();"/>
         <genOperations ecoreOperation="esm.ecore#//namespace/NamedElement/getFQName"
