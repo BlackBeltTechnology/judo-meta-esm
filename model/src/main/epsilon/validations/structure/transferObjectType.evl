@@ -53,7 +53,8 @@ context ESM!TransferObjectType {
     
     constraint AllRequiredFeaturesHaveBindingIfCreatable {
     	guard: not self.isKindOf(ESM!EntityType)
-    		and	(ESM!OneWayRelationMember.all.exists(r | r.isCreateAllowed() and r.target == self))
+    		and	(ESM!OneWayRelationMember.all.exists(r | r.isCreateAllowed() and r.target == self) or
+    			ESM!Access.all.exists(a | a.isCreateAllowed() and a.target == self))
     		and esmUtils.getAllRelationFeatures(self).select(r | r.memberType == ESM!MemberType#MAPPED)
     			.forAll(r | r.satisfies("BindingIsSetIfMapped"))
     		and esmUtils.getAllDataMembers(self).select(d | d.memberType == ESM!MemberType#MAPPED)
