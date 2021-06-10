@@ -3,13 +3,13 @@ context ESM!NumericType {
 	constraint ScaleIsLowerThanPrecision {
 		guard: self.satisfies("NamedElementHasContainer")
 		check: self.precision > self.scale
-		message: "Scale (" + self.scale + ") must be less than precision (" + self.precision + ")"
+		message: "Scale (" + self.scale + ") of type '" + self.name + "' must be less than precision (" + self.precision + ")"
 	}
 
 	// scale >= 0
 	constraint ValidScale {
 		guard: self.satisfies("NamedElementHasContainer")
 		check: self.scale >= 0
-		message: "Scale (" + self.scale + ") must be at least 0"
+		message: "Scale (" + self.scale + ") of type '" + self.name + "' must be at least 0"
 	}
 }
