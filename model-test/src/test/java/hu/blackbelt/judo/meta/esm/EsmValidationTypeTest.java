@@ -141,7 +141,7 @@ public class EsmValidationTypeTest {
 		
 		esmModel.addContent(model);
         
-        runEpsilon(ImmutableList.of("ScaleIsLowerThanPrecision|Scale (" + n.getScale() + ") must be less than precision (" + n.getPrecision() + ")"
+        runEpsilon(ImmutableList.of("ScaleIsLowerThanPrecision|Scale (" + n.getScale() + ") of type '" + n.getName() + "' must be less than precision (" + n.getPrecision() + ")"
         		),Collections.emptyList());
 	}
 	
@@ -162,7 +162,7 @@ public class EsmValidationTypeTest {
 		
 		esmModel.addContent(model);
         
-        runEpsilon(ImmutableList.of("ValidScale|Scale (" + n.getScale() + ") must be at least 0"),Collections.emptyList());
+        runEpsilon(ImmutableList.of("ValidScale|Scale (" + n.getScale() + ") of type '" + n.getName() + "' must be at least 0"),Collections.emptyList());
 	}
 	
 	@Test
@@ -221,8 +221,8 @@ public class EsmValidationTypeTest {
 		
 		esmModel.addContent(model);
         
-        runEpsilon(ImmutableList.of("EnumerationMemberValueIsUnique|Enum member numbers are not unique, conflicting ordinal number: " + enumMember1.getOrdinal(),
-        		"EnumerationMemberValueIsUnique|Enum member numbers are not unique, conflicting ordinal number: " + enumMember2.getOrdinal()),Collections.emptyList());        
+        runEpsilon(ImmutableList.of("EnumerationMemberValueIsUnique|Enum member numbers of enum type '" + enumeration.getName() + "' are not unique, conflicting ordinal number: " + enumMember1.getOrdinal(),
+        		"EnumerationMemberValueIsUnique|Enum member numbers of enum type '" + enumeration.getName() + "' are not unique, conflicting ordinal number: " + enumMember2.getOrdinal()),Collections.emptyList());        
 	}
 	
 	@Test

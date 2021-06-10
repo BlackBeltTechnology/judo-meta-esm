@@ -113,6 +113,16 @@ public class EsmUtils {
      * @return fully qualified name of one way relation member
      */
     public static String getOneWayRelationFQName(OneWayRelationMember relation) {
+    	return getNamespaceElementFQName((NamespaceElement) relation.eContainer()) + FEATURE_SEPARATOR + relation.getName();
+    }
+
+    /**
+     * Get the fully qualified name of a two way relation member
+     *
+     * @param relation two way relation member
+     * @return fully qualified name of a two way relation member
+     */
+    public static String getTwoWayRelationFQName(TwoWayRelationMember relation) {
         return getNamespaceElementFQName((NamespaceElement) relation.eContainer()) + FEATURE_SEPARATOR + relation.getName();
     }
 
@@ -124,6 +134,16 @@ public class EsmUtils {
      */
     public static String getDataMemberFQName(DataMember attribute) {
         return getNamespaceElementFQName((NamespaceElement) attribute.eContainer()) + FEATURE_SEPARATOR + attribute.getName();
+    }
+    
+    /**
+     * Get the fully qualified name of an access
+     *
+     * @param access access
+     * @return fully qualified name of an access
+     */
+    public static String getAccessFQName(Access access) {
+        return getNamespaceElementFQName((NamespaceElement) access.eContainer()) + FEATURE_SEPARATOR + access.getName();
     }
 
     /**
