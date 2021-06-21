@@ -67,4 +67,10 @@ context ESM!ActorType {
                 self.getIdentifierClaim().attribute.identifier
         message: "Claim attribute: " + self.getIdentifierClaim().attribute.name + " of  mapped actor: " + self.eContainer.name + " must be identifier or derived."
     }
+    
+    critique PrincipalHasNoRelationsAndOperations {
+        guard: self.principal.isDefined()
+        check: self.principal.getAllRelations().isEmpty() and self.principal.getAllOperations().isEmpty()
+        message: "Principal of actor " + self.name + " should not have relations and operations."
+    }
 }
