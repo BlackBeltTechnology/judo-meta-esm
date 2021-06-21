@@ -1,183 +1,189 @@
 context ESM!Operation {
 
-	guard: self.satisfies("NamedElementHasContainer") and self.operationType == ESM!OperationType#ABSTRACT
-	
-	constraint AbstractOperationBelongsToEntityType {
-		check: self.eContainer.isKindOf(ESM!EntityType)
-		message: "Container of abstract operation: " + self.eContainer.name + "." + self.name + " must be an abstract entity type"
-	}
-	
-	constraint AbstractOperationBelongsToAbstractEntityType {
-		guard: self.satisfies("AbstractOperationBelongsToEntityType")
-		check: self.eContainer.`abstract`
-		message: "Container of abstract operation: " + self.eContainer.name + "." + self.name + " must be an abstract entity type"
-	}
-	
+    guard: self.satisfies("NamedElementHasContainer") and self.operationType == ESM!OperationType#ABSTRACT
+    
+    constraint AbstractOperationBelongsToEntityType {
+        check: self.eContainer.isKindOf(ESM!EntityType)
+        message: "Container of abstract operation: " + self.eContainer.name + "." + self.name + " must be an abstract entity type"
+    }
+    
+    constraint AbstractOperationBelongsToAbstractEntityType {
+        guard: self.satisfies("AbstractOperationBelongsToEntityType")
+        check: self.eContainer.`abstract`
+        message: "Container of abstract operation: " + self.eContainer.name + "." + self.name + " must be an abstract entity type"
+    }
+    
     constraint AbstractOperationIsValid {
         check: esmUtils.getInheritedNonAbstractOperationsByName(self.eContainer, self.name).size() == 0
         message: "Operation: " + self.eContainer.name + "." + self.name + " cannot be abstract, if it has non abstract bases."
     }
     
     critique AbstractOperationCannotHaveImplementation {
-		guard: self.satisfies("AbstractOperationIsValid")
-		check: self.body.isUndefined() or self.body.trim().length() == 0
-		message: "Abstract operation: " + self.eContainer.name + "." + self.name + " should not have implementation."
-	}
-	
-	constraint OverridingAbstractOperationWithValidParameters {
-		guard: self.satisfies("AbstractOperationBelongsToAbstractEntityType") 
-				and self.satisfies("AbstractOperationIsValid") 
-				and self.satisfies("AbstractOperationCannotHaveImplementation")
-		check: esmUtils.getInheritedAbstractOperationsByName(self.eContainer, self.name).forAll(o | esmUtils.parametersAreCompatible(o,self))
-		message:  "Abstract operation: " + self.eContainer.name + "." + self.name + " cannot override operations."
-	}
-	
-	critique OverridingAbstractOperationWithValidParameters {
-		guard: self.satisfies("AbstractOperationBelongsToAbstractEntityType") 
-				and self.satisfies("AbstractOperationIsValid") 
-				and self.satisfies("AbstractOperationCannotHaveImplementation") 
-				and self.satisfies("OverridingAbstractOperationWithValidParameters")
-		check: esmUtils.getInheritedAbstractOperationsByName(self.eContainer, self.name).size() == 0
-		message:  "Abstract operation: " + self.eContainer.name + "." + self.name + " is overriding an abstract operation."
-	}
-	
-	critique BindingIsNotDefinedIfAbstract {
-		check: self.binding.isUndefined() or self.binding.trim().length() == 0
-		message: "Abstract operation: " + self.eContainer.name + "." + self.name + " should not have binding."
-	}
+        guard: self.satisfies("AbstractOperationIsValid")
+        check: self.body.isUndefined() or self.body.trim().length() == 0
+        message: "Abstract operation: " + self.eContainer.name + "." + self.name + " should not have implementation."
+    }
+    
+    constraint OverridingAbstractOperationWithValidParameters {
+        guard: self.satisfies("AbstractOperationBelongsToAbstractEntityType") 
+                and self.satisfies("AbstractOperationIsValid") 
+                and self.satisfies("AbstractOperationCannotHaveImplementation")
+        check: esmUtils.getInheritedAbstractOperationsByName(self.eContainer, self.name).forAll(o | esmUtils.parametersAreCompatible(o,self))
+        message:  "Abstract operation: " + self.eContainer.name + "." + self.name + " cannot override operations."
+    }
+    
+    critique OverridingAbstractOperationWithValidParameters {
+        guard: self.satisfies("AbstractOperationBelongsToAbstractEntityType") 
+                and self.satisfies("AbstractOperationIsValid") 
+                and self.satisfies("AbstractOperationCannotHaveImplementation") 
+                and self.satisfies("OverridingAbstractOperationWithValidParameters")
+        check: esmUtils.getInheritedAbstractOperationsByName(self.eContainer, self.name).size() == 0
+        message:  "Abstract operation: " + self.eContainer.name + "." + self.name + " is overriding an abstract operation."
+    }
+    
+    critique BindingIsNotDefinedIfAbstract {
+        check: self.binding.isUndefined() or self.binding.trim().length() == 0
+        message: "Abstract operation: " + self.eContainer.name + "." + self.name + " should not have binding."
+    }
 }
 
 context ESM!Operation {
 
-	guard: self.satisfies("NamedElementHasContainer") and self.operationType == ESM!OperationType#INSTANCE
-	
-	constraint InstanceOperationBelongsToEntityType {
-		check: self.eContainer.isKindOf(ESM!EntityType)
-		message: "Container of instance operation: " + self.eContainer.name + "." + self.name + " must be an entity type"
-	}
-	
-	constraint InstanceOperationHasImplementation {
-		check: self.customImplementation or (self.body.isDefined() and self.body.trim().length() > 0)
-		message: "Instance operation: " + self.eContainer.name + "." + self.name + " must have implementation"
-	}
-	
-	critique BindingIsNotDefinedIfInstance {
-		check: self.binding.isUndefined() or self.binding.trim().length() == 0
-		message: "Instance operation: " + self.eContainer.name + "." + self.name + " should not have binding."
-	}
-	
-	constraint OverridingOperationWithValidParameters {
-		check: esmUtils.getInheritedAbstractOperationsByName(self.eContainer, self.name)
-			.includingAll(esmUtils.getInheritedNonAbstractOperationsByName(self.eContainer, self.name))
-			.forAll(o | esmUtils.parametersAreCompatible(o,self))
-		message: "Operation: " + self.eContainer.name + "." + self.name + " cannot override operations."
-	}
-	
-	constraint ImplementationOfAbstractOperationIsStateful {
-		guard: esmUtils.getInheritedAbstractOperationsByName(self.eContainer, self.name).notEmpty()
-		check: self.stateful
-		message: "Implementation of abstract operation: " + self.eContainer.name + "." + self.name + " must be stateful."
-	}
-	
-	constraint StatefulFlagIsValid {
-		check: esmUtils.getInheritedNonAbstractOperationsByName(self.eContainer, self.name).forAll(o | o.stateful == self.stateful)
-		message: "Stateful flag of operation " + self.eContainer.name + "." + self.name + " must match the stateful flag of overloaded operations."
-	}
+    guard: self.satisfies("NamedElementHasContainer") and self.operationType == ESM!OperationType#INSTANCE
+    
+    constraint InstanceOperationBelongsToEntityType {
+        check: self.eContainer.isKindOf(ESM!EntityType)
+        message: "Container of instance operation: " + self.eContainer.name + "." + self.name + " must be an entity type"
+    }
+    
+    constraint InstanceOperationHasImplementation {
+        check: self.customImplementation or (self.body.isDefined() and self.body.trim().length() > 0)
+        message: "Instance operation: " + self.eContainer.name + "." + self.name + " must have implementation"
+    }
+    
+    critique BindingIsNotDefinedIfInstance {
+        check: self.binding.isUndefined() or self.binding.trim().length() == 0
+        message: "Instance operation: " + self.eContainer.name + "." + self.name + " should not have binding."
+    }
+    
+    constraint OverridingOperationWithValidParameters {
+        check: esmUtils.getInheritedAbstractOperationsByName(self.eContainer, self.name)
+            .includingAll(esmUtils.getInheritedNonAbstractOperationsByName(self.eContainer, self.name))
+            .forAll(o | esmUtils.parametersAreCompatible(o,self))
+        message: "Operation: " + self.eContainer.name + "." + self.name + " cannot override operations."
+    }
+    
+    constraint ImplementationOfAbstractOperationIsStateful {
+        guard: esmUtils.getInheritedAbstractOperationsByName(self.eContainer, self.name).notEmpty()
+        check: self.stateful
+        message: "Implementation of abstract operation: " + self.eContainer.name + "." + self.name + " must be stateful."
+    }
+    
+    constraint StatefulFlagIsValid {
+        check: esmUtils.getInheritedNonAbstractOperationsByName(self.eContainer, self.name).forAll(o | o.stateful == self.stateful)
+        message: "Stateful flag of operation " + self.eContainer.name + "." + self.name + " must match the stateful flag of overloaded operations."
+    }
 }
 
 context ESM!Operation {
 
-	guard: self.satisfies("NamedElementHasContainer") and self.operationType == ESM!OperationType#MAPPED
-	
-	constraint MappedOperationContainerIsMapped {
-		check: not self.eContainer.isKindOf(ESM!EntityType) and self.eContainer.isMapped()
-		message: "Container of mapped operation: " + self.eContainer.name + "." + self.name + " must be mapped."
-	}
-	
-	constraint BindingOfMappedOperationIsValid {
-		guard: self.satisfies("MappedOperationContainerIsMapped")
-		check: self.binding.isDefined() and self.binding.trim().length() > 0 and esmUtils.resolveBindingOfOperation(self.eContainer, self).isPresent()
-		message:  "Binding of mapped operation: " + self.eContainer.name + "." + self.name + " must be the name of a non static operation in the mapping of the referencing transfer object type"
-	}
-	
-	constraint BindingParametersOfMappedOperationAreValid {
-    	guard: self.satisfies("MappedOperationContainerIsMapped") and self.satisfies("BindingOfMappedOperationIsValid")
-    	check: esmUtils.bindingParametersAreCompatible(self.eContainer, self)
-    	message: "Binding of mapped operation: " + self.eContainer.name + "." + self.name + " must match the parameters of its binding"
+    guard: self.satisfies("NamedElementHasContainer") and self.operationType == ESM!OperationType#MAPPED
+    
+    constraint MappedOperationContainerIsMapped {
+        check: not self.eContainer.isKindOf(ESM!EntityType) and self.eContainer.isMapped()
+        message: "Container of mapped operation: " + self.eContainer.name + "." + self.name + " must be mapped."
+    }
+    
+    constraint BindingOfMappedOperationIsValid {
+        guard: self.satisfies("MappedOperationContainerIsMapped")
+        check: self.binding.isDefined() and self.binding.trim().length() > 0 and esmUtils.resolveBindingOfOperation(self.eContainer, self).isPresent()
+        message:  "Binding of mapped operation: " + self.eContainer.name + "." + self.name + " must be the name of a non static operation in the mapping of the referencing transfer object type"
+    }
+    
+    constraint BindingParametersOfMappedOperationAreValid {
+        guard: self.satisfies("MappedOperationContainerIsMapped") and self.satisfies("BindingOfMappedOperationIsValid")
+        check: esmUtils.bindingParametersAreCompatible(self.eContainer, self)
+        message: "Binding of mapped operation: " + self.eContainer.name + "." + self.name + " must match the parameters of its binding"
     }
     
     critique MappedOperationShouldNotHaveImplementation {
-		check: not self.customImplementation and (self.body.isUndefined() or self.body.trim().length() == 0)
-		message: "Mapped operation: " + self.eContainer.name + "." + self.name + " should not have implementation."
-	}
-	
-	constraint MappedOperationIsValid {
+        check: not self.customImplementation and (self.body.isUndefined() or self.body.trim().length() == 0)
+        message: "Mapped operation: " + self.eContainer.name + "." + self.name + " should not have implementation."
+    }
+    
+    constraint MappedOperationIsValid {
         check:  esmUtils.getInheritedNonStaticOperationsByName(self.eContainer, self.name).size() == 0
         message: "Mapped operation: " + self.eContainer.name + "." + self.name + " cannot override inherited operations."
     }
 }
 
 context ESM!Operation {
-	
-	guard: self.satisfies("NamedElementHasContainer") and self.operationType == ESM!OperationType#STATIC
-	
-	critique BindingIsNotDefinedIfStatic {
-		check: self.binding.isUndefined() or self.binding.trim().length() == 0
-		message: "Static operation: " + self.eContainer.name + "." + self.name + " should not have binding."
-	}
-	
-	constraint InheritedNamesAndOwnStaticOperationNameAreUnique {
+    
+    guard: self.satisfies("NamedElementHasContainer") and self.operationType == ESM!OperationType#STATIC
+    
+    critique BindingIsNotDefinedIfStatic {
+        check: self.binding.isUndefined() or self.binding.trim().length() == 0
+        message: "Static operation: " + self.eContainer.name + "." + self.name + " should not have binding."
+    }
+    
+    constraint InheritedNamesAndOwnStaticOperationNameAreUnique {
         check: not esmUtils.getInheritedNamedElementNamesWithoutOperations(self.eContainer).includingAll(esmUtils.getInheritedNonStaticOperationNames(self.eContainer))
                     .exists(n | n.toLowerCase() == self.name.toLowerCase())
         message: "Static operation: " + self.eContainer.name + "." + self.name + " has the same name as inherited content(s)" 
     }
-	
-	constraint StaticOperationHasImplementation {
-		check: self.customImplementation or (self.body.isDefined() and self.body.trim().length() > 0)
-		message: "Static operation: " + self.eContainer.name + "." + self.name + " must have implementation"
-	}
+    
+    constraint StaticOperationHasImplementation {
+        check: self.customImplementation or (self.body.isDefined() and self.body.trim().length() > 0)
+        message: "Static operation: " + self.eContainer.name + "." + self.name + " must have implementation"
+    }
 }
 
 context ESM!Operation {
 
-	guard: self.satisfies("NamedElementHasContainer")
-	
-	constraint OperationNameIsNotSetter {
-		check: not esmUtils.getAllDataMemberAndRelationFeatureNames(self.eContainer()).exists(n | self.name.toLowerCase().equals("set" + n.toLowerCase()))
-		message: "Name of operation " + self.eContainer.name + "." + self.name + " cannot be an attribute or relation setter."
-	}
-	
-	constraint OperationNameIsNotGetter {
-		check: not esmUtils.getAllDataMemberAndRelationFeatureNames(self.eContainer()).exists(n | self.name.toLowerCase().equals("get" + n.toLowerCase()))
-		message: "Name of operation " + self.eContainer.name + "." + self.name + " cannot be an attribute or relation getter."
-	}
-	
-	constraint InitializerOperationIsValid {
-		check: self.initializer implies (self.operationType == ESM!OperationType#STATIC and self.input.isUndefined())
-		message: "Initializer operation: " + self.eContainer.name + "." + self.name + " must be static without input."
-	}
-	
-	constraint InheritedNamesAndOwnNonStaticOperationNameAreUnique {
-		guard: self.operationType <> ESM!OperationType#STATIC
+    guard: self.satisfies("NamedElementHasContainer")
+    
+    constraint OperationNameIsNotSetter {
+        check: not esmUtils.getAllDataMemberAndRelationFeatureNames(self.eContainer()).exists(n | self.name.toLowerCase().equals("set" + n.toLowerCase()))
+        message: "Name of operation " + self.eContainer.name + "." + self.name + " cannot be an attribute or relation setter."
+    }
+    
+    constraint OperationNameIsNotGetter {
+        check: not esmUtils.getAllDataMemberAndRelationFeatureNames(self.eContainer()).exists(n | self.name.toLowerCase().equals("get" + n.toLowerCase()))
+        message: "Name of operation " + self.eContainer.name + "." + self.name + " cannot be an attribute or relation getter."
+    }
+    
+    constraint InitializerOperationIsValid {
+        check: self.initializer implies (self.operationType == ESM!OperationType#STATIC and self.input.isUndefined())
+        message: "Initializer operation: " + self.eContainer.name + "." + self.name + " must be static without input."
+    }
+    
+    constraint InheritedNamesAndOwnNonStaticOperationNameAreUnique {
+        guard: self.operationType <> ESM!OperationType#STATIC
         check: not esmUtils.getInheritedNamedElementNamesWithoutOperations(self.eContainer).exists(n | n.toLowerCase() == self.name.toLowerCase())
         message: "Operation: " + self.eContainer.name + "." + self.name + " has the same name as inherited content(s)" 
     }
     
     constraint UnmappedTransferObjectTypeHasStaticOperations {
-		guard: self.eContainer.mapping.isUndefined()
-		check: self.operationType == ESM!OperationType#STATIC
-		message: "Operation: " + self.eContainer.name + "." + self.name + " must be static in unmapped transfer object type"
-	}	
-	
-	constraint MappedTransferObjectTypeHasStaticOrMappedOperations {
-		check: (self.eContainer.mapping.isDefined() and not self.eContainer.isKindOf(ESM!EntityType))
-			implies (self.operationType == ESM!OperationType#STATIC or self.operationType == ESM!OperationType#MAPPED)
-		message: "Operation: " + self.eContainer.name + "." + self.name + " in mapped transfer object type must be static or mapped"
-	}
-	
+        guard: self.eContainer.mapping.isUndefined()
+        check: self.operationType == ESM!OperationType#STATIC
+        message: "Operation: " + self.eContainer.name + "." + self.name + " must be static in unmapped transfer object type"
+    }    
+    
+    constraint MappedTransferObjectTypeHasStaticOrMappedOperations {
+        check: (self.eContainer.mapping.isDefined() and not self.eContainer.isKindOf(ESM!EntityType))
+            implies (self.operationType == ESM!OperationType#STATIC or self.operationType == ESM!OperationType#MAPPED)
+        message: "Operation: " + self.eContainer.name + "." + self.name + " in mapped transfer object type must be static or mapped"
+    }
+    
     constraint StaticOperationIsNotOverridenByNonStaticOperation {
         guard: self.operationType <> ESM!OperationType#STATIC
         check: esmUtils.getInheritedStaticOperationsByName(self.eContainer, self.name).isEmpty()
         message: "Non-static operation: " + self.eContainer.name + "." + self.name + " cannot override static operation."
+    }
+    
+    constraint FaultIsSingle {
+        guard: not self.faults.isEmpty()
+        check: self.faults.size() == 1
+        message: "Operation: " + self.eContainer.name + "." + self.name + " can only have one fault defined."
     }
 }

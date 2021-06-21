@@ -365,8 +365,7 @@ public class EsmValidationOperationTest {
 				.withBinding("operation2c")
 				.withCustomImplementation(false)
 				.withBody("")
-				.withFaults(ImmutableList.of(newParameterBuilder().withName("fault").withTarget(type1).build(),
-							newParameterBuilder().withName("fault2").withTarget(type2).build()))
+				.withFaults(newParameterBuilder().withName("fault2").withTarget(type2).build())
 				.build();
 		mapped.getOperations().add(bound2c);
 		
@@ -444,8 +443,7 @@ public class EsmValidationOperationTest {
 				.withBinding(op3c.getFQName())
 				.withCustomImplementation(false)
 				.withBody("")
-				.withFaults(ImmutableList.of(newParameterBuilder().withName("fault").withTarget(type1).build(),
-							newParameterBuilder().withName("fault2").withTarget(type2).build()))
+				.withFaults(newParameterBuilder().withName("fault2").withTarget(type2).build())
 				.build();
 		mapped.getOperations().add(bound3c);
 		
@@ -567,16 +565,14 @@ public class EsmValidationOperationTest {
 				.build();
 		
 		Operation operation7 = newOperationBuilder().withName("operation7").withOperationType(OperationType.INSTANCE)
-				.withFaults(ImmutableList.of(newParameterBuilder().withName("fault1").withTarget(target).build(),
-						newParameterBuilder().withName("fault2").withTarget(target).build()))
+				.withFaults(newParameterBuilder().withName("fault2").withTarget(target).build())
 				.withBinding("")
 				.withBody("//todo")
 				.withCustomImplementation(false)
 				.build();
 
 		Operation overriden7 = newOperationBuilder().withName("operation7").withOperationType(OperationType.INSTANCE)
-				.withFaults(ImmutableList.of(newParameterBuilder().withName("fault1").withTarget(target).build(),
-						newParameterBuilder().withName("fault2").withTarget(wrongTarget).build()))
+				.withFaults(newParameterBuilder().withName("fault2").withTarget(wrongTarget).build())
 				.withBinding("")
 				.withBody("//todo")
 				.withCustomImplementation(false)
