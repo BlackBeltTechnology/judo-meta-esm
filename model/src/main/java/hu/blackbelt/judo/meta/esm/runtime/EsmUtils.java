@@ -746,46 +746,12 @@ public class EsmUtils {
                                         f.getLower() == f1.getLower() &&
                                         f.getUpper() == f1.getUpper()));
     }
-
-    /**
-     * Get the set of all transfer object types that can be reached through one or more relations from an access point
-     *
-     * @param accessPoint transfer object type
-     * @return empty set if the accessPoint is not an accessPoint, otherwise the set of transfer object types exposed by the accessPoint
-     */
-    public static Set<TransferObjectType> getAllExposedTransferObjectTypesFromAccessPoint(
-            final TransferObjectType accessPoint) {
-        if (!accessPoint.isAccesspoint()) {
-            return Collections.emptySet();
-        } else {
-            final Set<TransferObjectType> foundTransferObjectTypes = new HashSet<>();
-            addTransferObjectTypesExposedByAccessPoint(accessPoint, foundTransferObjectTypes);
-            return foundTransferObjectTypes;
-        }
-    }
-
-    /**
-     * Adds the transfer object types exposed by type to the set foundTransferObjectTypes.
-     *
-     * @param type                     transfer object type
-     * @param foundTransferObjectTypes the set that collects the exposed transfer object types
-     */
-    private static void addTransferObjectTypesExposedByAccessPoint(final TransferObjectType type,
-                                                      final Set<TransferObjectType> foundTransferObjectTypes) {
-        final Set<TransferObjectType> newTransferObjectTypes =
-                type.getAllRelations().stream()
-                        .map(r -> (TransferObjectType) r.getTarget()).filter(t -> !foundTransferObjectTypes.contains(t))
-                        .collect(Collectors.toSet());
-        foundTransferObjectTypes.addAll(newTransferObjectTypes);
-        newTransferObjectTypes.forEach(t -> addTransferObjectTypesExposedByAccessPoint(t, foundTransferObjectTypes));
-    }
-    
     
     /**
      * Get the set of all transfer object types that can be reached through one or more relations or operations from a transfer object type
      *
      * @param transferObjectType transfer object type
-     * @return empty set if the accessPoint is not an accessPoint, otherwise the set of transfer object types exposed by the accessPoint
+     * @return a set that includes all transfer object types exposed by the given transfer object type
      */
     public static Set<TransferObjectType> getAllTransferObjectTypesExposedByTransferObjectType(final TransferObjectType transferObjectType) {
             final Set<TransferObjectType> foundTransferObjectTypes = new HashSet<>();
@@ -828,19 +794,7 @@ public class EsmUtils {
         
         newTransferObjectTypes.forEach(t -> addTransferObjectTypesExposedByTransferObjectType(t, foundTransferObjectTypes));
     }
-
-    /**
-     * Get the set of relation features that are exposed by an accessPoint
-     *
-     * @param accessPoint transfer object type
-     * @return set of relation features exposed by an accessPoint
-     */
-    public static Set<RelationFeature> getAllExposedRelationsFromAccessPoint(final TransferObjectType accessPoint) {
-        Set<TransferObjectType> types = getAllExposedTransferObjectTypesFromAccessPoint(accessPoint);
-        Set<RelationFeature> relations = types.stream().flatMap(r -> r.getAllRelations().stream()).collect(Collectors.toSet());
-        return relations;
-    }
-
+    
     /**
      * Get the set of transfer object types that are the descendants of a given transfer object type
      *
@@ -990,81 +944,6 @@ public class EsmUtils {
     }
 
     /**
-     * Get all transfer object types by each relation of an access point.
-     *
-     * @param accessPoint transfer object type
-     * @return a map with the access point's relations as keys which map to the set of transfer object types (as value)
-     * available from the key relation feature (through one or more relations)
-     */
-    public static Map<RelationFeature, Set<TransferObjectType>> getAllTransferObjectTypesExposedByAccessPointRelations(
-            final TransferObjectType accessPoint) {
-        if (!accessPoint.isAccesspoint()) {
-            return Collections.emptyMap();
-        } else {
-            final Map<RelationFeature, Set<TransferObjectType>> foundRelations = new HashMap<>();
-            accessPoint.getRelations().stream().forEach(r -> {
-                final Set<TransferObjectType> foundTransferObjectTypes = new HashSet<>();
-                foundTransferObjectTypes.add((TransferObjectType) r.getTarget());
-                addTransferObjectTypesExposedByAccessPoint((TransferObjectType) r.getTarget(), foundTransferObjectTypes);
-                foundTransferObjectTypes.addAll(getAllSuperTypes(r.getTarget()).stream()
-                        .filter(r2 -> r2 instanceof TransferObjectType)
-                        .map(r2 -> (TransferObjectType) r2)
-                        .collect(Collectors.toList()));
-                foundRelations.put(r, foundTransferObjectTypes);
-            });
-            return foundRelations;
-        }
-    }
-
-    /**
-     * Get all exposed relations by each relation of an access point.
-     *
-     * @param accessPoint transfer object type
-     * @return a map with the access point's relations as keys which map to the set of relation features (as value)
-     * available from the key relation feature
-     */
-    public static Map<RelationFeature, Set<RelationFeature>> getAllRelationFeaturesExposedByAccessPointRelations(
-            final TransferObjectType accessPoint) {
-        return getAllTransferObjectTypesExposedByAccessPointRelations(accessPoint).entrySet().stream()
-                .collect(Collectors.toMap(k -> k.getKey(),
-                        v -> v.getValue().stream()
-                                .flatMap(r -> r.getRelations().stream())
-                                .filter(r -> r.isValidMapping() && r.getTarget().isMapped())
-                                .collect(Collectors.toSet()), (v1, v2) -> v1));
-    }
-
-    /**
-     * Get all accessPoint relation where the given transfer object is accessible.
-     *
-     * @param accessPoint        transfer object type
-     * @param transferObjectType transfer object type
-     * @return set of relations which are possible edges of a path towards the transferObject from the accessPoint
-     */
-    public static Set<RelationFeature> getExposedRelationsFromAccessPointToTransferObjectType(final TransferObjectType accessPoint,
-                                                                                              final TransferObjectType transferObjectType) {
-        return getAllTransferObjectTypesExposedByAccessPointRelations(accessPoint).entrySet().stream()
-                .filter(e -> e.getValue().contains(transferObjectType))
-                .map(e -> e.getKey()).collect(Collectors.toSet());
-    }
-
-    /**
-     * Get the set of all transfer object types that can be reached through one or more relations or through operation outputs from an access point
-     *
-     * @param accessPoint transfer object type
-     * @return empty set if the accessPoint is not an accessPoint, otherwise the set of transfer object types exposed by the accessPoint through relations and operation outputs
-     */
-    public static Set<TransferObjectType> getAllExposedTransferObjectTypesFromAccessPointIncludingOutputTypes(
-            final TransferObjectType accessPoint) {
-        if (!accessPoint.isAccesspoint()) {
-            return Collections.emptySet();
-        } else {
-            final Set<TransferObjectType> foundTransferObjectTypes = new HashSet<>();
-            addExposedTransferObjectTypesIncludingOutputTypes(accessPoint, foundTransferObjectTypes);
-            return foundTransferObjectTypes;
-        }
-    }
-
-    /**
      * Add all transfer object types (that can be reached through one or more relations or through operation outputs from a given transfer object type) to the set foundTransferObjectTypes
      *
      * @param type                     transfer object type
@@ -1090,19 +969,6 @@ public class EsmUtils {
 
         newTransferObjectTypes.forEach(t -> addExposedTransferObjectTypesIncludingOutputTypes(t, foundTransferObjectTypes));
 
-    }
-
-    /**
-     * Get the set of operations that are exposed by an accessPoint
-     *
-     * @param accessPoint transfer object type
-     * @return set of operations exposed by an accessPoint
-     */
-    public static Set<Operation> getAllExposedOperationsFromAccessPoint(
-            final TransferObjectType accessPoint) {
-        Set<TransferObjectType> types = getAllExposedTransferObjectTypesFromAccessPointIncludingOutputTypes(accessPoint);
-        Set<Operation> operations = types.stream().flatMap(t -> getAllOperations(t).stream()).collect(Collectors.toSet());
-        return operations;
     }
 
     /**
