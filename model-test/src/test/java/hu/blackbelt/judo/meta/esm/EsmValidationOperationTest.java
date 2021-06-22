@@ -353,7 +353,7 @@ public class EsmValidationOperationTest {
 				.withName("operation2c")
 				.withOperationType(OperationType.INSTANCE)
 				.withBinding("")
-				.withFaults(newParameterBuilder().withName("fault").withTarget(type1).build())
+				.withFaults(newParameterBuilder().withName("fault").withTarget(type1).withLower(1).withUpper(1).build())
 				.withCustomImplementation(false)
 				.withBody("//todo")
 				.build();
@@ -365,8 +365,8 @@ public class EsmValidationOperationTest {
 				.withBinding("operation2c")
 				.withCustomImplementation(false)
 				.withBody("")
-				.withFaults(ImmutableList.of(newParameterBuilder().withName("fault").withTarget(type1).build(),
-							newParameterBuilder().withName("fault2").withTarget(type2).build()))
+				.withFaults(ImmutableList.of(newParameterBuilder().withName("fault").withTarget(type1).withLower(1).withUpper(1).build(),
+							newParameterBuilder().withName("fault2").withTarget(type2).withLower(1).withUpper(1).build()))
 				.build();
 		mapped.getOperations().add(bound2c);
 		
@@ -432,7 +432,7 @@ public class EsmValidationOperationTest {
 				.withName("operation3c")
 				.withOperationType(OperationType.STATIC)
 				.withBinding("")
-				.withFaults(newParameterBuilder().withName("fault").withTarget(type1).build())
+				.withFaults(newParameterBuilder().withName("fault").withTarget(type1).withLower(1).withUpper(1).build())
 				.withCustomImplementation(false)
 				.withBody("//todo")
 				.build();
@@ -444,8 +444,8 @@ public class EsmValidationOperationTest {
 				.withBinding(op3c.getFQName())
 				.withCustomImplementation(false)
 				.withBody("")
-				.withFaults(ImmutableList.of(newParameterBuilder().withName("fault").withTarget(type1).build(),
-							newParameterBuilder().withName("fault2").withTarget(type2).build()))
+				.withFaults(ImmutableList.of(newParameterBuilder().withName("fault").withTarget(type1).withLower(1).withUpper(1).build(),
+							newParameterBuilder().withName("fault2").withTarget(type2).withLower(1).withUpper(1).build()))
 				.build();
 		mapped.getOperations().add(bound3c);
 		
@@ -567,7 +567,7 @@ public class EsmValidationOperationTest {
 				.build();
 		
 		Operation operation7 = newOperationBuilder().withName("operation7").withOperationType(OperationType.INSTANCE)
-				.withFaults(ImmutableList.of(newParameterBuilder().withName("fault1").withTarget(target).build(),
+				.withFaults(ImmutableList.of(newParameterBuilder().withName("fault1").withTarget(target).withLower(1).withUpper(1).build(),
 						newParameterBuilder().withName("fault2").withTarget(target).build()))
 				.withBinding("")
 				.withBody("//todo")
@@ -575,8 +575,8 @@ public class EsmValidationOperationTest {
 				.build();
 
 		Operation overriden7 = newOperationBuilder().withName("operation7").withOperationType(OperationType.INSTANCE)
-				.withFaults(ImmutableList.of(newParameterBuilder().withName("fault1").withTarget(target).build(),
-						newParameterBuilder().withName("fault2").withTarget(wrongTarget).build()))
+				.withFaults(ImmutableList.of(newParameterBuilder().withName("fault1").withTarget(target).withLower(1).withUpper(1).build(),
+						newParameterBuilder().withName("fault2").withTarget(wrongTarget).withLower(1).withUpper(1).build()))
 				.withBinding("")
 				.withBody("//todo")
 				.withCustomImplementation(false)
@@ -591,7 +591,7 @@ public class EsmValidationOperationTest {
 				.build();
 
 		Operation overriden8 = newOperationBuilder().withName("operation8").withOperationType(OperationType.INSTANCE)
-				.withFaults(ImmutableList.of(newParameterBuilder().withName("fault1").withTarget(target).build()))
+				.withFaults(ImmutableList.of(newParameterBuilder().withName("fault1").withTarget(target).withLower(1).withUpper(1).build()))
 				.withBinding("")
 				.withBody("//todo")
 				.withCustomImplementation(false)
@@ -634,7 +634,9 @@ public class EsmValidationOperationTest {
 				"OverridingOperationWithValidParameters|Operation: child.operation5 cannot override operations.",
 				"OverridingOperationWithValidParameters|Operation: child.operation6 cannot override operations.",
 				"OverridingOperationWithValidParameters|Operation: child.operation3 cannot override operations.",
-				"OverridingOperationWithValidParameters|Operation: child.operation4 cannot override operations."),
+				"OverridingOperationWithValidParameters|Operation: child.operation4 cannot override operations.",
+				"FaultCardinalityIsValid|Cardinality of fault parameter: parent.operation7.fault2 must be 1..1",
+				"FaultCardinalityIsValid|Cardinality of fault parameter: parent.operation8.fault1 must be 1..1"),
 				Collections.emptyList());
 	}
 	

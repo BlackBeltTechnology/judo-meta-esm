@@ -1,47 +1,55 @@
 context ESM!OperationForm {
 
-	constraint OperationIsValid {
-		check: self.getOperationReference() <> null
-		message: "Operation: " + self.`operation`  + " of operation form " + self.getFQName() + " must belong to the root type: " + self.getRoot().eContainer.name
-	}
-	
-	constraint OperationIsMappedToOneOperationForm {
+    constraint OperationIsValid {
+        check: self.getOperationReference() <> null
+        message: "Operation: " + self.`operation`  + " of operation form " + self.getFQName() + " must belong to the root type: " + self.getRoot().eContainer.name
+    }
+    
+    constraint OperationIsMappedToOneOperationForm {
         check: not esmUtils.getAllOperationFormsOfContainer(self.getRoot()).excluding(self).exists(o | o.`operation` == self.`operation`)
         message: "Operation: " + self.getRoot().eContainer.name + "." + self.`operation`  + " of operation form " + self.getFQName() + " is referenced by other operation forms."
     }
     
     constraint ConfirmationConditionIsSet {
-    	guard: self.confirmationType == ESM!ConfirmationType#CONDITIONAL
-		check: self.confirmationCondition.isDefined()
-		message: "Confirmation condition must be set, because confirmation type is CONDITIONAL" + 
-			" (operation: " + self.getRoot().eContainer.name + "." + self.`operation` + " of operation form: " + self.getFQName() + ")"
-	}
-	
-	constraint ConfirmationConditionIsValid {
-    	guard: self.satisfies("ConfirmationConditionIsSet")
-		check: self.getRoot().eContainer.getAllAttributes().exists(a | a == self.confirmationCondition)
-		message: "Confirmation condition must be an attribute of the root type" + 
-			" (operation: " + self.getRoot().eContainer.name + "." + self.`operation` + " of operation form: " + self.getFQName() + ")"
-	}
-	
-	constraint ConfirmationConditionIsBooleanType {
-    	guard: self.satisfies("ConfirmationConditionIsSet")
-		check: self.confirmationCondition.dataType.isKindOf(ESM!BooleanType)
-		message: "Confirmation condition must be a boolean attribute of the root type" + 
-			" (operation: " + self.getRoot().eContainer.name + "." + self.`operation` + " of operation form: " + self.getFQName() + ")"
-	}
-	
-	constraint ConfirmationMessageIsSetForConditional {
-    	guard: self.confirmationType == ESM!ConfirmationType#CONDITIONAL
-		check: self.confirmationMessage.isDefined() and self.confirmationMessage.trim().length() > 0
-		message: "Confirmation message must be set, because confirmation type is CONDITIONAL" + 
-			" (operation: " + self.getRoot().eContainer.name + "." + self.`operation` + " of operation form: " + self.getFQName() + ")"
-	}
-	
-	constraint ConfirmationMessageIsSetForMandatory {
-    	guard: self.confirmationType == ESM!ConfirmationType#MANDATORY
-		check: self.confirmationMessage.isDefined() and self.confirmationMessage.trim().length() > 0
-		message: "Confirmation message must be set, because confirmation type is MANDATORY" + 
-			" (operation: " + self.getRoot().eContainer.name + "." + self.`operation` + " of operation form: " + self.getFQName() + ")"
-	}
+        guard: self.confirmationType == ESM!ConfirmationType#CONDITIONAL
+        check: self.confirmationCondition.isDefined()
+        message: "Confirmation condition must be set, because confirmation type is CONDITIONAL" + 
+            " (operation: " + self.getRoot().eContainer.name + "." + self.`operation` + " of operation form: " + self.getFQName() + ")"
+    }
+    
+    constraint ConfirmationConditionIsValid {
+        guard: self.satisfies("ConfirmationConditionIsSet")
+        check: self.getRoot().eContainer.getAllAttributes().exists(a | a == self.confirmationCondition)
+        message: "Confirmation condition must be an attribute of the root type" + 
+            " (operation: " + self.getRoot().eContainer.name + "." + self.`operation` + " of operation form: " + self.getFQName() + ")"
+    }
+    
+    constraint ConfirmationConditionIsBooleanType {
+        guard: self.satisfies("ConfirmationConditionIsSet")
+        check: self.confirmationCondition.dataType.isKindOf(ESM!BooleanType)
+        message: "Confirmation condition must be a boolean attribute of the root type" + 
+            " (operation: " + self.getRoot().eContainer.name + "." + self.`operation` + " of operation form: " + self.getFQName() + ")"
+    }
+    
+    constraint ConfirmationMessageIsSetForConditional {
+        guard: self.confirmationType == ESM!ConfirmationType#CONDITIONAL
+        check: self.confirmationMessage.isDefined() and self.confirmationMessage.trim().length() > 0
+        message: "Confirmation message must be set, because confirmation type is CONDITIONAL" + 
+            " (operation: " + self.getRoot().eContainer.name + "." + self.`operation` + " of operation form: " + self.getFQName() + ")"
+    }
+    
+    constraint ConfirmationMessageIsSetForMandatory {
+        guard: self.confirmationType == ESM!ConfirmationType#MANDATORY
+        check: self.confirmationMessage.isDefined() and self.confirmationMessage.trim().length() > 0
+        message: "Confirmation message must be set, because confirmation type is MANDATORY" + 
+            " (operation: " + self.getRoot().eContainer.name + "." + self.`operation` + " of operation form: " + self.getFQName() + ")"
+    }
+    
+    constraint OperationFormHasValidLabelOrIcon {
+        guard: esmUtils.isExposedByHumanActorKind(self.getRoot().eContainer())
+        check: (self.label.isDefined() and self.label.trim().length() > 0 and self.showLabel) or
+            (self.iconName.isDefined() and self.iconName.trim().length() > 0 and self.showIcon)
+        message: "Operation form must have a visible label or a visible icon" + 
+            " (operation: " + self.getRoot().eContainer.name + "." + self.`operation` + " of operation form: " + self.getFQName() + ")"
+    }
 }

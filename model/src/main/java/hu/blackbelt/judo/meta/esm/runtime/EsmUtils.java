@@ -113,7 +113,7 @@ public class EsmUtils {
      * @return fully qualified name of one way relation member
      */
     public static String getOneWayRelationFQName(OneWayRelationMember relation) {
-    	return getNamespaceElementFQName((NamespaceElement) relation.eContainer()) + FEATURE_SEPARATOR + relation.getName();
+        return getNamespaceElementFQName((NamespaceElement) relation.eContainer()) + FEATURE_SEPARATOR + relation.getName();
     }
 
     /**
@@ -785,7 +785,7 @@ public class EsmUtils {
      * Get the set of all transfer object types that can be reached through one or more relations or operations from a transfer object type
      *
      * @param transferObjectType transfer object type
-     * @return empty set if the accessPoint is not an accessPoint, otherwise the set of transfer object types exposed by the accessPoint
+     * @return a set that includes all transfer object types exposed by the given transfer object type
      */
     public static Set<TransferObjectType> getAllTransferObjectTypesExposedByTransferObjectType(final TransferObjectType transferObjectType) {
             final Set<TransferObjectType> foundTransferObjectTypes = new HashSet<>();
