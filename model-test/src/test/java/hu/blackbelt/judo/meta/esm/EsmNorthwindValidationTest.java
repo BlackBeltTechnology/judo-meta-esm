@@ -28,7 +28,10 @@ public class EsmNorthwindValidationTest {
 
         TransferObjectType ap = esmModelResourceSupport.getStreamOfEsmStructureTransferObjectType()
                 .filter(t -> t.getName().equals("AuthInternalAP") && t.isAccesspoint()).findFirst().get();
-                
+        
+        Map<RelationFeature, Set<RelationFeature>> relationFeatureSetMap = EsmUtils.getAllRelationFeaturesExposedByAccessPointRelations(ap);
+        Collection<String> dd = relationFeatureSetMap.values().stream().flatMap(r -> r.stream()).collect(Collectors.toList()).stream().map(r -> ((TransferObjectType) r.eContainer()).getFQName()  + "/" + r.getName()).collect(Collectors.toList());
+
     	assertTrue(true);
     }
 }
