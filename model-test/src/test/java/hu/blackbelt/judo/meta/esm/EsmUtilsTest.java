@@ -201,6 +201,12 @@ public class EsmUtilsTest {
         OneWayRelationMember details = newOneWayRelationMemberBuilder().withName("details").withTarget(orderDetail).withRelationKind(RelationKind.COMPOSITION).build();
         details.setBinding(details);
         order.getRelations().add(details);
+        OneWayRelationMember moreDetails = newOneWayRelationMemberBuilder().withName("moreDetails").withTarget(orderDetail)
+                .withLower(1)
+                .withUpper(1)
+                .withRelationKind(RelationKind.COMPOSITION).build();
+        moreDetails.setBinding(moreDetails);
+        order.getRelations().add(moreDetails);
         
         OneWayRelationMember products = newOneWayRelationMemberBuilder().withName("products").withTarget(product)
                 .withLower(1).withUpper(1).build();
@@ -214,6 +220,16 @@ public class EsmUtilsTest {
                 .withCreateable(true)
                 .build();
         orderInfo.getRelations().add(items);
+
+        OneWayRelationMember moreItems = newOneWayRelationMemberBuilder().withName("moreItems").withTarget(orderItem)
+                .withLower(1)
+                .withUpper(1)
+                .withMemberType(MemberType.MAPPED)
+                .withBinding(moreDetails)
+                .withRelationKind(RelationKind.ASSOCIATION)
+                .withCreateable(true)
+                .build();
+        orderInfo.getRelations().add(moreItems);
         
         DataMember boundUnitPrice = newDataMemberBuilder().withName("boundUnitPrice")
                 .withMemberType(MemberType.MAPPED)
@@ -234,8 +250,12 @@ public class EsmUtilsTest {
                 .withLower(1).withUpper(1).build();
         orderItem.getRelations().add(productInfos);
 
+        ActorType actor = newActorTypeBuilder().withName("User").withAccesses(
+                newAccessBuilder().withName("orders").withTarget(orderInfo).withCreateable(true).build()
+        ).build();
+
         Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(
-                numeric, order, orderDetail, product, orderInfo, orderItem, orderItemBase, orderDetailBase, productInfo
+                numeric, order, orderDetail, product, orderInfo, orderItem, orderItemBase, orderDetailBase, productInfo, actor
                 )).build();
         
         esmModel.addContent(m);
@@ -245,10 +265,18 @@ public class EsmUtilsTest {
             r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
         });
         
-        runEpsilon(Collections.emptyList(), Collections.emptyList());
+        runEpsilon(ImmutableList.of("AllRequiredFeaturesHaveBindingIfCreatable|orderInfo is used by create operation and excludes required features: moreDetails"),
+                Collections.emptyList());
+
         Set<String> actual = EsmUtils.getUnboundRequiredFeaturesOfMappingTarget(orderItem);
         Set<String> expected = new HashSet<>();
         assertTrue(actual.isEmpty());
+        assertEquals(expected, actual);
+
+        actual = EsmUtils.getUnboundRequiredFeaturesOfMappingTarget(orderInfo);
+        expected = new HashSet<>();
+        expected.add("moreDetails");
+        assertEquals(1, actual.size());
         assertEquals(expected, actual);
     }
     
