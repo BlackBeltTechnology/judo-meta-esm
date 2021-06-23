@@ -6,15 +6,13 @@ context ESM!TabularReferenceField {
     }
     
     constraint ExposedTargetDefinedTableHasColumns {
-        guard: self.targetDefinedTabular and esmUtils.isExposedByHumanActorKind(self.getRoot().eContainer())
-            and self.relationFeature.getMember().target.getAllAttributes().size() > 0
+        guard: self.targetDefinedTabular and self.satisfies("ExposedTableTargetHasAttributes")
         check: self.relationFeature.getMember().target.table.isDefined() and self.relationFeature.getMember().target.table.columns.notEmpty()
         message: "Columns are not defined for viewable (target defined) table: " + self.getRoot().eContainer.name + "." + self.relationFeature.getMember().name
     }
     
     constraint ExposedTableHasColumns {
-        guard: not self.targetDefinedTabular and esmUtils.isExposedByHumanActorKind(self.getRoot().eContainer())
-            and self.relationFeature.getMember().target.getAllAttributes().size() > 0
+        guard: not self.targetDefinedTabular and self.satisfies("ExposedTableTargetHasAttributes")
         check: self.columns.notEmpty()
         message: "Columns are not defined for viewable table: " + self.getRoot().eContainer.name + "." + self.relationFeature.getMember().name
     }
