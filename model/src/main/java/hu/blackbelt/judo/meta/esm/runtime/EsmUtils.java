@@ -258,7 +258,8 @@ public class EsmUtils {
                 .map(r -> r.getName());
 
         Set<OneWayRelationMember> boundRelations = getAllOneWayRelationMembers(transferObject).stream()
-                .filter(r -> r.getMemberType() == MemberType.MAPPED && r.isAggregation()).collect(Collectors.toSet());
+                .filter(r -> MemberType.MAPPED.equals(r.getMemberType()) &&
+                        ((r.getBinding().isComposition() && r.isAggregation()) || !r.getBinding().isComposition())).collect(Collectors.toSet());
         Set<DataMember> boundAttributes = getAllDataMembers(transferObject).stream()
                 .filter(a -> a.getMemberType() == MemberType.MAPPED).collect(Collectors.toSet());
 
