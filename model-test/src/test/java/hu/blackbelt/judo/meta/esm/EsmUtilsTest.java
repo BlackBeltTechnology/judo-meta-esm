@@ -1338,14 +1338,13 @@ public class EsmUtilsTest {
 
         esmModel.addContent(m);
 
-        assertTrue(esmUtils.isAggregatedByInputType(type1child));
-        assertTrue(esmUtils.isAggregatedByInputType(type2));
-        assertTrue(esmUtils.isAggregatedByInputType(mapping1));
-        assertTrue(esmUtils.isAggregatedByInputType(mapping2));
-        assertTrue(esmUtils.isAggregatedByInputType(mapping3));
-        assertTrue(esmUtils.isAggregatedByInputType(mapping4));
-        assertTrue(esmUtils.isAggregatedByInputType(mapping5));
-        assertTrue(esmUtils.isAggregatedByInputType(mapping6));
+        assertTrue(esmUtils.isAggregatedByInputType(relation2));
+        assertTrue(esmUtils.isAggregatedByInputType(relation8));
+        assertTrue(esmUtils.isAggregatedByInputType(relation9));
+        assertTrue(esmUtils.isAggregatedByInputType(relation10));
+        assertTrue(esmUtils.isAggregatedByInputType(relation11));
+        assertTrue(esmUtils.isAggregatedByInputType(relation12));
+        assertTrue(esmUtils.isAggregatedByInputType(relation1));
 
         assertTrue(esmUtils.isExposedByHumanActorKind(entity1));
         assertFalse(esmUtils.isExposedByHumanActorKind(type1));
