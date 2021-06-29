@@ -117,6 +117,16 @@ public class EsmUtils {
     }
 
     /**
+     * Get the fully qualified name of a two way relation member
+     *
+     * @param relation two way relation member
+     * @return fully qualified name of a two way relation member
+     */
+    public static String getTwoWayRelationFQName(TwoWayRelationMember relation) {
+        return getNamespaceElementFQName((NamespaceElement) relation.eContainer()) + FEATURE_SEPARATOR + relation.getName();
+    }
+
+    /**
      * Get the fully qualified name of a data member
      *
      * @param attribute data member
@@ -124,6 +134,16 @@ public class EsmUtils {
      */
     public static String getDataMemberFQName(DataMember attribute) {
         return getNamespaceElementFQName((NamespaceElement) attribute.eContainer()) + FEATURE_SEPARATOR + attribute.getName();
+    }
+    
+    /**
+     * Get the fully qualified name of an access
+     *
+     * @param access access
+     * @return fully qualified name of an access
+     */
+    public static String getAccessFQName(Access access) {
+        return getNamespaceElementFQName((NamespaceElement) access.eContainer()) + FEATURE_SEPARATOR + access.getName();
     }
 
     /**
@@ -238,7 +258,8 @@ public class EsmUtils {
                 .map(r -> r.getName());
 
         Set<OneWayRelationMember> boundRelations = getAllOneWayRelationMembers(transferObject).stream()
-                .filter(r -> r.getMemberType() == MemberType.MAPPED && r.isAggregation()).collect(Collectors.toSet());
+                .filter(r -> MemberType.MAPPED.equals(r.getMemberType()) &&
+                        ((r.getBinding().isComposition() && r.isAggregation()) || !r.getBinding().isComposition())).collect(Collectors.toSet());
         Set<DataMember> boundAttributes = getAllDataMembers(transferObject).stream()
                 .filter(a -> a.getMemberType() == MemberType.MAPPED).collect(Collectors.toSet());
 
@@ -765,7 +786,7 @@ public class EsmUtils {
      * Get the set of all transfer object types that can be reached through one or more relations or operations from a transfer object type
      *
      * @param transferObjectType transfer object type
-     * @return empty set if the accessPoint is not an accessPoint, otherwise the set of transfer object types exposed by the accessPoint
+     * @return a set that includes all transfer object types exposed by the given transfer object type
      */
     public static Set<TransferObjectType> getAllTransferObjectTypesExposedByTransferObjectType(final TransferObjectType transferObjectType) {
         final Set<TransferObjectType> foundTransferObjectTypes = new HashSet<>();

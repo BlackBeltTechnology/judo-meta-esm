@@ -168,10 +168,14 @@
     <eClassifiers xsi:type="ecore:EClass" name="StaticNavigation" eSuperTypes="#//namespace/NamespaceElement #//structure/ReferenceTypedElement">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="getterExpression" eType="#//expression/ReferenceExpression"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="getterParameterType"
+          eType="#//structure/TransferObjectType"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="StaticData" eSuperTypes="#//namespace/NamespaceElement #//structure/PrimitiveTypedElement">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="getterExpression" lowerBound="1"
           eType="#//expression/DataExpression"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="getterParameterType"
+          eType="#//structure/TransferObjectType"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Class" abstract="true" eSuperTypes="#//type/Type">
       <eOperations name="isMapped" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
@@ -266,6 +270,8 @@
           defaultValueLiteral="false"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="memberType" lowerBound="1"
           eType="#//structure/MemberType" defaultValueLiteral="STORED"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="getterParameterType"
+          eType="#//structure/TransferObjectType"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="OneWayRelationMember" eSuperTypes="#//structure/RelationFeature">
       <eOperations name="isValidMapping" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
@@ -274,6 +280,8 @@
       <eOperations name="isComposition" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="binding" eType="#//structure/RelationFeature"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="getterExpression" eType="#//expression/ReferenceExpression"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="getterParameterType"
+          eType="#//structure/TransferObjectType"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Generalization" eSuperTypes="#//structure/ClassReference"/>
     <eClassifiers xsi:type="ecore:EClass" name="ClassReference" abstract="true" eSuperTypes="#//namespace/Element">
@@ -422,6 +430,8 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="getterExpression" eType="#//expression/ReferenceExpression"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="accessType" lowerBound="1"
           eType="#//accesspoint/AccessType" defaultValueLiteral="ALL"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="getterParameterType"
+          eType="#//structure/TransferObjectType"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="ActorKind">
       <eLiterals name="HUMAN"/>
@@ -715,6 +725,12 @@
       <eOperations name="getEffectiveLabel" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="iconName" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="showLabel" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="showIcon" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="Justify">
       <eLiterals name="DEFAULT"/>

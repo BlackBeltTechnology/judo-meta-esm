@@ -3,7 +3,7 @@ context ESM!TransferObjectType {
     critique TransferObjectTypeNamesAreUnique {
         guard: not self.isKindOf(ESM!EntityType) and self.satisfies("NamedElementIsUniqueInItsContainer")
         check: not ESM!TransferObjectType.all.excluding(self).select(t | not t.isKindOf(ESM!EntityType))
-        	.exists(t | t.name.toLowerCase() == self.name.toLowerCase())
+            .exists(t | t.name.toLowerCase() == self.name.toLowerCase())
         message: "There are two or more transfer object types of the same name: " + self.name
     }
     
@@ -13,22 +13,22 @@ context ESM!TransferObjectType {
         message: "Target of transfer object type (" + self.name + ") mapping must be entity type"
     }
     
-  	constraint InheritedStaticOperationParametersAreValid {
-    	check: esmUtils.getAllSuperTypes(self).collect(s | s.operations).flatten().select(o | o.operationType == ESM!OperationType#STATIC)
-    		.forAll(o | esmUtils.getAllSuperTypes(self).collect(s | s.operations).flatten().select(o | o.operationType == ESM!OperationType#STATIC)
-    			.forAll(other | o.name.toLowerCase() == other.name.toLowerCase() implies esmUtils.parametersAreCompatible(o,other)))
-    	message: "Inherited static operations of " + self.name + " must have the same parameters."
+      constraint InheritedStaticOperationParametersAreValid {
+        check: esmUtils.getAllSuperTypes(self).collect(s | s.operations).flatten().select(o | o.operationType == ESM!OperationType#STATIC)
+            .forAll(o | esmUtils.getAllSuperTypes(self).collect(s | s.operations).flatten().select(o | o.operationType == ESM!OperationType#STATIC)
+                .forAll(other | o.name.toLowerCase() == other.name.toLowerCase() implies esmUtils.parametersAreCompatible(o,other)))
+        message: "Inherited static operations of " + self.name + " must have the same parameters."
     }
     
     constraint InheritedNonStaticOperationParametersAreValid {
-    	check: esmUtils.getAllSuperTypes(self).collect(s | s.operations).flatten().select(o | o.operationType <> ESM!OperationType#STATIC)
-    		.forAll(o | esmUtils.getAllSuperTypes(self).collect(s | s.operations).flatten().select(o | o.operationType <> ESM!OperationType#STATIC)
-    			.forAll(other | o.name.toLowerCase() == other.name.toLowerCase() implies esmUtils.parametersAreCompatible(o,other)))
-    	message: "Inherited operations of " + self.name + " must have the same parameters."
+        check: esmUtils.getAllSuperTypes(self).collect(s | s.operations).flatten().select(o | o.operationType <> ESM!OperationType#STATIC)
+            .forAll(o | esmUtils.getAllSuperTypes(self).collect(s | s.operations).flatten().select(o | o.operationType <> ESM!OperationType#STATIC)
+                .forAll(other | o.name.toLowerCase() == other.name.toLowerCase() implies esmUtils.parametersAreCompatible(o,other)))
+        message: "Inherited operations of " + self.name + " must have the same parameters."
     }
     
     constraint InheritedStaticAndNonStaticOperationNamesAreUnique {
-    	check: not esmUtils.getInheritedStaticOperationNames(self).exists(name | esmUtils.getInheritedNonStaticOperationNames(self)
+        check: not esmUtils.getInheritedStaticOperationNames(self).exists(name | esmUtils.getInheritedNonStaticOperationNames(self)
                     .exists(o | name.toLowerCase() == o.toLowerCase()))
         message: self.name + " is inheriting static and non static operations of the same name."
     }
@@ -43,49 +43,50 @@ context ESM!TransferObjectType {
     constraint NeedToOverrideMultipleStaticOperationImplementations {
         guard: self.satisfies("InheritanceIsNotRecursive") and esmUtils.getAllSuperTypes(self).excluding(self).forAll(s | s.satisfies("NeedToOverrideMultipleStaticOperationImplementations"))
         check: esmUtils.getAllSuperTypes(self)
-        	.select(s | s.isKindOf(ESM!TransferObjectType))
-        	.collect(s | s.operations).flatten()
-        	.select(o | o.operationType == ESM!OperationType#STATIC).collect(o | o.name.toLowerCase())
-        	.forAll(opName | esmUtils.getInheritedStaticOperationsByName(self,opName).size() > 1 implies
-        		self.operations.exists(o | o.name.toLowerCase() == opName.toLowerCase() and o.operationType == ESM!OperationType#STATIC))
+            .select(s | s.isKindOf(ESM!TransferObjectType))
+            .collect(s | s.operations).flatten()
+            .select(o | o.operationType == ESM!OperationType#STATIC).collect(o | o.name.toLowerCase())
+            .forAll(opName | esmUtils.getInheritedStaticOperationsByName(self,opName).size() > 1 implies
+                self.operations.exists(o | o.name.toLowerCase() == opName.toLowerCase() and o.operationType == ESM!OperationType#STATIC))
         message: "Static operations in " + self.name + " must be implemented, because more than one implementations of the same operations are inherited"
     }
     
     constraint AllRequiredFeaturesHaveBindingIfCreatable {
-    	guard: not self.isKindOf(ESM!EntityType)
-    		and	(ESM!OneWayRelationMember.all.exists(r | r.isCreateAllowed() and r.target == self))
-    		and esmUtils.getAllRelationFeatures(self).select(r | r.memberType == ESM!MemberType#MAPPED)
-    			.forAll(r | r.satisfies("BindingIsSetIfMapped"))
-    		and esmUtils.getAllDataMembers(self).select(d | d.memberType == ESM!MemberType#MAPPED)
-    			.forAll(d | d.satisfies("BindingIsDefinedIfMapped"))
-    			
-    	check: esmUtils.getUnboundRequiredFeaturesOfMappingTarget(self).isEmpty()
-    	
-    	message: self.name + " is used by create operation and excludes required features: " + esmUtils.getUnboundRequiredFeaturesOfMappingTarget(self).concat(", ")
+        guard: not self.isKindOf(ESM!EntityType)
+            and (ESM!OneWayRelationMember.all.exists(r | r.isCreateAllowed() and r.target == self) or
+                ESM!Access.all.exists(a | a.isCreateAllowed() and a.target == self))
+            and esmUtils.getAllRelationFeatures(self).select(r | r.memberType == ESM!MemberType#MAPPED)
+                .forAll(r | r.satisfies("BindingIsSetIfMapped"))
+            and esmUtils.getAllDataMembers(self).select(d | d.memberType == ESM!MemberType#MAPPED)
+                .forAll(d | d.satisfies("BindingIsDefinedIfMapped"))
+                
+        check: esmUtils.getUnboundRequiredFeaturesOfMappingTarget(self).isEmpty()
+        
+        message: self.name + " is used by create operation and excludes required features: " + esmUtils.getUnboundRequiredFeaturesOfMappingTarget(self).concat(", ")
     }
     
     constraint ViewIsDefinedIfOutputType {
-    	guard: esmUtils.isUiOutputType(self)
-    	check: self.view.isDefined()
-    	message: "View of: " + self.name + " must be defined, because it's used as an output type."
+        guard: esmUtils.isUiOutputType(self)
+        check: self.view.isDefined()
+        message: "View of: " + self.name + " must be defined, because it's used as an output type."
     }
     
     constraint TableIsDefinedIfOutputType {
-    	guard: esmUtils.isUiOutputType(self)
-    	check: self.table.isDefined()
-    	message: "Table of: " + self.name + " must be defined, because it's used as an output type."
+        guard: esmUtils.isUiOutputType(self)
+        check: self.table.isDefined()
+        message: "Table of: " + self.name + " must be defined, because it's used as an output type."
     }
     
     constraint TableIsDefinedIfInputType {
-    	guard: esmUtils.isUiInputType(self)
-    	check: self.table.isDefined()
-    	message: "Table of: " + self.name + " must be defined, because it's used as an input type."
+        guard: esmUtils.isUiInputType(self)
+        check: self.table.isDefined()
+        message: "Table of: " + self.name + " must be defined, because it's used as an input type."
     }
     
     constraint FormIsDefinedIfInputType {
-    	guard: esmUtils.isUiInputType(self)
-    	check: self.form.isDefined()
-    	message: "Form of: " + self.name + " must be defined, because it's used as an input type."
+        guard: esmUtils.isUiInputType(self)
+        check: self.form.isDefined()
+        message: "Form of: " + self.name + " must be defined, because it's used as an input type."
     }
         
     critique AbstractTypeHasNonAbstractSubType {

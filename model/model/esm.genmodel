@@ -183,11 +183,15 @@
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/StaticNavigation">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/StaticNavigation/getterExpression"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//structure/StaticNavigation/getterParameterType"/>
         <genOperations ecoreOperation="esm.ecore#//structure/StaticNavigation/getDisplayLabel"
             body="return this.getName() + &quot; : &quot; + this.getTarget().getName() + &quot; &quot; + this.getCardinalityLabel();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/StaticData">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/StaticData/getterExpression"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//structure/StaticData/getterParameterType"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/Class">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//structure/Class/relations"/>
@@ -234,7 +238,7 @@
         <genOperations ecoreOperation="esm.ecore#//structure/Class/getAllFeatures"
             body="org.eclipse.emf.common.util.UniqueEList&lt;hu.blackbelt.judo.meta.esm.namespace.NamedElement> tmp = new org.eclipse.emf.common.util.UniqueEList&lt;>();&#xA;tmp.addAll(this.getAllAttributes());&#xA;tmp.addAll(this.getAllRelations());&#xA;return tmp;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/Class/getDescription"
-            body="String description = super.getDescription();&#xA;description += &quot; Package: &quot; + ((hu.blackbelt.judo.meta.esm.namespace.NamespaceElement)this.eContainer()).getFQName() + &quot; \n&quot;;&#xA;description += &quot; Abstract: &quot; + this.isAbstract() + &quot; \n&quot;;&#xA;description += &quot; Create is allowed: &quot; + this.isCreateable() + &quot; \n&quot;;&#xA;description += &quot; Update is allowed: &quot; + this.isUpdateable() + &quot; \n&quot;;&#xA;description += &quot; Delete is allowed: &quot; + this.isDeleteable() + &quot; \n&quot;;&#xA;return description;"/>
+            body="String description = super.getDescription();&#xA;if (this.eContainer() instanceof hu.blackbelt.judo.meta.esm.namespace.Package) {&#xA;&#x9;description += &quot; Package: &quot; + ((hu.blackbelt.judo.meta.esm.namespace.NamespaceElement)this.eContainer()).getFQName() + &quot; \n&quot;;&#xA;}&#xA;description += &quot; Abstract: &quot; + this.isAbstract() + &quot; \n&quot;;&#xA;description += &quot; Create is allowed: &quot; + this.isCreateable() + &quot; \n&quot;;&#xA;description += &quot; Update is allowed: &quot; + this.isUpdateable() + &quot; \n&quot;;&#xA;description += &quot; Delete is allowed: &quot; + this.isDeleteable() + &quot; \n&quot;;&#xA;return description;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/RelationFeature">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/RelationFeature/reverseCascadeDelete"/>
@@ -297,6 +301,8 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/DataMember/getterExpression"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/DataMember/identifier"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/DataMember/memberType"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//structure/DataMember/getterParameterType"/>
         <genOperations ecoreOperation="esm.ecore#//structure/DataMember/getDisplayLabel"
             body="String label = super.getDisplayLabel();&#xA;&#xA;if (this.getMemberType() == MemberType.DERIVED) label = &quot;/&quot; + super.getDisplayLabel();&#xA;if (this.getMemberType() == MemberType.TRANSIENT) label = super.getDisplayLabel() + &quot; {transient}&quot;;&#xA;&#xA;if (!this.isReadOnly() &amp;&amp; this.getDefaultExpression() != null &amp;&amp; !this.getDefaultExpression().equals(&quot;&quot;)) label += &quot; = &quot; + this.getDefaultExpression();&#xA;&#xA;return label;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/DataMember/isReadOnly"
@@ -312,6 +318,8 @@
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//structure/OneWayRelationMember/binding"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/OneWayRelationMember/getterExpression"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//structure/OneWayRelationMember/getterParameterType"/>
         <genOperations ecoreOperation="esm.ecore#//structure/OneWayRelationMember/isValidMapping"
             body="hu.blackbelt.judo.meta.esm.structure.TransferObjectType source = (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.eContainer();&#xA;hu.blackbelt.judo.meta.esm.structure.TransferObjectType target = (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.getTarget();&#xA;&#xA;return this.getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.MAPPED &amp;&amp; this.getBinding() != null &amp;&amp; target.isMapped() &amp;&amp; source.isMapped() &amp;&amp; source.getMapping().getTarget().getAllRelations().contains(this.getBinding()) &amp;&amp; this.getBinding().getTarget() == target.getMapping().getTarget() &amp;&amp; this.getLower() == this.getBinding().getLower() &amp;&amp; this.getUpper() == this.getBinding().getUpper();"/>
         <genOperations ecoreOperation="esm.ecore#//structure/OneWayRelationMember/isDerived"
@@ -466,6 +474,8 @@
       <genClasses ecoreClass="esm.ecore#//accesspoint/Access">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/Access/getterExpression"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/Access/accessType"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//accesspoint/Access/getterParameterType"/>
         <genOperations ecoreOperation="esm.ecore#//accesspoint/Access/getLineDisplayLabel"
             body="String tmp = this.getCardinalityLabel();&#xA;tmp += System.lineSeparator() + this.getName();&#xA;tmp += System.lineSeparator() + this.getCRUDLabel();&#xA;&#xA;return tmp;"/>
         <genOperations ecoreOperation="esm.ecore#//accesspoint/Access/getSeparator"
@@ -821,6 +831,8 @@
       <genClasses ecoreClass="esm.ecore#//ui/VisualElement">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/VisualElement/label"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/VisualElement/iconName"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/VisualElement/showLabel"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/VisualElement/showIcon"/>
         <genOperations ecoreOperation="esm.ecore#//ui/VisualElement/getRoot" body="return ((hu.blackbelt.judo.meta.esm.ui.VisualElement)this.eContainer()).getRoot();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/VisualElement/includesFeature"
             body="return false;">

@@ -727,10 +727,10 @@
         <components xsi:type="ui:TabularReferenceField" xmi:id="_bkO1IzSTEeuqJdxygIlDEw" name="categories" label="Categories" iconName="category" col="12" stretch="BOTH" row="5" fit="LOOSE" relationFeature="_sRE8L_KfEeqHK7TZJcAcOA" targetDefinedTabular="true">
           <columns xsi:type="ui:DataColumn" xmi:id="_bkO1JDSTEeuqJdxygIlDEw" name="categoryName" label="categoryName" visible="true" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
         </components>
-        <components xsi:type="ui:OperationForm" xmi:id="_bkO1JTSTEeuqJdxygIlDEw" name="ship" col="2" stretch="BOTH" row="1" fit="LOOSE" operation="ship"/>
-        <components xsi:type="ui:OperationForm" xmi:id="_bkO1JjSTEeuqJdxygIlDEw" name="shipAll" col="2" stretch="BOTH" row="1" fit="LOOSE" operation="shipAll"/>
-        <components xsi:type="ui:OperationForm" xmi:id="_bkO1JzSTEeuqJdxygIlDEw" name="changeShipment" col="2" stretch="BOTH" row="1" fit="LOOSE" operation="changeShipment"/>
-        <components xsi:type="ui:OperationForm" xmi:id="_bkO1KDSTEeuqJdxygIlDEw" name="deleteAllCancelled" col="2" stretch="BOTH" row="1" fit="LOOSE" operation="deleteAllCancelled"/>
+        <components xsi:type="ui:OperationForm" xmi:id="_bkO1JTSTEeuqJdxygIlDEw" name="ship" label="ship" col="2" stretch="BOTH" row="1" fit="LOOSE" operation="ship"/>
+        <components xsi:type="ui:OperationForm" xmi:id="_bkO1JjSTEeuqJdxygIlDEw" name="shipAll" label="ship all" col="2" stretch="BOTH" row="1" fit="LOOSE" operation="shipAll"/>
+        <components xsi:type="ui:OperationForm" xmi:id="_bkO1JzSTEeuqJdxygIlDEw" name="changeShipment" label="change shipment" col="2" stretch="BOTH" row="1" fit="LOOSE" operation="changeShipment"/>
+        <components xsi:type="ui:OperationForm" xmi:id="_bkO1KDSTEeuqJdxygIlDEw" name="deleteAllCancelled" label="delete all cancelled" col="2" stretch="BOTH" row="1" fit="LOOSE" operation="deleteAllCancelled"/>
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8D6-P8MEem4dONaAfrVDg" name="ProductInfo" createable="false" updateable="false" deleteable="false">
