@@ -46,8 +46,8 @@ public class EsmValidationNamespaceTest {
 
     private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
         try {
-        	logger.debug("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
-			Assertions.assertTrue(esmModel.isValid());
+            logger.debug("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
+            Assertions.assertTrue(esmModel.isValid());
             EsmEpsilonValidator.validateEsm(log, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
                     expectedErrors, expectedWarnings);
         } catch (EvlScriptExecutionException ex) {
@@ -74,7 +74,7 @@ public class EsmValidationNamespaceTest {
         esmModel.addContent(a);
         esmModel.addContent(b);
         runEpsilon(ImmutableList.of("StandaloneModelLoadedOnly|Standalone models are supported only"),
-                Collections.emptyList());
+                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
     }
 
     // namedElement.evl
@@ -89,7 +89,7 @@ public class EsmValidationNamespaceTest {
         esmModel.addContent(m);
         runEpsilon(ImmutableList.of(
                 "ElementNameNotEmpty|Named element name must contain at least one character. Zero length name found in M"),
-                Collections.emptyList());
+                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
     }
 
     @Test
@@ -103,7 +103,7 @@ public class EsmValidationNamespaceTest {
         runEpsilon(
                 ImmutableList.of("NamedElementNameContainsValidCharacters|Named element's name can only contain "
                         + "English letters (A-Z, a-z), digits (0-9) and underscore characters (_): string$string"),
-                Collections.emptyList());
+                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
     }
 
     @Test
@@ -117,7 +117,7 @@ public class EsmValidationNamespaceTest {
         runEpsilon(ImmutableList
                         .of("NamedElementNameCannotContainSubsequentUnderscores|Named element's name cannot contain "
                                 + "two subsequent underscore characters: str__ing"),
-                Collections.emptyList());
+                        ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
     }
 
     @Test
@@ -129,7 +129,7 @@ public class EsmValidationNamespaceTest {
 
         esmModel.addContent(m);
         runEpsilon(ImmutableList.of("NamedElementNameFirstCharacterMustBeALetter|Named element's name must start "
-                + "with an English letter: 0string"), Collections.emptyList());
+                + "with an English letter: 0string"), ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
     }
 
     @Test
@@ -139,7 +139,8 @@ public class EsmValidationNamespaceTest {
         Model m = ModelBuilder.create().withName("M").withElements(ImmutableList.of(stringType)).build();
         esmModel.addContent(m);
         runEpsilon(ImmutableList.of("NamedElementNameLastCharacterCannotBeUnderscore|Named element's name must end "
-                + "with an English letter or a digit: string_"), Collections.emptyList());
+                + "with an English letter or a digit: string_"),
+                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
     }
 
     @Test
@@ -196,6 +197,7 @@ public class EsmValidationNamespaceTest {
                         "NamedElementIsUniqueInItsContainer|Named element ps is not unique in its container",
                         "NamedElementIsUniqueInItsContainer|Named element PS is not unique in its container",
                         "NamedElementIsUniqueInItsContainer|Named element x1 is not unique in its container"),
-                ImmutableList.of("EntityTypeNamesAreUnique|There are two or more entity types of the same name: E1"));
+                ImmutableList.of("EntityTypeNamesAreUnique|There are two or more entity types of the same name: E1",
+                        "AtLeastOneActorIsDefined|At least one Actor should be defined."));
     }
 }

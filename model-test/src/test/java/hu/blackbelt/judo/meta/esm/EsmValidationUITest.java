@@ -202,8 +202,8 @@ public class EsmValidationUITest {
                 "DataFeatureIsValid|Attribute: attribute3 of data field M::entityType::view::group1::attribute3 must belong to the root type: entityType",
                 "RelationFeatureIsValid|Reference: relation3 of reference field M::entityType::view::group1::group2::relation3 must belong to the root type: entityType"),
                 ImmutableList.of(
-                        "RelationFeatureTargetShouldHaveTableIfTargetDefinedTabular|Relation feature of target defined tabular: relation3 should reference a transfer object type with table."
-                        ));
+                        "RelationFeatureTargetShouldHaveTableIfTargetDefinedTabular|Relation feature of target defined tabular: relation3 should reference a transfer object type with table.",
+                        "AtLeastOneActorIsDefined|At least one Actor should be defined."));
     }
     
     @Test
@@ -310,7 +310,7 @@ public class EsmValidationUITest {
                 "OperationIsMappedToOneOperationForm|Operation: E1.operation1 of operation form Model::E1::E1Form::g1::operation1 is referenced by other operation forms.",
                 "RelationFeatureIsMappedToOneReferenceField|Reference: relation1 of reference field Model::E1::E1Form::g1::relation1 is referenced by other reference fields.",
                 "OperationIsMappedToOneOperationForm|Operation: E1.operation1 of operation form Model::E1::E1Form::operation1 is referenced by other operation forms."),
-                Collections.emptyList());
+                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
     }
 
     @Test
@@ -451,7 +451,7 @@ public class EsmValidationUITest {
                 "EnabledByIsBooleanType|Enabled By condition must be a boolean attribute of the root type: E1 (component: Model::E1::E1View::attribute)",
                 "EnabledByIsValid|Enabled By condition must be an attribute of the root type: E1 (component: Model::E1::E1View::enabler)"),
 
-                Collections.emptyList());
+                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
     }
     
     @Test

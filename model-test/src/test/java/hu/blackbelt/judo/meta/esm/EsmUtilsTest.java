@@ -149,7 +149,7 @@ public class EsmUtilsTest {
 
         esmModel.addContent(m);
         
-        runEpsilon(Collections.emptyList(), Collections.emptyList());
+        runEpsilon(Collections.emptyList(), ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
         EList<Operation> inheritedNonAbstractOperationsByName = EsmUtils.getInheritedNonAbstractOperationsByName(child, operationName);
         assertEquals(2, inheritedNonAbstractOperationsByName.size());
     }
@@ -691,7 +691,7 @@ public class EsmUtilsTest {
         
         esmModel.addContent(m);
         
-        runEpsilon(Collections.emptyList(), Collections.emptyList());
+        runEpsilon(Collections.emptyList(), ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
         
         Set<TransferObjectType> descentantsE1 = esmUtils.getAllDescendantsOfTransferObjectType(e1);
         assertEquals(2, descentantsE1.size());
