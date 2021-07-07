@@ -100,4 +100,14 @@ context ESM!TransferObjectType {
         check: self.getSubClasses().exists(c | not c.isAbstract())
         message: "Required abstract type: " + self.name + " must have a non abstract sub type."
     }
+
+    critique ExpressionParameterTypeShouldBeFlat {
+        guard: ESM!DataMember.all.exists(m | m.getterParameterType == self)
+            or ESM!OneWayRelationMember.all.exists(m | m.getterParameterType == self)
+            or ESM!Access.all.exists(m | m.getterParameterType == self)
+            or ESM!StaticNavigation.all.exists(m | m.getterParameterType == self)
+            or ESM!StaticData.all.exists(m | m.getterParameterType == self)
+        check: self.relations.isEmpty()
+        message: "Transfer object type: " + self.name + " should have no relations."
+    }
 }

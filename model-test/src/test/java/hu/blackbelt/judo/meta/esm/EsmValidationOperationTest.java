@@ -3,19 +3,14 @@ package hu.blackbelt.judo.meta.esm;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
 import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newOperationBuilder;
 import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newParameterBuilder;
-import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newDataMemberBuilder;
-import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newOneWayRelationMemberBuilder;
-import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newEntityTypeBuilder;
-import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newGeneralizationBuilder;
-import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newMappingBuilder;
-import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newTransferObjectTypeBuilder;
-import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.useEntityType;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.*;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newNumericTypeBuilder;
 
 import java.util.Collection;
 import java.util.Collections;
 
+import hu.blackbelt.judo.meta.esm.structure.*;
 import org.eclipse.emf.common.util.URI;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -34,13 +29,6 @@ import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
-import hu.blackbelt.judo.meta.esm.structure.DataMember;
-import hu.blackbelt.judo.meta.esm.structure.EntityType;
-import hu.blackbelt.judo.meta.esm.structure.MemberType;
-import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
-import hu.blackbelt.judo.meta.esm.structure.RangeType;
-import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
-import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
 import hu.blackbelt.judo.meta.esm.type.StringType;
 
@@ -909,6 +897,65 @@ public class EsmValidationOperationTest {
 				"StaticOperationIsNotOverridenByNonStaticOperation|Non-static operation: child.static cannot override static operation."),
 				Collections.emptyList());
 	}
+
+    @Test
+    void testExpressionParameterTypeShouldBeFlat() throws Exception {
+        log.info("Testing constraint: StaticOperationIsNotOverridenByNonStaticOperation");
+
+        NumericType doubleType = newNumericTypeBuilder().withName("Double").withPrecision(15).withScale(4).build();
+
+        DataMember numberOfEntity = newDataMemberBuilder()
+                .withName("number")
+                .withDataType(doubleType)
+                .withMemberType(MemberType.STORED)
+                .build();
+        useDataMember(numberOfEntity)
+                .withBinding(numberOfEntity)
+                .build();
+        EntityType entity = newEntityTypeBuilder().withName("Entity")
+                .withAttributes(numberOfEntity)
+                .build();
+        entity.setMapping(newMappingBuilder().withTarget(entity).build());
+
+        TransferObjectType parameter = newTransferObjectTypeBuilder()
+                .withName("Parameter")
+                .withAttributes(newDataMemberBuilder()
+                        .withName("n")
+                        .withDataType(doubleType)
+                        .withMemberType(MemberType.DERIVED)
+                        .withGetterExpression("M::Entity!avg(e | e.number)")
+                        .build())
+                .build();
+        useTransferObjectType(parameter)
+                .withRelations(newOneWayRelationMemberBuilder()
+                        .withName("invalid")
+                        .withTarget(parameter)
+                        .withLower(0).withUpper(-1)
+                        .withMemberType(MemberType.TRANSIENT)
+                        .withRelationKind(RelationKind.AGGREGATION)
+                        .build())
+                .build();
+
+        TransferObjectType system = newTransferObjectTypeBuilder()
+                .withName("System")
+                .withAttributes(newDataMemberBuilder()
+                        .withName("numberOfEntitiesAboveAverage")
+                        .withDataType(doubleType)
+                        .withMemberType(MemberType.DERIVED)
+                        .withGetterParameterType(parameter)
+                        .withGetterExpression("M::Entity!filter(e | e.number > input.n)!count()")
+                        .build())
+                .build();
+
+        Model m = newModelBuilder()
+                .withName("M")
+                .withElements(ImmutableList.of(doubleType, entity, parameter, system))
+                .build();
+
+        esmModel.addContent(m);
+        runEpsilon(Collections.emptyList(),
+				ImmutableList.of("ExpressionParameterTypeShouldBeFlat|Transfer object type: Parameter should have no relations."));
+    }
 	
 	private static void decorateWithIdAttribute(EntityType entityType, NumericType type) {
 		DataMember id = newDataMemberBuilder()
