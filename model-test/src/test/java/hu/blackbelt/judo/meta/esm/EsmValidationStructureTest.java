@@ -139,8 +139,7 @@ public class EsmValidationStructureTest {
         esmModel.addContent(m);
         runEpsilon(ImmutableList.of("InheritanceIsNotRecursive|E1 is recursive",
                 "InheritanceIsNotRecursive|E2 is recursive",
-                "InheritanceIsNotRecursive|E3 is recursive"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "InheritanceIsNotRecursive|E3 is recursive"), null);
     }
 
     @Test
@@ -160,8 +159,7 @@ public class EsmValidationStructureTest {
         esmModel.addContent(m);
         runEpsilon(ImmutableList.of("InheritanceIsNotRecursive|E1 is recursive",
                 "InheritanceIsNotRecursive|E2 is recursive",
-                "InheritanceIsNotRecursive|E3 is recursive"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "InheritanceIsNotRecursive|E3 is recursive"), null);
     }
 
     @Test
@@ -178,8 +176,7 @@ public class EsmValidationStructureTest {
         esmModel.addContent(m);
         runEpsilon(
                 ImmutableList.of("EntityTypeHasMapping|"
-                        + "Entity type: entityType must have mapping with a target pointing to the entity type"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                        + "Entity type: entityType must have mapping with a target pointing to the entity type"), null);
     }
     
     @Test
@@ -212,8 +209,7 @@ public class EsmValidationStructureTest {
         runEpsilon(
                 ImmutableList.of("EntityTypeMustBeAbstractIfAnOperationIsAbstract|"
                         + "Entity type: entityType2 must be abstract if it has abstract operations: operation",
-                        "EntityTypeMustBeAbstractIfAnOperationIsAbstract|Entity type: entityType3 must be abstract if it has abstract operations: operation"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                        "EntityTypeMustBeAbstractIfAnOperationIsAbstract|Entity type: entityType3 must be abstract if it has abstract operations: operation"), null);
     }
 
     @Test
@@ -286,8 +282,7 @@ public class EsmValidationStructureTest {
 
         esmModel.addContent(m);
         runEpsilon(ImmutableList.of(
-                "InheritingNamedElementsOfTheSameNameIsNotAllowed|entityType3 is inheriting named elements of the same name."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "InheritingNamedElementsOfTheSameNameIsNotAllowed|entityType3 is inheriting named elements of the same name."), null);
     }
 
     @Test
@@ -319,8 +314,7 @@ public class EsmValidationStructureTest {
 
         esmModel.addContent(m);
         runEpsilon(ImmutableList.of(
-                "InheritingNamedElementsOfTheSameNameIsNotAllowed|entityType3 is inheriting named elements of the same name."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "InheritingNamedElementsOfTheSameNameIsNotAllowed|entityType3 is inheriting named elements of the same name."), null);
     }
 
     // generalization.evl
@@ -348,8 +342,7 @@ public class EsmValidationStructureTest {
         esmModel.addContent(m);
         runEpsilon(ImmutableList.of(
                 "TargetOfEntityTypeGeneralizationMustMatchGeneralizationContainer|Type of generalization target: T1 doesn't match type of the container: E1",
-                "GeneralizedTransferObjectTypeMustHaveMappingIfGeneralizationHasMapping|Transfer object type: T2 must have mapping, because its generalization: E2 has one"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "GeneralizedTransferObjectTypeMustHaveMappingIfGeneralizationHasMapping|Transfer object type: T2 must have mapping, because its generalization: E2 has one"), null);
     }
 
     @Test
@@ -373,8 +366,7 @@ public class EsmValidationStructureTest {
         esmModel.addContent(m);
         runEpsilon(
                 ImmutableList.of("GeneralizedTransferObjectTypeMustHaveMappingIfGeneralizationHasMapping|"
-                        + "Transfer object type: T2 must have mapping, because its generalization: T1 has one"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                        + "Transfer object type: T2 must have mapping, because its generalization: T1 has one"), null);
     }
 
     @Test
@@ -443,8 +435,7 @@ public class EsmValidationStructureTest {
 
         esmModel.addContent(m);
         runEpsilon(ImmutableList.of("MappingOfGeneralizationMatchesMappingOfGeneralizedTransferObject|"
-                + "Mapping of generalized transfer object type: wrongTransferObjectType2 must match the mapping of generalization: wrongTransferObjectType1"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                + "Mapping of generalized transfer object type: wrongTransferObjectType2 must match the mapping of generalization: wrongTransferObjectType1"), null);
     }
 
     // class.evl
@@ -482,8 +473,7 @@ public class EsmValidationStructureTest {
                 .build();
 
         esmModel.addContent(m);
-        runEpsilon(ImmutableList.of("InheritingNamedElementsOfTheSameNameIsNotAllowed|entityType is inheriting named elements of the same name."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+        runEpsilon(ImmutableList.of("InheritingNamedElementsOfTheSameNameIsNotAllowed|entityType is inheriting named elements of the same name."), null);
     }
 
     @Test
@@ -532,8 +522,7 @@ public class EsmValidationStructureTest {
             r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
         });
         
-        runEpsilon(ImmutableList.of("InheritingNamedElementsOfTheSameNameIsNotAllowed|type is inheriting named elements of the same name."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+        runEpsilon(ImmutableList.of("InheritingNamedElementsOfTheSameNameIsNotAllowed|type is inheriting named elements of the same name."), null);
     }
 
     // dataMember.evl
@@ -580,8 +569,7 @@ public class EsmValidationStructureTest {
                 "InheritedNamesAndOwnAttributeNamesAreUnique|"
                         + "Data feature: child.member1 has the same name as inherited content(s)",
                 "InheritedNamesAndOwnAttributeNamesAreUnique|"
-                        + "Data feature: child.member2 has the same name as inherited content(s)"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                        + "Data feature: child.member2 has the same name as inherited content(s)"), null);
     }
 
     // dataMember.evl: kind = property
@@ -610,8 +598,7 @@ public class EsmValidationStructureTest {
         esmModel.addContent(m);
         runEpsilon(ImmutableList.of(
                 "GetterIsNotEmptyIfTypeIsDerived|Getter of derived data member: member1 (in: entityType) cannot be empty.",
-                "GetterIsNotEmptyIfTypeIsDerived|Getter of derived data member: member2 (in: entityType) cannot be empty."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "GetterIsNotEmptyIfTypeIsDerived|Getter of derived data member: member2 (in: entityType) cannot be empty."), null);
     }
 
     @Test
@@ -700,8 +687,7 @@ public class EsmValidationStructureTest {
 
         esmModel.addContent(m);
         runEpsilon(ImmutableList.of(
-                "ContainerIsNotEntityTypeIfMapped|Entity type cannot contain mapped data member: bound (in: entityType)."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "ContainerIsNotEntityTypeIfMapped|Entity type cannot contain mapped data member: bound (in: entityType)."), null);
     }
 
 //    @Test
@@ -724,8 +710,7 @@ public class EsmValidationStructureTest {
         esmModel.addContent(m);
         runEpsilon(ImmutableList.of(
                 "NotIdentifierIfBound|Bound data member: member1 (in: entityType) cannot be identifier.",
-                "ContainerIsNotEntityTypeIfBound|Entity type cannot contain bound data member: member1 (in: entityType)."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "ContainerIsNotEntityTypeIfBound|Entity type cannot contain bound data member: member1 (in: entityType)."), null);
     }
 
 //    @Test
@@ -744,8 +729,7 @@ public class EsmValidationStructureTest {
 
         esmModel.addContent(m);
         runEpsilon(ImmutableList.of("BindingIsDefinedIfBound|"
-                + "Bound data member: bound (in: transferObjectType) must have binding."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                + "Bound data member: bound (in: transferObjectType) must have binding."), null);
     }
 
     // dataMember.evl: kind = attribute
@@ -801,8 +785,7 @@ public class EsmValidationStructureTest {
 
         esmModel.addContent(m);
         runEpsilon(ImmutableList.of(
-                "ContainerIsEntityTypeIfStored|Container of stored data member: attribute must be in entity type."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "ContainerIsEntityTypeIfStored|Container of stored data member: attribute must be in entity type."), null);
     }
 
     // dataMember.evl: binding is defined
@@ -824,8 +807,7 @@ public class EsmValidationStructureTest {
 
         esmModel.addContent(m);
         runEpsilon(ImmutableList.of(
-                "ContainerHasMappingIfMapped|Container of mapped data member: bound (in: transferObjectType) must have mapping."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "ContainerHasMappingIfMapped|Container of mapped data member: bound (in: transferObjectType) must have mapping."), null);
     }
 
     @Test
@@ -880,8 +862,7 @@ public class EsmValidationStructureTest {
                 ImmutableList.of("BindingIsValid|"
                         + "Binding of data member: bound (in: transferObject) must match the container's mapping.",
                         "BindingIsNotMappedByOtherMappedAttribute|Binding: attribute2 (in: entityType) of mapped data member: bound2 (in: transferObject) is mapped by other mapped data members.",
-                        "BindingIsNotMappedByOtherMappedAttribute|Binding: attribute2 (in: entityType) of mapped data member: bound3 (in: transferObject) is mapped by other mapped data members."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                        "BindingIsNotMappedByOtherMappedAttribute|Binding: attribute2 (in: entityType) of mapped data member: bound3 (in: transferObject) is mapped by other mapped data members."), null);
     }
 
     @Test
@@ -926,8 +907,7 @@ public class EsmValidationStructureTest {
 
         esmModel.addContent(m);
         runEpsilon(ImmutableList.of("BindingDataTypeIsValid|Data type of data member: bound (in: transferObject) must match the data type of its binding: attribute",
-                "MappedAttributeRequiredMatchesBindingRequired|Required flag of data member: boundRequired (in: transferObject) must match the required flag of its binding"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "MappedAttributeRequiredMatchesBindingRequired|Required flag of data member: boundRequired (in: transferObject) must match the required flag of its binding"), null);
     }
 
     // staticData.evl
@@ -967,8 +947,7 @@ public class EsmValidationStructureTest {
         esmModel.addContent(m);
         runEpsilon(
                 ImmutableList
-                        .of("StaticDataGetterCannotBeEmpty|Getter expression of static data: data cannot be empty."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                        .of("StaticDataGetterCannotBeEmpty|Getter expression of static data: data cannot be empty."), null);
     }
 
     // referenceTypedElement.evl
@@ -1017,8 +996,7 @@ public class EsmValidationStructureTest {
                         "CardinalityLowerIsGreaterThanOrEqualToZero|"
                                 + "Lower attribute of: statNav must be greater than or equal to zero",
                         "CardinalityLowerIsGreaterThanOrEqualToZero|"
-                                + "Lower attribute of: relation must be greater than or equal to zero"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                                + "Lower attribute of: relation must be greater than or equal to zero"), null);
     }
 
     @Test
@@ -1061,8 +1039,7 @@ public class EsmValidationStructureTest {
         
         runEpsilon(ImmutableList.of(
                 "LowerMustBeLessOrEqualToUpper|Lower (2) must be less or equal to upper (1)",
-                "LowerMustBeLessOrEqualToUpper|Lower (2) must be less or equal to upper (1)"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "LowerMustBeLessOrEqualToUpper|Lower (2) must be less or equal to upper (1)"), null);
     }
 
     @Test
@@ -1105,7 +1082,7 @@ public class EsmValidationStructureTest {
         });
         
         runEpsilon(ImmutableList.of("CardinalityUpperIsAtLeastOne|Invalid upper attribute: 0",
-                "CardinalityUpperIsAtLeastOne|Invalid upper attribute: 0"), ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "CardinalityUpperIsAtLeastOne|Invalid upper attribute: 0"), null);
     }
 
     @Test
@@ -1129,8 +1106,7 @@ public class EsmValidationStructureTest {
 
         esmModel.addContent(m);
         runEpsilon(ImmutableList.of(
-                "StaticNavigationGetterCannotBeEmpty|Getter expression of static navigation: navigation cannot be empty."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "StaticNavigationGetterCannotBeEmpty|Getter expression of static navigation: navigation cannot be empty."), null);
     }
 
     // relationFeature.evl
@@ -1197,8 +1173,7 @@ public class EsmValidationStructureTest {
                         "InheritedNamesAndOwnRelationNameAreUnique|"
                                 + "Relation: child.relation1 has the same name as inherited content(s)",
                         "InheritedNamesAndOwnRelationNameAreUnique|"
-                                + "Relation: child.Relation2 has the same name as inherited content(s)"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                                + "Relation: child.Relation2 has the same name as inherited content(s)"), null);
     }
 
     @Test
@@ -1237,8 +1212,7 @@ public class EsmValidationStructureTest {
         });
         
         runEpsilon(ImmutableList.of("RelationOfEntityTypeTargetsEntityType|"
-                + "Target of relation: relation must be entity type, because its container is entity type."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                + "Target of relation: relation must be entity type, because its container is entity type."), null);
     }
 
     @Test
@@ -1271,8 +1245,7 @@ public class EsmValidationStructureTest {
         });
         
         runEpsilon(ImmutableList.of("ReverseCascadeDeleteCardinalityIsValid|"
-                + "Cascade delete behavior only allowed on endpoints if their upper cardinality is 1: relation"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                + "Cascade delete behavior only allowed on endpoints if their upper cardinality is 1: relation"), null);
     }
 
     @Test
@@ -1307,8 +1280,7 @@ public class EsmValidationStructureTest {
         });
         
         runEpsilon(ImmutableList.of("ReverseCascadeDeleteContainerIsValid|"
-                + "Relation feature: relation (in: transferObjectType) cannot be reverse cascade delete, because container is transfer object type and not entity type."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                + "Relation feature: relation (in: transferObjectType) cannot be reverse cascade delete, because container is transfer object type and not entity type."), null);
     }
 
     // oneWayRelationMember.evl: kind = property
@@ -1344,8 +1316,7 @@ public class EsmValidationStructureTest {
         });
         
         runEpsilon(ImmutableList.of(
-                "NotReverseCascadeDeleteIfDerived|Derived relation: relation (in: entityType) cannot be reverse cascade delete."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "NotReverseCascadeDeleteIfDerived|Derived relation: relation (in: entityType) cannot be reverse cascade delete."), null);
     }
 
     @Test
@@ -1378,8 +1349,7 @@ public class EsmValidationStructureTest {
         });
         
         runEpsilon(ImmutableList.of(
-                "NotCompositionIfDerived|Derived one way relation: relation (in: entityType) cannot be composition."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "NotCompositionIfDerived|Derived one way relation: relation (in: entityType) cannot be composition."), null);
     }
 
     @Test
@@ -1413,8 +1383,7 @@ public class EsmValidationStructureTest {
         });
         
         runEpsilon(ImmutableList.of("GetterIsNotEmptyIfDerived|"
-                + "Getter of derived one way relation: relation (in: entityType) cannot be empty."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                + "Getter of derived one way relation: relation (in: entityType) cannot be empty."), null);
     }
 
     @Test
@@ -1512,8 +1481,7 @@ public class EsmValidationStructureTest {
         });
         
         runEpsilon(
-                ImmutableList.of("BindingIsSetIfMapped|Binding of mapped one way relation: bound (in: transferObjectType) must be set."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                ImmutableList.of("BindingIsSetIfMapped|Binding of mapped one way relation: bound (in: transferObjectType) must be set."), null);
     }
 
     @Test
@@ -1559,8 +1527,7 @@ public class EsmValidationStructureTest {
         
         runEpsilon(ImmutableList.of(
                 "ContainerHasMappingIfMapped|Container of mapped one way relation: bound (in: transferObject) must have mapping.",
-                "AggregationIfContainerIsUnmapped|Unmapped transfer object type: transferObject can only have aggregation kind relations. bound is not aggregation."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "AggregationIfContainerIsUnmapped|Unmapped transfer object type: transferObject can only have aggregation kind relations. bound is not aggregation."), null);
     }
 
     @Test
@@ -1630,8 +1597,7 @@ public class EsmValidationStructureTest {
         
         runEpsilon(ImmutableList.of("BindingIsValid|Binding of one way relation: bound (in: transferObject) must match the container's mapping.",
                 "BindingIsNotMappedByOtherMappedRelation|Binding: binding2 (in: entityType) of mapped one way relation: bound2 (in: transferObject) is mapped by other mapped relations.",
-                "BindingIsNotMappedByOtherMappedRelation|Binding: binding2 (in: entityType) of mapped one way relation: bound3 (in: transferObject) is mapped by other mapped relations."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "BindingIsNotMappedByOtherMappedRelation|Binding: binding2 (in: entityType) of mapped one way relation: bound3 (in: transferObject) is mapped by other mapped relations."), null);
     }
 
     @Test
@@ -1680,8 +1646,7 @@ public class EsmValidationStructureTest {
         });
         
         runEpsilon(ImmutableList.of(
-                "BindingTargetIsValid|Binding of one way relation: bound (in: transferObject) must reference the type of or supertype of the mapping of the relation's target."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "BindingTargetIsValid|Binding of one way relation: bound (in: transferObject) must reference the type of or supertype of the mapping of the relation's target."), null);
     }
 
     @Test
@@ -1730,8 +1695,7 @@ public class EsmValidationStructureTest {
         });
         
         runEpsilon(ImmutableList.of(
-                "CardinalityMatchesBindingCardinality|Cardinality of mapped one way relation: binding (in: transferObject) must match the cardinality of its binding."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "CardinalityMatchesBindingCardinality|Cardinality of mapped one way relation: binding (in: transferObject) must match the cardinality of its binding."), null);
     }
 
     @Test
@@ -1773,8 +1737,7 @@ public class EsmValidationStructureTest {
         });
         
         runEpsilon(ImmutableList.of(
-                "ContainerIsNotEntityTypeIfMapped|One way relation: bound (in entity type: entityType) cannot be mapped."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "ContainerIsNotEntityTypeIfMapped|One way relation: bound (in entity type: entityType) cannot be mapped."), null);
     }
 
     @Test
@@ -1810,8 +1773,7 @@ public class EsmValidationStructureTest {
         });
         
         runEpsilon(ImmutableList.of(
-                "NotContainmentAndNotReverseCascadeDelete|Reverse cascade delete one way relation: relation (in: entityType) cannot be containment."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "NotContainmentAndNotReverseCascadeDelete|Reverse cascade delete one way relation: relation (in: entityType) cannot be containment."), null);
     }
     
     // twoWayRelationMember.evl
@@ -1847,8 +1809,7 @@ public class EsmValidationStructureTest {
         
         runEpsilon(
                 ImmutableList.of("PartnerIsNotSelf|Self partner relation found: thisRelation",
-                        "ValidPartnerType|Invalid partner relation: thisRelation of relation: thisRelation"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                        "ValidPartnerType|Invalid partner relation: thisRelation of relation: thisRelation"), null);
     }
 
     @Test
@@ -1895,8 +1856,7 @@ public class EsmValidationStructureTest {
                 ImmutableList.of("ValidPartnerRelations|Opposite partner relation of thatRelation must be thisRelation",
                         "ValidPartnerRelations|Opposite partner relation of thisRelation must be otherRelation",
                         "ValidPartnerType|Invalid partner relation: thisRelation of relation: otherRelation",
-                        "ValidPartnerRelations|Opposite partner relation of otherRelation must be thatRelation"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                        "ValidPartnerRelations|Opposite partner relation of otherRelation must be thatRelation"), null);
     }
 
     @Test
@@ -1937,8 +1897,7 @@ public class EsmValidationStructureTest {
         
         runEpsilon(
                 ImmutableList.of("ValidPartnerType|Invalid partner relation: thisRelation of relation: thatRelation",
-                        "ValidPartnerType|Invalid partner relation: thatRelation of relation: thisRelation"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                        "ValidPartnerType|Invalid partner relation: thatRelation of relation: thisRelation"), null);
     }
 
     @Test
@@ -2029,8 +1988,7 @@ public class EsmValidationStructureTest {
         runEpsilon(ImmutableList.of(
                 "TwoWayRelationContainerIsEntityType|Container of bidirectional association: thatRelation must be entity type",
                 "RelationOfEntityTypeTargetsEntityType|"
-                + "Target of relation: thisRelation must be entity type, because its container is entity type."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                + "Target of relation: thisRelation must be entity type, because its container is entity type."), null);
     }
     
     @Test
@@ -2072,8 +2030,7 @@ public class EsmValidationStructureTest {
             r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
         });
         
-        runEpsilon(ImmutableList.of("TwoWayRelationIsNotComposition|Bidirectional association: thisRelation(in: e1) cannot be composition."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+        runEpsilon(ImmutableList.of("TwoWayRelationIsNotComposition|Bidirectional association: thisRelation(in: e1) cannot be composition."), null);
     }
     
     @Test
@@ -2117,8 +2074,7 @@ public class EsmValidationStructureTest {
         
         runEpsilon(ImmutableList.of(
                 "AggregationOnBothSidesAreNotAllowed|Partner of bidirectional association: thatRelation(in: that) cannot be aggregation.",
-                "AggregationOnBothSidesAreNotAllowed|Partner of bidirectional association: thisRelation(in: this) cannot be aggregation."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "AggregationOnBothSidesAreNotAllowed|Partner of bidirectional association: thisRelation(in: this) cannot be aggregation."), null);
     }
 
     // entitySequence.evl
@@ -2155,8 +2111,7 @@ public class EsmValidationStructureTest {
 
         esmModel.addContent(m);
         runEpsilon(ImmutableList.of("InheritedAndOwnSequenceNameIsUniqueInEntityType|"
-                + "Entity sequence: entityType.Member1 has the same name as inherited content(s)"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                + "Entity sequence: entityType.Member1 has the same name as inherited content(s)"), null);
     }
 
     // sequence.evl
@@ -2179,8 +2134,7 @@ public class EsmValidationStructureTest {
         esmModel.addContent(m);
         runEpsilon(
                 ImmutableList.of(
-                        "ValidInitialValue|Initial value of sequence: sequence must be greater than or equal to zero"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                        "ValidInitialValue|Initial value of sequence: sequence must be greater than or equal to zero"), null);
     }
 
     @Test
@@ -2200,8 +2154,7 @@ public class EsmValidationStructureTest {
         Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, numeric)).build();
 
         esmModel.addContent(m);
-        runEpsilon(ImmutableList.of("ValidIncrement|Increment of sequence: sequence must be greater than zero"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+        runEpsilon(ImmutableList.of("ValidIncrement|Increment of sequence: sequence must be greater than zero"), null);
     }
 
     @Test
@@ -2227,8 +2180,7 @@ public class EsmValidationStructureTest {
 
         esmModel.addContent(m);
         runEpsilon(ImmutableList.of(
-                "ValidMaximumValue|Maximum value of sequence: sequence must be greater than or equal to the sum of initial value and increment"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "ValidMaximumValue|Maximum value of sequence: sequence must be greater than or equal to the sum of initial value and increment"), null);
     }
 
     // constraint.evl
@@ -2266,8 +2218,7 @@ public class EsmValidationStructureTest {
         esmModel.addContent(m);
         runEpsilon(
                 ImmutableList.of("InheritedAndOwnConstraintNameIsUniqueInEntityType|"
-                        + "Constraint: entityType.member has the same name as inherited content(s)"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                        + "Constraint: entityType.member has the same name as inherited content(s)"), null);
     }
 
     // transferObjectType.evl
@@ -2428,8 +2379,7 @@ public class EsmValidationStructureTest {
                 "InheritedNonStaticOperationParametersAreValid|Inherited operations of child2 must have the same parameters.",
                 "InheritedStaticAndNonStaticOperationNamesAreUnique|child2 is inheriting static and non static operations of the same name.",
                 "NeedToOverrideMultipleNonStaticOperationImplementations|Operations in child2 must be implemented, because more than one implementations of the same operations are inherited: operationToOverride, operation",
-                "NeedToOverrideMultipleStaticOperationImplementations|Static operations in child2 must be implemented, because more than one implementations of the same operations are inherited"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "NeedToOverrideMultipleStaticOperationImplementations|Static operations in child2 must be implemented, because more than one implementations of the same operations are inherited"), null);
     }
 
     @Test
@@ -2795,8 +2745,7 @@ public class EsmValidationStructureTest {
         
         runEpsilon(ImmutableList.of(
                 "AllRequiredFeaturesHaveBindingIfCreatable|orderItem1 is used by create operation and excludes required features: unitPrice, quantity, products",
-                "BindingIsDefinedIfMapped|Mapped data member: quantity (in: orderItem2) must have binding."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "BindingIsDefinedIfMapped|Mapped data member: quantity (in: orderItem2) must have binding."), null);
     }
     
     @Test
@@ -2858,8 +2807,7 @@ public class EsmValidationStructureTest {
         runEpsilon(
                 ImmutableList.of(
                         "AggregationOnBothSidesAreNotAllowed|Circular aggregation found on relation: M::thisTransfer.thisBound <-> M::thatTransfer.thatBound referencing the same bidirectional association",
-                        "AggregationOnBothSidesAreNotAllowed|Circular aggregation found on relation: M::thatTransfer.thatBound <-> M::thisTransfer.thisBound referencing the same bidirectional association"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                        "AggregationOnBothSidesAreNotAllowed|Circular aggregation found on relation: M::thatTransfer.thatBound <-> M::thisTransfer.thisBound referencing the same bidirectional association"), null);
     }
     
     @Test
@@ -2920,8 +2868,7 @@ public class EsmValidationStructureTest {
         });
         
         runEpsilon(ImmutableList.of(
-                "TargetIsNotAbstractIfCreateable|Creatable relation's (items) target must be mapped to non abstract entity type: orderDetail"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "TargetIsNotAbstractIfCreateable|Creatable relation's (items) target must be mapped to non abstract entity type: orderDetail"), null);
     }
     
     @Test
@@ -2972,8 +2919,7 @@ public class EsmValidationStructureTest {
         
         runEpsilon(ImmutableList.of(
                 "DerivedRelationIsSingleOrCollection|Derived relation relation in order can not be required.",
-                "DerivedDataMemberCannotBeRequired|Derived data member: nameToUpperCase in: order cannot be required."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "DerivedDataMemberCannotBeRequired|Derived data member: nameToUpperCase in: order cannot be required."), null);
     }
     
     @Test

@@ -73,8 +73,7 @@ public class EsmValidationNamespaceTest {
 
         esmModel.addContent(a);
         esmModel.addContent(b);
-        runEpsilon(ImmutableList.of("StandaloneModelLoadedOnly|Standalone models are supported only"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+        runEpsilon(ImmutableList.of("StandaloneModelLoadedOnly|Standalone models are supported only"), null);
     }
 
     // namedElement.evl
@@ -88,8 +87,7 @@ public class EsmValidationNamespaceTest {
 
         esmModel.addContent(m);
         runEpsilon(ImmutableList.of(
-                "ElementNameNotEmpty|Named element name must contain at least one character. Zero length name found in M"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "ElementNameNotEmpty|Named element name must contain at least one character. Zero length name found in M"), null);
     }
 
     @Test
@@ -102,8 +100,7 @@ public class EsmValidationNamespaceTest {
         esmModel.addContent(m);
         runEpsilon(
                 ImmutableList.of("NamedElementNameContainsValidCharacters|Named element's name can only contain "
-                        + "English letters (A-Z, a-z), digits (0-9) and underscore characters (_): string$string"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                        + "English letters (A-Z, a-z), digits (0-9) and underscore characters (_): string$string"), null);
     }
 
     @Test
@@ -116,8 +113,7 @@ public class EsmValidationNamespaceTest {
         esmModel.addContent(m);
         runEpsilon(ImmutableList
                         .of("NamedElementNameCannotContainSubsequentUnderscores|Named element's name cannot contain "
-                                + "two subsequent underscore characters: str__ing"),
-                        ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                                + "two subsequent underscore characters: str__ing"), null);
     }
 
     @Test
@@ -129,7 +125,7 @@ public class EsmValidationNamespaceTest {
 
         esmModel.addContent(m);
         runEpsilon(ImmutableList.of("NamedElementNameFirstCharacterMustBeALetter|Named element's name must start "
-                + "with an English letter: 0string"), ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                + "with an English letter: 0string"), null);
     }
 
     @Test
@@ -139,8 +135,7 @@ public class EsmValidationNamespaceTest {
         Model m = ModelBuilder.create().withName("M").withElements(ImmutableList.of(stringType)).build();
         esmModel.addContent(m);
         runEpsilon(ImmutableList.of("NamedElementNameLastCharacterCannotBeUnderscore|Named element's name must end "
-                + "with an English letter or a digit: string_"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                + "with an English letter or a digit: string_"), null);
     }
 
     @Test
@@ -150,7 +145,7 @@ public class EsmValidationNamespaceTest {
 
         esmModel.addContent(p);
         runEpsilon(ImmutableList.of("NamedElementHasContainer|Named element p has no container"),
-                Collections.emptyList());
+                null);
     }
 
     @Test

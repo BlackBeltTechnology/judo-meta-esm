@@ -144,7 +144,7 @@ public class EsmValidationAccesspointTest {
 
         esmModel.addContent(model);
         runEpsilon(ImmutableList.of("ClaimAttributesAreMembersOfPrincipal|Attributes referenced by claims must be members of the principal of actor type: actor"),
-                Collections.emptyList());
+                null);
     }
     
     @Test
@@ -200,7 +200,7 @@ public class EsmValidationAccesspointTest {
 
         esmModel.addContent(model);
         runEpsilon(ImmutableList.of("RealmIsDefinedIfNotAnonymous|Realm must be defined for non anonymous actor type: actor"),
-                Collections.emptyList());
+                null);
     }
 
     @Test
@@ -281,7 +281,7 @@ public class EsmValidationAccesspointTest {
                                 "GetterMustBeSetIfTypeIsDerived|Getter expression must be set if access: entity2 is derived.",
                                 "ManagedActorsUsernameOrEmailClaimIsSpecified|Managed actor: actor must have a USERNAME or an EMAIL claim specified.",
                                 "AtLeastOneClaimAttributeIsIdentifier|At least one claim of actor type: actor must reference an identifier"),
-                Collections.emptyList());
+                null);
     }
     
     @Test
@@ -367,7 +367,7 @@ public class EsmValidationAccesspointTest {
         runEpsilon(ImmutableList.of(
                 "AllClaimsAreReferencingDifferentAttributes|EMAIL and UNDEFINED claims of actor type: model must reference different attributes, but the following attributes are referenced by more than one claims: AP.email",
                 "ClaimOfMappedActorIsValidMapped|Claim attribute: id of mapped actor: model must be mapped to identifier or derived."),
-                Collections.emptyList());
+                null);
     }
     
     @Test
@@ -492,7 +492,7 @@ public class EsmValidationAccesspointTest {
         esmModel.addContent(model);
         runEpsilon(ImmutableList.of("OnlyOneEmailClaimIsDefined|Only one EMAIL claim can be defined, but actor type actor has more than one: AP.email, AP.id",
                 "OnlyOneUsernameClaimIsDefined|Only one USERNAME claim can be defined, but actor type actor has more than one: AP.email2, AP.id2"),
-                Collections.emptyList());
+                null);
     }
     
        @Test

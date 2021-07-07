@@ -91,8 +91,7 @@ public class EsmValidationOperationTest {
         Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, numeric)).build();
 
         esmModel.addContent(m);
-        runEpsilon(ImmutableList.of("AbstractOperationBelongsToAbstractEntityType|Container of abstract operation: entityType.operation must be an abstract entity type"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+        runEpsilon(ImmutableList.of("AbstractOperationBelongsToAbstractEntityType|Container of abstract operation: entityType.operation must be an abstract entity type"), null);
     }
     
     @Test
@@ -464,7 +463,7 @@ public class EsmValidationOperationTest {
                 "BindingOfMappedOperationIsValid|Binding of mapped operation: mapped.bound2d must be the name of a non static operation in the mapping of the referencing transfer object type",
                 "BindingOfMappedOperationIsValid|Binding of mapped operation: mapped.bound3c must be the name of a non static operation in the mapping of the referencing transfer object type",
                 "BindingOfMappedOperationIsValid|Binding of mapped operation: mapped.bound1 must be the name of a non static operation in the mapping of the referencing transfer object type"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                null);
     }
     
     @Test
@@ -639,7 +638,7 @@ public class EsmValidationOperationTest {
                 "OverridingOperationWithValidParameters|Operation: child.operation4 cannot override operations.",
                 "FaultCardinalityIsValid|Cardinality of fault parameter: parent.operation7.fault2 must be 1..1",
                 "FaultCardinalityIsValid|Cardinality of fault parameter: parent.operation8.fault1 must be 1..1"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                null);
     }
     
     @Test
@@ -702,7 +701,7 @@ public class EsmValidationOperationTest {
         runEpsilon(ImmutableList.of(
                 "InheritedNamesAndOwnStaticOperationNameAreUnique|Static operation: child.static has the same name as inherited content(s)",
                 "InheritedNamesAndOwnStaticOperationNameAreUnique|Static operation: child.operation has the same name as inherited content(s)"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                null);
     }
     
     @Test
@@ -762,7 +761,7 @@ public class EsmValidationOperationTest {
                 "InstanceOperationHasImplementation|Instance operation: mapping.initOne must have implementation",
                 "StaticOperationHasImplementation|Static operation: transfer.initTwoStatic must have implementation",
                 "StaticOperationHasImplementation|Static operation: mapping.initOneStatic must have implementation"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                null);
     }
     
     @Test
@@ -860,7 +859,7 @@ public class EsmValidationOperationTest {
                 "OperationNameIsNotSetter|Name of operation entityType.setRelation2 cannot be an attribute or relation setter.",
                 "OperationNameIsNotGetter|Name of operation entityType.getattribute1 cannot be an attribute or relation getter.",
                 "OperationNameIsNotSetter|Name of operation entityType.setRelation1 cannot be an attribute or relation setter."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                null);
     }
     
     @Test
@@ -909,7 +908,7 @@ public class EsmValidationOperationTest {
         esmModel.addContent(m);
         runEpsilon(ImmutableList.of(
                 "StaticOperationIsNotOverridenByNonStaticOperation|Non-static operation: child.static cannot override static operation."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                null);
     }
     
     private static void decorateWithIdAttribute(EntityType entityType, NumericType type) {

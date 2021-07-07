@@ -310,7 +310,7 @@ public class EsmValidationUITest {
                 "OperationIsMappedToOneOperationForm|Operation: E1.operation1 of operation form Model::E1::E1Form::g1::operation1 is referenced by other operation forms.",
                 "RelationFeatureIsMappedToOneReferenceField|Reference: relation1 of reference field Model::E1::E1Form::g1::relation1 is referenced by other reference fields.",
                 "OperationIsMappedToOneOperationForm|Operation: E1.operation1 of operation form Model::E1::E1Form::operation1 is referenced by other operation forms."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                null);
     }
 
     @Test
@@ -450,8 +450,7 @@ public class EsmValidationUITest {
                 "EnabledByIsBooleanType|Enabled By condition must be a boolean attribute of the root type: E1 (component: Model::E1::E1View::relation1)",
                 "EnabledByIsBooleanType|Enabled By condition must be a boolean attribute of the root type: E1 (component: Model::E1::E1View::attribute)",
                 "EnabledByIsValid|Enabled By condition must be an attribute of the root type: E1 (component: Model::E1::E1View::enabler)"),
-
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                null);
     }
     
     @Test
@@ -513,6 +512,6 @@ public class EsmValidationUITest {
 
         esmModel.addContent(model);
         runEpsilon(ImmutableList.of("ExposedTransferObjectTableHasColumns|Columns are not defined for the viewable table of object. (actor.objects)"),
-                Collections.emptyList());
+                null);
     }
 }

@@ -77,7 +77,7 @@ public class EsmValidationTypeTest {
         
         esmModel.addContent(model);
         
-        runEpsilon(ImmutableList.of("ValidMaxLength|MaxLength must be greater than 0: " + str.getName()),ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+        runEpsilon(ImmutableList.of("ValidMaxLength|MaxLength must be greater than 0: " + str.getName()), null);
     }
     
     @Test
@@ -96,7 +96,7 @@ public class EsmValidationTypeTest {
         
         esmModel.addContent(model);
         
-        runEpsilon(ImmutableList.of("MaxLengthIsNotTooLarge|MaxLength must be less than/equals to 4000: " + str.getName()),ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+        runEpsilon(ImmutableList.of("MaxLengthIsNotTooLarge|MaxLength must be less than/equals to 4000: " + str.getName()), null);
     }
     
     @Test
@@ -121,7 +121,7 @@ public class EsmValidationTypeTest {
         
         esmModel.addContent(model);
         
-        runEpsilon(ImmutableList.of("ValidRegex|Invalid regular expression of " + invalidStringType.getName()),ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+        runEpsilon(ImmutableList.of("ValidRegex|Invalid regular expression of " + invalidStringType.getName()), null);
     }
     
     @Test
@@ -142,7 +142,7 @@ public class EsmValidationTypeTest {
         esmModel.addContent(model);
         
         runEpsilon(ImmutableList.of("ScaleIsLowerThanPrecision|Scale (" + n.getScale() + ") of type '" + n.getName() + "' must be less than precision (" + n.getPrecision() + ")"
-                ),ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                ), null);
     }
     
     @Test
@@ -162,7 +162,7 @@ public class EsmValidationTypeTest {
         
         esmModel.addContent(model);
         
-        runEpsilon(ImmutableList.of("ValidScale|Scale (" + n.getScale() + ") of type '" + n.getName() + "' must be at least 0"),ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+        runEpsilon(ImmutableList.of("ValidScale|Scale (" + n.getScale() + ") of type '" + n.getName() + "' must be at least 0"), null);
     }
     
     @Test
@@ -192,7 +192,7 @@ public class EsmValidationTypeTest {
         esmModel.addContent(model);
         
         runEpsilon(ImmutableList.of("NamedElementIsUniqueInItsContainer|Named element " + enumMember1.getName() + " is not unique in its container",
-                "NamedElementIsUniqueInItsContainer|Named element " + enumMember2.getName() + " is not unique in its container"),ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "NamedElementIsUniqueInItsContainer|Named element " + enumMember2.getName() + " is not unique in its container"), null);
     }
     
     @Test
@@ -222,7 +222,7 @@ public class EsmValidationTypeTest {
         esmModel.addContent(model);
         
         runEpsilon(ImmutableList.of("EnumerationMemberValueIsUnique|Enum member numbers of enum type '" + enumeration.getName() + "' are not unique, conflicting ordinal number: " + enumMember1.getOrdinal(),
-                "EnumerationMemberValueIsUnique|Enum member numbers of enum type '" + enumeration.getName() + "' are not unique, conflicting ordinal number: " + enumMember2.getOrdinal()),ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));        
+                "EnumerationMemberValueIsUnique|Enum member numbers of enum type '" + enumeration.getName() + "' are not unique, conflicting ordinal number: " + enumMember2.getOrdinal()), null);        
     }
     
     @Test
@@ -260,7 +260,7 @@ public class EsmValidationTypeTest {
         esmModel.addContent(enumMemberBad);
         
         runEpsilon(ImmutableList.of("NamedElementHasContainer|Named element enumMemberBad has no container"),
-                Collections.emptyList());
+                null);
       
     }
     
@@ -275,6 +275,6 @@ public class EsmValidationTypeTest {
         
         runEpsilon(ImmutableList.of(
                 "TimeStampBaseUnitIsValid|Base unit of timestamp type: weekTimestamp is invalid."),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                null);
     }
 }

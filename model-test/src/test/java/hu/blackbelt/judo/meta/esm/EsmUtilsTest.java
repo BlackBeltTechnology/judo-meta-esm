@@ -149,7 +149,7 @@ public class EsmUtilsTest {
 
         esmModel.addContent(m);
         
-        runEpsilon(Collections.emptyList(), ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+        runEpsilon(Collections.emptyList(), null);
         EList<Operation> inheritedNonAbstractOperationsByName = EsmUtils.getInheritedNonAbstractOperationsByName(child, operationName);
         assertEquals(2, inheritedNonAbstractOperationsByName.size());
     }
@@ -266,7 +266,7 @@ public class EsmUtilsTest {
         });
         
         runEpsilon(ImmutableList.of("AllRequiredFeaturesHaveBindingIfCreatable|orderInfo is used by create operation and excludes required features: moreDetails"),
-                Collections.emptyList());
+                null);
 
         Set<String> actual = EsmUtils.getUnboundRequiredFeaturesOfMappingTarget(orderItem);
         Set<String> expected = new HashSet<>();
@@ -691,7 +691,7 @@ public class EsmUtilsTest {
         
         esmModel.addContent(m);
         
-        runEpsilon(Collections.emptyList(), ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+        runEpsilon(Collections.emptyList(), null);
         
         Set<TransferObjectType> descentantsE1 = esmUtils.getAllDescendantsOfTransferObjectType(e1);
         assertEquals(2, descentantsE1.size());

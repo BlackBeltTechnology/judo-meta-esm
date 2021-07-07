@@ -74,8 +74,7 @@ public class EsmValidationMeasureTest {
 
         esmModel.addContent(model);
 
-        runEpsilon(ImmutableList.of("NoCircularReferencesOfMeasureWithTerms|Derived measure definition m is recursive"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+        runEpsilon(ImmutableList.of("NoCircularReferencesOfMeasureWithTerms|Derived measure definition m is recursive"), null);
     }
     
     @Test
@@ -127,8 +126,7 @@ public class EsmValidationMeasureTest {
         esmModel.addContent(model);
 
         runEpsilon(ImmutableList.of("MeasureSymbolIsUnique|Measure symbol is not unique: m (measure: m1)",
-                "MeasureSymbolIsUnique|Measure symbol is not unique: m (measure: m2)"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "MeasureSymbolIsUnique|Measure symbol is not unique: m (measure: m2)"), null);
     }
     
     //unit.evl
@@ -181,8 +179,7 @@ public class EsmValidationMeasureTest {
         esmModel.addContent(model);
 
         runEpsilon(ImmutableList.of("UnitSymbolIsUniqueInMeasure|Unit symbol: u of unit: unit1 of measure: m is not unique",
-                "UnitSymbolIsUniqueInMeasure|Unit symbol: u of unit: unit2 of measure: m is not unique"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+                "UnitSymbolIsUniqueInMeasure|Unit symbol: u of unit: unit2 of measure: m is not unique"), null);
     }
     
     //durationUnit.evl
@@ -198,8 +195,7 @@ public class EsmValidationMeasureTest {
 
         esmModel.addContent(model);
 
-        runEpsilon(ImmutableList.of("MicrosecondRateIsValid|Rate of microsecond (micro) temporal measure unit is invalid"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+        runEpsilon(ImmutableList.of("MicrosecondRateIsValid|Rate of microsecond (micro) temporal measure unit is invalid"), null);
     }
     
     @Test
@@ -214,8 +210,7 @@ public class EsmValidationMeasureTest {
 
         esmModel.addContent(model);
 
-        runEpsilon(ImmutableList.of("MillisecondRateIsValid|Rate of millisecond (milli) temporal measure unit is invalid"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+        runEpsilon(ImmutableList.of("MillisecondRateIsValid|Rate of millisecond (milli) temporal measure unit is invalid"), null);
     }
     
     @Test
@@ -231,8 +226,7 @@ public class EsmValidationMeasureTest {
 
         esmModel.addContent(model);
 
-        runEpsilon(ImmutableList.of("SecondRateIsValid|Rate of second (second) temporal measure unit is invalid"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+        runEpsilon(ImmutableList.of("SecondRateIsValid|Rate of second (second) temporal measure unit is invalid"), null);
     }
     
     @Test
@@ -249,8 +243,7 @@ public class EsmValidationMeasureTest {
 
         esmModel.addContent(model);
 
-        runEpsilon(ImmutableList.of("MinuteRateIsValid|Rate of minute (minute) temporal measure unit is invalid"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+        runEpsilon(ImmutableList.of("MinuteRateIsValid|Rate of minute (minute) temporal measure unit is invalid"), null);
     }
     
     @Test
@@ -268,8 +261,7 @@ public class EsmValidationMeasureTest {
 
         esmModel.addContent(model);
 
-        runEpsilon(ImmutableList.of("HourRateIsValid|Rate of hour (hour) temporal measure unit is invalid"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+        runEpsilon(ImmutableList.of("HourRateIsValid|Rate of hour (hour) temporal measure unit is invalid"), null);
     }
     
     @Test
@@ -283,8 +275,7 @@ public class EsmValidationMeasureTest {
 
         esmModel.addContent(model);
 
-        runEpsilon(ImmutableList.of("DayRateIsValid|Rate of day (day) temporal measure unit is invalid"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+        runEpsilon(ImmutableList.of("DayRateIsValid|Rate of day (day) temporal measure unit is invalid"), null);
     }
     
     @Test
@@ -299,7 +290,6 @@ public class EsmValidationMeasureTest {
 
         esmModel.addContent(model);
 
-        runEpsilon(ImmutableList.of("WeekRateIsValid|Rate of week (week) temporal measure unit is invalid"),
-                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+        runEpsilon(ImmutableList.of("WeekRateIsValid|Rate of week (week) temporal measure unit is invalid"), null);
     }
 }
