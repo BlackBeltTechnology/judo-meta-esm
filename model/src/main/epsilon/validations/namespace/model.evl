@@ -1,7 +1,12 @@
 context ESM!Model {
-	// standalone models are supported only, loading multiple JUDO models (that are referencing to each other) is not supported
-	constraint StandaloneModelLoadedOnly {
-	   check: ESM!Model.all().size() == 1
-	   message: "Standalone models are supported only"
-	}
+    // standalone models are supported only, loading multiple JUDO models (that are referencing to each other) is not supported
+    constraint StandaloneModelLoadedOnly {
+       check: ESM!Model.all().size() == 1
+       message: "Standalone models are supported only"
+    }
+    
+    critique AtLeastOneActorIsDefined {
+       check: ESM!ActorType.all().size() > 0
+       message: "At least one Actor should be defined."
+    }
 }
