@@ -325,9 +325,13 @@
         <genOperations ecoreOperation="esm.ecore#//structure/OneWayRelationMember/isDerived"
             body="if (this.getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED) return true;&#xA;if (this.getBinding() != null &amp;&amp; this.getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.MAPPED &amp;&amp; this.getBinding().getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED) return true;&#xA;return false;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/OneWayRelationMember/isCreateAllowed"
-            body="if (this.isDerived()) return false;&#xA;return super.isCreateAllowed();"/>
+            body="if (this.isDerived() || this.getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.TRANSIENT) return false;&#xA;return super.isCreateAllowed();"/>
         <genOperations ecoreOperation="esm.ecore#//structure/OneWayRelationMember/isComposition"
             body="if (this.getRelationKind() == hu.blackbelt.judo.meta.esm.structure.RelationKind.COMPOSITION) return true;&#xA;if (this.isValidMapping() &amp;&amp; this.getBinding().isComposition()) return true;&#xA;return false;"/>
+        <genOperations ecoreOperation="esm.ecore#//structure/OneWayRelationMember/isUpdateAllowed"
+            body="if (this.getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.TRANSIENT) return false;&#xA;return super.isUpdateAllowed();"/>
+        <genOperations ecoreOperation="esm.ecore#//structure/OneWayRelationMember/isDeleteAllowed"
+            body="if (this.getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.TRANSIENT) return false;&#xA;return super.isDeleteAllowed();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/Generalization"/>
       <genClasses ecoreClass="esm.ecore#//structure/ClassReference">
