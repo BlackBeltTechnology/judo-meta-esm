@@ -179,7 +179,7 @@
         <genOperations ecoreOperation="esm.ecore#//structure/ReferenceTypedElement/isUpdateAllowed"
             body="if (this.getTarget() == null) return false;&#xA;if (this.isTargetDefinedCRUD()) return this.getTarget().isUpdateable();&#xA;return this.isUpdateable();"/>
         <genOperations ecoreOperation="esm.ecore#//structure/ReferenceTypedElement/isDeleteAllowed"
-            body="if (this.getTarget() == null) return false;&#xA;if (this.isTargetDefinedCRUD()) return this.getTarget().isDeleteable();&#xA;return this.isDeleteable();"/>
+            body="if (this.getLower() == this.getUpper()) return false;    &#xA;if (this.getTarget() == null) return false;&#xA;if (this.isTargetDefinedCRUD()) return this.getTarget().isDeleteable();&#xA;return this.isDeleteable();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/StaticNavigation">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/StaticNavigation/getterExpression"/>

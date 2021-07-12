@@ -1291,7 +1291,6 @@ public class EsmUtils {
                 (!GENERATE_CRUD_OPERATIONS_BASED_ON_FLAGS || getAllContents(transferObjectType, ReferenceTypedElement.class)
                         .anyMatch(r -> r.getTarget().getSelfAndAllSuperClasses().contains(transferObjectType)
                                 && r.isDeleteAllowed()
-                                && (r.getLower() < r.getUpper() || r.getUpper() == -1)
                         ));
     }
 
