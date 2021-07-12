@@ -1252,6 +1252,7 @@ public class EsmUtils {
                 (referenceTypedElement instanceof RelationFeature)
                         && (MemberType.STORED.equals(((RelationFeature) referenceTypedElement).getMemberType()) ||
                         MemberType.MAPPED.equals(((RelationFeature) referenceTypedElement).getMemberType())
+                                && ((RelationFeature) referenceTypedElement).getBinding() != null
                                 && (MemberType.STORED.equals((((RelationFeature) referenceTypedElement).getBinding()).getMemberType())
                         ))
                         && (referenceTypedElement.eContainer() instanceof TransferObjectType)
@@ -1259,7 +1260,9 @@ public class EsmUtils {
                 && (referenceTypedElement.getTarget() instanceof TransferObjectType)
                 && (referenceTypedElement.getLower() < referenceTypedElement.getUpper() || referenceTypedElement.getUpper() == -1)
                 && ((TransferObjectType) referenceTypedElement.getTarget()).getMapping() != null
-                && (!GENERATE_CRUD_OPERATIONS_BASED_ON_FLAGS || referenceTypedElement.isCreateAllowed())
+                && (!GENERATE_CRUD_OPERATIONS_BASED_ON_FLAGS || 
+                        ((referenceTypedElement.isTargetDefinedCRUD() && referenceTypedElement.getTarget().isCreateable()) ||
+                        (!referenceTypedElement.isTargetDefinedCRUD() && referenceTypedElement.isCreateable())))
                 && !referenceTypedElement.getTarget().isAbstract();
     }
 

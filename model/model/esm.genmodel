@@ -175,7 +175,7 @@
         <genOperations ecoreOperation="esm.ecore#//structure/ReferenceTypedElement/getCRUDLabel"
             body="String tmp = &quot;&quot;;&#xA;&#xA;if (this.isCreateAllowed() || this.isUpdateAllowed() || this.isDeleteAllowed()) {&#xA;&#x9;tmp += &quot;{&quot;;&#xA;&#x9;if (this.isCreateAllowed()) tmp += &quot;C&quot;;&#xA;&#x9;if (this.isCreateAllowed() &amp;&amp; (this.isUpdateAllowed() || this.isDeleteAllowed())) tmp += &quot;,&quot;;&#xA;&#xA;&#x9;if (this.isUpdateAllowed()) tmp += &quot;U&quot;;&#xA;&#x9;if (this.isUpdateAllowed() &amp;&amp; this.isDeleteAllowed()) tmp += &quot;,&quot;;&#xA;&#xA;&#x9;if (this.isDeleteAllowed()) tmp += &quot;D&quot;;&#xA;&#x9;tmp += &quot;}&quot;; &#xA;}&#xA;&#xA;return tmp;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/ReferenceTypedElement/isCreateAllowed"
-            body="if (this.getTarget() == null) return false;&#xA;if (this.getTarget().isAbstract()) return false;&#xA;if (this.isTargetDefinedCRUD()) return this.getTarget().isCreateable();&#xA;return this.isCreateable();"/>
+            body="return hu.blackbelt.judo.meta.esm.runtime.EsmUtils.isCreateSupported(this);"/>
         <genOperations ecoreOperation="esm.ecore#//structure/ReferenceTypedElement/isUpdateAllowed"
             body="if (this.getTarget() == null) return false;&#xA;if (this.isTargetDefinedCRUD()) return this.getTarget().isUpdateable();&#xA;return this.isUpdateable();"/>
         <genOperations ecoreOperation="esm.ecore#//structure/ReferenceTypedElement/isDeleteAllowed"
@@ -279,6 +279,10 @@
             body="return false;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/getDescription"
             body="String description = super.getDescription();&#xA;description += &quot; Target: &quot; + this.getTarget().getFQName() + &quot; \n&quot;;&#xA;description += &quot; Cardinality: &quot; + this.getCardinalityLabel() + &quot; \n&quot;;&#xA;description += &quot; Default value: &quot; + this.getDefaultExpression() + &quot; \n&quot;;&#xA;description += &quot; Read-only: &quot; + this.isReadOnly() + &quot; \n&quot;;&#xA;description += &quot; Create is allowed: &quot; + this.isCreateAllowed() + &quot; \n&quot;;&#xA;description += &quot; Update is allowed: &quot; + this.isUpdateAllowed() + &quot; \n&quot;;&#xA;description += &quot; Delete is allowed: &quot; + this.isDeleteAllowed() + &quot; \n&quot;;&#xA;return description;"/>
+        <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/isUpdateAllowed"
+            body="if (this.getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.TRANSIENT) return false;&#xA;return super.isUpdateAllowed();"/>
+        <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/isDeleteAllowed"
+            body="if (this.getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.TRANSIENT) return false;&#xA;return super.isDeleteAllowed();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/DataFeature">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/DataFeature/defaultExpression"/>
@@ -324,14 +328,8 @@
             body="hu.blackbelt.judo.meta.esm.structure.TransferObjectType source = (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.eContainer();&#xA;hu.blackbelt.judo.meta.esm.structure.TransferObjectType target = (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.getTarget();&#xA;&#xA;return this.getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.MAPPED &amp;&amp; this.getBinding() != null &amp;&amp; target.isMapped() &amp;&amp; source.isMapped() &amp;&amp; source.getMapping().getTarget().getAllRelations().contains(this.getBinding()) &amp;&amp; this.getBinding().getTarget() == target.getMapping().getTarget() &amp;&amp; this.getLower() == this.getBinding().getLower() &amp;&amp; this.getUpper() == this.getBinding().getUpper();"/>
         <genOperations ecoreOperation="esm.ecore#//structure/OneWayRelationMember/isDerived"
             body="if (this.getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED) return true;&#xA;if (this.getBinding() != null &amp;&amp; this.getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.MAPPED &amp;&amp; this.getBinding().getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED) return true;&#xA;return false;"/>
-        <genOperations ecoreOperation="esm.ecore#//structure/OneWayRelationMember/isCreateAllowed"
-            body="if (this.isDerived() || this.getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.TRANSIENT) return false;&#xA;return super.isCreateAllowed();"/>
         <genOperations ecoreOperation="esm.ecore#//structure/OneWayRelationMember/isComposition"
             body="if (this.getRelationKind() == hu.blackbelt.judo.meta.esm.structure.RelationKind.COMPOSITION) return true;&#xA;if (this.isValidMapping() &amp;&amp; this.getBinding().isComposition()) return true;&#xA;return false;"/>
-        <genOperations ecoreOperation="esm.ecore#//structure/OneWayRelationMember/isUpdateAllowed"
-            body="if (this.getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.TRANSIENT) return false;&#xA;return super.isUpdateAllowed();"/>
-        <genOperations ecoreOperation="esm.ecore#//structure/OneWayRelationMember/isDeleteAllowed"
-            body="if (this.getMemberType() == hu.blackbelt.judo.meta.esm.structure.MemberType.TRANSIENT) return false;&#xA;return super.isDeleteAllowed();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/Generalization"/>
       <genClasses ecoreClass="esm.ecore#//structure/ClassReference">
