@@ -1354,7 +1354,8 @@ public class EsmUtils {
     }
 
     public static boolean isGetTemplateSupported(TransferObjectType transferObjectType) {
-            return getAllContents(transferObjectType, ReferenceTypedElement.class).anyMatch(r -> isCreateSupported(r) && r.getTarget().equals(transferObjectType));
+            return getAllContents(transferObjectType, ReferenceTypedElement.class).anyMatch(r -> isCreateSupported(r) && r.getTarget().equals(transferObjectType)) ||
+                    getAllContents(transferObjectType, Operation.class).filter(o -> o.getInput() != null).anyMatch(o -> o.getInput().getTarget().equals(transferObjectType));
     }
 
     public static Set<Container> getAllInnerFrameContainers(final Container container) {
