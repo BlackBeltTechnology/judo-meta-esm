@@ -49,7 +49,7 @@ context ESM!OperationForm {
         guard: esmUtils.isExposedByHumanActorKind(self.getRoot().eContainer())
         check: (self.label.isDefined() and self.label.trim().length() > 0 and self.showLabel) or
             (self.iconName.isDefined() and self.iconName.trim().length() > 0 and self.showIcon)
-        message: "No visible label and icon is defined for operation form: " + 
+        message: "Operation button has no visible label and icon: " + 
             self.getRoot().eContainer.name + "." + self.`operation` + " of operation form: " + self.getFQName()
     }
 }
