@@ -138,7 +138,11 @@ public class Services {
             });            
         }	
 	}
-	
+
+	public static boolean getValami() {
+		return true;
+	}
+
 	public static void buildListeners(Resource resource) {
 		boolean adapterAdded = false;
 		for (Adapter adapter : resource.eAdapters()) {
@@ -283,6 +287,10 @@ public class Services {
 		EntityType entity = StructureFactory.eINSTANCE.createEntityType();
 		self.getElements().add(entity);
 		entity.setName(entity.getUniqueName("Entity"));
+
+		entity.setCreateable(true);
+		entity.setUpdateable(true);
+		entity.setDeleteable(true);
 		
 		Mapping mapping = StructureFactory.eINSTANCE.createMapping();
 		mapping.setTarget(entity);
@@ -962,6 +970,7 @@ public class Services {
 			op.setOutput(output);
 			output.setName("output");
 			output.setTarget(target);
+			output.setLower(1);
 			output.setUpper(1);
 		}
 		

@@ -23,7 +23,7 @@
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="appliedAnnotations" upperBound="-1"
           eType="#//namespace/Annotation" eOpposite="#//namespace/Annotation/elements"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="documentation" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="documentation" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Namespace" abstract="true" eSuperTypes="#//namespace/Element">
       <eStructuralFeatures xsi:type="ecore:EReference" name="elements" upperBound="-1"
@@ -36,6 +36,8 @@
           defaultValueLiteral="$VERSION_PLACEHOLDER$"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="annotations" upperBound="-1"
           eType="#//namespace/Annotation" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="advanced" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Package" eSuperTypes="#//namespace/Namespace #//namespace/NamespaceElement"/>
     <eClassifiers xsi:type="ecore:EClass" name="NamespaceElement" abstract="true"
@@ -48,8 +50,8 @@
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Annotation">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" lowerBound="1"
-          eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="className" eType="ecore:EDataType http://www.eclipse.org/emf/2003/XMLType#//String"/>
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="className" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="elements" upperBound="-1"
           eType="#//namespace/NamedElement" eOpposite="#//namespace/NamedElement/appliedAnnotations"/>
     </eClassifiers>
@@ -548,6 +550,7 @@
       <eLiterals name="ABSTRACT" value="1"/>
       <eLiterals name="MAPPED" value="2"/>
       <eLiterals name="STATIC" value="3"/>
+      <eLiterals name="INITIALIZER" value="4" literal="INITIALIZER"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="OperationReference" abstract="true">
       <eOperations name="getMember" lowerBound="1" eType="#//operation/Operation"/>
