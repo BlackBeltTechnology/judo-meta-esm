@@ -119,6 +119,7 @@
         <genOperations ecoreOperation="esm.ecore#//type/FlatPrimitiveType/getClassDisplayLabel"
             body="return this.eClass().getName();"/>
       </genClasses>
+      <genClasses ecoreClass="esm.ecore#//type/BinaryType"/>
     </nestedGenPackages>
     <nestedGenPackages prefix="Structure" basePackage="hu.blackbelt.judo.meta.esm"
         resource="XMI" disposableProviderFactory="true" dataTypeConverters="true"
