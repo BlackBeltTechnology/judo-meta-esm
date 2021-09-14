@@ -276,15 +276,20 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="getterParameterType"
           eType="#//structure/TransferObjectType"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="OneWayRelationMember" eSuperTypes="#//structure/RelationFeature">
+    <eClassifiers xsi:type="ecore:EClass" name="OneWayRelationMember" eSuperTypes="#//structure/RelationFeature #//operation/ParameterTypesInterface">
       <eOperations name="isValidMapping" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isDerived" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isCreateAllowed" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isComposition" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="getInputType" eType="#//structure/TransferObjectType"/>
+      <eOperations name="setInputType">
+        <eParameters name="newInputType" eType="#//structure/TransferObjectType"/>
+      </eOperations>
       <eStructuralFeatures xsi:type="ecore:EReference" name="binding" eType="#//structure/RelationFeature"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="getterExpression" eType="#//expression/ReferenceExpression"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="getterParameterType"
           eType="#//structure/TransferObjectType"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="input" eType="#//operation/Parameter"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Generalization" eSuperTypes="#//structure/ClassReference"/>
     <eClassifiers xsi:type="ecore:EClass" name="ClassReference" abstract="true" eSuperTypes="#//namespace/Element">
