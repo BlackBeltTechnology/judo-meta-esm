@@ -29,7 +29,18 @@ public class EsmEpsilonValidator {
                                    EsmModel esmModel,
                                    URI scriptRoot,
                                    Collection<String> expectedErrors,
-                                   Collection<String> expectedWarnings) throws ScriptExecutionException, URISyntaxException, EsmModel.EsmValidationException {
+                                   Collection<String> expectedWarnings
+    ) throws ScriptExecutionException, URISyntaxException, EsmModel.EsmValidationException {
+        validateEsm(log, esmModel, scriptRoot, expectedErrors, expectedWarnings, false);
+    }
+
+    public static void validateEsm(Log log,
+                                   EsmModel esmModel,
+                                   URI scriptRoot,
+                                   Collection<String> expectedErrors,
+                                   Collection<String> expectedWarnings,
+                                   Boolean parallel
+    ) throws ScriptExecutionException, URISyntaxException, EsmModel.EsmValidationException {
 
         ExecutionContext executionContext = executionContextBuilder()
                 .log(log)
@@ -55,6 +66,7 @@ public class EsmEpsilonValidator {
                             .source(UriUtil.resolve("esm.evl", scriptRoot))
                             .expectedErrors(expectedErrors)
                             .expectedWarnings(expectedWarnings)
+                            .parallel(parallel)
                             .build());
         } catch (EvlScriptExecutionException ex) {
             log.error("EVL validation failed: " + ex.getMessage() +
