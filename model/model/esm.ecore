@@ -614,6 +614,7 @@
           defaultValueLiteral="1"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="fit" lowerBound="1" eType="#//ui/Fit"
           defaultValueLiteral="LOOSE"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="hiddenBy" eType="#//structure/DataFeature"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="Layout">
       <eLiterals name="HORIZONTAL"/>
