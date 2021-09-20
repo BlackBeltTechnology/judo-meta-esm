@@ -12,6 +12,7 @@ import hu.blackbelt.judo.meta.esm.accesspoint.Access;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorKind;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.structure.*;
+import hu.blackbelt.judo.meta.esm.type.BinaryType;
 import org.eclipse.emf.common.notify.Notifier;
 import org.eclipse.emf.common.util.BasicEList;
 import org.eclipse.emf.common.util.ECollections;
@@ -1290,6 +1291,23 @@ public class EsmUtils {
                                 && r.isDeleteAllowed()
                                 && (r.getLower() < r.getUpper() || r.getUpper() == -1)
                         ));
+    }
+
+    public static boolean isGetUploadTokenSupported(DataMember dataFeature) {
+        if (dataFeature.eContainer() instanceof TransferObjectType) {
+            return dataFeature.getDataType() instanceof BinaryType &&
+                    (isUpdateSupported((TransferObjectType) dataFeature.eContainer()) || getAllContents(dataFeature, ReferenceTypedElement.class)
+                            .anyMatch(r -> r.getTarget().getSelfAndAllSuperClasses().contains(dataFeature.eContainer()) &&
+                                    isCreateSupported(r)) ||
+                            isAggregatedByInputType((TransferObjectType) dataFeature.eContainer()))
+                    && (MemberType.STORED.equals(dataFeature.getMemberType()) ||
+                    MemberType.MAPPED.equals(dataFeature.getMemberType())
+                            && dataFeature.getBinding() instanceof DataMember
+                            && MemberType.STORED.equals(((DataMember) dataFeature.getBinding()).getMemberType()) ||
+                    MemberType.TRANSIENT.equals(dataFeature.getMemberType()));
+        } else {
+            throw new IllegalStateException("Unsupported attribute type");
+        }
     }
 
     public static boolean isSetReferenceSupported(RelationFeature relationFeature) {
