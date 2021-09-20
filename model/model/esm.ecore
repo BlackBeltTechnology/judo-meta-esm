@@ -38,6 +38,8 @@
           eType="#//namespace/Annotation" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="advanced" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="mimeTypes" upperBound="-1"
+          eType="#//namespace/MimeType" containment="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Package" eSuperTypes="#//namespace/Namespace #//namespace/NamespaceElement"/>
     <eClassifiers xsi:type="ecore:EClass" name="NamespaceElement" abstract="true"
@@ -54,6 +56,12 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="className" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="elements" upperBound="-1"
           eType="#//namespace/NamedElement" eOpposite="#//namespace/NamedElement/appliedAnnotations"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="MimeType">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="subType" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     </eClassifiers>
   </eSubpackages>
   <eSubpackages name="type" nsURI="http://blackbelt.hu/judo/meta/esm/type" nsPrefix="type">
@@ -112,7 +120,10 @@
         eSuperTypes="#//type/Primitive">
       <eOperations name="getClassDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="BinaryType" eSuperTypes="#//type/FlatPrimitiveType"/>
+    <eClassifiers xsi:type="ecore:EClass" name="BinaryType" eSuperTypes="#//type/FlatPrimitiveType">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="mimeTypes" lowerBound="1"
+          upperBound="-1" eType="#//namespace/MimeType"/>
+    </eClassifiers>
   </eSubpackages>
   <eSubpackages name="structure" nsURI="http://blackbelt.hu/judo/meta/esm/structure"
       nsPrefix="structure">
