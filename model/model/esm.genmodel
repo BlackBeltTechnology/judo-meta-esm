@@ -45,6 +45,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//namespace/Model/metaVersion"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//namespace/Model/annotations"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//namespace/Model/advanced"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//namespace/Model/mimeTypes"/>
         <genOperations ecoreOperation="esm.ecore#//namespace/Model/getDefaultPrimitive"
             body="hu.blackbelt.judo.meta.esm.namespace.NamedElement result = this.getElementByName(this.getName() + &quot;::types::String&quot;);&#xA;if (result != null &amp;&amp; result instanceof hu.blackbelt.judo.meta.esm.type.Primitive) return (hu.blackbelt.judo.meta.esm.type.Primitive)result;&#xA;return null;"/>
       </genClasses>
@@ -63,6 +64,10 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//namespace/Annotation/className"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//namespace/Annotation/elements"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//namespace/MimeType">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//namespace/MimeType/type"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//namespace/MimeType/subType"/>
       </genClasses>
     </nestedGenPackages>
     <nestedGenPackages prefix="Type" basePackage="hu.blackbelt.judo.meta.esm" resource="XMI"
@@ -119,7 +124,11 @@
         <genOperations ecoreOperation="esm.ecore#//type/FlatPrimitiveType/getClassDisplayLabel"
             body="return this.eClass().getName();"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//type/BinaryType"/>
+      <genClasses ecoreClass="esm.ecore#//type/BinaryType">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//type/BinaryType/mimeTypes"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//type/BinaryType/maxFileSize"/>
+      </genClasses>
     </nestedGenPackages>
     <nestedGenPackages prefix="Structure" basePackage="hu.blackbelt.judo.meta.esm"
         resource="XMI" disposableProviderFactory="true" dataTypeConverters="true"
