@@ -123,6 +123,8 @@
     <eClassifiers xsi:type="ecore:EClass" name="BinaryType" eSuperTypes="#//type/FlatPrimitiveType">
       <eStructuralFeatures xsi:type="ecore:EReference" name="mimeTypes" lowerBound="1"
           upperBound="-1" eType="#//namespace/MimeType"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxFileSize" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//ELong" defaultValueLiteral="0"/>
     </eClassifiers>
   </eSubpackages>
   <eSubpackages name="structure" nsURI="http://blackbelt.hu/judo/meta/esm/structure"
