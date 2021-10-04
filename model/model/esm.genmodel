@@ -556,6 +556,10 @@
       <genClasses ecoreClass="esm.ecore#//operation/Parameter">
         <genOperations ecoreOperation="esm.ecore#//operation/Parameter/getDisplayLabel"
             body="return this.getName() + &quot; : &quot; + this.getTarget().getName()+ this.getCardinalityLabel();&#xA;"/>
+        <genOperations ecoreOperation="esm.ecore#//operation/Parameter/isUpdateAllowed"
+            body="if (this.getTarget() == null) return false;&#xA;return this.getTarget().isUpdateable();"/>
+        <genOperations ecoreOperation="esm.ecore#//operation/Parameter/isDeleteAllowed"
+            body="if (this.getTarget() == null) return false;&#xA;return this.getTarget().isDeleteable();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//operation/Operation">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//operation/Operation/faults"/>
