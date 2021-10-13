@@ -32,6 +32,7 @@ import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
+import hu.blackbelt.judo.meta.esm.operation.Parameter;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
@@ -1277,6 +1278,8 @@ public class EsmUtils {
                 (!GENERATE_CRUD_OPERATIONS_BASED_ON_FLAGS || getAllContents(transferObjectType, ReferenceTypedElement.class)
                         .anyMatch(r -> r.getTarget().getSelfAndAllSuperClasses().contains(transferObjectType)
                                 && r.isUpdateAllowed()
+                                && ((r instanceof StaticNavigation || r instanceof Access || r instanceof RelationFeature) || 
+                                (r instanceof Parameter) && getAllContents(transferObjectType, Operation.class).anyMatch(o -> r.equals(o.getOutput())))
                         ));
     }
 
@@ -1286,10 +1289,13 @@ public class EsmUtils {
 
     public static boolean isDeleteSupported(TransferObjectType transferObjectType) {
         return transferObjectType.getMapping() != null &&
-                (!GENERATE_CRUD_OPERATIONS_BASED_ON_FLAGS || getAllContents(transferObjectType, ReferenceTypedElement.class)
+                (!GENERATE_CRUD_OPERATIONS_BASED_ON_FLAGS || 
+                        getAllContents(transferObjectType, ReferenceTypedElement.class)
                         .anyMatch(r -> r.getTarget().getSelfAndAllSuperClasses().contains(transferObjectType)
                                 && r.isDeleteAllowed()
-                                && (r.getLower() < r.getUpper() || r.getUpper() == -1)
+                                && ((r instanceof StaticNavigation || r instanceof Access || r instanceof RelationFeature)
+                                && (r.getLower() < r.getUpper() || r.getUpper() == -1) || 
+                                (r instanceof Parameter) && getAllContents(transferObjectType, Operation.class).anyMatch(o -> r.equals(o.getOutput())))
                         ));
     }
 
