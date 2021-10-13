@@ -148,8 +148,9 @@
           defaultValueLiteral="false"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="PrimitiveTypedElement" abstract="true"
-        eSuperTypes="#//namespace/NamedElement">
+        eSuperTypes="#//structure/QueryFeature">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eOperations name="getQueryDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="dataType" lowerBound="1"
           eType="#//type/Primitive"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="required" lowerBound="1"
@@ -163,11 +164,12 @@
       </eStructuralFeatures>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="ReferenceTypedElement" abstract="true"
-        eSuperTypes="#//type/Cardinality #//namespace/NamedElement #//structure/ClassReference">
+        eSuperTypes="#//type/Cardinality #//structure/ClassReference #//structure/QueryFeature">
       <eOperations name="getCRUDLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="isCreateAllowed" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isUpdateAllowed" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isDeleteAllowed" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="getQueryDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="createable" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="false"/>
@@ -230,6 +232,8 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="deleteable" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="false"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="queries" upperBound="-1"
+          eType="#//structure/QueryFeature"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="RelationFeature" abstract="true" eSuperTypes="#//structure/ReferenceTypedElement #//structure/RelationFeatureReference">
       <eOperations name="getBinding" eType="#//structure/RelationFeature"/>
@@ -286,23 +290,14 @@
           defaultValueLiteral="false"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="memberType" lowerBound="1"
           eType="#//structure/MemberType" defaultValueLiteral="STORED"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="getterParameterType"
-          eType="#//structure/TransferObjectType"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="OneWayRelationMember" eSuperTypes="#//structure/RelationFeature #//operation/ParameterTypesInterface">
+    <eClassifiers xsi:type="ecore:EClass" name="OneWayRelationMember" eSuperTypes="#//structure/RelationFeature">
       <eOperations name="isValidMapping" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isDerived" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isCreateAllowed" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isComposition" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
-      <eOperations name="getInputType" eType="#//structure/TransferObjectType"/>
-      <eOperations name="setInputType">
-        <eParameters name="newInputType" eType="#//structure/TransferObjectType"/>
-      </eOperations>
       <eStructuralFeatures xsi:type="ecore:EReference" name="binding" eType="#//structure/RelationFeature"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="getterExpression" eType="#//expression/ReferenceExpression"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="getterParameterType"
-          eType="#//structure/TransferObjectType"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="input" eType="#//operation/Parameter"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Generalization" eSuperTypes="#//structure/ClassReference"/>
     <eClassifiers xsi:type="ecore:EClass" name="ClassReference" abstract="true" eSuperTypes="#//namespace/Element">
@@ -396,6 +391,12 @@
     <eClassifiers xsi:type="ecore:EEnum" name="RangeType">
       <eLiterals name="ANY"/>
       <eLiterals name="DERIVED" value="1"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="QueryFeature" abstract="true" eSuperTypes="#//namespace/NamedElement">
+      <eOperations name="getQueryDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="input" eType="#//structure/TransferObjectType"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isQuery" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
     </eClassifiers>
   </eSubpackages>
   <eSubpackages name="script" nsURI="http://blackbelt.hu/judo/meta/esm/script" nsPrefix="script">

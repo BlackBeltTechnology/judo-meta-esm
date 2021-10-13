@@ -1042,7 +1042,31 @@ public class Services {
 		return attr;
 	}
 	
-    // deletes the operation and references to it
+	public static DataMember createQuery(TransferObjectType self) {
+		DataMember attr = createAttribute(self);
+
+		attr.setName(attr.getUniqueName("query"));
+		attr.setMemberType(MemberType.DERIVED);
+		attr.setIsQuery(true);
+		self.getQueries().add(attr);
+
+		return attr;
+	}
+	
+	public static OneWayRelationMember createComplexQuery(TransferObjectType self) {
+		OneWayRelationMember rel = createOneWayRelation(self, self);
+
+		rel.setName(rel.getUniqueName("query"));
+		rel.setMemberType(MemberType.DERIVED);
+		rel.setRelationKind(RelationKind.ASSOCIATION);
+		rel.setIsQuery(true);
+
+		self.getQueries().add(rel);
+
+		return rel;
+	}
+
+	// deletes the operation and references to it
     public static Boolean deleteOperation(Operation self) {
     	UniqueEList<EObject> eObjects = getAllInstancesOf(self, UiPackage.eINSTANCE.getEClassifier("OperationForm"));
     	EcoreUtil.remove(self);
