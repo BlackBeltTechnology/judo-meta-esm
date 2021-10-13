@@ -434,6 +434,7 @@
       <operations xmi:id="_sRB4vvKfEeqHK7TZJcAcOA" name="changeShipment" customImplementation="false" body="return northwind::services::OrderInfo!sort()!head()" stateful="true" operationType="INSTANCE" binding="" initializer="false">
         <input xmi:id="_sRB4v_KfEeqHK7TZJcAcOA" lower="1" upper="1" name="input" target="_s8Eh_f8MEem4dONaAfrVDg" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
         <output xmi:id="_sRB4wPKfEeqHK7TZJcAcOA" lower="1" upper="1" name="output" target="_s8FI9f8MEem4dONaAfrVDg" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+        <faults xmi:id="_sRB4ksiNDeqHK7TZJcAcOA" lower="1" upper="1" name="fault" target="_oWVh0CgLEeyt0OOGdqq6_A" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
         <inherited xmi:id="_sRB4wfKfEeqHK7TZJcAcOA"/>
       </operations>
     </elements>
@@ -861,6 +862,7 @@
       <operations xmi:id="_sRFjFPKfEeqHK7TZJcAcOA" name="changeShipment" customImplementation="true" body="" stateful="true" operationType="MAPPED" binding="changeShipment" initializer="false">
         <input xmi:id="_sRFjFfKfEeqHK7TZJcAcOA" lower="1" upper="1" name="input" target="_s8Eh_f8MEem4dONaAfrVDg" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
         <output xmi:id="_sRFjFvKfEeqHK7TZJcAcOA" lower="1" upper="1" name="output" target="_s8FI9f8MEem4dONaAfrVDg" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+        <faults xmi:id="_sRFjFvjePdmHK7TZJcAcOA" lower="1" upper="1" name="fault" target="_oWVh0CgLEeyt0OOGdqq6_A" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
         <inherited xmi:id="_sRFjF_KfEeqHK7TZJcAcOA"/>
       </operations>
       <form xmi:id="_sRFjGPKfEeqHK7TZJcAcOA" name="OrderInfoForm" label="OrderInfoForm" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
@@ -1013,6 +1015,14 @@
       <operations xmi:id="_sRGKPPKfEeqHK7TZJcAcOA" name="createJudoTechnologyKeycloakUsers" customImplementation="false" body="var northwind::AuthInternalAP test_user = new northwind::AuthInternalAP(email = &quot;test.user@example.com&quot;, firstName = &quot;User&quot;, lastName = &quot;Test&quot;)&#xA;var northwind::AuthInternalAP test_admin = new northwind::AuthInternalAP(email = &quot;test.admin@example.com&quot;, firstName = &quot;Admin&quot;, lastName = &quot;Test&quot;, isAdmin = true)&#xA;" stateful="true" operationType="STATIC" binding="" initializer="true">
         <inherited xmi:id="_sRGKPfKfEeqHK7TZJcAcOA"/>
       </operations>
+    </elements>
+    <elements xsi:type="structure:TransferObjectType" xmi:id="_oWVh0CgLEeyt0OOGdqq6_A" name="AlreadyShipped" createable="false" updateable="false" deleteable="false">
+      <attributes xsi:type="structure:DataMember" xmi:id="_uMKswCgLEeyt0OOGdqq6_A" name="message" dataType="_Nppx8IUcEeipmMyz9cMCRA" defaultExpression="" getterExpression="" identifier="false" memberType="TRANSIENT">
+        <inherited xmi:id="_uMQMUCgLEeyt0OOGdqq6_A"/>
+      </attributes>
+      <form xmi:id="_oXNEgCgLEeyt0OOGdqq6_A" name="Form" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+      <table xmi:id="_oXexUCgLEeyt0OOGdqq6_A" name="Table" showLabel="true" showIcon="true"/>
+      <view xmi:id="_oW5igCgLEeyt0OOGdqq6_A" name="View" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
     </elements>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_sRGxNfKfEeqHK7TZJcAcOA" name="AuthExternalAP" createable="false" updateable="false" deleteable="false" actorType="_CCO9M_0SEeqnGJV9BO3mwA">
