@@ -902,8 +902,8 @@ public class EsmValidationOperationTest {
     }
 
     @Test
-    void testExpressionParameterTypeShouldBeFlat() throws Exception {
-        log.info("Testing constraint: StaticOperationIsNotOverridenByNonStaticOperation");
+    void testQueryParameterTypeShouldBeFlat() throws Exception {
+        log.info("Testing constraint: QueryParameterTypeShouldBeFlat");
 
         NumericType doubleType = newNumericTypeBuilder().withName("Double").withPrecision(15).withScale(4).build();
 
@@ -929,6 +929,7 @@ public class EsmValidationOperationTest {
                         .withGetterExpression("M::Entity!avg(e | e.number)")
                         .build())
                 .build();
+
         useTransferObjectType(parameter)
                 .withRelations(newOneWayRelationMemberBuilder()
                         .withName("invalid")
@@ -939,15 +940,19 @@ public class EsmValidationOperationTest {
                         .build())
                 .build();
 
+        DataMember queryAttribute = newDataMemberBuilder()
+                .withName("numberOfEntitiesAboveAverage")
+                .withIsQuery(true)
+                .withDataType(doubleType)
+                .withMemberType(MemberType.DERIVED)
+                .withInput(parameter)
+                .withGetterExpression("M::Entity!filter(e | e.number > input.n)!count()")
+                .build();
+
         TransferObjectType system = newTransferObjectTypeBuilder()
                 .withName("System")
-                .withAttributes(newDataMemberBuilder()
-                        .withName("numberOfEntitiesAboveAverage")
-                        .withDataType(doubleType)
-                        .withMemberType(MemberType.DERIVED)
-                        .withGetterParameterType(parameter)
-                        .withGetterExpression("M::Entity!filter(e | e.number > input.n)!count()")
-                        .build())
+                .withAttributes(queryAttribute)
+                .withQueries(queryAttribute)
                 .build();
 
         Model m = newModelBuilder()
@@ -957,10 +962,10 @@ public class EsmValidationOperationTest {
 
         esmModel.addContent(m);
         runEpsilon(Collections.emptyList(),
-                ImmutableList.of("ExpressionParameterTypeShouldBeFlat|Transfer object type: Parameter should have no relations.",
+                ImmutableList.of("QueryParameterTypeShouldBeFlat|Transfer object type: Parameter should have no relations.",
                         "AtLeastOneActorIsDefined|At least one Actor should be defined."));
     }
-    
+
     private static void decorateWithIdAttribute(EntityType entityType, NumericType type) {
         DataMember id = newDataMemberBuilder()
                 .withName(entityType.getName() + "ID")
