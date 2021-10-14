@@ -697,6 +697,11 @@
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/ConfirmationType/CONDITIONAL"/>
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/ConfirmationType/MANDATORY"/>
       </genEnums>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//ui/ColumnSort">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/ColumnSort/NONE"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/ColumnSort/ASC"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/ColumnSort/DESC"/>
+      </genEnums>
       <genClasses ecoreClass="esm.ecore#//ui/Group">
         <genOperations ecoreOperation="esm.ecore#//ui/Group/getDisplayLabel" body="String label = this.getEffectiveLabel();&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL) label = label + &quot; (H)&quot;;&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.VERTICAL) label = label + &quot; (V)&quot;;&#xA;return label;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Group/getContainerLayout" body="if (this.eContainer() instanceof hu.blackbelt.judo.meta.esm.ui.Container) return ((hu.blackbelt.judo.meta.esm.ui.Container)this.eContainer()).getEffectiveLayout();&#xA;return hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL;"/>
@@ -792,6 +797,7 @@
       <genClasses ecoreClass="esm.ecore#//ui/Column">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Column/visible"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//ui/Column/columnReference"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Column/sort"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Column/moveDown" body="hu.blackbelt.judo.meta.esm.ui.Tabular tabular = (hu.blackbelt.judo.meta.esm.ui.Tabular)this.eContainer();&#xA;tabular.getColumns().move(tabular.getColumns().indexOf(this) + 1, this);&#xA;return this;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Column/moveUp" body="hu.blackbelt.judo.meta.esm.ui.Tabular tabular = (hu.blackbelt.judo.meta.esm.ui.Tabular)this.eContainer();&#xA;tabular.getColumns().move(tabular.getColumns().indexOf(this) - 1, this);&#xA;return this;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Column/getDisplayLabel"/>
@@ -834,6 +840,7 @@
       <genClasses ecoreClass="esm.ecore#//ui/Tabular">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//ui/Tabular/columns"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Tabular/getColumnsOwner"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/Tabular/unsortAll" body="for (hu.blackbelt.judo.meta.esm.ui.Column column : this.getColumns()) column.setSort(hu.blackbelt.judo.meta.esm.ui.ColumnSort.NONE);"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/SwitchView">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//ui/SwitchView/tabs"/>

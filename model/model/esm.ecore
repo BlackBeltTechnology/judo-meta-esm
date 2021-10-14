@@ -698,6 +698,8 @@
           defaultValueLiteral="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="columnReference" eType="#//ui/ColumnReference"
           containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="sort" lowerBound="1"
+          eType="#//ui/ColumnSort" defaultValueLiteral="NONE"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="ReferenceField" abstract="true" eSuperTypes="#//ui/Widget">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
@@ -727,6 +729,7 @@
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Tabular" abstract="true" eSuperTypes="#//ui/VisualElement">
       <eOperations name="getColumnsOwner" eType="#//structure/TransferObjectType"/>
+      <eOperations name="unsortAll"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="columns" upperBound="-1"
           eType="#//ui/Column" containment="true"/>
     </eClassifiers>
@@ -859,6 +862,11 @@
       <eLiterals name="NONE"/>
       <eLiterals name="CONDITIONAL" value="1"/>
       <eLiterals name="MANDATORY" value="2"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="ColumnSort">
+      <eLiterals name="NONE" literal="NONE"/>
+      <eLiterals name="ASC" value="1" literal="ASC"/>
+      <eLiterals name="DESC" value="2" literal="DESC"/>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>
