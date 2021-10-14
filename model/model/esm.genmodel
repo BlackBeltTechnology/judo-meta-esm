@@ -744,7 +744,9 @@
         <genOperations ecoreOperation="esm.ecore#//ui/Component/isHorizontalGrow"
             body="return this.getStretch() == hu.blackbelt.judo.meta.esm.ui.Stretch.HORIZONTAL ||  this.getStretch() == hu.blackbelt.judo.meta.esm.ui.Stretch.BOTH;"/>
       </genClasses>
-      <genClasses ecoreClass="esm.ecore#//ui/Widget"/>
+      <genClasses ecoreClass="esm.ecore#//ui/Widget">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Widget/onBlur"/>
+      </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/DataField">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//ui/DataField/dataFeature"/>
