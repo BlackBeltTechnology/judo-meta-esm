@@ -6034,6 +6034,14 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::DataField::OnBlur" labelExpression="On blur actions allowed:" helpExpression="If set to true the update actions will run after leaving the widget." valueExpression="aql:self.onBlur" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif " numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="onBlur" valueExpression="var:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
       </groups>
       <groups name="VisualElement::OperationForm" labelExpression="Widget properties" domainClass="ui::OperationForm" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:LabelDescription" name="VisualElement::OperationForm::Operation" labelExpression="Operation:" helpExpression="The operation of the transfer object that will be invoked." valueExpression="aql:self.getOperationReference().getMember().getDisplayLabel()">
@@ -6141,6 +6149,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::OnBlur" numberOfColumns="0" extends="//@extensions.7/@categories.1/@groups.1/@controls.1"/>
       </groups>
     </categories>
     <categories name="Column">
