@@ -3520,13 +3520,25 @@
           <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
         </defaultStyle>
         <subItemMappings name="Column" domainClass="ui::Column" semanticCandidatesExpression="aql:self.columns">
-          <defaultStyle labelSize="10" labelExpression="aql:self.oclAsType(ui::Column).getDisplayLabel()">
+          <defaultStyle labelSize="10" labelExpression="aql:self.oclAsType(ui::Column).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif">
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
           </defaultStyle>
           <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::DataColumn) and self.dataFeature.oclIsKindOf(structure::InheritedDataFeatureReference)">
             <style labelSize="10" labelExpression="aql:self.oclAsType(ui::VisualElement).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif">
               <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </style>
+          </conditionalStyles>
+          <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::DataColumn) and self.sort == ui::ColumnSort::ASC">
+            <style labelSize="10" labelExpression="aql:self.oclAsType(ui::Column).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/ascending.gif">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </style>
+          </conditionalStyles>
+          <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::DataColumn) and self.sort == ui::ColumnSort::DESC">
+            <style labelSize="10" labelExpression="aql:self.oclAsType(ui::Column).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/descending.gif">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
               <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
             </style>
           </conditionalStyles>
@@ -6019,9 +6031,25 @@
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
+        <controls xsi:type="properties:SelectDescription" name="VisualElement::PropertiesGroup::HiddenBy" labelExpression="Hiden by:" helpExpression="Select a boolean attribute." valueExpression="aql:if self.oclIsKindOf(ui::Component) then self.oclAsType(ui::Component).hiddenBy else null endif" candidatesExpression="aql:self.getRoot().eContainer().getAllAttributes()->select(a | a.dataType.oclIsKindOf(type::BooleanType))->prepend(null)" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Component)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="hiddenBy" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
       </groups>
       <groups name="VisualElement::DataField" labelExpression="Widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:LabelDescription" name="VisualElement::DataField::Attribute" labelExpression="Attribute:" helpExpression="The attribute of the transfer object whose value is displayed." valueExpression="aql:self.dataFeature.getMember().getDisplayLabel()">
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::DataField::OnBlur" labelExpression="On blur actions allowed:" helpExpression="If set to true the update actions will run after leaving the widget." valueExpression="aql:self.onBlur" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif " numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="onBlur" valueExpression="var:newValue"/>
+          </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
@@ -6133,6 +6161,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::OnBlur" numberOfColumns="0" extends="//@extensions.7/@categories.1/@groups.1/@controls.1"/>
       </groups>
     </categories>
     <categories name="Column">
@@ -6173,6 +6202,17 @@
       </groups>
       <groups name="Column::DataColumn" labelExpression="Column properties" domainClass="ui::DataColumn" semanticCandidateExpression="aql:self.getColumn()">
         <controls xsi:type="properties:LabelDescription" name="VisualElement::DataColumn::Attribute" labelExpression="Attribute:" helpExpression="The attribute of the transfer object whose value is displayed." valueExpression="aql:self.getColumn().dataFeature.getMember().getFQName() + ' : ' + self.getColumn().dataFeature.getMember().dataType.name">
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::DataColumn::Sort" labelExpression="Sorting:" helpExpression="If the table is sorted by the column." valueExpression="aql:self.sort" candidatesExpression="aql:Sequence{ui::ColumnSort::NONE, ui::ColumnSort::ASC, ui::ColumnSort::DESC}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
+              <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.eContainer().oclAsType(ui::Tabular).unsortAll()"/>
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="sort" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
