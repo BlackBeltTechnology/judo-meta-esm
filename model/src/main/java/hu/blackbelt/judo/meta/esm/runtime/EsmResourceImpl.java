@@ -2,7 +2,6 @@ package hu.blackbelt.judo.meta.esm.runtime;
 
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.xmi.XMLResource;
-import org.eclipse.emf.ecore.xmi.impl.URIHandlerImpl;
 import org.eclipse.emf.ecore.xmi.impl.XMIResourceImpl;
 
 public class EsmResourceImpl extends XMIResourceImpl {

@@ -34,8 +34,9 @@
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
-            <version>${slf4j-version}</version>
+            <scope>compile</scope>
         </dependency>
+        
         <!-- Dependencies for pax exam karaf container -->
         <dependency>
             <groupId>org.ops4j.pax.exam</groupId>
@@ -118,7 +119,6 @@
         <dependency>
             <groupId>hu.blackbelt.osgi.utils</groupId>
             <artifactId>osgi-api</artifactId>
-            <version>${osgi-utils-version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
@@ -135,7 +135,6 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.8.1</version>
             </plugin>
 
             <!-- Needed if you use versionAsInProject() -->
