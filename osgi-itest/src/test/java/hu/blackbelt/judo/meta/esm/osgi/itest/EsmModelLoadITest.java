@@ -13,7 +13,7 @@ import org.ops4j.pax.exam.spi.reactors.ExamReactorStrategy;
 import org.ops4j.pax.exam.spi.reactors.PerClass;
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.Constants;
-import org.osgi.service.log.LogService;
+import org.osgi.service.log.LoggerFactory;
 
 import javax.inject.Inject;
 import java.io.*;
@@ -33,7 +33,7 @@ public class EsmModelLoadITest {
     private static final String DEMO = "northwind-esm";
 
     @Inject
-    LogService log;
+    LoggerFactory log;
 
     @Inject
     protected BundleTrackerManager bundleTrackerManager;
@@ -81,7 +81,7 @@ public class EsmModelLoadITest {
                     EsmEpsilonValidator.calculateEsmValidationScriptURI());
 
         } catch (Exception e) {
-            log.log(LogService.LOG_ERROR, logger.getBuffer());
+            log.getLogger(EsmModelLoadITest.class).error(logger.getBuffer());
             assertFalse(true);
         }
     }
