@@ -6,7 +6,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.transaction.RecordingCommand;
 import org.eclipse.emf.transaction.TransactionalEditingDomain;
@@ -21,9 +20,6 @@ import org.osgi.framework.BundleContext;
 
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders;
-import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
-import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
-import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
 
 class JudoResourceAdapterSessionListener implements SessionManagerListener {
 	Set<Session> sessions = ConcurrentHashMap.newKeySet();

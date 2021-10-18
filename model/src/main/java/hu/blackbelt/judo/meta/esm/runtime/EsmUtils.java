@@ -20,8 +20,6 @@ import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.common.util.UniqueEList;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.resource.ResourceSet;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import hu.blackbelt.judo.meta.esm.measure.DurationType;
 import hu.blackbelt.judo.meta.esm.measure.DurationUnit;
@@ -48,8 +46,6 @@ import hu.blackbelt.judo.meta.esm.ui.ReferenceField;
 import hu.blackbelt.judo.meta.esm.ui.TabularReferenceField;
 
 public class EsmUtils {
-
-    private static final Logger log = LoggerFactory.getLogger(EsmUtils.class);
 
     public static final String NAMESPACE_SEPARATOR = "::";
     public static final String OPERATION_SEPARATOR = ".";
@@ -1157,7 +1153,8 @@ public class EsmUtils {
      * @param <T>     type for filtering
      * @return stream of contents
      */
-    public static <T> Stream<T> getAllContents(final EObject eObject, final Class<T> clazz) {
+    @SuppressWarnings("unchecked")
+	public static <T> Stream<T> getAllContents(final EObject eObject, final Class<T> clazz) {
         if (eObject.eResource() == null) {
             throw new IllegalStateException("No object added to resource - " + eObject.eClass().toString());
         }
