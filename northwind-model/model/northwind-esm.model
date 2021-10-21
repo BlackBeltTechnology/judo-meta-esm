@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xmi:id="_JYjAEOq1EemUZMITjXqp8w" name="northwind" metaVersion="1.1.0.20210623_162057_67f22ca_develop">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xmi:id="_JYjAEOq1EemUZMITjXqp8w" name="northwind" metaVersion="1.1.0.20210919_140542_7d7b9da_develop" advanced="true">
   <elements xsi:type="namespace:Package" xmi:id="_g0GS4B1REemwg4NgOjaKeA" name="measures">
     <elements xsi:type="measure:Measure" xmi:id="_oNT8IB1REemwg4NgOjaKeA" name="Mass">
       <units xmi:id="_2IFN4B1REemwg4NgOjaKeA" name="milligram" rateDividend="1.0E-6" rateDivisor="1.0" symbol="mg"/>
@@ -432,9 +432,9 @@
         <inherited xmi:id="_sRB4vfKfEeqHK7TZJcAcOA"/>
       </operations>
       <operations xmi:id="_sRB4vvKfEeqHK7TZJcAcOA" name="changeShipment" customImplementation="false" body="return northwind::services::OrderInfo!sort()!head()" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+        <faults xmi:id="_sRB4ksiNDeqHK7TZJcAcOA" lower="1" upper="1" name="fault" target="_oWVh0CgLEeyt0OOGdqq6_A" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
         <input xmi:id="_sRB4v_KfEeqHK7TZJcAcOA" lower="1" upper="1" name="input" target="_s8Eh_f8MEem4dONaAfrVDg" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
         <output xmi:id="_sRB4wPKfEeqHK7TZJcAcOA" lower="1" upper="1" name="output" target="_s8FI9f8MEem4dONaAfrVDg" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
-        <faults xmi:id="_sRB4ksiNDeqHK7TZJcAcOA" lower="1" upper="1" name="fault" target="_oWVh0CgLEeyt0OOGdqq6_A" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
         <inherited xmi:id="_sRB4wfKfEeqHK7TZJcAcOA"/>
       </operations>
     </elements>
@@ -830,7 +830,7 @@
         <components xsi:type="ui:DataField" xmi:id="_sRE8LPKfEeqHK7TZJcAcOA" name="companyName" label="companyName" iconName="text_fields" showLabel="true" showIcon="true" col="15" stretch="BOTH" row="5" fit="LOOSE" dataFeature="_s8EiB_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
       </view>
     </elements>
-    <elements xsi:type="structure:TransferObjectType" xmi:id="_s8FI9f8MEem4dONaAfrVDg" name="OrderInfo" createable="false" updateable="false" deleteable="false">
+    <elements xsi:type="structure:TransferObjectType" xmi:id="_s8FI9f8MEem4dONaAfrVDg" name="OrderInfo" createable="false" updateable="false" deleteable="false" queries="_5oP44DGrEeycj4Di8JAXGw">
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8FI9v8MEem4dONaAfrVDg" lower="0" upper="-1" name="items" target="_s8FwAv8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_JYnRs-q1EemUZMITjXqp8w" getterExpression="self.orderDetails">
         <inherited xmi:id="_sRE8LfKfEeqHK7TZJcAcOA"/>
       </relations>
@@ -842,6 +842,9 @@
       </relations>
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8FJBf8MEem4dONaAfrVDg" lower="0" upper="-1" name="comments" target="_s8CsxP8MEem4dONaAfrVDg" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY">
         <inherited xmi:id="_sRE8MPKfEeqHK7TZJcAcOA"/>
+      </relations>
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_5oP44DGrEeycj4Di8JAXGw" lower="0" upper="-1" name="heavyProducts" target="_s8D6-P8MEem4dONaAfrVDg" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.orderDetails.product!filter(p | p.weight > northwind::types::measured::MassStoredInKilograms!getVariable('PARAMETER', 'weight'))" isQuery="true" input="_MrxNIDGsEeycj4Di8JAXGw">
+        <inherited xmi:id="_5oWmkDGrEeycj4Di8JAXGw"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_s8FJCv8MEem4dONaAfrVDg" name="orderDate" dataType="_Z9J8IIN1EeiLE-B2bbL0fg" required="true" defaultExpression="northwind::types::Timestamp!now()" binding="_JYnRueq1EemUZMITjXqp8w" getterExpression="self.orderDate" identifier="false" memberType="MAPPED">
         <inherited xmi:id="_sRE8MfKfEeqHK7TZJcAcOA"/>
@@ -860,9 +863,9 @@
         <inherited xmi:id="_sRFjE_KfEeqHK7TZJcAcOA"/>
       </operations>
       <operations xmi:id="_sRFjFPKfEeqHK7TZJcAcOA" name="changeShipment" customImplementation="true" body="" stateful="true" operationType="MAPPED" binding="changeShipment" initializer="false">
+        <faults xmi:id="_sRFjFvjePdmHK7TZJcAcOA" lower="1" upper="1" name="fault" target="_oWVh0CgLEeyt0OOGdqq6_A" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
         <input xmi:id="_sRFjFfKfEeqHK7TZJcAcOA" lower="1" upper="1" name="input" target="_s8Eh_f8MEem4dONaAfrVDg" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
         <output xmi:id="_sRFjFvKfEeqHK7TZJcAcOA" lower="1" upper="1" name="output" target="_s8FI9f8MEem4dONaAfrVDg" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
-        <faults xmi:id="_sRFjFvjePdmHK7TZJcAcOA" lower="1" upper="1" name="fault" target="_oWVh0CgLEeyt0OOGdqq6_A" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
         <inherited xmi:id="_sRFjF_KfEeqHK7TZJcAcOA"/>
       </operations>
       <form xmi:id="_sRFjGPKfEeqHK7TZJcAcOA" name="OrderInfoForm" label="OrderInfoForm" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
@@ -1024,6 +1027,22 @@
       <table xmi:id="_oXexUCgLEeyt0OOGdqq6_A" name="Table" showLabel="true" showIcon="true"/>
       <view xmi:id="_oW5igCgLEeyt0OOGdqq6_A" name="View" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
     </elements>
+    <elements xsi:type="structure:TransferObjectType" xmi:id="_qbPjMDGrEeycj4Di8JAXGw" name="TimestampQueryParameter" createable="false" updateable="false" deleteable="false">
+      <attributes xsi:type="structure:DataMember" xmi:id="_tEZ90DGrEeycj4Di8JAXGw" name="timestamp" dataType="_YoqOYIN1EeiLE-B2bbL0fg" defaultExpression="" getterExpression="" identifier="false" memberType="TRANSIENT">
+        <inherited xmi:id="_tEdBIDGrEeycj4Di8JAXGw"/>
+      </attributes>
+      <form xmi:id="_qcECkDGrEeycj4Di8JAXGw" name="Form" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+      <table xmi:id="_qcVIUDGrEeycj4Di8JAXGw" name="Table" showLabel="true" showIcon="true"/>
+      <view xmi:id="_qbxHoDGrEeycj4Di8JAXGw" name="View" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+    </elements>
+    <elements xsi:type="structure:TransferObjectType" xmi:id="_MrxNIDGsEeycj4Di8JAXGw" name="WeightQueryParameter" createable="false" updateable="false" deleteable="false">
+      <attributes xsi:type="structure:DataMember" xmi:id="_PJJOgDGsEeycj4Di8JAXGw" name="weight" dataType="_h2iYkB1XEemwg4NgOjaKeA" defaultExpression="" getterExpression="" identifier="false" memberType="TRANSIENT">
+        <inherited xmi:id="_PJMR0DGsEeycj4Di8JAXGw"/>
+      </attributes>
+      <form xmi:id="_MsK1wDGsEeycj4Di8JAXGw" name="Form" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+      <table xmi:id="_MsXDADGsEeycj4Di8JAXGw" name="Table" showLabel="true" showIcon="true"/>
+      <view xmi:id="_Mr-ogDGsEeycj4Di8JAXGw" name="View" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+    </elements>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_sRGxNfKfEeqHK7TZJcAcOA" name="AuthExternalAP" createable="false" updateable="false" deleteable="false" actorType="_CCO9M_0SEeqnGJV9BO3mwA">
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRGxNvKfEeqHK7TZJcAcOA" lower="0" upper="-1" name="allProducts" target="_s8D6-P8MEem4dONaAfrVDg" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" rangeType="ANY" getterExpression="northwind::entities::Product">
@@ -1034,12 +1053,15 @@
     </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="_sRGxOvKfEeqHK7TZJcAcOA" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" identifier="false" memberType="TRANSIENT"/>
   </elements>
-  <elements xsi:type="structure:TransferObjectType" xmi:id="_sRGxO_KfEeqHK7TZJcAcOA" name="AuthInternalAP" createable="false" updateable="false" deleteable="false" actorType="_CCO9J_0SEeqnGJV9BO3mwA">
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_sRGxO_KfEeqHK7TZJcAcOA" name="AuthInternalAP" createable="false" updateable="false" deleteable="false" actorType="_CCO9J_0SEeqnGJV9BO3mwA" queries="_Vs8IIDGrEeycj4Di8JAXGw">
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_CCOWGP0SEeqnGJV9BO3mwA" lower="0" upper="-1" name="allInternationalOrders" target="_s8DTzP8MEem4dONaAfrVDg" createable="false" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="DERIVED" rangeType="ANY" getterExpression="northwind::entities::InternationalOrder">
       <inherited xmi:id="_CCOWGf0SEeqnGJV9BO3mwA"/>
     </relations>
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_CCOWGv0SEeqnGJV9BO3mwA" lower="0" upper="-1" name="allShippers" target="_s8EiBv8MEem4dONaAfrVDg" createable="false" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="DERIVED" rangeType="ANY" getterExpression="northwind::entities::Shipper">
       <inherited xmi:id="_CCOWG_0SEeqnGJV9BO3mwA"/>
+    </relations>
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_Vs8IIDGrEeycj4Di8JAXGw" lower="0" upper="-1" name="internationalOrdersFrom" target="_s8DTzP8MEem4dONaAfrVDg" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="DERIVED" rangeType="ANY" getterExpression="northwind::entities::InternationalOrder!filter(o | o.orderDate > northwind::types::Timestamp!getVariable('PARAMETER', 'timestamp'))" isQuery="true" input="_qbPjMDGrEeycj4Di8JAXGw">
+      <inherited xmi:id="_VtCOwDGrEeycj4Di8JAXGw"/>
     </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="_sRGxQPKfEeqHK7TZJcAcOA" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_sRAqkvKfEeqHK7TZJcAcOA" identifier="false" memberType="MAPPED"/>
     <attributes xsi:type="structure:DataMember" xmi:id="_sRGxQfKfEeqHK7TZJcAcOA" name="firstName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_JYn4wOq1EemUZMITjXqp8w" getterExpression="" identifier="false" memberType="MAPPED">
