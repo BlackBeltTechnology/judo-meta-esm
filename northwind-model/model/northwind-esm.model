@@ -1027,8 +1027,8 @@
       <table xmi:id="_oXexUCgLEeyt0OOGdqq6_A" name="Table" showLabel="true" showIcon="true"/>
       <view xmi:id="_oW5igCgLEeyt0OOGdqq6_A" name="View" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
     </elements>
-    <elements xsi:type="structure:TransferObjectType" xmi:id="_qbPjMDGrEeycj4Di8JAXGw" name="DateQueryParameter" createable="false" updateable="false" deleteable="false">
-      <attributes xsi:type="structure:DataMember" xmi:id="_tEZ90DGrEeycj4Di8JAXGw" name="date" dataType="_YoqOYIN1EeiLE-B2bbL0fg" defaultExpression="" getterExpression="" identifier="false" memberType="TRANSIENT">
+    <elements xsi:type="structure:TransferObjectType" xmi:id="_qbPjMDGrEeycj4Di8JAXGw" name="TimestampQueryParameter" createable="false" updateable="false" deleteable="false">
+      <attributes xsi:type="structure:DataMember" xmi:id="_tEZ90DGrEeycj4Di8JAXGw" name="timestamp" dataType="_YoqOYIN1EeiLE-B2bbL0fg" defaultExpression="" getterExpression="" identifier="false" memberType="TRANSIENT">
         <inherited xmi:id="_tEdBIDGrEeycj4Di8JAXGw"/>
       </attributes>
       <form xmi:id="_qcECkDGrEeycj4Di8JAXGw" name="Form" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
@@ -1060,7 +1060,7 @@
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_CCOWGv0SEeqnGJV9BO3mwA" lower="0" upper="-1" name="allShippers" target="_s8EiBv8MEem4dONaAfrVDg" createable="false" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="DERIVED" rangeType="ANY" getterExpression="northwind::entities::Shipper">
       <inherited xmi:id="_CCOWG_0SEeqnGJV9BO3mwA"/>
     </relations>
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_Vs8IIDGrEeycj4Di8JAXGw" lower="0" upper="-1" name="internationalOrdersFrom" target="_s8DTzP8MEem4dONaAfrVDg" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="DERIVED" rangeType="ANY" getterExpression="northwind::entities::InternationalOrder!filter(o | o.orderDate > northwind::types::Date!getVariable('PARAMETER', 'date'))" isQuery="true" input="_qbPjMDGrEeycj4Di8JAXGw">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_Vs8IIDGrEeycj4Di8JAXGw" lower="0" upper="-1" name="internationalOrdersFrom" target="_s8DTzP8MEem4dONaAfrVDg" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="DERIVED" rangeType="ANY" getterExpression="northwind::entities::InternationalOrder!filter(o | o.orderDate > northwind::types::Timestamp!getVariable('PARAMETER', 'timestamp'))" isQuery="true" input="_qbPjMDGrEeycj4Di8JAXGw">
       <inherited xmi:id="_VtCOwDGrEeycj4Di8JAXGw"/>
     </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="_sRGxQPKfEeqHK7TZJcAcOA" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_sRAqkvKfEeqHK7TZJcAcOA" identifier="false" memberType="MAPPED"/>
