@@ -1,0 +1,8 @@
+context ESM!QueryFeature {
+
+    constraint QueryMustHaveInputParameter {
+        guard: self.isQuery
+        check: self.input.isDefined()
+        message: "Query " + self.eContainer.name + "." + self.name + " must have input parameter."
+    }
+}
