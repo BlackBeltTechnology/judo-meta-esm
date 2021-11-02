@@ -53,6 +53,12 @@ context ESM!RelationFeature {
 	   check: self.rangeExpression.isDefined() and self.rangeExpression.trim().length() > 0
 	   message: "Derived range expression: " + self.eContainer.name + "." + self.name + " must be defined."
 	}
+
+	constraint QueryMustBeAssociation {
+	  guard: self.isQuery
+	  check: self.relationKind == ESM!RelationKind#ASSOCIATION and self.memberType = ESM!MemberType#DERIVED
+	  message: "Query relation " + self.eContainer.name + "." + self.name + " must be derived association."
+	}
 	
 	critique AnyRangeIsExposedByHumanActor {
        guard: self.rangeType == ESM!RangeType#ANY and self.memberType <> ESM!MemberType#DERIVED
@@ -61,4 +67,3 @@ context ESM!RelationFeature {
        message: "Reference with 'any' range type: " + self.eContainer.name + "." + self.name + " is exposed by both HUMAN and SYSTEM actors."
     }
 }
-    
