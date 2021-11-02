@@ -3025,8 +3025,76 @@ public class EsmValidationStructureTest {
                 .build();
         esmModel.addContent(m);
         runEpsilon(ImmutableList.of(
+                "QueryMustBeAssociation|Query relation Access.adults must be derived association.",
                 "QueryMustHaveInputParameter|Query Person.adult must have input parameter.",
                 "QueryMustHaveInputParameter|Query Access.adults must have input parameter."), null);
+    }
+
+    @Test
+    void testQueryMustBeAssociation() throws Exception {
+        log.info("Testing constraint: QueryMustBeAssociation");
+
+        StringType stringType = newStringTypeBuilder().withName("String").withMaxLength(255).build();
+
+        TransferObjectType ballQueryInput = newTransferObjectTypeBuilder()
+                .withName("BallQueryInput")
+                .withAttributes(newDataMemberBuilder()
+                        .withName("color")
+                        .withDataType(stringType)
+                        .withMemberType(MemberType.TRANSIENT)
+                        .build())
+                .build();
+
+        EntityType ballType = newEntityTypeBuilder()
+                .withName("Ball")
+                .withAttributes(newDataMemberBuilder()
+                        .withName("color")
+                        .withDataType(stringType)
+                        .withMemberType(MemberType.STORED)
+                        .build())
+                .build();
+        useEntityType(ballType).withMapping(newMappingBuilder().withTarget(ballType).build()).build();
+
+        EntityType boxType = newEntityTypeBuilder()
+                .withName("Box")
+                .withRelations(newOneWayRelationMemberBuilder()
+                        .withName("balls")
+                        .withTarget(ballType)
+                        .withLower(0).withUpper(-1)
+                        .withMemberType(MemberType.STORED)
+                        .withRelationKind(RelationKind.COMPOSITION)
+                        .build())
+                .withRelations(newOneWayRelationMemberBuilder()
+                        .withName("ballsMatchingColor")
+                        .withTarget(ballType)
+                        .withLower(0).withUpper(-1)
+                        .withIsQuery(true)
+                        .withInput(ballQueryInput)
+                        .withMemberType(MemberType.DERIVED)
+                        .withRelationKind(RelationKind.AGGREGATION)
+                        .withGetterExpression("self.balls!filter(b | b.color == input.color)")
+                        .build())
+                .withRelations(newOneWayRelationMemberBuilder()
+                        .withName("ballsNotMatchingColor")
+                        .withTarget(ballType)
+                        .withLower(0).withUpper(-1)
+                        .withIsQuery(true)
+                        .withInput(ballQueryInput)
+                        .withMemberType(MemberType.STORED)
+                        .withRelationKind(RelationKind.ASSOCIATION)
+                        .withGetterExpression("self.balls!filter(b | b.color <> input.color)")
+                        .build())
+                .build();
+        useEntityType(boxType).withMapping(newMappingBuilder().withTarget(boxType).build()).build();
+
+        Model m = newModelBuilder()
+                .withName("M")
+                .withElements(stringType, ballQueryInput, ballType, boxType)
+                .build();
+        esmModel.addContent(m);
+        runEpsilon(ImmutableList.of(
+                "QueryMustBeAssociation|Query relation Box.ballsNotMatchingColor must be derived association.",
+                "QueryMustBeAssociation|Query relation Box.ballsMatchingColor must be derived association."), null);
     }
 
     private static void decorateWithIdAttribute(EntityType entityType, NumericType type) {
