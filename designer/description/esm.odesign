@@ -6464,5 +6464,17 @@
         </controls>
       </groups>
     </categories>
+    <categories name="Documentation">
+      <pages name="NamedElement::Documentation" labelExpression="Documentation" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" groups="//@extensions.8/@categories.1/@groups.0"/>
+      <groups name="NamedElement::DocumentationGroup" labelExpression="aql:'Documentation of ' + self.getFQName()" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self">
+        <controls xsi:type="properties:TextAreaDescription" name="NamedElement::DocumentationGroup::Documentation" labelExpression="Documentation:" helpExpression="The documentation of this model element." isEnabledExpression="aql:true" valueExpression="aql:self.documentation">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="documentation" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+        </controls>
+      </groups>
+    </categories>
   </extensions>
 </description:Group>
