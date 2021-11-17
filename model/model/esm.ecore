@@ -126,6 +126,11 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxFileSize" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//ELong" defaultValueLiteral="0"/>
     </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="TimeType" eSuperTypes="#//type/FlatPrimitiveType">
+      <eOperations name="getClassDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="baseUnit" lowerBound="1"
+          eType="#//measure/DurationType" defaultValueLiteral="second"/>
+    </eClassifiers>
   </eSubpackages>
   <eSubpackages name="structure" nsURI="http://blackbelt.hu/judo/meta/esm/structure"
       nsPrefix="structure">
