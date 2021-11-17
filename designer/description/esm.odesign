@@ -2743,6 +2743,34 @@
           </subModelOperations>
         </firstModelOperation>
       </ownedCreateLine>
+      <ownedCreateLine name="createBinaryType" label="New binary type">
+        <variables name="root" documentation="The semantic root element of the table."/>
+        <variables name="element" documentation="The semantic currently edited element."/>
+        <variables name="container" documentation="The semantic element corresponding to the view container."/>
+        <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self.getModel()">
+          <subModelOperations xsi:type="tool_1:CreateInstance" typeName="type::BinaryType" referenceName="elements" variableName="instanceDataType">
+            <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
+            <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="New binary datatype">
+              <buttons labelExpression="Cancel" closeDialogOnClick="true">
+                <initialOperation>
+                  <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:instanceDataType">
+                    <subModelOperations xsi:type="tool_1:RemoveElement"/>
+                  </firstModelOperations>
+                </initialOperation>
+              </buttons>
+              <buttons labelExpression="OK" default="true" closeDialogOnClick="true">
+                <initialOperation>
+                  <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
+                </initialOperation>
+              </buttons>
+              <page name="Default Page" domainClass="type::Primitive" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='DataTypeTable']/@ownedCreateLine.7/@firstModelOperation/@subModelOperations.0/@subModelOperations.1/@groups.0"/>
+              <groups name="Default Group" labelExpression="Group" domainClass="type::Primitive" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.1">
+                <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
+              </groups>
+            </subModelOperations>
+          </subModelOperations>
+        </firstModelOperation>
+      </ownedCreateLine>
       <ownedCreateLine name="createTimeType" label="New time type">
         <variables name="root" documentation="The semantic root element of the table."/>
         <variables name="element" documentation="The semantic currently edited element."/>
@@ -2771,7 +2799,7 @@
           </subModelOperations>
         </firstModelOperation>
       </ownedCreateLine>
-      <ownedColumnMappings name="name" headerLabelExpression="Datatype name" initialWidth="200" canEdit="aql:false" featureName="name"/>
+    <ownedColumnMappings name="name" headerLabelExpression="Datatype name" initialWidth="200" canEdit="aql:false" featureName="name"/>
       <ownedColumnMappings name="namespace" headerLabelExpression="Namespace" initialWidth="200" canEdit="aql:false" featureName="name" labelExpression="aql:self.getFQName()" featureParentExpression="aql:self.eContainer()"/>
     </ownedRepresentations>
     <ownedRepresentations xsi:type="description_2:TreeDescription" name="ModelTree" titleExpression="Model Tree" initialisation="true" showOnStartup="true" domainClass="namespace::Model" preconditionExpression="aql:self.eInverse(tree::DTree)->select(t | t.description.name = 'ModelTree')->size() = 0">
@@ -4108,6 +4136,41 @@
       <ownedColumnMappings name="name" headerLabelExpression="Annotation name" initialWidth="200" featureName="name"/>
       <ownedColumnMappings name="className" headerLabelExpression="Class name" initialWidth="200" canEdit="aql:false" featureName="className"/>
     </ownedRepresentations>
+    <ownedRepresentations xsi:type="description_3:EditionTableDescription" name="MimeTypeTable" titleExpression="Mime Type Table" initialisation="true" preconditionExpression="aql:self.eInverse(table::DTable)->select(t | t.description.name = 'MimeTypeTable')->size() = 0" domainClass="namespace::Model" initialHeaderColumnWidth="300">
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//accesspoint"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//expression"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//measure"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//operation"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//script"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//structure"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//type"/>
+      <metamodel href="http://blackbelt.hu/judo/meta/esm#//ui"/>
+      <ownedLineMappings name="mimeType" domainClass="namespace::MimeType" headerLabelExpression="aql: 'Mime Type ' + self.type + ' /' + self.subType">
+        <defaultForeground labelSize="10">
+          <foreGroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+        </defaultForeground>
+        <delete name="deleteMimeType" label="Delete">
+          <variables name="element" documentation="The semantic currently edited element."/>
+          <variables name="root" documentation="The semantic root element of the table."/>
+          <firstModelOperation xsi:type="tool_1:RemoveElement"/>
+        </delete>
+      </ownedLineMappings>
+      <ownedCreateLine name="createMimeType" label="New mime type">
+        <variables name="root" documentation="The semantic root element of the table."/>
+        <variables name="element" documentation="The semantic currently edited element."/>
+        <variables name="container" documentation="The semantic element corresponding to the view container."/>
+        <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self.getModel()">
+          <subModelOperations xsi:type="tool_1:CreateInstance" typeName="namespace::MimeType" referenceName="mimeTypes" variableName="instanceMimeType">
+            <subModelOperations xsi:type="tool_1:SetValue" featureName="type" valueExpression="aql:'type'"/>
+            <subModelOperations xsi:type="tool_1:SetValue" featureName="subType" valueExpression="aql:'subType'"/>
+          </subModelOperations>
+        </firstModelOperation>
+      </ownedCreateLine>
+      <ownedColumnMappings name="type" headerLabelExpression="Type" initialWidth="200" featureName="type"/>
+      <ownedColumnMappings name="subType" headerLabelExpression="Sub Type" initialWidth="200" featureName="subType"/>
+    </ownedRepresentations>
     <ownedJavaExtensions qualifiedClassName="hu.blackbelt.judo.meta.esm.designer.Services"/>
     <ownedJavaExtensions qualifiedClassName="org.eclipse.sirius.common.tools.api.interpreter.StandardServices"/>
   </ownedViewpoints>
@@ -4909,6 +4972,64 @@
           <style>
             <labelFontFormat>bold</labelFontFormat>
           </style>
+        </controls>
+      </groups>
+    </categories>
+    <categories name="BinaryType">
+      <pages name="BinaryTypeMain" labelExpression="Main" domainClass="type::BinaryType" semanticCandidateExpression="aql:self" groups="//@extensions.2/@categories.8/@groups.0"/>
+      <groups name="BinaryType::PropertiesGroup" domainClass="type::BinaryType" extends="//@extensions.0/@categories.0/@groups.1">
+        <controls xsi:type="properties:TextDescription" name="type::BinaryType maxFileSize" labelExpression="Maximum file size:" helpExpression="The maximum allowed size of the binary type." isEnabledExpression="aql:self.eClass().getEStructuralFeature('maxFileSize').changeable" valueExpression="aql:self.maxFileSize">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="maxFileSize" valueExpression="var:newValue"/>
+          </initialOperation>
+          <conditionalStyles preconditionExpression="aql:self.eClass().getEStructuralFeature('maxFileSize').lowerBound = 1">
+            <style>
+              <labelFontFormat>bold</labelFontFormat>
+            </style>
+          </conditionalStyles>
+        </controls>
+        <controls xsi:type="properties:ListDescription" name="BinaryType::PropertiesGroup::MimeTypeList" labelExpression="Mime Types:" helpExpression="The list of mime types supported by this binary type." valueExpression="aql:self.mimeTypes" displayExpression="aql:value.type + '/' + value.subType">
+          <onClickOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
+          </onClickOperation>
+          <actions labelExpression="Add">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
+                <subModelOperations xsi:type="tool_1:Let" variableName="selectedMimeType" valueExpression="aql:self.getModel().mimeTypes->first()">
+                  <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="Select Mime Types Dialog">
+                    <buttons labelExpression="Cancel" closeDialogOnClick="true" rollbackChangesOnClose="true">
+                      <initialOperation/>
+                    </buttons>
+                    <buttons labelExpression="OK" default="true" closeDialogOnClick="true">
+                      <initialOperation>
+                        <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(type::BinaryType)">
+                          <subModelOperations xsi:type="tool_1:SetValue" featureName="mimeTypes" valueExpression="var:selectedMimeType"/>
+                        </firstModelOperations>
+                      </initialOperation>
+                    </buttons>
+                    <page name="SelectMimeTypePage" semanticCandidateExpression="var:self" groups="//@extensions.2/@categories.8/@groups.0/@controls.1/@actions.0/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.0"/>
+                    <groups name="SelectMimeTypeGroup" semanticCandidateExpression="var:self">
+                      <controls xsi:type="properties:SelectDescription" name="SelectMimeTypeGroup::Select" labelExpression="Mime Type:" valueExpression="var:selectedMimeType" candidatesExpression="aql:self.getModel().mimeTypes" candidateDisplayExpression="aql:candidate.type + '/' + candidate.subType">
+                        <initialOperation>
+                          <firstModelOperations xsi:type="tool_1:Let" variableName="selectedMimeType" valueExpression="var:newValue"/>
+                        </initialOperation>
+                      </controls>
+                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
+                    </groups>
+                  </subModelOperations>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </actions>
+          <actions labelExpression="Delete">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:If" conditionExpression="aql:selection->size() = 1">
+                <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(type::BinaryType)">
+                  <subModelOperations xsi:type="tool_1:Unset" featureName="mimeTypes" elementExpression="aql:selection->first()"/>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </actions>
         </controls>
       </groups>
     </categories>
@@ -6489,6 +6610,18 @@
               </firstModelOperations>
             </initialOperation>
           </actions>
+        </controls>
+      </groups>
+    </categories>
+    <categories name="Documentation">
+      <pages name="NamedElement::Documentation" labelExpression="Documentation" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" groups="//@extensions.8/@categories.1/@groups.0"/>
+      <groups name="NamedElement::DocumentationGroup" labelExpression="aql:'Documentation of ' + self.getFQName()" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self">
+        <controls xsi:type="properties:TextAreaDescription" name="NamedElement::DocumentationGroup::Documentation" labelExpression="Documentation:" helpExpression="The documentation of this model element." isEnabledExpression="aql:true" valueExpression="aql:self.documentation">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="documentation" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
         </controls>
       </groups>
     </categories>
