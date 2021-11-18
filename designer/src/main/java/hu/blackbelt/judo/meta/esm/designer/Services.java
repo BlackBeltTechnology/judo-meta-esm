@@ -955,6 +955,15 @@ public class Services {
 		return opForm;
 	}
 
+	public static OperationForm addOperationFormToActionGroup(ActionGroup self, OperationReference opRef) {
+		OperationForm opForm = UiFactory.eINSTANCE.createOperationForm();
+
+		self.getActions().add(opForm);
+		opForm.setOperation(opRef.getMember().getName());
+		
+		return opForm;
+	}
+
 	public static Operation createOperation(TransferObjectType self, Class target) {
 		Operation op = OperationFactory.eINSTANCE.createOperation();
 		self.getOperations().add(op);
