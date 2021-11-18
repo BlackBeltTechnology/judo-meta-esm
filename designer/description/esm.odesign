@@ -4950,7 +4950,7 @@
     <categories name="BinaryType">
       <pages name="BinaryTypeMain" labelExpression="Main" domainClass="type::BinaryType" semanticCandidateExpression="aql:self" groups="//@extensions.2/@categories.8/@groups.0"/>
       <groups name="BinaryType::PropertiesGroup" domainClass="type::BinaryType" extends="//@extensions.0/@categories.0/@groups.1">
-        <controls xsi:type="properties:TextDescription" name="type::BinaryType maxFileSize" labelExpression="Maximum file size:" helpExpression="The maximum allowed size of the binary type." isEnabledExpression="aql:self.eClass().getEStructuralFeature('maxFileSize').changeable" valueExpression="aql:self.maxFileSize">
+        <controls xsi:type="properties:TextDescription" name="type::BinaryType maxUploadSize" labelExpression="Maximum upload size:" helpExpression="The maximum allowed upload size in bytes." isEnabledExpression="aql:self.eClass().getEStructuralFeature('maxFileSize').changeable" valueExpression="aql:52428800">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="maxFileSize" valueExpression="var:newValue"/>
           </initialOperation>
