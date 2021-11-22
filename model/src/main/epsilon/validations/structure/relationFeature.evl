@@ -42,7 +42,7 @@ context ESM!RelationFeature {
 	}
   
     constraint AggregationIfContainerIsUnmapped {
-		guard: not self.eContainer.isMapped()
+		guard: not self.eContainer.isMapped() and not self.isQuery
 		check: self.isAggregation()
 		message: "Unmapped transfer object type: " + self.eContainer.name + " can only have aggregation kind relations. " + self.name + " is not aggregation."
 	}
