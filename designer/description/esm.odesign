@@ -4332,7 +4332,7 @@
       </pages>
       <pages name="OperationInputOutpuPage" labelExpression="Input/Output" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.1 //@extensions.1/@categories.1/@groups.2"/>
       <pages name="OperationImplementationPage" labelExpression="Implementation" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getModel().advanced and (self.getMember().operationType = operation::OperationType::INSTANCE or self.getMember().operationType = operation::OperationType::STATIC)" groups="//@extensions.1/@categories.1/@groups.4"/>
-      <pages name="OperationFaultsPage" labelExpression="Faults" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:false" groups="//@extensions.1/@categories.1/@groups.3" indented="true"/>
+      <pages name="OperationFaultsPage" labelExpression="Faults" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getModel().advanced and (self.getMember().operationType = operation::OperationType::INSTANCE or self.getMember().operationType = operation::OperationType::STATIC)" groups="//@extensions.1/@categories.1/@groups.3"/>
       <pages name="Operation::CRUD" labelExpression="CRUD" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().output &lt;>  null" groups="//@extensions.1/@categories.1/@groups.7"/>
       <groups name="Operation::EntityPropertiesGroup" labelExpression="aql:'Properties of ' + self.getMember().getDisplayLabel()" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType)">
         <controls xsi:type="properties:TextDescription" name="Operation::EntityPropertiesGroup::Name" labelExpression="Name:" helpExpression="The name is used for identification of the element within its container." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().name">
@@ -4442,7 +4442,7 @@
         </controls>
       </groups>
       <groups name="Operation::FaultsGroup" labelExpression="Faults" domainClass="operation::OperationReference" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:ListDescription" name="faults" labelExpression="Faults:" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedOperation' and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedTransferOperation'" valueExpression="aql:self.oclAsType(operation::Operation).faults" displayExpression="aql:value.getDisplayLabel()">
+        <controls xsi:type="properties:ListDescription" name="faults" labelExpression="Faults:" isEnabledExpression="aql:self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedOperation' and self.getDiagramElementName(input.context().semanticDecorator()) &lt;> 'InheritedTransferOperation'" valueExpression="aql:self.oclAsType(operation::Operation).faults" displayExpression="aql:value.oclAsType(operation::Parameter).target.getFQName()">
           <onClickOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
           </onClickOperation>
@@ -4457,7 +4457,9 @@
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
                 <subModelOperations xsi:type="tool_1:CreateInstance" typeName="operation::Parameter" referenceName="faults" variableName="instanceParameter">
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="fault"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName('fault')"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="0"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="upper" valueExpression="1"/>
                   <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="New Dialog">
                     <buttons labelExpression="Cancel" closeDialogOnClick="true">
                       <initialOperation>
@@ -4469,23 +4471,8 @@
                         <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
                       </initialOperation>
                     </buttons>
-                    <page name="Default Page" domainClass="operation::Parameter" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.3/@controls.0/@actions.1/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.1/@groups.0"/>
+                    <page name="Default Page" domainClass="operation::Parameter" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.3/@controls.0/@actions.1/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.3/@groups.0"/>
                     <groups name="Default Group" labelExpression="Group" domainClass="operation::Parameter" semanticCandidateExpression="var:self">
-                      <controls xsi:type="properties:TextDescription" name="name" labelExpression="Name:" valueExpression="feature:name">
-                        <initialOperation>
-                          <firstModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:newValue"/>
-                        </initialOperation>
-                      </controls>
-                      <controls xsi:type="properties:TextDescription" name="lower" labelExpression="Lower:" valueExpression="feature:lower">
-                        <initialOperation>
-                          <firstModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="var:newValue"/>
-                        </initialOperation>
-                      </controls>
-                      <controls xsi:type="properties:TextDescription" name="upper" labelExpression="Upper:" valueExpression="feature:upper">
-                        <initialOperation>
-                          <firstModelOperations xsi:type="tool_1:SetValue" featureName="upper" valueExpression="var:newValue"/>
-                        </initialOperation>
-                      </controls>
                       <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="type" labelExpression="Type:" referenceNameExpression="target"/>
                       <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
                     </groups>
@@ -4511,21 +4498,6 @@
                     </buttons>
                     <page name="Default Page" domainClass="operation::Parameter" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.3/@controls.0/@actions.2/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.0"/>
                     <groups name="Default Group" labelExpression="Group" domainClass="operation::Parameter" semanticCandidateExpression="var:self">
-                      <controls xsi:type="properties:TextDescription" name="name" labelExpression="Name:" valueExpression="feature:name">
-                        <initialOperation>
-                          <firstModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:newValue"/>
-                        </initialOperation>
-                      </controls>
-                      <controls xsi:type="properties:TextDescription" name="lower" labelExpression="Lower:" valueExpression="feature:lower">
-                        <initialOperation>
-                          <firstModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="var:newValue"/>
-                        </initialOperation>
-                      </controls>
-                      <controls xsi:type="properties:TextDescription" name="upper" labelExpression="Upper:" valueExpression="feature:upper">
-                        <initialOperation>
-                          <firstModelOperations xsi:type="tool_1:SetValue" featureName="upper" valueExpression="var:newValue"/>
-                        </initialOperation>
-                      </controls>
                       <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="type" labelExpression="Type:" referenceNameExpression="target"/>
                       <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
                     </groups>
