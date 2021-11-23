@@ -6233,9 +6233,19 @@
         </controls>
         <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
       </groups>
+      <groups name="VisualElement::ActionGroup" labelExpression="Widget properties" domainClass="ui::ActionGroup" semanticCandidateExpression="var:self">
+        <controls xsi:type="properties:TextDescription" name="VisualElement::ActionGroup::ShownActions" labelExpression="Highlighted actions: " helpExpression="The first n actions that are represented as standalone buttons, the rest of the actions of the group are added to a pop up menu button." valueExpression="aql:self.shownActions">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="shownActions" valueExpression="var:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+      </groups>
     </categories>
     <categories name="Widget">
-      <pages name="Widget" labelExpression="Widget" domainClass="ui::Widget" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.2/@groups.1 //@extensions.7/@categories.2/@groups.0 //@extensions.7/@categories.2/@groups.5 //@extensions.7/@categories.2/@groups.3 //@extensions.7/@categories.2/@groups.6 //@extensions.7/@categories.2/@groups.2 //@extensions.7/@categories.2/@groups.4 //@extensions.7/@categories.2/@groups.7 //@extensions.7/@categories.2/@groups.8 //@extensions.7/@categories.2/@groups.9 //@extensions.7/@categories.1/@groups.2 //@extensions.7/@categories.1/@groups.3" extends="//@extensions.7/@categories.0/@pages.0"/>
+      <pages name="Widget" labelExpression="Widget" domainClass="ui::Widget" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.2/@groups.1 //@extensions.7/@categories.2/@groups.0 //@extensions.7/@categories.2/@groups.5 //@extensions.7/@categories.2/@groups.3 //@extensions.7/@categories.2/@groups.6 //@extensions.7/@categories.2/@groups.2 //@extensions.7/@categories.2/@groups.4 //@extensions.7/@categories.2/@groups.7 //@extensions.7/@categories.2/@groups.8 //@extensions.7/@categories.2/@groups.9 //@extensions.7/@categories.1/@groups.2 //@extensions.7/@categories.1/@groups.3 //@extensions.7/@categories.1/@groups.4" extends="//@extensions.7/@categories.0/@pages.0"/>
       <groups name="VisualElement::DataField::Enum" labelExpression="Enumeration widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::EnumerationType)" extends="//@extensions.7/@categories.1/@groups.1">
         <controls xsi:type="properties:RadioDescription" name="VisualElement::DataField::Enum::EnumWidget" labelExpression="Widget type:" helpExpression="Sets whether radio buttons or combo box is used to list literals." valueExpression="aql:self.enumWidget" candidatesExpression="aql:Sequence{ui::EnumWidget::RADIO, ui::EnumWidget::COMBO}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
           <initialOperation>
