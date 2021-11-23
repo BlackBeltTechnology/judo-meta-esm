@@ -4972,7 +4972,7 @@
     <categories name="BinaryType">
       <pages name="BinaryTypeMain" labelExpression="Main" domainClass="type::BinaryType" semanticCandidateExpression="aql:self" groups="//@extensions.2/@categories.8/@groups.0"/>
       <groups name="BinaryType::PropertiesGroup" domainClass="type::BinaryType" extends="//@extensions.0/@categories.0/@groups.1">
-        <controls xsi:type="properties:TextDescription" name="type::BinaryType maxFileSize" labelExpression="Maximum file size:" helpExpression="The maximum allowed size of the binary type." isEnabledExpression="aql:self.eClass().getEStructuralFeature('maxFileSize').changeable" valueExpression="aql:self.maxFileSize">
+        <controls xsi:type="properties:TextDescription" name="type::BinaryType maxUploadSize" labelExpression="Maximum upload size:" helpExpression="The maximum allowed upload size in bytes." isEnabledExpression="aql:self.eClass().getEStructuralFeature('maxFileSize').changeable" valueExpression="aql:52428800">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="maxFileSize" valueExpression="var:newValue"/>
           </initialOperation>
@@ -6174,7 +6174,7 @@
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
-        <controls xsi:type="properties:SelectDescription" name="VisualElement::PropertiesGroup::HiddenBy" labelExpression="Hiden by:" helpExpression="Select a boolean attribute." valueExpression="aql:if self.oclIsKindOf(ui::Component) then self.oclAsType(ui::Component).hiddenBy else null endif" candidatesExpression="aql:self.getRoot().eContainer().getAllAttributes()->select(a | a.dataType.oclIsKindOf(type::BooleanType))->prepend(null)" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
+        <controls xsi:type="properties:SelectDescription" name="VisualElement::PropertiesGroup::HiddenBy" labelExpression="Hidden by:" helpExpression="Select a boolean attribute." valueExpression="aql:if self.oclIsKindOf(ui::Component) then self.oclAsType(ui::Component).hiddenBy else null endif" candidatesExpression="aql:self.getRoot().eContainer().getAllAttributes()->select(a | a.dataType.oclIsKindOf(type::BooleanType))->prepend(null)" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Component)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="hiddenBy" valueExpression="aql:newValue"/>
