@@ -868,5 +868,14 @@
       <eLiterals name="ASC" value="1" literal="ASC"/>
       <eLiterals name="DESC" value="2" literal="DESC"/>
     </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="ActionGroup" eSuperTypes="#//ui/Widget">
+      <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+        <eParameters name="element" eType="#//namespace/Element"/>
+      </eOperations>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="actions" upperBound="-1"
+          eType="#//ui/OperationForm" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="featuredActions" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" defaultValueLiteral="0"/>
+    </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>

@@ -1,0 +1,13 @@
+context ESM!ActionGroup {
+
+    critique FeaturedActionsValueIsNonNegative {
+        check: self.featuredActions >= 0
+        message: "Number of action group's featured actions should be greater than or equal to zero. (" + self.getFQName() + ")"
+    }
+    
+    critique FeaturedActionsValueIsValid {
+        check: self.featuredActions <= self.actions.size()
+        message: "Action group should not have more featured actions than actions. (" + self.getFQName() + ")"
+    }
+
+}
