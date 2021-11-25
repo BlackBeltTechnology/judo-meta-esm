@@ -6234,9 +6234,9 @@
         <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
       </groups>
       <groups name="VisualElement::ActionGroup" labelExpression="Widget properties" domainClass="ui::ActionGroup" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:TextDescription" name="VisualElement::ActionGroup::ShownActions" labelExpression="Highlighted actions: " helpExpression="The first n actions that are represented as standalone buttons, the rest of the actions of the group are added to a pop up menu button." valueExpression="aql:self.shownActions">
+        <controls xsi:type="properties:TextDescription" name="VisualElement::ActionGroup::FeaturedActions" labelExpression="Featured actions: " helpExpression="The first n actions that are represented as standalone buttons, the rest of the actions of the group are added to a pop up menu button." valueExpression="aql:self.featuredActions">
           <initialOperation>
-            <firstModelOperations xsi:type="tool_1:SetValue" featureName="shownActions" valueExpression="var:newValue"/>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="featuredActions" valueExpression="var:newValue"/>
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
