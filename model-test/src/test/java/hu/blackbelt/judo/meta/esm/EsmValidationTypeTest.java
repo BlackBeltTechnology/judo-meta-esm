@@ -1,13 +1,13 @@
 package hu.blackbelt.judo.meta.esm;
 
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
-import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newEnumerationMemberBuilder;
-import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newTimestampTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.*;
 
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 
+import hu.blackbelt.judo.meta.esm.type.*;
 import org.eclipse.emf.common.util.URI;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -24,11 +24,6 @@ import hu.blackbelt.judo.meta.esm.measure.DurationType;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
-import hu.blackbelt.judo.meta.esm.type.EnumerationMember;
-import hu.blackbelt.judo.meta.esm.type.EnumerationType;
-import hu.blackbelt.judo.meta.esm.type.NumericType;
-import hu.blackbelt.judo.meta.esm.type.StringType;
-import hu.blackbelt.judo.meta.esm.type.TimestampType;
 import hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders;
 
 public class EsmValidationTypeTest {
@@ -277,4 +272,19 @@ public class EsmValidationTypeTest {
                 "TimeStampBaseUnitIsValid|Base unit of timestamp type: weekTimestamp is invalid."),
                 null);
     }
+
+    @Test
+    public void testTimeBaseUnitIsValid() throws Exception
+    {
+        TimeType weekTime = newTimeTypeBuilder().withName("weekTime").withBaseUnit(DurationType.WEEK).build();
+
+        Model model = newModelBuilder().withName("M").withElements(ImmutableList.of(weekTime)).build();
+
+        esmModel.addContent(model);
+
+        runEpsilon(ImmutableList.of(
+                        "TimeBaseUnitIsValid|Base unit of time type: weekTime is invalid."),
+                null);
+    }
+
 }
