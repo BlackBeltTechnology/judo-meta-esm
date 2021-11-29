@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xmi:id="_JYjAEOq1EemUZMITjXqp8w" name="northwind" metaVersion="1.1.0.20211026_000714_0d3dbdac_develop" advanced="true">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xmi:id="_JYjAEOq1EemUZMITjXqp8w" name="northwind" metaVersion="1.1.0.20211122_123425_fb6f169e_develop" advanced="true">
   <elements xsi:type="namespace:Package" xmi:id="_g0GS4B1REemwg4NgOjaKeA" name="measures">
     <elements xsi:type="measure:Measure" xmi:id="_oNT8IB1REemwg4NgOjaKeA" name="Mass">
       <units xmi:id="_2IFN4B1REemwg4NgOjaKeA" name="milligram" rateDividend="1.0E-6" rateDivisor="1.0" symbol="mg"/>
@@ -183,6 +183,7 @@
     <elements xsi:type="type:BinaryType" xmi:id="_j-zrcINuEeiLE-B2bbL0fg" name="Binary" mimeTypes="_SZ-ABCUcDeipeMyz9cMCRA" maxFileSize="5242880"/>
     <elements xsi:type="type:DateType" xmi:id="_YoqOYIN1EeiLE-B2bbL0fg" name="Date"/>
     <elements xsi:type="type:TimestampType" xmi:id="_Z9J8IIN1EeiLE-B2bbL0fg" name="Timestamp" baseUnit="second"/>
+    <elements xsi:type="type:TimeType" xmi:id="_Z9JxIIN1EeiLE-B2bbL0fg" name="Time" baseUnit="second"/>
     <elements xsi:type="type:StringType" xmi:id="_Lw4a8IOGEeiLE-B2bbL0fg" name="Phone" maxLength="20"/>
     <elements xsi:type="type:StringType" xmi:id="_tXQUoIOGEeiLE-B2bbL0fg" name="Text" maxLength="250"/>
     <elements xsi:type="type:StringType" xmi:id="_A5EFMIN4EeiLE-B2bbL0fg" name="URL" maxLength="1024"/>
@@ -425,6 +426,12 @@
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_sRB4uvKfEeqHK7TZJcAcOA" name="totalWeight" dataType="_h2iYkB1XEemwg4NgOjaKeA" binding="_sRB4uvKfEeqHK7TZJcAcOA" getterExpression="self.orderDetails!sum(od | od.weight)" identifier="false" memberType="DERIVED">
         <inherited xmi:id="_sRB4u_KfEeqHK7TZJcAcOA"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_oOTloFEoEeyqFMmuSyIevQ" name="deliveryFrom" dataType="_Z9JxIIN1EeiLE-B2bbL0fg" defaultExpression="" binding="_oOTloFEoEeyqFMmuSyIevQ" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_oOYeIFEoEeyqFMmuSyIevQ"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_rlhZEFEoEeyqFMmuSyIevQ" name="deliveryTo" dataType="_Z9JxIIN1EeiLE-B2bbL0fg" defaultExpression="" binding="_rlhZEFEoEeyqFMmuSyIevQ" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_rllqgFEoEeyqFMmuSyIevQ"/>
       </attributes>
       <mapping xmi:id="_JYn4neq1EemUZMITjXqp8w" target="_JYnRrOq1EemUZMITjXqp8w" filter=""/>
       <operations xmi:id="_sRB4vPKfEeqHK7TZJcAcOA" name="ship" customImplementation="false" body="/* TODO */" stateful="true" operationType="INSTANCE" binding="" initializer="false">
@@ -859,6 +866,12 @@
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_fEUeADy-EeyCvetv08d6fA" name="hasMoreProductsThan" input="_hNzk8Dy8EeyCvetv08d6fA" isQuery="true" dataType="_Xos1AIUcEeipmMyz9cMCRA" defaultExpression="" getterExpression="self.orderDetails.product!count() > input.value" identifier="false" memberType="DERIVED">
         <inherited xmi:id="_fEWTMDy-EeyCvetv08d6fA"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_s8FJCx8MEem4dONaAfrVDg" name="deliveryFrom" dataType="_Z9JxIIN1EeiLE-B2bbL0fg" defaultExpression="northwind::types::Times!now()" binding="_oOTloFEoEeyqFMmuSyIevQ" getterExpression="self.deliveryFrom" identifier="false" memberType="MAPPED">
+        <inherited xmi:id="_sRE8MfKfEeqHK7TZJcAcOA"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_s8FJCy8MEem4dONaAfrVDg" name="deliveryTo" dataType="_Z9JxIIN1EeiLE-B2bbL0fg" defaultExpression="northwind::types::Time!now() + 1[h]" binding="_rlhZEFEoEeyqFMmuSyIevQ" getterExpression="self.deliveryTo" identifier="false" memberType="MAPPED">
+        <inherited xmi:id="_sRE8MfKfEeqHK7TZJcAcOA"/>
       </attributes>
       <mapping xmi:id="_s8FJEv8MEem4dONaAfrVDg" target="_JYnRrOq1EemUZMITjXqp8w" filter=""/>
       <operations xmi:id="_sRFjEvKfEeqHK7TZJcAcOA" name="ship" customImplementation="true" stateful="true" operationType="MAPPED" binding="ship" initializer="false">
