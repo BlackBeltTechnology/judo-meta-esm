@@ -867,7 +867,7 @@
       <attributes xsi:type="structure:DataMember" xmi:id="_fEUeADy-EeyCvetv08d6fA" name="hasMoreProductsThan" input="_hNzk8Dy8EeyCvetv08d6fA" isQuery="true" dataType="_Xos1AIUcEeipmMyz9cMCRA" defaultExpression="" getterExpression="self.orderDetails.product!count() > input.value" identifier="false" memberType="DERIVED">
         <inherited xmi:id="_fEWTMDy-EeyCvetv08d6fA"/>
       </attributes>
-      <attributes xsi:type="structure:DataMember" xmi:id="_s8FJCx8MEem4dONaAfrVDg" name="deliveryFrom" dataType="_Z9JxIIN1EeiLE-B2bbL0fg" defaultExpression="northwind::types::Times!now()" binding="_oOTloFEoEeyqFMmuSyIevQ" getterExpression="self.deliveryFrom" identifier="false" memberType="MAPPED">
+      <attributes xsi:type="structure:DataMember" xmi:id="_s8FJCx8MEem4dONaAfrVDg" name="deliveryFrom" dataType="_Z9JxIIN1EeiLE-B2bbL0fg" defaultExpression="northwind::types::Time!now()" binding="_oOTloFEoEeyqFMmuSyIevQ" getterExpression="self.deliveryFrom" identifier="false" memberType="MAPPED">
         <inherited xmi:id="_sRE8MfKfEeqHK7TZJcAcOA"/>
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_s8FJCy8MEem4dONaAfrVDg" name="deliveryTo" dataType="_Z9JxIIN1EeiLE-B2bbL0fg" defaultExpression="northwind::types::Time!now() + 1[h]" binding="_rlhZEFEoEeyqFMmuSyIevQ" getterExpression="self.deliveryTo" identifier="false" memberType="MAPPED">
