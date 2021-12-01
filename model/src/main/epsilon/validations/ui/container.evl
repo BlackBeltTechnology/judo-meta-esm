@@ -1,7 +1,16 @@
 context ESM!Container {
-	
-	constraint FrameContainerCannotContainFrameContainer {
-		check: self.frame implies esmUtils.getAllInnerFrameContainers(self).isEmpty()
-		message: "Framed group: " + self.name + " cannot contain framed groups."
-	}
+    
+    constraint FrameContainerCannotContainFrameContainer {
+        check: self.frame implies esmUtils.getAllInnerFrameContainers(self).isEmpty()
+        message: "Framed group: " + self.name + " cannot contain framed groups."
+    }
+}
+
+context ESM!Group {
+    
+    critique GroupHasLabelOrIcon {
+        guard: self.eContainer().isKindOf(ESM!SwitchView)
+        check: (self.label.isDefined() and self.label.trim().length() > 0) or (self.iconName.isDefined() and self.iconName.trim().length() > 0)
+        message: "Group of " + self.eContainer().getFQName() + " should have a label or an icon defined."
+    }
 }
