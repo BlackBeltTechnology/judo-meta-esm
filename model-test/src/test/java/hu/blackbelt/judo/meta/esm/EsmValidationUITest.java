@@ -173,17 +173,17 @@ public class EsmValidationUITest {
         view.getComponents().add(group1);
         group1.getComponents().add(group2);
 
-        OperationForm opForm = newOperationFormBuilder().withName("opForm").withOperation("operation3").build();
+        OperationForm opForm = newOperationFormBuilder().withName("opForm").withOperation("operation3").withLabel("button").build();
         form.getComponents().add(opForm);
 
-        DataField dataField = newDataFieldBuilder().withName("dataField").withDataFeature(attribute3).build();
+        DataField dataField = newDataFieldBuilder().withName("dataField").withDataFeature(attribute3).withLabel("attribute").build();
         group1.getComponents().add(dataField);
 
-        TabularReferenceField refField = newTabularReferenceFieldBuilder().withName("refField")
+        TabularReferenceField refField = newTabularReferenceFieldBuilder().withName("refField").withLabel("refField")
                 .withRelationFeature(relation3).build();
         group2.getComponents().add(refField);
 
-        DataColumn col = newDataColumnBuilder().withName("dataCol").withDataFeature(attribute3).build();
+        DataColumn col = newDataColumnBuilder().withName("dataCol").withDataFeature(attribute3).withLabel("attribute").build();
         table.getColumns().add(col);
 
         Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, parent, str, other))
