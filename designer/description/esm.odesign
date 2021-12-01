@@ -3208,7 +3208,6 @@
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Container)">
                 <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::Divider" referenceName="components">
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:self.name"/>
                 </subModelOperations>
               </firstModelOperations>
             </initialOperation>
@@ -3219,7 +3218,7 @@
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Container)">
                 <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::Icon" referenceName="components">
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:self.name"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="iconName" valueExpression="aql:&quot;texture&quot;"/>
                 </subModelOperations>
               </firstModelOperations>
             </initialOperation>
@@ -3230,7 +3229,6 @@
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Container)">
                 <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::Placeholder" referenceName="components">
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:self.name"/>
                 </subModelOperations>
               </firstModelOperations>
             </initialOperation>
@@ -3242,6 +3240,7 @@
                 <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::ActionGroup" referenceName="components">
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:self.name"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="iconName" valueExpression="aql:&quot;chevron-down&quot;"/>
                 </subModelOperations>
               </firstModelOperations>
             </initialOperation>
@@ -3255,7 +3254,6 @@
                 <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.oclIsKindOf(ui::Container)">
                   <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::Group" referenceName="components">
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
-                    <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:self.name.toUpperFirst()"/>
                     <subModelOperations xsi:type="tool_1:SetValue" featureName="basis" valueExpression="30"/>
                   </subModelOperations>
                 </subModelOperations>
@@ -3275,7 +3273,6 @@
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Container)">
                 <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::TabBar" referenceName="components">
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:self.name.toUpperFirst()"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="basis" valueExpression="30"/>
                 </subModelOperations>
               </firstModelOperations>
@@ -3287,7 +3284,6 @@
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Container)">
                 <subModelOperations xsi:type="tool_1:CreateInstance" typeName="ui::Stepper" referenceName="components">
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="label" valueExpression="aql:self.name.toUpperFirst()"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="basis" valueExpression="30"/>
                 </subModelOperations>
               </firstModelOperations>
