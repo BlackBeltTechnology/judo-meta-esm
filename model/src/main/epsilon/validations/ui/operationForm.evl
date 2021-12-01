@@ -44,5 +44,10 @@ context ESM!OperationForm {
         message: "Confirmation message must be set, because confirmation type is MANDATORY" + 
             " (operation: " + self.getRoot().eContainer.name + "." + self.`operation` + " of operation form: " + self.getFQName() + ")"
     }
+    
+    critique OperationFormHasLabelOrIcon {
+        check: (self.label.isDefined() and self.label.trim().length() > 0) or (self.iconName.isDefined() and self.iconName.trim().length() > 0)
+        message: "Button should have a label or an icon defined. (operation: " + self.getRoot().eContainer.name + "." + self.`operation` + " of operation form: " + self.getFQName() + ")"
+    }
 
 }
