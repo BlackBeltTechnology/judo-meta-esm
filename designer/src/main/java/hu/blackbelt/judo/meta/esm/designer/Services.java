@@ -813,7 +813,7 @@ public class Services {
 		} else if (self.getDataFeature().getMember().getDataType() instanceof EnumerationType) {
 			self.setIconName("list");
 		} else if (self.getDataFeature().getMember().getDataType() instanceof BinaryType) {
-		    self.setIconName("image");
+		    self.setIconName("file-document-outline");
 		}
 
 		return self;
@@ -835,7 +835,7 @@ public class Services {
 		} else if (self.getDataFeature().getMember().getDataType() instanceof EnumerationType) {
 			self.setIconName("list");
 		} else if (self.getDataFeature().getMember().getDataType() instanceof BinaryType) {
-            self.setIconName("image");
+            self.setIconName("file-document-outline");
         }
 
 		return self;
