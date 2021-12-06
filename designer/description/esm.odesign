@@ -2771,7 +2771,35 @@
           </subModelOperations>
         </firstModelOperation>
       </ownedCreateLine>
-      <ownedColumnMappings name="name" headerLabelExpression="Datatype name" initialWidth="200" canEdit="aql:false" featureName="name"/>
+      <ownedCreateLine name="createTimeType" label="New time type">
+        <variables name="root" documentation="The semantic root element of the table."/>
+        <variables name="element" documentation="The semantic currently edited element."/>
+        <variables name="container" documentation="The semantic element corresponding to the view container."/>
+        <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self.getModel()">
+          <subModelOperations xsi:type="tool_1:CreateInstance" typeName="type::TimeType" referenceName="elements" variableName="instanceDataType">
+            <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName()"/>
+            <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="New time datatype">
+              <buttons labelExpression="Cancel" closeDialogOnClick="true">
+                <initialOperation>
+                  <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:instanceDataType">
+                    <subModelOperations xsi:type="tool_1:RemoveElement"/>
+                  </firstModelOperations>
+                </initialOperation>
+              </buttons>
+              <buttons labelExpression="OK" default="true" closeDialogOnClick="true">
+                <initialOperation>
+                  <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
+                </initialOperation>
+              </buttons>
+              <page name="Default Page" domainClass="type::Primitive" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='DataTypeTable']/@ownedCreateLine.7/@firstModelOperation/@subModelOperations.0/@subModelOperations.1/@groups.0"/>
+              <groups name="Default Group" labelExpression="Group" domainClass="type::Primitive" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.1">
+                <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
+              </groups>
+            </subModelOperations>
+          </subModelOperations>
+        </firstModelOperation>
+      </ownedCreateLine>
+    <ownedColumnMappings name="name" headerLabelExpression="Datatype name" initialWidth="200" canEdit="aql:false" featureName="name"/>
       <ownedColumnMappings name="namespace" headerLabelExpression="Namespace" initialWidth="200" canEdit="aql:false" featureName="name" labelExpression="aql:self.getFQName()" featureParentExpression="aql:self.eContainer()"/>
     </ownedRepresentations>
     <ownedRepresentations xsi:type="description_2:TreeDescription" name="ModelTree" titleExpression="Model Tree" initialisation="true" showOnStartup="true" domainClass="namespace::Model" preconditionExpression="aql:self.eInverse(tree::DTree)->select(t | t.description.name = 'ModelTree')->size() = 0">

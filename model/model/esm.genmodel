@@ -129,6 +129,11 @@
             ecoreFeature="ecore:EReference esm.ecore#//type/BinaryType/mimeTypes"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//type/BinaryType/maxFileSize"/>
       </genClasses>
+      <genClasses ecoreClass="esm.ecore#//type/TimeType">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//type/TimeType/baseUnit"/>
+        <genOperations ecoreOperation="esm.ecore#//type/TimeType/getClassDisplayLabel"
+            body="return this.eClass().getName() + &quot; (&quot; + this.getBaseUnit().getName() + &quot;)&quot;;"/>
+      </genClasses>
     </nestedGenPackages>
     <nestedGenPackages prefix="Structure" basePackage="hu.blackbelt.judo.meta.esm"
         resource="XMI" disposableProviderFactory="true" dataTypeConverters="true"
