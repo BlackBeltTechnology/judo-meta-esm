@@ -216,6 +216,7 @@ public class Services {
 		miAccess.setAccess(access);
 		self.getMenuItems().add(miAccess);
 		miAccess.setName(miAccess.getUniqueName("Menu"));
+		miAccess.setLabel(miAccess.getEffectiveLabel());
 
 		return access;
 	}
@@ -811,6 +812,8 @@ public class Services {
 			self.setIconName("check_box");
 		} else if (self.getDataFeature().getMember().getDataType() instanceof EnumerationType) {
 			self.setIconName("list");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof BinaryType) {
+		    self.setIconName("file-document-outline");
 		}
 
 		return self;
@@ -831,7 +834,9 @@ public class Services {
 			self.setIconName("check_box");
 		} else if (self.getDataFeature().getMember().getDataType() instanceof EnumerationType) {
 			self.setIconName("list");
-		}
+		} else if (self.getDataFeature().getMember().getDataType() instanceof BinaryType) {
+            self.setIconName("file-document-outline");
+        }
 
 		return self;
 	}
@@ -883,6 +888,7 @@ public class Services {
 		}
 
 		setDefaultIcon(dataField);
+		dataField.setLabel(dataField.getEffectiveLabel());
 
 		return dataField;
 	}
@@ -893,11 +899,10 @@ public class Services {
 
 		// dataColumn.setColumnReference(UiFactory.eINSTANCE.createColumnReference());
 
-		dataColumn.setLabel(attrRef.getMember().getName());
 		dataColumn.setDataFeature(attrRef.getMember());
 
 		setDefaultIcon(dataColumn);
-
+		dataColumn.setLabel(dataColumn.getEffectiveLabel());
 		/*
 		// TransferObjectType trObj = (TransferObjectType)self.getColumnsOwner();
 		DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
@@ -930,6 +935,7 @@ public class Services {
 		}
 		
 		tabularReferenceField.setIconName("table_rows");
+		tabularReferenceField.setLabel(tabularReferenceField.getEffectiveLabel());
 		tabularReferenceField.setCol(12);
 		
 		for (DataFeature attr : relRef.getMember().getTarget().getAllAttributes()) {
@@ -952,6 +958,9 @@ public class Services {
 		self.getComponents().add(opForm);
 		opForm.setOperation(opRef.getMember().getName());
 		
+		opForm.setIconName("chevron_right");
+		opForm.setLabel(opForm.getEffectiveLabel());
+		
 		return opForm;
 	}
 
@@ -960,6 +969,8 @@ public class Services {
 
 		self.getActions().add(opForm);
 		opForm.setOperation(opRef.getMember().getName());
+		opForm.setIconName("chevron_right");
+        opForm.setLabel(opForm.getEffectiveLabel());
 		
 		return opForm;
 	}

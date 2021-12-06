@@ -1,0 +1,8 @@
+context ESM!MenuItem {
+    
+    critique MenuItemHasLabelOrIcon {
+        check: (self.label.isDefined() and self.label.trim().length() > 0) or (self.iconName.isDefined() and self.iconName.trim().length() > 0)
+        message: "Menu Item should have a label or an icon defined. (" + self.getFQName() + ")"
+    }
+
+}
