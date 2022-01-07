@@ -265,11 +265,13 @@ public class Services {
 		createRepresentation(self, "ClassTree", "Structure");
 		
 		TransferObjectView objectView = UiFactory.eINSTANCE.createTransferObjectView();
+		objectView.setLayout(Layout.VERTICAL);
 		self.setView(objectView);
 		objectView.setName("View");
 		createRepresentation(objectView, "TransferObjectViewTree", "View");
 		
 		TransferObjectForm objectForm = UiFactory.eINSTANCE.createTransferObjectForm();
+		objectForm.setLayout(Layout.VERTICAL);
 		self.setForm(objectForm);
 		objectForm.setName("Form");
 		createRepresentation(objectForm, "TransferObjectFormTree", "Form");
