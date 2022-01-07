@@ -940,6 +940,10 @@ public class Services {
 		tabularReferenceField.setLabel(tabularReferenceField.getEffectiveLabel());
 		tabularReferenceField.setCol(12);
 		
+	    if (relRef.getMember().getUpper() != 1 && relRef.getMember().isAggregation()) {
+              tabularReferenceField.setRow(4);
+        }
+	      
 		for (DataFeature attr : relRef.getMember().getTarget().getAllAttributes()) {
 			addDataColumn(tabularReferenceField, attr);
 			/*
