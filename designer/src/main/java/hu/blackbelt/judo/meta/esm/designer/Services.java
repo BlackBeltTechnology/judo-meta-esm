@@ -265,11 +265,13 @@ public class Services {
 		createRepresentation(self, "ClassTree", "Structure");
 		
 		TransferObjectView objectView = UiFactory.eINSTANCE.createTransferObjectView();
+		objectView.setLayout(Layout.VERTICAL);
 		self.setView(objectView);
 		objectView.setName("View");
 		createRepresentation(objectView, "TransferObjectViewTree", "View");
 		
 		TransferObjectForm objectForm = UiFactory.eINSTANCE.createTransferObjectForm();
+		objectForm.setLayout(Layout.VERTICAL);
 		self.setForm(objectForm);
 		objectForm.setName("Form");
 		createRepresentation(objectForm, "TransferObjectFormTree", "Form");
@@ -938,6 +940,10 @@ public class Services {
 		tabularReferenceField.setLabel(tabularReferenceField.getEffectiveLabel());
 		tabularReferenceField.setCol(12);
 		
+	    if (relRef.getMember().getUpper() != 1 && relRef.getMember().isAggregation()) {
+              tabularReferenceField.setRow(4);
+        }
+	      
 		for (DataFeature attr : relRef.getMember().getTarget().getAllAttributes()) {
 			addDataColumn(tabularReferenceField, attr);
 			/*
