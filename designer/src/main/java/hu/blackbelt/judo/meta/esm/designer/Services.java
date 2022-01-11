@@ -806,6 +806,8 @@ public class Services {
 			self.setIconName("dialpad");
 		} else if (self.getDataFeature().getMember().getDataType() instanceof TimestampType) {
 			self.setIconName("schedule");
+		} else if (self.getDataFeature().getMember().getDataType() instanceof TimeType) {
+			self.setIconName("schedule");
 		} else if (self.getDataFeature().getMember().getDataType() instanceof DateType) {
 			self.setIconName("calendar_today");
 		} else if (self.getDataFeature().getMember().getDataType() instanceof PasswordType) {
