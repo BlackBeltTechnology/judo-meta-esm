@@ -495,17 +495,17 @@
         </toolSections>
         <toolSections name="addElements"/>
         <toolSections name="Representation">
-          <ownedTools xsi:type="description_2:TreeNavigationDescription" name="showTransferObjectView" browseExpression="aql:self.view" navigationNameExpression="View" treeDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']">
+          <ownedTools xsi:type="description_2:TreeNavigationDescription" name="showTransferObjectView" browseExpression="aql:self.view" navigationNameExpression="View / Edit Page" treeDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']">
             <containerViewVariable name="containerView"/>
             <containerVariable name="container"/>
             <representationNameVariable name="treeName"/>
           </ownedTools>
-          <ownedTools xsi:type="description_2:TreeNavigationDescription" name="showTransferObjectForm" browseExpression="aql:self.form" navigationNameExpression="Form" treeDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']">
+          <ownedTools xsi:type="description_2:TreeNavigationDescription" name="showTransferObjectForm" browseExpression="aql:self.form" navigationNameExpression="Create Page" treeDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']">
             <containerViewVariable name="containerView"/>
             <containerVariable name="container"/>
             <representationNameVariable name="treeName"/>
           </ownedTools>
-          <ownedTools xsi:type="description_2:TreeNavigationDescription" name="showTransferObjectTable" browseExpression="aql:self.table" navigationNameExpression="Table" treeDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']">
+          <ownedTools xsi:type="description_2:TreeNavigationDescription" name="showTransferObjectTable" browseExpression="aql:self.table" navigationNameExpression="Table Page" treeDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']">
             <containerViewVariable name="containerView"/>
             <containerVariable name="container"/>
             <representationNameVariable name="treeName"/>
@@ -6129,21 +6129,21 @@
             </firstModelOperations>
           </initialOperation>
         </actions>
-        <actions tooltipExpression="Go to View" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/view.gif">
+        <actions tooltipExpression="Go to View / Edit Page" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/view.gif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
               <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:self.eContainerOrSelf(structure::TransferObjectType).view.navigateToViewTree()"/>
             </firstModelOperations>
           </initialOperation>
         </actions>
-        <actions tooltipExpression="Go to Form" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/editor.gif">
+        <actions tooltipExpression="Go to Create Page" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/editor.gif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
               <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:self.eContainerOrSelf(structure::TransferObjectType).form.navigateToFormTree()"/>
             </firstModelOperations>
           </initialOperation>
         </actions>
-        <actions tooltipExpression="Go to Table" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/table.gif">
+        <actions tooltipExpression="Go to Table Page" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/table.gif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
               <subModelOperations xsi:type="tool_1:Let" valueExpression="aql:self.eContainerOrSelf(structure::TransferObjectType).table.navigateToTableTree()"/>
@@ -6434,7 +6434,7 @@
       </groups>
     </categories>
     <categories name="TransferObjectView">
-      <pages name="TransferObjectView::Main" labelExpression="View" domainClass="ui::TransferObjectView" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.6/@groups.0" extends="//@extensions.7/@categories.0/@pages.1"/>
+      <pages name="TransferObjectView::Main" labelExpression="View / Edit Page" domainClass="ui::TransferObjectView" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.6/@groups.0" extends="//@extensions.7/@categories.0/@pages.1"/>
       <groups name="TransferObjectView::Main" labelExpression="View widget properties" domainClass="ui::TransferObjectView" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:LabelDescription" name="TransferObjectView::Main::TransferObject" labelExpression="Transfer object:" helpExpression="The transfer object whose value is displayed." valueExpression="aql:self.eContainer().oclAsType(structure::TransferObjectType).getFQName()">
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
@@ -6444,7 +6444,7 @@
       </groups>
     </categories>
     <categories name="TransferObjectForm">
-      <pages name="TransferObjectForm::Main" labelExpression="Form" domainClass="ui::TransferObjectForm" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.7/@groups.0" extends="//@extensions.7/@categories.0/@pages.1"/>
+      <pages name="TransferObjectForm::Main" labelExpression="Create Page" domainClass="ui::TransferObjectForm" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.7/@groups.0" extends="//@extensions.7/@categories.0/@pages.1"/>
       <groups name="TransferObjectForm::Main" labelExpression="Form widget properties" domainClass="ui::TransferObjectForm" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:LabelDescription" name="TransferObjectForm::Main::TransferObject" labelExpression="Transfer object:" helpExpression="The transfer object whose value is displayed." valueExpression="aql:self.eContainer().oclAsType(structure::TransferObjectType).getFQName()">
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
@@ -6454,7 +6454,7 @@
       </groups>
     </categories>
     <categories name="TransferObjectTable">
-      <pages name="TransferObjectTable::Main" labelExpression="Table" domainClass="ui::TransferObjectTable" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.8/@groups.0" extends="//@extensions.7/@categories.0/@pages.1"/>
+      <pages name="TransferObjectTable::Main" labelExpression="Table Page" domainClass="ui::TransferObjectTable" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.8/@groups.0" extends="//@extensions.7/@categories.0/@pages.1"/>
       <groups name="TransferObjectTable::Main" labelExpression="Table widget properties" domainClass="ui::TransferObjectTable" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:LabelDescription" name="TransferObjectTable::Main::TransferObject" labelExpression="Transfer object:" helpExpression="The transfer object whose value is displayed." valueExpression="aql:self.eContainer().oclAsType(structure::TransferObjectType).getFQName()">
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
