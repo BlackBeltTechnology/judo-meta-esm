@@ -268,18 +268,18 @@ public class Services {
 		objectView.setLayout(Layout.VERTICAL);
 		self.setView(objectView);
 		objectView.setName("View");
-		createRepresentation(objectView, "TransferObjectViewTree", "View");
+		createRepresentation(objectView, "TransferObjectViewTree", "View/Edit Page");
 		
 		TransferObjectForm objectForm = UiFactory.eINSTANCE.createTransferObjectForm();
 		objectForm.setLayout(Layout.VERTICAL);
 		self.setForm(objectForm);
 		objectForm.setName("Form");
-		createRepresentation(objectForm, "TransferObjectFormTree", "Form");
+		createRepresentation(objectForm, "TransferObjectFormTree", "Create Page");
 
 		TransferObjectTable objectTable = UiFactory.eINSTANCE.createTransferObjectTable();
 		self.setTable(objectTable);
 		objectTable.setName("Table");
-		createRepresentation(objectTable, "TransferObjectTableTree", "Table");
+		createRepresentation(objectTable, "TransferObjectTableTree", "Table Page");
 
 		return self;
 	}
@@ -330,15 +330,15 @@ public class Services {
 	}
 
 	public static boolean navigateToViewTree(EObject self) {
-		return navigateToTree(self, "TransferObjectViewTree", "View");
+		return navigateToTree(self, "TransferObjectViewTree", "View / Edit Page");
 	}
 
 	public static boolean navigateToFormTree(EObject self) {
-		return navigateToTree(self, "TransferObjectFormTree", "Form");
+		return navigateToTree(self, "TransferObjectFormTree", "Create Page");
 	}
 
 	public static boolean navigateToTableTree(EObject self) {
-		return navigateToTree(self, "TransferObjectTableTree", "Table");
+		return navigateToTree(self, "TransferObjectTableTree", "Table Page");
 	}
 
 	public static boolean navigateToTree(EObject self, final String treeName, final String name) {
