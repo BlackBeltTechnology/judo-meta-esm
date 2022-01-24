@@ -824,12 +824,16 @@
             body="return this;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectView/getEffectiveLayout"
             body="if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.DEFAULT) return hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL;&#xA;return this.getLayout();&#xA;"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectView/getDisplayLabel"
+            body="String label = &quot;View / Edit Page&quot;;&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL) label = label + &quot; (H)&quot;;&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.VERTICAL) label = label + &quot; (V)&quot;;&#xA;label = label + &quot;   ▶   &quot; +  ((hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.eContainer()).getFQName();&#xA;return label;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/TransferObjectForm">
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectForm/getRoot"
             body="return this;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectForm/getEffectiveLayout"
             body="if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.DEFAULT) return hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL;&#xA;return this.getLayout();"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectForm/getDisplayLabel"
+            body="String label = &quot;Create Page&quot;;&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL) label = label + &quot; (H)&quot;;&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.VERTICAL) label = label + &quot; (V)&quot;;&#xA;label = label + &quot;   ▶   &quot; +  ((hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.eContainer()).getFQName();&#xA;return label;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/DataColumn">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
