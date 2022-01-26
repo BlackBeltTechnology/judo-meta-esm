@@ -754,6 +754,9 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="targetDefinedTabular"
           lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="smallTable" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="false"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="VisualElement" abstract="true" eSuperTypes="#//namespace/NamedElement">
       <eOperations name="getRoot" eType="#//ui/VisualElement"/>
