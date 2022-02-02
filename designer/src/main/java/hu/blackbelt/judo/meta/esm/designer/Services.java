@@ -941,6 +941,7 @@ public class Services {
 		tabularReferenceField.setIconName("table_rows");
 		tabularReferenceField.setLabel(tabularReferenceField.getEffectiveLabel());
 		tabularReferenceField.setCol(12);
+		tabularReferenceField.setTargetDefinedTabular(false);
 		
 	    if (relRef.getMember().getUpper() != 1 && relRef.getMember().isAggregation()) {
               tabularReferenceField.setRow(4);
