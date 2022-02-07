@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <launchConfiguration type="org.eclipse.pde.ui.RuntimeWorkbench">
     <setAttribute key="additional_plugins">
-        <setEntry value="com.google.guava:27.1.0.v20190517-1946:default:true:default:default"/>
+        <setEntry value="hu.blackbelt.judo.eclipse.epp.package.designer.wizard:1.0.0.qualifier:default:true:default:default"/>
         <setEntry value="org.apache.xerces:2.12.1.v20210115-0812:default:true:default:default"/>
     </setAttribute>
     <booleanAttribute key="append.args" value="true"/>
@@ -19,6 +19,7 @@
     <setAttribute key="deselected_workspace_bundles"/>
     <stringAttribute key="featureDefaultLocation" value="workspace"/>
     <stringAttribute key="featurePluginResolution" value="workspace"/>
+    <booleanAttribute key="generateProfile" value="true"/>
     <booleanAttribute key="includeOptional" value="true"/>
     <stringAttribute key="location" value="${workspace_loc}/../judo-esm-sirius-workspace"/>
     <booleanAttribute key="org.eclipse.jdt.launching.ATTR_ATTR_USE_ARGFILE" value="false"/>
@@ -30,9 +31,9 @@
     <stringAttribute key="pde.version" value="3.3"/>
     <stringAttribute key="product" value="org.eclipse.platform.ide"/>
     <setAttribute key="selected_features">
-        <setEntry value="com.make.chromium.cef.feature:default"/>
-        <setEntry value="de.jcup.asciidoctoreditor:default"/>
+        <setEntry value="com.ianbrandt.tools.m2e.mdp.feature:default"/>
         <setEntry value="hu.blackbelt.eclipse.emf.genmodel.generator.feature:default"/>
+        <setEntry value="hu.blackbelt.epsilon.runtime.feature:default"/>
         <setEntry value="hu.blackbelt.judo.eclipse.emf.genmodel.generator.feature:default"/>
         <setEntry value="hu.blackbelt.judo.esm.ui.preview.feature:default"/>
         <setEntry value="hu.blackbelt.judo.jcl.ide.eclipse.feature:default"/>
@@ -40,13 +41,20 @@
         <setEntry value="hu.blackbelt.judo.meta.esm.designer.feature:default"/>
         <setEntry value="hu.blackbelt.judo.meta.esm.feature:default"/>
         <setEntry value="hu.blackbelt.judo.meta.expression.adapter.esm.feature:default"/>
+        <setEntry value="hu.blackbelt.judo.meta.expression.adapter.measure.feature:default"/>
+        <setEntry value="hu.blackbelt.judo.meta.expression.builder.jql.asm.feature:default"/>
+        <setEntry value="hu.blackbelt.judo.meta.expression.builder.jql.feature:default"/>
         <setEntry value="hu.blackbelt.judo.meta.expression.feature:default"/>
         <setEntry value="hu.blackbelt.judo.meta.jcl.feature:default"/>
         <setEntry value="hu.blackbelt.judo.meta.jcl.ide.feature:default"/>
         <setEntry value="hu.blackbelt.judo.meta.jql.feature:default"/>
         <setEntry value="hu.blackbelt.judo.meta.jql.ide.feature:default"/>
         <setEntry value="hu.blackbelt.judo.meta.measure.feature:default"/>
+        <setEntry value="hu.blackbelt.judo.meta.script.adapter.esm.feature:default"/>
+        <setEntry value="hu.blackbelt.judo.meta.script.builder.jcl.feature:default"/>
+        <setEntry value="hu.blackbelt.judo.meta.script.feature:default"/>
         <setEntry value="hu.blackbelt.judo.meta.ui.feature:default"/>
+        <setEntry value="hu.blackbelt.judo.script.codegen.feature:default"/>
         <setEntry value="hu.blackbelt.judo.tatami.esm2ui.feature:default"/>
         <setEntry value="net.mihai-nita.ansicon:default"/>
         <setEntry value="org.eclipse.acceleo.query:default"/>
@@ -57,25 +65,40 @@
         <setEntry value="org.eclipse.ecf.core.ssl.feature:default"/>
         <setEntry value="org.eclipse.eef.ext.widgets.reference.feature:default"/>
         <setEntry value="org.eclipse.eef.sdk.feature:default"/>
+        <setEntry value="org.eclipse.egit:default"/>
+        <setEntry value="org.eclipse.emf.codegen.ecore:default"/>
+        <setEntry value="org.eclipse.emf.codegen:default"/>
         <setEntry value="org.eclipse.emf.common.ui:default"/>
         <setEntry value="org.eclipse.emf.common:default"/>
         <setEntry value="org.eclipse.emf.converter:default"/>
         <setEntry value="org.eclipse.emf.databinding:default"/>
+        <setEntry value="org.eclipse.emf.ecore.edit:default"/>
+        <setEntry value="org.eclipse.emf.ecore.editor:default"/>
         <setEntry value="org.eclipse.emf.ecore:default"/>
+        <setEntry value="org.eclipse.emf.ecoretools.design:default"/>
+        <setEntry value="org.eclipse.emf.emfatic:default"/>
         <setEntry value="org.eclipse.emf.mapping.ecore:default"/>
         <setEntry value="org.eclipse.emf.mapping:default"/>
+        <setEntry value="org.eclipse.emf.mwe.core.feature:default"/>
+        <setEntry value="org.eclipse.emf.mwe.ui.feature:default"/>
         <setEntry value="org.eclipse.emf.mwe2.language.sdk:default"/>
         <setEntry value="org.eclipse.emf.mwe2.launcher:default"/>
         <setEntry value="org.eclipse.emf.mwe2.runtime.sdk:default"/>
+        <setEntry value="org.eclipse.emf.workspace:default"/>
         <setEntry value="org.eclipse.emf:default"/>
+        <setEntry value="org.eclipse.epp.mpc:default"/>
         <setEntry value="org.eclipse.gef:default"/>
         <setEntry value="org.eclipse.gmf.runtime.notation:default"/>
         <setEntry value="org.eclipse.gmf.runtime.thirdparty:default"/>
         <setEntry value="org.eclipse.gmf:default"/>
         <setEntry value="org.eclipse.help:default"/>
         <setEntry value="org.eclipse.jdt:default"/>
+        <setEntry value="org.eclipse.jgit.http.apache:default"/>
+        <setEntry value="org.eclipse.jgit.ssh.apache:default"/>
+        <setEntry value="org.eclipse.jgit:default"/>
         <setEntry value="org.eclipse.license:default"/>
         <setEntry value="org.eclipse.m2e.feature:default"/>
+        <setEntry value="org.eclipse.m2e.lemminx.feature:default"/>
         <setEntry value="org.eclipse.m2e.logback.feature:default"/>
         <setEntry value="org.eclipse.pde:default"/>
         <setEntry value="org.eclipse.platform:default"/>
@@ -91,16 +114,19 @@
         <setEntry value="org.eclipse.sirius.runtime.ide.ui.acceleo:default"/>
         <setEntry value="org.eclipse.sirius.runtime.ide.ui:default"/>
         <setEntry value="org.eclipse.sirius.runtime.ide.xtext:default"/>
+        <setEntry value="org.eclipse.sirius.runtime.ocl:default"/>
         <setEntry value="org.eclipse.sirius.runtime:default"/>
         <setEntry value="org.eclipse.sirius.specifier.ide.ui.acceleo:default"/>
         <setEntry value="org.eclipse.sirius.specifier.ide.ui.aql:default"/>
         <setEntry value="org.eclipse.sirius.specifier.ide.ui:default"/>
         <setEntry value="org.eclipse.sirius.specifier.properties.feature:default"/>
         <setEntry value="org.eclipse.sirius.specifier:default"/>
-        <setEntry value="org.eclipse.swt.chromium.feature:default"/>
+        <setEntry value="org.eclipse.userstorage:default"/>
         <setEntry value="org.eclipse.xtend.sdk:default"/>
         <setEntry value="org.eclipse.xtext.runtime:default"/>
         <setEntry value="org.eclipse.xtext.ui:default"/>
+        <setEntry value="org.eclipse.xtext.xbase.lib:default"/>
+        <setEntry value="org.eclipse.xtext.xtext.ui.graph:default"/>
         <setEntry value="org.eclipse.xtext.xtext.ui:default"/>
         <setEntry value="org.sonatype.tycho.m2e.feature:default"/>
     </setAttribute>
