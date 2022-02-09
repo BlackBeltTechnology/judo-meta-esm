@@ -2799,7 +2799,7 @@
           </subModelOperations>
         </firstModelOperation>
       </ownedCreateLine>
-    <ownedColumnMappings name="name" headerLabelExpression="Datatype name" initialWidth="200" canEdit="aql:false" featureName="name"/>
+      <ownedColumnMappings name="name" headerLabelExpression="Datatype name" initialWidth="200" canEdit="aql:false" featureName="name"/>
       <ownedColumnMappings name="namespace" headerLabelExpression="Namespace" initialWidth="200" canEdit="aql:false" featureName="name" labelExpression="aql:self.getFQName()" featureParentExpression="aql:self.eContainer()"/>
     </ownedRepresentations>
     <ownedRepresentations xsi:type="description_2:TreeDescription" name="ModelTree" titleExpression="Model Tree" initialisation="true" showOnStartup="true" domainClass="namespace::Model" preconditionExpression="aql:self.eInverse(tree::DTree)->select(t | t.description.name = 'ModelTree')->size() = 0">
@@ -6323,6 +6323,16 @@
           </style>
         </controls>
         <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::OnBlur" numberOfColumns="0" extends="//@extensions.7/@categories.1/@groups.1/@controls.1"/>
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::SmallTable" numberOfColumns="0" labelExpression="Small Table:" helpExpression="If the table is a small table, the rows will be rendered into a single scroll area (without paging controls)." isEnabledExpression="self.relationFeature.relationKind = structure::RelationKind::AGGREGATION or self.relationFeature.relationKind = aql:structure::RelationKind::COMPOSITION" valueExpression="aql:self.smallTable" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TabularReferenceField)">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="targetDefinedTabular" valueExpression="var:newValue"/>
+          	</firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
       </groups>
     </categories>
     <categories name="Column">
