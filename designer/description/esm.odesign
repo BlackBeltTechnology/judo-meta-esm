@@ -4486,7 +4486,7 @@
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
                 <subModelOperations xsi:type="tool_1:CreateInstance" typeName="operation::Parameter" referenceName="faults" variableName="instanceParameter">
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName('fault')"/>
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="0"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="1"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="upper" valueExpression="1"/>
                   <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="New Dialog">
                     <buttons labelExpression="Cancel" closeDialogOnClick="true">

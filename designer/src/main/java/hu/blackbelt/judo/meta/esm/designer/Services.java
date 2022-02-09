@@ -661,6 +661,18 @@ public class Services {
     		op.setOutput(param);
     	}
     	
+    	if (operation.getFaults() != null) {
+    		for (Parameter p : operation.getFaults()) {
+    			Parameter param = OperationFactory.eINSTANCE.createParameter();
+    			
+    			param.setName(p.getName());
+    			param.setTarget(p.getTarget());
+    			param.setLower(p.getLower());
+    			param.setUpper(p.getUpper());
+    			op.getFaults().add(param);
+    		}
+    	}
+    	
     	self.getOperations().add(op);
     	
     	return op;
