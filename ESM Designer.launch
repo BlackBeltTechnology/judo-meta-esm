@@ -19,6 +19,7 @@
     <setAttribute key="deselected_workspace_bundles"/>
     <stringAttribute key="featureDefaultLocation" value="workspace"/>
     <stringAttribute key="featurePluginResolution" value="workspace"/>
+    <booleanAttribute key="generateProfile" value="true"/>
     <booleanAttribute key="includeOptional" value="true"/>
     <stringAttribute key="location" value="${workspace_loc}/../judo-esm-designer-workspace"/>
     <booleanAttribute key="org.eclipse.jdt.launching.ATTR_ATTR_USE_ARGFILE" value="false"/>
@@ -28,16 +29,17 @@
     <stringAttribute key="org.eclipse.jdt.launching.SOURCE_PATH_PROVIDER" value="org.eclipse.pde.ui.workbenchClasspathProvider"/>
     <booleanAttribute key="pde.generated.config" value="false"/>
     <stringAttribute key="pde.version" value="3.3"/>
-    <stringAttribute key="product" value="org.eclipse.platform.ide"/>
+    <stringAttribute key="product" value="hu.blackbelt.judo.eclipse.epp.package.designer.product"/>
     <setAttribute key="selected_features">
-        <setEntry value="hu.blackbelt.eclipse.emf.genmodel.generator.feature:default"/>
         <setEntry value="hu.blackbelt.judo.eclipse.epp.package.designer.feature:default"/>
         <setEntry value="hu.blackbelt.judo.esm.ui.preview.feature:default"/>
         <setEntry value="hu.blackbelt.judo.jcl.ide.eclipse.feature:default"/>
         <setEntry value="hu.blackbelt.judo.jql.ide.eclipse.feature:default"/>
         <setEntry value="hu.blackbelt.judo.meta.esm.designer.feature:default"/>
         <setEntry value="hu.blackbelt.judo.meta.esm.feature:default"/>
+        <setEntry value="hu.blackbelt.judo.meta.expression.adapter.asm.feature:default"/>
         <setEntry value="hu.blackbelt.judo.meta.expression.adapter.esm.feature:default"/>
+        <setEntry value="hu.blackbelt.judo.meta.expression.builder.jql.feature:default"/>
         <setEntry value="hu.blackbelt.judo.meta.jcl.feature:default"/>
         <setEntry value="hu.blackbelt.judo.meta.jcl.ide.feature:default"/>
         <setEntry value="hu.blackbelt.judo.meta.jql.feature:default"/>
@@ -47,7 +49,6 @@
         <setEntry value="net.mihai-nita.ansicon:default"/>
         <setEntry value="org.eclipse.acceleo.query:default"/>
         <setEntry value="org.eclipse.draw2d:default"/>
-        <setEntry value="org.eclipse.e4.rcp:default"/>
         <setEntry value="org.eclipse.ecf.core.feature:default"/>
         <setEntry value="org.eclipse.ecf.core.ssl.feature:default"/>
         <setEntry value="org.eclipse.eef.ext.widgets.reference.feature:default"/>
@@ -62,9 +63,7 @@
         <setEntry value="org.eclipse.gmf.runtime.thirdparty:default"/>
         <setEntry value="org.eclipse.gmf:default"/>
         <setEntry value="org.eclipse.help:default"/>
-        <setEntry value="org.eclipse.jdt:default"/>
         <setEntry value="org.eclipse.platform:default"/>
-        <setEntry value="org.eclipse.rcp:default"/>
         <setEntry value="org.eclipse.sirius.aql:default"/>
         <setEntry value="org.eclipse.sirius.interpreter.feature:default"/>
         <setEntry value="org.eclipse.sirius.properties.feature:default"/>
@@ -74,10 +73,12 @@
         <setEntry value="org.eclipse.sirius.runtime.ide.ui:default"/>
         <setEntry value="org.eclipse.sirius.runtime:default"/>
         <setEntry value="org.eclipse.sirius.specifier.properties.feature:default"/>
+        <setEntry value="org.eclipse.userstorage:default"/>
         <setEntry value="org.eclipse.xtext.runtime:default"/>
         <setEntry value="org.eclipse.xtext.ui:default"/>
     </setAttribute>
     <booleanAttribute key="show_selected_only" value="false"/>
+    <stringAttribute key="templateConfig" value=""/>
     <booleanAttribute key="tracing" value="false"/>
     <booleanAttribute key="useCustomFeatures" value="true"/>
     <booleanAttribute key="useDefaultConfig" value="true"/>
