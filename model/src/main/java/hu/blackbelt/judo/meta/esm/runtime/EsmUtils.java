@@ -1373,6 +1373,20 @@ public class EsmUtils {
             throw new IllegalStateException("Unsupported reference type");
         }
     }
+    
+    public static boolean isGetRangeSupported(Parameter parameter) {
+    	if (parameter.eContainer() instanceof Operation && parameter.eContainer().eContainer() instanceof TransferObjectType) {
+    		return ((Operation) parameter.eContainer()).getInput() != null
+    			&& ((Operation) parameter.eContainer()).getInput().equals(parameter)
+    			&& parameter.getTarget().isMapped()
+    			&& (parameter.getRangeType().equals(RangeType.DERIVED)
+                        && parameter.getRangeExpression() != null && !parameter.getRangeExpression().trim().isEmpty() ||
+                        parameter.getRangeType().equals(RangeType.ANY)
+                                && isExposedByHumanActorKind((TransferObjectType)parameter.eContainer().eContainer()));
+        } else {
+            throw new IllegalStateException("Unsupported parameter type");
+        }
+    }
 
     public static boolean isGetTemplateSupported(TransferObjectType transferObjectType) {
             return getAllContents(transferObjectType, ReferenceTypedElement.class).anyMatch(r -> isCreateSupported(r) && r.getTarget().equals(transferObjectType)) ||
