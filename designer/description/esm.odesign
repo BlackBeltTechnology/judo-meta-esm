@@ -4360,7 +4360,7 @@
       </pages>
       <pages name="OperationInputOutpuPage" labelExpression="Input/Output" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.1 //@extensions.1/@categories.1/@groups.2"/>
       <pages name="OperationImplementationPage" labelExpression="Implementation" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getModel().advanced and (self.getMember().operationType = operation::OperationType::INSTANCE or self.getMember().operationType = operation::OperationType::STATIC)" groups="//@extensions.1/@categories.1/@groups.4"/>
-      <pages name="OperationFaultsPage" labelExpression="Faults" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getModel().advanced and (self.getMember().operationType = operation::OperationType::INSTANCE or self.getMember().operationType = operation::OperationType::STATIC)" groups="//@extensions.1/@categories.1/@groups.3"/>
+      <pages name="OperationFaultsPage" labelExpression="Faults" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getModel().advanced" groups="//@extensions.1/@categories.1/@groups.3"/>
       <pages name="Operation::CRUD" labelExpression="CRUD" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().output &lt;>  null" groups="//@extensions.1/@categories.1/@groups.7"/>
       <groups name="Operation::EntityPropertiesGroup" labelExpression="aql:'Properties of ' + self.getMember().getDisplayLabel()" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType)">
         <controls xsi:type="properties:TextDescription" name="Operation::EntityPropertiesGroup::Name" labelExpression="Name:" helpExpression="The name is used for identification of the element within its container." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().name">
@@ -4486,7 +4486,7 @@
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
                 <subModelOperations xsi:type="tool_1:CreateInstance" typeName="operation::Parameter" referenceName="faults" variableName="instanceParameter">
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="aql:self.getUniqueName('fault')"/>
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="0"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="lower" valueExpression="1"/>
                   <subModelOperations xsi:type="tool_1:SetValue" featureName="upper" valueExpression="1"/>
                   <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="New Dialog">
                     <buttons labelExpression="Cancel" closeDialogOnClick="true">
