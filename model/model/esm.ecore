@@ -518,6 +518,9 @@
       nsPrefix="operation">
     <eClassifiers xsi:type="ecore:EClass" name="Parameter" eSuperTypes="#//structure/ReferenceTypedElement">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="rangeType" lowerBound="1"
+          eType="#//structure/RangeType" defaultValueLiteral="ANY"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="rangeExpression" eType="#//expression/ReferenceExpression"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Operation" eSuperTypes="#//namespace/NamedElement #//operation/OperationReference #//operation/ParameterTypesInterface">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>

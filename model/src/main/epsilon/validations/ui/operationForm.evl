@@ -49,5 +49,11 @@ context ESM!OperationForm {
         check: (self.label.isDefined() and self.label.trim().length() > 0) or (self.iconName.isDefined() and self.iconName.trim().length() > 0)
         message: "Button should have a label or an icon defined. (operation: " + self.getRoot().eContainer.name + "." + self.`operation` + " of operation form: " + self.getFQName() + ")"
     }
+    
+    constraint MappedInputTargetTableIsDefined {
+        guard: self.satisfies("OperationIsValid") and self.getOperationReference().getMember().input.isDefined() and self.getOperationReference().getMember().input.target.isMapped()
+        check: self.getOperationReference().getMember().input.target.table.isDefined()
+        message: "Mapped input of operation: " + self.getRoot().eContainer.name + "." + self.`operation` + " should have a table defined."
+    }
 
 }
