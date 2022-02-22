@@ -4358,7 +4358,8 @@
           </initialOperation>
         </actions>
       </pages>
-      <pages name="OperationInputOutpuPage" labelExpression="Input/Output" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.1 //@extensions.1/@categories.1/@groups.2"/>
+      <pages name="OperationInputPage" labelExpression="Input" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.1"/>
+      <pages name="OperationOutputPage" labelExpression="Output" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.2"/>
       <pages name="OperationImplementationPage" labelExpression="Implementation" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getModel().advanced and (self.getMember().operationType = operation::OperationType::INSTANCE or self.getMember().operationType = operation::OperationType::STATIC)" groups="//@extensions.1/@categories.1/@groups.4"/>
       <pages name="OperationFaultsPage" labelExpression="Faults" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getModel().advanced" groups="//@extensions.1/@categories.1/@groups.3"/>
       <pages name="Operation::CRUD" labelExpression="CRUD" domainClass="operation::OperationReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().output &lt;>  null" groups="//@extensions.1/@categories.1/@groups.7"/>
@@ -4439,6 +4440,26 @@
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="Operation::InputGroup::RangeType" labelExpression="Range type:" helpExpression="aql:'ANY - The range request returns all relations’ target type transfer objects that exist in the system.s\nDERIVED - The range request returns the transfer objects defined by the range expression.'" isEnabledExpression="aql:self.isEnabled() and self.getMember().input &lt;> null and self.getMember().input.target.isMapped()" valueExpression="aql:self.getMember().input.rangeType" candidatesExpression="aql:Sequence{structure::RangeType::ANY, structure::RangeType::DERIVED}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember().input">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="rangeType" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:CustomDescription" name="Operation::InputGroup::RangeExpressopm" labelExpression="Range expression:" helpExpression="The range expression is used to specify the possible values of the input." isEnabledExpression="aql:self.isEnabled() and self.getMember().rangeType = structure::RangeType::DERIVED">
+          <customExpressions name="value" customExpression="aql:if self.getMember().input.rangeType == structure::RangeType::DERIVED then self.getMember().input.rangeExpression else '' endif"/>
+          <customOperations name="setValue">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember().input">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="rangeExpression" valueExpression="var:newValue"/>
+              </firstModelOperations>
+            </initialOperation>
+          </customOperations>
         </controls>
       </groups>
       <groups name="Operation::OutputGroup" labelExpression="Output parameter" domainClass="operation::OperationReference" semanticCandidateExpression="aql:self">

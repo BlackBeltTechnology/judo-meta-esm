@@ -1154,7 +1154,7 @@ public class EsmUtils {
      * @return stream of contents
      */
     @SuppressWarnings("unchecked")
-	public static <T> Stream<T> getAllContents(final EObject eObject, final Class<T> clazz) {
+    public static <T> Stream<T> getAllContents(final EObject eObject, final Class<T> clazz) {
         if (eObject.eResource() == null) {
             throw new IllegalStateException("No object added to resource - " + eObject.eClass().toString());
         }
@@ -1371,6 +1371,20 @@ public class EsmUtils {
                     && relationFeature.getTarget().isMapped();
         } else {
             throw new IllegalStateException("Unsupported reference type");
+        }
+    }
+    
+    public static boolean isGetRangeSupported(Parameter parameter) {
+        if (parameter.eContainer() instanceof Operation && parameter.eContainer().eContainer() instanceof TransferObjectType) {
+            return ((Operation) parameter.eContainer()).getInput() != null
+                && ((Operation) parameter.eContainer()).getInput().equals(parameter)
+                && parameter.getTarget().isMapped()
+                && (parameter.getRangeType().equals(RangeType.DERIVED)
+                        && parameter.getRangeExpression() != null && !parameter.getRangeExpression().trim().isEmpty() ||
+                        parameter.getRangeType().equals(RangeType.ANY)
+                                && isExposedByHumanActorKind((TransferObjectType)parameter.eContainer().eContainer()));
+        } else {
+            throw new IllegalStateException("Unsupported parameter type");
         }
     }
 
