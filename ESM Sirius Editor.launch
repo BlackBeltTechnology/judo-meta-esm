@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <launchConfiguration type="org.eclipse.pde.ui.RuntimeWorkbench">
     <setAttribute key="additional_plugins">
+        <setEntry value="hu.blackbelt.judo.eclipse.epp.package.designer.templatemodel.default:1.0.0.qualifier:default:true:default:default"/>
+        <setEntry value="hu.blackbelt.judo.eclipse.epp.package.designer.templatemodel.empty:1.0.0.qualifier:default:true:default:default"/>
         <setEntry value="hu.blackbelt.judo.eclipse.epp.package.designer.wizard:1.0.0.qualifier:default:true:default:default"/>
         <setEntry value="org.apache.xerces:2.12.1.v20210115-0812:default:true:default:default"/>
     </setAttribute>
@@ -38,7 +40,6 @@
         <setEntry value="hu.blackbelt.judo.esm.ui.preview.feature:default"/>
         <setEntry value="hu.blackbelt.judo.jcl.ide.eclipse.feature:default"/>
         <setEntry value="hu.blackbelt.judo.jql.ide.eclipse.feature:default"/>
-        <setEntry value="hu.blackbelt.judo.meta.esm.designer.feature:default"/>
         <setEntry value="hu.blackbelt.judo.meta.esm.feature:default"/>
         <setEntry value="hu.blackbelt.judo.meta.expression.adapter.esm.feature:default"/>
         <setEntry value="hu.blackbelt.judo.meta.expression.adapter.measure.feature:default"/>
@@ -76,7 +77,9 @@
         <setEntry value="org.eclipse.emf.ecore.editor:default"/>
         <setEntry value="org.eclipse.emf.ecore:default"/>
         <setEntry value="org.eclipse.emf.ecoretools.design:default"/>
+        <setEntry value="org.eclipse.emf.ecoretools.sdk:default"/>
         <setEntry value="org.eclipse.emf.emfatic:default"/>
+        <setEntry value="org.eclipse.emf.mapping.ecore.editor:default"/>
         <setEntry value="org.eclipse.emf.mapping.ecore:default"/>
         <setEntry value="org.eclipse.emf.mapping:default"/>
         <setEntry value="org.eclipse.emf.mwe.core.feature:default"/>
@@ -84,9 +87,12 @@
         <setEntry value="org.eclipse.emf.mwe2.language.sdk:default"/>
         <setEntry value="org.eclipse.emf.mwe2.launcher:default"/>
         <setEntry value="org.eclipse.emf.mwe2.runtime.sdk:default"/>
+        <setEntry value="org.eclipse.emf.transaction:default"/>
+        <setEntry value="org.eclipse.emf.validation:default"/>
         <setEntry value="org.eclipse.emf.workspace:default"/>
         <setEntry value="org.eclipse.emf:default"/>
         <setEntry value="org.eclipse.epp.mpc:default"/>
+        <setEntry value="org.eclipse.equinox.p2.core.feature:default"/>
         <setEntry value="org.eclipse.gef:default"/>
         <setEntry value="org.eclipse.gmf.runtime.notation:default"/>
         <setEntry value="org.eclipse.gmf.runtime.thirdparty:default"/>
@@ -102,8 +108,6 @@
         <setEntry value="org.eclipse.m2e.logback.feature:default"/>
         <setEntry value="org.eclipse.pde:default"/>
         <setEntry value="org.eclipse.platform:default"/>
-        <setEntry value="org.eclipse.rcp:default"/>
-        <setEntry value="org.eclipse.sdk:default"/>
         <setEntry value="org.eclipse.sirius.aql:default"/>
         <setEntry value="org.eclipse.sirius.doc.feature:default"/>
         <setEntry value="org.eclipse.sirius.interpreter.feature:default"/>
