@@ -4451,7 +4451,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:CustomDescription" name="Operation::InputGroup::RangeExpression" labelExpression="Range expression:" helpExpression="The range expression is used to specify the possible values of the input." isEnabledExpression="aql:self.isEnabled() and self.getMember().rangeType = structure::RangeType::DERIVED">
+        <controls xsi:type="properties:CustomDescription" name="Operation::InputGroup::RangeExpression" labelExpression="Range expression:" helpExpression="The range expression is used to specify the possible values of the input." isEnabledExpression="aql:self.isEnabled() and self.getMember().input.rangeType = structure::RangeType::DERIVED">
           <customExpressions name="value" customExpression="aql:if self.getMember().input.rangeType == structure::RangeType::DERIVED then self.getMember().input.rangeExpression else '' endif"/>
           <customOperations name="setValue">
             <initialOperation>
