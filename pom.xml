@@ -449,12 +449,6 @@
 			</dependency>
 
 			<dependency>
-				<groupId>hu.blackbelt.judo.meta</groupId>
-				<artifactId>hu.blackbelt.judo.meta.esm.model.gradebook</artifactId>
-				<version>${project.version}</version>
-			</dependency>
-
-			<dependency>
 				<groupId>hu.blackbelt.osgi.utils</groupId>
 				<artifactId>osgi-api</artifactId>
 				<version>${osgi-utils-version}</version>
@@ -558,7 +552,6 @@
                 <module>targetdefinition</module>
                 <module>model</module>
                 <module>northwind-model</module>
-                <module>gradebook-model</module>
                 <module>model-test</module>
                 <module>osgi</module>
 				<module>osgi-itest</module>
