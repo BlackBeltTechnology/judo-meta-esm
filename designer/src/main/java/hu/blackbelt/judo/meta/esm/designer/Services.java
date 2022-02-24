@@ -1148,7 +1148,12 @@ public class Services {
 				self.setBinding(null);
 			}
 		}
-    			
+		
+		if (self.isIsQuery()) {
+			if (owner.getQueries().contains(self)) {
+				owner.getQueries().remove(self);
+			}
+		}
     	return self;
     }
 
@@ -1238,6 +1243,11 @@ public class Services {
 			relation.setDeleteable(false);
 		}
 		
+		if (self.isIsQuery()) {
+			if (source.getQueries().contains(self)) {
+				source.getQueries().remove(self);
+			}
+		}
     	return self;
     }
 
