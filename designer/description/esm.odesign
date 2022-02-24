@@ -432,6 +432,7 @@
                       <buttons labelExpression="Cancel" closeDialogOnClick="true">
                         <initialOperation>
                           <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:attr">
+                            <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.purifyAttribute()"/>
                             <subModelOperations xsi:type="tool_1:RemoveElement"/>
                           </firstModelOperations>
                         </initialOperation>
@@ -446,7 +447,8 @@
                         </initialOperation>
                       </buttons>
                       <page name="Default Page" domainClass="structure::DataMember" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.6/@ownedTools[name='createPrimitiveQuery']/@initialOperation/@firstModelOperations/@subModelOperations.1/@subModelOperations.0/@subModelOperations.0/@groups.0"/>
-                      <groups name="QueryGroup" labelExpression="Group" domainClass="structure::DataMember" semanticCandidateExpression="var:self" extends="//@extensions.1/@categories.4/@groups.0">
+                      <groups name="QueryGroup" labelExpression="Group" domainClass="structure::DataMember" semanticCandidateExpression="var:self">
+                        <controls xsi:type="properties:TextDescription" name="Query::BasicQueryGroup::Name" extends="//@extensions.1/@categories.4/@groups.0/@controls.0"/>
                         <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
                       </groups>
                     </subModelOperations>
@@ -469,6 +471,7 @@
                       <buttons labelExpression="Cancel" closeDialogOnClick="true">
                         <initialOperation>
                           <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:attr">
+                            <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.purifyRelation()"/>
                             <subModelOperations xsi:type="tool_1:RemoveElement"/>
                           </firstModelOperations>
                         </initialOperation>
@@ -482,8 +485,9 @@
                           </firstModelOperations>
                         </initialOperation>
                       </buttons>
-                      <page name="Default Page" domainClass="structure::DataMember" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.6/@ownedTools[name='createComplexQuery']/@initialOperation/@firstModelOperations/@subModelOperations.1/@subModelOperations.0/@subModelOperations.0/@groups.0"/>
-                      <groups name="QueryGroup" labelExpression="Group" domainClass="structure::DataMember" semanticCandidateExpression="var:self" extends="//@extensions.1/@categories.4/@groups.0">
+                      <page name="Default Page" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.6/@ownedTools[name='createComplexQuery']/@initialOperation/@firstModelOperations/@subModelOperations.1/@subModelOperations.0/@subModelOperations.0/@groups.0"/>
+                      <groups name="QueryGroup" labelExpression="Group" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self">
+                        <controls xsi:type="properties:TextDescription" name="ComplexQuery::BasicGroup::Name" extends="//@extensions.1/@categories.4/@groups.1/@controls.0"/>
                         <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
                       </groups>
                     </subModelOperations>
@@ -4763,7 +4767,7 @@
         </controls>
       </groups>
       <groups name="ComplexQuery::BasicGroup" labelExpression="aql:'Properties of ' + self.getFQName()" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:TextDescription" name="ComplexQuery::Name" labelExpression="Name:" helpExpression="The name is used for identification of the attribute within the entity." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().name">
+        <controls xsi:type="properties:TextDescription" name="ComplexQuery::BasicGroup::Name" labelExpression="Name:" helpExpression="The name is used for identification of the attribute within the entity." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().name">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="name" valueExpression="var:newValue"/>
