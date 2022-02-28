@@ -587,4 +587,88 @@ public class EsmValidationAccesspointTest {
             runEpsilon(Collections.emptyList(),
                     ImmutableList.of("PrincipalHasNoRelationsAndOperations|Principal of actor actor should not have relations and operations."));
         }
+
+
+    @Test
+    void testAccessTargetMustBeMapped() throws Exception {
+        log.info("Testing constraint: AccessTargetMustBeMapped");
+
+        final EntityType entity = newEntityTypeBuilder()
+                .withName("entity")
+                .build();
+        useEntityType(entity)
+                .withMapping(newMappingBuilder().withTarget(entity).build())
+                .build();
+
+        final TransferObjectType transferObjectType = newTransferObjectTypeBuilder()
+                .withName("transfer")
+                .build();
+
+        StringType str = newStringTypeBuilder()
+                .withName("string")
+                .withMaxLength(256)
+                .build();
+
+        DataMember email = newDataMemberBuilder()
+                .withName("email")
+                .withDataType(str)
+                .withMemberType(MemberType.STORED)
+                .withRequired(true)
+                .withIdentifier(true)
+                .build();
+        useDataMember(email)
+                .withBinding(email)
+                .build();
+        useEntityType(entity)
+                .withAttributes(email)
+                .build();
+
+        DataMember emailMapping = newDataMemberBuilder()
+                .withName("email")
+                .withDataType(str)
+                .withMemberType(MemberType.MAPPED)
+                .withRequired(true)
+                .build();
+        useDataMember(emailMapping)
+                .withBinding(email)
+                .build();
+
+        final TransferObjectType ap = newTransferObjectTypeBuilder()
+                .withName("AP")
+                .withAttributes(emailMapping)
+                .withMapping(newMappingBuilder().withTarget(entity).build())
+                .build();
+
+        ActorType actor = newActorTypeBuilder()
+                .withName("actor")
+                .withClaims(newClaimBuilder().withAttribute(emailMapping).withClaimType(ClaimType.EMAIL).build())
+                .withPrincipal(ap)
+                .withAnonymous(true)
+                .withManaged(false)
+                .build();
+
+        useTransferObjectType(ap)
+                .withActorType(actor)
+                .build();
+
+        Access access1 = newAccessBuilder()
+                .withName("entity1")
+                .withLower(0)
+                .withUpper(-1)
+                .withTarget(transferObjectType)
+                .withAccessType(AccessType.ALL)
+                .withGetterExpression("")
+                .build();
+
+        useActorType(actor).withAccesses(access1).build();
+
+        final Model model = newModelBuilder()
+                .withName("model")
+                .withElements(Arrays.asList(entity, ap, actor, str, entity, transferObjectType))
+                .build();
+
+        esmModel.addContent(model);
+        runEpsilon(ImmutableList.of("AccessTargetMustBeMapped|Access target have to be mapped : entity1."),
+                null);
+    }
 }

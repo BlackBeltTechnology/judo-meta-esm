@@ -5,4 +5,9 @@ context ESM!Access {
         check: self.getterExpression.isDefined() and self.getterExpression.trim().length() > 0
         message: "Getter expression must be set if access: " + self.name + " is derived."
     }
+
+    constraint AccessTargetMustBeMapped {
+        check: self.target.isMapped()
+        message: "Access target have to be mapped : " + self.name + "."
+    }
 }
