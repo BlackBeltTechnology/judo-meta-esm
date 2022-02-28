@@ -144,20 +144,20 @@ jobs:
           deploy
 
       - name: Create message
-          id: message
-          if: ${{ always() }}
-          run: |-
-            if [ "${{ job.status }}" == "success" ]; then
-              message=":white_check_mark: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-              message="${message} Version: ${{ steps.version.outputs.version }}"
-            fi
-            if [ "${{ job.status }}" == "failure" ]; then
-              message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"    
-            fi
-            if [ "${{ job.status }}" == "canceled" ]; then
-              message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"    
-            fi
-            echo "::set-output name=message::${message}"
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"    
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"    
+          fi
+          echo "::set-output name=message::${message}"
 
       - name: Tag commit
         uses: tvdias/github-tagger@v0.0.1
@@ -166,11 +166,9 @@ jobs:
           tag: v${{ steps.version.outputs.version }}
 
       - name: Send message to discord
-          uses: sarisia/actions-status-discord@v1
-          if: always()
-          with:
-            webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
-            title: "Gitub action"
-            description: "${{ steps.message.outputs.message }}"
-
-      
+        uses: sarisia/actions-status-discord@v1
+        if: always()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Gitub action"
+          description: "${{ steps.message.outputs.message }}"
