@@ -4349,11 +4349,11 @@
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//script"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//structure"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//type"/>
-    <categories name="Namespace">
+    <categories name="1. Namespace">
       <pages name="PackageMain" labelExpression="Package" domainClass="namespace::Package" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.0/@groups.0"/>
       <groups name="Package::PropertiesGroup" domainClass="namespace::Package" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0"/>
     </categories>
-    <categories name="Operation">
+    <categories name="1. Operation">
       <pages name="OperationMain" labelExpression="Operation" domainClass="operation::InheritedOperationReference" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.0 //@extensions.1/@categories.1/@groups.5 //@extensions.1/@categories.1/@groups.6"/>
       <pages name="OperationMain" labelExpression="Operation" domainClass="operation::Operation" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.1/@groups.0 //@extensions.1/@categories.1/@groups.5 //@extensions.1/@categories.1/@groups.6">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
@@ -4677,7 +4677,7 @@
         </controls>
       </groups>
     </categories>
-    <categories name="Model">
+    <categories name="1. Model">
       <pages name="ModelMain" labelExpression="Model" domainClass="namespace::Model" semanticCandidateExpression="var:self" groups="//@extensions.0/@categories.0/@groups.0"/>
       <pages name="ModelMeta" labelExpression="Meta-model" domainClass="namespace::Model" semanticCandidateExpression="var:self" groups="//@extensions.1/@categories.2/@groups.1"/>
       <groups name="Model::PropertiesGroup" domainClass="namespace::Model" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
@@ -4705,7 +4705,7 @@
         </controls>
       </groups>
     </categories>
-    <categories name="Annotation">
+    <categories name="2. Annotation">
       <pages name="AnnotationMain" labelExpression="Annotation" domainClass="namespace::Annotation" semanticCandidateExpression="aql:self" groups="//@extensions.1/@categories.3/@groups.0"/>
       <groups name="AnnotationMain::PropertiesGroup" labelExpression="aql:'Properties of ' + self.name" domainClass="namespace::Annotation">
         <controls xsi:type="properties:TextDescription" name="name" labelExpression="Name:" helpExpression="The name is used for identification of the annotation." valueExpression="aql:self.name">
@@ -4727,7 +4727,7 @@
         </controls>
       </groups>
     </categories>
-    <categories name="Query">
+    <categories name="1. Query">
       <pages name="PrimitiveInheritedQuery::Main" labelExpression="Query" domainClass="structure::DataFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().isQuery" groups="//@extensions.1/@categories.4/@groups.0"/>
       <pages name="ComplexInheritedQuery::Main" labelExpression="Query" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().isQuery" groups="//@extensions.1/@categories.4/@groups.1"/>
       <groups name="PrimitveQuery::BasicGroup" labelExpression="aql:'Properties of ' + self.getMember().getFQName()" domainClass="structure::DataFeatureReference" semanticCandidateExpression="var:self">
@@ -4818,13 +4818,13 @@
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//script"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//type"/>
-    <categories name="MeasuredType">
+    <categories name="1. MeasuredType">
       <pages name="MeasuredTypeMain" labelExpression="Main" domainClass="measure::MeasuredType" semanticCandidateExpression="aql:self" groups="//@extensions.2/@categories.0/@groups.0"/>
       <groups name="MeasuredType::PropertiesGroup" domainClass="measure::MeasuredType" extends="//@extensions.2/@categories.1/@groups.0">
         <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="measure::MeasuredType storeUnit" helpExpression="The unit to which the value is converted for storage." referenceNameExpression="aql:'storeUnit'"/>
       </groups>
     </categories>
-    <categories name="NumericType">
+    <categories name="1. NumericType">
       <pages name="NumericTypeMain" labelExpression="Main" domainClass="type::NumericType" semanticCandidateExpression="aql:self" preconditionExpression="aql:self.oclIsTypeOf(type::NumericType)" groups="//@extensions.2/@categories.1/@groups.0"/>
       <groups name="NumericType::PropertiesGroup" domainClass="type::NumericType" extends="//@extensions.0/@categories.0/@groups.1">
         <controls xsi:type="properties:TextDescription" name="type::NumericType precision" labelExpression="Precision:" helpExpression="Precision is the maximum total number of decimal digits that will be stored, both to the left and to the right of the decimal point." isEnabledExpression="aql:self.eClass().getEStructuralFeature('precision').changeable" valueExpression="aql:self.precision">
@@ -4849,7 +4849,7 @@
         </controls>
       </groups>
     </categories>
-    <categories name="StringType">
+    <categories name="1. StringType">
       <pages name="StringTypeMain" labelExpression="Main" domainClass="type::StringType" semanticCandidateExpression="aql:self" groups="//@extensions.2/@categories.2/@groups.0"/>
       <groups name="StringType::PropertiesGroup" domainClass="type::StringType" extends="//@extensions.0/@categories.0/@groups.1">
         <controls xsi:type="properties:TextDescription" name="type::StringType maxLength" labelExpression="Maximum length:" helpExpression="The maximum allowed length of the string." isEnabledExpression="aql:self.eClass().getEStructuralFeature('maxLength').changeable" valueExpression="aql:self.maxLength">
@@ -4869,7 +4869,7 @@
         </controls>
       </groups>
     </categories>
-    <categories name="XMLType">
+    <categories name="1. XMLType">
       <pages name="XMLTypeMain" labelExpression="Main" domainClass="type::XMLType" semanticCandidateExpression="aql:self" groups="//@extensions.2/@categories.3/@groups.0"/>
       <groups name="XMLType::PropertiesGroup" domainClass="type::XMLType" extends="//@extensions.0/@categories.0/@groups.1">
         <controls xsi:type="properties:TextDescription" name="type::XMLType xmlNamespace" labelExpression="XML namespace:" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('xmlNamespace'))" isEnabledExpression="aql:self.eClass().getEStructuralFeature('xmlNamespace').changeable" valueExpression="aql:self.xmlNamespace">
@@ -4894,11 +4894,11 @@
         </controls>
       </groups>
     </categories>
-    <categories name="FlatPrimitiveType">
+    <categories name="1. FlatPrimitiveType">
       <pages name="FlatPrimitiveTypeMain" labelExpression="Main" domainClass="type::FlatPrimitiveType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(type::PasswordType) or self.oclIsTypeOf(type::DateType) or self.oclIsTypeOf(type::BooleanType) or self.oclIsTypeOf(type::CustomType)" groups="//@extensions.2/@categories.4/@groups.0"/>
       <groups name="FlatPrimitiveType::PropertiesGroup" domainClass="type::FlatPrimitiveType" extends="//@extensions.0/@categories.0/@groups.1"/>
     </categories>
-    <categories name="Enumeration">
+    <categories name="1. Enumeration">
       <pages name="EnumerationMain" labelExpression="Main" domainClass="type::EnumerationType" semanticCandidateExpression="var:self" groups="//@extensions.2/@categories.5/@groups.0"/>
       <groups name="Enumeration::PropertiesGroup" domainClass="type::EnumerationType" extends="//@extensions.0/@categories.0/@groups.1">
         <controls xsi:type="properties:ListDescription" name="members" labelExpression="Members:" helpExpression="Enumeration members are enumerated as a pair of a literal (the name) and an integer (the ordinal)." valueExpression="aql:self.members" displayExpression="aql:value.getDisplayLabel()">
@@ -4997,7 +4997,7 @@
         </controls>
       </groups>
     </categories>
-    <categories name="EnumerationMember">
+    <categories name="1. EnumerationMember">
       <pages name="EnumerationMemberMain" labelExpression="Main" domainClass="type::EnumerationMember" semanticCandidateExpression="var:self" groups="//@extensions.2/@categories.6/@groups.0"/>
       <groups name="EnumerationMember::PropertiesGroup" domainClass="type::EnumerationMember" extends="//@extensions.0/@categories.0/@groups.0">
         <controls xsi:type="properties:TextDescription" name="type::EnumerationMember ordinal" labelExpression="Ordinal:" helpExpression="The integer part of the enumeration member." isEnabledExpression="aql:self.eClass().getEStructuralFeature('ordinal').changeable" valueExpression="aql:self.ordinal">
@@ -5012,7 +5012,7 @@
         </controls>
       </groups>
     </categories>
-    <categories name="TimestampType">
+    <categories name="1. TimestampType">
       <pages name="TimestampTypeMain" labelExpression="Main" domainClass="type::TimestampType" semanticCandidateExpression="aql:self" groups="//@extensions.2/@categories.7/@groups.0"/>
       <groups name="TimestampType::PropertiesGroup" domainClass="type::TimestampType" extends="//@extensions.0/@categories.0/@groups.1">
         <controls xsi:type="properties:SelectDescription" name="type::TimestampType baseUnit" labelExpression="Base unit:" valueExpression="aql:self.eClass().getEStructuralFeature('baseUnit').oclAsType(ecore::EAttribute).eType.oclAsType(ecore::EEnum).getEEnumLiteralByLiteral(self.baseUnit.toString())" candidatesExpression="aql:self.eClass().getEStructuralFeature('baseUnit').oclAsType(ecore::EAttribute).eType.oclAsType(ecore::EEnum).eLiterals" candidateDisplayExpression="aql:candidate.oclAsType(ecore::EEnumLiteral).name">
@@ -5027,7 +5027,7 @@
         </controls>
       </groups>
     </categories>
-    <categories name="BinaryType">
+    <categories name="1. BinaryType">
       <pages name="BinaryTypeMain" labelExpression="Main" domainClass="type::BinaryType" semanticCandidateExpression="aql:self" groups="//@extensions.2/@categories.8/@groups.0"/>
       <groups name="BinaryType::PropertiesGroup" domainClass="type::BinaryType" extends="//@extensions.0/@categories.0/@groups.1">
         <controls xsi:type="properties:TextDescription" name="type::BinaryType maxUploadSize" labelExpression="Maximum upload size:" helpExpression="The maximum allowed upload size in bytes." isEnabledExpression="aql:self.eClass().getEStructuralFeature('maxFileSize').changeable" valueExpression="aql:52428800">
@@ -5096,7 +5096,7 @@
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//script"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//type"/>
-    <categories name="Measure">
+    <categories name="1. Measure">
       <pages name="MeasureMain" labelExpression="Main" domainClass="measure::Measure" semanticCandidateExpression="var:self" groups="//@extensions.3/@categories.0/@groups.0"/>
       <groups name="Measure::PropertiesGroup" domainClass="measure::Measure" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.1">
         <controls xsi:type="properties:TextDescription" name="measure::Measure symbol" labelExpression="Symbol:" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('symbol'))" isEnabledExpression="aql:self.eClass().getEStructuralFeature('symbol').changeable" valueExpression="aql:self.symbol">
@@ -5106,7 +5106,7 @@
         </controls>
       </groups>
     </categories>
-    <categories name="Unit">
+    <categories name="1. Unit">
       <pages name="UnitMain" labelExpression="Main" domainClass="measure::Unit" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(measure::Unit)" groups="//@extensions.3/@categories.1/@groups.0"/>
       <groups name="Unit::PropertiesGroup" domainClass="measure::Unit" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
         <controls xsi:type="properties:TextDescription" name="measure::Unit rateDividend" labelExpression="Rate dividend:" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('rateDividend'))" isEnabledExpression="aql:self.eClass().getEStructuralFeature('rateDividend').changeable" valueExpression="aql:self.rateDividend">
@@ -5136,7 +5136,7 @@
         </controls>
       </groups>
     </categories>
-    <categories name="DurationUnit">
+    <categories name="1. DurationUnit">
       <pages name="DurationUnitMain" labelExpression="Main" domainClass="measure::DurationUnit" semanticCandidateExpression="var:self" groups="//@extensions.3/@categories.2/@groups.0"/>
       <groups name="DurationUnit::PropertiesGroup" domainClass="measure::DurationUnit" semanticCandidateExpression="var:self" extends="//@extensions.3/@categories.1/@groups.0">
         <controls xsi:type="properties:SelectDescription" name="measure::DurationUnit unitType" labelExpression="Unit type:" helpExpression="aql:input.emfEditServices(self).getDescription(self.eClass().getEStructuralFeature('unitType'))" isEnabledExpression="aql:self.eClass().getEStructuralFeature('unitType').changeable" valueExpression="aql:self.eClass().getEStructuralFeature('unitType').oclAsType(ecore::EAttribute).eType.oclAsType(ecore::EEnum).getEEnumLiteralByLiteral(self.unitType.toString())" candidatesExpression="aql:self.eClass().getEStructuralFeature('unitType').oclAsType(ecore::EAttribute).eType.oclAsType(ecore::EEnum).eLiterals" candidateDisplayExpression="aql:candidate.oclAsType(ecore::EEnumLiteral).name">
@@ -5151,7 +5151,7 @@
         </controls>
       </groups>
     </categories>
-    <categories name="MeasureDefinitionTerm">
+    <categories name="1. MeasureDefinitionTerm">
       <pages name="MeasureDefinitionTermMain" labelExpression="Main" domainClass="measure::MeasureDefinitionTerm" semanticCandidateExpression="var:self" groups="//@extensions.3/@categories.3/@groups.0"/>
       <groups name="MeasureDefinitionTerm::PropertiesGroup" labelExpression="Main" domainClass="measure::MeasureDefinitionTerm" semanticCandidateExpression="var:self">
         <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription" name="measure::MeasureDefinitionTerm unit" labelExpression="Unit:" referenceNameExpression="aql:'unit'"/>
@@ -5178,7 +5178,7 @@
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//script"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//type"/>
-    <categories name="EntityType">
+    <categories name="1. EntityType">
       <pages name="EntityType::MainBasic" labelExpression="Entity" domainClass="structure::EntityType" semanticCandidateExpression="aql:self" preconditionExpression="aql:true" groups="//@extensions.4/@categories.0/@groups.0" extends="//@extensions.7/@categories.0/@pages.1"/>
       <pages name="EntityType::SuperTypes" labelExpression="Supertypes" domainClass="structure::EntityType" semanticCandidateExpression="aql:self" preconditionExpression="aql:self.getModel().advanced" groups="//@extensions.4/@categories.0/@groups.1" extends="//@extensions.7/@categories.0/@pages.1"/>
       <pages name="EntitType::CRUD" labelExpression="CRUD" domainClass="structure::EntityType" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.4/@categories.0/@groups.2" extends="//@extensions.7/@categories.0/@pages.1"/>
@@ -5236,7 +5236,7 @@
         </controls>
       </groups>
     </categories>
-    <categories name="EntityAttribute">
+    <categories name="1. EntityAttribute">
       <pages name="EntityInheritedAttribute::Main" labelExpression="Attribute" domainClass="structure::InheritedDataFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:not self.getMember().isQuery and self.getMember().eContainer().oclIsTypeOf(structure::EntityType)" groups="//@extensions.4/@categories.1/@groups.0 //@extensions.4/@categories.1/@groups.1 //@extensions.4/@categories.1/@groups.2"/>
       <pages name="EntityAttribute::Main" labelExpression="Attribute" domainClass="structure::DataFeature" semanticCandidateExpression="var:self" preconditionExpression="aql:not self.getMember().isQuery and self.getMember().eContainer().oclIsTypeOf(structure::EntityType)" groups="//@extensions.4/@categories.1/@groups.0 //@extensions.4/@categories.1/@groups.1 //@extensions.4/@categories.1/@groups.2">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
@@ -5334,7 +5334,7 @@
         </controls>
       </groups>
     </categories>
-    <categories name="OneWayRelation">
+    <categories name="1. OneWayRelation">
       <pages name="OneWayInheritedRelation::Main" labelExpression="Relation" domainClass="structure::InheritedRelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:not self.getMember().isQuery and self.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.getMember().oclIsTypeOf(structure::OneWayRelationMember)" groups="//@extensions.4/@categories.2/@groups.0 //@extensions.4/@categories.2/@groups.3 //@extensions.4/@categories.2/@groups.2"/>
       <pages name="OneWayRelation::MainBasic" labelExpression="Relation" domainClass="structure::RelationFeature" semanticCandidateExpression="var:self" preconditionExpression="aql:not self.getMember().isQuery and self.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.getMember().oclIsTypeOf(structure::OneWayRelationMember)" groups="//@extensions.4/@categories.2/@groups.1 //@extensions.4/@categories.2/@groups.3 //@extensions.4/@categories.2/@groups.2">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
@@ -5531,7 +5531,7 @@
         </controls>
       </groups>
     </categories>
-    <categories name="TwoWayRelation">
+    <categories name="1. TwoWayRelation">
       <pages name="TwoWayInheritedRelation::Main" labelExpression="Relation" domainClass="structure::InheritedRelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.getMember().oclIsTypeOf(structure::TwoWayRelationMember)" groups="//@extensions.4/@categories.3/@groups.1 //@extensions.4/@categories.3/@groups.3"/>
       <pages name="TwoWayRelation::Main" labelExpression="Relation" domainClass="structure::RelationFeature" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().eContainer().oclIsTypeOf(structure::EntityType) and self.getMember().oclIsTypeOf(structure::TwoWayRelationMember)" groups="//@extensions.4/@categories.3/@groups.1 //@extensions.4/@categories.3/@groups.3">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
@@ -5658,7 +5658,7 @@
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//namespace"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//script"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//type"/>
-    <categories name="TransferObjectType">
+    <categories name="1. TransferObjectType">
       <pages name="TransferObjectType::Main" labelExpression="TransferObject" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.0/@groups.0" extends="//@extensions.7/@categories.0/@pages.1"/>
       <pages name="TransferObjectType::Mixins" labelExpression="Mixins" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType) and self.getModel().advanced" groups="//@extensions.5/@categories.0/@groups.2" extends="//@extensions.7/@categories.0/@pages.1"/>
       <pages name="TransferObjectType::CRUD" labelExpression="CRUD" domainClass="structure::TransferObjectType" semanticCandidateExpression="var:self" preconditionExpression="aql:self.oclIsTypeOf(structure::TransferObjectType) and self.isMapped()" groups="//@extensions.4/@categories.0/@groups.2" extends="//@extensions.7/@categories.0/@pages.1"/>
@@ -5685,7 +5685,7 @@
         </controls>
       </groups>
     </categories>
-    <categories name="TransferObjectAttribute">
+    <categories name="1. TransferObjectAttribute">
       <pages name="TransferObjectInheritedAttribute::Main" labelExpression="Attribute" domainClass="structure::InheritedDataFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:not self.getMember().isQuery and self.getMember().eContainer().oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.1/@groups.0 //@extensions.5/@categories.1/@groups.1 //@extensions.5/@categories.1/@groups.2 //@extensions.5/@categories.1/@groups.3 //@extensions.5/@categories.1/@groups.4"/>
       <pages name="TransferObjectAttribute::Main" labelExpression="Attribute" domainClass="structure::DataFeature" semanticCandidateExpression="var:self" preconditionExpression="aql:not self.getMember().isQuery and self.getMember().eContainer().oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.1/@groups.0 //@extensions.5/@categories.1/@groups.1 //@extensions.5/@categories.1/@groups.2 //@extensions.5/@categories.1/@groups.3 //@extensions.5/@categories.1/@groups.4">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
@@ -5763,7 +5763,7 @@
         <style expandedByDefault="true"/>
       </groups>
     </categories>
-    <categories name="TransferObjectRelation">
+    <categories name="1. TransferObjectRelation">
       <pages name="TransferObjectInheritedRelation::Main" labelExpression="Relation" domainClass="structure::InheritedRelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:not self.getMember().isQuery and self.getMember().eContainer().oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.2/@groups.0 //@extensions.5/@categories.2/@groups.2 //@extensions.5/@categories.2/@groups.3 //@extensions.5/@categories.2/@groups.4 //@extensions.5/@categories.2/@groups.1"/>
       <pages name="TransferObjectRelation::Main" labelExpression="Relation" domainClass="structure::RelationFeature" semanticCandidateExpression="var:self" preconditionExpression="aql:not self.getMember().isQuery and self.getMember().eContainer().oclIsTypeOf(structure::TransferObjectType)" groups="//@extensions.5/@categories.2/@groups.0 //@extensions.5/@categories.2/@groups.2 //@extensions.5/@categories.2/@groups.3 //@extensions.5/@categories.2/@groups.4 //@extensions.5/@categories.2/@groups.1">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
@@ -5874,7 +5874,7 @@
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//structure"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//type"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//ui"/>
-    <categories name="ActorType">
+    <categories name="1. ActorType">
       <pages name="ActorType::Main" labelExpression="Actor" domainClass="accesspoint::ActorType" semanticCandidateExpression="aql:self" groups="//@extensions.6/@categories.0/@groups.0"/>
       <pages name="ActorType::Realm" labelExpression="Realm" domainClass="accesspoint::ActorType" semanticCandidateExpression="var:self" groups="//@extensions.6/@categories.0/@groups.1 //@extensions.6/@categories.0/@groups.2"/>
       <groups name="ActorType::PropertiesGroup" labelExpression="aql:'Properties of ' + self.getFQName() + if self.getIdentifier() &lt;> null then ' (by ' + self.getIdentifier().claimType + ')' else '' endif" domainClass="accesspoint::ActorType" semanticCandidateExpression="var:self" extends="//@extensions.0/@categories.0/@groups.0">
@@ -6019,7 +6019,7 @@
         </controls>
       </groups>
     </categories>
-    <categories name="Access">
+    <categories name="2. Access">
       <pages name="Access::Main" labelExpression="Access" domainClass="accesspoint::Access" semanticCandidateExpression="var:self" groups="//@extensions.6/@categories.1/@groups.0"/>
       <pages name="Access::CRUD" labelExpression="CRUD" domainClass="accesspoint::Access" semanticCandidateExpression="var:self" groups="//@extensions.6/@categories.1/@groups.1"/>
       <groups name="Access::BasicGroup" labelExpression="aql:'Properties of ' + self.getFQName() + ' ' + self.getCRUDLabel()" domainClass="accesspoint::Access" semanticCandidateExpression="var:self">
@@ -6142,7 +6142,7 @@
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//structure"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//type"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//ui"/>
-    <categories name="Componet">
+    <categories name="2. Componet">
       <pages name="Component" domainClass="ui::Component" semanticCandidateExpression="var:self" preconditionExpression="aql:false">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
           <initialOperation>
@@ -6186,7 +6186,7 @@
         </actions>
       </pages>
     </categories>
-    <categories name="VisualElement">
+    <categories name="2. VisualElement">
       <groups name="VisualElement::PropertiesGroup" labelExpression="General widget properties" domainClass="ui::VisualElement" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:TextDescription" name="VisualElement::PropertiesGroup::Name" labelExpression="Name:" helpExpression="The name is used for identification of the element within its container." valueExpression="aql:self.name">
           <initialOperation>
@@ -6286,7 +6286,7 @@
         </controls>
       </groups>
     </categories>
-    <categories name="Widget">
+    <categories name="2. Widget">
       <pages name="Widget" labelExpression="Widget" domainClass="ui::Widget" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.2/@groups.1 //@extensions.7/@categories.2/@groups.0 //@extensions.7/@categories.2/@groups.5 //@extensions.7/@categories.2/@groups.3 //@extensions.7/@categories.2/@groups.6 //@extensions.7/@categories.2/@groups.2 //@extensions.7/@categories.2/@groups.4 //@extensions.7/@categories.2/@groups.7 //@extensions.7/@categories.2/@groups.8 //@extensions.7/@categories.2/@groups.9 //@extensions.7/@categories.1/@groups.2 //@extensions.7/@categories.1/@groups.3 //@extensions.7/@categories.1/@groups.4" extends="//@extensions.7/@categories.0/@pages.0"/>
       <groups name="VisualElement::DataField::Enum" labelExpression="Enumeration widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::EnumerationType)" extends="//@extensions.7/@categories.1/@groups.1">
         <controls xsi:type="properties:RadioDescription" name="VisualElement::DataField::Enum::EnumWidget" labelExpression="Widget type:" helpExpression="Sets whether radio buttons or combo box is used to list literals." valueExpression="aql:self.enumWidget" candidatesExpression="aql:Sequence{ui::EnumWidget::RADIO, ui::EnumWidget::COMBO}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
@@ -6359,7 +6359,7 @@
         <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::OnBlur" numberOfColumns="0" extends="//@extensions.7/@categories.1/@groups.1/@controls.1"/>
       </groups>
     </categories>
-    <categories name="Column">
+    <categories name="2. Column">
       <pages name="Column" labelExpression="Column" domainClass="ui::Column" semanticCandidateExpression="var:self" preconditionExpression="aql:input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer())" groups="//@extensions.7/@categories.3/@groups.0 //@extensions.7/@categories.3/@groups.1">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
           <initialOperation>
@@ -6414,12 +6414,12 @@
         </controls>
       </groups>
     </categories>
-    <categories name="Group">
+    <categories name="2. Group">
       <pages name="GroupMain" labelExpression="Group" domainClass="ui::Group" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0" extends="//@extensions.7/@categories.0/@pages.0"/>
       <pages name="TabBarMain" labelExpression="Tabs" domainClass="ui::TabBar" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0" extends="//@extensions.7/@categories.0/@pages.0"/>
       <pages name="StepperMain" labelExpression="Stepper" domainClass="ui::Stepper" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0" extends="//@extensions.7/@categories.0/@pages.0"/>
     </categories>
-    <categories name="Layout">
+    <categories name="2. Layout">
       <pages name="Layout" labelExpression="Layout" domainClass="ui::Component" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.5/@groups.0" extends="//@extensions.7/@categories.0/@pages.0"/>
       <groups name="Component::LayoutProperties" labelExpression="Layout properties" domainClass="ui::Component" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:TextDescription" name="Component::LayoutProperties::Col" labelExpression="Minimum width:" helpExpression="This defines the minimum width of the visual element." valueExpression="aql:self.col">
@@ -6467,7 +6467,7 @@
         </validationSet>
       </groups>
     </categories>
-    <categories name="TransferObjectView">
+    <categories name="2. TransferObjectView">
       <pages name="TransferObjectView::Main" labelExpression="View / Edit Page" domainClass="ui::TransferObjectView" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.6/@groups.0" extends="//@extensions.7/@categories.0/@pages.1"/>
       <groups name="TransferObjectView::Main" labelExpression="View widget properties" domainClass="ui::TransferObjectView" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:LabelDescription" name="TransferObjectView::Main::TransferObject" labelExpression="Transfer object:" helpExpression="The transfer object whose value is displayed." valueExpression="aql:self.eContainer().oclAsType(structure::TransferObjectType).getFQName()">
@@ -6477,7 +6477,7 @@
         </controls>
       </groups>
     </categories>
-    <categories name="TransferObjectForm">
+    <categories name="2. TransferObjectForm">
       <pages name="TransferObjectForm::Main" labelExpression="Create Page" domainClass="ui::TransferObjectForm" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.7/@groups.0" extends="//@extensions.7/@categories.0/@pages.1"/>
       <groups name="TransferObjectForm::Main" labelExpression="Form widget properties" domainClass="ui::TransferObjectForm" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:LabelDescription" name="TransferObjectForm::Main::TransferObject" labelExpression="Transfer object:" helpExpression="The transfer object whose value is displayed." valueExpression="aql:self.eContainer().oclAsType(structure::TransferObjectType).getFQName()">
@@ -6487,7 +6487,7 @@
         </controls>
       </groups>
     </categories>
-    <categories name="TransferObjectTable">
+    <categories name="2. TransferObjectTable">
       <pages name="TransferObjectTable::Main" labelExpression="Table Page" domainClass="ui::TransferObjectTable" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.8/@groups.0" extends="//@extensions.7/@categories.0/@pages.1"/>
       <groups name="TransferObjectTable::Main" labelExpression="Table widget properties" domainClass="ui::TransferObjectTable" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:LabelDescription" name="TransferObjectTable::Main::TransferObject" labelExpression="Transfer object:" helpExpression="The transfer object whose value is displayed." valueExpression="aql:self.eContainer().oclAsType(structure::TransferObjectType).getFQName()">
@@ -6497,7 +6497,7 @@
         </controls>
       </groups>
     </categories>
-    <categories name="Containments">
+    <categories name="2. Containments">
       <pages name="Containments" labelExpression="Containments" domainClass="ui::Container" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.9/@groups.0" extends="//@extensions.7/@categories.0/@pages.0"/>
       <groups name="Containments" labelExpression="Containments" domainClass="ui::Container" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:RadioDescription" name="Group::ContainedVisualGroup::Layout" labelExpression="Layout:" helpExpression="This establishes the main-axis, thus defining the direction conatined visual elements are placed in the container. " valueExpression="aql:self.layout" candidatesExpression="aql:Sequence{ui::Layout::HORIZONTAL, ui::Layout::VERTICAL}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst().replace('_', ' ')" numberOfColumns="0">
@@ -6536,7 +6536,7 @@
         </controls>
       </groups>
     </categories>
-    <categories name="Menu">
+    <categories name="2. Menu">
       <pages name="MenuItem" labelExpression="Menu item" domainClass="ui::MenuItem" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.10/@groups.0 //@extensions.7/@categories.10/@groups.1">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
           <initialOperation>
@@ -6611,7 +6611,7 @@
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//structure"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//type"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//ui"/>
-    <categories name="Annotation">
+    <categories name="3.  Annotation">
       <pages name="NamedElement::Annotation" labelExpression="Annotations" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getApplicableAnnotations()->size() > 0" groups="//@extensions.8/@categories.0/@groups.0"/>
       <groups name="NamedElement::AnnotationsGroup" labelExpression="aql:'Applied annotations on ' + self.getFQName()" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:ListDescription" name="NamedElement::AnnotationGroup::AnnotationList" labelExpression="Annotations:" helpExpression="The list of annotions applied on this model element." valueExpression="aql:self.appliedAnnotations" displayExpression="aql:value.name">
@@ -6659,7 +6659,7 @@
         </controls>
       </groups>
     </categories>
-    <categories name="Documentation">
+    <categories name="3. Documentation">
       <pages name="NamedElement::Documentation" labelExpression="Documentation" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self" groups="//@extensions.8/@categories.1/@groups.0"/>
       <groups name="NamedElement::DocumentationGroup" labelExpression="aql:'Documentation of ' + self.getFQName()" domainClass="namespace::NamedElement" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:TextAreaDescription" name="NamedElement::DocumentationGroup::Documentation" labelExpression="Documentation:" helpExpression="The documentation of this model element." isEnabledExpression="aql:true" valueExpression="aql:self.documentation">
