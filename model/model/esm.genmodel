@@ -709,6 +709,10 @@
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/ColumnSort/ASC"/>
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/ColumnSort/DESC"/>
       </genEnums>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//ui/TitleFrom">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/TitleFrom/LABEL"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/TitleFrom/REPRESENTATION"/>
+      </genEnums>
       <genClasses ecoreClass="esm.ecore#//ui/Group">
         <genOperations ecoreOperation="esm.ecore#//ui/Group/getDisplayLabel" body="String label = this.getEffectiveLabel();&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL) label = label + &quot; (H)&quot;;&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.VERTICAL) label = label + &quot; (V)&quot;;&#xA;return label;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Group/getContainerLayout" body="if (this.eContainer() instanceof hu.blackbelt.judo.meta.esm.ui.Container) return ((hu.blackbelt.judo.meta.esm.ui.Container)this.eContainer()).getEffectiveLayout();&#xA;return hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL;"/>
@@ -822,6 +826,9 @@
         <genOperations ecoreOperation="esm.ecore#//ui/ReferenceField/getName" body="return this.getRelationFeature().getMember().getName();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/TransferObjectView">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectView/titleFrom"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//ui/TransferObjectView/representation"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectView/getRoot"
             body="return this;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectView/getEffectiveLayout"
