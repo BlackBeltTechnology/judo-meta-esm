@@ -1,0 +1,19 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Judo Default Template Model
+Bundle-SymbolicName: hu.blackbelt.judo.meta.esm.designer.templatemodel.default;singleton:=true
+Bundle-Version: 1.1.0.qualifier
+Require-Bundle: org.eclipse.ui,
+ org.eclipse.core.runtime,
+ org.eclipse.core.resources,
+ org.eclipse.sirius,
+ org.eclipse.sirius.ui,
+ hu.blackbelt.judo.meta.esm.model,
+ org.eclipse.e4.core.services,
+ hu.blackbelt.judo.meta.esm.designer.templatemodel.provider
+Bundle-RequiredExecutionEnvironment: JavaSE-11
+Automatic-Module-Name: hu.blackbelt.judo.meta.esm.designer.templatemodel.default
+Bundle-ActivationPolicy: lazy
+Export-Package: hu.blackbelt.judo.meta.esm.designer.templatemodel.defaulttemplatemodel
+Import-Package: org.eclipse.equinox.p2.repository
+Bundle-Activator: hu.blackbelt.judo.meta.esm.designer.templatemodel.defaulttemplatemodel.DefaultEsmTemplateModelProvider
