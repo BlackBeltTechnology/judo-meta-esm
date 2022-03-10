@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <launchConfiguration type="org.eclipse.pde.ui.RuntimeWorkbench">
     <setAttribute key="additional_plugins">
-        <setEntry value="com.google.guava:27.1.0.v20190517-1946:default:true:default:default"/>
         <setEntry value="org.apache.xerces:2.12.1.v20210115-0812:default:true:default:default"/>
     </setAttribute>
     <booleanAttribute key="append.args" value="true"/>
@@ -31,14 +30,12 @@
     <stringAttribute key="pde.version" value="3.3"/>
     <stringAttribute key="product" value="hu.blackbelt.judo.eclipse.epp.package.designer.product"/>
     <setAttribute key="selected_features">
-        <setEntry value="hu.blackbelt.epsilon.runtime.feature:default"/>
         <setEntry value="hu.blackbelt.judo.eclipse.epp.package.designer.feature:default"/>
         <setEntry value="hu.blackbelt.judo.esm.ui.preview.feature:default"/>
         <setEntry value="hu.blackbelt.judo.jcl.ide.eclipse.feature:default"/>
         <setEntry value="hu.blackbelt.judo.jql.ide.eclipse.feature:default"/>
         <setEntry value="hu.blackbelt.judo.meta.esm.designer.feature:default"/>
         <setEntry value="hu.blackbelt.judo.meta.esm.feature:default"/>
-        <setEntry value="hu.blackbelt.judo.meta.expression.adapter.asm.feature:default"/>
         <setEntry value="hu.blackbelt.judo.meta.expression.adapter.esm.feature:default"/>
         <setEntry value="hu.blackbelt.judo.meta.expression.builder.jql.feature:default"/>
         <setEntry value="hu.blackbelt.judo.meta.jcl.feature:default"/>
@@ -46,36 +43,53 @@
         <setEntry value="hu.blackbelt.judo.meta.jql.feature:default"/>
         <setEntry value="hu.blackbelt.judo.meta.jql.ide.feature:default"/>
         <setEntry value="hu.blackbelt.judo.meta.ui.feature:default"/>
-        <setEntry value="hu.blackbelt.judo.platform.eclipse.feature:default"/>
         <setEntry value="hu.blackbelt.judo.tatami.esm2ui.feature:default"/>
-        <setEntry value="net.mihai-nita.ansicon:default"/>
-        <setEntry value="org.eclipse.acceleo.query:default"/>
         <setEntry value="org.eclipse.draw2d:default"/>
+        <setEntry value="org.eclipse.e4.rcp.source:default"/>
+        <setEntry value="org.eclipse.e4.rcp:default"/>
         <setEntry value="org.eclipse.ecf.core.feature:default"/>
         <setEntry value="org.eclipse.ecf.core.ssl.feature:default"/>
-        <setEntry value="org.eclipse.eef.ext.widgets.reference.feature:default"/>
+        <setEntry value="org.eclipse.ecf.filetransfer.feature:default"/>
+        <setEntry value="org.eclipse.ecf.filetransfer.httpclient45.feature:default"/>
+        <setEntry value="org.eclipse.ecf.filetransfer.ssl.feature:default"/>
+        <setEntry value="org.eclipse.emf.codegen.ecore:default"/>
+        <setEntry value="org.eclipse.emf.codegen:default"/>
         <setEntry value="org.eclipse.emf.common.ui:default"/>
         <setEntry value="org.eclipse.emf.common:default"/>
         <setEntry value="org.eclipse.emf.converter:default"/>
         <setEntry value="org.eclipse.emf.databinding:default"/>
         <setEntry value="org.eclipse.emf.ecore:default"/>
+        <setEntry value="org.eclipse.emf.mapping.ecore:default"/>
+        <setEntry value="org.eclipse.emf.mapping.ui:default"/>
+        <setEntry value="org.eclipse.emf.mapping:default"/>
+        <setEntry value="org.eclipse.emf.transaction:default"/>
+        <setEntry value="org.eclipse.emf.validation:default"/>
+        <setEntry value="org.eclipse.emf.workspace:default"/>
         <setEntry value="org.eclipse.emf:default"/>
+        <setEntry value="org.eclipse.equinox.p2.core.feature.source:default"/>
+        <setEntry value="org.eclipse.equinox.p2.core.feature:default"/>
+        <setEntry value="org.eclipse.equinox.p2.extras.feature.source:default"/>
+        <setEntry value="org.eclipse.equinox.p2.extras.feature:default"/>
+        <setEntry value="org.eclipse.equinox.p2.rcp.feature.source:default"/>
+        <setEntry value="org.eclipse.equinox.p2.rcp.feature:default"/>
+        <setEntry value="org.eclipse.equinox.p2.user.ui.source:default"/>
+        <setEntry value="org.eclipse.equinox.p2.user.ui:default"/>
         <setEntry value="org.eclipse.gef:default"/>
         <setEntry value="org.eclipse.gmf.runtime.notation:default"/>
         <setEntry value="org.eclipse.gmf.runtime.thirdparty:default"/>
         <setEntry value="org.eclipse.gmf:default"/>
+        <setEntry value="org.eclipse.help.source:default"/>
         <setEntry value="org.eclipse.help:default"/>
+        <setEntry value="org.eclipse.jdt:default"/>
+        <setEntry value="org.eclipse.m2e.feature:default"/>
+        <setEntry value="org.eclipse.m2e.lemminx.feature:default"/>
+        <setEntry value="org.eclipse.platform.source:default"/>
         <setEntry value="org.eclipse.platform:default"/>
-        <setEntry value="org.eclipse.sirius.aql:default"/>
-        <setEntry value="org.eclipse.sirius.interpreter.feature:default"/>
+        <setEntry value="org.eclipse.rcp.source:default"/>
+        <setEntry value="org.eclipse.rcp:default"/>
         <setEntry value="org.eclipse.sirius.properties.feature:default"/>
-        <setEntry value="org.eclipse.sirius.runtime.acceleo:default"/>
-        <setEntry value="org.eclipse.sirius.runtime.aql:default"/>
-        <setEntry value="org.eclipse.sirius.runtime.ide.eef:default"/>
         <setEntry value="org.eclipse.sirius.runtime.ide.ui:default"/>
         <setEntry value="org.eclipse.sirius.runtime:default"/>
-        <setEntry value="org.eclipse.sirius.specifier.properties.feature:default"/>
-        <setEntry value="org.eclipse.userstorage:default"/>
         <setEntry value="org.eclipse.xtext.runtime:default"/>
         <setEntry value="org.eclipse.xtext.ui:default"/>
     </setAttribute>
