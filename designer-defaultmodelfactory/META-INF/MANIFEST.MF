@@ -3,11 +3,8 @@ Bundle-ManifestVersion: 2
 Bundle-Name: Judo ESM Designer Default Model Factory
 Bundle-SymbolicName: hu.blackbelt.judo.meta.esm.designer.defaultmodelfactory;singleton:=true
 Bundle-Version: 1.1.0.qualifier
-Require-Bundle: org.eclipse.core.runtime,
- org.eclipse.emf.ecore;visibility:=reexport,
- org.eclipse.emf.ecore.xmi;visibility:=reexport
+Require-Bundle: org.eclipse.emf.ecore.xmi;visibility:=reexport
 Bundle-RequiredExecutionEnvironment: JavaSE-11
 Automatic-Module-Name: hu.blackbelt.judo.meta.esm.designer.defaultmodelfactory
 Bundle-ActivationPolicy: lazy
 Export-Package: hu.blackbelt.judo.meta.esm.designer.defaultmodelfactory
-Import-Package: org.eclipse.equinox.p2.repository

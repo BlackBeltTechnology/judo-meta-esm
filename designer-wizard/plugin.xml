@@ -2,10 +2,11 @@
 <?eclipse version="3.4"?>
 <plugin>
 
+   <extension-point id="hu.blackbelt.judo.eclipse.designer.newmodelwizard" name="EsmTemplateModel" schema="schema/hu.blackbelt.judo.eclipse.designer.newmodelwizard.exsd"/>
    <extension point="org.eclipse.ui.startup">
     	<startup class="hu.blackbelt.judo.meta.esm.designer.wizard.PomXmlTatamiVersionUpdate"/>
    </extension>
-  
+    
    <extension
          point="org.eclipse.ui.newWizards">
       <category
@@ -22,10 +23,11 @@
       <wizard
             category="hu.blackbelt.judo.meta.esm.designer.wizard.judoCategory"
             class="hu.blackbelt.judo.meta.esm.designer.wizard.EsmModelWizardForToolbar"
+            hasPages="true"
             icon="icon/icons8-new-copy-16.png"
             id="hu.blackbelt.judo.meta.esm.designer.wizard.judowizardfortoolbar"
-            project="true"
-            name="New Judo Project">
+            name="New Judo Project"
+            project="true">
             <description>
                 Create new Judo Project
             </description>

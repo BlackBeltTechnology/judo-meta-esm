@@ -1,15 +1,8 @@
 package hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime;
 
-import java.io.File;
 import java.net.MalformedURLException;
 import java.net.URL;
 
-import org.eclipse.core.filesystem.EFS;
-import org.eclipse.jface.text.BadLocationException;
-import org.eclipse.jface.text.IDocument;
-import org.eclipse.jface.text.IRegion;
-import org.eclipse.ui.IEditorPart;
-import org.eclipse.ui.IWorkbenchPage;
 import org.eclipse.ui.PartInitException;
 import org.eclipse.ui.PlatformUI;
 import org.eclipse.ui.browser.IWebBrowser;
@@ -17,8 +10,6 @@ import org.eclipse.ui.console.IHyperlink;
 import org.eclipse.ui.console.IPatternMatchListenerDelegate;
 import org.eclipse.ui.console.PatternMatchEvent;
 import org.eclipse.ui.console.TextConsole;
-import org.eclipse.ui.ide.IDE;
-import org.eclipse.ui.texteditor.ITextEditor;
 
 public class ConsoleApplicationLinkPatternMatchListenerDelegate implements IPatternMatchListenerDelegate {
 

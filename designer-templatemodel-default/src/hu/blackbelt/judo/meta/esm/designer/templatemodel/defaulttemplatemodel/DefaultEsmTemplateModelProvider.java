@@ -7,7 +7,7 @@ import org.eclipse.core.runtime.Plugin;
 import org.eclipse.core.runtime.Status;
 import org.eclipse.emf.common.util.URI;
 
-import hu.blackbelt.judo.meta.esm.designer.templatemodel.provider.EsmTemplateModelProvider;
+import hu.blackbelt.judo.meta.esm.designer.wizard.EsmTemplateModelProvider;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders;
 import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;

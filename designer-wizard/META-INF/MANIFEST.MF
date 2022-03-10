@@ -5,17 +5,11 @@ Bundle-SymbolicName: hu.blackbelt.judo.meta.esm.designer.wizard;singleton:=true
 Bundle-Version: 1.1.0.qualifier
 Bundle-Activator: hu.blackbelt.judo.meta.esm.designer.wizard.Activator
 Require-Bundle: hu.blackbelt.judo.meta.esm.model,
- org.eclipse.core.runtime,
- org.eclipse.core.resources,
  org.eclipse.e4.core.services,
  org.eclipse.emf.transaction,
- org.eclipse.sirius,
  org.eclipse.sirius.ui,
- org.eclipse.ui,
- org.eclipse.ui.navigator,
- hu.blackbelt.judo.meta.esm.designer.templatemodel.provider
+ org.eclipse.ui
 Bundle-RequiredExecutionEnvironment: JavaSE-11
 Automatic-Module-Name: hu.blackbelt.judo.meta.esm.designer.wizard
 Export-Package: hu.blackbelt.judo.meta.esm.designer.wizard
 Bundle-Vendor: BlackBelt Technology
-Bundle-ActivationPolicy: lazy

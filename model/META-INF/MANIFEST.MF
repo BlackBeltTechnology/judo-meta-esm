@@ -9,11 +9,8 @@ Bundle-Localization: plugin
 Bundle-RequiredExecutionEnvironment: JavaSE-11
 Bundle-Activator: hu.blackbelt.judo.eclipse.esm.Activator
 Require-Bundle: org.eclipse.core.runtime,
- org.eclipse.emf.ecore;visibility:=reexport,
  org.eclipse.emf.ecore.xmi;visibility:=reexport,
  org.eclipse.ui,
- org.eclipse.ui.ide,
- org.eclipse.epsilon.evl.emf.validation,
  org.eclipse.epsilon.common,
  hu.blackbelt.epsilon.runtime.execution
 Export-Package: hu.blackbelt.judo.eclipse.esm,

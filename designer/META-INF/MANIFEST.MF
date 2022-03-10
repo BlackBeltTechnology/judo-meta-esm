@@ -6,19 +6,12 @@ Bundle-Version: 1.1.0.qualifier
 Bundle-Activator: hu.blackbelt.judo.meta.esm.designer.Activator
 Bundle-Localization: plugin
 Require-Bundle: org.eclipse.ui,
- org.eclipse.core.runtime,
- org.eclipse.core.resources,
- org.eclipse.sirius,
- org.eclipse.sirius.common.acceleo.aql,
  org.eclipse.acceleo.engine,
  hu.blackbelt.judo.meta.esm.model,
- org.eclipse.sirius.diagram,
- org.eclipse.sirius.tree, 
  org.eclipse.sirius.common.ui,
  org.eclipse.sirius.diagram.ui,
  org.eclipse.sirius.tree.ui,
- org.eclipse.emf.transaction,
- org.eclipse.sirius.ecore.extender
+ org.eclipse.emf.transaction
 Bundle-ActivationPolicy: lazy
 Bundle-RequiredExecutionEnvironment: JavaSE-11
 Bundle-Vendor: BlackBelt Technology
