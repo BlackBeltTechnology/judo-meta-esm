@@ -14,17 +14,17 @@
             name="Judo">
       </category>
       <!--<wizard
-            category="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judoCategory"
+            category="hu.blackbelt.judo.meta.esm.designer.wizard.judoCategory"
             class="hu.blackbelt.judo.meta.esm.designer.wizard.EsmModelWizard"
             icon="icon/judo-icon32.png"
-            id="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judowizard"
+            id="hu.blackbelt.judo.meta.esm.designer.wizard.judowizard"
             name="New Judo Project">
       </wizard>-->
       <wizard
-            category="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judoCategory"
+            category="hu.blackbelt.judo.meta.esm.designer.wizard.judoCategory"
             class="hu.blackbelt.judo.meta.esm.designer.wizard.EsmModelWizardForToolbar"
             icon="icon/icons8-new-copy-16.png"
-            id="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judowizardfortoolbar"
+            id="hu.blackbelt.judo.meta.esm.designer.wizard.judowizardfortoolbar"
             project="true"
             name="New Judo Project">
             <description>
@@ -40,7 +40,7 @@
          locationURI="menu:org.eclipse.ui.main.toolbar">
       <toolbar id="id.of..toolbar">
          <command commandId="org.eclipse.ui.newWizard">
-            <parameter name="newWizardId" value="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judowizard" />
+            <parameter name="newWizardId" value="hu.blackbelt.judo.meta.esm.designer.wizard.judowizard" />
          </command>
       </toolbar>
    </menuContribution>
@@ -54,7 +54,7 @@
 			locationURI="toolbar:org.eclipse.ui.workbench.file">
 			<command
 				commandId="org.eclipse.ui.newWizard">
-				<parameter name="newWizardId" value="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judowizardfortoolbar" >
+				<parameter name="newWizardId" value="hu.blackbelt.judo.meta.esm.designer.wizard.judowizardfortoolbar" >
 				</parameter>
 			</command>
 		</menuContribution>
@@ -62,7 +62,7 @@
 		<menuContribution locationURI="menu:file">
 					<command
 						commandId="org.eclipse.ui.newWizard">
-						<parameter name="newWizardId" value="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judowizard" >
+						<parameter name="newWizardId" value="hu.blackbelt.judo.meta.esm.designer.wizard.judowizard" >
 						</parameter>
 					</command>
 		</menuContribution>
@@ -76,7 +76,7 @@
              locationURI="menu:org.eclipse.ui.main.toolbar">
           <toolbar id="id.of..toolbar">
              <command commandId="org.eclipse.ui.newWizard">
-                <parameter name="newWizardId" value="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judowizard" />
+                <parameter name="newWizardId" value="hu.blackbelt.judo.meta.esm.designer.wizard.judowizard" />
              </command>
           </toolbar>
        </menuContribution>
@@ -86,7 +86,7 @@
 	<extension point="org.eclipse.ui.navigator.navigatorContent">
         <commonFilter
             description="Hides *.aird resources"
-            id="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.commonFilter.hideAird"
+            id="hu.blackbelt.judo.meta.esm.designer.wizard.commonFilter.hideAird"
             name="*.aird resources"
             activeByDefault="true">
             <filterExpression>
@@ -102,7 +102,7 @@
         <viewerContentBinding
               viewerId="org.eclipse.sirius.ui.tools.views.model.explorer">
               <includes>
-                <contentExtension pattern="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.commonFilter.hideAird"/>
+                <contentExtension pattern="hu.blackbelt.judo.meta.esm.designer.wizard.commonFilter.hideAird"/>
               </includes>
         </viewerContentBinding>
     </extension>
@@ -117,7 +117,7 @@
 		<menuContribution locationURI="menu:file">
 					<command
 						commandId="org.eclipse.ui.newWizard">
-						<parameter name="newWizardId" value="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judowizard" >
+						<parameter name="newWizardId" value="hu.blackbelt.judo.meta.esm.designer.wizard.judowizard" >
 						</parameter>
 					</command>
 		</menuContribution>
@@ -128,7 +128,7 @@
 
 					<command
 						commandId="org.eclipse.ui.newWizard">
-						<parameter name="newWizardId" value="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judowizard" >
+						<parameter name="newWizardId" value="hu.blackbelt.judo.meta.esm.designer.wizard.judowizard" >
 						</parameter>
 					</command>
 			</toolbar>
