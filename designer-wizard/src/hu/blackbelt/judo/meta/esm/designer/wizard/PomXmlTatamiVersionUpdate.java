@@ -108,7 +108,7 @@ public class PomXmlTatamiVersionUpdate implements IStartup {
 		InputStream inputStream = pom.getContents();
 
 		BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream));
-        String line = "", oldtext = "";
+		String line = "", oldtext = "";
         while((line = reader.readLine()) != null) {
             oldtext += line + System.lineSeparator();
         }
