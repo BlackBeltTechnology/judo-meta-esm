@@ -18,7 +18,7 @@ import org.osgi.framework.BundleContext;
 public class Activator extends AbstractUIPlugin {
 
 	// The plug-in ID
-	public static final String PLUGIN_ID = "hu.blackbelt.judo.meta.esm.designer.wizard"; //$NON-NLS-1$
+	public static final String PLUGIN_ID = "hu.blackbelt.judo.eclipse.epp.package.designer.wizard"; //$NON-NLS-1$
 	public static final String PROPERTY_NAME = "defaultModelTemplate";
 	public static final String NEW_TEMPLATE = "New Empty Esm Model";
 

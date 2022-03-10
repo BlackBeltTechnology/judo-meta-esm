@@ -11,7 +11,6 @@ import java.util.List;
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IConfigurationElement;
 import org.eclipse.core.runtime.Platform;
-import org.eclipse.core.runtime.RegistryFactory;
 import org.eclipse.jface.viewers.ArrayContentProvider;
 import org.eclipse.jface.viewers.ComboViewer;
 import org.eclipse.jface.viewers.ISelectionChangedListener;
@@ -191,7 +190,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 		selectable.clear();
 		
 		// The following will read all existing extensions for the defined ID
-		IConfigurationElement[] configELements = RegistryFactory.getRegistry()
+		IConfigurationElement[] configELements = Platform.getExtensionRegistry()
 				.getConfigurationElementsFor("hu.blackbelt.judo.eclipse.designer.newmodelwizard");
 		
 		
