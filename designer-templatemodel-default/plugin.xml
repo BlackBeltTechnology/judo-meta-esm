@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <extension
+         id="hu.blackbelt.judo.eclipse.designer.newmodelwizard.defaultmodel"
+         name="DefaultModel"
+         point="hu.blackbelt.judo.eclipse.designer.newmodelwizard">
+			<esmTemplateModel
+         modelProvider="hu.blackbelt.judo.meta.esm.designer.templatemodel.defaulttemplatemodel.DefaultEsmTemplateModelProvider" rank="2"/>
+   </extension>
+</plugin>
