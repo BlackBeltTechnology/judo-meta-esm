@@ -722,6 +722,9 @@
       <eOperations name="getRoot" eType="#//ui/VisualElement"/>
       <eOperations name="getEffectiveLayout" lowerBound="1" eType="#//ui/Layout"/>
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="titleFrom" eType="#//ui/TitleFrom"
+          defaultValueLiteral="LABEL"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="representation" eType="#//structure/DataFeature"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="TransferObjectForm" eSuperTypes="#//ui/Container">
       <eOperations name="getRoot" eType="#//ui/VisualElement"/>
@@ -880,6 +883,10 @@
           eType="#//ui/OperationForm" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="featuredActions" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" defaultValueLiteral="0"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="TitleFrom">
+      <eLiterals name="LABEL"/>
+      <eLiterals name="REPRESENTATION" value="1"/>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>
