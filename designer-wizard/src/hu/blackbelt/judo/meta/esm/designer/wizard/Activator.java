@@ -64,17 +64,4 @@ public class Activator extends AbstractUIPlugin {
 		return DefaultScope.INSTANCE.getNode(PLUGIN_ID).get(PROPERTY_NAME, NEW_TEMPLATE);
 	}
 	
-	public static String getTatamiVersion() throws IOException {
-		String line = "";
-		try {
-			InputStream templateStream = Activator.class.getResourceAsStream("/pom-template/tatamiversion.template");
-			InputStreamReader ir = new InputStreamReader(templateStream);
-			BufferedReader br = new BufferedReader(ir);
-			line = br.readLine(); 
-		    br.close();
-		} catch (IOException e) {
-		}
-	    return line;	
-	}
-
 }

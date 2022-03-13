@@ -6,6 +6,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.io.UnsupportedEncodingException;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
@@ -64,7 +65,7 @@ public class JudoProjectCreator {
 		try {
 			Session session = createModelingProject();
 			IFolder folder = createFolder();
-			createPom();
+			createFiles();
 			URI modelUri = createEsmModelFile(folder);
 			addResourceToRepresentation(modelUri, session);
 			findAndAddViewpoint(session);
@@ -184,20 +185,40 @@ public class JudoProjectCreator {
 		return data.getProjectName() + ".model";
 	}
 
-	private void createPom()
+	private void createFiles()
 			throws IOException, CoreException, FileNotFoundException {
 		if (data.getGroupId() != null && data.getArtifactId() != null) {
-			InputStream templateStream = getClass().getResourceAsStream("/pom-template/pom.xml.template");
-			String templateString = new BufferedReader(new InputStreamReader(templateStream)).lines().collect(Collectors.joining(System.lineSeparator()));
-			templateString = templateString.replaceAll("__groupId__", data.getGroupId());
-			templateString = templateString.replaceAll("__artifactId__", data.getArtifactId());
-			templateString = templateString.replaceAll("__version__", "1.0.0-SNAPSHOT");
-			templateString = templateString.replaceAll("__tatamiVersion__", Activator.getTatamiVersion());				
-			templateString = templateString.replaceAll("__modelFile__", "model/" + modelFileName());
-			templateString = templateString.replaceAll("__modelName__", data.getProjectName());
-
-			IFile generatedFile = project.getFile("pom.xml");
-			generatedFile.create(new ByteArrayInputStream(templateString.getBytes()), true, progressMonitor); 			
+			templateFile("pom.xml", "pom.xml", null);
 		}
+		
+		IFolder launcherFolder = project.getFolder("launcher");
+		if (!launcherFolder.exists()) {
+			launcherFolder.create(false, false, progressMonitor);
+		}
+
+		templateFile("Compile Model.launch", "Compile " + data.getProjectName() + " Model.launch", launcherFolder);
+		templateFile("Generate Project.launch", "Generate " + data.getProjectName() + ".launch", launcherFolder);
+		templateFile("Update JUDO Versions.launch", "Update " + data.getProjectName() + " JUDO Versions.launch", launcherFolder);
 	}
+	
+	private void templateFile(String template, String targetFile, IFolder target) throws CoreException, UnsupportedEncodingException {
+
+		InputStream templateStream = getClass().getResourceAsStream("/pom-template/" + template);
+		String templateString = new BufferedReader(new InputStreamReader(templateStream, "UTF-8")).lines().collect(Collectors.joining(System.lineSeparator()));
+		templateString = templateString.replaceAll("__groupId__", data.getGroupId());
+		templateString = templateString.replaceAll("__artifactId__", data.getArtifactId());
+		templateString = templateString.replaceAll("__version__", "1.0.0-SNAPSHOT");
+		templateString = templateString.replaceAll("__modelFile__", "model/" + modelFileName());
+		templateString = templateString.replaceAll("__modelName__", data.getProjectName());
+
+		IFile generatedFile;
+		if (target == null) {
+			generatedFile = project.getFile(targetFile);			
+		} else {
+			generatedFile = target.getFile(targetFile);
+		}
+		generatedFile.create(new ByteArrayInputStream(templateString.getBytes("UTF-8")), true, progressMonitor); 			
+
+	}
+	
 }

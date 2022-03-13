@@ -3,10 +3,6 @@
 <plugin>
    <extension-point id="hu.blackbelt.judo.eclipse.designer.newmodelwizard" name="EsmTemplateModel" schema="schema/hu.blackbelt.judo.eclipse.designer.exsd"/>
 
-   <extension point="org.eclipse.ui.startup">
-    	<startup class="hu.blackbelt.judo.meta.esm.designer.wizard.PomXmlTatamiVersionUpdate"/>
-   </extension>
-  
    <extension
          point="org.eclipse.ui.newWizards">
       <category

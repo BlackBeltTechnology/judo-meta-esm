@@ -28,12 +28,12 @@
 							<goal>copy-resources</goal>
 						</goals>
 						<configuration>
-							<escapeString>\</escapeString>						
+							<!-- <escapeString>\</escapeString>	-->					
 							<outputDirectory>${basedir}/target/classes/pom-template</outputDirectory>
 							<resources>
 								<resource>
 									<directory>pom-template</directory>
-									<filtering>true</filtering>
+									<filtering>false</filtering>
 								</resource>
 							</resources>
 						</configuration>
