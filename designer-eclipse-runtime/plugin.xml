@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin>
+
+	<extension point="org.eclipse.ui.actionSets">
+		<actionSet label="Judo Meta ESM Designer Actions" visible="true" id="hu_blackbelt_judo_designer_esm_actionSet">
+
+			<!--
+		    <enablement>
+		    	<or>
+		    		<objectClass name="org.eclipse.core.runtime.IAdaptable"/>
+        	    	<objectClass name="org.eclipse.core.resources.IResource"/>
+        	    	<objectClass name="org.eclipse.sirius.viewpoint.IdentifiedElement"/>
+	            	<objectClass name="org.eclipse.sirius.ui.tools.api.views.common.item.CommonSessionItem"/>
+	            	<objectClass name="org.eclipse.sirius.common.ui.tools.api.view.common.item.CommonItem"/>
+	            	<objectClass name="org.eclipse.emf.ecore.EObject"/>
+            	</or>
+         	</enablement>
+			-->
+
+			<action 
+				label="%menu.openlink.label" 
+				icon="icons/icons8-internet-16.png" 
+				tooltip="%menu.openlink.label" 
+				class="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.actions.OpenLinkActionDelegate" 
+				menubarPath="org.eclipse.ui.run/group" 
+				toolbarPath="Normal/additions" 
+				enablesFor="1" 
+				id="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.actions.openlink">
+
+				<enablement>
+					<or>
+						<objectClass name="org.eclipse.core.runtime.IAdaptable" />
+						<objectClass name="org.eclipse.sirius.viewpoint.IdentifiedElement" />
+						<objectClass name="org.eclipse.sirius.ui.tools.api.views.common.item.CommonSessionItem" />
+						<objectClass name="org.eclipse.emf.ecore.EObject" />
+					</or>
+				</enablement>
+
+			</action>
+
+
+			<action 
+				id="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.actions.validateFromAction" 
+				label="%menu.validate.label" 
+				icon="icons/icons8-approval-16.png" 
+				menubarPath="org.eclipse.ui.run/validate" 
+				toolbarPath="Normal/additions" 
+				enablesFor="1" 
+				class="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.actions.ModelValidationActionDelegate">
+				<enablement>
+					<or>
+						<objectClass name="org.eclipse.core.runtime.IAdaptable" />
+						<objectClass name="org.eclipse.sirius.viewpoint.IdentifiedElement" />
+						<objectClass name="org.eclipse.sirius.ui.tools.api.views.common.item.CommonSessionItem" />
+						<objectClass name="org.eclipse.emf.ecore.EObject" />
+					</or>
+				</enablement>
+			</action>
+
+		</actionSet>
+	</extension>
+
+	<extension point="org.eclipse.ui.popupMenus">
+		<objectContribution 
+			adaptable="true" 
+			id="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.popup" 
+			objectClass="org.eclipse.core.runtime.IAdaptable">
+
+			<action 
+				id="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.actions.validate" 
+				label="%popup.validate.label" 
+				icon="icons/icons8-approval-16.png" 
+				menubarPath="additions" 
+				enablesFor="1" 
+				class="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.actions.ModelValidationActionDelegate">
+				<enablement>
+					<or>
+						<objectClass name="org.eclipse.core.runtime.IAdaptable" />
+						<objectClass name="org.eclipse.sirius.viewpoint.IdentifiedElement" />
+						<objectClass name="org.eclipse.sirius.ui.tools.api.views.common.item.CommonSessionItem" />
+						<objectClass name="org.eclipse.emf.ecore.EObject" />
+					</or>
+				</enablement>
+			</action>
+
+		</objectContribution>
+	</extension>
+
+
+	<extension point="org.eclipse.ui.console.consolePatternMatchListeners">
+		<consolePatternMatchListener 
+			class="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.ConsoleApplicationLinkPatternMatchListenerDelegate"
+			id="hu.blackbelt.judo.platform.eclipse.runtime.ConsoleApplicationLinkPatternMatchListener"
+			regex="((https?|ftp|file)://[-a-zA-Z0-9+&amp;@#/%?=~_|!:,.;]*[-a-zA-Z0-9+&amp;@#/%=~_|])">
+			<enablement></enablement>
+		</consolePatternMatchListener>
+	</extension>
+
+
+	<extension point="org.eclipse.eef.properties.ui.eefTabDescriptorFilter">
+		<descriptor 
+			class="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.LegacyTabFilter" 
+			description="Filters out Sirius' legacy tabs from the Properties view when editing custom models with a Sirius based diagram editor." 
+			id="legacy.sirius.tab.filter" 
+			label="Filter Legacy Sirius Tabs">
+		</descriptor>
+	</extension>
+
+
+	<!--
+    <extension
+        id="diagnostic"
+        name="%_UI_EMFDiagnostic_marker"
+        point="org.eclipse.core.resources.markers">
+        <super type="org.eclipse.core.resources.problemmarker"/>
+        <persistent value="true"/>
+        <attribute name="uri"/>
+    </extension>
+    -->
+	
+	<extension 
+		id="esm.diagnostic" 
+		name="ESM Validator" 
+		point="org.eclipse.core.resources.markers">
+		<persistent value="false" />
+		<attribute name="uri" />
+	</extension>
+
+
+</plugin>
