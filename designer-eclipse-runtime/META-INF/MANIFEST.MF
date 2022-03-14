@@ -25,5 +25,16 @@ Require-Bundle: org.eclipse.debug.ui,
  org.eclipse.eef.properties.ui,
  org.eclipse.gef,
  org.eclipse.gmf.runtime.notation.edit,
- org.eclipse.gmf.runtime.diagram.ui.resources.editor
+ org.eclipse.gmf.runtime.diagram.ui.resources.editor,
+ org.eclipse.m2e.launching,
+ org.eclipse.m2e.core,
+ org.eclipse.jdt.launching,
+ org.eclipse.m2e.maven.runtime,
+ org.eclipse.core.expressions,
+ org.eclipse.jdt.core
 Bundle-Activator: hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.EclipseRuntimePlugin
+Import-Package: hu.blackbelt.judo.meta.esm.namespace,
+ hu.blackbelt.judo.meta.esm.runtime,
+ hu.blackbelt.judo.meta.esm.support,
+ org.eclipse.emf.transaction,
+ org.slf4j

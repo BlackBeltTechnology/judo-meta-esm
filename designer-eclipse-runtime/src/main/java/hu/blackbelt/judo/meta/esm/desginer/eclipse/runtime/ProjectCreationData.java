@@ -1,12 +1,10 @@
-package hu.blackbelt.judo.meta.esm.designer.wizard;
+package hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime;
 
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 
 /**
  * Class to store the data used for project creation.
  * 
- * @author bertalan
- *
  */
 public class ProjectCreationData {
 
@@ -14,6 +12,7 @@ public class ProjectCreationData {
 	private Model templateModel;
 	private String groupId;
 	private String artifactId;
+	private String version;
 	
 	public static class Builder {
 		
@@ -38,7 +37,12 @@ public class ProjectCreationData {
 			data.artifactId = artifactId;
 			return this;
 		}
-		
+
+		public Builder withVersion(String version) {
+			data.version = version;
+			return this;
+		}
+
 		public ProjectCreationData build() {
 			return data;
 		}
@@ -58,6 +62,14 @@ public class ProjectCreationData {
 
 	public String getArtifactId() {
 		return artifactId;
+	}
+
+	public String getVersion() {
+		return version;
+	}
+
+	public static Builder builder() {
+		return new Builder();
 	}
 
 }

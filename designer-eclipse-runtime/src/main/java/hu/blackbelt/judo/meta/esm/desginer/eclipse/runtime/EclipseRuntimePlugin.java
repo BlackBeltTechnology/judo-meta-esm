@@ -11,12 +11,16 @@ import org.eclipse.core.resources.ResourcesPlugin;
 import org.eclipse.core.runtime.ILog;
 import org.eclipse.core.runtime.IStatus;
 import org.eclipse.core.runtime.Status;
+import org.eclipse.debug.core.DebugPlugin;
 import org.eclipse.jface.resource.ImageDescriptor;
 import org.eclipse.jface.resource.ImageRegistry;
 import org.eclipse.jface.resource.ResourceLocator;
 import org.eclipse.swt.widgets.Shell;
 import org.eclipse.ui.plugin.AbstractUIPlugin;
 import org.osgi.framework.BundleContext;
+
+import hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.launcher.JudoApplicationBackendConsoleLaunchListener;
+import hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.launcher.JudoApplicationBackendLaunchStateTracker;
 
 
 /**
@@ -31,6 +35,11 @@ public class EclipseRuntimePlugin extends AbstractUIPlugin {
 	//Resource bundle.
 	private ResourceBundle resourceBundle;
 
+	private JudoProjectCheckListener checkListener = new JudoProjectCheckListener();
+	private JudoApplicationBackendConsoleLaunchListener consoleLaunchListener = new JudoApplicationBackendConsoleLaunchListener();
+	private JudoApplicationBackendLaunchStateTracker judoApplicationLaunchStateTracker = new JudoApplicationBackendLaunchStateTracker();
+
+	
 	/**
 	 * The constructor.
 	 */
@@ -41,9 +50,12 @@ public class EclipseRuntimePlugin extends AbstractUIPlugin {
 	@Override
 	public void start(BundleContext context) throws Exception {
 		plugin = this;
-
 		super.start(context);
 
+		IWorkspace workspace = ResourcesPlugin.getWorkspace();
+		workspace.addResourceChangeListener(checkListener);
+		DebugPlugin.getDefault().getLaunchManager().addLaunchListener(consoleLaunchListener);
+		DebugPlugin.getDefault().getLaunchManager().addLaunchListener(judoApplicationLaunchStateTracker);
 	}
 
 	@Override
@@ -52,6 +64,12 @@ public class EclipseRuntimePlugin extends AbstractUIPlugin {
 		//		PlatformUI.getWorkbench().getActiveWorkbenchWindow().getSelectionService().removePostSelectionListener(selectionListener);
 		//		ModelBrowerSelectionUtil.getModelExplorer().getSite().getSelectionProvider().removeSelectionChangedListener(selectionChangeListener);
 
+		IWorkspace workspace = ResourcesPlugin.getWorkspace();
+		workspace.addResourceChangeListener(checkListener);
+
+		DebugPlugin.getDefault().getLaunchManager().removeLaunchListener(consoleLaunchListener);
+		DebugPlugin.getDefault().getLaunchManager().removeLaunchListener(judoApplicationLaunchStateTracker);
+		
 		super.stop(context);
 	}
 
@@ -89,6 +107,10 @@ public class EclipseRuntimePlugin extends AbstractUIPlugin {
 		}
 	}
 
+	
+	public static JudoApplicationBackendLaunchStateTracker getJudoApplicationBackendLaunchStateTracker() {
+		return getDefault().judoApplicationLaunchStateTracker;
+	}
 	/**
 	 * Returns the plugin's resource bundle,
 	 */
@@ -118,6 +140,9 @@ public class EclipseRuntimePlugin extends AbstractUIPlugin {
 	}
 
 	public static final String JUDO_PLATFOM_CONSOLE_IMG = "judoPlatformConsole";
+	public static final String JUDO_PLATFOM_START_IMG = "judoPlatformStart";
+	public static final String JUDO_PLATFOM_STARTING_IMG = "judoPlatformStarting";
+	public static final String JUDO_PLATFOM_STOP_IMG = "judoPlatformStop";
 
 	/**
 	 * Creates the {@link ImageRegistery} for this plugin. Images can be
@@ -129,6 +154,10 @@ public class EclipseRuntimePlugin extends AbstractUIPlugin {
 	@Override
 	protected void initializeImageRegistry(final ImageRegistry imageRegistry) {
 		registerImage(imageRegistry, JUDO_PLATFOM_CONSOLE_IMG, "icons/judo-icon16.png");
+		registerImage(imageRegistry, JUDO_PLATFOM_START_IMG, "icons/icons8-play-16.png");
+		registerImage(imageRegistry, JUDO_PLATFOM_STARTING_IMG, "icons/icons8-play-clock-16.png");
+		registerImage(imageRegistry, JUDO_PLATFOM_STOP_IMG, "icons/icons8-stop-16.png");
+
 	}
 
 	/**

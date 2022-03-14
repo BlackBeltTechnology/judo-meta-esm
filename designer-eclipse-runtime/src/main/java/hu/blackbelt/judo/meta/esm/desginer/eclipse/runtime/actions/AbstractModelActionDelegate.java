@@ -9,12 +9,13 @@ import org.eclipse.swt.widgets.Shell;
 import org.eclipse.ui.IWorkbenchWindow;
 import org.eclipse.ui.IWorkbenchWindowActionDelegate;
 import org.eclipse.ui.PlatformUI;
+import org.eclipse.ui.actions.ActionDelegate;
 import org.eclipse.ui.internal.PluginAction;
 
 import hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.EsmModelResolver;
 import hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.EclipseRuntimePlugin;
 
-public abstract class AbstractModelActionDelegate implements IWorkbenchWindowActionDelegate {
+public abstract class AbstractModelActionDelegate extends ActionDelegate implements IWorkbenchWindowActionDelegate {
 	
 	abstract void process(EsmModelResolver modelResolver);
 	

@@ -16,6 +16,8 @@ import org.eclipse.swt.widgets.MessageBox;
 import org.eclipse.ui.INewWizard;
 import org.eclipse.ui.IWorkbench;
 
+import hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.JudoModelingProjectWorkspaceProcessor;
+import hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.ProjectCreationData;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel.EsmValidationException;
 
@@ -47,7 +49,6 @@ public class EsmModelWizard extends Wizard implements INewWizard {
 	public boolean performFinish() {
 		String projectName = pageOne.getProjectName();
 		Model selectedModel = pageOne.getSelectedModel();
-		IWizardContainer container = getContainer();
 		String groupId = pageOne.getGroupdID();
 
 		try {
@@ -61,8 +62,7 @@ public class EsmModelWizard extends Wizard implements INewWizard {
 								.withGroupId(groupId)
 								.withArtifactId(projectName)
 								.build();
-						JudoProjectCreator jpc = new JudoProjectCreator(container, monitor, data);
-						jpc.createProject();
+						JudoModelingProjectWorkspaceProcessor.run(null, monitor, data);
 					} catch (Exception e) {
 						Activator.log.error(e, "Error on project create (creator): ");
 						MessageBox msg = new MessageBox(getShell(), ERROR);

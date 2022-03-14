@@ -1,9 +1,121 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <plugin>
 
-	<extension point="org.eclipse.ui.actionSets">
-		<actionSet label="Judo Meta ESM Designer Actions" visible="true" id="hu_blackbelt_judo_designer_esm_actionSet">
+	<extension
+	    id="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.modelnature"
+	    name="JUDO Project nature"
+	    point="org.eclipse.core.resources.natures">
+	    <runtime>
+	        <run
+	            class="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.JudoProjectNature">
+	        </run>
+	    </runtime>
+	</extension>
 
+	<extension point="org.eclipse.ui.perspectives">
+	   <perspective
+	         id="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.esmDesignerPerspective"
+	         class="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.perspective.EsmDesignerPerspective"
+	         name="JUDO Modeling"
+	 		 icon="icons/judo-icon16.png">
+	   </perspective>
+	</extension>
+
+	<extension
+			 point="org.eclipse.ui.perspectiveExtensions">
+	    	 <perspectiveExtension
+	     		targetID="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.esmDesignerPerspective">
+	         		<hiddenMenuItem id="org.eclipse.ui.run"></hiddenMenuItem>
+	         		<hiddenMenuItem id="navigate"></hiddenMenuItem>
+		            <newWizardShortcut
+        		          id="hu.blackbelt.judo.meta.esm.designer.wizard.judowizardfortoolbar">
+            		</newWizardShortcut>
+	     	</perspectiveExtension>
+	 </extension>
+
+<!-- 
+     <extension
+          point="org.eclipse.core.expressions.propertyTesters">
+       <propertyTester
+             class="de.tobject.findbugs.view.explorer.GroupPropertyTester"
+             id="de.tobject.findbugs.BugGroupTester"
+             namespace="edu.umd.cs.findbugs.plugin.eclipse"
+             properties="type"
+             type="de.tobject.findbugs.view.explorer.BugGroup">
+       </propertyTester>
+    </extension>
+ -->
+ 
+ 	<extension point="org.eclipse.ui.navigator.navigatorContent">
+        <commonFilter
+            description="Hides *.aird resources"
+            id="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.commonFilter.hideAird"
+            name="*.aird resources"
+            activeByDefault="true">
+            <filterExpression>
+                <and>
+                    <adapt type="org.eclipse.core.resources.IResource">
+                        <test property="org.eclipse.core.resources.name" value="*.aird"/>
+                    </adapt>
+                </and>
+            </filterExpression>
+        </commonFilter>
+    </extension>
+<!--
+ 	<extension point="org.eclipse.ui.navigator.navigatorContent">
+        <commonFilter
+            description="Hides *-esm.model resources"
+            id="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.commonFilter.hideEsmModel"
+            name="*-esm.model resources"
+            activeByDefault="true">
+            <filterExpression>
+                <and>
+                    <adapt type="org.eclipse.core.resources.IFile">
+                        <test property="org.eclipse.core.resources.name" value="*-esm.model"/>
+                    </adapt>
+                </and>
+            </filterExpression>
+        </commonFilter>
+    </extension>
+
+ 
+ 	<extension point="org.eclipse.ui.navigator.navigatorContent">
+        <commonFilter
+            description="Hides generated application resources"
+            id="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.commonFilter.hideApplication"
+            name="Generated application folder"
+            activeByDefault="true">
+            <filterExpression>
+                <and>
+                    <adapt type="org.eclipse.core.resources.IFolder">
+                        <test property="org.eclipse.core.resources.name" value="aplication"/>
+                    </adapt>
+                </and>
+            </filterExpression>
+        </commonFilter>
+    </extension>
+
+ -->
+ 
+    <extension point="org.eclipse.ui.navigator.viewer">
+        <viewerContentBinding
+              viewerId="org.eclipse.sirius.ui.tools.views.model.explorer">
+              <includes>
+              <!--
+                <contentExtension pattern="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.commonFilter.hideEsmModel"/>
+                <contentExtension pattern="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.commonFilter.hideApplication"/>
+                -->
+                <contentExtension pattern="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.hideAird"/>
+              </includes>
+        </viewerContentBinding>
+    </extension>
+ 
+ 
+ 
+	<extension point="org.eclipse.ui.actionSets">
+		<actionSet label="Judo Meta ESM Designer Actions" 
+			visible="true" 
+			id="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.actionSet">
 			<!--
 		    <enablement>
 		    	<or>
@@ -27,6 +139,7 @@
 				enablesFor="1" 
 				id="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.actions.openlink">
 
+				<!--
 				<enablement>
 					<or>
 						<objectClass name="org.eclipse.core.runtime.IAdaptable" />
@@ -35,14 +148,57 @@
 						<objectClass name="org.eclipse.emf.ecore.EObject" />
 					</or>
 				</enablement>
-
+				-->
 			</action>
 
+<!--
+			<action 
+				id="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.actions.stopFromAction" 
+   		        label="%menu.stop.label"
+		        icon="icons/icons8-stop-16.png"
+ 		        tooltip="%menu.stop.label"
+			    menubarPath="org.eclipse.ui.run/group"
+			    toolbarPath="Normal/additions"
+				enablesFor="1" 
+				class="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.actions.StopActionDelegate">
+			</action>
+
+			<action 
+				id="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.actions.startFromAction" 
+			    label="%menu.start.label"
+	  	        icon="icons/icons8-play-16.png"
+ 		        tooltip="%menu.start.label"
+			    menubarPath="org.eclipse.ui.run/group"
+			    toolbarPath="Normal/additions"
+				enablesFor="1" 
+				class="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.actions.StartActionDelegate">
+				<enablement>
+					<or>
+						<objectClass name="org.eclipse.core.runtime.IAdaptable" />
+						<objectClass name="org.eclipse.sirius.viewpoint.IdentifiedElement" />
+						<objectClass name="org.eclipse.sirius.ui.tools.api.views.common.item.CommonSessionItem" />
+						<objectClass name="org.eclipse.emf.ecore.EObject" />
+					</or>
+				</enablement>
+			</action>
+-->
+
+			<action 
+				id="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.actions.startAndStopFromAction" 
+   		        label="%menu.start.label"
+		        icon="icons/icons8-play-16.png"
+ 		        tooltip="%menu.start.label"
+			    menubarPath="org.eclipse.ui.run/group"
+			    toolbarPath="Normal/additions"
+				enablesFor="1" 
+				class="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.actions.StartStopApplicatoionBackendActionDelegate">
+			</action>
 
 			<action 
 				id="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.actions.validateFromAction" 
 				label="%menu.validate.label" 
 				icon="icons/icons8-approval-16.png" 
+		        tooltip="%menu.validate.label"
 				menubarPath="org.eclipse.ui.run/validate" 
 				toolbarPath="Normal/additions" 
 				enablesFor="1" 
@@ -126,5 +282,15 @@
 		<attribute name="uri" />
 	</extension>
 
+	<extension
+	    point="org.eclipse.debug.core.launchConfigurationTypes">
+	    <launchConfigurationType
+	            delegate="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.launcher.JudoApplicationBackendLaunchConfigurationDelegate"
+	            id="hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.judoApplicationBackendLaunchConfiguration"
+	            modes="run"
+	            name="Judo Application Backend"
+	            public="true">
+	      </launchConfigurationType>
+	</extension>
 
 </plugin>
