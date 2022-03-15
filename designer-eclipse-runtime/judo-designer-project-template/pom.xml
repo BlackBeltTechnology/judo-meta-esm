@@ -64,6 +64,7 @@
 		            <artifactId>judo-esm-archetype-maven-plugin</artifactId>
 					<version>${judo-esm-archetype-version-defined}</version>
 				</plugin>
+				
 				<!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->
 				<plugin>
 					<groupId>org.eclipse.m2e</groupId>
@@ -150,7 +151,7 @@
                                     <ignorePsm2Asm>false</ignorePsm2Asm>
                                     <ignoreAsm2Openapi>true</ignoreAsm2Openapi>
                                     <ignoreAsm2Keycloak>true</ignoreAsm2Keycloak>
-                                    <ignoreAsm2Sdk>true</ignoreAsm2Sdk>
+                                    <ignoreAsm2sdk>true</ignoreAsm2sdk>
                                     <ignoreAsm2jaxrsapi>true</ignoreAsm2jaxrsapi>
                                     <ignoreAsm2Script>true</ignoreAsm2Script>
                                     <dialectList>${sqlDialects}</dialectList>
@@ -171,19 +172,6 @@
 				</property>
 			</activation>
 
-			<repositories>
-				<repository>
-					<id>judo-ng</id>
-					<url>https://nexus.judo.technology/repository/maven-judong</url>
-					<snapshots>
-						<enabled>false</enabled>
-					</snapshots>
-					<releases>
-						<enabled>true</enabled>
-					</releases>
-				</repository>
-			</repositories>
-
 			<build>
 				<plugins>
 					<plugin>
@@ -192,7 +180,7 @@
 						<version>2.7</version>
 						<executions>
 							<execution>
-								<id>>update-version-properties</id>
+								<id>update-version-properties</id>
 								<phase>validate</phase>
 								<goals>
 									<goal>update-properties</goal>
@@ -225,7 +213,20 @@
 							</includes>
 						</configuration>
 					</plugin>
+				</plugins>
+			</build>
+		</profile>
 
+		<profile>
+			<id>update-judo-module-versions</id>
+			<activation>
+				<property>
+					<name>updateJudoModuleVersions</name>
+				</property>
+			</activation>
+
+			<build>
+				<plugins>
 		            <plugin>
 		                <groupId>org.codehaus.mojo</groupId>
 		                <artifactId>properties-maven-plugin</artifactId>
@@ -336,8 +337,6 @@
 								    <token><![CDATA[\<judo-esm-fullstack-project-archetype-version-defined\>([0-9]+.*)<\/judo-esm-fullstack-project-archetype-version-defined\>]]></token>
 								    <value><![CDATA[<judo-esm-fullstack-project-archetype-version-defined>${judo-esm-fullstack-project-archetype-version}</judo-esm-fullstack-project-archetype-version-defined>]]></value>
 								</replacement>
-								
-
 							</replacements>
                             <regex>true</regex>
                         </configuration>
@@ -391,10 +390,10 @@
 		                            <esm>
 		                                ${basedir}/model/${project.artifactId}.model
 		                            </esm>
-		                            <destination>${basedir}/applicatio</destination>
+		                            <destination>${basedir}/application</destination>
 		                            <templateParameters>
 		                                <groupId>${project.groupId}</groupId>
-		                                <artifactId>${project.artifactId}-application</artifactId>
+		                                <projectPostfix>-application</projectPostfix>
 		                                <version>${project.version}</version>
 		
 		                                <modelGroupId>${project.groupId}</modelGroupId>
@@ -435,4 +434,17 @@
 		    </build>
 		</profile>
 	</profiles>
+
+	<repositories>
+		<repository>
+			<id>judo-ng</id>
+			<url>https://nexus.judo.technology/repository/maven-judong</url>
+			<snapshots>
+				<enabled>false</enabled>
+			</snapshots>
+			<releases>
+				<enabled>true</enabled>
+			</releases>
+		</repository>
+	</repositories>
 </project>

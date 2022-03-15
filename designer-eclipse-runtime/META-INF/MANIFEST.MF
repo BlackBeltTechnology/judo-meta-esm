@@ -9,8 +9,9 @@ Bundle-Localization: plugin
 Bundle-RequiredExecutionEnvironment: JavaSE-11
 Bundle-ActivationPolicy: lazy
 Automatic-Module-Name: hu.blackbelt.judo.meta.esm.designer.eclipse.runtime
-Export-Package: hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime,
- hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.actions
+Export-Package: hu.blackbelt.judo.meta.esm.designer.eclipse.runtime,
+ hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions,
+ hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.versionupdater
 Require-Bundle: org.eclipse.debug.ui,
  org.eclipse.core.runtime,
  org.eclipse.jface.text,
@@ -32,7 +33,7 @@ Require-Bundle: org.eclipse.debug.ui,
  org.eclipse.m2e.maven.runtime,
  org.eclipse.core.expressions,
  org.eclipse.jdt.core
-Bundle-Activator: hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.EclipseRuntimePlugin
+Bundle-Activator: hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.EclipseRuntimePlugin
 Import-Package: hu.blackbelt.judo.meta.esm.namespace,
  hu.blackbelt.judo.meta.esm.runtime,
  hu.blackbelt.judo.meta.esm.support,

@@ -8,22 +8,30 @@ import java.lang.reflect.InvocationTargetException;
 
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IProgressMonitor;
+import org.eclipse.core.runtime.IStatus;
+import org.eclipse.core.runtime.Status;
+import org.eclipse.core.runtime.jobs.IJobFunction;
+import org.eclipse.core.runtime.jobs.Job;
+import org.eclipse.emf.validation.internal.util.Log;
 import org.eclipse.jface.operation.IRunnableWithProgress;
 import org.eclipse.jface.viewers.IStructuredSelection;
 import org.eclipse.jface.wizard.IWizardContainer;
 import org.eclipse.jface.wizard.Wizard;
+import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.MessageBox;
 import org.eclipse.ui.INewWizard;
 import org.eclipse.ui.IWorkbench;
 
-import hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.JudoModelingProjectWorkspaceProcessor;
-import hu.blackbelt.judo.meta.esm.desginer.eclipse.runtime.ProjectCreationData;
+import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.JudoModelingProjectWorkspaceConfigurator;
+import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.versionupdater.JudoVersionUpdateLauncher;
+import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.ProjectCreationData;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel.EsmValidationException;
 
 public class EsmModelWizard extends Wizard implements INewWizard {
 	protected EsmModelWizardPageOne pageOne;
-
+	JudoModelingProjectWorkspaceConfigurator configurator;
+	
 	public EsmModelWizard() {
 		super();
 		setNeedsProgressMonitor(true);
@@ -50,6 +58,7 @@ public class EsmModelWizard extends Wizard implements INewWizard {
 		String projectName = pageOne.getProjectName();
 		Model selectedModel = pageOne.getSelectedModel();
 		String groupId = pageOne.getGroupdID();
+		configurator = null;
 
 		try {
 			getContainer().run(true, true, new IRunnableWithProgress() {
@@ -62,7 +71,9 @@ public class EsmModelWizard extends Wizard implements INewWizard {
 								.withGroupId(groupId)
 								.withArtifactId(projectName)
 								.build();
-						JudoModelingProjectWorkspaceProcessor.run(null, monitor, data);
+						configurator = JudoModelingProjectWorkspaceConfigurator.run(null, monitor, data);
+						JudoVersionUpdateLauncher.updateVersions(configurator.getProject(), monitor);
+						
 					} catch (Exception e) {
 						Activator.log.error(e, "Error on project create (creator): ");
 						MessageBox msg = new MessageBox(getShell(), ERROR);
@@ -92,5 +103,25 @@ public class EsmModelWizard extends Wizard implements INewWizard {
 
 		return true;
 	}
+	
+	/*
+	@Override
+	public void dispose() {
+		super.dispose();
+		
+		if (configurator != null) {
+			Job.create("Update Versions", new IJobFunction() {							
+				@Override
+				public IStatus run(IProgressMonitor monitor) {
+					try {
+						JudoVersionUpdateLauncher.updateVersions(configurator.getProject());
+						return Status.OK_STATUS;															
+					} catch (Exception e) {
+						return new Status(IStatus.ERROR, Activator.PLUGIN_ID, e.getMessage(), e);						
+					}
+				}
+			}).schedule(1000L);;			
+		}
+	} */
 
 }
