@@ -724,7 +724,7 @@
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="titleFrom" eType="#//ui/TitleFrom"
           defaultValueLiteral="LABEL"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="representation" eType="#//structure/DataFeature"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="titleAttribute" eType="#//structure/DataFeature"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="TransferObjectForm" eSuperTypes="#//ui/Container">
       <eOperations name="getRoot" eType="#//ui/VisualElement"/>
@@ -886,7 +886,7 @@
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="TitleFrom">
       <eLiterals name="LABEL"/>
-      <eLiterals name="REPRESENTATION" value="1"/>
+      <eLiterals name="ATTRIBUTE" value="1"/>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>
