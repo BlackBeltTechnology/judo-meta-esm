@@ -6475,20 +6475,18 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="TransferObjectView::Main::TitleFrom" labelExpression="Title from:" helpExpression="Select which property should be used as Title on the generated page" valueExpression="aql:self.titleFrom" candidatesExpression="aql:Sequence{ui::TitleFrom::LABEL, ui::TitleFrom::REPRESENTATION}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()">
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectView::Main::TitleFrom" labelExpression="Title from:" helpExpression="Select which property should be used as Title on the generated page" valueExpression="aql:self.titleFrom" candidatesExpression="aql:Sequence{ui::TitleFrom::LABEL, ui::TitleFrom::ATTRIBUTE}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectView)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="titleFrom" valueExpression="aql:newValue"/>
             </firstModelOperations>
           </initialOperation>
-          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
-        <controls xsi:type="properties:SelectDescription" name="TransferObjectView::Main::Representation" labelExpression="Representation:" helpExpression="If the TitleFrom attribute is set to Representation mode, the attribute selected from this list will be displayed as the Title on the page" isEnabledExpression="aql:self.titleFrom == ui::TitleFrom::REPRESENTATION" valueExpression="aql:self.representation" candidatesExpression="aql:self.getRoot().eContainer().getAllAttributes()->prepend(null)" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
+        <controls xsi:type="properties:SelectDescription" name="TransferObjectView::Main::TitleAttribute" labelExpression="Title Attribute:" helpExpression="If the TitleFrom attribute is set to Attribute mode, the attribute selected from this list will be displayed as the Title on the page" isEnabledExpression="aql:self.titleFrom == ui::TitleFrom::ATTRIBUTE" valueExpression="aql:self.titleAttribute" candidatesExpression="aql:self.getRoot().eContainer().getAllAttributes()->prepend(null)" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectView)">
-              <subModelOperations xsi:type="tool_1:SetValue" featureName="representation" valueExpression="aql:newValue"/>
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="titleAttribute" valueExpression="aql:newValue"/>
             </firstModelOperations>
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
