@@ -68,7 +68,7 @@
 
         <emf-genmodel-generator-version>1.0.2.20220301_152315_3cec0ca9_develop</emf-genmodel-generator-version>
         <judo-genmodel-generator-version>1.0.1.20220309_093555_ad7e77c3_develop</judo-genmodel-generator-version>
-        <judo-epp-common-version>4.22.0.20220204_230123_41dcda45_feature_JNG_3516_UpdateEclipse</judo-epp-common-version>
+        <judo-epp-common-version>4.22.0.20220313_013200_0b0cbdae_feature_JNG_3612_AddM2ELauncher</judo-epp-common-version>
 
 		<xtext-version>2.22.0</xtext-version>
 		<emf-mwe2-launch-version>2.12.1</emf-mwe2-launch-version>
@@ -89,6 +89,8 @@
 		<apache-httpclient-karaf-features-version>1.0.0</apache-httpclient-karaf-features-version>
 		<pax-exam-version>4.13.4</pax-exam-version>
 		<log4j.configuration>log4j.properties</log4j.configuration>
+
+		<judo-tatami-version>1.1.0.20220304_092713_eb385414_develop</judo-tatami-version>
 	</properties>
 
 	<build>
@@ -427,6 +429,46 @@
 										<ignore />
 									</action>
 								</pluginExecution>
+								<pluginExecution>
+									<pluginExecutionFilter>
+										<groupId>
+											org.eclipse.tycho
+										</groupId>
+										<artifactId>
+											tycho-compiler-plugin
+										</artifactId>
+										<versionRange>
+											[2.6.0,)
+										</versionRange>
+										<goals>
+											<goal>compile</goal>
+										</goals>
+									</pluginExecutionFilter>
+									<action>
+										<ignore></ignore>
+									</action>
+								</pluginExecution>
+								<pluginExecution>
+									<pluginExecutionFilter>
+										<groupId>
+											org.eclipse.tycho
+										</groupId>
+										<artifactId>
+											tycho-packaging-plugin
+										</artifactId>
+										<versionRange>
+											[2.6.0,)
+										</versionRange>
+										<goals>
+											<goal>
+												validate-version
+											</goal>
+										</goals>
+									</pluginExecutionFilter>
+									<action>
+										<ignore></ignore>
+									</action>
+								</pluginExecution>
 							</pluginExecutions>
 						</lifecycleMappingMetadata>
 					</configuration>
@@ -557,6 +599,14 @@
 				<module>osgi-itest</module>
                 <module>designer</module>
                 <module>feature</module>
+				<module>designer-eclipse-runtime</module>
+				<module>designer-defaultmodelfactory</module>
+<!--
+				<module>designer-templatemodel-provider</module>
+-->
+				<module>designer-templatemodel-default</module>
+				<module>designer-templatemodel-empty</module>
+				<module>designer-wizard</module>
                 <module>designer-feature</module>
                 <module>site</module>
             </modules>

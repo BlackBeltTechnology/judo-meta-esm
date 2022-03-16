@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin>
+
+	<extension
+	    id="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.modelnature"
+	    name="JUDO Project nature"
+	    point="org.eclipse.core.resources.natures">
+	    <runtime>
+	        <run
+	            class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.JudoProjectNature">
+	        </run>
+	    </runtime>
+	</extension>
+
+	<extension point="org.eclipse.ui.perspectives">
+	   <perspective
+	         id="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.esmDesignerPerspective"
+	         class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.perspective.EsmDesignerPerspective"
+	         name="JUDO Modeling"
+	 		 icon="icons/judo-icon16.png">
+	   </perspective>
+	</extension>
+
+	<extension
+			 point="org.eclipse.ui.perspectiveExtensions">
+	    	 <perspectiveExtension
+	     		targetID="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.esmDesignerPerspective">
+	         		<hiddenMenuItem id="org.eclipse.ui.run"></hiddenMenuItem>
+	         		<hiddenMenuItem id="navigate"></hiddenMenuItem>
+		            <newWizardShortcut
+        		          id="hu.blackbelt.judo.meta.esm.designer.wizard.judowizardfortoolbar">
+            		</newWizardShortcut>
+	     	</perspectiveExtension>
+	 </extension>
+
+ 	<extension point="org.eclipse.ui.navigator.navigatorContent">
+        <commonFilter
+            description="Hides *.aird resources"
+            id="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.commonFilter.hideAird"
+            name="*.aird resources"
+            activeByDefault="true">
+            <filterExpression>
+                <and>
+                    <adapt type="org.eclipse.core.resources.IResource">
+                        <test property="org.eclipse.core.resources.name" value="*.aird"/>
+                    </adapt>
+                </and>
+            </filterExpression>
+        </commonFilter>
+    </extension>
+ 
+    <extension point="org.eclipse.ui.navigator.viewer">
+        <viewerContentBinding
+              viewerId="org.eclipse.sirius.ui.tools.views.model.explorer">
+              <includes>
+                <contentExtension pattern="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.hideAird"/>
+              </includes>
+        </viewerContentBinding>
+    </extension>
+ 
+	<extension point="org.eclipse.ui.actionSets">
+		<actionSet label="Judo Meta ESM Designer Actions" 
+			visible="true" 
+			id="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actionSet">
+
+			<action 
+				id="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.actionSets.update"
+				class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.UpdateVersionsActionDelegate"
+   		        label="%menu.updatejudoversions.label"
+		        icon="icons/icons8-available-updates-16.png"
+ 		        tooltip="%menu.updatejudoversions.label"
+			    menubarPath="org.eclipse.ui.run/group"
+			    toolbarPath="Normal/additions"
+				enablesFor="1">
+			</action>
+
+			<action 
+				id="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.actionSets.openlink"
+				class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.OpenLinkActionDelegate"
+				label="%menu.openlink.label" 
+				icon="icons/icons8-internet-16.png" 
+				tooltip="%menu.openlink.label" 
+				menubarPath="org.eclipse.ui.run/group" 
+				toolbarPath="Normal/additions" 
+				enablesFor="1">
+			</action>
+
+			<action 
+				id="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.actionSets.startAndStop"
+				class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.StartStopApplicatoionBackendActionDelegate"
+   		        label="%menu.start.label"
+		        icon="icons/icons8-play-16.png"
+ 		        tooltip="%menu.start.label"
+			    menubarPath="org.eclipse.ui.run/group"
+			    toolbarPath="Normal/additions"
+				enablesFor="1">
+			</action>
+
+			<action 
+				id="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.actionSets.buildApplication"
+				class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.BuildApplicationActionDelegate"
+   		        label="%menu.buildapplication.label"
+		        icon="icons/icons8-build_2-16.png"
+ 		        tooltip="%menu.buildapplication.label"
+			    menubarPath="org.eclipse.ui.run/group"
+			    toolbarPath="Normal/additions"
+				enablesFor="1">
+			</action>
+
+			<action 
+				id="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.actionSets.generate"
+				class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.GenerateApplicationActionDelegate"
+   		        label="%menu.generate.label"
+		        icon="icons/icons8-build-16.png"
+ 		        tooltip="%menu.generate.label"
+			    menubarPath="org.eclipse.ui.run/group"
+			    toolbarPath="Normal/additions"
+				enablesFor="1">
+			</action>
+
+			<action 
+				id="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.actionSets.compile"
+				class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.ModelCompileActionDelegate"
+   		        label="%menu.compile.label"
+		        icon="icons/icons8-application_2-16.png"
+ 		        tooltip="%menu.compile.label"
+			    menubarPath="org.eclipse.ui.run/group"
+			    toolbarPath="Normal/additions"
+				enablesFor="1">
+			</action>
+
+			<action 
+				id="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.actionSets.validate"
+				class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.ModelValidationActionDelegate"
+				label="%menu.validate.label" 
+				icon="icons/icons8-approval-16.png" 
+		        tooltip="%menu.validate.label"
+				menubarPath="org.eclipse.ui.run/validate" 
+				toolbarPath="Normal/additions" 
+				enablesFor="1">
+			</action>
+
+		</actionSet>
+	</extension>
+
+	<extension point="org.eclipse.ui.popupMenus">
+		<objectContribution 
+			adaptable="true" 
+			id="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.popup"
+			objectClass="org.eclipse.core.runtime.IAdaptable">
+
+			<action 
+				id="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.popupMenus.update"
+				class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.UpdateVersionsActionDelegate"
+   		        label="%popup.updatejudoversions.label"
+		        icon="icons/icons8-available-updates-16.png"
+				menubarPath="additions" 
+				enablesFor="1">
+			</action>
+
+<!--
+			<action 
+				id="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.popupMenus.openlink"
+				class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.OpenLinkActionDelegate"
+				label="%popup.openlink.label" 
+				icon="icons/icons8-internet-16.png" 
+				menubarPath="additions" 
+				enablesFor="1">
+			</action>
+
+			<action 
+				id="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.popupMenus.startAndStop"
+				class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.StartStopApplicatoionBackendActionDelegate"
+   		        label="%popup.start.label"
+		        icon="icons/icons8-play-16.png"
+				menubarPath="additions" 
+				enablesFor="1">
+			</action>
+
+			<action 
+				id="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.popupMenus.buildApplication"
+				class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.BuildApplicationActionDelegate"
+   		        label="%popup.buildapplication.label"
+		        icon="icons/icons8-build_2-16.png"
+				menubarPath="additions" 
+				enablesFor="1">
+			</action>
+-->
+			<action 
+				id="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.popupMenus.generate"
+				class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.GenerateApplicationActionDelegate"
+   		        label="%popup.generate.label"
+		        icon="icons/icons8-build-16.png"
+				menubarPath="additions" 
+				enablesFor="1">
+			</action>
+
+			<action 
+				id="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.popupMenus.compile"
+				class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.ModelCompileActionDelegate"
+   		        label="%popup.compile.label"
+		        icon="icons/icons8-application_2-16.png"
+				menubarPath="additions" 
+				enablesFor="1">
+			</action>
+
+			<action 
+				id="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.popupMenus.validate"
+				class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.ModelValidationActionDelegate"
+				label="%popup.validate.label" 
+				icon="icons/icons8-approval-16.png" 
+				menubarPath="additions" 
+				enablesFor="1">
+			</action>
+
+		</objectContribution>
+	</extension>
+
+
+	<extension point="org.eclipse.ui.console.consolePatternMatchListeners">
+		<consolePatternMatchListener 
+			class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.ConsoleApplicationLinkPatternMatchListenerDelegate"
+			id="hu.blackbelt.judo.platform.eclipse.runtime.ConsoleApplicationLinkPatternMatchListener"
+			regex="((https?|ftp|file)://[-a-zA-Z0-9+&amp;@#/%?=~_|!:,.;]*[-a-zA-Z0-9+&amp;@#/%=~_|])">
+			<enablement></enablement>
+		</consolePatternMatchListener>
+	</extension>
+
+
+	<extension point="org.eclipse.eef.properties.ui.eefTabDescriptorFilter">
+		<descriptor 
+			class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.LegacyTabFilter"
+			description="Filters out Sirius' legacy tabs from the Properties view when editing custom models with a Sirius based diagram editor." 
+			id="legacy.sirius.tab.filter" 
+			label="Filter Legacy Sirius Tabs">
+		</descriptor>
+	</extension>
+	
+	<extension 
+		id="esm.diagnostic" 
+		name="ESM Validator" 
+		point="org.eclipse.core.resources.markers">
+		<persistent value="false" />
+		<attribute name="uri" />
+	</extension>
+
+</plugin>

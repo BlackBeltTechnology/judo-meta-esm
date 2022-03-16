@@ -267,19 +267,19 @@ public class Services {
 		TransferObjectView objectView = UiFactory.eINSTANCE.createTransferObjectView();
 		objectView.setLayout(Layout.VERTICAL);
 		self.setView(objectView);
-		objectView.setName("View");
-		createRepresentation(objectView, "TransferObjectViewTree", "View/Edit Page");
+		objectView.setName((self.getName() == null ? "" : self.getName() + "_") + "View");
+		createRepresentation(objectView, "TransferObjectViewTree", (self.getName() == null ? "" : self.getName() + " ") + "View/Edit Page");
 		
 		TransferObjectForm objectForm = UiFactory.eINSTANCE.createTransferObjectForm();
 		objectForm.setLayout(Layout.VERTICAL);
 		self.setForm(objectForm);
-		objectForm.setName("Form");
-		createRepresentation(objectForm, "TransferObjectFormTree", "Create Page");
+		objectForm.setName((self.getName() == null ? "" : self.getName() + "_") + "Form");
+		createRepresentation(objectForm, "TransferObjectFormTree", (self.getName() == null ? "" : self.getName() + " ") + "Create Page");
 
 		TransferObjectTable objectTable = UiFactory.eINSTANCE.createTransferObjectTable();
 		self.setTable(objectTable);
-		objectTable.setName("Table");
-		createRepresentation(objectTable, "TransferObjectTableTree", "Table Page");
+		objectTable.setName((self.getName() == null ? "" : self.getName() + "_") + "Table");
+		createRepresentation(objectTable, "TransferObjectTableTree", (self.getName() == null ? "" : self.getName() + " ") + "Table Page");
 
 		return self;
 	}
