@@ -711,7 +711,7 @@
       </genEnums>
       <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//ui/TitleFrom">
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/TitleFrom/LABEL"/>
-        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/TitleFrom/REPRESENTATION"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/TitleFrom/ATTRIBUTE"/>
       </genEnums>
       <genClasses ecoreClass="esm.ecore#//ui/Group">
         <genOperations ecoreOperation="esm.ecore#//ui/Group/getDisplayLabel" body="String label = this.getEffectiveLabel();&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL) label = label + &quot; (H)&quot;;&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.VERTICAL) label = label + &quot; (V)&quot;;&#xA;return label;"/>
@@ -828,7 +828,7 @@
       <genClasses ecoreClass="esm.ecore#//ui/TransferObjectView">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectView/titleFrom"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//ui/TransferObjectView/representation"/>
+            ecoreFeature="ecore:EReference esm.ecore#//ui/TransferObjectView/titleAttribute"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectView/getRoot"
             body="return this;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectView/getEffectiveLayout"
