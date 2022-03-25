@@ -859,26 +859,30 @@ public class Services {
 
 	public static boolean addFeaturesToRepresentations(TransferObjectType self) {
 		for (DataFeature attr : self.getAllAttributes()) {
-			if (!self.getView().includesFeature(attr)) {
-				addDataField(self.getView(), attr);
-			}
+			if (!attr.isIsQuery()) {
+				if (!self.getView().includesFeature(attr)) {
+					addDataField(self.getView(), attr);
+				}
 
-			if (!self.getForm().includesFeature(attr)) {
-				addDataField(self.getForm(), attr);
-			}
+				if (!self.getForm().includesFeature(attr)) {
+					addDataField(self.getForm(), attr);
+				}
 
-			if (!self.getTable().includesFeature(attr)) {
-				addDataColumn(self.getTable(), attr);
+				if (!self.getTable().includesFeature(attr)) {
+					addDataColumn(self.getTable(), attr);
+				}				
 			}
 		}
 		
 		for (RelationFeature rel : self.getAllRelations()) {
-			if (!self.getView().includesFeature(rel)) {
-				addTabularReferenceField(self.getView(), rel);
-			}
+			if (!rel.isIsQuery()) {
+				if (!self.getView().includesFeature(rel)) {
+					addTabularReferenceField(self.getView(), rel);
+				}
 
-			if (!self.getForm().includesFeature(rel)) {
-				addTabularReferenceField(self.getForm(), rel);
+				if (!self.getForm().includesFeature(rel)) {
+					addTabularReferenceField(self.getForm(), rel);
+				}				
 			}
 		}
 
