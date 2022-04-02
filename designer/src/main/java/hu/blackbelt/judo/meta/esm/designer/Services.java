@@ -268,17 +268,23 @@ public class Services {
 		objectView.setLayout(Layout.VERTICAL);
 		self.setView(objectView);
 		objectView.setName((self.getName() == null ? "" : self.getName() + "_") + "View");
+		objectView.setLabel((self.getName() == null ? "" : self.getName() + " ") + "View");
+
 		createRepresentation(objectView, "TransferObjectViewTree", (self.getName() == null ? "" : self.getName() + " ") + "View/Edit Page");
 		
 		TransferObjectForm objectForm = UiFactory.eINSTANCE.createTransferObjectForm();
 		objectForm.setLayout(Layout.VERTICAL);
 		self.setForm(objectForm);
 		objectForm.setName((self.getName() == null ? "" : self.getName() + "_") + "Form");
+		objectForm.setLabel((self.getName() == null ? "" : self.getName() + " ") + "Form");
+
 		createRepresentation(objectForm, "TransferObjectFormTree", (self.getName() == null ? "" : self.getName() + " ") + "Create Page");
 
 		TransferObjectTable objectTable = UiFactory.eINSTANCE.createTransferObjectTable();
 		self.setTable(objectTable);
 		objectTable.setName((self.getName() == null ? "" : self.getName() + "_") + "Table");
+		objectTable.setLabel((self.getName() == null ? "" : self.getName() + " ") + "Table");
+
 		createRepresentation(objectTable, "TransferObjectTableTree", (self.getName() == null ? "" : self.getName() + " ") + "Table Page");
 
 		return self;
