@@ -1,43 +1,36 @@
 package hu.blackbelt.judo.meta.esm;
 
-import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
-import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newOperationBuilder;
-import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newParameterBuilder;
-import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.*;
-import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
-import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newNumericTypeBuilder;
+import com.google.common.collect.ImmutableList;
+import hu.blackbelt.epsilon.runtime.execution.api.Log;
+import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
+import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
+import hu.blackbelt.judo.meta.esm.namespace.Model;
+import hu.blackbelt.judo.meta.esm.operation.Operation;
+import hu.blackbelt.judo.meta.esm.operation.OperationType;
+import hu.blackbelt.judo.meta.esm.runtime.*;
+import hu.blackbelt.judo.meta.esm.structure.*;
+import hu.blackbelt.judo.meta.esm.type.NumericType;
+import hu.blackbelt.judo.meta.esm.type.StringType;
+import org.eclipse.emf.common.util.URI;
+import org.junit.jupiter.api.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.Collection;
 import java.util.Collections;
 
-import hu.blackbelt.judo.meta.esm.structure.*;
-import org.eclipse.emf.common.util.URI;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import com.google.common.collect.ImmutableList;
-
-import hu.blackbelt.epsilon.runtime.execution.api.Log;
-import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
-import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
-import hu.blackbelt.judo.meta.esm.namespace.Model;
-import hu.blackbelt.judo.meta.esm.operation.Operation;
-import hu.blackbelt.judo.meta.esm.operation.OperationType;
-import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
-import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
-import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
-import hu.blackbelt.judo.meta.esm.type.NumericType;
-import hu.blackbelt.judo.meta.esm.type.StringType;
+import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
+import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newOperationBuilder;
+import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newParameterBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.*;
+import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newNumericTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
 
 public class EsmValidationOperationTest {
 
     private static final Logger logger = LoggerFactory.getLogger(EsmValidationOperationTest.class);
     private final String createdSourceModelName = "urn:esm.judo-meta-esm";
     private EsmModel esmModel;
-    private Log log = new Slf4jLog();
 
     @BeforeEach
     void setUp() {
@@ -48,8 +41,10 @@ public class EsmValidationOperationTest {
         try {
             logger.debug("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
             Assertions.assertTrue(esmModel.isValid());
-            EsmEpsilonValidator.validateEsm(log, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
-                    expectedErrors, expectedWarnings);
+            try (Log log = new BufferedSlf4jLogger(logger)) {
+                EsmEpsilonValidator.validateEsm(log, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
+                                                expectedErrors, expectedWarnings);
+            }
         } catch (EvlScriptExecutionException ex) {
             logger.error("EVL failed", ex);
             logger.error("\u001B[31m - expected errors: {}\u001B[0m", expectedErrors);
@@ -64,7 +59,7 @@ public class EsmValidationOperationTest {
 
     @Test
     void testAbstractOperationBelongsToAbstractEntityType() throws Exception {
-        log.info("Testing constraint: AbstractOperationBelongsToAbstractEntityType");
+        logger.info("Testing constraint: AbstractOperationBelongsToAbstractEntityType");
         
         NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(7).withScale(0).build();
         EntityType entityType = newEntityTypeBuilder().withName("entityType").build();
@@ -85,7 +80,7 @@ public class EsmValidationOperationTest {
     
     @Test
     void testAbstractOperationIsValid() throws Exception {
-        log.info("Testing constraint: AbstractOperationIsValid,AbstractOperationCannotHaveImplementation,OperationInEntityTypeIsNotBound");
+        logger.info("Testing constraint: AbstractOperationIsValid,AbstractOperationCannotHaveImplementation,OperationInEntityTypeIsNotBound");
         
         EntityType grandParent = newEntityTypeBuilder().withName("grandParent").withAbstract_(true).build();
         grandParent.setMapping(newMappingBuilder().withTarget(grandParent).build());
@@ -160,7 +155,7 @@ public class EsmValidationOperationTest {
     
     @Test
     void testOperationInEntityTypeIsValid() throws Exception {
-        log.info("Testing constraint: NonAbstractOperationHasImplementation,OperationInEntityTypeIsNotBound");
+        logger.info("Testing constraint: NonAbstractOperationHasImplementation,OperationInEntityTypeIsNotBound");
         
         EntityType entity = newEntityTypeBuilder().withName("entity").withAbstract_(true).build();
         entity.setMapping(newMappingBuilder().withTarget(entity).build());
@@ -180,7 +175,7 @@ public class EsmValidationOperationTest {
     
     @Test
     void testOperationInTransferObjectTypeIsValid() throws Exception {
-        log.info("Testing constraint: UnmappedTransferObjectTypeHasStaticOperations,MappedTransferObjectTypeHasStaticOrBoundOperations");
+        logger.info("Testing constraint: UnmappedTransferObjectTypeHasStaticOperations,MappedTransferObjectTypeHasStaticOrBoundOperations");
         
         NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(7).withScale(0).build();
         
@@ -227,7 +222,7 @@ public class EsmValidationOperationTest {
     
     @Test
     void testBindingIsValid() throws Exception {
-        log.info("Testing constraint: StaticBindingIsValid, NonStaticBindingIsValid");
+        logger.info("Testing constraint: StaticBindingIsValid, NonStaticBindingIsValid");
         
         TransferObjectType type1 = newTransferObjectTypeBuilder()
                 .withName("type1")
@@ -458,7 +453,7 @@ public class EsmValidationOperationTest {
     
     @Test
     void testOverridingWithValidParameters() throws Exception {
-        log.info("Testing constraint: OverridingWithValidInputTarget");
+        logger.info("Testing constraint: OverridingWithValidInputTarget");
 
         NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(7).withScale(0).build();
         EntityType mapping = newEntityTypeBuilder().withName("mapping").build();
@@ -633,7 +628,7 @@ public class EsmValidationOperationTest {
     
     @Test
     void testInheritedNamesAndOperationNameAreUnique() throws Exception {
-        log.info("Testing constraint: InheritedNamesAndOwnStaticOperationNameAreUnique");
+        logger.info("Testing constraint: InheritedNamesAndOwnStaticOperationNameAreUnique");
 
         StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
         NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(7).withScale(0).build();
@@ -696,7 +691,7 @@ public class EsmValidationOperationTest {
     
     @Test
     void testInitializerOperationIsValid() throws Exception {
-        log.info("Testing constraint: InitializerOperationIsValid");
+        logger.info("Testing constraint: InitializerOperationIsValid");
         
         NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(7).withScale(0).build();
         
@@ -756,7 +751,7 @@ public class EsmValidationOperationTest {
     
     @Test
     void testOperationNameIsValid() throws Exception {
-        log.info("Testing constraints: OperationNameIsNotSetter, OperationNameIsNotGetter");
+        logger.info("Testing constraints: OperationNameIsNotSetter, OperationNameIsNotGetter");
         
         StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
         
@@ -854,7 +849,7 @@ public class EsmValidationOperationTest {
     
     @Test
     void testStaticOperationIsNotOverridenByNonStaticOperation() throws Exception {
-        log.info("Testing constraint: StaticOperationIsNotOverridenByNonStaticOperation");
+        logger.info("Testing constraint: StaticOperationIsNotOverridenByNonStaticOperation");
 
         NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(7).withScale(0).build();
         
@@ -903,7 +898,7 @@ public class EsmValidationOperationTest {
 
     @Test
     void testQueryParameterTypeShouldBeFlat() throws Exception {
-        log.info("Testing constraint: QueryParameterTypeShouldBeFlat");
+        logger.info("Testing constraint: QueryParameterTypeShouldBeFlat");
 
         NumericType doubleType = newNumericTypeBuilder().withName("Double").withPrecision(15).withScale(4).build();
 

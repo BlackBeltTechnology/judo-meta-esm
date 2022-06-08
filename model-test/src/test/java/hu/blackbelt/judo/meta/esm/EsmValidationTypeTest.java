@@ -1,37 +1,30 @@
 package hu.blackbelt.judo.meta.esm;
 
-import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
-import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.*;
-
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
-
-import hu.blackbelt.judo.meta.esm.type.*;
-import org.eclipse.emf.common.util.URI;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import com.google.common.collect.ImmutableList;
-
 import hu.blackbelt.epsilon.runtime.execution.api.Log;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
-import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
+import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
 import hu.blackbelt.judo.meta.esm.measure.DurationType;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
+import hu.blackbelt.judo.meta.esm.type.*;
 import hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders;
+import org.eclipse.emf.common.util.URI;
+import org.junit.jupiter.api.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.util.*;
+
+import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
+import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.*;
 
 public class EsmValidationTypeTest {
-    
+
     private static final Logger logger = LoggerFactory.getLogger(EsmValidationTypeTest.class);
     private final String createdSourceModelName = "urn:esm.judo-meta-esm";
     private EsmModel esmModel;
-    private Log log = new Slf4jLog();
 
     @BeforeEach
     void setUp() {
@@ -42,8 +35,10 @@ public class EsmValidationTypeTest {
         try {
             logger.debug("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
             Assertions.assertTrue(esmModel.isValid());
-            EsmEpsilonValidator.validateEsm(log, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
-                    expectedErrors, expectedWarnings);
+            try (Log log = new BufferedSlf4jLogger(logger)) {
+                EsmEpsilonValidator.validateEsm(log, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
+                                                expectedErrors, expectedWarnings);
+            }
         } catch (EvlScriptExecutionException ex) {
             logger.error("EVL failed", ex);
             logger.error("\u001B[31m - expected errors: {}\u001B[0m", expectedErrors);

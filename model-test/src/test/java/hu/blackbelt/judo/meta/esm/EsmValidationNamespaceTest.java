@@ -3,7 +3,7 @@ package hu.blackbelt.judo.meta.esm;
 import com.google.common.collect.ImmutableList;
 import hu.blackbelt.epsilon.runtime.execution.api.Log;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
-import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
+import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.namespace.util.builder.ModelBuilder;
@@ -15,14 +15,11 @@ import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.type.StringType;
 import hu.blackbelt.judo.meta.esm.type.util.builder.StringTypeBuilder;
 import org.eclipse.emf.common.util.URI;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.Collection;
-import java.util.Collections;
 
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newPackageBuilder;
@@ -33,11 +30,7 @@ public class EsmValidationNamespaceTest {
 
     private static final Logger logger = LoggerFactory.getLogger(EsmValidationNamespaceTest.class);
     private final String createdSourceModelName = "urn:esm.judo-meta-esm";
-    // private ExecutionContext executionContext;
-    // EsmModelResourceSupport esmModelSupport;
     private EsmModel esmModel;
-    private Log log = new Slf4jLog();
-    // private EsmUtils esmUtils;
 
     @BeforeEach
     void setUp() {
@@ -48,8 +41,10 @@ public class EsmValidationNamespaceTest {
         try {
             logger.debug("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
             Assertions.assertTrue(esmModel.isValid());
-            EsmEpsilonValidator.validateEsm(log, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
-                    expectedErrors, expectedWarnings);
+            try (Log log = new BufferedSlf4jLogger(logger)) {
+                EsmEpsilonValidator.validateEsm(log, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
+                                                expectedErrors, expectedWarnings);
+            }
         } catch (EvlScriptExecutionException ex) {
             logger.error("EVL failed", ex);
             logger.error("\u001B[31m - expected errors: {}\u001B[0m", expectedErrors);
@@ -66,7 +61,7 @@ public class EsmValidationNamespaceTest {
 
     @Test
     void testStandaloneModelLoadedOnly() throws Exception {
-        log.info("Testing constraint: StandaloneModelLoadedOnly");
+        logger.info("Testing constraint: StandaloneModelLoadedOnly");
 
         Model a = newModelBuilder().withName("A").build();
         Model b = newModelBuilder().withName("B").build();

@@ -23,6 +23,7 @@ import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.*;
 import java.util.Collection;
 import java.util.Collections;
 
+import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
 import hu.blackbelt.judo.meta.esm.type.BooleanType;
 import org.eclipse.emf.common.util.URI;
 import org.junit.jupiter.api.Assertions;
@@ -68,7 +69,6 @@ public class EsmValidationStructureTest {
     private static final Logger logger = LoggerFactory.getLogger(EsmValidationStructureTest.class);
     private final String createdSourceModelName = "urn:esm.judo-meta-esm";
     private EsmModel esmModel;
-    private Log log = new Slf4jLog();
 
     @BeforeEach
     void setUp() {
@@ -79,8 +79,10 @@ public class EsmValidationStructureTest {
         try {
             logger.debug("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
             Assertions.assertTrue(esmModel.isValid());
-            EsmEpsilonValidator.validateEsm(log, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
-                    expectedErrors, expectedWarnings);
+            try (Log log = new BufferedSlf4jLogger(logger)) {
+                EsmEpsilonValidator.validateEsm(log, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
+                                                expectedErrors, expectedWarnings);
+            }
         } catch (EvlScriptExecutionException ex) {
             logger.error("EVL failed", ex);
             logger.error("\u001B[31m - expected errors: {}\u001B[0m", expectedErrors);
@@ -96,7 +98,7 @@ public class EsmValidationStructureTest {
     // entityType.evl
     @Test
     void testEntityTypeNamesAreUnique() throws Exception {
-        log.info("Testing critique: EntityTypeNamesAreUnique");
+        logger.info("Testing critique: EntityTypeNamesAreUnique");
 
         EntityType entity1 = newEntityTypeBuilder().withName("entity").build();
         entity1.setMapping(newMappingBuilder().withTarget(entity1).build());
@@ -121,7 +123,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testInheritanceIsNotRecursiveEntityType() throws Exception {
-        log.info("Testing constraint: InheritanceIsNotRecursive");
+        logger.info("Testing constraint: InheritanceIsNotRecursive");
 
         EntityType E1 = newEntityTypeBuilder().withName("E1").build();
         E1.setMapping(newMappingBuilder().withTarget(E1).build());
@@ -144,7 +146,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testInheritanceIsNotRecursiveTransferObjectType() throws Exception {
-        log.info("Testing constraint: InheritanceIsNotRecursive");
+        logger.info("Testing constraint: InheritanceIsNotRecursive");
 
         TransferObjectType E1 = newTransferObjectTypeBuilder().withName("E1").build();
         TransferObjectType E2 = newTransferObjectTypeBuilder().withName("E2").build();
@@ -164,7 +166,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testEntityTypeHasMapping() throws Exception {
-        log.info("Testing constraint: EntityTypeHasMapping");
+        logger.info("Testing constraint: EntityTypeHasMapping");
 
         EntityType entityType = newEntityTypeBuilder().withName("entityType").build();
 
@@ -181,7 +183,7 @@ public class EsmValidationStructureTest {
     
     @Test
     void testEntityTypeMustBeAbstractIfAnOperationIsAbstract() throws Exception {
-        log.info("Testing constraint: EntityTypeMustBeAbstractIfAnOperationIsAbstract");
+        logger.info("Testing constraint: EntityTypeMustBeAbstractIfAnOperationIsAbstract");
 
         EntityType entityType1 = newEntityTypeBuilder().withName("entityType1").withAbstract_(true).build();
         entityType1.setMapping(newMappingBuilder().withTarget(entityType1).build());
@@ -214,8 +216,8 @@ public class EsmValidationStructureTest {
 
     @Test
     void testAbstractTypeHasImplementation() throws Exception {
-        log.info("Testing constraint: RequiredAbstractTypeHasNonAbstractSubType");
-        log.info("Testing critique: AbstractTypeHasNonAbstractSubType");
+        logger.info("Testing constraint: RequiredAbstractTypeHasNonAbstractSubType");
+        logger.info("Testing critique: AbstractTypeHasNonAbstractSubType");
 
         EntityType entityType0 = newEntityTypeBuilder().withName("entityType0").withAbstract_(true).build();
         entityType0.setMapping(newMappingBuilder().withTarget(entityType0).build());
@@ -256,7 +258,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testInheritedOperationAndSequenceNamesAreUnique() throws Exception {
-        log.info("Testing constraint: InheritedOperationAndSequenceNamesAreUnique");
+        logger.info("Testing constraint: InheritedOperationAndSequenceNamesAreUnique");
 
         Operation bo = newOperationBuilder().withName("bo").withBinding("").build();
         EntitySequence es = newEntitySequenceBuilder().withName("bo").build();
@@ -287,7 +289,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testInheritedOperationAndConstraintNamesAreUnique() throws Exception {
-        log.info("Testing constraint: InheritedOperationAndConstraintNamesAreUnique");
+        logger.info("Testing constraint: InheritedOperationAndConstraintNamesAreUnique");
 
         Operation op = newOperationBuilder().withName("o").withBinding("").build();
         InvariantConstraint ic = newInvariantConstraintBuilder().withName("o").withExpression("exp").build();
@@ -320,7 +322,7 @@ public class EsmValidationStructureTest {
     // generalization.evl
     @Test
     void testTargetOfEntityTypeGeneralizationMustMatchGeneralizationContainer() throws Exception {
-        log.info("Testing constraint: TargetOfEntityTypeGeneralizationMustMatchGeneralizationContainer");
+        logger.info("Testing constraint: TargetOfEntityTypeGeneralizationMustMatchGeneralizationContainer");
 
         EntityType E1 = newEntityTypeBuilder().withName("E1").build();
         E1.setMapping(newMappingBuilder().withTarget(E1).build());
@@ -347,7 +349,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testGeneralizedTransferObjectTypeMustHaveMappingIfGeneralizationHasMapping() throws Exception {
-        log.info("Testing constraint: GeneralizedTransferObjectTypeMustHaveMappingIfGeneralizationHasMapping");
+        logger.info("Testing constraint: GeneralizedTransferObjectTypeMustHaveMappingIfGeneralizationHasMapping");
 
         EntityType E1 = newEntityTypeBuilder().withName("E1").build();
         E1.setMapping(newMappingBuilder().withTarget(E1).build());
@@ -371,7 +373,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testMappingOfGeneralizationMatchesMappingOfGeneralizedTransferObject() throws Exception {
-        log.info("Testing constraint: MappingOfGeneralizationMatchesMappingOfGeneralizedTransferObject");
+        logger.info("Testing constraint: MappingOfGeneralizationMatchesMappingOfGeneralizedTransferObject");
 
         EntityType correctEntityType1 = newEntityTypeBuilder().withName("correctEntityType1").build();
         correctEntityType1.setMapping(newMappingBuilder().withTarget(correctEntityType1).build());
@@ -441,7 +443,7 @@ public class EsmValidationStructureTest {
     // class.evl
     @Test
     void testInheritingNamedElementsOfTheSameNameIsNotAllowedEntityType() throws Exception {
-        log.info("Testing constraint: InheritingNamedElementsOfTheSameNameIsNotAllowed");
+        logger.info("Testing constraint: InheritingNamedElementsOfTheSameNameIsNotAllowed");
 
         StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
         DataMember property1 = newDataMemberBuilder().withName("member").withDataType(str)
@@ -478,7 +480,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testInheritingNamedElementsOfTheSameNameIsNotAllowedTransferObjectType() throws Exception {
-        log.info("Testing constraint: InheritingNamedElementsOfTheSameNameIsNotAllowed");
+        logger.info("Testing constraint: InheritingNamedElementsOfTheSameNameIsNotAllowed");
 
         StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
         DataMember property1 = newDataMemberBuilder().withName("member").withDataType(str).withMemberType(MemberType.TRANSIENT).build();
@@ -528,7 +530,7 @@ public class EsmValidationStructureTest {
     // dataMember.evl
     @Test
     void testInheritedNamesAndOwnDataMemberNameAreUnique() throws Exception {
-        log.info("Testing constraint: InheritedNamesAndOwnDataMemberNameAreUnique");
+        logger.info("Testing constraint: InheritedNamesAndOwnDataMemberNameAreUnique");
 
         StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
@@ -575,7 +577,7 @@ public class EsmValidationStructureTest {
     // dataMember.evl: kind = property
     @Test
     void testGetterIsNotEmptyIfDataMemberTypeIsProperty() throws Exception {
-        log.info("Testing constraint: GetterIsNotEmptyIfDataMemberTypeIsProperty");
+        logger.info("Testing constraint: GetterIsNotEmptyIfDataMemberTypeIsProperty");
 
         StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
@@ -603,7 +605,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testNotIdentifierIfTypeIsProperty() throws Exception {
-        log.info("Testing critique: NotIdentifierIfTypeIsProperty");
+        logger.info("Testing critique: NotIdentifierIfTypeIsProperty");
 
         StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
@@ -626,7 +628,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testBindingIsSelfIfTypeIsPropertyAndOwnerIsEntityType() throws Exception {
-        log.info("Testing critique: BindingIsSelfIfTypeIsPropertyAndOwnerIsEntityType");
+        logger.info("Testing critique: BindingIsSelfIfTypeIsPropertyAndOwnerIsEntityType");
 
         StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
@@ -658,7 +660,7 @@ public class EsmValidationStructureTest {
     // dataMember.evl: kind = bound
     @Test
     void testContainerIsNotEntityTypeIfTypeIsBound() throws Exception {
-        log.info("Testing constraint: ContainerIsNotEntityTypeIfTypeIsBound");
+        logger.info("Testing constraint: ContainerIsNotEntityTypeIfTypeIsBound");
 
         StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
@@ -692,7 +694,7 @@ public class EsmValidationStructureTest {
 
 //    @Test
     void testNotIdentifierIfTypeIsBound() throws Exception {
-        log.info("Testing critique: NotIdentifierIfTypeIsBound");
+        logger.info("Testing critique: NotIdentifierIfTypeIsBound");
 
         StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
@@ -715,7 +717,7 @@ public class EsmValidationStructureTest {
 
 //    @Test
     void testBindingIsDefinedIfTypeIsBoundDataMember() throws Exception {
-        log.info("Testing constraint: BindingIsDefinedIfTypeIsBound");
+        logger.info("Testing constraint: BindingIsDefinedIfTypeIsBound");
 
         StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
@@ -735,7 +737,7 @@ public class EsmValidationStructureTest {
     // dataMember.evl: kind = attribute
     @Test
     void testBindingIsSelfIfKindIsAttributeAndOwnerIsEntityType() throws Exception {
-        log.info("Testing constraint: BindingIsSelfIfKindIsAttribute");
+        logger.info("Testing constraint: BindingIsSelfIfKindIsAttribute");
 
         StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
@@ -771,7 +773,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testContainerIsEntityTypeIfAttributeIsIdentifier() throws Exception {
-        log.info("Testing critique: ContainerIsEntityTypeIfAttributeIsIdentifier");
+        logger.info("Testing critique: ContainerIsEntityTypeIfAttributeIsIdentifier");
 
         StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
@@ -791,7 +793,7 @@ public class EsmValidationStructureTest {
     // dataMember.evl: binding is defined
     @Test
     void testContainerHasMappingIfBound() throws Exception {
-        log.info("Testing constraint: ContainerHasMappingIfBound");
+        logger.info("Testing constraint: ContainerHasMappingIfBound");
 
         StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
@@ -812,7 +814,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testBindingIsValidDataMember() throws Exception {
-        log.info("Testing constraint: BindingIsValid");
+        logger.info("Testing constraint: BindingIsValid");
 
         StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
@@ -867,7 +869,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testBindingDataTypeIsValid() throws Exception {
-        log.info("Testing constraint: BindingDataTypeIsValid, BindingIsRequiredIfBoundAttributeIsRequired");
+        logger.info("Testing constraint: BindingDataTypeIsValid, BindingIsRequiredIfBoundAttributeIsRequired");
 
         StringType str1 = newStringTypeBuilder().withName("str1").withMaxLength(256).build();
         StringType str2 = newStringTypeBuilder().withName("str2").withMaxLength(128).build();
@@ -913,7 +915,7 @@ public class EsmValidationStructureTest {
     // staticData.evl
     @Test
     void testStaticDataNamesAreUnique() throws Exception {
-        log.info("Testing critique: StaticDataNamesAreUnique");
+        logger.info("Testing critique: StaticDataNamesAreUnique");
 
         StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
         StaticData staticData1 = newStaticDataBuilder().withName("data").withDataType(str).withGetterExpression("exp")
@@ -935,7 +937,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testStaticDataGetterCannotBeEmpty() throws Exception {
-        log.info("Testing constraint: StaticDataGetterCannotBeEmpty");
+        logger.info("Testing constraint: StaticDataGetterCannotBeEmpty");
 
         StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
         StaticData staticData1 = newStaticDataBuilder().withName("data").withDataType(str)
@@ -953,7 +955,7 @@ public class EsmValidationStructureTest {
     // referenceTypedElement.evl
     @Test
     void testCardinalityLowerIsGreaterThanOrEqualToZero() throws Exception {
-        log.info("Testing constraint: CardinalityLowerIsGreaterThanOrEqualToZero");
+        logger.info("Testing constraint: CardinalityLowerIsGreaterThanOrEqualToZero");
 
         TransferObjectType transferTarget = newTransferObjectTypeBuilder().withName("transferTarget").build();
         EntityType mapping = newEntityTypeBuilder().withName("mapping").build();
@@ -1001,7 +1003,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testLowerMustBeLessOrEqualToUpper() throws Exception {
-        log.info("Testing constraint: LowerMustBeLessOrEqualToUpper");
+        logger.info("Testing constraint: LowerMustBeLessOrEqualToUpper");
 
         TransferObjectType transferTarget = newTransferObjectTypeBuilder().withName("transferTarget").build();
         EntityType mapping = newEntityTypeBuilder().withName("mapping").build();
@@ -1044,7 +1046,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testCardinalityUpperIsAtLeastOne() throws Exception {
-        log.info("Testing constraint: CardinalityUpperIsAtLeastOne");
+        logger.info("Testing constraint: CardinalityUpperIsAtLeastOne");
 
         TransferObjectType transferTarget = newTransferObjectTypeBuilder().withName("transferTarget").build();
         EntityType mapping = newEntityTypeBuilder().withName("mapping").build();
@@ -1087,7 +1089,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testStaticNavigationGetterCannotBeEmpty() throws Exception {
-        log.info("Testing constraint: StaticNavigationGetterCannotBeEmpty");
+        logger.info("Testing constraint: StaticNavigationGetterCannotBeEmpty");
 
         TransferObjectType transferTarget = newTransferObjectTypeBuilder().withName("transferTarget").build();
         EntityType mapping = newEntityTypeBuilder().withName("mapping").build();
@@ -1112,7 +1114,7 @@ public class EsmValidationStructureTest {
     // relationFeature.evl
     @Test
     void testInheritedNamesAndOwnRelationNameAreUnique() throws Exception {
-        log.info("Testing constraint: InheritedNamesAndOwnRelationNameAreUnique");
+        logger.info("Testing constraint: InheritedNamesAndOwnRelationNameAreUnique");
 
         EntityType target1 = newEntityTypeBuilder().withName("target1").build();
         target1.setMapping(newMappingBuilder().withTarget(target1).build());
@@ -1178,8 +1180,8 @@ public class EsmValidationStructureTest {
 
     @Test
     void testRelationOfEntityTypeTargetsEntityType() throws Exception {
-        log.info("Testing constraint: RelationOfEntityTypeTargetsEntityType");
-        log.info("Testing constraint: RelationOfTransferObjectTypeTargetsTransferObjectType");
+        logger.info("Testing constraint: RelationOfEntityTypeTargetsEntityType");
+        logger.info("Testing constraint: RelationOfTransferObjectTypeTargetsTransferObjectType");
 
         EntityType mapping = newEntityTypeBuilder().withName("mapping").build();
         mapping.setMapping(newMappingBuilder().withTarget(mapping).build());
@@ -1217,7 +1219,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testReverseCascadeDeleteCardinalityIsValid() throws Exception {
-        log.info("Testing constraint: ReverseCascadeDeleteCardinalityIsValid");
+        logger.info("Testing constraint: ReverseCascadeDeleteCardinalityIsValid");
 
         EntityType target = newEntityTypeBuilder().withName("target").build();
         target.setMapping(newMappingBuilder().withTarget(target).build());
@@ -1250,7 +1252,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testReverseCascadeDeleteContainerIsValid() throws Exception {
-        log.info("Testing constraint: ReverseCascadeDeleteContainerIsValid");
+        logger.info("Testing constraint: ReverseCascadeDeleteContainerIsValid");
 
         EntityType target = newEntityTypeBuilder().withName("target").build();
         target.setMapping(newMappingBuilder().withTarget(target).build());
@@ -1286,7 +1288,7 @@ public class EsmValidationStructureTest {
     // oneWayRelationMember.evl: kind = property
     @Test
     void testNotReverseCascadeDeleteIfDerived() throws Exception {
-        log.info("Testing constraint: NotReverseCascadeDeleteIfDerived");
+        logger.info("Testing constraint: NotReverseCascadeDeleteIfDerived");
 
         EntityType target = newEntityTypeBuilder().withName("target").build();
         target.setMapping(newMappingBuilder().withTarget(target).build());
@@ -1321,7 +1323,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testNotCompositionIfDerived() throws Exception {
-        log.info("Testing constraint: NotCompositionIfDerived");
+        logger.info("Testing constraint: NotCompositionIfDerived");
 
         EntityType target = newEntityTypeBuilder().withName("target").build();
         target.setMapping(newMappingBuilder().withTarget(target).build());
@@ -1354,7 +1356,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testGetterIsNotEmptyIfDerived() throws Exception {
-        log.info("Testing constraint: GetterIsNotEmptyIfDerived");
+        logger.info("Testing constraint: GetterIsNotEmptyIfDerived");
 
         EntityType target = newEntityTypeBuilder().withName("target").build();
         target.setMapping(newMappingBuilder().withTarget(target).build());
@@ -1388,7 +1390,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testBindingIsSelfIfDerivedAndOwnerIsEntityType() throws Exception {
-        log.info("Testing critique: BindingIsSelfIfDerivedAndOwnerIsEntityType");
+        logger.info("Testing critique: BindingIsSelfIfDerivedAndOwnerIsEntityType");
 
         EntityType target = newEntityTypeBuilder().withName("target").build();
         target.setMapping(newMappingBuilder().withTarget(target).build());
@@ -1420,7 +1422,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testBindingIsSelfIfStoredAndOwnerIsEntityType() throws Exception {
-        log.info("Testing constraint: BindingIsSelfIfStoredAndOwnerIsEntityType");
+        logger.info("Testing constraint: BindingIsSelfIfStoredAndOwnerIsEntityType");
 
         EntityType target = newEntityTypeBuilder().withName("target").build();
         target.setMapping(newMappingBuilder().withTarget(target).build());
@@ -1454,7 +1456,7 @@ public class EsmValidationStructureTest {
     // oneWayRelationMember.evl: kind = bound
     @Test
     void testBindingIsSetIfBound() throws Exception {
-        log.info("Testing constraint: BindingIsSetIfBound");
+        logger.info("Testing constraint: BindingIsSetIfBound");
 
         EntityType target = newEntityTypeBuilder().withName("target").build();
         target.setMapping(newMappingBuilder().withTarget(target).build());
@@ -1486,7 +1488,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testContainerHasMappingIfTypeIsBoundOneWayRelationMember() throws Exception {
-        log.info("Testing constraint: ContainerHasMappingIfTypeIsBound");
+        logger.info("Testing constraint: ContainerHasMappingIfTypeIsBound");
 
         TransferObjectType transferObject = newTransferObjectTypeBuilder().withName("transferObject").build();
         EntityType entityType = newEntityTypeBuilder().withName("entityType").build();
@@ -1532,7 +1534,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testBindingIsValid() throws Exception {
-        log.info("Testing constraint: BindingIsValid");
+        logger.info("Testing constraint: BindingIsValid");
 
         TransferObjectType transferObject = newTransferObjectTypeBuilder().withName("transferObject").build();
         EntityType entityType = newEntityTypeBuilder().withName("entityType").build();
@@ -1602,7 +1604,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testBindingTargetIsValid() throws Exception {
-        log.info("Testing constraint: BindingTargetIsValid");
+        logger.info("Testing constraint: BindingTargetIsValid");
 
         TransferObjectType transferObject = newTransferObjectTypeBuilder().withName("transferObject").build();
         EntityType entityType = newEntityTypeBuilder().withName("entityType").build();
@@ -1651,7 +1653,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testCardinalityMatchesBindingCardinality() throws Exception {
-        log.info("Testing constraint: CardinalityMatchesBindingCardinality");
+        logger.info("Testing constraint: CardinalityMatchesBindingCardinality");
 
         TransferObjectType transferObject = newTransferObjectTypeBuilder().withName("transferObject").build();
         EntityType entityType = newEntityTypeBuilder().withName("entityType").build();
@@ -1700,7 +1702,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testContainerIsNotEntityTypeIfBound() throws Exception {
-        log.info("Testing constraint: ContainerIsNotEntityTypeIfBound");
+        logger.info("Testing constraint: ContainerIsNotEntityTypeIfBound");
 
         EntityType entityType = newEntityTypeBuilder().withName("entityType").build();
         entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
@@ -1742,7 +1744,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testNotContainmentAndNotReverseCascadeDelete() throws Exception {
-        log.info("Testing constraint: NotContainmentAndNotReverseCascadeDelete");
+        logger.info("Testing constraint: NotContainmentAndNotReverseCascadeDelete");
 
         EntityType target = newEntityTypeBuilder().withName("target").build();
         target.setMapping(newMappingBuilder().withTarget(target).build());
@@ -1779,7 +1781,7 @@ public class EsmValidationStructureTest {
     // twoWayRelationMember.evl
     @Test
     void testPartnerIsNotSelf() throws Exception {
-        log.info("Testing constraint: PartnerIsNotSelf");
+        logger.info("Testing constraint: PartnerIsNotSelf");
 
         EntityType thisType = newEntityTypeBuilder().withName("this").build();
         thisType.setMapping(newMappingBuilder().withTarget(thisType).build());
@@ -1814,7 +1816,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testValidPartnerRelations() throws Exception {
-        log.info("Testing constraint: ValidPartnerRelations");
+        logger.info("Testing constraint: ValidPartnerRelations");
 
         EntityType thisType = newEntityTypeBuilder().withName("this").build();
         thisType.setMapping(newMappingBuilder().withTarget(thisType).build());
@@ -1861,7 +1863,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testValidPartnerType() throws Exception {
-        log.info("Testing constraint: ValidPartnerType");
+        logger.info("Testing constraint: ValidPartnerType");
 
         NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
         
@@ -1902,7 +1904,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testAtLeastOneReferenceOfBidirectionalAssociationHasZeroLowerBound() throws Exception {
-        log.info("Testing critique: AtLeastOneReferenceOfBidirectionalAssociationHasZeroLowerBound");
+        logger.info("Testing critique: AtLeastOneReferenceOfBidirectionalAssociationHasZeroLowerBound");
 
         EntityType thisType = newEntityTypeBuilder().withName("this").build();
         thisType.setMapping(newMappingBuilder().withTarget(thisType).build());
@@ -1947,7 +1949,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testTwoWayRelationContainerIsEntityType() throws Exception {
-        log.info("Testing constraint: TwoWayRelationContainerIsEntityType");
+        logger.info("Testing constraint: TwoWayRelationContainerIsEntityType");
 
         EntityType thisType = newEntityTypeBuilder().withName("this").build();
         thisType.setMapping(newMappingBuilder().withTarget(thisType).build());
@@ -1993,7 +1995,7 @@ public class EsmValidationStructureTest {
     
     @Test
     void testTwoWayRelationIsNotComposition() throws Exception {
-        log.info("Testing constraint: TwoWayRelationIsNotComposition");
+        logger.info("Testing constraint: TwoWayRelationIsNotComposition");
 
         EntityType e1 = newEntityTypeBuilder().withName("e1").build();
         e1.setMapping(newMappingBuilder().withTarget(e1).build());
@@ -2035,7 +2037,7 @@ public class EsmValidationStructureTest {
     
     @Test
     void testAggregationOnBothSidesAreNotAllowed() throws Exception {
-        log.info("Testing constraint: AggregationOnBothSidesAreNotAllowed");
+        logger.info("Testing constraint: AggregationOnBothSidesAreNotAllowed");
 
         EntityType thisType = newEntityTypeBuilder().withName("this").build();
         thisType.setMapping(newMappingBuilder().withTarget(thisType).build());
@@ -2080,7 +2082,7 @@ public class EsmValidationStructureTest {
     // entitySequence.evl
     @Test
     void testInheritedAndOwnSequenceNameIsUniqueInEntityType() throws Exception {
-        log.info("Testing constraint: InheritedAndOwnSequenceNameIsUniqueInEntityType");
+        logger.info("Testing constraint: InheritedAndOwnSequenceNameIsUniqueInEntityType");
 
         StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
         DataMember property1 = newDataMemberBuilder().withName("member1").withDataType(str).withIdentifier(true)
@@ -2117,7 +2119,7 @@ public class EsmValidationStructureTest {
     // sequence.evl
     @Test
     void testValidInitialValue() throws Exception {
-        log.info("Testing constraint: ValidInitialValue");
+        logger.info("Testing constraint: ValidInitialValue");
 
         EntityType entityType = newEntityTypeBuilder().withName("entityType").build();
         entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
@@ -2139,7 +2141,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testValidIncrement() throws Exception {
-        log.info("Testing constraint: ValidIncrement");
+        logger.info("Testing constraint: ValidIncrement");
 
         EntityType entityType = newEntityTypeBuilder().withName("entityType").build();
         entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
@@ -2159,7 +2161,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testValidMaximumValue() throws Exception {
-        log.info("Testing constraint: ValidMaximumValue");
+        logger.info("Testing constraint: ValidMaximumValue");
 
         EntityType entityType = newEntityTypeBuilder().withName("entityType").build();
         entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
@@ -2186,7 +2188,7 @@ public class EsmValidationStructureTest {
     // constraint.evl
     @Test
     void testInheritedAndOwnConstraintNameIsUniqueInEntityType() throws Exception {
-        log.info("Testing constraint: InheritedAndOwnConstraintNameIsUniqueInEntityType");
+        logger.info("Testing constraint: InheritedAndOwnConstraintNameIsUniqueInEntityType");
 
         StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
         DataMember property1 = newDataMemberBuilder().withName("member").withDataType(str).build();
@@ -2224,7 +2226,7 @@ public class EsmValidationStructureTest {
     // transferObjectType.evl
     @Test
     void testTransferObjectTypeNamesAreUnique() throws Exception {
-        log.info("Testing critique: TransferObjectTypeNamesAreUnique");
+        logger.info("Testing critique: TransferObjectTypeNamesAreUnique");
 
         TransferObjectType to1 = newTransferObjectTypeBuilder().withName("to").build();
         TransferObjectType to2 = newTransferObjectTypeBuilder().withName("to").build();
@@ -2243,7 +2245,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testOperationInheritanceInEntityType() throws Exception {
-        log.info("Testing constraint: InheritedStaticOperationParametersAreValid,"
+        logger.info("Testing constraint: InheritedStaticOperationParametersAreValid,"
                 + "InheritedNonStaticOperationParametersAreValid,"
                 + "InheritedStaticAndNonStaticOperationNamesAreUnique,"
                 + "NeedToOverrideMultipleNonStaticOperationImplementations,"
@@ -2384,7 +2386,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testOperationInheritanceInTransferObjectType() throws Exception {
-        log.info("Testing constraint: InheritedStaticOperationParametersAreValid, "
+        logger.info("Testing constraint: InheritedStaticOperationParametersAreValid, "
                 + "InheritedNonStaticOperationParametersAreValid, "
                 + "InheritedStaticAndNonStaticOperationNamesAreUnique, "
                 + "NeedToOverrideMultipleNonStaticOperationImplementations, "
@@ -2651,7 +2653,7 @@ public class EsmValidationStructureTest {
     
     @Test
     void testAllRequiredFeaturesHaveBindingIfCreatable() throws Exception {
-        log.info("Testing constraint: AllRequiredFeaturesHaveBindingIfCreatable");
+        logger.info("Testing constraint: AllRequiredFeaturesHaveBindingIfCreatable");
     
         NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
         
@@ -2750,7 +2752,7 @@ public class EsmValidationStructureTest {
     
     @Test
     void testBoundAggregationOnBothSidesAreNotAllowed() throws Exception {
-        log.info("Testing constraint: AggregationOnBothSidesAreNotAllowed");
+        logger.info("Testing constraint: AggregationOnBothSidesAreNotAllowed");
 
         EntityType thisType = newEntityTypeBuilder().withName("this").build();
         thisType.setMapping(newMappingBuilder().withTarget(thisType).build());
@@ -2812,7 +2814,7 @@ public class EsmValidationStructureTest {
     
     @Test
     void testTargetIsNotAbstractIfCreateable() throws Exception {
-        log.info("Testing constraint: TargetIsNotAbstractIfCreateable");
+        logger.info("Testing constraint: TargetIsNotAbstractIfCreateable");
         
         EntityType order = newEntityTypeBuilder().withName("order").build();
         order.setMapping(newMappingBuilder().withTarget(order).build());
@@ -2873,7 +2875,7 @@ public class EsmValidationStructureTest {
     
     @Test
     void testNotRequiredIfDerived() throws Exception {
-        log.info("Testing constraint: NotRequiredIfDerived");
+        logger.info("Testing constraint: NotRequiredIfDerived");
         
         StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
         
@@ -2924,7 +2926,7 @@ public class EsmValidationStructureTest {
     
     @Test
     void testAnyAndDerivedRangeValidation() throws Exception {
-        log.info("Testing: DerivedRangeHasRangeExpression, AnyRangeIsExposedByHumanActor");
+        logger.info("Testing: DerivedRangeHasRangeExpression, AnyRangeIsExposedByHumanActor");
         
         StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
         
@@ -2975,7 +2977,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testQueryMustHaveInputParameter() throws Exception {
-        log.info("Testing constraint: QueryMustHaveInputParameter");
+        logger.info("Testing constraint: QueryMustHaveInputParameter");
 
         NumericType integerType = newNumericTypeBuilder().withName("Integer").withPrecision(9).withScale(0).build();
         BooleanType booleanType = newBooleanTypeBuilder().withName("Boolean").build();
@@ -3032,7 +3034,7 @@ public class EsmValidationStructureTest {
 
     @Test
     void testQueryMustBeAssociation() throws Exception {
-        log.info("Testing constraint: QueryMustBeAssociation");
+        logger.info("Testing constraint: QueryMustBeAssociation");
 
         StringType stringType = newStringTypeBuilder().withName("String").withMaxLength(255).build();
 

@@ -3,40 +3,23 @@ package hu.blackbelt.judo.meta.esm;
 import com.google.common.collect.ImmutableList;
 import hu.blackbelt.epsilon.runtime.execution.api.Log;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
-import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
-import hu.blackbelt.judo.meta.esm.accesspoint.Access;
-import hu.blackbelt.judo.meta.esm.accesspoint.AccessType;
-import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
-import hu.blackbelt.judo.meta.esm.accesspoint.ClaimType;
+import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
+import hu.blackbelt.judo.meta.esm.accesspoint.*;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
-import hu.blackbelt.judo.meta.esm.namespace.Package;
-import hu.blackbelt.judo.meta.esm.namespace.util.builder.ModelBuilder;
-import hu.blackbelt.judo.meta.esm.namespace.util.builder.PackageBuilder;
 import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
-import hu.blackbelt.judo.meta.esm.structure.DataMember;
-import hu.blackbelt.judo.meta.esm.structure.EntityType;
-import hu.blackbelt.judo.meta.esm.structure.MemberType;
-import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
-import hu.blackbelt.judo.meta.esm.structure.RelationKind;
-import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
+import hu.blackbelt.judo.meta.esm.structure.*;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
 import hu.blackbelt.judo.meta.esm.type.StringType;
-import hu.blackbelt.judo.meta.esm.type.util.builder.StringTypeBuilder;
 import org.eclipse.emf.common.util.URI;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
+import java.util.*;
 
 import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.*;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
-import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newPackageBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.*;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newNumericTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
@@ -45,11 +28,7 @@ public class EsmValidationAccesspointTest {
 
     private static final Logger logger = LoggerFactory.getLogger(EsmValidationAccesspointTest.class);
     private final String createdSourceModelName = "urn:esm.judo-meta-esm";
-    // private ExecutionContext executionContext;
-    // EsmModelResourceSupport esmModelSupport;
     private EsmModel esmModel;
-    private Log log = new Slf4jLog();
-    // private EsmUtils esmUtils;
 
     @BeforeEach
     void setUp() {
@@ -60,8 +39,10 @@ public class EsmValidationAccesspointTest {
         try {
             logger.debug("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
             Assertions.assertTrue(esmModel.isValid());
-            EsmEpsilonValidator.validateEsm(log, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
-                    expectedErrors, expectedWarnings);
+            try (Log log = new BufferedSlf4jLogger(logger)) {
+                EsmEpsilonValidator.validateEsm(log, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
+                                                expectedErrors, expectedWarnings);
+            }
         } catch (EvlScriptExecutionException ex) {
             logger.error("EVL failed", ex);
             logger.error("\u001B[31m - expected errors: {}\u001B[0m", expectedErrors);
@@ -76,7 +57,7 @@ public class EsmValidationAccesspointTest {
         
     @Test
     void testClaimAttributesAreMembersOfPrincipal() throws Exception {
-        log.info("Testing constraint: ClaimAttributesAreMembersOfPrincipal");
+        logger.info("Testing constraint: ClaimAttributesAreMembersOfPrincipal");
 
         final EntityType entity = newEntityTypeBuilder()
                 .withName("entity")
@@ -149,7 +130,7 @@ public class EsmValidationAccesspointTest {
     
     @Test
     void testRealmIsDefinedIfNotAnonymous() throws Exception {
-        log.info("Testing constraint: RealmIsDefinedIfNotAnonymous");
+        logger.info("Testing constraint: RealmIsDefinedIfNotAnonymous");
 
         final EntityType entity = newEntityTypeBuilder()
                 .withName("entity")
@@ -205,7 +186,7 @@ public class EsmValidationAccesspointTest {
 
     @Test
     void testGetterMustBeSetIfTypeIsDerived() throws Exception {
-        log.info("Testing constraints: GetterMustBeSetIfTypeIsDerived, ManagedActorsUsernameOrEmailClaimIsSpecified");
+        logger.info("Testing constraints: GetterMustBeSetIfTypeIsDerived, ManagedActorsUsernameOrEmailClaimIsSpecified");
 
         final EntityType entity = newEntityTypeBuilder()
                 .withName("entity")
@@ -286,7 +267,7 @@ public class EsmValidationAccesspointTest {
     
     @Test
     void testAllClaimsAreReferencingDifferentAttributes() throws Exception {
-        log.info("Testing constraints: AllClaimsAreReferencingDifferentAttributes, OnlyOneEmailClaimIsDefined, OnlyOneUsernameClaimIsDefined");
+        logger.info("Testing constraints: AllClaimsAreReferencingDifferentAttributes, OnlyOneEmailClaimIsDefined, OnlyOneUsernameClaimIsDefined");
 
         final EntityType entity = newEntityTypeBuilder()
                 .withName("entity")
@@ -372,7 +353,7 @@ public class EsmValidationAccesspointTest {
     
     @Test
     void testOnlyOneUsernameAndEmailClaimIsDefined() throws Exception {
-        log.info("Testing constraints: OnlyOneEmailClaimIsDefined, OnlyOneUsernameClaimIsDefined");
+        logger.info("Testing constraints: OnlyOneEmailClaimIsDefined, OnlyOneUsernameClaimIsDefined");
 
         final EntityType entity = newEntityTypeBuilder()
                 .withName("entity")
@@ -497,7 +478,7 @@ public class EsmValidationAccesspointTest {
     
        @Test
         void testPrincipalHasNoRelationsAndOperations() throws Exception {
-            log.info("Testing critique: PrincipalHasNoRelationsAndOperations");
+           logger.info("Testing critique: PrincipalHasNoRelationsAndOperations");
 
             final EntityType entity = newEntityTypeBuilder()
                     .withName("entity")
@@ -591,7 +572,7 @@ public class EsmValidationAccesspointTest {
 
     @Test
     void testAccessTargetMustBeMapped() throws Exception {
-        log.info("Testing constraint: AccessTargetMustBeMapped");
+        logger.info("Testing constraint: AccessTargetMustBeMapped");
 
         final EntityType entity = newEntityTypeBuilder()
                 .withName("entity")
