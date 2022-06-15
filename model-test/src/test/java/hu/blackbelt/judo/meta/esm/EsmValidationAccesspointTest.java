@@ -11,10 +11,9 @@ import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.structure.*;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
 import hu.blackbelt.judo.meta.esm.type.StringType;
+import lombok.extern.slf4j.Slf4j;
 import org.eclipse.emf.common.util.URI;
 import org.junit.jupiter.api.*;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.util.*;
 
@@ -24,9 +23,9 @@ import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilder
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newNumericTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
 
+@Slf4j
 public class EsmValidationAccesspointTest {
 
-    private static final Logger logger = LoggerFactory.getLogger(EsmValidationAccesspointTest.class);
     private final String createdSourceModelName = "urn:esm.judo-meta-esm";
     private EsmModel esmModel;
 
@@ -37,27 +36,27 @@ public class EsmValidationAccesspointTest {
 
     private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
         try {
-            logger.debug("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
+            log.debug("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
             Assertions.assertTrue(esmModel.isValid());
-            try (Log log = new BufferedSlf4jLogger(logger)) {
-                EsmEpsilonValidator.validateEsm(log, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
+            try (Log bufferedLog = new BufferedSlf4jLogger(log)) {
+                EsmEpsilonValidator.validateEsm(bufferedLog, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
                                                 expectedErrors, expectedWarnings);
             }
         } catch (EvlScriptExecutionException ex) {
-            logger.error("EVL failed", ex);
-            logger.error("\u001B[31m - expected errors: {}\u001B[0m", expectedErrors);
-            logger.error("\u001B[31m - unexpected errors: {}\u001B[0m", ex.getUnexpectedErrors());
-            logger.error("\u001B[31m - errors not found: {}\u001B[0m", ex.getErrorsNotFound());
-            logger.error("\u001B[33m - expected warnings: {}\u001B[0m", expectedWarnings);
-            logger.error("\u001B[33m - unexpected warnings: {}\u001B[0m", ex.getUnexpectedWarnings());
-            logger.error("\u001B[33m - warnings not found: {}\u001B[0m", ex.getWarningsNotFound());
+            log.error("EVL failed", ex);
+            log.error("\u001B[31m - expected errors: {}\u001B[0m", expectedErrors);
+            log.error("\u001B[31m - unexpected errors: {}\u001B[0m", ex.getUnexpectedErrors());
+            log.error("\u001B[31m - errors not found: {}\u001B[0m", ex.getErrorsNotFound());
+            log.error("\u001B[33m - expected warnings: {}\u001B[0m", expectedWarnings);
+            log.error("\u001B[33m - unexpected warnings: {}\u001B[0m", ex.getUnexpectedWarnings());
+            log.error("\u001B[33m - warnings not found: {}\u001B[0m", ex.getWarningsNotFound());
             throw ex;
         }
     }
-        
+
     @Test
     void testClaimAttributesAreMembersOfPrincipal() throws Exception {
-        logger.info("Testing constraint: ClaimAttributesAreMembersOfPrincipal");
+        log.info("Testing constraint: ClaimAttributesAreMembersOfPrincipal");
 
         final EntityType entity = newEntityTypeBuilder()
                 .withName("entity")
@@ -65,13 +64,13 @@ public class EsmValidationAccesspointTest {
         useEntityType(entity)
             .withMapping(newMappingBuilder().withTarget(entity).build())
             .build();
-        
+
         NumericType numeric = newNumericTypeBuilder()
                 .withName("numeric")
                 .withPrecision(2)
                 .withScale(1)
                 .build();
-        
+
         DataMember id1 = newDataMemberBuilder()
                 .withName("id")
                 .withDataType(numeric)
@@ -85,7 +84,7 @@ public class EsmValidationAccesspointTest {
         useEntityType(entity)
             .withAttributes(id1)
             .build();
-        
+
         final EntityType entity2 = newEntityTypeBuilder()
                 .withName("entity2")
                 .build();
@@ -106,7 +105,7 @@ public class EsmValidationAccesspointTest {
         useEntityType(entity2)
             .withAttributes(id)
             .build();
-        
+
         ActorType actor = newActorTypeBuilder()
                 .withName("actor")
                 .withClaims(newClaimBuilder().withAttribute(id).withClaimType(ClaimType.EMAIL).build())
@@ -127,10 +126,10 @@ public class EsmValidationAccesspointTest {
         runEpsilon(ImmutableList.of("ClaimAttributesAreMembersOfPrincipal|Attributes referenced by claims must be members of the principal of actor type: actor"),
                 null);
     }
-    
+
     @Test
     void testRealmIsDefinedIfNotAnonymous() throws Exception {
-        logger.info("Testing constraint: RealmIsDefinedIfNotAnonymous");
+        log.info("Testing constraint: RealmIsDefinedIfNotAnonymous");
 
         final EntityType entity = newEntityTypeBuilder()
                 .withName("entity")
@@ -138,13 +137,13 @@ public class EsmValidationAccesspointTest {
         useEntityType(entity)
             .withMapping(newMappingBuilder().withTarget(entity).build())
             .build();
-        
+
         NumericType numeric = newNumericTypeBuilder()
                 .withName("numeric")
                 .withPrecision(2)
                 .withScale(1)
                 .build();
-        
+
         DataMember id = newDataMemberBuilder()
                 .withName("id")
                 .withDataType(numeric)
@@ -158,11 +157,11 @@ public class EsmValidationAccesspointTest {
         useEntityType(entity)
             .withAttributes(id)
             .build();
-        
+
         final TransferObjectType ap = newTransferObjectTypeBuilder()
                 .withName("AP")
                 .build();
-        
+
         ActorType actor = newActorTypeBuilder()
                 .withName("actor")
                 .withPrincipal(ap)
@@ -186,7 +185,7 @@ public class EsmValidationAccesspointTest {
 
     @Test
     void testGetterMustBeSetIfTypeIsDerived() throws Exception {
-        logger.info("Testing constraints: GetterMustBeSetIfTypeIsDerived, ManagedActorsUsernameOrEmailClaimIsSpecified");
+        log.info("Testing constraints: GetterMustBeSetIfTypeIsDerived, ManagedActorsUsernameOrEmailClaimIsSpecified");
 
         final EntityType entity = newEntityTypeBuilder()
                 .withName("entity")
@@ -219,7 +218,7 @@ public class EsmValidationAccesspointTest {
                 .withAttributes(idAttribute)
                 .build();
         mappedEntity.setMappedEntity(mappedEntity);
-        
+
         final TransferObjectType ap = newTransferObjectTypeBuilder()
                 .withName("AP")
                 .withMapping(newMappingBuilder().withTarget(mappedEntity).build())
@@ -264,10 +263,10 @@ public class EsmValidationAccesspointTest {
                                 "AtLeastOneClaimAttributeIsIdentifier|At least one claim of actor type: actor must reference an identifier"),
                 null);
     }
-    
+
     @Test
     void testAllClaimsAreReferencingDifferentAttributes() throws Exception {
-        logger.info("Testing constraints: AllClaimsAreReferencingDifferentAttributes, OnlyOneEmailClaimIsDefined, OnlyOneUsernameClaimIsDefined");
+        log.info("Testing constraints: AllClaimsAreReferencingDifferentAttributes, OnlyOneEmailClaimIsDefined, OnlyOneUsernameClaimIsDefined");
 
         final EntityType entity = newEntityTypeBuilder()
                 .withName("entity")
@@ -301,7 +300,7 @@ public class EsmValidationAccesspointTest {
         useEntityType(entity)
             .withAttributes(email,username)
             .build();
-        
+
         DataMember emailMapping = newDataMemberBuilder()
                 .withName("email")
                 .withDataType(str)
@@ -338,7 +337,7 @@ public class EsmValidationAccesspointTest {
         useTransferObjectType(ap)
                 .withActorType(actor)
                 .build();
-        
+
         final Model model = newModelBuilder()
                 .withName("model")
                 .withElements(Arrays.asList(entity, ap, actor, str))
@@ -350,10 +349,10 @@ public class EsmValidationAccesspointTest {
                 "ClaimOfMappedActorIsValidMapped|Claim attribute: id of mapped actor: model must be mapped to identifier or derived."),
                 null);
     }
-    
+
     @Test
     void testOnlyOneUsernameAndEmailClaimIsDefined() throws Exception {
-        logger.info("Testing constraints: OnlyOneEmailClaimIsDefined, OnlyOneUsernameClaimIsDefined");
+        log.info("Testing constraints: OnlyOneEmailClaimIsDefined, OnlyOneUsernameClaimIsDefined");
 
         final EntityType entity = newEntityTypeBuilder()
                 .withName("entity")
@@ -408,7 +407,7 @@ public class EsmValidationAccesspointTest {
         useEntityType(entity)
             .withAttributes(name, email, name2, email2)
             .build();
-        
+
         DataMember nameMapping = newDataMemberBuilder()
                 .withName("id")
                 .withDataType(str)
@@ -427,7 +426,7 @@ public class EsmValidationAccesspointTest {
         useDataMember(emailMapping)
             .withBinding(email)
             .build();
-        
+
         DataMember nameMapping2 = newDataMemberBuilder()
                 .withName("id2")
                 .withDataType(str)
@@ -464,7 +463,7 @@ public class EsmValidationAccesspointTest {
         useTransferObjectType(ap)
                 .withActorType(actor)
                 .build();
-        
+
         final Model model = newModelBuilder()
                 .withName("model")
                 .withElements(Arrays.asList(entity, ap, actor, str))
@@ -475,10 +474,10 @@ public class EsmValidationAccesspointTest {
                 "OnlyOneUsernameClaimIsDefined|Only one USERNAME claim can be defined, but actor type actor has more than one: AP.email2, AP.id2"),
                 null);
     }
-    
+
        @Test
         void testPrincipalHasNoRelationsAndOperations() throws Exception {
-           logger.info("Testing critique: PrincipalHasNoRelationsAndOperations");
+           log.info("Testing critique: PrincipalHasNoRelationsAndOperations");
 
             final EntityType entity = newEntityTypeBuilder()
                     .withName("entity")
@@ -527,7 +526,7 @@ public class EsmValidationAccesspointTest {
             useTransferObjectType(ap)
                     .withActorType(actor)
                     .build();
-            
+
             final EntityType target = newEntityTypeBuilder()
                     .withName("target")
                     .build();
@@ -538,7 +537,7 @@ public class EsmValidationAccesspointTest {
                     .withName("targetMapping")
                     .withMapping(newMappingBuilder().withTarget(target).build())
                     .build();
-            
+
             OneWayRelationMember relation = newOneWayRelationMemberBuilder()
                     .withName("target")
                     .withLower(1)
@@ -547,7 +546,7 @@ public class EsmValidationAccesspointTest {
                     .build();
             relation.setBinding(relation);
             useEntityType(entity).withRelations(relation).build();
-            
+
             OneWayRelationMember relationMapping = newOneWayRelationMemberBuilder()
                     .withName("target")
                     .withRelationKind(RelationKind.AGGREGATION)
@@ -558,7 +557,7 @@ public class EsmValidationAccesspointTest {
                     .build();
             relationMapping.setBinding(relation);
             useTransferObjectType(ap).withRelations(relationMapping).build();
-            
+
             final Model model = newModelBuilder()
                     .withName("model")
                     .withElements(Arrays.asList(entity, target, targetMapping, ap, actor, str))
@@ -572,7 +571,7 @@ public class EsmValidationAccesspointTest {
 
     @Test
     void testAccessTargetMustBeMapped() throws Exception {
-        logger.info("Testing constraint: AccessTargetMustBeMapped");
+        log.info("Testing constraint: AccessTargetMustBeMapped");
 
         final EntityType entity = newEntityTypeBuilder()
                 .withName("entity")
