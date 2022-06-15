@@ -1,9 +1,11 @@
 package hu.blackbelt.judo.meta.esm.osgi.itest;
 
-import hu.blackbelt.epsilon.runtime.execution.impl.StringBuilderLogger;
+import hu.blackbelt.epsilon.runtime.execution.api.Log;
+import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
 import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.osgi.utils.osgi.api.BundleTrackerManager;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.ops4j.pax.exam.Configuration;
@@ -13,14 +15,13 @@ import org.ops4j.pax.exam.spi.reactors.ExamReactorStrategy;
 import org.ops4j.pax.exam.spi.reactors.PerClass;
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.Constants;
-import org.osgi.service.log.LoggerFactory;
 
 import javax.inject.Inject;
 import java.io.*;
 import java.net.MalformedURLException;
 
-import static hu.blackbelt.judo.meta.esm.osgi.itest.KarafFeatureProvider.*;
-import static org.junit.Assert.assertFalse;
+import static hu.blackbelt.judo.meta.esm.osgi.itest.KarafFeatureProvider.karafConfig;
+import static hu.blackbelt.judo.meta.esm.osgi.itest.KarafFeatureProvider.testTargetDir;
 import static org.ops4j.pax.exam.CoreOptions.*;
 import static org.ops4j.pax.exam.OptionUtils.combine;
 import static org.ops4j.pax.tinybundles.core.TinyBundles.bundle;
@@ -28,12 +29,10 @@ import static org.ops4j.pax.tinybundles.core.TinyBundles.withBnd;
 
 @RunWith(PaxExam.class)
 @ExamReactorStrategy(PerClass.class)
+@Slf4j
 public class EsmModelLoadITest {
 
     private static final String DEMO = "northwind-esm";
-
-    @Inject
-    LoggerFactory log;
 
     @Inject
     protected BundleTrackerManager bundleTrackerManager;
@@ -73,16 +72,9 @@ public class EsmModelLoadITest {
     }
 
     @Test
-    public void testModelValidation() {
-        StringBuilderLogger logger = new StringBuilderLogger(StringBuilderLogger.LogLevel.DEBUG);
-        try {
-            EsmEpsilonValidator.validateEsm(logger,
-                    esmModel,
-                    EsmEpsilonValidator.calculateEsmValidationScriptURI());
-
-        } catch (Exception e) {
-            log.getLogger(EsmModelLoadITest.class).error(logger.getBuffer());
-            assertFalse(true);
+    public void testModelValidation() throws Exception {
+        try (Log bufferedLog = new BufferedSlf4jLogger(log)) {
+            EsmEpsilonValidator.validateEsm(bufferedLog, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI());
         }
     }
 }
