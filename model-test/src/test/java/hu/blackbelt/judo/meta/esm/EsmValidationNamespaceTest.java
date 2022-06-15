@@ -14,10 +14,9 @@ import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.type.StringType;
 import hu.blackbelt.judo.meta.esm.type.util.builder.StringTypeBuilder;
+import lombok.extern.slf4j.Slf4j;
 import org.eclipse.emf.common.util.URI;
 import org.junit.jupiter.api.*;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.util.Collection;
 
@@ -26,9 +25,9 @@ import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilder
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.*;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
 
+@Slf4j
 public class EsmValidationNamespaceTest {
 
-    private static final Logger logger = LoggerFactory.getLogger(EsmValidationNamespaceTest.class);
     private final String createdSourceModelName = "urn:esm.judo-meta-esm";
     private EsmModel esmModel;
 
@@ -39,20 +38,20 @@ public class EsmValidationNamespaceTest {
 
     private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
         try {
-            logger.debug("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
+            log.debug("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
             Assertions.assertTrue(esmModel.isValid());
-            try (Log log = new BufferedSlf4jLogger(logger)) {
-                EsmEpsilonValidator.validateEsm(log, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
+            try (Log bufferedLogger = new BufferedSlf4jLogger(log)) {
+                EsmEpsilonValidator.validateEsm(bufferedLogger, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
                                                 expectedErrors, expectedWarnings);
             }
         } catch (EvlScriptExecutionException ex) {
-            logger.error("EVL failed", ex);
-            logger.error("\u001B[31m - expected errors: {}\u001B[0m", expectedErrors);
-            logger.error("\u001B[31m - unexpected errors: {}\u001B[0m", ex.getUnexpectedErrors());
-            logger.error("\u001B[31m - errors not found: {}\u001B[0m", ex.getErrorsNotFound());
-            logger.error("\u001B[33m - expected warnings: {}\u001B[0m", expectedWarnings);
-            logger.error("\u001B[33m - unexpected warnings: {}\u001B[0m", ex.getUnexpectedWarnings());
-            logger.error("\u001B[33m - warnings not found: {}\u001B[0m", ex.getWarningsNotFound());
+            log.error("EVL failed", ex);
+            log.error("\u001B[31m - expected errors: {}\u001B[0m", expectedErrors);
+            log.error("\u001B[31m - unexpected errors: {}\u001B[0m", ex.getUnexpectedErrors());
+            log.error("\u001B[31m - errors not found: {}\u001B[0m", ex.getErrorsNotFound());
+            log.error("\u001B[33m - expected warnings: {}\u001B[0m", expectedWarnings);
+            log.error("\u001B[33m - unexpected warnings: {}\u001B[0m", ex.getUnexpectedWarnings());
+            log.error("\u001B[33m - warnings not found: {}\u001B[0m", ex.getWarningsNotFound());
             throw ex;
         }
     }
@@ -61,7 +60,7 @@ public class EsmValidationNamespaceTest {
 
     @Test
     void testStandaloneModelLoadedOnly() throws Exception {
-        logger.info("Testing constraint: StandaloneModelLoadedOnly");
+        log.info("Testing constraint: StandaloneModelLoadedOnly");
 
         Model a = newModelBuilder().withName("A").build();
         Model b = newModelBuilder().withName("B").build();
@@ -75,7 +74,7 @@ public class EsmValidationNamespaceTest {
 
     @Test
     public void testElementNameNotEmpty() throws Exception {
-        logger.info("Testing constraint: ElementNameNotEmpty");
+        log.info("Testing constraint: ElementNameNotEmpty");
         StringType stringType = newStringTypeBuilder().withName("").withMaxLength(255).build();
 
         Model m = ModelBuilder.create().withName("M").withElements(ImmutableList.of(stringType)).build();
@@ -87,7 +86,7 @@ public class EsmValidationNamespaceTest {
 
     @Test
     public void testNamedElementNameContainsValidCharacters() throws Exception {
-        logger.info("Testing constraint: NamedElementNameContainsValidCharacters");
+        log.info("Testing constraint: NamedElementNameContainsValidCharacters");
         StringType stringType = newStringTypeBuilder().withName("string$string").withMaxLength(255).build();
 
         Model m = ModelBuilder.create().withName("M").withElements(ImmutableList.of(stringType)).build();
@@ -100,7 +99,7 @@ public class EsmValidationNamespaceTest {
 
     @Test
     public void testNamedElementNameCannotContainSubsequentUnderscores() throws Exception {
-        logger.info("Testing constraint: NamedElementNameCannotContainSubsequentUnderscores");
+        log.info("Testing constraint: NamedElementNameCannotContainSubsequentUnderscores");
         StringType stringType = newStringTypeBuilder().withName("str__ing").withMaxLength(255).build();
 
         Model m = ModelBuilder.create().withName("M").withElements(ImmutableList.of(stringType)).build();
@@ -113,7 +112,7 @@ public class EsmValidationNamespaceTest {
 
     @Test
     public void testNamedElementNameFirstCharacterMustBeALetter() throws Exception {
-        logger.info("Testing constraint: NamedElementNameFirstCharacterMustBeALetter");
+        log.info("Testing constraint: NamedElementNameFirstCharacterMustBeALetter");
         StringType stringType = newStringTypeBuilder().withName("0string").withMaxLength(255).build();
 
         Model m = ModelBuilder.create().withName("M").withElements(ImmutableList.of(stringType)).build();
@@ -125,7 +124,7 @@ public class EsmValidationNamespaceTest {
 
     @Test
     public void testNamedElementNameLastCharacterCannotBeUnderscore() throws Exception {
-        logger.info("Testing constraint: NamedElementNameLastCharacterCannotBeUnderscore");
+        log.info("Testing constraint: NamedElementNameLastCharacterCannotBeUnderscore");
         StringType stringType = newStringTypeBuilder().withName("string_").withMaxLength(255).build();
         Model m = ModelBuilder.create().withName("M").withElements(ImmutableList.of(stringType)).build();
         esmModel.addContent(m);
@@ -135,7 +134,7 @@ public class EsmValidationNamespaceTest {
 
     @Test
     public void testNamedElementHasContainer() throws Exception {
-        logger.info("Testing constraint: NamedElementHasContainer");
+        log.info("Testing constraint: NamedElementHasContainer");
         Package p = PackageBuilder.create().withName("p").build();
 
         esmModel.addContent(p);
@@ -145,7 +144,7 @@ public class EsmValidationNamespaceTest {
 
     @Test
     public void testNamedElementIsUniqueInItsContainer() throws Exception {
-        logger.info("Testing constraint: NamedElementIsUniqueInItsContainer");
+        log.info("Testing constraint: NamedElementIsUniqueInItsContainer");
 
         StringType s = StringTypeBuilder.create().withName("S").withMaxLength(255).build();
         DataMember x1 = newDataMemberBuilder().withDataType(s).withName("x1").withIdentifier(true).build();

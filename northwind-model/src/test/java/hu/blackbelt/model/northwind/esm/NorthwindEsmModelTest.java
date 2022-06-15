@@ -13,8 +13,8 @@ public class NorthwindEsmModelTest {
     @Test
     public void testModelIsValid() throws Exception {
     	EsmModel esmModel = NorthwindEsmModel.fullDemo();
-        try (Log logger = new BufferedSlf4jLogger(log)) {
-            EsmEpsilonValidator.validateEsm(logger, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI());
+        try (Log bufferedLog = new BufferedSlf4jLogger(log)) {
+            EsmEpsilonValidator.validateEsm(bufferedLog, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI());
         }
     }
 }

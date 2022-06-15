@@ -14,10 +14,9 @@ import hu.blackbelt.judo.meta.esm.structure.*;
 import hu.blackbelt.judo.meta.esm.type.BooleanType;
 import hu.blackbelt.judo.meta.esm.type.StringType;
 import hu.blackbelt.judo.meta.esm.ui.*;
+import lombok.extern.slf4j.Slf4j;
 import org.eclipse.emf.common.util.URI;
 import org.junit.jupiter.api.*;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.util.Arrays;
 import java.util.Collection;
@@ -31,9 +30,9 @@ import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newBoole
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.ui.util.builder.UiBuilders.*;
 
+@Slf4j
 public class EsmValidationUITest {
 
-    private static final Logger logger = LoggerFactory.getLogger(EsmValidationUITest.class);
     private final String createdSourceModelName = "urn:esm.judo-meta-esm";
     private EsmModel esmModel;
 
@@ -44,33 +43,33 @@ public class EsmValidationUITest {
 
     private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
         try {
-            logger.debug("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
+            log.debug("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
             Assertions.assertTrue(esmModel.isValid());
-            try (Log log = new BufferedSlf4jLogger(logger)) {
-                EsmEpsilonValidator.validateEsm(log, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
+            try (Log bufferedLog = new BufferedSlf4jLogger(log)) {
+                EsmEpsilonValidator.validateEsm(bufferedLog, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
                                                 expectedErrors, expectedWarnings);
             }
         } catch (EvlScriptExecutionException ex) {
-            logger.error("EVL failed", ex);
-            logger.error("\u001B[31m - expected errors: {}\u001B[0m", expectedErrors);
-            logger.error("\u001B[31m - unexpected errors: {}\u001B[0m", ex.getUnexpectedErrors());
-            logger.error("\u001B[31m - errors not found: {}\u001B[0m", ex.getErrorsNotFound());
-            logger.error("\u001B[33m - expected warnings: {}\u001B[0m", expectedWarnings);
-            logger.error("\u001B[33m - unexpected warnings: {}\u001B[0m", ex.getUnexpectedWarnings());
-            logger.error("\u001B[33m - warnings not found: {}\u001B[0m", ex.getWarningsNotFound());
+            log.error("EVL failed", ex);
+            log.error("\u001B[31m - expected errors: {}\u001B[0m", expectedErrors);
+            log.error("\u001B[31m - unexpected errors: {}\u001B[0m", ex.getUnexpectedErrors());
+            log.error("\u001B[31m - errors not found: {}\u001B[0m", ex.getErrorsNotFound());
+            log.error("\u001B[33m - expected warnings: {}\u001B[0m", expectedWarnings);
+            log.error("\u001B[33m - unexpected warnings: {}\u001B[0m", ex.getUnexpectedWarnings());
+            log.error("\u001B[33m - warnings not found: {}\u001B[0m", ex.getWarningsNotFound());
             throw ex;
         }
     }
 
     @Test
     void testForms() throws Exception {
-        logger.info("Testing constraint: DataFeatureInTableIsValid");
+        log.info("Testing constraint: DataFeatureInTableIsValid");
 
         StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
 
         EntityType other = newEntityTypeBuilder().withName("other").build();
         other.setMapping(newMappingBuilder().withTarget(other).build());
-        
+
         DataMember attribute0 = newDataMemberBuilder().withName("attribute0").withDataType(str).withIdentifier(true).build();
         attribute0.setBinding(attribute0);
         other.getAttributes().add(attribute0);
@@ -156,12 +155,12 @@ public class EsmValidationUITest {
                 .build();
 
         esmModel.addContent(m);
-        
+
         EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
             r.setRangeType(RangeType.DERIVED);
             r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
         });
-        
+
         runEpsilon(ImmutableList.of(
                 "OperationIsValid|Operation: operation3 of operation form M::entityType::form::operation3 must belong to the root type: entityType",
                 "DataFeatureInTableIsValid|Attribute: attribute3 of data column M::entityType::table::attribute3 must belong to the root type: entityType",
@@ -171,17 +170,17 @@ public class EsmValidationUITest {
                         "RelationFeatureTargetShouldHaveTableIfTargetDefinedTabular|Relation feature of target defined tabular: relation3 should reference a transfer object type with table.",
                         "AtLeastOneActorIsDefined|At least one Actor should be defined."));
     }
-    
+
     @Test
     void testWidgets() throws Exception {
-        logger.info("Testing constraint: DataFeatureIsMappedToOneDataField, OperationIsMappedToOneOperationForm, RelationFeatureIsMappedToOneReferenceField");
-        
+        log.info("Testing constraint: DataFeatureIsMappedToOneDataField, OperationIsMappedToOneOperationForm, RelationFeatureIsMappedToOneReferenceField");
+
         StringType str = newStringTypeBuilder().withName("string").withMaxLength(8).build();
-        
+
         final String MODEL_NAME = "Model";
         final String ENTITY_TYPE_NAME_1 = "E1";
         final String ENTITY_TYPE_NAME_2 = "E2";
-        
+
         final EntityType e1 = newEntityTypeBuilder()
                 .withName(ENTITY_TYPE_NAME_1)
                 .withCreateable(false)
@@ -196,7 +195,7 @@ public class EsmValidationUITest {
                 .withDeleteable(false)
                 .build();
         useEntityType(e2).withMappedEntity(e2).build();
-        
+
         Operation op1 = newOperationBuilder().withName("operation1").withBinding("").withOperationType(OperationType.INSTANCE).withCustomImplementation(false)
                 .withBody("//todo").build();
         useEntityType(e1).withOperations(op1).build();
@@ -212,7 +211,7 @@ public class EsmValidationUITest {
                 .build();
         relation1.setBinding(relation1);
         useEntityType(e1).withRelations(relation1).build();
-        
+
         DataMember attribute1 = newDataMemberBuilder()
                 .withName("attribute1")
                 .withMemberType(MemberType.STORED)
@@ -221,7 +220,7 @@ public class EsmValidationUITest {
                 .build();
         attribute1.setBinding(attribute1);
         useEntityType(e1).withAttributes(attribute1).build();
-        
+
         DataMember attribute = newDataMemberBuilder()
                 .withName("attribute")
                 .withMemberType(MemberType.STORED)
@@ -230,7 +229,7 @@ public class EsmValidationUITest {
                 .build();
         attribute.setBinding(attribute);
         useEntityType(e2).withAttributes(attribute).build();
-        
+
         TabularReferenceField tabular1 = newTabularReferenceFieldBuilder().withName(relation1.getName())
                 .withLabel(relation1.getName().toUpperCase()).withRelationFeature(relation1).withCol(12)
                 .withColumns(newDataColumnBuilder().withName(attribute.getName())
@@ -241,13 +240,13 @@ public class EsmValidationUITest {
                 .withColumns(newDataColumnBuilder().withName(attribute.getName())
                     .withVisible(true).withDataFeature(attribute).build())
                 .withTargetDefinedTabular(false).build();
-        
+
         DataField dataField1 = newDataFieldBuilder().withName(attribute1.getName()+ "Field").withDataFeature(attribute1).build();
         DataField dataField2 = newDataFieldBuilder().withName(attribute1.getName()+ "Field").withDataFeature(attribute1).build();
-        
+
         OperationForm opForm1 = newOperationFormBuilder().withName(op1.getName()).withOperation(op1.getName()).build();
         OperationForm opForm2 = newOperationFormBuilder().withName(op1.getName()).withOperation(op1.getName()).build();
-        
+
         TransferObjectForm form = newTransferObjectFormBuilder()
                 .withName(e1.getName() + "Form")
                 .withFrame(false)
@@ -266,9 +265,9 @@ public class EsmValidationUITest {
 
         final Model model = newModelBuilder().withName(MODEL_NAME)
                 .withElements(e1, e2, str).build();
-        
+
         esmModel.addContent(model);
-        
+
         runEpsilon(ImmutableList.of(
                 "DataFeatureIsMappedToOneDataField|Attribute: attribute1 of data field Model::E1::E1Form::g1::g2::attribute1 is referenced by other data fields.",
                 "DataFeatureIsMappedToOneDataField|Attribute: attribute1 of data field Model::E1::E1Form::attribute1 is referenced by other data fields.",
@@ -281,7 +280,7 @@ public class EsmValidationUITest {
 
     @Test
     void testConfirmationTypeAndEnabledBy() throws Exception {
-        logger.info("Testing constraint: ConfirmationConditionIsSet, ConfirmationConditionIsValid, ConfirmationConditionIsBooleanType, ConfirmationMessageIsSetForConditional, ConfirmationMessageIsSetForMandatory, EnabledByIsValid, EnabledByIsBooleanType");
+        log.info("Testing constraint: ConfirmationConditionIsSet, ConfirmationConditionIsValid, ConfirmationConditionIsBooleanType, ConfirmationMessageIsSetForConditional, ConfirmationMessageIsSetForMandatory, EnabledByIsValid, EnabledByIsBooleanType");
 
         StringType str = newStringTypeBuilder().withName("string").withMaxLength(8).build();
         BooleanType booleanType = newBooleanTypeBuilder().withName("bool").build();
@@ -418,10 +417,10 @@ public class EsmValidationUITest {
                 "EnabledByIsValid|Enabled By condition must be an attribute of the root type: E1 (component: Model::E1::E1View::enabler)"),
                 null);
     }
-    
+
     @Test
     void testExposedTransferObjectTableHasColumns() throws Exception {
-        logger.info("Testing constraints: ExposedTransferObjectTableHasColumns");
+        log.info("Testing constraints: ExposedTransferObjectTableHasColumns");
 
         StringType str = newStringTypeBuilder()
                 .withName("numeric")
@@ -435,7 +434,7 @@ public class EsmValidationUITest {
         useDataMember(name)
             .withBinding(name)
             .build();
-        
+
         final EntityType entity = newEntityTypeBuilder()
                 .withName("entity")
                 .build();
@@ -443,7 +442,7 @@ public class EsmValidationUITest {
                 .withMapping(newMappingBuilder().withTarget(entity).build())
                 .withAttributes(name)
                 .build();
-        
+
         DataMember nameMapping = newDataMemberBuilder()
                 .withName("id")
                 .withDataType(str)
@@ -470,7 +469,7 @@ public class EsmValidationUITest {
                         .withTarget(object)
                         .build())
                 .build();
-        
+
         final Model model = newModelBuilder()
                 .withName("model")
                 .withElements(Arrays.asList(entity, object, actor, str))

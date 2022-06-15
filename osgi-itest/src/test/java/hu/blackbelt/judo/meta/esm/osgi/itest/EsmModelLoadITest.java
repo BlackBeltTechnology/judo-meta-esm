@@ -2,7 +2,6 @@ package hu.blackbelt.judo.meta.esm.osgi.itest;
 
 import hu.blackbelt.epsilon.runtime.execution.api.Log;
 import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
-import hu.blackbelt.epsilon.runtime.execution.impl.LogLevel;
 import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.osgi.utils.osgi.api.BundleTrackerManager;
@@ -74,8 +73,8 @@ public class EsmModelLoadITest {
 
     @Test
     public void testModelValidation() throws Exception {
-        try (Log logger = new BufferedSlf4jLogger(log)) {
-            EsmEpsilonValidator.validateEsm(logger, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI());
+        try (Log bufferedLog = new BufferedSlf4jLogger(log)) {
+            EsmEpsilonValidator.validateEsm(bufferedLog, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI());
         }
     }
 }

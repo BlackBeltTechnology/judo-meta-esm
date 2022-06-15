@@ -5,7 +5,6 @@ import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import lombok.extern.slf4j.Slf4j;
 
-import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 
@@ -17,14 +16,12 @@ import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.loadEsmModel;
 @Slf4j
 public class NorthwindEsmModel {
 
-    public static EsmModel fullDemo() throws URISyntaxException, IOException, EsmModel.EsmValidationException {
+    public static EsmModel fullDemo() throws Exception {
         EsmModel esmModel = loadEsmModel(esmLoadArgumentsBuilder()
                 .name("northwind")
                 .uri(org.eclipse.emf.common.util.URI.createURI(getNorthwindEsmModelUri().toString())));
-        try (Log logger = new BufferedSlf4jLogger(log)) {
-            validateEsm(logger, esmModel, calculateEsmValidationScriptURI());
-        } catch (Exception e) {
-            throw new RuntimeException(e);
+        try (Log bufferedLog = new BufferedSlf4jLogger(log)) {
+            validateEsm(bufferedLog, esmModel, calculateEsmValidationScriptURI());
         }
         return esmModel;
     }

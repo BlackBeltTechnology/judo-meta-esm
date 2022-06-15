@@ -11,10 +11,9 @@ import hu.blackbelt.judo.meta.esm.runtime.*;
 import hu.blackbelt.judo.meta.esm.structure.*;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
 import hu.blackbelt.judo.meta.esm.type.StringType;
+import lombok.extern.slf4j.Slf4j;
 import org.eclipse.emf.common.util.URI;
 import org.junit.jupiter.api.*;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -26,9 +25,9 @@ import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilder
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newNumericTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
 
+@Slf4j
 public class EsmValidationOperationTest {
 
-    private static final Logger logger = LoggerFactory.getLogger(EsmValidationOperationTest.class);
     private final String createdSourceModelName = "urn:esm.judo-meta-esm";
     private EsmModel esmModel;
 
@@ -39,33 +38,33 @@ public class EsmValidationOperationTest {
 
     private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
         try {
-            logger.debug("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
+            log.debug("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
             Assertions.assertTrue(esmModel.isValid());
-            try (Log log = new BufferedSlf4jLogger(logger)) {
-                EsmEpsilonValidator.validateEsm(log, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
+            try (Log bufferedLogger = new BufferedSlf4jLogger(log)) {
+                EsmEpsilonValidator.validateEsm(bufferedLogger, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
                                                 expectedErrors, expectedWarnings);
             }
         } catch (EvlScriptExecutionException ex) {
-            logger.error("EVL failed", ex);
-            logger.error("\u001B[31m - expected errors: {}\u001B[0m", expectedErrors);
-            logger.error("\u001B[31m - unexpected errors: {}\u001B[0m", ex.getUnexpectedErrors());
-            logger.error("\u001B[31m - errors not found: {}\u001B[0m", ex.getErrorsNotFound());
-            logger.error("\u001B[33m - expected warnings: {}\u001B[0m", expectedWarnings);
-            logger.error("\u001B[33m - unexpected warnings: {}\u001B[0m", ex.getUnexpectedWarnings());
-            logger.error("\u001B[33m - warnings not found: {}\u001B[0m", ex.getWarningsNotFound());
+            log.error("EVL failed", ex);
+            log.error("\u001B[31m - expected errors: {}\u001B[0m", expectedErrors);
+            log.error("\u001B[31m - unexpected errors: {}\u001B[0m", ex.getUnexpectedErrors());
+            log.error("\u001B[31m - errors not found: {}\u001B[0m", ex.getErrorsNotFound());
+            log.error("\u001B[33m - expected warnings: {}\u001B[0m", expectedWarnings);
+            log.error("\u001B[33m - unexpected warnings: {}\u001B[0m", ex.getUnexpectedWarnings());
+            log.error("\u001B[33m - warnings not found: {}\u001B[0m", ex.getWarningsNotFound());
             throw ex;
         }
     }
 
     @Test
     void testAbstractOperationBelongsToAbstractEntityType() throws Exception {
-        logger.info("Testing constraint: AbstractOperationBelongsToAbstractEntityType");
-        
+        log.info("Testing constraint: AbstractOperationBelongsToAbstractEntityType");
+
         NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(7).withScale(0).build();
         EntityType entityType = newEntityTypeBuilder().withName("entityType").build();
         entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
         decorateWithIdAttribute(entityType, numeric);
-        
+
         Operation operation = newOperationBuilder().withName("operation")
                 .withOperationType(OperationType.ABSTRACT).withCustomImplementation(false).withBinding("")
                 .build();
@@ -77,14 +76,14 @@ public class EsmValidationOperationTest {
         runEpsilon(ImmutableList.of("AbstractOperationBelongsToAbstractEntityType|Container of abstract operation: entityType.operation must be an abstract entity type"),
                 null);
     }
-    
+
     @Test
     void testAbstractOperationIsValid() throws Exception {
-        logger.info("Testing constraint: AbstractOperationIsValid,AbstractOperationCannotHaveImplementation,OperationInEntityTypeIsNotBound");
-        
+        log.info("Testing constraint: AbstractOperationIsValid,AbstractOperationCannotHaveImplementation,OperationInEntityTypeIsNotBound");
+
         EntityType grandParent = newEntityTypeBuilder().withName("grandParent").withAbstract_(true).build();
         grandParent.setMapping(newMappingBuilder().withTarget(grandParent).build());
-        
+
         Operation nonAbstract1 = newOperationBuilder().withName("operation1")
                 .withOperationType(OperationType.INSTANCE)
                 .withCustomImplementation(false)
@@ -92,14 +91,14 @@ public class EsmValidationOperationTest {
                 .withBinding("")
                 .build();
         grandParent.getOperations().add(nonAbstract1);
-        
+
         EntityType parent1 = newEntityTypeBuilder().withName("parent1").withAbstract_(true).build();
         parent1.setMapping(newMappingBuilder().withTarget(parent1).build());
         parent1.getGeneralizations().add(newGeneralizationBuilder().withTarget(grandParent).build());
-        
+
         EntityType parent2 = newEntityTypeBuilder().withName("parent2").withAbstract_(true).build();
         parent2.setMapping(newMappingBuilder().withTarget(parent2).build());
-        
+
         Operation nonAbstract2 = newOperationBuilder().withName("operation2")
                 .withOperationType(OperationType.INSTANCE).withCustomImplementation(false)
                 .withBody("//todo")
@@ -111,7 +110,7 @@ public class EsmValidationOperationTest {
         child.getGeneralizations().addAll(ImmutableList.of(
                 newGeneralizationBuilder().withTarget(parent1).build(),
                 newGeneralizationBuilder().withTarget(parent2).build()));
-        
+
         Operation abstract1 = newOperationBuilder().withName("operation1")
                 .withOperationType(OperationType.ABSTRACT).withCustomImplementation(false)
                 .withBody("//todo")
@@ -152,14 +151,14 @@ public class EsmValidationOperationTest {
                         "AbstractTypeHasNonAbstractSubType|Abstract type: parent2 should have a non abstract sub type.",
                         "AtLeastOneActorIsDefined|At least one Actor should be defined."));
     }
-    
+
     @Test
     void testOperationInEntityTypeIsValid() throws Exception {
-        logger.info("Testing constraint: NonAbstractOperationHasImplementation,OperationInEntityTypeIsNotBound");
-        
+        log.info("Testing constraint: NonAbstractOperationHasImplementation,OperationInEntityTypeIsNotBound");
+
         EntityType entity = newEntityTypeBuilder().withName("entity").withAbstract_(true).build();
         entity.setMapping(newMappingBuilder().withTarget(entity).build());
-        
+
         Operation operation1 = newOperationBuilder().withName("operation1")
                 .withOperationType(OperationType.INSTANCE).withCustomImplementation(false).withBinding("").withBody("").build();
         entity.getOperations().add(operation1);
@@ -172,15 +171,15 @@ public class EsmValidationOperationTest {
                 ImmutableList.of("AbstractTypeHasNonAbstractSubType|Abstract type: entity should have a non abstract sub type.",
                         "AtLeastOneActorIsDefined|At least one Actor should be defined."));
     }
-    
+
     @Test
     void testOperationInTransferObjectTypeIsValid() throws Exception {
-        logger.info("Testing constraint: UnmappedTransferObjectTypeHasStaticOperations,MappedTransferObjectTypeHasStaticOrBoundOperations");
-        
+        log.info("Testing constraint: UnmappedTransferObjectTypeHasStaticOperations,MappedTransferObjectTypeHasStaticOrBoundOperations");
+
         NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(7).withScale(0).build();
-        
+
         TransferObjectType unmapped = newTransferObjectTypeBuilder().withName("unmapped").build();
-        
+
         Operation operation1 = newOperationBuilder().withName("operation1")
                 .withOperationType(OperationType.INSTANCE)
                 .withCustomImplementation(true)
@@ -195,12 +194,12 @@ public class EsmValidationOperationTest {
                 .withBody("")
                 .build();
         unmapped.getOperations().add(operation2);
-        
+
         EntityType entity = newEntityTypeBuilder().withName("entity").build();
         entity.setMapping(newMappingBuilder().withTarget(entity).build());
         decorateWithIdAttribute(entity, numeric);
         TransferObjectType mapped = newTransferObjectTypeBuilder().withName("mapped").withMapping(newMappingBuilder().withTarget(entity).build()).build();
-        
+
         Operation operation3 = newOperationBuilder().withName("operation3")
                 .withOperationType(OperationType.MAPPED).withCustomImplementation(true).withBinding("").build();
         mapped.getOperations().add(operation3);
@@ -219,19 +218,19 @@ public class EsmValidationOperationTest {
                         "AtLeastOneActorIsDefined|At least one Actor should be defined."
                         ));
     }
-    
+
     @Test
     void testBindingIsValid() throws Exception {
-        logger.info("Testing constraint: StaticBindingIsValid, NonStaticBindingIsValid");
-        
+        log.info("Testing constraint: StaticBindingIsValid, NonStaticBindingIsValid");
+
         TransferObjectType type1 = newTransferObjectTypeBuilder()
                 .withName("type1")
                 .build();
-        
+
         TransferObjectType type2 = newTransferObjectTypeBuilder()
                 .withName("type2")
                 .build();
-        
+
         EntityType other = newEntityTypeBuilder().withName("other").withAbstract_(true).build();
         other.setMapping(newMappingBuilder().withTarget(other).build());
         EntityType otherImpl = newEntityTypeBuilder().withName("otherImpl")
@@ -246,10 +245,10 @@ public class EsmValidationOperationTest {
         otherImpl.setMapping(newMappingBuilder().withTarget(otherImpl).build());
 
         TransferObjectType unmapped = newTransferObjectTypeBuilder().withName("unmapped").build();
-        
+
         EntityType entity = newEntityTypeBuilder().withName("entity").withAbstract_(true).build();
         entity.setMapping(newMappingBuilder().withTarget(entity).build());
-        
+
         TransferObjectType mapped = newTransferObjectTypeBuilder().withName("mapped").withMapping(newMappingBuilder().withTarget(entity).build()).build();
 
         EntityType entityImpl = newEntityTypeBuilder().withName("entityImpl")
@@ -267,14 +266,14 @@ public class EsmValidationOperationTest {
                 .withBody("")
                 .build();
         other.getOperations().add(op1);
-        
+
         Operation bound1 = newOperationBuilder().withName("bound1")
                 .withOperationType(OperationType.MAPPED)
                 .withCustomImplementation(false)
                 .withBody("")
                 .withBinding(op1.getFQName()).build();
         mapped.getOperations().add(bound1);
-        
+
         Operation op2 = newOperationBuilder()
                 .withName("operation2")
                 .withOperationType(OperationType.INSTANCE)
@@ -284,7 +283,7 @@ public class EsmValidationOperationTest {
                 .withBody("//todo")
                 .build();
         other.getOperations().add(op2);
-        
+
         Operation bound2 = newOperationBuilder()
                 .withName("bound2")
                 .withOperationType(OperationType.MAPPED)
@@ -294,7 +293,7 @@ public class EsmValidationOperationTest {
                 .withInput(newParameterBuilder().withName("input").withLower(2).withUpper(3).withTarget(type1).build())
                 .build();
         mapped.getOperations().add(bound2);
-        
+
         Operation op2a = newOperationBuilder()
                 .withName("operation2a")
                 .withOperationType(OperationType.INSTANCE)
@@ -304,7 +303,7 @@ public class EsmValidationOperationTest {
                 .withBody("//todo")
                 .build();
         entity.getOperations().add(op2a);
-        
+
         Operation bound2a = newOperationBuilder()
                 .withName("bound2a")
                 .withOperationType(OperationType.MAPPED)
@@ -314,7 +313,7 @@ public class EsmValidationOperationTest {
                 .withInput(newParameterBuilder().withName("input").withLower(2).withUpper(3).withTarget(type1).build())
                 .build();
         mapped.getOperations().add(bound2a);
-        
+
         Operation op2b = newOperationBuilder()
                 .withName("operation2b")
                 .withOperationType(OperationType.INSTANCE)
@@ -324,7 +323,7 @@ public class EsmValidationOperationTest {
                 .withBody("//todo")
                 .build();
         entity.getOperations().add(op2b);
-        
+
         Operation bound2b = newOperationBuilder()
                 .withName("bound2b")
                 .withOperationType(OperationType.MAPPED)
@@ -334,7 +333,7 @@ public class EsmValidationOperationTest {
                 .withOutput(newParameterBuilder().withName("output").withTarget(type2).build())
                 .build();
         mapped.getOperations().add(bound2b);
-        
+
         Operation op2c = newOperationBuilder()
                 .withName("operation2c")
                 .withOperationType(OperationType.INSTANCE)
@@ -344,7 +343,7 @@ public class EsmValidationOperationTest {
                 .withBody("//todo")
                 .build();
         entity.getOperations().add(op2c);
-        
+
         Operation bound2c = newOperationBuilder()
                 .withName("bound2c")
                 .withOperationType(OperationType.MAPPED)
@@ -355,7 +354,7 @@ public class EsmValidationOperationTest {
                             newParameterBuilder().withName("fault2").withTarget(type2).withLower(1).withUpper(1).build()))
                 .build();
         mapped.getOperations().add(bound2c);
-        
+
         Operation op2d = newOperationBuilder()
                 .withName("operation2d")
                 .withOperationType(OperationType.STATIC)
@@ -364,7 +363,7 @@ public class EsmValidationOperationTest {
                 .withBody("//todo")
                 .build();
         entity.getOperations().add(op2d);
-        
+
         Operation bound2d = newOperationBuilder()
                 .withName("bound2d")
                 .withOperationType(OperationType.MAPPED)
@@ -383,7 +382,7 @@ public class EsmValidationOperationTest {
                 .withBody("//todo")
                 .build();
         unmapped.getOperations().add(op3a);
-        
+
         Operation bound3a = newOperationBuilder()
                 .withName("bound3a")
                 .withOperationType(OperationType.MAPPED)
@@ -393,7 +392,7 @@ public class EsmValidationOperationTest {
                 .withInput(newParameterBuilder().withName("input").withLower(2).withUpper(3).withTarget(type1).build())
                 .build();
         mapped.getOperations().add(bound3a);
-        
+
         Operation op3b = newOperationBuilder()
                 .withName("operation3b")
                 .withOperationType(OperationType.STATIC)
@@ -403,7 +402,7 @@ public class EsmValidationOperationTest {
                 .withBody("//todo")
                 .build();
         unmapped.getOperations().add(op3b);
-        
+
         Operation bound3b = newOperationBuilder()
                 .withName("bound3b")
                 .withOperationType(OperationType.MAPPED)
@@ -413,7 +412,7 @@ public class EsmValidationOperationTest {
                 .withOutput(newParameterBuilder().withName("output").withTarget(type2).build())
                 .build();
         mapped.getOperations().add(bound3b);
-        
+
         Operation op3c = newOperationBuilder()
                 .withName("operation3c")
                 .withOperationType(OperationType.STATIC)
@@ -423,7 +422,7 @@ public class EsmValidationOperationTest {
                 .withBody("//todo")
                 .build();
         unmapped.getOperations().add(op3c);
-        
+
         Operation bound3c = newOperationBuilder()
                 .withName("bound3c")
                 .withOperationType(OperationType.MAPPED)
@@ -434,7 +433,7 @@ public class EsmValidationOperationTest {
                             newParameterBuilder().withName("fault2").withTarget(type2).withLower(1).withUpper(1).build()))
                 .build();
         mapped.getOperations().add(bound3c);
-        
+
         Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(mapped,entity,unmapped,other,type1,type2,entityImpl, otherImpl, mappedImpl)).build();
 
         esmModel.addContent(m);
@@ -450,22 +449,22 @@ public class EsmValidationOperationTest {
                 "BindingOfMappedOperationIsValid|Binding of mapped operation: mapped.bound1 must be the name of a non static operation in the mapping of the referencing transfer object type"),
                 null);
     }
-    
+
     @Test
     void testOverridingWithValidParameters() throws Exception {
-        logger.info("Testing constraint: OverridingWithValidInputTarget");
+        log.info("Testing constraint: OverridingWithValidInputTarget");
 
         NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(7).withScale(0).build();
         EntityType mapping = newEntityTypeBuilder().withName("mapping").build();
         mapping.setMapping(newMappingBuilder().withTarget(mapping).build());
         decorateWithIdAttribute(mapping, numeric);
-        
+
         EntityType target = newEntityTypeBuilder()
                 .withName("target")
                 .build();
         target.setMapping(newMappingBuilder().withTarget(target).build());
         decorateWithIdAttribute(target, numeric);
-        
+
         EntityType wrongTarget = newEntityTypeBuilder()
                 .withName("wrongTarget")
                 .build();
@@ -485,7 +484,7 @@ public class EsmValidationOperationTest {
                 .withBody("//todo")
                 .withCustomImplementation(false)
                 .build();
-        
+
         Operation operation2 = newOperationBuilder().withName("operation2").withOperationType(OperationType.INSTANCE)
                 .withOutput(newParameterBuilder().withName("output").withTarget(target).build())
                 .withBinding("")
@@ -499,7 +498,7 @@ public class EsmValidationOperationTest {
                 .withBody("//todo")
                 .withCustomImplementation(false)
                 .build();
-        
+
         Operation operation3 = newOperationBuilder().withName("operation3").withOperationType(OperationType.INSTANCE)
                 .withInput(newParameterBuilder().withName("input").withTarget(target).build())
                 .withBinding("")
@@ -513,7 +512,7 @@ public class EsmValidationOperationTest {
                 .withBody("//todo")
                 .withCustomImplementation(false)
                 .build();
-        
+
         Operation operation4 = newOperationBuilder().withName("operation4").withOperationType(OperationType.INSTANCE)
                 .withOutput(newParameterBuilder().withName("output").withTarget(target).build())
                 .withBinding("")
@@ -527,7 +526,7 @@ public class EsmValidationOperationTest {
                 .withBody("//todo")
                 .withCustomImplementation(false)
                 .build();
-        
+
         Operation operation5 = newOperationBuilder().withName("operation5").withOperationType(OperationType.INSTANCE)
                 .withInput(newParameterBuilder().withName("input").withTarget(target).build())
                 .withBinding("")
@@ -538,7 +537,7 @@ public class EsmValidationOperationTest {
                 .withBody("//todo")
                 .withCustomImplementation(false)
                 .build();
-        
+
         Operation operation6 = newOperationBuilder().withName("operation6").withOperationType(OperationType.INSTANCE)
                 .withOutput(newParameterBuilder().withName("output").withTarget(target).build())
                 .withBinding("")
@@ -551,7 +550,7 @@ public class EsmValidationOperationTest {
                 .withBody("//todo")
                 .withCustomImplementation(false)
                 .build();
-        
+
         Operation operation7 = newOperationBuilder().withName("operation7").withOperationType(OperationType.INSTANCE)
                 .withFaults(ImmutableList.of(newParameterBuilder().withName("fault1").withTarget(target).withLower(1).withUpper(1).build(),
                         newParameterBuilder().withName("fault2").withTarget(target).build()))
@@ -567,7 +566,7 @@ public class EsmValidationOperationTest {
                 .withBody("//todo")
                 .withCustomImplementation(false)
                 .build();
-        
+
         Operation operation8 = newOperationBuilder().withName("operation8").withOperationType(OperationType.INSTANCE)
                 .withFaults(ImmutableList.of(newParameterBuilder().withName("fault1")
                             .withUpper(5).withTarget(target).build()))
@@ -582,7 +581,7 @@ public class EsmValidationOperationTest {
                 .withBody("//todo")
                 .withCustomImplementation(false)
                 .build();
-        
+
         Operation staticOp = newOperationBuilder().withName("static").withOperationType(OperationType.STATIC)
                 .withInput(newParameterBuilder().withName("input").withTarget(target).build())
                 .withBinding("")
@@ -625,14 +624,14 @@ public class EsmValidationOperationTest {
                 "FaultCardinalityIsValid|Cardinality of fault parameter: parent.operation8.fault1 must be 1..1"),
                 null);
     }
-    
+
     @Test
     void testInheritedNamesAndOperationNameAreUnique() throws Exception {
-        logger.info("Testing constraint: InheritedNamesAndOwnStaticOperationNameAreUnique");
+        log.info("Testing constraint: InheritedNamesAndOwnStaticOperationNameAreUnique");
 
         StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
         NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(7).withScale(0).build();
-        
+
         EntityType mapping = newEntityTypeBuilder().withName("mapping").build();
         mapping.setMapping(newMappingBuilder().withTarget(mapping).build());
         decorateWithIdAttribute(mapping, numeric);
@@ -642,7 +641,7 @@ public class EsmValidationOperationTest {
                 .withBody("//todo")
                 .build();
         mapping.getOperations().add(binding);
-        
+
         Operation staticBinding = newOperationBuilder().withName("staticBinding").withOperationType(OperationType.STATIC)
                 .withBinding("")
                 .withCustomImplementation(false)
@@ -655,9 +654,9 @@ public class EsmValidationOperationTest {
                 .withCustomImplementation(false)
                 .withBody("")
                 .build();
-        
+
         DataMember attribute = newDataMemberBuilder().withName("static").withDataType(str).withMemberType(MemberType.TRANSIENT).build();
-        
+
         Operation staticOp1 = newOperationBuilder().withName("static").withOperationType(OperationType.STATIC)
                 .withBinding("")
                 .withCustomImplementation(false)
@@ -688,28 +687,28 @@ public class EsmValidationOperationTest {
                 "InheritedNamesAndOwnStaticOperationNameAreUnique|Static operation: child.operation has the same name as inherited content(s)"),
                 null);
     }
-    
+
     @Test
     void testInitializerOperationIsValid() throws Exception {
-        logger.info("Testing constraint: InitializerOperationIsValid");
-        
+        log.info("Testing constraint: InitializerOperationIsValid");
+
         NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(7).withScale(0).build();
-        
+
         TransferObjectType type = newTransferObjectTypeBuilder()
                 .withName("type")
                 .build();
-        
+
         EntityType mapping = newEntityTypeBuilder().withName("mapping").build();
         mapping.setMapping(newMappingBuilder().withTarget(mapping).build());
         decorateWithIdAttribute(mapping, numeric);
-        
+
         Operation initOne = newOperationBuilder().withName("initOne").withOperationType(OperationType.INSTANCE)
                 .withInitializer(true)
                 .withCustomImplementation(false)
                 .withBinding("")
                 .build();
         mapping.getOperations().add(initOne);
-        
+
         Operation initOneStatic = newOperationBuilder().withName("initOneStatic").withOperationType(OperationType.STATIC)
                 .withInitializer(true)
                 .withInput(newParameterBuilder().withName("input").withTarget(type).build())
@@ -717,16 +716,16 @@ public class EsmValidationOperationTest {
                 .withCustomImplementation(false)
                 .build();
         mapping.getOperations().add(initOneStatic);
-        
+
         TransferObjectType transferObject = newTransferObjectTypeBuilder().withName("transfer").withMapping(newMappingBuilder().withTarget(mapping)).build();
-        
+
         Operation initTwo = newOperationBuilder().withName("initTwo").withOperationType(OperationType.MAPPED)
                 .withBinding("initOne")
                 .withInitializer(true)
                 .withCustomImplementation(false)
                 .build();
         transferObject.getOperations().add(initTwo);
-        
+
         Operation initTwoStatic = newOperationBuilder().withName("initTwoStatic").withOperationType(OperationType.STATIC)
                 .withBinding("")
                 .withInput(newParameterBuilder().withName("input").withTarget(type).build())
@@ -748,94 +747,94 @@ public class EsmValidationOperationTest {
                 "StaticOperationHasImplementation|Static operation: mapping.initOneStatic must have implementation"),
                 null);
     }
-    
+
     @Test
     void testOperationNameIsValid() throws Exception {
-        logger.info("Testing constraints: OperationNameIsNotSetter, OperationNameIsNotGetter");
-        
+        log.info("Testing constraints: OperationNameIsNotSetter, OperationNameIsNotGetter");
+
         StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
-        
+
         EntityType parent = newEntityTypeBuilder().withName("parent").build();
         parent.setMapping(newMappingBuilder().withTarget(parent).build());
-        
+
         DataMember attribute1 = newDataMemberBuilder().withName("Attribute1").withDataType(str).withIdentifier(true).build();
         attribute1.setBinding(attribute1);
         parent.getAttributes().add(attribute1);
-        
+
         OneWayRelationMember relation1 = newOneWayRelationMemberBuilder().withName("relation1").withTarget(parent).build();
         relation1.setBinding(relation1);
         parent.getRelations().add(relation1);
-        
+
         EntityType entityType = newEntityTypeBuilder().withName("entityType").withGeneralizations(newGeneralizationBuilder().withTarget(parent)).build();
         entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
-        
+
         DataMember attribute2 = newDataMemberBuilder().withName("attribute2").withDataType(str).build();
         attribute2.setBinding(attribute2);
         entityType.getAttributes().add(attribute2);
-        
+
         OneWayRelationMember relation2 = newOneWayRelationMemberBuilder().withName("Relation2").withTarget(entityType).build();
         relation2.setBinding(relation2);
         entityType.getRelations().add(relation2);
-        
+
         Operation operation1 = newOperationBuilder().withName("getRelation1")
                 .withOperationType(OperationType.INSTANCE)
                 .withCustomImplementation(false).withBinding("")
                 .withBody("// to do")
                 .build();
-        
+
         Operation operation2 = newOperationBuilder().withName("getRelation2")
                 .withOperationType(OperationType.INSTANCE)
                 .withCustomImplementation(false).withBinding("")
                 .withBody("// to do")
                 .build();
-        
+
         Operation operation3 = newOperationBuilder().withName("setRelation1")
                 .withOperationType(OperationType.INSTANCE)
                 .withCustomImplementation(false).withBinding("")
                 .withBody("// to do")
                 .build();
-        
+
         Operation operation4 = newOperationBuilder().withName("setRelation2")
                 .withOperationType(OperationType.INSTANCE)
                 .withCustomImplementation(false).withBinding("")
                 .withBody("// to do")
                 .build();
-        
+
         Operation operation5 = newOperationBuilder().withName("getattribute1")
                 .withOperationType(OperationType.INSTANCE)
                 .withCustomImplementation(false).withBinding("")
                 .withBody("// to do")
                 .build();
-        
+
         Operation operation6 = newOperationBuilder().withName("getAttribute2")
                 .withOperationType(OperationType.INSTANCE)
                 .withCustomImplementation(false).withBinding("")
                 .withBody("// to do")
                 .build();
-        
+
         Operation operation7 = newOperationBuilder().withName("setAttribute1")
                 .withOperationType(OperationType.INSTANCE)
                 .withCustomImplementation(false).withBinding("")
                 .withBody("// to do")
                 .build();
-        
+
         Operation operation8 = newOperationBuilder().withName("SETATTRIBUTE2")
                 .withOperationType(OperationType.INSTANCE)
                 .withCustomImplementation(false).withBinding("")
                 .withBody("// to do")
                 .build();
-        
+
         entityType.getOperations().addAll(ImmutableList.of(operation1,operation2,operation3,operation4,operation5,operation6,operation7,operation8));
 
         Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, parent, str)).build();
 
         esmModel.addContent(m);
-        
+
         EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
             r.setRangeType(RangeType.DERIVED);
             r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
         });
-        
+
         runEpsilon(ImmutableList.of("OperationNameIsNotGetter|Name of operation entityType.getRelation2 cannot be an attribute or relation getter.",
                 "OperationNameIsNotGetter|Name of operation entityType.getRelation1 cannot be an attribute or relation getter.",
                 "OperationNameIsNotSetter|Name of operation entityType.SETATTRIBUTE2 cannot be an attribute or relation setter.",
@@ -846,13 +845,13 @@ public class EsmValidationOperationTest {
                 "OperationNameIsNotSetter|Name of operation entityType.setRelation1 cannot be an attribute or relation setter."),
                 null);
     }
-    
+
     @Test
     void testStaticOperationIsNotOverridenByNonStaticOperation() throws Exception {
-        logger.info("Testing constraint: StaticOperationIsNotOverridenByNonStaticOperation");
+        log.info("Testing constraint: StaticOperationIsNotOverridenByNonStaticOperation");
 
         NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(7).withScale(0).build();
-        
+
         Operation binding = newOperationBuilder().withName("binding").withOperationType(OperationType.INSTANCE)
                 .withBinding("")
                 .withCustomImplementation(false)
@@ -866,7 +865,7 @@ public class EsmValidationOperationTest {
                 .withOperations(binding).build();
         e2.setMapping(newMappingBuilder().withTarget(e2).build());
         decorateWithIdAttribute(e2, numeric);
-        
+
         Operation staticOperation = newOperationBuilder().withName("static").withOperationType(OperationType.STATIC)
                 .withBinding("")
                 .withCustomImplementation(false)
@@ -898,7 +897,7 @@ public class EsmValidationOperationTest {
 
     @Test
     void testQueryParameterTypeShouldBeFlat() throws Exception {
-        logger.info("Testing constraint: QueryParameterTypeShouldBeFlat");
+        log.info("Testing constraint: QueryParameterTypeShouldBeFlat");
 
         NumericType doubleType = newNumericTypeBuilder().withName("Double").withPrecision(15).withScale(4).build();
 
