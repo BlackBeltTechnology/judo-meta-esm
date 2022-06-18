@@ -39,7 +39,7 @@ public class EclipseRuntimePlugin extends AbstractUIPlugin {
 
 	private JudoProjectCheckListener checkListener = new JudoProjectCheckListener();
 	private JudoApplicationBackendLaunchStateTracker judoApplicationLaunchStateTracker = new JudoApplicationBackendLaunchStateTracker();
-	private JudoModelCompilerModelChangeListener judoModelCompilerModelChangeListener = new JudoModelCompilerModelChangeListener();
+	// private JudoModelCompilerModelChangeListener judoModelCompilerModelChangeListener = new JudoModelCompilerModelChangeListener();
 	private JudoBuildApplicationLaunchStateTracker judoBuildApplicationLaunchStateTracker = new JudoBuildApplicationLaunchStateTracker();
 	
 	/**
@@ -56,7 +56,7 @@ public class EclipseRuntimePlugin extends AbstractUIPlugin {
 
 		IWorkspace workspace = ResourcesPlugin.getWorkspace();
 		workspace.addResourceChangeListener(checkListener);
-		workspace.addResourceChangeListener(judoModelCompilerModelChangeListener);
+		// workspace.addResourceChangeListener(judoModelCompilerModelChangeListener);
 		DebugPlugin.getDefault().getLaunchManager().addLaunchListener(judoApplicationLaunchStateTracker);
 		DebugPlugin.getDefault().getLaunchManager().addLaunchListener(judoBuildApplicationLaunchStateTracker);
 	}
@@ -65,7 +65,7 @@ public class EclipseRuntimePlugin extends AbstractUIPlugin {
 	public void stop(BundleContext context) throws Exception {
 		IWorkspace workspace = ResourcesPlugin.getWorkspace();
 		workspace.removeResourceChangeListener(checkListener);
-		workspace.removeResourceChangeListener(judoModelCompilerModelChangeListener);
+		// workspace.removeResourceChangeListener(judoModelCompilerModelChangeListener);
 		DebugPlugin.getDefault().getLaunchManager().removeLaunchListener(judoApplicationLaunchStateTracker);
 		DebugPlugin.getDefault().getLaunchManager().removeLaunchListener(judoBuildApplicationLaunchStateTracker);
 		super.stop(context);
