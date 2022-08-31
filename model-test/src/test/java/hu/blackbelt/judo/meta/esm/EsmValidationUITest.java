@@ -479,4 +479,70 @@ public class EsmValidationUITest {
         runEpsilon(ImmutableList.of("ExposedTransferObjectTableHasColumns|Columns are not defined for the viewable table of object. (actor.objects)"),
                 null);
     }
+
+    @Test
+    void testTitleAttributeIsSet() throws Exception {
+        log.info("Testing constraints: TitleAttributeIsSetWhenTitleFromIsAttribute");
+
+        StringType str = newStringTypeBuilder()
+                .withName("numeric")
+                .withMaxLength(256)
+                .build();
+        DataMember name = newDataMemberBuilder()
+                .withName("id")
+                .withDataType(str)
+                .withMemberType(MemberType.STORED)
+                .build();
+        useDataMember(name)
+                .withBinding(name)
+                .build();
+
+        final EntityType entity = newEntityTypeBuilder()
+                .withName("entity")
+                .build();
+        useEntityType(entity)
+                .withMapping(newMappingBuilder().withTarget(entity).build())
+                .withAttributes(name)
+                .build();
+
+        DataMember nameMapping = newDataMemberBuilder()
+                .withName("id")
+                .withDataType(str)
+                .withMemberType(MemberType.MAPPED)
+                .build();
+        useDataMember(nameMapping)
+                .withBinding(name)
+                .build();
+
+        final TransferObjectType object = newTransferObjectTypeBuilder()
+                .withName("object")
+                .withMapping(newMappingBuilder().withTarget(entity).build())
+                .withTable(newTransferObjectTableBuilder().withName("table").build())
+                .withView(newTransferObjectViewBuilder().withName("view").withTitleFrom(TitleFrom.ATTRIBUTE).build())
+                .withAttributes(nameMapping)
+                .build();
+
+        ActorType actor = newActorTypeBuilder()
+                .withName("actor")
+                .withKind(ActorKind.HUMAN)
+                .withAccesses(newAccessBuilder()
+                        .withName("objects")
+                        .withLower(0)
+                        .withUpper(-1)
+                        .withTarget(object)
+                        .build())
+                .build();
+
+        final Model model = newModelBuilder()
+                .withName("model")
+                .withElements(Arrays.asList(entity, object, actor, str))
+                .build();
+
+        esmModel.addContent(model);
+        runEpsilon(ImmutableList.of(
+                "ExposedTransferObjectTableHasColumns|Columns are not defined for the viewable table of object. (actor.objects)",
+                "TitleAttributeIsSetWhenTitleFromIsAttribute|The Title Attribute has to be set for model::object::view"
+        ),
+        null);
+    }
 }
