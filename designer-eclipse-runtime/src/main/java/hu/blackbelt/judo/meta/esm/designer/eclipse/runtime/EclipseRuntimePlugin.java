@@ -93,6 +93,7 @@ public class EclipseRuntimePlugin extends AbstractUIPlugin {
 
 	/**
 	 * Returns the shared instance.
+	 * @return The plugin itself
 	 */
 	public static EclipseRuntimePlugin getDefault() {
 		return plugin;
@@ -100,6 +101,7 @@ public class EclipseRuntimePlugin extends AbstractUIPlugin {
 
 	/**
 	 * Returns the workspace instance.
+	 * @return Current workspace
 	 */
 	public static IWorkspace getWorkspace() {
 		return ResourcesPlugin.getWorkspace();
@@ -107,6 +109,7 @@ public class EclipseRuntimePlugin extends AbstractUIPlugin {
 
 	/**
 	 * Returns the active shell for this plugin.
+	 * @return Shell window
 	 */
 	public static Shell getShell() {
 		return PlatformUI.getWorkbench().getActiveWorkbenchWindow().getShell();
@@ -115,6 +118,7 @@ public class EclipseRuntimePlugin extends AbstractUIPlugin {
 	/**
 	 * Returns the string from the plugin's resource bundle,
 	 * or 'key' if not found.
+	 * @return Resource bundle's string
 	 */
 	public static String getResourceString(String key) {
 		ResourceBundle bundle = EclipseRuntimePlugin.getDefault().getResourceBundle();
@@ -136,6 +140,7 @@ public class EclipseRuntimePlugin extends AbstractUIPlugin {
 
 	/**
 	 * Returns the plugin's resource bundle,
+	 * @return The plugin bundle's resources
 	 */
 	public ResourceBundle getResourceBundle() {
 		try {
