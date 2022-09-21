@@ -1,5 +1,25 @@
 package hu.blackbelt.judo.meta.esm.designer.eclipse.runtime;
 
+/*-
+ * #%L
+ * Judo :: Esm :: Model :: Designer eclipse runtime plugin
+ * %%
+ * Copyright (C) 2018 - 2022 BlackBelt Technology
+ * %%
+ * This program and the accompanying materials are made available under the
+ * terms of the Eclipse Public License 2.0 which is available at
+ * http://www.eclipse.org/legal/epl-2.0.
+ * 
+ * This Source Code may also be made available under the following Secondary
+ * Licenses when the conditions for such availability set forth in the Eclipse
+ * Public License, v. 2.0 are satisfied: GNU General Public License, version 2
+ * with the GNU Classpath Exception which is
+ * available at https://www.gnu.org/software/classpath/license.html.
+ * 
+ * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
+ * #L%
+ */
+
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.util.MissingResourceException;
@@ -73,6 +93,7 @@ public class EclipseRuntimePlugin extends AbstractUIPlugin {
 
 	/**
 	 * Returns the shared instance.
+	 * @return The plugin itself
 	 */
 	public static EclipseRuntimePlugin getDefault() {
 		return plugin;
@@ -80,6 +101,7 @@ public class EclipseRuntimePlugin extends AbstractUIPlugin {
 
 	/**
 	 * Returns the workspace instance.
+	 * @return Current workspace
 	 */
 	public static IWorkspace getWorkspace() {
 		return ResourcesPlugin.getWorkspace();
@@ -87,6 +109,7 @@ public class EclipseRuntimePlugin extends AbstractUIPlugin {
 
 	/**
 	 * Returns the active shell for this plugin.
+	 * @return Shell window
 	 */
 	public static Shell getShell() {
 		return PlatformUI.getWorkbench().getActiveWorkbenchWindow().getShell();
@@ -95,6 +118,7 @@ public class EclipseRuntimePlugin extends AbstractUIPlugin {
 	/**
 	 * Returns the string from the plugin's resource bundle,
 	 * or 'key' if not found.
+	 * @return Resource bundle's string
 	 */
 	public static String getResourceString(String key) {
 		ResourceBundle bundle = EclipseRuntimePlugin.getDefault().getResourceBundle();
@@ -116,6 +140,7 @@ public class EclipseRuntimePlugin extends AbstractUIPlugin {
 
 	/**
 	 * Returns the plugin's resource bundle,
+	 * @return The plugin bundle's resources
 	 */
 	public ResourceBundle getResourceBundle() {
 		try {
@@ -148,9 +173,7 @@ public class EclipseRuntimePlugin extends AbstractUIPlugin {
 	public static final String JUDO_PLATFOM_STOP_IMG = "judoPlatformStop";
 
 	/**
-	 * Creates the {@link ImageRegistery} for this plugin. Images can be
-	 * retrieved using the static accessor method
-	 * {@link KarafUIPluginActivator#getImageDescriptor(String)}
+	 * Creates the {@link ImageRegistry} for this plugin.
 	 *
 	 * @see org.eclipse.ui.plugin.AbstractUIPlugin#createImageRegistry()
 	 */
@@ -171,7 +194,7 @@ public class EclipseRuntimePlugin extends AbstractUIPlugin {
 	 * @param key
 	 *            the key to register the image under
 	 * @param imageUrl
-	 *            the URL, relative to the {@link ICON_ROOT_URL}, of the image
+	 *            the URL of the image
 	 *            to be registered
 	 */
 	private void registerImage(final ImageRegistry registry, final String key, final String imageUrl) {
