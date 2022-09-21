@@ -34,7 +34,6 @@ import org.eclipse.emf.ecore.resource.impl.ResourceFactoryImpl;
  * <!-- begin-user-doc -->
  * The <b>Resource Factory</b> associated with the package.
  * <!-- end-user-doc -->
- * @see hu.blackbelt.judo.meta.esm.util.EsmResourceImpl
  * @generated
  */
 public class JudoDesignerDefaultResourceFactoryImpl extends ResourceFactoryImpl

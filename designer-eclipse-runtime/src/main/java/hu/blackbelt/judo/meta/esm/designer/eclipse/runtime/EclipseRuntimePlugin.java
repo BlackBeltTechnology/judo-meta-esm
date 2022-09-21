@@ -173,9 +173,7 @@ public class EclipseRuntimePlugin extends AbstractUIPlugin {
 	public static final String JUDO_PLATFOM_STOP_IMG = "judoPlatformStop";
 
 	/**
-	 * Creates the {@link ImageRegistery} for this plugin. Images can be
-	 * retrieved using the static accessor method
-	 * {@link KarafUIPluginActivator#getImageDescriptor(String)}
+	 * Creates the {@link ImageRegistry} for this plugin.
 	 *
 	 * @see org.eclipse.ui.plugin.AbstractUIPlugin#createImageRegistry()
 	 */
@@ -196,7 +194,7 @@ public class EclipseRuntimePlugin extends AbstractUIPlugin {
 	 * @param key
 	 *            the key to register the image under
 	 * @param imageUrl
-	 *            the URL, relative to the {@link ICON_ROOT_URL}, of the image
+	 *            the URL of the image
 	 *            to be registered
 	 */
 	private void registerImage(final ImageRegistry registry, final String key, final String imageUrl) {
