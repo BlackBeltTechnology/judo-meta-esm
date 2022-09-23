@@ -1,0 +1,43 @@
+context ESM!NamedElement {
+	constraint NamedElementHasContainer {
+        guard: not self.isKindOf(ESM!Model)
+        check: self.eContainer.isDefined()
+        message: "Named element " + self.name + " has no container"
+    }
+	
+	constraint NamedElementIsUniqueInItsContainer {
+		guard: self.satisfies("NamedElementHasContainer")
+		check: not self.eContainer.eContents.excluding(self).select(c | c.isKindOf(ESM!NamedElement)).exists(ne | ne.name.toLowerCase() == self.name.toLowerCase())
+		message: "Named element " + self.name + " is not unique in its container"
+	}
+	
+	constraint ElementNameNotEmpty {
+        guard: self.satisfies("NamedElementHasContainer")
+        check: self.name.length() > 0
+        message: "Named element name must contain at least one character. Zero length name found in " + self.eContainer().name
+    }
+    
+    constraint NamedElementNameContainsValidCharacters {
+        guard: self.satisfies("ElementNameNotEmpty")
+        check: self.name.matches("[a-zA-Z0-9_]+")
+        message: "Named element's name can only contain English letters (A-Z, a-z), digits (0-9) and underscore characters (_): " + self.name
+    }
+
+    constraint NamedElementNameCannotContainSubsequentUnderscores {
+        guard: self.satisfies("ElementNameNotEmpty")
+        check: not "__".isSubstringOf(self.name)
+        message: "Named element's name cannot contain two subsequent underscore characters: " + self.name
+    }
+    
+    constraint NamedElementNameFirstCharacterMustBeALetter {
+        guard: self.satisfies("ElementNameNotEmpty")
+        check: self.name.characterAt(0).matches("[a-zA-Z]")
+        message: "Named element's name must start with an English letter: " + self.name
+    }
+    
+    constraint NamedElementNameLastCharacterCannotBeUnderscore {
+        guard: self.satisfies("ElementNameNotEmpty")
+        check: not self.name.endsWith("_")
+        message: "Named element's name must end with an English letter or a digit: " + self.name
+    }
+}

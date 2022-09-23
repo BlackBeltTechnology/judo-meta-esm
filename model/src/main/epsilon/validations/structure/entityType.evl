@@ -1,0 +1,25 @@
+context ESM!EntityType {
+
+    // entity type names should be unique
+    critique EntityTypeNamesAreUnique {
+    	guard: self.satisfies("NamedElementIsUniqueInItsContainer")
+        check: not ESM!EntityType.all.excluding(self).exists(t | t.name.toLowerCase() == self.name.toLowerCase())
+        message: "There are two or more entity types of the same name: " + self.name
+    }
+    
+    constraint EntityTypeHasMapping {
+        check: self.mapping.isDefined() and self.mapping.target = self
+        message: "Entity type: " + self.name + " must have mapping with a target pointing to the entity type"
+	}
+	
+	constraint EntityTypeMustBeAbstractIfAnOperationIsAbstract {
+		check: esmUtils.getAllAbstractOperationsWithoutImplementation(self).size() > 0 implies self.abstract
+		message: "Entity type: " + self.name + " must be abstract if it has abstract operations: " + esmUtils.getAllAbstractOperationsWithoutImplementation(self).concat(",")
+	}
+
+    /*critique NonAbstractTypeHasNoIdentifier {
+        guard: not self.abstract and self.satisfies("InheritanceIsNotRecursive")
+        check: self.getAllAttributes().select(a | a.isKindOf(ESM!DataMember)).exists(a | a.identifier)
+        message: "Entity type: " + self.name + " should have an identifier attribute."
+    }*/
+}

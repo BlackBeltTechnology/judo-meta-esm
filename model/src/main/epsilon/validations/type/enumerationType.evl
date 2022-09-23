@@ -1,0 +1,8 @@
+context ESM!EnumerationType {
+    // enumerations should have at least 2 members
+    critique EnumerationContainsAtLeastTwoMembers {
+        guard: self.satisfies("NamedElementHasContainer")
+        check: self.members.size() > 1
+        message: "Enum " + self.name + " shall have more than one members"
+    }
+}

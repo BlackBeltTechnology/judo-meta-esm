@@ -1,0 +1,69 @@
+context ESM!RelationFeature {
+
+    constraint InheritedNamesAndOwnRelationNameAreUnique {
+        guard: self.satisfies("NamedElementHasContainer") and not self.eContainer.generalizations.isEmpty()
+        check: not esmUtils.getInheritedNamedElementNamesWithOperations(self.eContainer)
+                    .exists(n | n.toLowerCase() == self.name.toLowerCase())
+        message: "Relation: " + self.eContainer.name + "." + self.name + " has the same name as inherited content(s)" 
+    }
+    
+//target of relation feature must be entity type if owner is entity type
+    constraint RelationOfEntityTypeTargetsEntityType {
+        guard: self.eContainer.isKindOf(ESM!EntityType)
+        check: self.target.isKindOf(ESM!EntityType)
+        message: "Target of relation: " + self.name + " must be entity type, because its container is entity type."
+    }
+    
+    constraint RelationOfTransferObjectTypeTargetsTransferObjectType {
+        guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
+        check: self.target.isKindOf(ESM!TransferObjectType)
+        message: "Target of relation: " + self.name + " must be transfer object type, because its container is transfer object type."
+    }
+
+//if reverse cascade delete is true, upper cardinality must be 1
+    constraint ReverseCascadeDeleteCardinalityIsValid {
+        guard: self.reverseCascadeDelete
+        check: self.upper == 1
+        message: "Cascade delete behavior only allowed on endpoints if their upper cardinality is 1: " + self.name
+    }
+    
+//if container is not entity type, reverse cascade delete must be false
+    constraint ReverseCascadeDeleteContainerIsValid {
+        guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
+        check: not self.reverseCascadeDelete
+        message: "Relation feature: " + self.name + " (in: " + self.eContainer.name + ") cannot be reverse cascade delete, because container is transfer object type and not entity type."
+    }
+
+//in the designer creatable flag cannot be set if target is abstract; this rule is for models created with builders   
+    constraint TargetIsNotAbstractIfCreateable {
+		guard: self.createable and self.target.isMapped()
+		check: not self.target.mapping.target.isAbstract()
+		message: "Creatable relation's (" + self.name + ") target must be mapped to non abstract entity type: " + self.target.mapping.target.name
+	}
+  
+    constraint AggregationIfContainerIsUnmapped {
+		guard: not self.eContainer.isMapped() and not self.isQuery
+		check: self.isAggregation()
+		message: "Unmapped transfer object type: " + self.eContainer.name + " can only have aggregation kind relations. " + self.name + " is not aggregation."
+	}
+	
+	constraint DerivedRangeHasRangeExpression {
+	   guard: self.rangeType == ESM!RangeType#DERIVED and self.memberType <> ESM!MemberType#DERIVED
+	   	and ((self.isKindOf(ESM!OneWayRelationMember) and self.memberType == ESM!MemberType#MAPPED and self.binding.isDefined()) implies self.binding.memberType <> ESM!MemberType#DERIVED)
+	   check: self.rangeExpression.isDefined() and self.rangeExpression.trim().length() > 0
+	   message: "Derived range expression: " + self.eContainer.name + "." + self.name + " must be defined."
+	}
+
+	constraint QueryMustBeAssociation {
+	  guard: self.isQuery
+	  check: self.relationKind == ESM!RelationKind#ASSOCIATION and self.memberType = ESM!MemberType#DERIVED
+	  message: "Query relation " + self.eContainer.name + "." + self.name + " must be derived association."
+	}
+	
+	critique AnyRangeIsExposedByHumanActor {
+       guard: self.rangeType == ESM!RangeType#ANY and self.memberType <> ESM!MemberType#DERIVED
+	   	and ((self.isKindOf(ESM!OneWayRelationMember) and self.memberType == ESM!MemberType#MAPPED and self.binding.isDefined()) implies self.binding.memberType <> ESM!MemberType#DERIVED)
+       check: not (esmUtils.isExposedByHumanActorKind(self.eContainer) and esmUtils.isExposedBySystemActorKind(self.eContainer))
+       message: "Reference with 'any' range type: " + self.eContainer.name + "." + self.name + " is exposed by both HUMAN and SYSTEM actors."
+    }
+}

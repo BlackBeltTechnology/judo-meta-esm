@@ -1,0 +1,19 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: JUDO ESM Designer
+Bundle-SymbolicName: hu.blackbelt.judo.meta.esm.designer;singleton:=true
+Bundle-Version: 1.1.0
+Bundle-Activator: hu.blackbelt.judo.meta.esm.designer.Activator
+Bundle-Localization: plugin
+Require-Bundle: org.eclipse.ui,
+ org.eclipse.acceleo.engine,
+ hu.blackbelt.judo.meta.esm.model,
+ org.eclipse.sirius.common.ui,
+ org.eclipse.sirius.diagram.ui,
+ org.eclipse.sirius.tree.ui,
+ org.eclipse.emf.transaction
+Bundle-ActivationPolicy: lazy
+Bundle-RequiredExecutionEnvironment: JavaSE-11
+Bundle-Vendor: BlackBelt Technology
+Automatic-Module-Name: hu.blackbelt.judo.meta.esm.designer
+Export-Package: hu.blackbelt.judo.meta.esm.designer

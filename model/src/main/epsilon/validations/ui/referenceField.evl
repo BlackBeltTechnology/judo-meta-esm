@@ -1,0 +1,12 @@
+context ESM!ReferenceField {
+
+	constraint RelationFeatureIsValid {
+		check: esmUtils.getAllRelationFeatures(self.getRoot().eContainer).includes(self.relationFeature.getMember())
+		message: "Reference: " + self.relationFeature.getMember().name  + " of reference field " + self.getFQName() + " must belong to the root type: " + self.getRoot().eContainer.name
+	}
+	
+	constraint RelationFeatureIsMappedToOneReferenceField {
+        check: not esmUtils.getAllReferenceFieldsOfContainer(self.getRoot()).excluding(self).exists(r | r.relationFeature.getMember() == self.relationFeature.getMember())
+        message: "Reference: " + self.relationFeature.getMember().name  + " of reference field " + self.getFQName() + " is referenced by other reference fields."
+    }
+}

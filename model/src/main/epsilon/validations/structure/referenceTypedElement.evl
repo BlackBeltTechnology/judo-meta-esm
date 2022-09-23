@@ -1,0 +1,14 @@
+context ESM!ReferenceTypedElement {
+
+    critique NoTransientRelationInCreatableAndUpdateableType {
+    	guard: self.isCreateAllowed() or self.isUpdateAllowed()
+        check: not esmUtils.getAllRelationFeatures(self.target).exists(r | r.memberType == ESM!MemberType#TRANSIENT)
+        message: "No transient relation should be in creatable or updateable type: " + self.target.name
+    }
+    
+    critique NoTransientAttributeInCreatableAndUpdateableType {
+    	guard: self.isCreateAllowed() or self.isUpdateAllowed()
+        check: not esmUtils.getAllDataMembers(self.target).exists(a | a.memberType == ESM!MemberType#TRANSIENT)
+        message: "No transient attribute should be in creatable or updateable type: " + self.target.name
+    }
+}

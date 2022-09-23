@@ -1,0 +1,114 @@
+context ESM!DurationUnit {
+
+    // rate of microsecond unit to smaller temporal unit(s) must be valid
+    constraint MicrosecondRateIsValid {
+        guard: self.unitType = ESM!DurationType#microsecond
+        check {
+            var rateToNanosecond = esmUtils.getRate(self, ESM!DurationType#nanosecond);
+            return not rateToNanosecond.isPresent() or rateToNanosecond.get().dividend == rateToNanosecond.get().divisor * 1000.0;
+        }
+        message: "Rate of microsecond (" + self.name + ") temporal measure unit is invalid"
+    }
+    
+    // rate of millisecond unit to smaller temporal unit(s) must be valid
+    constraint MillisecondRateIsValid {
+        guard: self.unitType = ESM!DurationType#millisecond
+        check {
+            var rateToNanosecond = esmUtils.getRate(self, ESM!DurationType#nanosecond);
+            var rateToMicrosecond = esmUtils.getRate(self, ESM!DurationType#microsecond);
+            return (not rateToNanosecond.isPresent() or rateToNanosecond.get().dividend == rateToNanosecond.get().divisor * 1000000.0) and
+                   (not rateToMicrosecond.isPresent() or rateToMicrosecond.get().dividend == rateToMicrosecond.get().divisor * 1000.0);
+        }
+        message: "Rate of millisecond (" + self.name + ") temporal measure unit is invalid"
+    }
+
+    // rate of second unit to smaller temporal unit(s) must be valid
+    constraint SecondRateIsValid {
+        guard: self.unitType = ESM!DurationType#second
+        check {
+            var rateToNanosecond = esmUtils.getRate(self, ESM!DurationType#nanosecond);
+            var rateToMicrosecond = esmUtils.getRate(self, ESM!DurationType#microsecond);
+            var rateToMillisecond = esmUtils.getRate(self, ESM!DurationType#millisecond);
+            return (not rateToNanosecond.isPresent() or rateToNanosecond.get().dividend == rateToNanosecond.get().divisor * 1000000000.0) and
+                   (not rateToMicrosecond.isPresent() or rateToMicrosecond.get().dividend == rateToMicrosecond.get().divisor * 1000000.0) and
+                   (not rateToMillisecond.isPresent() or rateToMillisecond.get().dividend == rateToMillisecond.get().divisor * 1000.0);
+        }
+        message: "Rate of second (" + self.name + ") temporal measure unit is invalid"
+    }
+    
+    // rate of minute unit to smaller temporal unit(s) must be valid
+    constraint MinuteRateIsValid {
+        guard: self.unitType = ESM!DurationType#minute
+        check {
+            var rateToNanosecond = esmUtils.getRate(self, ESM!DurationType#nanosecond);
+            var rateToMicrosecond = esmUtils.getRate(self, ESM!DurationType#microsecond);
+            var rateToMillisecond = esmUtils.getRate(self, ESM!DurationType#millisecond);
+            var rateToSecond = esmUtils.getRate(self, ESM!DurationType#second);
+            return (not rateToNanosecond.isPresent() or rateToNanosecond.get().dividend == rateToNanosecond.get().divisor * 60000000000.0) and
+                   (not rateToMicrosecond.isPresent() or rateToMicrosecond.get().dividend == rateToMicrosecond.get().divisor * 60000000.0) and
+                   (not rateToMillisecond.isPresent() or rateToMillisecond.get().dividend == rateToMillisecond.get().divisor * 60000.0) and
+                   (not rateToSecond.isPresent() or rateToSecond.get().dividend == rateToSecond.get().divisor * 60.0);
+        }
+        message: "Rate of minute (" + self.name + ") temporal measure unit is invalid"
+    }
+
+    // rate of hour unit to smaller temporal unit(s) must be valid
+    constraint HourRateIsValid {
+        guard: self.unitType = ESM!DurationType#hour
+        check {
+            var rateToNanosecond = esmUtils.getRate(self, ESM!DurationType#nanosecond);
+            var rateToMicrosecond = esmUtils.getRate(self, ESM!DurationType#microsecond);
+            var rateToMillisecond = esmUtils.getRate(self, ESM!DurationType#millisecond);
+            var rateToSecond = esmUtils.getRate(self, ESM!DurationType#second);
+            var rateToMinute = esmUtils.getRate(self, ESM!DurationType#minute);
+            return (not rateToNanosecond.isPresent() or rateToNanosecond.get().dividend == rateToNanosecond.get().divisor * 360000000000.0) and
+                   (not rateToMicrosecond.isPresent() or rateToMicrosecond.get().dividend == rateToMicrosecond.get().divisor * 360000000.0) and
+                   (not rateToMillisecond.isPresent() or rateToMillisecond.get().dividend == rateToMillisecond.get().divisor * 3600000.0) and
+                   (not rateToSecond.isPresent() or rateToSecond.get().dividend == rateToSecond.get().divisor * 3600.0) and 
+                   (not rateToMinute.isPresent() or rateToMinute.get().dividend == rateToMinute.get().divisor * 60.0);
+        }
+        message: "Rate of hour (" + self.name + ") temporal measure unit is invalid"
+    }
+    
+    // rate of day unit to smaller temporal unit(s) must be valid
+    constraint DayRateIsValid {
+        guard: self.unitType = ESM!DurationType#day
+        check {
+            var rateToNanosecond = esmUtils.getRate(self, ESM!DurationType#nanosecond);
+            var rateToMicrosecond = esmUtils.getRate(self, ESM!DurationType#microsecond);
+            var rateToMillisecond = esmUtils.getRate(self, ESM!DurationType#millisecond);
+            var rateToSecond = esmUtils.getRate(self, ESM!DurationType#second);
+            var rateToMinute = esmUtils.getRate(self, ESM!DurationType#minute);
+            var rateToHour = esmUtils.getRate(self, ESM!DurationType#hour);
+            return (not rateToNanosecond.isPresent() or rateToNanosecond.get().dividend == rateToNanosecond.get().divisor * 86400000000000.0) and
+                   (not rateToMicrosecond.isPresent() or rateToMicrosecond.get().dividend == rateToMicrosecond.get().divisor * 86400000000.0) and
+                   (not rateToMillisecond.isPresent() or rateToMillisecond.get().dividend == rateToMillisecond.get().divisor * 86400000.0) and
+                   (not rateToSecond.isPresent() or rateToSecond.get().dividend == rateToSecond.get().divisor * 86400.0) and 
+                   (not rateToMinute.isPresent() or rateToMinute.get().dividend == rateToMinute.get().divisor * 1440.0) and
+                   (not rateToHour.isPresent() or rateToHour.get().dividend == rateToHour.get().divisor * 24.0);
+        }
+        message: "Rate of day (" + self.name + ") temporal measure unit is invalid"
+    }
+    
+    // rate of week unit to smaller temporal unit(s) must be valid
+    constraint WeekRateIsValid {
+        guard: self.unitType = ESM!DurationType#week
+        check {
+            var rateToNanosecond = esmUtils.getRate(self, ESM!DurationType#nanosecond);
+            var rateToMicrosecond = esmUtils.getRate(self, ESM!DurationType#microsecond);
+            var rateToMillisecond = esmUtils.getRate(self, ESM!DurationType#millisecond);
+            var rateToSecond = esmUtils.getRate(self, ESM!DurationType#second);
+            var rateToMinute = esmUtils.getRate(self, ESM!DurationType#minute);
+            var rateToHour = esmUtils.getRate(self, ESM!DurationType#hour);
+            var rateToDay = esmUtils.getRate(self, ESM!DurationType#day);
+            return (not rateToNanosecond.isPresent() or rateToNanosecond.get().dividend == rateToNanosecond.get().divisor * 604800000000000.0) and
+                   (not rateToMicrosecond.isPresent() or rateToMicrosecond.get().dividend == rateToMicrosecond.get().divisor * 604800000000.0) and
+                   (not rateToMillisecond.isPresent() or rateToMillisecond.get().dividend == rateToMillisecond.get().divisor * 604800000.0) and
+                   (not rateToSecond.isPresent() or rateToSecond.get().dividend == rateToSecond.get().divisor * 604800.0) and 
+                   (not rateToMinute.isPresent() or rateToMinute.get().dividend == rateToMinute.get().divisor * 10080.0) and
+                   (not rateToHour.isPresent() or rateToHour.get().dividend == rateToHour.get().divisor * 168.0) and
+                   (not rateToDay.isPresent() or rateToDay.get().dividend == rateToDay.get().divisor * 7.0);
+        }
+        message: "Rate of week (" + self.name + ") temporal measure unit is invalid"
+    }
+}
