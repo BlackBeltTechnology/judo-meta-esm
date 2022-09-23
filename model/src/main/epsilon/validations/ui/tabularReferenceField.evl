@@ -1,0 +1,31 @@
+context ESM!TabularReferenceField {
+
+    critique RelationFeatureTargetShouldHaveTableIfTargetDefinedTabular {
+        check: self.targetDefinedTabular implies self.relationFeature.getMember().target.table.isDefined()
+        message: "Relation feature of target defined tabular: " + self.name + " should reference a transfer object type with table."
+    }
+    
+    constraint ExposedTargetDefinedTableHasColumns {
+        guard: self.targetDefinedTabular and self.satisfies("ExposedTableTargetHasAttributes")
+        check: self.relationFeature.getMember().target.table.isDefined() and self.relationFeature.getMember().target.table.columns.notEmpty()
+        message: "Columns are not defined for viewable (target defined) table: " + self.getRoot().eContainer.name + "." + self.relationFeature.getMember().name
+    }
+    
+    constraint ExposedTableHasColumns {
+        guard: not self.targetDefinedTabular and self.satisfies("ExposedTableTargetHasAttributes")
+        check: self.columns.notEmpty()
+        message: "Columns are not defined for viewable table: " + self.getRoot().eContainer.name + "." + self.relationFeature.getMember().name
+    }
+    
+    critique ExposedTableTargetHasAttributes {
+        guard: esmUtils.isExposedByHumanActorKind(self.getRoot().eContainer())
+        check: self.relationFeature.getMember().target.getAllAttributes().size() > 0
+        message: "Columns are not defined for viewable table: " + self.getRoot().eContainer.name + "." + self.relationFeature.getMember().name
+    }
+    
+    critique TabularReferenceHasLabelOrIcon {
+        guard: self.relationFeature.getMember().relationKind == ESM!RelationKind#ASSOCIATION
+        check: (self.label.isDefined() and self.label.trim().length() > 0) or (self.iconName.isDefined() and self.iconName.trim().length() > 0)
+        message: "Reference Field " + self.getFQName() + " should have a label or an icon defined."
+    }
+}

@@ -1,0 +1,8 @@
+context ESM!MeasuredType {
+
+    constraint ValidScale {
+        guard: self.satisfies("NamedElementHasContainer")
+        check: self.scale > 0
+        message: "Scale (" + self.scale + ") of measured type '" + self.name + "' must be greater than 0."
+    }
+}

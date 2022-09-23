@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site>
+   <description>
+      To install these features, point Eclipse at this site.
+   </description>
+   <feature id="hu.blackbelt.judo.meta.esm.feature">
+      <category name="esm"/>
+   </feature>
+   <category-def name="esm" label="Judo Esm Model">
+      <description>
+         Judo Esm Model.
+      </description>
+   </category-def>
+
+   <feature id="hu.blackbelt.judo.meta.esm.feature.source">
+      <category name="esm_source"/>
+   </feature>
+   <category-def name="esm_source" label="Judo Esm Model Source">
+      <description>
+         Judo Esm Model source code.
+      </description>
+   </category-def>
+
+   <description>
+      To install these features, point Eclipse at this site.
+   </description>
+   <feature id="hu.blackbelt.judo.meta.esm.designer.feature">
+      <category name="esm_designer"/>
+   </feature>
+   <category-def name="esm_designer" label="Judo Esm Designer">
+      <description>
+         Judo Esm Designer.
+      </description>
+   </category-def>
+
+   <feature id="hu.blackbelt.judo.meta.esm.designer.feature.source">
+      <category name="esm_designer_source"/>
+   </feature>
+   <category-def name="esm_designer_source" label="Judo Esm Designer Source">
+      <description>
+         Judo Esm Designer source code.
+      </description>
+   </category-def>
+
+<!--
+   <repository-reference location="https://nexus.judo.technology/repository/p2/epsilon-runtime-eclipse/1.4.0.20220629_124147_7f70e44e_develop" enabled="true" />
+   <repository-reference location="https://nexus.judo.technology/repository/p2/judo-epp-common/4.23.0.20220617_120427_1e370db3_develop" enabled="true" />
+-->
+</site>

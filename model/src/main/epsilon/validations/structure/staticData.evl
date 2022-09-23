@@ -1,0 +1,13 @@
+context ESM!StaticData {
+    
+    // static navigation type names should be unique
+    critique StaticDataNamesAreUnique {
+        check: not ESM!StaticData.all.excluding(self).exists(t | t.name.toLowerCase() == self.name.toLowerCase())
+        message: "There are two or more static data of the same name: " + self.name
+    }
+    
+    constraint StaticDataGetterCannotBeEmpty {
+        check: self.getterExpression.isDefined() and self.getterExpression.trim().length() > 0
+        message: "Getter expression of static data: " + self.name + " cannot be empty."
+    }
+}

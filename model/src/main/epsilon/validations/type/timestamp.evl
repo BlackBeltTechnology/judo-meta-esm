@@ -1,0 +1,13 @@
+context ESM!TimestampType {
+    constraint TimeStampBaseUnitIsValid {
+        guard: self.satisfies("NamedElementHasContainer")
+        check:  (self.baseUnit == ESM!DurationType#microsecond) or
+                (self.baseUnit == ESM!DurationType#nanosecond) or
+                (self.baseUnit == ESM!DurationType#millisecond) or
+                (self.baseUnit == ESM!DurationType#second) or
+                (self.baseUnit == ESM!DurationType#minute) or
+                (self.baseUnit == ESM!DurationType#hour) or
+                (self.baseUnit == ESM!DurationType#day) 
+        message: "Base unit of timestamp type: " + self.name + " is invalid."
+    }
+}

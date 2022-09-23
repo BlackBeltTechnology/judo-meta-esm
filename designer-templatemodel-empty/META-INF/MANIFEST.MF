@@ -1,0 +1,14 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Judo Empty Template Model
+Bundle-SymbolicName: hu.blackbelt.judo.meta.esm.designer.templatemodel.empty;singleton:=true
+Bundle-Version: 1.1.0
+Require-Bundle: org.eclipse.core.runtime,
+ org.eclipse.sirius.ui,
+ hu.blackbelt.judo.meta.esm.model,
+ hu.blackbelt.judo.meta.esm.designer.wizard
+Bundle-RequiredExecutionEnvironment: JavaSE-11
+Automatic-Module-Name: hu.blackbelt.judo.meta.esm.designer.templatemodel.empty
+Export-Package: hu.blackbelt.judo.meta.esm.designer.templatemodel.emptytemplatemodel
+Bundle-Activator: hu.blackbelt.judo.meta.esm.designer.templatemodel.emptytemplatemodel.EmptyEsmTemplateModelProvider
+Bundle-Vendor: BlackBelt Technology

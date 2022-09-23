@@ -1,0 +1,9 @@
+context ESM!InvariantConstraint {
+
+    constraint InheritedAndOwnConstraintNameIsUniqueInEntityType {
+        guard: self.satisfies("NamedElementHasContainer") and not self.eContainer.generalizations.isEmpty()
+        check: not esmUtils.getInheritedNamedElementNamesWithOperations(self.eContainer)
+                    .exists(n | n.toLowerCase() == self.name.toLowerCase())
+        message: "Constraint: " + self.eContainer.name + "." + self.name + " has the same name as inherited content(s)" 
+    }
+}

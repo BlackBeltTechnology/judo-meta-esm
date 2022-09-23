@@ -1,0 +1,7 @@
+context ESM!EnumerationMember {
+    constraint EnumerationMemberValueIsUnique {
+        guard: self.satisfies("NamedElementHasContainer")
+        check: not self.eContainer.members.excluding(self).exists(m | m.ordinal == self.ordinal)
+        message: "Enum member numbers of enum type '" + self.eContainer.name + "' are not unique, conflicting ordinal number: " + self.ordinal
+    }
+}

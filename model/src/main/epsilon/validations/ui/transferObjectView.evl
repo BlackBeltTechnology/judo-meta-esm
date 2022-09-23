@@ -1,0 +1,7 @@
+context ESM!TransferObjectView {
+    constraint TitleAttributeIsSetWhenTitleFromIsAttribute {
+        guard: self.titleFrom == ESM!TitleFrom#ATTRIBUTE
+        check: self.titleAttribute.isDefined()
+        message: "The Title Attribute has to be set for " + self.getFQName()
+    }
+}

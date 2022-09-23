@@ -1,0 +1,28 @@
+context ESM!Generalization {
+
+    constraint TargetOfEntityTypeGeneralizationMustMatchGeneralizationContainer {
+        guard: self.eContainer.isDefined() and self.eContainer.isKindOf(ESM!EntityType)
+        check: self.target.isKindOf(ESM!EntityType)
+        message: "Type of generalization target: " + self.target.name + " doesn't match type of the container: " + self.eContainer.name
+    }
+    
+    constraint GeneralizedTransferObjectTypeMustHaveMappingIfGeneralizationHasMapping {
+        guard: self.eContainer.isDefined() and self.target.mapping.isDefined()
+        check: self.eContainer.mapping.isDefined()
+        message: "Transfer object type: " + self.eContainer.name + " must have mapping, because its generalization: " + self.target.name  + " has one"
+    }
+    
+    constraint MappingOfGeneralizationMatchesMappingOfGeneralizedTransferObject {
+        guard: self.eContainer.isDefined() and self.target.mapping.isDefined() and
+                self.satisfies("GeneralizedTransferObjectTypeMustHaveMappingIfGeneralizationHasMapping")
+        check: self.target.mapping.target = self.eContainer.mapping.target
+            or esmUtils.getAllSuperTypes(self.eContainer.mapping.target).includes(self.target.mapping.target)
+        message: "Mapping of generalized transfer object type: " + self.eContainer.name + " must match the mapping of generalization: " + self.target.name
+    }
+    
+    constraint GeneralizationMustBeAbstractIfEntityTypeIsAbstract {
+    	guard: self.eContainer.isDefined() and self.eContainer.isKindOf(ESM!EntityType) and self.eContainer.abstract and self.satisfies("TargetOfEntityTypeGeneralizationMustMatchGeneralizationContainer")
+    	check: self.target.abstract
+    	message: "Generalization of abstract entity type: " + self.eContainer.name + " must be abstract"
+    }
+}
