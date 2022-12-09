@@ -6321,7 +6321,14 @@
       <groups name="VisualElement::DataField::Numeric" labelExpression="Numeric widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::NumericType)" extends="//@extensions.7/@categories.1/@groups.1"/>
       <groups name="VisualElement::DataField::Date" labelExpression="Date widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::DateType)" extends="//@extensions.7/@categories.1/@groups.1"/>
       <groups name="VisualElement::DataField::Timestamp" labelExpression="Timestamp widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::TimestampType)" extends="//@extensions.7/@categories.1/@groups.1"/>
-      <groups name="VisualElement::DataField::Boolean" labelExpression="Boolean widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::BooleanType)" extends="//@extensions.7/@categories.1/@groups.1"/>
+      <groups name="VisualElement::DataField::Boolean" labelExpression="Boolean widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::BooleanType)" extends="//@extensions.7/@categories.1/@groups.1">
+        <controls xsi:type="properties:SelectDescription" name="VisualElement::PropertiesGroup::Representation" labelExpression="Representation:" helpExpression="Select a boolean widget representation." valueExpression="aql:self.booleanWidget" candidatesExpression="aql:Sequence{ui::BooleanWidget::CHECKBOX, ui::BooleanWidget::COMBO}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="booleanWidget" valueExpression="aql:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
+      </groups>
       <groups name="VisualElement::DataField::Measured" labelExpression="Measured widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(measure::MeasuredType)" extends="//@extensions.7/@categories.1/@groups.1"/>
       <groups name="VisualElement::Text" labelExpression="aql:'Text widget properties'" domainClass="ui::TextField" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:TextDescription" name="text" labelExpression="Text:" helpExpression="The text that is displayed on the form." valueExpression="aql:self.text">

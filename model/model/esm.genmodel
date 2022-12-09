@@ -713,6 +713,10 @@
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/TitleFrom/LABEL"/>
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/TitleFrom/ATTRIBUTE"/>
       </genEnums>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//ui/BooleanWidget">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/BooleanWidget/CHECKBOX"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/BooleanWidget/COMBO"/>
+      </genEnums>
       <genClasses ecoreClass="esm.ecore#//ui/Group">
         <genOperations ecoreOperation="esm.ecore#//ui/Group/getDisplayLabel" body="String label = this.getEffectiveLabel();&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL) label = label + &quot; (H)&quot;;&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.VERTICAL) label = label + &quot; (V)&quot;;&#xA;return label;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Group/getContainerLayout" body="if (this.eContainer() instanceof hu.blackbelt.judo.meta.esm.ui.Container) return ((hu.blackbelt.judo.meta.esm.ui.Container)this.eContainer()).getEffectiveLayout();&#xA;return hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL;"/>
@@ -770,6 +774,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/DataField/textMultiLine"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/DataField/textMask"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/DataField/textWidget"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/DataField/booleanWidget"/>
         <genOperations ecoreOperation="esm.ecore#//ui/DataField/getDisplayLabel" body="return this.getEffectiveLabel() + &quot;   ▶   &quot; + this.getDataFeature().getMember().getDisplayLabel();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/DataField/includesFeature" body="if (!(element instanceof hu.blackbelt.judo.meta.esm.structure.DataFeatureReference)) return false;&#xA;return this.getDataFeature().getMember() == element;">
           <genParameters ecoreParameter="esm.ecore#//ui/DataField/includesFeature/element"/>
