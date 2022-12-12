@@ -851,7 +851,7 @@ public class Services {
 		} else if (self.getDataFeature().getMember().getDataType() instanceof PasswordType) {
 			self.setIconName("vpn_key");
 		} else if (self.getDataFeature().getMember().getDataType() instanceof BooleanType) {
-			self.setIconName("check_box");
+			self.setIconName("list");
 		} else if (self.getDataFeature().getMember().getDataType() instanceof EnumerationType) {
 			self.setIconName("list");
 		} else if (self.getDataFeature().getMember().getDataType() instanceof BinaryType) {
