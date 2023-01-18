@@ -80,6 +80,7 @@
 		<emf-genmodel-generator-version>1.1.1.20230113_003320_df69eef6_develop</emf-genmodel-generator-version>
 		<judo-genmodel-generator-version>1.1.2.20230115_190224_544971d2_develop</judo-genmodel-generator-version>
 		<judo-epp-common-version>4.26.0.20230112_142558_abc6093e_develop</judo-epp-common-version>
+		<judo-generator-commons-version>1.0.0.20221220_110710_a0ae1c70_develop</judo-generator-commons-version>
 
 		<xtext-version>2.29.0</xtext-version>
 		<emf-mwe2-launch-version>2.13.0</emf-mwe2-launch-version>
@@ -150,6 +151,9 @@
 				<version>${tycho-version}</version>
 				<configuration>
                     <resolveWithExecutionEnvironmentConstraints>false</resolveWithExecutionEnvironmentConstraints>
+					<!--
+					<pomDependencies>consider</pomDependencies>
+					-->
 				</configuration>
 			</plugin>
 
@@ -237,9 +241,10 @@
 				<artifactId>maven-javadoc-plugin</artifactId>
 				<version>3.4.1</version>
 				<configuration>
-					<source>8</source>
+					<source>11</source>
 					<detectJavaApiLink>false</detectJavaApiLink>
 					<failOnError>false</failOnError>
+					<sourcepath>${project.basedir}/target/delombok</sourcepath>
 					<tags>
 						<tag>
 							<name>model</name>
@@ -293,6 +298,22 @@
 					</configuration>
 				</plugin>
 
+				<plugin>
+					<groupId>org.apache.felix</groupId>
+					<artifactId>maven-bundle-plugin</artifactId>
+					<extensions>true</extensions>
+					<version>5.1.8</version>
+					<configuration>
+						<obrRepository>NONE</obrRepository>
+						<instructions>
+							<Import-Package>
+								${osgi-default-import},
+								*
+							</Import-Package>
+						</instructions>
+					</configuration>
+				</plugin>
+
                 <plugin>
                     <groupId>org.eclipse.xtend</groupId>
                     <artifactId>xtend-maven-plugin</artifactId>
@@ -343,6 +364,25 @@
 					<groupId>org.eclipse.tycho</groupId>
 					<artifactId>tycho-versions-plugin</artifactId>
 					<version>${tycho-version}</version>
+				</plugin>
+
+				<plugin>
+					<groupId>org.projectlombok</groupId>
+					<artifactId>lombok-maven-plugin</artifactId>
+					<version>1.18.24.0</version>
+					<configuration>
+						<sourceDirectory>${project.basedir}/src/main/java</sourceDirectory>
+						<outputDirectory>${project.basedir}/target/delombok</outputDirectory>
+						<addOutputDirectory>false</addOutputDirectory>
+					</configuration>
+					<executions>
+						<execution>
+							<phase>generate-sources</phase>
+							<goals>
+								<goal>delombok</goal>
+							</goals>
+						</execution>
+					</executions>
 				</plugin>
 
 				<plugin>
@@ -618,6 +658,12 @@
 			</dependency>
 
 			<dependency>
+				<groupId>hu.blackbelt.judo.meta</groupId>
+				<artifactId>judo-esm-generator-engine</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+
+			<dependency>
 				<groupId>hu.blackbelt.osgi.utils</groupId>
 				<artifactId>osgi-api</artifactId>
 				<version>${osgi-utils-version}</version>
@@ -634,6 +680,12 @@
 	            <artifactId>epsilon-runtime-execution</artifactId>
 	            <version>${epsilon-runtime-version}</version>
 	        </dependency>
+
+			<dependency>
+				<groupId>hu.blackbelt.judo.generator</groupId>
+				<artifactId>judo-generator-commons</artifactId>
+				<version>${judo-generator-commons-version}</version>
+			</dependency>
 
 			<dependency>
 				<groupId>org.slf4j</groupId>
@@ -723,6 +775,9 @@
                 <module>model-test</module>
                 <module>osgi</module>
 				<module>osgi-itest</module>
+				<module>generator-engine</module>
+				<module>generator-maven-plugin</module>
+				<module>generator-maven-plugin-test</module>
                 <module>designer</module>
                 <module>feature</module>
 				<module>designer-eclipse-runtime</module>
