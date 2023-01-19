@@ -33,7 +33,7 @@ Executing a template for an ESM model
 <plugin>
     <groupId>hu.blackbelt.judo.meta</groupId>
     <artifactId>judo-esm-generator-maven-plugin</artifactId>
-    <version>${judo-esm-archetype-version}</version>
+    <version>${judo-meta-esm-version}</version>
     <executions>
         <execution>
             <id>execute-esm-test-model-from-artifact</id>
@@ -46,7 +46,7 @@ Executing a template for an ESM model
                     mvn:hu.blackbelt.judo.tatami:judo-tatami-northwind-esm:${judo-tatami-version}!model/northwind-esm.model
                 </esm>
                 <uris> <!-- 2 -->
-                    <uri>mvn:hu.blackbelt.judo.meta:judo-esm-fullstack-project-archetype:${judo-esm-fullstack-project-archetype-version}</uri>
+                    <uri>mvn:hu.blackbelt.judo.meta:judo-esm-fullstack-project-archetype:${judo-esm-fullstack-project-template-version}</uri>
                     <uri>${basedir}/src/main/resources</uri>
                 </uris>
                 <helpers> <!-- 3 -->
@@ -75,7 +75,7 @@ Executing a template for an ESM model
         <dependency>
             <groupId>hu.blackbelt.judo.meta</groupId>
             <artifactId>judo-esm-fullstack-project-archetype</artifactId>
-            <version>${judo-esm-fullstack-project-archetype-version}</version>
+            <version>${judo-esm-fullstack-project-template-version}</version>
         </dependency>
 
     </dependencies>
