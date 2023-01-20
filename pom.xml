@@ -194,6 +194,10 @@
 				<configuration>
 					<updatePomFile>true</updatePomFile>
 					<flattenMode>resolveCiFriendliesOnly</flattenMode>
+					<pomElements>
+						<dependencies>flatten</dependencies>
+						<repositories>flatten</repositories>
+					</pomElements>
 				</configuration>
 				<executions>
 					<execution>
@@ -429,6 +433,8 @@
 						<!-- required to have valid consumable Maven artifacts
 						https://github.com/eclipse/tycho/issues/781 -->
 						<skipPomGeneration>true</skipPomGeneration>
+						<includeP2Dependencies>false</includeP2Dependencies>
+						<mapP2Dependencies>true</mapP2Dependencies>
 					</configuration>
 				</plugin>
 
@@ -648,6 +654,12 @@
 			<dependency>
 				<groupId>hu.blackbelt.judo.meta</groupId>
 				<artifactId>hu.blackbelt.judo.meta.esm.model</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+
+			<dependency>
+				<groupId>hu.blackbelt.judo.meta</groupId>
+				<artifactId>hu.blackbelt.judo.meta.esm.osgi</artifactId>
 				<version>${project.version}</version>
 			</dependency>
 
