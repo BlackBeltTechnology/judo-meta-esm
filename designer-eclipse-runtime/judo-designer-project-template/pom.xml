@@ -28,7 +28,8 @@
         <judo-rdbms-schema-version-defined>0.0.0</judo-rdbms-schema-version-defined>
         <judo-tatami-client-version-defined>0.0.0</judo-tatami-client-version-defined>
         <judo-esm-fullstack-project-template-version-defined>0.0.0</judo-esm-fullstack-project-template-version-defined>
-
+		<judo-meta-ui-version-defined>0.0.0</judo-meta-ui-version-defined>
+		<judo-ui-flutter-template-version-defined>0.0.0</judo-ui-flutter-template-version-defined>
 	</properties>
 
 	<build>
@@ -160,7 +161,7 @@
 						                </dependency>
 						              </dependencies>
 						            </property>
-						          </properties>>
+						          </properties>
 								</configuration>
 							</execution>
 						</executions>
@@ -296,6 +297,16 @@
 								    <token><![CDATA[\<judo-esm-fullstack-project-template-version-defined\>([0-9]+.*)<\/judo-esm-fullstack-project-template-version-defined\>]]></token>
 								    <value><![CDATA[<judo-esm-fullstack-project-template-version-defined>${judo-esm-fullstack-project-template-version}</judo-esm-fullstack-project-template-version-defined>]]></value>
 								</replacement>
+
+								<replacement>
+									<token><![CDATA[\<judo-meta-ui-version-defined\>([0-9]+.*)<\/judo-meta-ui-version-defined\>]]></token>
+									<value><![CDATA[<judo-meta-ui-version-defined>${judo-esm-fullstack-project-template-version}</judo-meta-ui-version-defined>]]></value>
+								</replacement>
+
+								<replacement>
+									<token><![CDATA[\<judo-ui-flutter-template-version-defined\>([0-9]+.*)<\/judo-ui-flutter-template-version-defined\>]]></token>
+									<value><![CDATA[<judo-ui-flutter-template-version-defined>${judo-ui-flutter-template-version}</judo-ui-flutter-template-version-defined>]]></value>
+								</replacement>
 							</replacements>
                             <regex>true</regex>
                         </configuration>
@@ -372,8 +383,11 @@
 		                                <judoServicesVersion>${judo-services-version-defined}</judoServicesVersion>
 		                                <judoRdbmsSchemaVersion>${judo-rdbms-schema-version-defined}</judoRdbmsSchemaVersion>
 		                                <judoTatamiClientVersion>${judo-tatami-client-version-defined}</judoTatamiClientVersion>
-		
-		                            </templateParameters>
+
+										<judoMetaUIVersion>${judo-meta-ui-version-defined}</judoMetaUIVersion>
+										<judoUiFlutterTemplateVersion>${judo-ui-flutter-template-version-defined}</judoUiFlutterTemplateVersion>
+
+									</templateParameters>
 		                        </configuration>
 		                    </execution>
 		                </executions>
