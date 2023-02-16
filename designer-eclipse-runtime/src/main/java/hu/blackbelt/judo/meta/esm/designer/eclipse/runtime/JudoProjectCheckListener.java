@@ -71,7 +71,9 @@ public class JudoProjectCheckListener implements IResourceChangeListener {
 	        @Override
 	        public IStatus runInWorkspace(final IProgressMonitor monitor) throws CoreException {
 	            try {
-					JudoModelingProjectWorkspaceConfigurator.run(project, monitor, null);
+	            	if (!project.getName().contains("templatemodel")) {
+						JudoModelingProjectWorkspaceConfigurator.run(project, monitor, null);	            		
+	            	}	            	
 	            }
 	            catch (final Exception e) {
 					PlatformUI.getWorkbench().getDisplay().asyncExec(new Runnable() {
