@@ -114,30 +114,20 @@ public class EsmModelBundleTracker {
                 if (esmModelRegistrations.containsKey(key)) {
                     log.error("Esm model already loaded: " + key);
                 } else {
-                    if (params.containsKey(EsmModel.META_VERSION_RANGE)) {
-                        VersionRange versionRange = new VersionRange(params.get(EsmModel.META_VERSION_RANGE).replaceAll("\"", ""));
-                        if (versionRange.includes(bundleContext.getBundle().getVersion())) {
-                            // Unpack model
-                            try {
-                                        EsmModel esmModel = EsmModel.loadEsmModel(
-                                        EsmModel.LoadArguments.esmLoadArgumentsBuilder()
-                                                .inputStream(trackedBundle.getEntry(params.get("file")).openStream())
-                                                .name(params.get(EsmModel.NAME))
-                                                .version(trackedBundle.getVersion().toString())
-                                                .checksum(Optional.ofNullable(params.get(EsmModel.CHECKSUM)).orElse("notset"))
-                                                .tags(Stream.of(ofNullable(params.get(EsmModel.TAGS)).orElse(config.tags()).split(",")).collect(Collectors.toSet()))
-                                                .acceptedMetaVersionRange(Optional.of(versionRange.toString()).orElse("[0,99)")));
+                    // Unpack model
+                    try {
+                                EsmModel esmModel = EsmModel.loadEsmModel(
+                                EsmModel.LoadArguments.esmLoadArgumentsBuilder()
+                                        .inputStream(trackedBundle.getEntry(params.get("file")).openStream()));
 
-                                log.info("Registering Esm model: " + esmModel);
+                        log.info("Registering Esm model: " + esmModel);
 
-                                ServiceRegistration<EsmModel> modelServiceRegistration = bundleContext.registerService(EsmModel.class, esmModel, esmModel.toDictionary());
-                                esmModels.put(key, esmModel);
-                                esmModelRegistrations.put(key, modelServiceRegistration);
+                        ServiceRegistration<EsmModel> modelServiceRegistration = bundleContext.registerService(EsmModel.class, esmModel, esmModel.toDictionary());
+                        esmModels.put(key, esmModel);
+                        esmModelRegistrations.put(key, modelServiceRegistration);
 
-                            } catch (IOException | EsmModel.EsmValidationException e) {
-                                log.error("Could not load Psm model: " + params.get(EsmModel.NAME) + " from bundle: " + trackedBundle.getBundleId(), e);
-                            }
-                        }
+                    } catch (IOException | EsmModel.EsmValidationException e) {
+                        log.error("Could not load Psm model: " + params.get(EsmModel.NAME) + " from bundle: " + trackedBundle.getBundleId(), e);
                     }
                 }
             }
