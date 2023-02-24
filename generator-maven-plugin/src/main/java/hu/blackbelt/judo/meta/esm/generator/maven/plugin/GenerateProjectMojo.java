@@ -380,8 +380,7 @@ public class GenerateProjectMojo extends AbstractMojo {
                                     of(esmUri).orElseThrow(() ->
                                                     new IllegalArgumentException("esmModel or esmModelSourceUri have to be defined"))
                                             .toURL().openStream())
-                            .validateModel(false)
-                            .name("forName"));
+                            .validateModel(false));
 
                     esmModelResourceSupport = EsmModelResourceSupport.esmModelResourceSupportBuilder()
                             .resourceSet(esmModel.getResourceSet())
