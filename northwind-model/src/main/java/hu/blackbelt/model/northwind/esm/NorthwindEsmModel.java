@@ -38,7 +38,6 @@ public class NorthwindEsmModel {
 
     public static EsmModel fullDemo() throws Exception {
         EsmModel esmModel = loadEsmModel(esmLoadArgumentsBuilder()
-                .name("northwind")
                 .uri(org.eclipse.emf.common.util.URI.createURI(getNorthwindEsmModelUri().toString())));
         try (Log bufferedLog = new BufferedSlf4jLogger(log)) {
             validateEsm(bufferedLog, esmModel, calculateEsmValidationScriptURI());
