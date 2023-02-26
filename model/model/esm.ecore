@@ -40,6 +40,9 @@
           defaultValueLiteral="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="mimeTypes" upperBound="-1"
           eType="#//namespace/MimeType" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="version" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
+          defaultValueLiteral="$MODEL_VERSION_PLACEHOLDER$"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Package" eSuperTypes="#//namespace/Namespace #//namespace/NamespaceElement"/>
     <eClassifiers xsi:type="ecore:EClass" name="NamespaceElement" abstract="true"

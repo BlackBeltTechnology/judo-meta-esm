@@ -78,7 +78,7 @@ public class EsmUtilsTest {
     
     @BeforeEach
     void setUp() {
-        esmModel = EsmModel.buildEsmModel().uri(URI.createURI(createdSourceModelName)).name("test").build();
+        esmModel = EsmModel.buildEsmModel().uri(URI.createURI(createdSourceModelName)).build();
         esmUtils = new EsmUtils();
     }
 

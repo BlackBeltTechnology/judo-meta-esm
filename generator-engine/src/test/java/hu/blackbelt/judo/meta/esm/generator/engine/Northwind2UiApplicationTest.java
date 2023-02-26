@@ -42,7 +42,7 @@ public class Northwind2UiApplicationTest {
 
     @BeforeEach
     void setUp() {
-        esmModel = buildEsmModel().uri(URI.createURI(TEST_SOURCE_MODEL_NAME)).name(TEST).build();
+        esmModel = buildEsmModel().uri(URI.createURI(TEST_SOURCE_MODEL_NAME)).build();
     }
 
     @AfterEach
