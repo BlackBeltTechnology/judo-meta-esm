@@ -114,7 +114,7 @@ public class EsmModelBundleTracker {
                         esmModelRegistrations.put(key, modelServiceRegistration);
 
                     } catch (IOException | EsmModel.EsmValidationException e) {
-                        log.error("Could not load Psm model: " + params.get(EsmModel.NAME) + " from bundle: " + trackedBundle.getBundleId(), e);
+                        log.error("Could not load Esm model: " + params.get(EsmModel.NAME) + " from bundle: " + trackedBundle.getBundleId(), e);
                     }
                 }
             }
