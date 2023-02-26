@@ -46,5 +46,8 @@ Workflow {
 	component = hu.blackbelt.judo.eclipse.emf.genmodel.generator.runtimemodel.RuntimeModelGeneratorWorkflow {
 		modelDir = "${rootPath}/${modelDir}"
 		javaGenPath = "${rootPath}/${javaGenPath}"
+		resolveModelName = "esmModelResourceSupport.getStreamOfEsmNamespaceModel().findFirst().orElseThrow(() -> new IllegalStateException(\"Could not get ESM model\")).getName()"
+		resolveModelVersion = "esmModelResourceSupport.getStreamOfEsmNamespaceModel().findFirst().orElseThrow(() -> new IllegalStateException(\"Could not get ESM model\")).getVersion()"
+
 	}
 }

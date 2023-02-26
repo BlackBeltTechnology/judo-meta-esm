@@ -25,7 +25,7 @@
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="esm.ecore#//expression"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_ivZ6IE1CEemdp5pXDqernQ" name="namespace CD" repPath="#_ivXd4E1CEemdp5pXDqernQ" changeId="c4484168-a8e9-4967-ac5e-d380ae3ad521">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_ivZ6IE1CEemdp5pXDqernQ" name="namespace CD" repPath="#_ivXd4E1CEemdp5pXDqernQ" changeId="20261566-75db-4b2e-b8e4-9919ffc22ab3">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="esm.ecore#//namespace"/>
       </ownedRepresentationDescriptors>
@@ -7297,6 +7297,10 @@
               <styles xmi:type="notation:FontStyle" xmi:id="_kE4jMdWXEeuVSdyUSYhFRg" fontName="Sans" fontHeight="8"/>
               <layoutConstraint xmi:type="notation:Location" xmi:id="_kE4jMtWXEeuVSdyUSYhFRg"/>
             </children>
+            <children xmi:type="notation:Node" xmi:id="_gAzOgLEBEe2DKuIoWepGcA" type="3010" element="_f7qP0LEBEe2DKuIoWepGcA">
+              <styles xmi:type="notation:FontStyle" xmi:id="_gAzOgbEBEe2DKuIoWepGcA" fontColor="2697711" fontName=".AppleSystemUIFont" fontHeight="8"/>
+              <layoutConstraint xmi:type="notation:Location" xmi:id="_gAzOgrEBEe2DKuIoWepGcA"/>
+            </children>
             <children xmi:type="notation:Node" xmi:id="_73MhkHkXEeqi7_3xxEAoaQ" type="3010" element="_71c1IHkXEeqi7_3xxEAoaQ">
               <styles xmi:type="notation:FontStyle" xmi:id="_73MhkXkXEeqi7_3xxEAoaQ" fontName="Sans" fontHeight="8"/>
               <layoutConstraint xmi:type="notation:Location" xmi:id="_73MhknkXEeqi7_3xxEAoaQ"/>
@@ -7656,7 +7660,7 @@
       <arrangeConstraints>KEEP_LOCATION</arrangeConstraints>
       <arrangeConstraints>KEEP_SIZE</arrangeConstraints>
       <arrangeConstraints>KEEP_RATIO</arrangeConstraints>
-      <ownedStyle xmi:type="diagram:FlatContainerStyle" uid="_s__BtBoOEeyx1McwWESmsw" borderSize="1" borderSizeComputationExpression="1" backgroundStyle="Liquid" foregroundColor="255,252,216">
+      <ownedStyle xmi:type="diagram:FlatContainerStyle" uid="_mCttorEBEe2DKuIoWepGcA" borderSize="1" borderSizeComputationExpression="1" backgroundStyle="Liquid" foregroundColor="255,252,216">
         <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@style"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:ContainerMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']"/>
@@ -7673,6 +7677,14 @@
         <semanticElements xmi:type="ecore:EAttribute" href="esm.ecore#//namespace/Model/advanced"/>
         <ownedStyle xmi:type="diagram:BundledImage" uid="_kEjzENWXEeuVSdyUSYhFRg" labelAlignment="LEFT">
           <description xmi:type="style:BundledImageDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='EC%20EAttribute']/@style"/>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='EC%20EAttribute']"/>
+      </ownedElements>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_f7qP0LEBEe2DKuIoWepGcA" name="version : EString = $MODEL_VERSION_PLACEHOLDER$" tooltipText="">
+        <target xmi:type="ecore:EAttribute" href="esm.ecore#//namespace/Model/version"/>
+        <semanticElements xmi:type="ecore:EAttribute" href="esm.ecore#//namespace/Model/version"/>
+        <ownedStyle xmi:type="diagram:BundledImage" uid="_t2-UI7EBEe2DKuIoWepGcA" labelAlignment="LEFT" description="_jAC-ME1CEemdp5pXDqernQ">
+          <labelFormat>bold</labelFormat>
         </ownedStyle>
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='EC%20EAttribute']"/>
       </ownedElements>
@@ -7720,24 +7732,24 @@
     <ownedDiagramElements xmi:type="diagram:DEdge" uid="_jADlSU1CEemdp5pXDqernQ" sourceNode="_i_9eok1CEemdp5pXDqernQ" targetNode="_i_83kU1CEemdp5pXDqernQ">
       <target xmi:type="ecore:EClass" href="esm.ecore#//namespace/Model"/>
       <semanticElements xmi:type="ecore:EClass" href="esm.ecore#//namespace/Model"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_tABeAhoOEeyx1McwWESmsw" targetArrow="InputClosedArrow" routingStyle="tree">
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_mCx_FrEBEe2DKuIoWepGcA" targetArrow="InputClosedArrow" routingStyle="tree">
         <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@style"/>
-        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_tABeAxoOEeyx1McwWESmsw" showIcon="false">
+        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_mCx_F7EBEe2DKuIoWepGcA" showIcon="false">
           <labelFormat>italic</labelFormat>
         </beginLabelStyle>
-        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_tABeBBoOEeyx1McwWESmsw" showIcon="false"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_mCx_GLEBEe2DKuIoWepGcA" showIcon="false"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']"/>
     </ownedDiagramElements>
     <ownedDiagramElements xmi:type="diagram:DEdge" uid="_jAEMUE1CEemdp5pXDqernQ" sourceNode="_i_9eok1CEemdp5pXDqernQ" targetNode="_i_8QgE1CEemdp5pXDqernQ">
       <target xmi:type="ecore:EClass" href="esm.ecore#//namespace/Model"/>
       <semanticElements xmi:type="ecore:EClass" href="esm.ecore#//namespace/Model"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_tACFABoOEeyx1McwWESmsw" targetArrow="InputClosedArrow" routingStyle="tree">
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_mCx_HLEBEe2DKuIoWepGcA" targetArrow="InputClosedArrow" routingStyle="tree">
         <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']/@style"/>
-        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_tACFARoOEeyx1McwWESmsw" showIcon="false">
+        <beginLabelStyle xmi:type="diagram:BeginLabelStyle" uid="_mCx_HbEBEe2DKuIoWepGcA" showIcon="false">
           <labelFormat>italic</labelFormat>
         </beginLabelStyle>
-        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_tACFAhoOEeyx1McwWESmsw" showIcon="false"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_mCx_HrEBEe2DKuIoWepGcA" showIcon="false"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC%20ESupertypes']"/>
     </ownedDiagramElements>

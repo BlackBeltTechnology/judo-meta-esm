@@ -115,6 +115,23 @@ public class EsmUtils {
     }
 
     /**
+     * Get the the root model element.
+     *
+     * @param element search model root for
+     * @return root model element
+     */
+    public static Model getModel(EObject element) {
+        EObject container = element;
+        while (container != null) {
+            if (container instanceof Model) {
+                return (Model) container;
+            }
+            container = container.eContainer();
+        }
+        return null;
+    }
+
+    /**
      * Get the fully qualified name of a transfer operation.
      *
      * @param operation operation

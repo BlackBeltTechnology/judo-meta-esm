@@ -47,7 +47,7 @@ public class EsmValidationTypeTest {
 
     @BeforeEach
     void setUp() {
-        esmModel = EsmModel.buildEsmModel().uri(URI.createURI(createdSourceModelName)).name("test").build();
+        esmModel = EsmModel.buildEsmModel().uri(URI.createURI(createdSourceModelName)).build();
     }
 
     private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
