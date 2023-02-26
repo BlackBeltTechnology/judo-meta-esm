@@ -121,11 +121,14 @@ public class EsmUtils {
      * @return root model element
      */
     public static Model getModel(EObject element) {
-        EObject container = element.eContainer();
-        while (container != null && container.eContainer() != null) {
+        EObject container = element;
+        while (container != null) {
+            if (container instanceof Model) {
+                return (Model) container;
+            }
             container = container.eContainer();
         }
-        return (Model) container;
+        return null;
     }
 
     /**
