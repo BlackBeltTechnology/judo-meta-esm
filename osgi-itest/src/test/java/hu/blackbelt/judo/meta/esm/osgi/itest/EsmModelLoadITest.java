@@ -26,6 +26,7 @@ import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.osgi.utils.osgi.api.BundleTrackerManager;
 import lombok.extern.slf4j.Slf4j;
+import org.eclipse.emf.common.util.URI;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.ops4j.pax.exam.Configuration;
@@ -42,6 +43,7 @@ import java.net.MalformedURLException;
 
 import static hu.blackbelt.judo.meta.esm.osgi.itest.KarafFeatureProvider.karafConfig;
 import static hu.blackbelt.judo.meta.esm.osgi.itest.KarafFeatureProvider.testTargetDir;
+import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.LoadArguments.esmLoadArgumentsBuilder;
 import static org.ops4j.pax.exam.CoreOptions.*;
 import static org.ops4j.pax.exam.OptionUtils.combine;
 import static org.ops4j.pax.tinybundles.core.TinyBundles.bundle;
@@ -64,7 +66,7 @@ public class EsmModelLoadITest {
     EsmModel esmModel;
 
     @Configuration
-    public Option[] config() throws FileNotFoundException, MalformedURLException {
+    public Option[] config() throws IOException, EsmModel.EsmValidationException {
 
         return combine(karafConfig(this.getClass()),
                 mavenBundle(maven()
@@ -74,20 +76,24 @@ public class EsmModelLoadITest {
                 getProvisonModelBundle());
     }
 
-    public Option getProvisonModelBundle() throws FileNotFoundException {
+    public Option getProvisonModelBundle() throws IOException, EsmModel.EsmValidationException {
         return provision(
                 getEsmModelBundle()
         );
     }
 
-    private InputStream getEsmModelBundle() throws FileNotFoundException {
+    private InputStream getEsmModelBundle() throws IOException, EsmModel.EsmValidationException {
+
+        EsmModel esmModel = EsmModel.loadEsmModel(esmLoadArgumentsBuilder()
+                .file(new File(testTargetDir(getClass()).getAbsolutePath(),  "northwind-esm.model"))
+                .build());
+
         return bundle()
-                .add( "model/" + DEMO + ".judo-meta-esm",
+                .add( "model/" + esmModel.getName() + "-esm.model",
                         new FileInputStream(new File(testTargetDir(getClass()).getAbsolutePath(),  "northwind-esm.model")))
                 .set( Constants.BUNDLE_MANIFESTVERSION, "2")
-                .set( Constants.BUNDLE_SYMBOLICNAME, DEMO + "-esm" )
-                //set( Constants.IMPORT_PACKAGE, "meta/psm;version=\"" + getConfiguration(META_PSM_IMPORT_RANGE) +"\"")
-                .set( "Esm-Models", "file=model/" + DEMO + ".judo-meta-esm;version=1.0.0;name=" + DEMO + ";checksum=notset;meta-version-range=\"[1.0.0,2)\"")
+                .set( Constants.BUNDLE_SYMBOLICNAME, esmModel.getName() + "-esm" )
+                .set( "Esm-Models", "name=" + esmModel.getName() + ";file=model/" + esmModel.getName() + "-esm.model")
                 .build( withBnd());
     }
 
