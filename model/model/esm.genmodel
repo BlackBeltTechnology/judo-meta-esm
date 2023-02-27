@@ -46,6 +46,7 @@
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//namespace/Model/annotations"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//namespace/Model/advanced"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//namespace/Model/mimeTypes"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//namespace/Model/version"/>
         <genOperations ecoreOperation="esm.ecore#//namespace/Model/getDefaultPrimitive"
             body="hu.blackbelt.judo.meta.esm.namespace.NamedElement result = this.getElementByName(this.getName() + &quot;::types::String&quot;);&#xA;if (result != null &amp;&amp; result instanceof hu.blackbelt.judo.meta.esm.type.Primitive) return (hu.blackbelt.judo.meta.esm.type.Primitive)result;&#xA;return null;"/>
       </genClasses>
