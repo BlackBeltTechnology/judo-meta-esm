@@ -15,7 +15,6 @@
 
 		<sqlDialects>postgresql,hsqldb</sqlDialects>
 
-
         <judo-meta-esm-version-defined>0.0.0</judo-meta-esm-version-defined>
         <judo-tatami-version-defined>0.0.0</judo-tatami-version-defined>
         <flutter-maven-plugin-version-defined>0.0.0</flutter-maven-plugin-version-defined>
@@ -31,8 +30,8 @@
         <judo-esm-fullstack-project-template-version-defined>0.0.0</judo-esm-fullstack-project-template-version-defined>
 		<judo-meta-ui-version-defined>0.0.0</judo-meta-ui-version-defined>
 		<judo-ui-flutter-template-version-defined>0.0.0</judo-ui-flutter-template-version-defined>
-        <judo-tatami-typescript-version-defined>0.0.0</judo-tatami-typescript-version-defined>
-        <judo-ui-archetype-version-defined>0.0.0</judo-ui-archetype-version-defined>
+		<judo-ui-typescript-rest-template-version-defined>0.0.0</judo-ui-typescript-rest-template-version-defined>
+		<judo-ui-react-template-version-defined>0.0.0</judo-ui-react-template-version-defined>
         <frontendType>flutter,react</frontendType>
 
 	</properties>
@@ -313,6 +312,16 @@
 									<token><![CDATA[\<judo-ui-flutter-template-version-defined\>([0-9]+.*)<\/judo-ui-flutter-template-version-defined\>]]></token>
 									<value><![CDATA[<judo-ui-flutter-template-version-defined>${judo-ui-flutter-template-version}</judo-ui-flutter-template-version-defined>]]></value>
 								</replacement>
+
+								<replacement>
+									<token><![CDATA[\<judo-ui-typescript-rest-template-version-defined\>([0-9]+.*)<\/judo-ui-typescript-rest-template-version-defined\>]]></token>
+									<value><![CDATA[<judo-ui-typescript-rest-template-version-defined>${judo-ui-typescript-rest-template-version}</judo-ui-typescript-rest-template-version-defined>]]></value>
+								</replacement>
+
+								<replacement>
+									<token><![CDATA[\<judo-ui-react-template-version-defined\>([0-9]+.*)<\/judo-ui-react-template-version-defined\>]]></token>
+									<value><![CDATA[<judo-ui-react-template-version-defined>${judo-ui-react-template-version}</judo-ui-react-template-version-defined>]]></value>
+								</replacement>
 							</replacements>
                             <regex>true</regex>
                         </configuration>
@@ -392,11 +401,8 @@
 
 										<judoMetaUIVersion>${judo-meta-ui-version-defined}</judoMetaUIVersion>
 										<judoUiFlutterTemplateVersion>${judo-ui-flutter-template-version-defined}</judoUiFlutterTemplateVersion>
-
-										<judoUIArchetypeVersion>${judo-ui-archetype-version-defined}</judoUIArchetypeVersion>
-										<judoTatamiUI2WebVersion>${judo-tatami-typescript-version-defined}</judoTatamiUI2WebVersion>
-										<judoTatamiUI2TypeScriptMavenPluginVersion>${judo-tatami-typescript-version-defined}</judoTatamiUI2TypeScriptMavenPluginVersion>
-										<judoTatamiUIExternalPackagesVersion>${judo-tatami-typescript-version-defined}</judoTatamiUIExternalPackagesVersion>
+										<judoUiTypescriptRestTemplateVersion>${judo-ui-typescript-rest-template-version-defined}</judoUiTypescriptRestTemplateVersion>
+										<judoUiReactTemplateVersion>${judo-ui-react-template-version-defined}</judoUiReactTemplateVersion>
 
 										<frontendType>${frontendType}</frontendType>
 									</templateParameters>
