@@ -9,13 +9,13 @@ package hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions;
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
  * http://www.eclipse.org/legal/epl-2.0.
- * 
+ *
  * This Source Code may also be made available under the following Secondary
  * Licenses when the conditions for such availability set forth in the Eclipse
  * Public License, v. 2.0 are satisfied: GNU General Public License, version 2
  * with the GNU Classpath Exception which is
  * available at https://www.gnu.org/software/classpath/license.html.
- * 
+ *
  * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
  * #L%
  */
@@ -39,77 +39,77 @@ import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.buildapplica
 import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.modelcompiler.JudoModelCompilerLauncher;
 
 public class BuildApplicationActionDelegate extends AbstractModelActionDelegate
-	implements IBuildApplicationStateChangeListener, IBackendStateChangeListener, IWorkbenchWindowActionDelegate  {
+    implements IBuildApplicationStateChangeListener, IBackendStateChangeListener, IWorkbenchWindowActionDelegate  {
 
-	EsmModelResolver esmModelResolver = null;
-	BackendState backendState = BackendState.STOPPED;
-	BuildApplicationState buildApplicationState = BuildApplicationState.STOPPED;
-	IAction action;
+    EsmModelResolver esmModelResolver = null;
+    BackendState backendState = BackendState.STOPPED;
+    BuildApplicationState buildApplicationState = BuildApplicationState.STOPPED;
+    IAction action;
 
-	@Override
-	public void dispose() {
-		getJudoApplicationBackendLaunchStateTracker().removeBackendStateChangeListener(this);
-		getBuildApplicationLaunchStateTracker().removeBuildApplicationStateChangeListener(this);
+    @Override
+    public void dispose() {
+        getJudoApplicationBackendLaunchStateTracker().removeBackendStateChangeListener(this);
+        getBuildApplicationLaunchStateTracker().removeBuildApplicationStateChangeListener(this);
 
-		super.dispose();
-	}
+        super.dispose();
+    }
 
-	public void init(IWorkbenchWindow window) {
-		getJudoApplicationBackendLaunchStateTracker().addBackendStateChangeListener(this);
-		getBuildApplicationLaunchStateTracker().addBuildApplicationStateChangeListener(this);
-	}
+    public void init(IWorkbenchWindow window) {
+        getJudoApplicationBackendLaunchStateTracker().addBackendStateChangeListener(this);
+        getBuildApplicationLaunchStateTracker().addBuildApplicationStateChangeListener(this);
+    }
 
-	@Override
-	public void init(IAction action) {
-		super.init(action);
-		this.action = action;
-	}
-	
-	@Override
-	void process(IAction action, EsmModelResolver modelResolver) {
-		if (backendState == BackendState.STOPPED 
-				&& buildApplicationState == BuildApplicationState.STOPPED
-				&& modelResolver != null
-				&& modelResolver.isResolved()) {
-    		try {
-    			buildApplication(modelResolver.getProject(), new NullProgressMonitor());
-    		} catch (CoreException e) {
-			}
-		}	
-	}
+    @Override
+    public void init(IAction action) {
+        super.init(action);
+        this.action = action;
+    }
 
-	@Override
-	void updateActionState(IAction action, EsmModelResolver modelResolver) {
-		esmModelResolver = modelResolver;
-		updateState();
-	}
+    @Override
+    void process(IAction action, EsmModelResolver modelResolver) {
+        if (backendState == BackendState.STOPPED
+                && buildApplicationState == BuildApplicationState.STOPPED
+                && modelResolver != null
+                && modelResolver.isResolved()) {
+            try {
+                buildApplication(modelResolver.getProject(), new NullProgressMonitor());
+            } catch (CoreException e) {
+            }
+        }
+    }
 
-	@Override
-	public void status(BackendState state) {
-		this.backendState = state;
-		updateState();
-	}
+    @Override
+    void updateActionState(IAction action, EsmModelResolver modelResolver) {
+        esmModelResolver = modelResolver;
+        updateState();
+    }
 
-	@Override
-	public void status(BuildApplicationState state) {
-		this.buildApplicationState = state;
-		updateState();
-	}
-	
-	private void updateState() {
-		if (modelResolver != null && modelResolver.isResolved()) {
-	        action.setText("Build " + modelResolver.getEsmModelName() + " Application");
-	        action.setToolTipText("Build " + modelResolver.getEsmModelName() + " Application");							
-		}
+    @Override
+    public void status(BackendState state) {
+        this.backendState = state;
+        updateState();
+    }
 
-		if (backendState == BackendState.STOPPED 
-				&& buildApplicationState == BuildApplicationState.STOPPED
-				&& modelResolver != null
-				&& modelResolver.isResolved()
-				&& getApplicationDirectory(esmModelResolver.getProject()) != null) {
-			action.setEnabled(true);
-		} else {
-			action.setEnabled(false);
-		}
-	}
+    @Override
+    public void status(BuildApplicationState state) {
+        this.buildApplicationState = state;
+        updateState();
+    }
+
+    private void updateState() {
+        if (modelResolver != null && modelResolver.isResolved()) {
+            action.setText("Build " + modelResolver.getEsmModelName() + " Application");
+            action.setToolTipText("Build " + modelResolver.getEsmModelName() + " Application");
+        }
+
+        if (backendState == BackendState.STOPPED
+                && buildApplicationState == BuildApplicationState.STOPPED
+                && modelResolver != null
+                && modelResolver.isResolved()
+                && getApplicationDirectory(esmModelResolver.getProject()) != null) {
+            action.setEnabled(true);
+        } else {
+            action.setEnabled(false);
+        }
+    }
 }
