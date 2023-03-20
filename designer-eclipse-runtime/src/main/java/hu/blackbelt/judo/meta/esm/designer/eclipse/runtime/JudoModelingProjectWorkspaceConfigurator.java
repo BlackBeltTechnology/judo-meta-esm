@@ -9,13 +9,13 @@ package hu.blackbelt.judo.meta.esm.designer.eclipse.runtime;
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
  * http://www.eclipse.org/legal/epl-2.0.
- * 
+ *
  * This Source Code may also be made available under the following Secondary
  * Licenses when the conditions for such availability set forth in the Eclipse
  * Public License, v. 2.0 are satisfied: GNU General Public License, version 2
  * with the GNU Classpath Exception which is
  * available at https://www.gnu.org/software/classpath/license.html.
- * 
+ *
  * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
  * #L%
  */
@@ -82,437 +82,437 @@ import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport.LoadArguments;
 @SuppressWarnings("restriction")
 public class JudoModelingProjectWorkspaceConfigurator {
 
-	private IProject project;
-	private IProgressMonitor progressMonitor;
-	private ProjectCreationData projectCreationData;
-	boolean deleteOnError = false;
-		
-	/**
-	 * Create or update project.
-	 * 
-	 * @param project When it's not defined new project is created by the name of {@link ProjectCreationData}'s.
-	 * @param progressMonitor When it's not defined {@link NullProgressMonitor}
-	 * @param data
-	 * @param delete project on error
-	 * @throws Exception 
-	 */
-	private JudoModelingProjectWorkspaceConfigurator(IProject project, IProgressMonitor progressMonitor, ProjectCreationData data) throws Exception {
-		if (project == null && data == null) {
-			throw new Exception("Project or project creation data have to be set");
-		}
-		
-		if (progressMonitor == null) {
-			this.progressMonitor = new NullProgressMonitor();
-		} else {
-			this.progressMonitor = progressMonitor;			
-		}
-		
-		this.projectCreationData = data;
-		this.project = project;
-		this.deleteOnError = project == null;
-		configureProject();
-	}
-	
-	public static JudoModelingProjectWorkspaceConfigurator run(IProject project, IProgressMonitor progressMonitor, ProjectCreationData data) throws Exception {
-		return new JudoModelingProjectWorkspaceConfigurator(project, progressMonitor, data);
-	}
+    private IProject project;
+    private IProgressMonitor progressMonitor;
+    private ProjectCreationData projectCreationData;
+    boolean deleteOnError = false;
 
-	private void configureProject() throws Exception {
-		try {
-			if (project == null) {
-				project = ModelingProjectManager.INSTANCE.createNewModelingProject(projectCreationData.getProjectName(), null, true,
-						progressMonitor);
-			} else {
+    /**
+     * Create or update project.
+     *
+     * @param project When it's not defined new project is created by the name of {@link ProjectCreationData}'s.
+     * @param progressMonitor When it's not defined {@link NullProgressMonitor}
+     * @param data
+     * @param delete project on error
+     * @throws Exception
+     */
+    private JudoModelingProjectWorkspaceConfigurator(IProject project, IProgressMonitor progressMonitor, ProjectCreationData data) throws Exception {
+        if (project == null && data == null) {
+            throw new Exception("Project or project creation data have to be set");
+        }
+
+        if (progressMonitor == null) {
+            this.progressMonitor = new NullProgressMonitor();
+        } else {
+            this.progressMonitor = progressMonitor;
+        }
+
+        this.projectCreationData = data;
+        this.project = project;
+        this.deleteOnError = project == null;
+        configureProject();
+    }
+
+    public static JudoModelingProjectWorkspaceConfigurator run(IProject project, IProgressMonitor progressMonitor, ProjectCreationData data) throws Exception {
+        return new JudoModelingProjectWorkspaceConfigurator(project, progressMonitor, data);
+    }
+
+    private void configureProject() throws Exception {
+        try {
+            if (project == null) {
+                project = ModelingProjectManager.INSTANCE.createNewModelingProject(projectCreationData.getProjectName(), null, true,
+                        progressMonitor);
+            } else {
                 if (!project.isOpen()) {
-                	SubMonitor sub = SubMonitor.convert(progressMonitor, 100);
-                	project.open(sub);
-                }				
-			}
-			
-			URI modelUri = loadOrCreateEsmModelFile();
-			processProjectFiles();
-			fixProjectName();
-			
-			processExcludeFilter(project, "target", false, false, true, false, true, true);
-			processExcludeFilter(project, "build", false, false, true, false, true, true);
-			processExcludeFilter(project, "HornetqJournalStore", false, false, true, false, true, true);
-			processExcludeFilter(project, "hsqldb", false, false, true, false, true, true);
-			processExcludeFilter(project, "ObjectStore", false, false, true, false, true, true);
-			processExcludeFilter(project, ".flutter", false, false, true, false, true, true);
-			processExcludeFilter(project, ".dart_tool", false, false, true, false, true, true);
-			processExcludeFilter(project, ".nodejs", false, false, true, false, true, true);
-			processExcludeFilter(project, "node_modules", false, false, true, false, true, true);
+                    SubMonitor sub = SubMonitor.convert(progressMonitor, 100);
+                    project.open(sub);
+                }
+            }
 
-			processExcludeFilter(project, "*-esm.model", false, false, true, true, false, true);
-			processExcludeFilter(project, "*-ui.model", false, false, true, true, false, true);
-			processExcludeFilter(project, "*-keycloak.model", false, false, true, true, false, true);
-			processExcludeFilter(project, "*-asm.model", false, false, true, true, false, true);
-			processExcludeFilter(project, "*-psm.model", false, false, true, true, false, true);
-			processExcludeFilter(project, "*-expression.model", false, false, true, true, false, true);
-			processExcludeFilter(project, "*-measure.model", false, false, true, true, false, true);
-			processExcludeFilter(project, "*-script.model", false, false, true, true, false, true);
-			processExcludeFilter(project, "*-rdbms_*.model", false, false, true, true, false, true);
-			processExcludeFilter(project, "*-psm2asm.model", false, false, true, true, false, true);
-			processExcludeFilter(project, "*-psm2measure.model", false, false, true, true, false, true);
-			processExcludeFilter(project, "*-asm2keycloak.model", false, false, true, true, false, true);
-			processExcludeFilter(project, "*-asm2rdbms_*.model", false, false, true, true, false, true);
+            URI modelUri = loadOrCreateEsmModelFile();
+            processProjectFiles();
+            fixProjectName();
 
-			ModelingProject nature = (ModelingProject) project.getNature(ModelingProject.NATURE_ID);
-			processProjectNatures();
+            processExcludeFilter(project, "target", false, false, true, false, true, true);
+            processExcludeFilter(project, "build", false, false, true, false, true, true);
+            processExcludeFilter(project, "HornetqJournalStore", false, false, true, false, true, true);
+            processExcludeFilter(project, "hsqldb", false, false, true, false, true, true);
+            processExcludeFilter(project, "ObjectStore", false, false, true, false, true, true);
+            processExcludeFilter(project, ".flutter", false, false, true, false, true, true);
+            processExcludeFilter(project, ".dart_tool", false, false, true, false, true, true);
+            processExcludeFilter(project, ".nodejs", false, false, true, false, true, true);
+            processExcludeFilter(project, "node_modules", false, false, true, false, true, true);
 
-			project.open(progressMonitor);
-			Session session = nature.getSession();
+            processExcludeFilter(project, "*-esm.model", false, false, true, true, false, true);
+            processExcludeFilter(project, "*-ui.model", false, false, true, true, false, true);
+            processExcludeFilter(project, "*-keycloak.model", false, false, true, true, false, true);
+            processExcludeFilter(project, "*-asm.model", false, false, true, true, false, true);
+            processExcludeFilter(project, "*-psm.model", false, false, true, true, false, true);
+            processExcludeFilter(project, "*-expression.model", false, false, true, true, false, true);
+            processExcludeFilter(project, "*-measure.model", false, false, true, true, false, true);
+            processExcludeFilter(project, "*-script.model", false, false, true, true, false, true);
+            processExcludeFilter(project, "*-rdbms_*.model", false, false, true, true, false, true);
+            processExcludeFilter(project, "*-psm2asm.model", false, false, true, true, false, true);
+            processExcludeFilter(project, "*-psm2measure.model", false, false, true, true, false, true);
+            processExcludeFilter(project, "*-asm2keycloak.model", false, false, true, true, false, true);
+            processExcludeFilter(project, "*-asm2rdbms_*.model", false, false, true, true, false, true);
 
-			addResourceToRepresentation(modelUri, session);
-			findAndAddViewpoint(session);
-			DRepresentation representation = createRepresentation(session);
-			DialectUIManager.INSTANCE.openEditor(session, representation, progressMonitor);
+            ModelingProject nature = (ModelingProject) project.getNature(ModelingProject.NATURE_ID);
+            processProjectNatures();
 
-			saveSessionAndRefresh(session);
+            project.open(progressMonitor);
+            Session session = nature.getSession();
 
-		} catch (Exception e) {
-			if (deleteOnError) {
-				project.delete(true, null);
-				project = null;
-				throw e;				
-			}
-		}
-	}
+            addResourceToRepresentation(modelUri, session);
+            findAndAddViewpoint(session);
+            DRepresentation representation = createRepresentation(session);
+            DialectUIManager.INSTANCE.openEditor(session, representation, progressMonitor);
 
-	private void fixProjectName() throws CoreException {
-		final IProjectDescription desc = project.getDescription();
+            saveSessionAndRefresh(session);
 
-		if (!projectCreationData.getProjectName().equals(desc.getName())) {
-			desc.setName(projectCreationData.getProjectName());
-			desc.setLocationURI(desc.getLocationURI());                
-            project.move(desc, false, progressMonitor);				
-		}
-	}
-	
-	private void saveSessionAndRefresh(Session session) throws CoreException {
-		session.save(progressMonitor);
-		project.refreshLocal(IResource.DEPTH_INFINITE, progressMonitor);
-	}
+        } catch (Exception e) {
+            if (deleteOnError) {
+                project.delete(true, null);
+                project = null;
+                throw e;
+            }
+        }
+    }
 
-	private DRepresentation createRepresentation(Session session) throws Exception {
-		EObject rootObject = session.getSemanticResources().iterator().next().getContents().get(0);
-		Collection<RepresentationDescription> descriptions = DialectManager.INSTANCE
-				.getAvailableRepresentationDescriptions(session.getSelectedViewpoints(false), rootObject);
-		if (descriptions.isEmpty()) {
-			throw new Exception("Could not found representation description for object: " + rootObject);
-		}
+    private void fixProjectName() throws CoreException {
+        final IProjectDescription desc = project.getDescription();
 
-		RepresentationDescription description = null;
-		for (RepresentationDescription desc : descriptions) {
-			if (desc.getName().equals("diagramEntity")) {
-				description = desc;
-			}
-		}
+        if (!projectCreationData.getProjectName().equals(desc.getName())) {
+            desc.setName(projectCreationData.getProjectName());
+            desc.setLocationURI(desc.getLocationURI());
+            project.move(desc, false, progressMonitor);
+        }
+    }
 
-		if (description == null) {
-			throw new Exception("Could not create respresentation, because diagram type not found");
-		}
+    private void saveSessionAndRefresh(Session session) throws CoreException {
+        session.save(progressMonitor);
+        project.refreshLocal(IResource.DEPTH_INFINITE, progressMonitor);
+    }
 
-		Collection<DRepresentation> representations = DialectManager.INSTANCE.getRepresentations(description, session);
-				
-		if (representations == null || representations.size() == 0) {
-			Command createViewCommand = new CreateRepresentationCommand(session, description, rootObject,
-					projectCreationData.getProjectName(), progressMonitor);
+    private DRepresentation createRepresentation(Session session) throws Exception {
+        EObject rootObject = session.getSemanticResources().iterator().next().getContents().get(0);
+        Collection<RepresentationDescription> descriptions = DialectManager.INSTANCE
+                .getAvailableRepresentationDescriptions(session.getSelectedViewpoints(false), rootObject);
+        if (descriptions.isEmpty()) {
+            throw new Exception("Could not found representation description for object: " + rootObject);
+        }
 
-			session.getTransactionalEditingDomain().getCommandStack().execute(createViewCommand);
+        RepresentationDescription description = null;
+        for (RepresentationDescription desc : descriptions) {
+            if (desc.getName().equals("diagramEntity")) {
+                description = desc;
+            }
+        }
 
-			SessionManager.INSTANCE.notifyRepresentationCreated(session);			
-		}
+        if (description == null) {
+            throw new Exception("Could not create respresentation, because diagram type not found");
+        }
 
-		DRepresentation representation = null;
-		for (DRepresentation rep : DialectManager.INSTANCE.getRepresentations(description, session)) {
-			if (rep.getName().equals(projectCreationData.getProjectName())) {
-				representation = rep;
-			}
-		}
-		return representation;
-	}
+        Collection<DRepresentation> representations = DialectManager.INSTANCE.getRepresentations(description, session);
 
-	private void findAndAddViewpoint(Session session) throws Exception {
-		Set<Viewpoint> availableViewpoints = ViewpointSelection.getViewpoints("model");
-		if (availableViewpoints.isEmpty()) {
-			throw new Exception("Could not found viewport for model file extension ");
-		}
-		Set<Viewpoint> viewpoints = new HashSet<Viewpoint>();
-		for (Viewpoint p : availableViewpoints) {
-			viewpoints.add(SiriusResourceHelper.getCorrespondingViewpoint(session, p));
-		}
+        if (representations == null || representations.size() == 0) {
+            Command createViewCommand = new CreateRepresentationCommand(session, description, rootObject,
+                    projectCreationData.getProjectName(), progressMonitor);
 
-		ViewpointSelection.Callback callback = new ViewpointSelectionCallbackWithConfimation();
-		RecordingCommand command = new ChangeViewpointSelectionCommand(session, callback, viewpoints,
-				new HashSet<Viewpoint>(), true, progressMonitor);
-		TransactionalEditingDomain domain = session.getTransactionalEditingDomain();
-		domain.getCommandStack().execute(command);
-	}
+            session.getTransactionalEditingDomain().getCommandStack().execute(createViewCommand);
 
-	private void addResourceToRepresentation(URI modelUri, Session session) {
-		AddSemanticResourceCommand addCommandToSession = new AddSemanticResourceCommand(session, modelUri,
-				progressMonitor);
-		session.getTransactionalEditingDomain().getCommandStack().execute(addCommandToSession);
-		session.save(progressMonitor);
-	}
+            SessionManager.INSTANCE.notifyRepresentationCreated(session);
+        }
 
-	private IFolder createFolder() throws CoreException {
-		IFolder folder = project.getFolder("model");
-		if (!folder.exists()) {
-			folder.create(true, true, progressMonitor);			
-		}
-		return folder;
-	}
+        DRepresentation representation = null;
+        for (DRepresentation rep : DialectManager.INSTANCE.getRepresentations(description, session)) {
+            if (rep.getName().equals(projectCreationData.getProjectName())) {
+                representation = rep;
+            }
+        }
+        return representation;
+    }
 
-    
-	private void processProjectNatures() throws CoreException {
+    private void findAndAddViewpoint(Session session) throws Exception {
+        Set<Viewpoint> availableViewpoints = ViewpointSelection.getViewpoints("model");
+        if (availableViewpoints.isEmpty()) {
+            throw new Exception("Could not found viewport for model file extension ");
+        }
+        Set<Viewpoint> viewpoints = new HashSet<Viewpoint>();
+        for (Viewpoint p : availableViewpoints) {
+            viewpoints.add(SiriusResourceHelper.getCorrespondingViewpoint(session, p));
+        }
 
-		IProjectDescription description = project.getDescription();
+        ViewpointSelection.Callback callback = new ViewpointSelectionCallbackWithConfimation();
+        RecordingCommand command = new ChangeViewpointSelectionCommand(session, callback, viewpoints,
+                new HashSet<Viewpoint>(), true, progressMonitor);
+        TransactionalEditingDomain domain = session.getTransactionalEditingDomain();
+        domain.getCommandStack().execute(command);
+    }
 
-		String[] natures = description.getNatureIds();
-	
-		Set<String> currentNatures = new HashSet<String>();
-		for (String nature : natures) {
-			currentNatures.add(nature);
-		}
-		
-		List<String> naturesToAdd = new ArrayList<String>();
-		
-		String[] naturesRequired = new String[] {
-				JudoProjectNature.NATURE_ID,
-				"org.eclipse.m2e.core.maven2Nature",
-				"org.eclipse.jdt.core.javanature",
-				"org.eclipse.sirius.nature.modelingproject"
-		};
-		
-		for (String nature : naturesRequired) {
-			if (!currentNatures.contains(nature)) {
-				naturesToAdd.add(nature);
-			}
-		}
-		
-		String[] newNatureArray = new String[natures.length + naturesToAdd.size()];
-		System.arraycopy(natures, 0, newNatureArray, 0, natures.length);
-		
-		for (int i = 0; i < naturesToAdd.size(); i++) {
-			newNatureArray[newNatureArray.length-1-i] = naturesToAdd.get(naturesToAdd.size()-1-i);			
-		}
-		
-		// validate the natures
-		IWorkspace workspace = ResourcesPlugin.getWorkspace();
-		IStatus status = workspace.validateNatureSet(newNatureArray);
+    private void addResourceToRepresentation(URI modelUri, Session session) {
+        AddSemanticResourceCommand addCommandToSession = new AddSemanticResourceCommand(session, modelUri,
+                progressMonitor);
+        session.getTransactionalEditingDomain().getCommandStack().execute(addCommandToSession);
+        session.save(progressMonitor);
+    }
 
-		// only apply new nature, if the status is ok
-		if (status.getCode() == IStatus.OK) {
-		    description.setNatureIds(newNatureArray);
-		    project.setDescription(description, null);
-		}
-	}
-	
-	private void processExcludeFilter(IProject project, String directory, boolean caseSensitive, boolean regexp, 
-			boolean excludeAll, boolean files, boolean folders, boolean inheritable) throws CoreException {
+    private IFolder createFolder() throws CoreException {
+        IFolder folder = project.getFolder("model");
+        if (!folder.exists()) {
+            folder.create(true, true, progressMonitor);
+        }
+        return folder;
+    }
 
-		int flag = 0;
-		
-		if (excludeAll) {
-			flag += IResourceFilterDescription.EXCLUDE_ALL;
-		}
-		if (folders) {
-			flag += IResourceFilterDescription.FOLDERS;
-		}
-		if (files) {
-			flag += IResourceFilterDescription.FILES;
-		}
-		if (inheritable) {
-			flag += IResourceFilterDescription.INHERITABLE;
-		}
-		
-		String[] requiredFilterDefinitions = new String[] {
-				"1.0-name-matches-" + String.valueOf(caseSensitive) + "-" + String.valueOf(regexp) + "-" + directory
-		};
 
-		for (String filterExpression : requiredFilterDefinitions) {
-			boolean found = false;
-			for (IResourceFilterDescription filter : project.getFilters()) {
-				if (filter.getFileInfoMatcherDescription().getId().equals("org.eclipse.ui.ide.multiFilter") && 
-						filter.getFileInfoMatcherDescription().getArguments().equals(filterExpression)
-						) {
-					found = true;
-				}
-			}
-			if (!found) {
-				FileInfoMatcherDescription desc = 
-						new FileInfoMatcherDescription("org.eclipse.ui.ide.multiFilter", filterExpression);
-				project.createFilter(flag,
-						desc, IResource.BACKGROUND_REFRESH, null);				
-			}
-		}
-	}
-	
-	
-	private static boolean matchEsmModelName(String resourceName) {
-		if (resourceName == null) {
-			return false;
-		}
-		return resourceName.matches("[_a-zA-Z0-9]*\\.model");
-	}
-		 
-	private URI loadOrCreateEsmModelFile() throws Exception {
-		
-		IFolder modelFolder = createFolder();
-		
-		List<IFile> modelsFound = new ArrayList<>();
-		
-		// Scan for model files in model folder
-		for (IResource resource : modelFolder.members(IResource.NONE)) {
-			if (resource instanceof IFile && matchEsmModelName(resource.getName())) {
-				modelsFound.add((IFile) resource);
-		    }
-		}
+    private void processProjectNatures() throws CoreException {
 
-		// Scan for model files in root folder
-		for (IResource resource : project.members(IResource.NONE)) {
-			if (resource instanceof IFile && matchEsmModelName(resource.getName())) {
-				modelsFound.add((IFile) resource);
-		    }
-		}
+        IProjectDescription description = project.getDescription();
 
-		if (modelsFound.size() > 1) {
-			throw new Exception("Multiple model found on model directory. Only one .model file can be in project.");
-		}
+        String[] natures = description.getNatureIds();
 
-		if (modelsFound.size() == 0 && projectCreationData == null) {
-			throw new Exception("No model found in project to import");
-		}
+        Set<String> currentNatures = new HashSet<String>();
+        for (String nature : natures) {
+            currentNatures.add(nature);
+        }
 
-		IResource modelResource = null;		
-		if (modelsFound.size() == 1) {
-			modelResource = modelsFound.get(0);
-		}
+        List<String> naturesToAdd = new ArrayList<String>();
 
-		// Check pom.xml. If there is one, get groupId, artifactId and version
+        String[] naturesRequired = new String[] {
+                JudoProjectNature.NATURE_ID,
+                "org.eclipse.m2e.core.maven2Nature",
+                "org.eclipse.jdt.core.javanature",
+                "org.eclipse.sirius.nature.modelingproject"
+        };
 
-		
-		EsmModelResourceSupport esmModelResource = null;
-		if (modelResource != null) {
-			URI modelUriLoaded = URI.createPlatformResourceURI(
-					modelResource.getFullPath().toString(), true);
-			
-			EsmModelResourceSupport esmModelResourceLoaded = EsmModelResourceSupport.loadEsm(LoadArguments.esmLoadArgumentsBuilder()
-					.validateModel(false)
-					.uri(modelUriLoaded).build());
-			
-			// Collecting data. Get model name.
-			Model modelLoaded = esmModelResourceLoaded.getStreamOfEsmNamespaceModel().findFirst()
-					.orElseThrow(() -> new Exception("No Model Namespace entry found in model"));
-			
-			if (projectCreationData == null) {
-				projectCreationData = ProjectCreationData.builder()
-						.withProjectName(modelLoaded.getName())
-						.withGroupId("com.example")
-						.withArtifactId(modelLoaded.getName())
-						.withVersion("1.0.0-SNAPSHOT")
-						.build();
-			} else if (!modelLoaded.getName().equals(projectCreationData.getProjectName())) {
-				projectCreationData = ProjectCreationData.builder()
-						.withProjectName(modelLoaded.getName())
-						.withGroupId(projectCreationData.getGroupId())
-						.withArtifactId(projectCreationData.getArtifactId())
-						.withVersion(projectCreationData.getVersion())
-						.build();				
-			}
+        for (String nature : naturesRequired) {
+            if (!currentNatures.contains(nature)) {
+                naturesToAdd.add(nature);
+            }
+        }
 
-			URI modelUri = URI.createPlatformResourceURI(
-					modelFolder.getFullPath().append(modelFileName(projectCreationData)).toString(), true);			
+        String[] newNatureArray = new String[natures.length + naturesToAdd.size()];
+        System.arraycopy(natures, 0, newNatureArray, 0, natures.length);
 
-			if (modelResource.getParent().equals(project)) {
-				esmModelResource = EsmModelResourceSupport.esmModelResourceSupportBuilder().uri(modelUri)
-						.build();
+        for (int i = 0; i < naturesToAdd.size(); i++) {
+            newNatureArray[newNatureArray.length-1-i] = naturesToAdd.get(naturesToAdd.size()-1-i);
+        }
 
-				Model newModel = EcoreUtil.copy(modelLoaded);
-				newModel.setName(projectCreationData.getProjectName());
+        // validate the natures
+        IWorkspace workspace = ResourcesPlugin.getWorkspace();
+        IStatus status = workspace.validateNatureSet(newNatureArray);
 
-				esmModelResource.addContent(newModel);
+        // only apply new nature, if the status is ok
+        if (status.getCode() == IStatus.OK) {
+            description.setNatureIds(newNatureArray);
+            project.setDescription(description, null);
+        }
+    }
 
-				esmModelResource.saveEsm(SaveArguments.esmSaveArgumentsBuilder()
-						.validateModel(false)
-						.toEsmModelResourceSupportSaveArgumentsBuilder());
+    private void processExcludeFilter(IProject project, String directory, boolean caseSensitive, boolean regexp,
+            boolean excludeAll, boolean files, boolean folders, boolean inheritable) throws CoreException {
 
-				modelResource.delete(false, progressMonitor);
-			}
-			return modelUri;
+        int flag = 0;
 
-		} else {
-			URI modelUri = URI.createPlatformResourceURI(
-					modelFolder.getFullPath().append(modelFileName(projectCreationData)).toString(), true);			
-			esmModelResource = EsmModelResourceSupport.esmModelResourceSupportBuilder().uri(modelUri)
-					.build();
+        if (excludeAll) {
+            flag += IResourceFilterDescription.EXCLUDE_ALL;
+        }
+        if (folders) {
+            flag += IResourceFilterDescription.FOLDERS;
+        }
+        if (files) {
+            flag += IResourceFilterDescription.FILES;
+        }
+        if (inheritable) {
+            flag += IResourceFilterDescription.INHERITABLE;
+        }
 
-			Model newModel = EcoreUtil.copy(projectCreationData.getTemplateModel());
-			newModel.setName(projectCreationData.getProjectName());
+        String[] requiredFilterDefinitions = new String[] {
+                "1.0-name-matches-" + String.valueOf(caseSensitive) + "-" + String.valueOf(regexp) + "-" + directory
+        };
 
-			esmModelResource.addContent(newModel);
+        for (String filterExpression : requiredFilterDefinitions) {
+            boolean found = false;
+            for (IResourceFilterDescription filter : project.getFilters()) {
+                if (filter.getFileInfoMatcherDescription().getId().equals("org.eclipse.ui.ide.multiFilter") &&
+                        filter.getFileInfoMatcherDescription().getArguments().equals(filterExpression)
+                        ) {
+                    found = true;
+                }
+            }
+            if (!found) {
+                FileInfoMatcherDescription desc =
+                        new FileInfoMatcherDescription("org.eclipse.ui.ide.multiFilter", filterExpression);
+                project.createFilter(flag,
+                        desc, IResource.BACKGROUND_REFRESH, null);
+            }
+        }
+    }
 
-			esmModelResource.saveEsm(SaveArguments.esmSaveArgumentsBuilder().validateModel(false).toEsmModelResourceSupportSaveArgumentsBuilder());
-			return modelUri;
-		}
-		
-	}
 
-	private static String modelFileName(ProjectCreationData data) {
-		return data.getProjectName() + ".model";
-	}
+    private static boolean matchEsmModelName(String resourceName) {
+        if (resourceName == null) {
+            return false;
+        }
+        return resourceName.matches("[_a-zA-Z0-9]*\\.model");
+    }
 
-	private void processProjectFiles()
-			throws IOException, CoreException, FileNotFoundException {
-		
-		if (projectCreationData.getGroupId() != null && projectCreationData.getArtifactId() != null) {
-			templateFile("pom.xml", "pom.xml", null);
-		}
-		
-		IFolder launcherFolder = project.getFolder("launcher");
-		if (!launcherFolder.exists()) {
-			launcherFolder.create(false, false, progressMonitor);
-		}
-		
-		templateFile("Compile Model.launch", "Compile " + projectCreationData.getProjectName() + " Model.launch", launcherFolder);
-		templateFile("Generate Project.launch", "Generate " + projectCreationData.getProjectName() + ".launch", launcherFolder);
-		templateFile("Update JUDO Versions.launch", "Update " + projectCreationData.getProjectName() + " JUDO Versions.launch", launcherFolder);
-		templateFile("Update JUDO Module Versions.launch", "Update " + projectCreationData.getProjectName() + " JUDO Module Versions.launch", launcherFolder);
+    private URI loadOrCreateEsmModelFile() throws Exception {
 
-	}
-	
-	private void templateFile(String template, String targetFile, IFolder target) throws CoreException, UnsupportedEncodingException {
-		IFile generatedFile;
-		if (target == null) {
-			generatedFile = project.getFile(targetFile);			
-		} else {
-			generatedFile = target.getFile(targetFile);
-		}
-		if (!generatedFile.exists()) {
-			InputStream templateStream = JudoModelingProjectWorkspaceConfigurator.class.getResourceAsStream("/judo-designer-project-template/" + template);
-			String templateString = new BufferedReader(new InputStreamReader(templateStream, "UTF-8")).lines().collect(Collectors.joining(System.lineSeparator()));
-			templateString = templateString.replaceAll("__groupId__", projectCreationData.getGroupId());
-			templateString = templateString.replaceAll("__artifactId__", projectCreationData.getArtifactId());
-			templateString = templateString.replaceAll("__version__", "1.0.0-SNAPSHOT");
-			templateString = templateString.replaceAll("__modelFile__", "model/" + modelFileName(projectCreationData));
-			templateString = templateString.replaceAll("__modelName__", projectCreationData.getProjectName());
+        IFolder modelFolder = createFolder();
 
-			if (target == null) {
-				generatedFile = project.getFile(targetFile);			
-			} else {
-				generatedFile = target.getFile(targetFile);
-			}
-			generatedFile.create(new ByteArrayInputStream(templateString.getBytes("UTF-8")), true, progressMonitor); 						
-		}
-	}
+        List<IFile> modelsFound = new ArrayList<>();
 
-	public IProject getProject() {
-		return project;
-	}
+        // Scan for model files in model folder
+        for (IResource resource : modelFolder.members(IResource.NONE)) {
+            if (resource instanceof IFile && matchEsmModelName(resource.getName())) {
+                modelsFound.add((IFile) resource);
+            }
+        }
 
-	public ProjectCreationData getProjectCreationData() {
-		return projectCreationData;
-	}	
+        // Scan for model files in root folder
+        for (IResource resource : project.members(IResource.NONE)) {
+            if (resource instanceof IFile && matchEsmModelName(resource.getName())) {
+                modelsFound.add((IFile) resource);
+            }
+        }
+
+        if (modelsFound.size() > 1) {
+            throw new Exception("Multiple model found on model directory. Only one .model file can be in project.");
+        }
+
+        if (modelsFound.size() == 0 && projectCreationData == null) {
+            throw new Exception("No model found in project to import");
+        }
+
+        IResource modelResource = null;
+        if (modelsFound.size() == 1) {
+            modelResource = modelsFound.get(0);
+        }
+
+        // Check pom.xml. If there is one, get groupId, artifactId and version
+
+
+        EsmModelResourceSupport esmModelResource = null;
+        if (modelResource != null) {
+            URI modelUriLoaded = URI.createPlatformResourceURI(
+                    modelResource.getFullPath().toString(), true);
+
+            EsmModelResourceSupport esmModelResourceLoaded = EsmModelResourceSupport.loadEsm(LoadArguments.esmLoadArgumentsBuilder()
+                    .validateModel(false)
+                    .uri(modelUriLoaded).build());
+
+            // Collecting data. Get model name.
+            Model modelLoaded = esmModelResourceLoaded.getStreamOfEsmNamespaceModel().findFirst()
+                    .orElseThrow(() -> new Exception("No Model Namespace entry found in model"));
+
+            if (projectCreationData == null) {
+                projectCreationData = ProjectCreationData.builder()
+                        .withProjectName(modelLoaded.getName())
+                        .withGroupId("com.example")
+                        .withArtifactId(modelLoaded.getName())
+                        .withVersion("1.0.0-SNAPSHOT")
+                        .build();
+            } else if (!modelLoaded.getName().equals(projectCreationData.getProjectName())) {
+                projectCreationData = ProjectCreationData.builder()
+                        .withProjectName(modelLoaded.getName())
+                        .withGroupId(projectCreationData.getGroupId())
+                        .withArtifactId(projectCreationData.getArtifactId())
+                        .withVersion(projectCreationData.getVersion())
+                        .build();
+            }
+
+            URI modelUri = URI.createPlatformResourceURI(
+                    modelFolder.getFullPath().append(modelFileName(projectCreationData)).toString(), true);
+
+            if (modelResource.getParent().equals(project)) {
+                esmModelResource = EsmModelResourceSupport.esmModelResourceSupportBuilder().uri(modelUri)
+                        .build();
+
+                Model newModel = EcoreUtil.copy(modelLoaded);
+                newModel.setName(projectCreationData.getProjectName());
+
+                esmModelResource.addContent(newModel);
+
+                esmModelResource.saveEsm(SaveArguments.esmSaveArgumentsBuilder()
+                        .validateModel(false)
+                        .toEsmModelResourceSupportSaveArgumentsBuilder());
+
+                modelResource.delete(false, progressMonitor);
+            }
+            return modelUri;
+
+        } else {
+            URI modelUri = URI.createPlatformResourceURI(
+                    modelFolder.getFullPath().append(modelFileName(projectCreationData)).toString(), true);
+            esmModelResource = EsmModelResourceSupport.esmModelResourceSupportBuilder().uri(modelUri)
+                    .build();
+
+            Model newModel = EcoreUtil.copy(projectCreationData.getTemplateModel());
+            newModel.setName(projectCreationData.getProjectName());
+
+            esmModelResource.addContent(newModel);
+
+            esmModelResource.saveEsm(SaveArguments.esmSaveArgumentsBuilder().validateModel(false).toEsmModelResourceSupportSaveArgumentsBuilder());
+            return modelUri;
+        }
+
+    }
+
+    private static String modelFileName(ProjectCreationData data) {
+        return data.getProjectName() + ".model";
+    }
+
+    private void processProjectFiles()
+            throws IOException, CoreException, FileNotFoundException {
+
+        if (projectCreationData.getGroupId() != null && projectCreationData.getArtifactId() != null) {
+            templateFile("pom.xml", "pom.xml", null);
+        }
+
+        IFolder launcherFolder = project.getFolder("launcher");
+        if (!launcherFolder.exists()) {
+            launcherFolder.create(false, false, progressMonitor);
+        }
+
+        templateFile("Compile Model.launch", "Compile " + projectCreationData.getProjectName() + " Model.launch", launcherFolder);
+        templateFile("Generate Project.launch", "Generate " + projectCreationData.getProjectName() + ".launch", launcherFolder);
+        templateFile("Update JUDO Versions.launch", "Update " + projectCreationData.getProjectName() + " JUDO Versions.launch", launcherFolder);
+        templateFile("Update JUDO Module Versions.launch", "Update " + projectCreationData.getProjectName() + " JUDO Module Versions.launch", launcherFolder);
+
+    }
+
+    private void templateFile(String template, String targetFile, IFolder target) throws CoreException, UnsupportedEncodingException {
+        IFile generatedFile;
+        if (target == null) {
+            generatedFile = project.getFile(targetFile);
+        } else {
+            generatedFile = target.getFile(targetFile);
+        }
+        if (!generatedFile.exists()) {
+            InputStream templateStream = JudoModelingProjectWorkspaceConfigurator.class.getResourceAsStream("/judo-designer-project-template/" + template);
+            String templateString = new BufferedReader(new InputStreamReader(templateStream, "UTF-8")).lines().collect(Collectors.joining(System.lineSeparator()));
+            templateString = templateString.replaceAll("__groupId__", projectCreationData.getGroupId());
+            templateString = templateString.replaceAll("__artifactId__", projectCreationData.getArtifactId());
+            templateString = templateString.replaceAll("__version__", "1.0.0-SNAPSHOT");
+            templateString = templateString.replaceAll("__modelFile__", "model/" + modelFileName(projectCreationData));
+            templateString = templateString.replaceAll("__modelName__", projectCreationData.getProjectName());
+
+            if (target == null) {
+                generatedFile = project.getFile(targetFile);
+            } else {
+                generatedFile = target.getFile(targetFile);
+            }
+            generatedFile.create(new ByteArrayInputStream(templateString.getBytes("UTF-8")), true, progressMonitor);
+        }
+    }
+
+    public IProject getProject() {
+        return project;
+    }
+
+    public ProjectCreationData getProjectCreationData() {
+        return projectCreationData;
+    }
 }
