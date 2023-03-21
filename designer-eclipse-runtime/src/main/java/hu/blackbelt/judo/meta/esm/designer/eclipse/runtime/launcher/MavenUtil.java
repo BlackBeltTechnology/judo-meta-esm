@@ -9,13 +9,13 @@ package hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher;
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
  * http://www.eclipse.org/legal/epl-2.0.
- * 
+ *
  * This Source Code may also be made available under the following Secondary
  * Licenses when the conditions for such availability set forth in the Eclipse
  * Public License, v. 2.0 are satisfied: GNU General Public License, version 2
  * with the GNU Classpath Exception which is
  * available at https://www.gnu.org/software/classpath/license.html.
- * 
+ *
  * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
  * #L%
  */
@@ -56,124 +56,124 @@ import org.slf4j.LoggerFactory;
 
 @SuppressWarnings("restriction")
 public class MavenUtil {
-	private static final Logger log = LoggerFactory.getLogger(MavenUtil.class);
+    private static final Logger log = LoggerFactory.getLogger(MavenUtil.class);
 
-	public static IMavenProjectFacade getProjectFacade(IProject project, IProgressMonitor monitor) {
-		IMavenProjectRegistry projectManager = MavenPlugin.getMavenProjectRegistry();
-		IFile pomResource = project.getFile(IMavenConstants.POM_FILE_NAME);
-		if (pomResource.exists()) {
-			return projectManager.create(pomResource, true, monitor);
-		}
+    public static IMavenProjectFacade getProjectFacade(IProject project, IProgressMonitor monitor) {
+        IMavenProjectRegistry projectManager = MavenPlugin.getMavenProjectRegistry();
+        IFile pomResource = project.getFile(IMavenConstants.POM_FILE_NAME);
+        if (pomResource.exists()) {
+            return projectManager.create(pomResource, true, monitor);
+        }
 
-		return null;
-	}
+        return null;
+    }
 
-	private static IContainer findPomXmlBasedir(IContainer dir) {
-		if (dir == null) {
-			return null;
-		}
+    private static IContainer findPomXmlBasedir(IContainer dir) {
+        if (dir == null) {
+            return null;
+        }
 
-		try {
-			// loop upwards through the parents as long as we do not cross the project
-			// boundary
-			while (dir.exists() && dir.getProject() != null && dir.getProject() != dir) {
-				// see if pom.xml exists
-				if (dir.getType() == IResource.FOLDER) {
-					IFolder folder = (IFolder) dir;
-					if (folder.findMember(IMavenConstants.POM_FILE_NAME) != null) {
-						return folder;
-					}
-				} else if (dir.getType() == IResource.FILE) {
-					if (IMavenConstants.POM_FILE_NAME.equals(((IFile) dir).getName())) {
-						return dir.getParent();
-					}
-				}
-				dir = dir.getParent();
-			}
-		} catch (Exception e) {
-			return dir;
-		}
-		return dir;
-	}
+        try {
+            // loop upwards through the parents as long as we do not cross the project
+            // boundary
+            while (dir.exists() && dir.getProject() != null && dir.getProject() != dir) {
+                // see if pom.xml exists
+                if (dir.getType() == IResource.FOLDER) {
+                    IFolder folder = (IFolder) dir;
+                    if (folder.findMember(IMavenConstants.POM_FILE_NAME) != null) {
+                        return folder;
+                    }
+                } else if (dir.getType() == IResource.FILE) {
+                    if (IMavenConstants.POM_FILE_NAME.equals(((IFile) dir).getName())) {
+                        return dir.getParent();
+                    }
+                }
+                dir = dir.getParent();
+            }
+        } catch (Exception e) {
+            return dir;
+        }
+        return dir;
+    }
 
-	public static ILaunchConfigurationWorkingCopy launch(String name, ILaunchConfigurationType launchConfigurationType, IContainer basecon, String goals, IProgressMonitor progressMonitor) {
-		if (basecon == null) {
-			return null;
-		}
+    public static ILaunchConfigurationWorkingCopy launch(String name, ILaunchConfigurationType launchConfigurationType, IContainer basecon, String goals, IProgressMonitor progressMonitor) {
+        if (basecon == null) {
+            return null;
+        }
 
-		IContainer basedir = findPomXmlBasedir(basecon);
+        IContainer basedir = findPomXmlBasedir(basecon);
 
-		ILaunchConfigurationWorkingCopy launchConfiguration = createLaunchConfiguration(name, launchConfigurationType, basedir, goals, progressMonitor);
-		if (launchConfiguration == null) {
-			return null;
-		}
+        ILaunchConfigurationWorkingCopy launchConfiguration = createLaunchConfiguration(name, launchConfigurationType, basedir, goals, progressMonitor);
+        if (launchConfiguration == null) {
+            return null;
+        }
 
-		try {
-			// if no goals specified
-			launchConfiguration.getAttribute(MavenLaunchConstants.ATTR_GOALS, (String) null);
-		} catch (CoreException ex) {
-			log.error(ex.getMessage(), ex);
-		}
+        try {
+            // if no goals specified
+            launchConfiguration.getAttribute(MavenLaunchConstants.ATTR_GOALS, (String) null);
+        } catch (CoreException ex) {
+            log.error(ex.getMessage(), ex);
+        }
 
-		return launchConfiguration;
-	}
+        return launchConfiguration;
+    }
 
-	  private static ILaunchConfigurationWorkingCopy createLaunchConfiguration(String name, ILaunchConfigurationType launchConfigurationType, IContainer basedir, String goal, IProgressMonitor progressMonitor) {
-		    try {
-		      ILaunchManager launchManager = DebugPlugin.getDefault().getLaunchManager();
-		      //ILaunchConfigurationType launchConfigurationType = launchManager
-		      //    .getLaunchConfigurationType(MavenLaunchConstants.LAUNCH_CONFIGURATION_TYPE_ID);
+      private static ILaunchConfigurationWorkingCopy createLaunchConfiguration(String name, ILaunchConfigurationType launchConfigurationType, IContainer basedir, String goal, IProgressMonitor progressMonitor) {
+            try {
+              ILaunchManager launchManager = DebugPlugin.getDefault().getLaunchManager();
+              //ILaunchConfigurationType launchConfigurationType = launchManager
+              //    .getLaunchConfigurationType(MavenLaunchConstants.LAUNCH_CONFIGURATION_TYPE_ID);
 
-		      String rawConfigName = NLS.bind(Messages.ExecutePomAction_executing, goal, basedir.getLocation().toString() + name);
-		      String safeConfigName = launchManager.generateLaunchConfigurationName(rawConfigName);
+              String rawConfigName = NLS.bind(Messages.ExecutePomAction_executing, goal, basedir.getLocation().toString() + name);
+              String safeConfigName = launchManager.generateLaunchConfigurationName(rawConfigName);
 
-		      ILaunchConfigurationWorkingCopy workingCopy = launchConfigurationType.newInstance(null, safeConfigName);
-		      workingCopy.setAttribute(MavenLaunchConstants.ATTR_POM_DIR, basedir.getLocation().toOSString());
-		      workingCopy.setAttribute(MavenLaunchConstants.ATTR_GOALS, goal);
-		      workingCopy.setAttribute(IDebugUIConstants.ATTR_PRIVATE, true);
-		      workingCopy.setAttribute(RefreshTab.ATTR_REFRESH_SCOPE, "${project}"); //$NON-NLS-1$
-		      workingCopy.setAttribute(RefreshTab.ATTR_REFRESH_RECURSIVE, true);
+              ILaunchConfigurationWorkingCopy workingCopy = launchConfigurationType.newInstance(null, safeConfigName);
+              workingCopy.setAttribute(MavenLaunchConstants.ATTR_POM_DIR, basedir.getLocation().toOSString());
+              workingCopy.setAttribute(MavenLaunchConstants.ATTR_GOALS, goal);
+              workingCopy.setAttribute(IDebugUIConstants.ATTR_PRIVATE, true);
+              workingCopy.setAttribute(RefreshTab.ATTR_REFRESH_SCOPE, "${project}"); //$NON-NLS-1$
+              workingCopy.setAttribute(RefreshTab.ATTR_REFRESH_RECURSIVE, true);
 
-		      setProjectConfiguration(workingCopy, basedir, progressMonitor);
+              setProjectConfiguration(workingCopy, basedir, progressMonitor);
 
-		      IPath path = getJREContainerPath(basedir);
-		      if(path != null) {
-		        workingCopy.setAttribute(IJavaLaunchConfigurationConstants.ATTR_JRE_CONTAINER_PATH, path.toPortableString());
-		      }
-		      return workingCopy;
-		    } catch(CoreException ex) {
-		      log.error(ex.getMessage(), ex);
-		    }
-		    return null;
-		  }
+              IPath path = getJREContainerPath(basedir);
+              if(path != null) {
+                workingCopy.setAttribute(IJavaLaunchConfigurationConstants.ATTR_JRE_CONTAINER_PATH, path.toPortableString());
+              }
+              return workingCopy;
+            } catch(CoreException ex) {
+              log.error(ex.getMessage(), ex);
+            }
+            return null;
+          }
 
-	  // TODO ideally it should use MavenProject, but it is faster to scan IJavaProjects
-	  private static IPath getJREContainerPath(IContainer basedir) throws CoreException {
-	    IProject project = basedir.getProject();
-	    if(project != null && project.hasNature(JavaCore.NATURE_ID)) {
-	      IJavaProject javaProject = JavaCore.create(project);
-	      IClasspathEntry[] entries = javaProject.getRawClasspath();
-	      for(IClasspathEntry entry : entries) {
-	        if(JavaRuntime.JRE_CONTAINER.equals(entry.getPath().segment(0))) {
-	          return entry.getPath();
-	        }
-	      }
-	    }
-	    return null;
-	  }
-	
-	private static void setProjectConfiguration(ILaunchConfigurationWorkingCopy workingCopy, IContainer basedir, IProgressMonitor progressMonitor) {
-		IMavenProjectRegistry projectManager = MavenPlugin.getMavenProjectRegistry();
-		IFile pomFile = basedir.getFile(new Path(IMavenConstants.POM_FILE_NAME));
-		IMavenProjectFacade projectFacade = projectManager.create(pomFile, false, progressMonitor);
-		if (projectFacade != null) {
-			ResolverConfiguration configuration = projectFacade.getResolverConfiguration();
+      // TODO ideally it should use MavenProject, but it is faster to scan IJavaProjects
+      private static IPath getJREContainerPath(IContainer basedir) throws CoreException {
+        IProject project = basedir.getProject();
+        if(project != null && project.hasNature(JavaCore.NATURE_ID)) {
+          IJavaProject javaProject = JavaCore.create(project);
+          IClasspathEntry[] entries = javaProject.getRawClasspath();
+          for(IClasspathEntry entry : entries) {
+            if(JavaRuntime.JRE_CONTAINER.equals(entry.getPath().segment(0))) {
+              return entry.getPath();
+            }
+          }
+        }
+        return null;
+      }
 
-			String selectedProfiles = configuration.getSelectedProfiles();
-			if (selectedProfiles != null && selectedProfiles.length() > 0) {
-				workingCopy.setAttribute(MavenLaunchConstants.ATTR_PROFILES, selectedProfiles);
-			}
-		}
-	}
+    private static void setProjectConfiguration(ILaunchConfigurationWorkingCopy workingCopy, IContainer basedir, IProgressMonitor progressMonitor) {
+        IMavenProjectRegistry projectManager = MavenPlugin.getMavenProjectRegistry();
+        IFile pomFile = basedir.getFile(new Path(IMavenConstants.POM_FILE_NAME));
+        IMavenProjectFacade projectFacade = projectManager.create(pomFile, false, progressMonitor);
+        if (projectFacade != null) {
+            ResolverConfiguration configuration = projectFacade.getResolverConfiguration();
+
+            String selectedProfiles = configuration.getSelectedProfiles();
+            if (selectedProfiles != null && selectedProfiles.length() > 0) {
+                workingCopy.setAttribute(MavenLaunchConstants.ATTR_PROFILES, selectedProfiles);
+            }
+        }
+    }
 
 }
