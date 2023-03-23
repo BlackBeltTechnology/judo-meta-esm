@@ -9,13 +9,13 @@ package hu.blackbelt.judo.meta.esm.designer.wizard;
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
  * http://www.eclipse.org/legal/epl-2.0.
- * 
+ *
  * This Source Code may also be made available under the following Secondary
  * Licenses when the conditions for such availability set forth in the Eclipse
  * Public License, v. 2.0 are satisfied: GNU General Public License, version 2
  * with the GNU Classpath Exception which is
  * available at https://www.gnu.org/software/classpath/license.html.
- * 
+ *
  * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
  * #L%
  */
@@ -49,99 +49,99 @@ import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel.EsmValidationException;
 
 public class EsmModelWizard extends Wizard implements INewWizard {
-	protected EsmModelWizardPageOne pageOne;
-	JudoModelingProjectWorkspaceConfigurator configurator;
-	
-	public EsmModelWizard() {
-		super();
-		setNeedsProgressMonitor(true);
-	}
+    protected EsmModelWizardPageOne pageOne;
+    JudoModelingProjectWorkspaceConfigurator configurator;
 
-	@Override
-	public void init(IWorkbench workbench, IStructuredSelection selection) {
-	}
+    public EsmModelWizard() {
+        super();
+        setNeedsProgressMonitor(true);
+    }
 
-	@Override
-	public String getWindowTitle() {
-		return "Creating new Judo project";
-	}
+    @Override
+    public void init(IWorkbench workbench, IStructuredSelection selection) {
+    }
 
-	@Override
-	public void addPages() {
-		pageOne = new EsmModelWizardPageOne();
-		addPage(pageOne);
-	}
+    @Override
+    public String getWindowTitle() {
+        return "Creating new Judo project";
+    }
 
-	@SuppressWarnings("restriction")
-	@Override
-	public boolean performFinish() {
-		String projectName = pageOne.getProjectName();
-		Model selectedModel = pageOne.getSelectedModel();
-		String groupId = pageOne.getGroupdID();
-		configurator = null;
+    @Override
+    public void addPages() {
+        pageOne = new EsmModelWizardPageOne();
+        addPage(pageOne);
+    }
 
-		try {
-			getContainer().run(true, true, new IRunnableWithProgress() {
-				@Override
-				public void run(IProgressMonitor monitor) {
-					try {
-						ProjectCreationData data = new ProjectCreationData.Builder()
-								.withProjectName(projectName)
-								.withTemplateModel(selectedModel)
-								.withGroupId(groupId)
-								.withArtifactId(projectName)
-								.build();
-						configurator = JudoModelingProjectWorkspaceConfigurator.run(null, monitor, data);
-						JudoVersionUpdateLauncher.updateVersions(configurator.getProject(), monitor);
-						
-					} catch (Exception e) {
-						Activator.log.error(e, "Error on project create (creator): ");
-						MessageBox msg = new MessageBox(getShell(), ERROR);
+    @SuppressWarnings("restriction")
+    @Override
+    public boolean performFinish() {
+        String projectName = pageOne.getProjectName();
+        Model selectedModel = pageOne.getSelectedModel();
+        String groupId = pageOne.getGroupdID();
+        configurator = null;
 
-						if (e instanceof CoreException) {
-							msg.setMessage("An error occured while creating new judo project: " + e.getMessage());
-						} else if (e instanceof FileNotFoundException) {
-							msg.setMessage("Unable to find selected model");
-						} else if (e instanceof IOException) {
-							msg.setMessage("Unable to create file to save model: " + e.getMessage());
-						} else if (e instanceof EsmValidationException) {
-							msg.setMessage("Unable to validate model: " + e.getMessage());
-						} else {
-							msg.setMessage("Unknown exception: " + e.getMessage());
-						}
+        try {
+            getContainer().run(true, true, new IRunnableWithProgress() {
+                @Override
+                public void run(IProgressMonitor monitor) {
+                    try {
+                        ProjectCreationData data = new ProjectCreationData.Builder()
+                                .withProjectName(projectName)
+                                .withTemplateModel(selectedModel)
+                                .withGroupId(groupId)
+                                .withArtifactId(projectName)
+                                .build();
+                        configurator = JudoModelingProjectWorkspaceConfigurator.run(null, monitor, data);
+                        JudoVersionUpdateLauncher.updateVersions(configurator.getProject(), monitor);
 
-						msg.open();
-					}
-				}
-			});
-		} catch (InvocationTargetException | InterruptedException e) {
-			Activator.log.error(e, "Error on project create: ");
-			MessageBox msg = new MessageBox(getShell(), ERROR);
-			msg.setMessage("Got exception: " + e.getMessage());
-			msg.open();
-		}
+                    } catch (Exception e) {
+                        Activator.log.error(e, "Error on project create (creator): ");
+                        MessageBox msg = new MessageBox(getShell(), ERROR);
 
-		return true;
-	}
-	
-	/*
-	@Override
-	public void dispose() {
-		super.dispose();
-		
-		if (configurator != null) {
-			Job.create("Update Versions", new IJobFunction() {							
-				@Override
-				public IStatus run(IProgressMonitor monitor) {
-					try {
-						JudoVersionUpdateLauncher.updateVersions(configurator.getProject());
-						return Status.OK_STATUS;															
-					} catch (Exception e) {
-						return new Status(IStatus.ERROR, Activator.PLUGIN_ID, e.getMessage(), e);						
-					}
-				}
-			}).schedule(1000L);;			
-		}
-	} */
+                        if (e instanceof CoreException) {
+                            msg.setMessage("An error occured while creating new judo project: " + e.getMessage());
+                        } else if (e instanceof FileNotFoundException) {
+                            msg.setMessage("Unable to find selected model");
+                        } else if (e instanceof IOException) {
+                            msg.setMessage("Unable to create file to save model: " + e.getMessage());
+                        } else if (e instanceof EsmValidationException) {
+                            msg.setMessage("Unable to validate model: " + e.getMessage());
+                        } else {
+                            msg.setMessage("Unknown exception: " + e.getMessage());
+                        }
+
+                        msg.open();
+                    }
+                }
+            });
+        } catch (InvocationTargetException | InterruptedException e) {
+            Activator.log.error(e, "Error on project create: ");
+            MessageBox msg = new MessageBox(getShell(), ERROR);
+            msg.setMessage("Got exception: " + e.getMessage());
+            msg.open();
+        }
+
+        return true;
+    }
+
+    /*
+    @Override
+    public void dispose() {
+        super.dispose();
+
+        if (configurator != null) {
+            Job.create("Update Versions", new IJobFunction() {
+                @Override
+                public IStatus run(IProgressMonitor monitor) {
+                    try {
+                        JudoVersionUpdateLauncher.updateVersions(configurator.getProject());
+                        return Status.OK_STATUS;
+                    } catch (Exception e) {
+                        return new Status(IStatus.ERROR, Activator.PLUGIN_ID, e.getMessage(), e);
+                    }
+                }
+            }).schedule(1000L);;
+        }
+    } */
 
 }
