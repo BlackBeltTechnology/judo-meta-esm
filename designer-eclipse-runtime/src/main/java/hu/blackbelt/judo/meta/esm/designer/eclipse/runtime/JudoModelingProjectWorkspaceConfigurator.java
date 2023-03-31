@@ -481,6 +481,11 @@ public class JudoModelingProjectWorkspaceConfigurator {
         templateFile("Update JUDO Versions.launch", "Update " + projectCreationData.getProjectName() + " JUDO Versions.launch", launcherFolder);
         templateFile("Update JUDO Module Versions.launch", "Update " + projectCreationData.getProjectName() + " JUDO Module Versions.launch", launcherFolder);
 
+        IFolder mvnFolder = project.getFolder(".mvn");
+        if (!mvnFolder.exists()) {
+            mvnFolder.create(false, false, progressMonitor);
+        }
+        templateFile("jvm.config", "jvm.config", mvnFolder);
     }
 
     private void templateFile(String template, String targetFile, IFolder target) throws CoreException, UnsupportedEncodingException {
