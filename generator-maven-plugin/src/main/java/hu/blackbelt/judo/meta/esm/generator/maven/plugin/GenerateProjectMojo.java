@@ -21,6 +21,7 @@ package hu.blackbelt.judo.meta.esm.generator.maven.plugin;
  */
 
 import com.google.common.io.Files;
+import hu.blackbelt.judo.generator.commons.ModelGenerator;
 import hu.blackbelt.judo.generator.commons.TemplateHelperFinder;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
@@ -108,13 +109,13 @@ public class GenerateProjectMojo extends AbstractMojo {
     @Parameter(property = "helpers")
     private List<String> helpers = new ArrayList<>();
 
-    @Parameter(property="templateParameters", required = false, readonly = true)
+    @Parameter(property="templateParameters")
     private HashMap<String, String> templateParameters;
 
-    @Parameter(property="contextAccessor", required = false, readonly = true)
+    @Parameter(property="contextAccessor")
     private String contextAccessor;
 
-    @Parameter(property="scanDependencies", required = false, readonly = true, defaultValue = "true")
+    @Parameter(property="scanDependencies", defaultValue = "true")
     private Boolean scanDependencies;
 
     Set<URL> classPathUrls = new HashSet<>();
@@ -476,9 +477,9 @@ public class GenerateProjectMojo extends AbstractMojo {
             extras.putAll(templateParameters);
 
             EsmGenerator.generateToDirectory(EsmGeneratorParameter.esmGeneratorParameter()
-                    .generatorContext(EsmGenerator.createGeneratorContext(
-                            EsmGenerator.CreateGeneratorContextArgument.builder()
-                                    .esmModel(esmModel)
+                    .esmModel(esmModel)
+                    .generatorContext(ModelGenerator.createGeneratorContext(
+                            ModelGenerator.CreateGeneratorContextArgument.builder()
                                     .descriptorName(type)
                                     .uris(uriMap)
                                     .helpers(resolvedHelpers)
