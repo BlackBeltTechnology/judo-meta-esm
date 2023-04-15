@@ -69,6 +69,7 @@ public class EsmGenerator {
                 .extraContextVariables(parameter.extraContextVariables)
                 .targetDirectoryResolver(parameter.targetDirectoryResolver)
                 .discriminatorTargetDirectoryResolver(parameter.actorTypeTargetDirectoryResolver)
+                .discriminatorTargetNameResolver(a -> a.getFQName().replaceAll("[^\\.A-Za-z0-9_]", "_").toLowerCase())
                 .log(parameter.log)
                 .performExecutor(p -> execute(parameter))
                 .build();
@@ -198,7 +199,7 @@ public class EsmGenerator {
                 Set<?> iterableCollection = new HashSet<>(List.of(generatorTemplate));
 
                 if (templateEvaulator.getTemplate() != null) {
-                    iterableCollection = actorTypes;
+                    iterableCollection = new HashSet<>(Collections.singletonList(model));
                 }
 
                 for (Object element : templateEvaulator.getFactoryExpressionResultOrValue(generatorTemplate, iterableCollection, Collection.class)) {
