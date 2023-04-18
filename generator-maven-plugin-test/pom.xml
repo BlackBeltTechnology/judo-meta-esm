@@ -105,6 +105,19 @@
                     </execution>
 
                     <execution>
+                        <id>execute-psm-checksum-from-file</id>
+                        <phase>generate-test-resources</phase>
+                        <goals>
+                            <goal>checksum</goal>
+                        </goals>
+
+                        <configuration>
+                            <esm>${basedir}/target/classes/esm/northwind-esm.model</esm>
+                            <destination>${basedir}/target/test-classes/esm/file</destination>
+                        </configuration>
+                    </execution>
+
+                    <execution>
                         <id>execute-esm-test-model-from-artifact</id>
                         <phase>generate-test-resources</phase>
                         <goals>

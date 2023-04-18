@@ -232,4 +232,26 @@ public class EsmGenerator {
         ModelGenerator.generateToDirectory(mapEsmParameters(parameter));
     }
 
+
+    public static void recalculateChecksumForDirectory(EsmGeneratorParameter.EsmGeneratorParameterBuilder builder) throws Exception {
+        recalculateChecksumForDirectory(builder.build());
+    }
+
+    public static void recalculateChecksumForDirectory(EsmGeneratorParameter parameter) throws Exception {
+
+        GeneratorParameter<ActorType> genericParams = mapEsmParameters(parameter);
+
+        EsmModelResourceSupport modelResourceSupport = EsmModelResourceSupport.esmModelResourceSupportBuilder()
+                .resourceSet(parameter.esmModel.getResourceSet())
+                .build();
+
+        Set<ActorType> applications = modelResourceSupport
+                .getStreamOfEsmAccesspointActorType()
+                .filter(genericParams.getDiscriminatorPredicate())
+                .collect(Collectors.toSet());
+
+        ModelGenerator.recalculateChecksumToDirectory(genericParams, applications);
+    }
+
+
 }

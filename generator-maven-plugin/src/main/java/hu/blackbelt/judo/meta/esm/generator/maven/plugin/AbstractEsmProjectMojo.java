@@ -21,12 +21,9 @@ package hu.blackbelt.judo.meta.esm.generator.maven.plugin;
  */
 
 import com.google.common.io.Files;
-import hu.blackbelt.judo.generator.commons.ModelGenerator;
-import hu.blackbelt.judo.generator.commons.TemplateHelperFinder;
+import hu.blackbelt.judo.meta.esm.generator.engine.EsmGeneratorParameter;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
-import hu.blackbelt.judo.meta.esm.generator.engine.EsmGenerator;
-import hu.blackbelt.judo.meta.esm.generator.engine.EsmGeneratorParameter;
 import lombok.AllArgsConstructor;
 import lombok.SneakyThrows;
 import org.apache.commons.compress.archivers.ArchiveEntry;
@@ -58,22 +55,18 @@ import java.net.*;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
-import java.util.stream.Collectors;
 
 import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.LoadArguments.esmLoadArgumentsBuilder;
 import static java.util.Optional.of;
 
-@Mojo(name = "generate",
-        defaultPhase = LifecyclePhase.GENERATE_RESOURCES,
-        requiresDependencyResolution = ResolutionScope.COMPILE)
-public class GenerateProjectMojo extends AbstractMojo {
+public abstract class AbstractEsmProjectMojo extends AbstractMojo {
 
     public static final String TEMPLATES_BACKEND_PROJECT = "templates/backend-project";
 
     final int BUFFER_SIZE = 4096;
 
     @Parameter(defaultValue = "${project}", readonly = true, required = true)
-    private MavenProject project;
+    public MavenProject project;
 
     @Component
     public RepositorySystem repoSystem;
@@ -88,9 +81,6 @@ public class GenerateProjectMojo extends AbstractMojo {
 
     private PluginDescriptor pluginDescriptor;
 
-    @Parameter(property = "type", required = true)
-    private String type;
-
     @Parameter(property = "esm")
     private String esm;
 
@@ -103,22 +93,75 @@ public class GenerateProjectMojo extends AbstractMojo {
     @Parameter(property = "actors")
     private List<String> actors;
 
-    @Parameter(property = "uris")
-    private List<String> uris = new ArrayList<>();
-
-    @Parameter(property = "helpers")
-    private List<String> helpers = new ArrayList<>();
-
-    @Parameter(property="templateParameters")
-    private HashMap<String, String> templateParameters;
-
-    @Parameter(property="contextAccessor")
-    private String contextAccessor;
-
-    @Parameter(property="scanDependencies", defaultValue = "true")
-    private Boolean scanDependencies;
-
     Set<URL> classPathUrls = new HashSet<>();
+
+
+    public abstract void performExecutionOnEsmParameters(EsmGeneratorParameter.EsmGeneratorParameterBuilder builder) throws Exception;
+
+
+    public EsmGeneratorParameter.EsmGeneratorParameterBuilder addEsmModel(EsmGeneratorParameter.EsmGeneratorParameterBuilder esmGeneratorParameterBuilder) throws MojoExecutionException {
+        URI esmUri = null;
+        EsmModel esmModel = null;
+        EsmModelResourceSupport esmModelResourceSupport = null;
+
+        if (esm != null && !esm.trim().equals("")) {
+            esmUri = getArtifact(esm).toURI();
+
+            if (modelName == null || modelName.trim().equals("")) {
+                try {
+                    esmModel = EsmModel.loadEsmModel(esmLoadArgumentsBuilder()
+                            .inputStream(
+                                    of(esmUri).orElseThrow(() ->
+                                                    new IllegalArgumentException("esmModel or esmModelSourceUri have to be defined"))
+                                            .toURL().openStream())
+                            .validateModel(false));
+
+                    esmModelResourceSupport = EsmModelResourceSupport.esmModelResourceSupportBuilder()
+                            .resourceSet(esmModel.getResourceSet())
+                            .build();
+
+                    modelName = esmModelResourceSupport.getStreamOfEsmNamespaceModel()
+                            .findFirst().orElseThrow(() -> new IllegalStateException("Cannot find Model element")).getName();
+                } catch (IOException | EsmModel.EsmValidationException e) {
+                    throw new MojoExecutionException("Could not load model: ", e);
+                }
+            }
+        }
+        esmGeneratorParameterBuilder.esmModel(esmModel);
+        return esmGeneratorParameterBuilder;
+    }
+
+    @Override
+    public void execute() throws MojoExecutionException, MojoFailureException {
+
+        // Needed for to access project's dependencies.
+        // Info: http://blog.chalda.cz/2018/02/17/Maven-plugin-and-fight-with-classloading.html
+        try {
+            setContextClassLoader();
+        } catch (Exception e) {
+            throw new MojoExecutionException("Failed to set classloader", e);
+        }
+
+
+        EsmGeneratorParameter.EsmGeneratorParameterBuilder esmGeneratorParameterBuilder = EsmGeneratorParameter.esmGeneratorParameter();
+        addEsmModel(esmGeneratorParameterBuilder);
+
+        esmGeneratorParameterBuilder
+                .targetDirectoryResolver(() -> destination)
+                .actorTypeTargetDirectoryResolver(a -> destination)
+                .actorTypePredicate(a -> actors == null || actors.isEmpty() || actors.contains(a.getFQName()));
+
+        try {
+            performExecutionOnEsmParameters(esmGeneratorParameterBuilder);
+        } catch (URISyntaxException e) {
+            throw new MojoExecutionException("Invalid URL: ", e);
+        } catch (IOException e) {
+            throw new MojoExecutionException("IO Error: ", e);
+        } catch (Exception e) {
+            throw new MojoExecutionException("Unknown exception: ", e);
+        }
+    }
+
 
     private void setContextClassLoader() throws DependencyResolutionRequiredException, MalformedURLException {
         // Project dependencies
@@ -142,7 +185,7 @@ public class GenerateProjectMojo extends AbstractMojo {
         getLog().debug("Set urls for URLClassLoader: " + Arrays.asList(urlsForClassLoader));
 
         // need to define parent classloader which knows all dependencies of the plugin
-        ClassLoader classLoader = new URLClassLoader(urlsForClassLoader, GenerateProjectMojo.class.getClassLoader());
+        ClassLoader classLoader = new URLClassLoader(urlsForClassLoader, AbstractEsmProjectMojo.class.getClassLoader());
         Thread.currentThread().setContextClassLoader(classLoader);
     }
 
@@ -376,126 +419,4 @@ public class GenerateProjectMojo extends AbstractMojo {
         return resolutionResult;
     }
 
-    @Override
-    public void execute() throws MojoExecutionException, MojoFailureException {
-
-        // Needed for to access project's dependencies.
-        // Info: http://blog.chalda.cz/2018/02/17/Maven-plugin-and-fight-with-classloading.html
-        try {
-            setContextClassLoader();
-        } catch (Exception e) {
-            throw new MojoExecutionException("Failed to set classloader", e);
-        }
-
-        URI esmUri = null;
-        EsmModel esmModel = null;
-        EsmModelResourceSupport esmModelResourceSupport = null;
-
-        if (esm != null && !esm.trim().equals("")) {
-            esmUri = getArtifact(esm).toURI();
-
-            if (modelName == null || modelName.trim().equals("")) {
-                try {
-                    esmModel = EsmModel.loadEsmModel(esmLoadArgumentsBuilder()
-                            .inputStream(
-                                    of(esmUri).orElseThrow(() ->
-                                                    new IllegalArgumentException("esmModel or esmModelSourceUri have to be defined"))
-                                            .toURL().openStream())
-                            .validateModel(false));
-
-                    esmModelResourceSupport = EsmModelResourceSupport.esmModelResourceSupportBuilder()
-                            .resourceSet(esmModel.getResourceSet())
-                            .build();
-
-                    modelName = esmModelResourceSupport.getStreamOfEsmNamespaceModel()
-                            .findFirst().orElseThrow(() -> new IllegalStateException("Cannot find Model element")).getName();
-                } catch (IOException | EsmModel.EsmValidationException e) {
-                    throw new MojoExecutionException("Could not load model: ", e);
-                }
-            }
-        }
-
-        try {
-            LinkedHashMap<String, URI> uriMap = new LinkedHashMap<>();
-            if (uris != null) {
-                for (String uri : uris) {
-                    uriMap.put(uri, getResolvedTemplateDirectory(uri).toURI());
-                }
-            }
-
-            Collection<Class> resolvedHelpers = new HashSet<>();
-            for (String helperClass : helpers) {
-                try {
-                    Class clazz = Thread.currentThread().getContextClassLoader().loadClass(helperClass);
-                    resolvedHelpers.add(clazz);
-                } catch (Exception e) {
-                    getLog().error("Could not load helper class: " + helperClass);
-                }
-            }
-
-            AtomicReference<Class> contextAccessorClass = new AtomicReference<>();
-
-            if (scanDependencies) {
-                getLog().info("Scanning classpath for helpers...");
-                try {
-                    Collection<Class> scannedHelpers = TemplateHelperFinder.collectHelpersAsClass(Thread.currentThread().getContextClassLoader());
-                    for (Class helper : scannedHelpers) {
-                        getLog().info("Helper found: " + helper.getName());
-                    }
-                    if (scannedHelpers.size() == 0) {
-                        getLog().warn("No class with @TemplateHelper found");
-                    }
-                    resolvedHelpers.addAll(scannedHelpers);
-                } catch (IOException e) {
-                    throw new MojoExecutionException("Could not scan dependencies", e);
-                }
-
-                if (contextAccessor == null || contextAccessor.isBlank()) {
-                    TemplateHelperFinder.findContextAccessorAsClass(Thread.currentThread().getContextClassLoader()).ifPresent(c -> {
-                        getLog().info("ContextAccessor class found: " + c.getName());
-                        contextAccessorClass.set(c);
-                    });
-                }
-            }
-
-            if (contextAccessor != null && !"".equals(contextAccessor.trim())) {
-                try {
-                    contextAccessorClass.set(Thread.currentThread().getContextClassLoader().loadClass(contextAccessor));
-                } catch (Exception e) {
-                    throw new IllegalArgumentException("Could not load contextAccessor class: " + contextAccessor, e);
-                }
-            }
-
-            Map<String, Object> extras = project.getProperties().entrySet().stream().collect(
-                    Collectors.toMap(
-                            e -> String.valueOf(e.getKey()),
-                            e -> e.getValue(),
-                            (prev, next) -> next, HashMap::new
-                    ));
-
-            extras.putAll(repoSession.getConfigProperties());
-            extras.putAll(templateParameters);
-
-            EsmGenerator.generateToDirectory(EsmGeneratorParameter.esmGeneratorParameter()
-                    .esmModel(esmModel)
-                    .generatorContext(ModelGenerator.createGeneratorContext(
-                            ModelGenerator.CreateGeneratorContextArgument.builder()
-                                    .descriptorName(type)
-                                    .uris(uriMap)
-                                    .helpers(resolvedHelpers)
-                                    .contextAccessor(contextAccessorClass.get())
-                                .build()))
-                    .targetDirectoryResolver(() -> destination)
-                    .extraContextVariables(() -> extras)
-                    .actorTypeTargetDirectoryResolver(a -> destination)
-                    .actorTypePredicate(a -> actors == null || actors.isEmpty() || actors.contains(a.getFQName())));
-
-        } catch (URISyntaxException e) {
-            throw new MojoExecutionException("Invalid URL: ", e);
-        } catch (IOException e) {
-            throw new MojoExecutionException("IO Error: ", e);
-        } catch (Exception e) {
-            throw new MojoExecutionException("Unknown exception: ", e);
-        }
-    }
 }

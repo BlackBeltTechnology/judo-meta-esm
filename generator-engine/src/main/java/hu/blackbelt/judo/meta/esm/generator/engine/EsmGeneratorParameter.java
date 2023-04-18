@@ -39,8 +39,8 @@ public final class EsmGeneratorParameter {
     @NonNull
     EsmModel esmModel;
 
-    @NonNull
-    ModelGeneratorContext generatorContext;
+    @Builder.Default
+    ModelGeneratorContext generatorContext = null;
 
     @Builder.Default
     Predicate<ActorType> actorTypePredicate = a -> true;
