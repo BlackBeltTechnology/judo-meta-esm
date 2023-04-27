@@ -3011,13 +3011,13 @@
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
           </style>
         </conditionalStyles>
-        <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::TabularReferenceField) and not self.isNavigation()">
+        <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::TabularReferenceField) and self.isTable()">
           <style labelSize="10" labelExpression="aql:self.oclAsType(ui::VisualElement).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/referencefield.gif">
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
           </style>
         </conditionalStyles>
-        <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::TabularReferenceField) and self.isNavigation()">
+        <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::TabularReferenceField) and not self.isTable()">
           <style labelSize="10" labelExpression="aql:self.oclAsType(ui::VisualElement).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/button.gif">
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
@@ -3209,7 +3209,7 @@
               </firstModelOperations>
             </initialOperation>
           </menuItemDescriptions>
-          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="addColumnFromTransferObject" label="Column from transfer object" precondition="aql:self.oclIsKindOf(ui::TabularReferenceField) and not self.isNavigation() and not self.targetDefinedTabular" icon="/hu.blackbelt.judo.meta.esm.designer/icons/column.gif">
+          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="addColumnFromTransferObject" label="Column from transfer object" precondition="aql:self.oclIsKindOf(ui::TabularReferenceField) and self.isTable() and not self.targetDefinedTabular" icon="/hu.blackbelt.judo.meta.esm.designer/icons/column.gif">
             <view name="views">
               <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedAttributes" candidatesExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).getColumnsOwner().getAllAttributes()->select(e | not e.isQuery)->select(e | views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).columns.oclAsType(ui::DataColumn).dataFeature.getMember()->excludes(e))" multiple="true"/>
             </view>
@@ -6208,19 +6208,15 @@
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
-        <controls xsi:type="properties:SelectDescription" name="VisualElement::PropertiesGroup::EnabledBy" labelExpression="Enabled by:" helpExpression="Select a boolean attribute." valueExpression="aql:if self.oclIsKindOf(ui::Component) then self.oclAsType(ui::Component).enabledBy else null endif" candidatesExpression="aql:self.getRoot().eContainer().getAllAttributes()->select(a | a.dataType.oclIsKindOf(type::BooleanType))->prepend(null)" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
+        <controls xsi:type="properties:SelectDescription" name="VisualElement::PropertiesGroup::EnabledBy" labelExpression="Enabled by:" helpExpression="Select a boolean attribute." valueExpression="aql:if self.oclIsKindOf(ui::Component) then self.oclAsType(ui::Component).enabledBy else if self.oclIsKindOf(ui::MenuItem) then self.oclAsType(ui::MenuItem).enabledBy else null endif endif" candidatesExpression="aql:self.getBooleanDataMembers()->prepend(null)" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
           <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Component)">
-              <subModelOperations xsi:type="tool_1:SetValue" featureName="enabledBy" valueExpression="aql:newValue"/>
-            </firstModelOperations>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="enabledBy" valueExpression="aql:newValue"/>
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
-        <controls xsi:type="properties:SelectDescription" name="VisualElement::PropertiesGroup::HiddenBy" labelExpression="Hidden by:" helpExpression="Select a boolean attribute." valueExpression="aql:if self.oclIsKindOf(ui::Component) then self.oclAsType(ui::Component).hiddenBy else null endif" candidatesExpression="aql:self.getRoot().eContainer().getAllAttributes()->select(a | a.dataType.oclIsKindOf(type::BooleanType))->prepend(null)" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
+        <controls xsi:type="properties:SelectDescription" name="VisualElement::PropertiesGroup::HiddenBy" labelExpression="Hidden by:" helpExpression="Select a boolean attribute." valueExpression="aql:if self.oclIsKindOf(ui::Component) then self.oclAsType(ui::Component).hiddenBy else if self.oclIsKindOf(ui::MenuItem) then self.oclAsType(ui::MenuItem).hiddenBy else null endif endif" candidatesExpression="aql:self.getBooleanDataMembers()->prepend(null)" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
           <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Component)">
-              <subModelOperations xsi:type="tool_1:SetValue" featureName="hiddenBy" valueExpression="aql:newValue"/>
-            </firstModelOperations>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="hiddenBy" valueExpression="aql:newValue"/>
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
@@ -6361,7 +6357,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::TargetDefined" labelExpression="Columns defined by:" helpExpression="If the columns are target defined the list of columns are received from the relations target table." isEnabledExpression="aql:not self.isNavigation()" valueExpression="aql:self.targetDefinedTabular or self.isNavigation()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Target' else 'Relation' endif ">
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::TargetDefined" labelExpression="Columns defined by:" helpExpression="If the columns are target defined the list of columns are received from the relations target table." isEnabledExpression="aql:self.isTable()" valueExpression="aql:self.targetDefinedTabular or not self.isTable()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Target' else 'Relation' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TabularReferenceField)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="targetDefinedTabular" valueExpression="var:newValue"/>
@@ -6381,6 +6377,23 @@
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::RepresentationComponent" labelExpression="Representation:" helpExpression="How the association relation will be represented in UI." isEnabledExpression="aql:self.relationFeature.relationKind = structure::RelationKind::ASSOCIATION" valueExpression="aql:self.representationComponent" candidatesExpression="aql:Sequence{'button', 'table'}" candidateDisplayExpression="aql:candidate.toLower().toUpperFirst()">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TabularReferenceField)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="representationComponent" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:TextDescription" name="VisualElement::TabluarReference::ButtonStyle" labelExpression="Button style:" helpExpression="The navigation buttonn style. It helps to define how it represented. For example (in material) valid values are: text, contained, outlined." isEnabledExpression="aql:self.isButton()" valueExpression="aql:self.buttonStyle">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TabularReferenceField)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="buttonStyle" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
         </controls>
       </groups>
     </categories>
@@ -6436,6 +6449,13 @@
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
+        </controls>
+        <controls xsi:type="properties:TextDescription" name="VisualElement::DataColumn::Width" labelExpression="Attribute:" helpExpression="Width of the column. It is frontend dependent how to be processed. For example in material use: 100px" valueExpression="aql:self.width">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="width" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
         </controls>
       </groups>
     </categories>

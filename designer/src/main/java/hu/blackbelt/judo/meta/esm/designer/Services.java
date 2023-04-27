@@ -21,6 +21,8 @@ package hu.blackbelt.judo.meta.esm.designer;
  */
 
 import java.util.*;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 
 import org.eclipse.emf.ecore.*;
 import org.eclipse.emf.ecore.resource.Resource;
@@ -77,7 +79,7 @@ public class Services {
     public static EList<AbstractColumnReference> getVisibleColumns(TabularReferenceField self) {
         UniqueEList<AbstractColumnReference> result = new UniqueEList<>();
 
-        if (!self.isNavigation()) {
+        if (self.isTable()) {
             if (self.isTargetDefinedTabular()) {
                 TransferObjectType target = (TransferObjectType)self.getRelationFeature().getMember().getTarget();
                 if (target.getTable() != null) {
@@ -984,6 +986,7 @@ public class Services {
         tabularReferenceField.setLabel(tabularReferenceField.getEffectiveLabel());
         tabularReferenceField.setCol(12);
         tabularReferenceField.setTargetDefinedTabular(false);
+        tabularReferenceField.setRepresentationComponent(relRef.getMember().isAssociation() ? "button" : "table");
 
         if (relRef.getMember().getUpper() != 1 && relRef.getMember().isAggregation()) {
               tabularReferenceField.setRow(4);
@@ -1767,4 +1770,44 @@ public class Services {
         return ((TransferObjectType)self).getMapping() != null;
     }
     */
+
+    public TransferObjectType getOwnerTransferObject(VisualElement self) {
+    	if (self instanceof Component) {
+    		Component component = (Component) self;
+    		return (TransferObjectType) component.getRoot().eContainer();
+    	} else if (self instanceof MenuItem) {
+    		MenuItem menuItem = (MenuItem) self;
+    		ActorType actorType = (ActorType) menuItem.eContainer();
+    		return actorType.getPrincipal();
+    	}    	
+    	return null;
+    }
+    
+    public List<DataMember> getBooleanDataMembers(VisualElement self) {
+        UniqueEList<DataMember> elist = new UniqueEList<DataMember>();
+        elist.addAll(getOwnerTransferObject(self).getAllAttributes().stream()
+        		.filter(a -> a.getDataType() instanceof BooleanType).map(a -> (DataMember) a).collect(Collectors.toList()));
+        return elist;
+    }
+    
+    public DataFeature getHiddenBy(VisualElement self) {
+    	if (self instanceof Component) {
+    		return ((Component) self).getHiddenBy();
+    	} else if (self instanceof MenuItem) {
+    		return ((MenuItem) self).getHiddenBy();
+
+    	}    	
+    	return null;
+    }
+
+    public DataFeature getEnabledBy(VisualElement self) {
+    	if (self instanceof Component) {
+    		return ((Component) self).getEnabledBy();
+    	} else if (self instanceof MenuItem) {
+    		return ((MenuItem) self).getEnabledBy();
+
+    	}    	
+    	return null;
+    }
+
 }
