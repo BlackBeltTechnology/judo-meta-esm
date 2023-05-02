@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" 
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
-	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
     <modelVersion>4.0.0</modelVersion>
     <groupId>__groupId__</groupId>
@@ -9,11 +9,13 @@
     <packaging>jar</packaging>
     <version>__version__</version>
 
-	<properties>
-		<judo-channel>develop</judo-channel>
-		<judo-version>0.0.0</judo-version>
+    <properties>
+        <judo-channel>develop</judo-channel>
+        <judo-version>0.0.0</judo-version>
 
-		<sqlDialects>postgresql,hsqldb</sqlDialects>
+        <sqlDialects>postgresql,hsqldb</sqlDialects>
+        <validateModels>true</validateModels>
+        <useCache>false</useCache>
 
         <judo-meta-esm-version-defined>0.0.0</judo-meta-esm-version-defined>
         <judo-tatami-version-defined>0.0.0</judo-tatami-version-defined>
@@ -28,68 +30,68 @@
         <judo-rdbms-schema-version-defined>0.0.0</judo-rdbms-schema-version-defined>
         <judo-tatami-client-version-defined>0.0.0</judo-tatami-client-version-defined>
         <judo-esm-fullstack-project-template-version-defined>0.0.0</judo-esm-fullstack-project-template-version-defined>
-		<judo-meta-ui-version-defined>0.0.0</judo-meta-ui-version-defined>
-		<judo-ui-flutter-template-version-defined>0.0.0</judo-ui-flutter-template-version-defined>
-		<judo-ui-typescript-rest-template-version-defined>0.0.0</judo-ui-typescript-rest-template-version-defined>
-		<judo-ui-react-template-version-defined>0.0.0</judo-ui-react-template-version-defined>
-        <frontendType>flutter,react</frontendType>
+        <judo-meta-ui-version-defined>0.0.0</judo-meta-ui-version-defined>
+        <judo-ui-flutter-template-version-defined>0.0.0</judo-ui-flutter-template-version-defined>
+        <judo-ui-typescript-rest-template-version-defined>0.0.0</judo-ui-typescript-rest-template-version-defined>
+        <judo-ui-react-template-version-defined>0.0.0</judo-ui-react-template-version-defined>
+        <frontendType>react</frontendType>
 
-	</properties>
+    </properties>
 
-	<build>
-		<plugins>
-			<plugin>
-				<artifactId>maven-resources-plugin</artifactId>
-				<executions>
-					<execution>
-						<id>copy-model-resources</id>
-						<phase>generate-sources</phase>
-						<goals>
-							<goal>copy-resources</goal>
-						</goals>
-						<configuration>
-							<outputDirectory>${basedir}/target/classes/model</outputDirectory>
-							<resources>
-								<resource>
-									<directory>model</directory>
-									<filtering>false</filtering>
-								</resource>
-							</resources>
-						</configuration>
-					</execution>
-				</executions>
-			</plugin>
-		</plugins>
-		<pluginManagement>
-			<plugins>
-				<plugin>
-		            <groupId>hu.blackbelt.judo.meta</groupId>
-		            <artifactId>judo-esm-generator-maven-plugin</artifactId>
-					<version>${judo-meta-esm-version-defined}</version>
-				</plugin>
-			</plugins>
-		</pluginManagement>
-	</build>
+    <build>
+        <plugins>
+            <plugin>
+                <artifactId>maven-resources-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>copy-model-resources</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>copy-resources</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${basedir}/target/classes/model</outputDirectory>
+                            <resources>
+                                <resource>
+                                    <directory>model</directory>
+                                    <filtering>false</filtering>
+                                </resource>
+                            </resources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>hu.blackbelt.judo.meta</groupId>
+                    <artifactId>judo-esm-generator-maven-plugin</artifactId>
+                    <version>${judo-meta-esm-version-defined}</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
 
-	<dependencyManagement>
-		<dependencies>
-			<dependency>
-				<groupId>hu.blackbelt.judo</groupId>
-				<artifactId>judo-versions</artifactId>
-				<version>${judo-version}</version>
-			</dependency>
-		</dependencies>
-	</dependencyManagement>
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>hu.blackbelt.judo</groupId>
+                <artifactId>judo-versions</artifactId>
+                <version>${judo-version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
-	<dependencies>
-		<dependency>
-			<groupId>org.slf4j</groupId>
-			<artifactId>slf4j-api</artifactId>
-			<version>1.6.2</version>
-		</dependency>
-	</dependencies>
+    <dependencies>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>1.6.2</version>
+        </dependency>
+    </dependencies>
 
-	<profiles>
+    <profiles>
 
         <profile>
             <id>create-models</id>
@@ -117,15 +119,16 @@
                                     <destination>${basedir}/target/classes/model</destination>
                                     <esm>${basedir}/target/classes/model/${project.artifactId}.model</esm>
                                     <modelVersion>${project.version}</modelVersion>
-                                    <ignorePsm2Measure>false</ignorePsm2Measure>
-                                    <ignorePsm2Asm>false</ignorePsm2Asm>
+                                    <ignorePsm2Measure>true</ignorePsm2Measure>
+                                    <ignorePsm2Asm>true</ignorePsm2Asm>
                                     <ignoreAsm2Openapi>true</ignoreAsm2Openapi>
                                     <ignoreAsm2Keycloak>true</ignoreAsm2Keycloak>
                                     <ignoreAsm2sdk>true</ignoreAsm2sdk>
                                     <ignoreAsm2jaxrsapi>true</ignoreAsm2jaxrsapi>
                                     <ignoreAsm2Script>true</ignoreAsm2Script>
                                     <dialectList>${sqlDialects}</dialectList>
-                                    <validateModels>true</validateModels>
+                                    <validateModels>${validateModels}</validateModels>
+                                    <useCache>${useCache}</useCache>
                                 </configuration>
                             </execution>
                         </executions>
@@ -134,94 +137,94 @@
             </build>
         </profile>
 
-		<profile>
-			<id>update-judo-versions</id>
-			<activation>
-				<property>
-					<name>updateJudoVersions</name>
-				</property>
-			</activation>
+        <profile>
+            <id>update-judo-versions</id>
+            <activation>
+                <property>
+                    <name>updateJudoVersions</name>
+                </property>
+            </activation>
 
-			<build>
-				<plugins>
-					<plugin>
-						<groupId>org.codehaus.mojo</groupId>
-						<artifactId>versions-maven-plugin</artifactId>
-						<version>2.7</version>
-						<executions>
-							<execution>
-								<id>update-version-properties</id>
-								<phase>validate</phase>
-								<goals>
-									<goal>update-properties</goal>
-								</goals>
-								<configuration>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>versions-maven-plugin</artifactId>
+                        <version>2.7</version>
+                        <executions>
+                            <execution>
+                                <id>update-version-properties</id>
+                                <phase>validate</phase>
+                                <goals>
+                                    <goal>update-properties</goal>
+                                </goals>
+                                <configuration>
                                   <properties>
-						            <property>
-						              <name>judo-version</name>
-						              <dependencies>
-						                <dependency>
-											<groupId>hu.blackbelt.judo</groupId>
-											<artifactId>judo-versions</artifactId>
-						                </dependency>
-						              </dependencies>
-						            </property>
-						          </properties>
-								</configuration>
-							</execution>
-						</executions>
+                                    <property>
+                                      <name>judo-version</name>
+                                      <dependencies>
+                                        <dependency>
+                                            <groupId>hu.blackbelt.judo</groupId>
+                                            <artifactId>judo-versions</artifactId>
+                                        </dependency>
+                                      </dependencies>
+                                    </property>
+                                  </properties>
+                                </configuration>
+                            </execution>
+                        </executions>
 
-						<configuration>
-							<allowMajorUpdates>true</allowMajorUpdates>
-							<allowMinorUpdates>true</allowMinorUpdates>
-							<allowIncrementalUpdates>true</allowIncrementalUpdates>
-							<generateBackupPoms>false</generateBackupPoms>
+                        <configuration>
+                            <allowMajorUpdates>true</allowMajorUpdates>
+                            <allowMinorUpdates>true</allowMinorUpdates>
+                            <allowIncrementalUpdates>true</allowIncrementalUpdates>
+                            <generateBackupPoms>false</generateBackupPoms>
 
-							<rulesUri>https://nexus.judo.technology/repository/judo-versions/version-ruleset-${judo-channel}.xml</rulesUri>
-							<includes>
-								<include>hu.blackbelt.judo:judo-versions</include>
-							</includes>
-						</configuration>
-					</plugin>
-				</plugins>
-			</build>
-		</profile>
+                            <rulesUri>https://nexus.judo.technology/repository/judo-versions/version-ruleset-${judo-channel}.xml</rulesUri>
+                            <includes>
+                                <include>hu.blackbelt.judo:judo-versions</include>
+                            </includes>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
 
-		<profile>
-			<id>update-judo-module-versions</id>
-			<activation>
-				<property>
-					<name>updateJudoModuleVersions</name>
-				</property>
-			</activation>
+        <profile>
+            <id>update-judo-module-versions</id>
+            <activation>
+                <property>
+                    <name>updateJudoModuleVersions</name>
+                </property>
+            </activation>
 
-			<build>
-				<plugins>
-		            <plugin>
-		                <groupId>org.codehaus.mojo</groupId>
-		                <artifactId>properties-maven-plugin</artifactId>
-		                <version>1.1.0</version>
-		                <executions>
-		                    <execution>
-		                        <phase>validate</phase>
-		                        <goals>
-		                            <goal>read-project-properties</goal>
-		                        </goals>
-		                        <configuration>
-						              <urls>
-										<url>classpath:versions.properties</url>
-						              </urls>
-		                        </configuration>
-		                    </execution>
-		                </executions>
-						<dependencies>
-							<dependency>
-								<groupId>hu.blackbelt.judo</groupId>
-								<artifactId>judo-versions</artifactId>
-								<version>${judo-version}</version>
-							</dependency>
-						</dependencies>
-		            </plugin>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>properties-maven-plugin</artifactId>
+                        <version>1.1.0</version>
+                        <executions>
+                            <execution>
+                                <phase>validate</phase>
+                                <goals>
+                                    <goal>read-project-properties</goal>
+                                </goals>
+                                <configuration>
+                                      <urls>
+                                        <url>classpath:versions.properties</url>
+                                      </urls>
+                                </configuration>
+                            </execution>
+                        </executions>
+                        <dependencies>
+                            <dependency>
+                                <groupId>hu.blackbelt.judo</groupId>
+                                <artifactId>judo-versions</artifactId>
+                                <version>${judo-version}</version>
+                            </dependency>
+                        </dependencies>
+                    </plugin>
 
                     <plugin>
                         <groupId>com.google.code.maven-replacer-plugin</groupId>
@@ -243,196 +246,196 @@
                                     <value><![CDATA[<judo-meta-esm-version-defined>${judo-meta-esm-version}</judo-meta-esm-version-defined>]]></value>
                                 </replacement>
 
-								<replacement>
-								    <token><![CDATA[\<flutter-maven-plugin-version-defined\>([0-9]+.*)<\/flutter-maven-plugin-version-defined\>]]></token>
-								    <value><![CDATA[<flutter-maven-plugin-version-defined>${flutter-maven-plugin-version}</flutter-maven-plugin-version-defined>]]></value>
-								</replacement>
-								
-								<replacement>
-								    <token><![CDATA[\<structured-map-proxy-version-defined\>([0-9]+.*)<\/structured-map-proxy-version-defined\>]]></token>
-								    <value><![CDATA[<structured-map-proxy-version-defined>${structured-map-proxy-version}</structured-map-proxy-version-defined>]]></value>
-								</replacement>
-								
-								<replacement>
-								    <token><![CDATA[\<judo-dao-api-version-defined\>([0-9]+.*)<\/judo-dao-api-version-defined\>]]></token>
-								    <value><![CDATA[<judo-dao-api-version-defined>${judo-dao-api-version}</judo-dao-api-version-defined>]]></value>
-								</replacement>
-								
-								<replacement>
-								    <token><![CDATA[\<judo-dispatcher-api-version-defined\>([0-9]+.*)<\/judo-dispatcher-api-version-defined\>]]></token>
-								    <value><![CDATA[<judo-dispatcher-api-version-defined>${judo-dispatcher-api-version}</judo-dispatcher-api-version-defined>]]></value>
-								</replacement>
-								
-								<replacement>
-								    <token><![CDATA[\<judo-sdk-common-version-defined\>([0-9]+.*)<\/judo-sdk-common-version-defined\>]]></token>
-								    <value><![CDATA[<judo-sdk-common-version-defined>${judo-sdk-common-version}</judo-sdk-common-version-defined>]]></value>
-								</replacement>
-								
-								<replacement>
-								    <token><![CDATA[\<mapper-version-defined\>([0-9]+.*)<\/mapper-version-defined\>]]></token>
-								    <value><![CDATA[<mapper-version-defined>${mapper-version}</mapper-version-defined>]]></value>
-								</replacement>
-								
-								<replacement>
-								    <token><![CDATA[\<judo-tatami-version-defined\>([0-9]+.*)<\/judo-tatami-version-defined\>]]></token>
-								    <value><![CDATA[<judo-tatami-version-defined>${judo-tatami-version}</judo-tatami-version-defined>]]></value>
-								</replacement>
-								
-								<replacement>
-								    <token><![CDATA[\<judo-platform-version-defined\>([0-9]+.*)<\/judo-platform-version-defined\>]]></token>
-								    <value><![CDATA[<judo-platform-version-defined>${judo-platform-version}</judo-platform-version-defined>]]></value>
-								</replacement>
-								
-								<replacement>
-								    <token><![CDATA[\<judo-services-version-defined\>([0-9]+.*)<\/judo-services-version-defined\>]]></token>
-								    <value><![CDATA[<judo-services-version-defined>${judo-services-version}</judo-services-version-defined>]]></value>
-								</replacement>
-								
-								<replacement>
-								    <token><![CDATA[\<judo-rdbms-schema-version-defined\>([0-9]+.*)<\/judo-rdbms-schema-version-defined\>]]></token>
-								    <value><![CDATA[<judo-rdbms-schema-version-defined>${judo-rdbms-schema-version}</judo-rdbms-schema-version-defined>]]></value>
-								</replacement>
-								
-								<replacement>
-								    <token><![CDATA[\<judo-tatami-client-version-defined\>([0-9]+.*)<\/judo-tatami-client-version-defined\>]]></token>
-								    <value><![CDATA[<judo-tatami-client-version-defined>${judo-tatami-client-version}</judo-tatami-client-version-defined>]]></value>
-								</replacement>
-								
-								<replacement>
-								    <token><![CDATA[\<judo-esm-fullstack-project-template-version-defined\>([0-9]+.*)<\/judo-esm-fullstack-project-template-version-defined\>]]></token>
-								    <value><![CDATA[<judo-esm-fullstack-project-template-version-defined>${judo-esm-fullstack-project-template-version}</judo-esm-fullstack-project-template-version-defined>]]></value>
-								</replacement>
+                                <replacement>
+                                    <token><![CDATA[\<flutter-maven-plugin-version-defined\>([0-9]+.*)<\/flutter-maven-plugin-version-defined\>]]></token>
+                                    <value><![CDATA[<flutter-maven-plugin-version-defined>${flutter-maven-plugin-version}</flutter-maven-plugin-version-defined>]]></value>
+                                </replacement>
+                                
+                                <replacement>
+                                    <token><![CDATA[\<structured-map-proxy-version-defined\>([0-9]+.*)<\/structured-map-proxy-version-defined\>]]></token>
+                                    <value><![CDATA[<structured-map-proxy-version-defined>${structured-map-proxy-version}</structured-map-proxy-version-defined>]]></value>
+                                </replacement>
+                                
+                                <replacement>
+                                    <token><![CDATA[\<judo-dao-api-version-defined\>([0-9]+.*)<\/judo-dao-api-version-defined\>]]></token>
+                                    <value><![CDATA[<judo-dao-api-version-defined>${judo-dao-api-version}</judo-dao-api-version-defined>]]></value>
+                                </replacement>
+                                
+                                <replacement>
+                                    <token><![CDATA[\<judo-dispatcher-api-version-defined\>([0-9]+.*)<\/judo-dispatcher-api-version-defined\>]]></token>
+                                    <value><![CDATA[<judo-dispatcher-api-version-defined>${judo-dispatcher-api-version}</judo-dispatcher-api-version-defined>]]></value>
+                                </replacement>
+                                
+                                <replacement>
+                                    <token><![CDATA[\<judo-sdk-common-version-defined\>([0-9]+.*)<\/judo-sdk-common-version-defined\>]]></token>
+                                    <value><![CDATA[<judo-sdk-common-version-defined>${judo-sdk-common-version}</judo-sdk-common-version-defined>]]></value>
+                                </replacement>
+                                
+                                <replacement>
+                                    <token><![CDATA[\<mapper-version-defined\>([0-9]+.*)<\/mapper-version-defined\>]]></token>
+                                    <value><![CDATA[<mapper-version-defined>${mapper-version}</mapper-version-defined>]]></value>
+                                </replacement>
+                                
+                                <replacement>
+                                    <token><![CDATA[\<judo-tatami-version-defined\>([0-9]+.*)<\/judo-tatami-version-defined\>]]></token>
+                                    <value><![CDATA[<judo-tatami-version-defined>${judo-tatami-version}</judo-tatami-version-defined>]]></value>
+                                </replacement>
+                                
+                                <replacement>
+                                    <token><![CDATA[\<judo-platform-version-defined\>([0-9]+.*)<\/judo-platform-version-defined\>]]></token>
+                                    <value><![CDATA[<judo-platform-version-defined>${judo-platform-version}</judo-platform-version-defined>]]></value>
+                                </replacement>
+                                
+                                <replacement>
+                                    <token><![CDATA[\<judo-services-version-defined\>([0-9]+.*)<\/judo-services-version-defined\>]]></token>
+                                    <value><![CDATA[<judo-services-version-defined>${judo-services-version}</judo-services-version-defined>]]></value>
+                                </replacement>
+                                
+                                <replacement>
+                                    <token><![CDATA[\<judo-rdbms-schema-version-defined\>([0-9]+.*)<\/judo-rdbms-schema-version-defined\>]]></token>
+                                    <value><![CDATA[<judo-rdbms-schema-version-defined>${judo-rdbms-schema-version}</judo-rdbms-schema-version-defined>]]></value>
+                                </replacement>
+                                
+                                <replacement>
+                                    <token><![CDATA[\<judo-tatami-client-version-defined\>([0-9]+.*)<\/judo-tatami-client-version-defined\>]]></token>
+                                    <value><![CDATA[<judo-tatami-client-version-defined>${judo-tatami-client-version}</judo-tatami-client-version-defined>]]></value>
+                                </replacement>
+                                
+                                <replacement>
+                                    <token><![CDATA[\<judo-esm-fullstack-project-template-version-defined\>([0-9]+.*)<\/judo-esm-fullstack-project-template-version-defined\>]]></token>
+                                    <value><![CDATA[<judo-esm-fullstack-project-template-version-defined>${judo-esm-fullstack-project-template-version}</judo-esm-fullstack-project-template-version-defined>]]></value>
+                                </replacement>
 
-								<replacement>
-									<token><![CDATA[\<judo-meta-ui-version-defined\>([0-9]+.*)<\/judo-meta-ui-version-defined\>]]></token>
-									<value><![CDATA[<judo-meta-ui-version-defined>${judo-meta-ui-version}</judo-meta-ui-version-defined>]]></value>
-								</replacement>
+                                <replacement>
+                                    <token><![CDATA[\<judo-meta-ui-version-defined\>([0-9]+.*)<\/judo-meta-ui-version-defined\>]]></token>
+                                    <value><![CDATA[<judo-meta-ui-version-defined>${judo-meta-ui-version}</judo-meta-ui-version-defined>]]></value>
+                                </replacement>
 
-								<replacement>
-									<token><![CDATA[\<judo-ui-flutter-template-version-defined\>([0-9]+.*)<\/judo-ui-flutter-template-version-defined\>]]></token>
-									<value><![CDATA[<judo-ui-flutter-template-version-defined>${judo-ui-flutter-template-version}</judo-ui-flutter-template-version-defined>]]></value>
-								</replacement>
+                                <replacement>
+                                    <token><![CDATA[\<judo-ui-flutter-template-version-defined\>([0-9]+.*)<\/judo-ui-flutter-template-version-defined\>]]></token>
+                                    <value><![CDATA[<judo-ui-flutter-template-version-defined>${judo-ui-flutter-template-version}</judo-ui-flutter-template-version-defined>]]></value>
+                                </replacement>
 
-								<replacement>
-									<token><![CDATA[\<judo-ui-typescript-rest-template-version-defined\>([0-9]+.*)<\/judo-ui-typescript-rest-template-version-defined\>]]></token>
-									<value><![CDATA[<judo-ui-typescript-rest-template-version-defined>${judo-ui-typescript-rest-template-version}</judo-ui-typescript-rest-template-version-defined>]]></value>
-								</replacement>
+                                <replacement>
+                                    <token><![CDATA[\<judo-ui-typescript-rest-template-version-defined\>([0-9]+.*)<\/judo-ui-typescript-rest-template-version-defined\>]]></token>
+                                    <value><![CDATA[<judo-ui-typescript-rest-template-version-defined>${judo-ui-typescript-rest-template-version}</judo-ui-typescript-rest-template-version-defined>]]></value>
+                                </replacement>
 
-								<replacement>
-									<token><![CDATA[\<judo-ui-react-template-version-defined\>([0-9]+.*)<\/judo-ui-react-template-version-defined\>]]></token>
-									<value><![CDATA[<judo-ui-react-template-version-defined>${judo-ui-react-template-version}</judo-ui-react-template-version-defined>]]></value>
-								</replacement>
-							</replacements>
+                                <replacement>
+                                    <token><![CDATA[\<judo-ui-react-template-version-defined\>([0-9]+.*)<\/judo-ui-react-template-version-defined\>]]></token>
+                                    <value><![CDATA[<judo-ui-react-template-version-defined>${judo-ui-react-template-version}</judo-ui-react-template-version-defined>]]></value>
+                                </replacement>
+                            </replacements>
                             <regex>true</regex>
                         </configuration>
                     </plugin>
-				</plugins>
-			</build>
-		</profile>
+                </plugins>
+            </build>
+        </profile>
 
-		<profile>
-			<id>generate-project</id>
-			<activation>
-				<property>
-					<name>generateProject</name>
-				</property>
-			</activation>
+        <profile>
+            <id>generate-project</id>
+            <activation>
+                <property>
+                    <name>generateProject</name>
+                </property>
+            </activation>
 
-			<repositories>
-				<repository>
-					<id>judo-ng</id>
-					<url>https://nexus.judo.technology/repository/maven-judong</url>
-					<snapshots>
-						<enabled>false</enabled>
-					</snapshots>
-					<releases>
-						<enabled>true</enabled>
-					</releases>
-				</repository>
-			</repositories>
+            <repositories>
+                <repository>
+                    <id>judo-ng</id>
+                    <url>https://nexus.judo.technology/repository/maven-judong</url>
+                    <snapshots>
+                        <enabled>false</enabled>
+                    </snapshots>
+                    <releases>
+                        <enabled>true</enabled>
+                    </releases>
+                </repository>
+            </repositories>
 
-		    <build>
-		        <plugins>
-		            <plugin>
-		                <groupId>hu.blackbelt.judo.meta</groupId>
-		                <artifactId>judo-esm-generator-maven-plugin</artifactId>
-		                <version>${judo-meta-esm-version-defined}</version>
-		                <executions>
-		                    <execution>
-		                        <id>execute-esm-test-model-from-artifact</id>
-		                        <phase>generate-sources</phase>
-		                        <goals>
-		                            <goal>generate</goal>
-		                        </goals>
-		                        <configuration>
-		                            <uris>
-		                                <uri>mvn:hu.blackbelt.judo.template:judo-esm-fullstack-project-template:${judo-esm-fullstack-project-template-version-defined}</uri>
-		                            </uris>
-		                            <type>fullstack-project</type>
-		                            <esm>
-		                                ${basedir}/model/${project.artifactId}.model
-		                            </esm>
-		                            <destination>${basedir}/application</destination>
-		                            <templateParameters>
-		                                <groupId>${project.groupId}</groupId>
-		                                <projectPostfix>-application</projectPostfix>
-		                                <version>${project.version}</version>
-		
-		                                <modelGroupId>${project.groupId}</modelGroupId>
-		                                <modelArtifactId>${project.artifactId}</modelArtifactId>
-		                                <modelVersion>${project.version}</modelVersion>
-		
-		                                <sqlDialects>${sqlDialects}</sqlDialects>
-		                                <ignoreOpenAPI>true</ignoreOpenAPI>
-		                                <validateModels>false</validateModels>
-		
-		                                <flutterMavenPluginVersion>${flutter-maven-plugin-version-defined}</flutterMavenPluginVersion>
-		                                <structuredMapProxyVersion>${structured-map-proxy-version-defined}</structuredMapProxyVersion>
-		                                <judoDaoApiVersion>${judo-dao-api-version-defined}</judoDaoApiVersion>
-		                                <judoDispatcherApiVersion>${judo-dispatcher-api-version-defined}</judoDispatcherApiVersion>
-		                                <judoSdkCommonVersion>${judo-sdk-common-version-defined}</judoSdkCommonVersion>
-		                                <mapperVersion>${mapper-version-defined}</mapperVersion>
-		
-		                                <judoTatamiVersion>${judo-tatami-version-defined}</judoTatamiVersion>
-		                                <judoPlatformVersion>${judo-platform-version-defined}</judoPlatformVersion>
-		                                <judoServicesVersion>${judo-services-version-defined}</judoServicesVersion>
-		                                <judoRdbmsSchemaVersion>${judo-rdbms-schema-version-defined}</judoRdbmsSchemaVersion>
-		                                <judoTatamiClientVersion>${judo-tatami-client-version-defined}</judoTatamiClientVersion>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>hu.blackbelt.judo.meta</groupId>
+                        <artifactId>judo-esm-generator-maven-plugin</artifactId>
+                        <version>${judo-meta-esm-version-defined}</version>
+                        <executions>
+                            <execution>
+                                <id>execute-esm-test-model-from-artifact</id>
+                                <phase>generate-sources</phase>
+                                <goals>
+                                    <goal>generate</goal>
+                                </goals>
+                                <configuration>
+                                    <uris>
+                                        <uri>mvn:hu.blackbelt.judo.template:judo-esm-fullstack-project-template:${judo-esm-fullstack-project-template-version-defined}</uri>
+                                    </uris>
+                                    <type>fullstack-project</type>
+                                    <esm>
+                                        ${basedir}/model/${project.artifactId}.model
+                                    </esm>
+                                    <destination>${basedir}/application</destination>
+                                    <templateParameters>
+                                        <groupId>${project.groupId}</groupId>
+                                        <projectPostfix>-application</projectPostfix>
+                                        <version>${project.version}</version>
+        
+                                        <modelGroupId>${project.groupId}</modelGroupId>
+                                        <modelArtifactId>${project.artifactId}</modelArtifactId>
+                                        <modelVersion>${project.version}</modelVersion>
+        
+                                        <sqlDialects>${sqlDialects}</sqlDialects>
+                                        <ignoreOpenAPI>true</ignoreOpenAPI>
+                                        <validateModels>false</validateModels>
+        
+                                        <flutterMavenPluginVersion>${flutter-maven-plugin-version-defined}</flutterMavenPluginVersion>
+                                        <structuredMapProxyVersion>${structured-map-proxy-version-defined}</structuredMapProxyVersion>
+                                        <judoDaoApiVersion>${judo-dao-api-version-defined}</judoDaoApiVersion>
+                                        <judoDispatcherApiVersion>${judo-dispatcher-api-version-defined}</judoDispatcherApiVersion>
+                                        <judoSdkCommonVersion>${judo-sdk-common-version-defined}</judoSdkCommonVersion>
+                                        <mapperVersion>${mapper-version-defined}</mapperVersion>
+        
+                                        <judoTatamiVersion>${judo-tatami-version-defined}</judoTatamiVersion>
+                                        <judoPlatformVersion>${judo-platform-version-defined}</judoPlatformVersion>
+                                        <judoServicesVersion>${judo-services-version-defined}</judoServicesVersion>
+                                        <judoRdbmsSchemaVersion>${judo-rdbms-schema-version-defined}</judoRdbmsSchemaVersion>
+                                        <judoTatamiClientVersion>${judo-tatami-client-version-defined}</judoTatamiClientVersion>
 
-										<judoMetaUIVersion>${judo-meta-ui-version-defined}</judoMetaUIVersion>
-										<judoUiFlutterTemplateVersion>${judo-ui-flutter-template-version-defined}</judoUiFlutterTemplateVersion>
-										<judoUiTypescriptRestTemplateVersion>${judo-ui-typescript-rest-template-version-defined}</judoUiTypescriptRestTemplateVersion>
-										<judoUiReactTemplateVersion>${judo-ui-react-template-version-defined}</judoUiReactTemplateVersion>
+                                        <judoMetaUIVersion>${judo-meta-ui-version-defined}</judoMetaUIVersion>
+                                        <judoUiFlutterTemplateVersion>${judo-ui-flutter-template-version-defined}</judoUiFlutterTemplateVersion>
+                                        <judoUiTypescriptRestTemplateVersion>${judo-ui-typescript-rest-template-version-defined}</judoUiTypescriptRestTemplateVersion>
+                                        <judoUiReactTemplateVersion>${judo-ui-react-template-version-defined}</judoUiReactTemplateVersion>
 
-										<frontendType>${frontendType}</frontendType>
-									</templateParameters>
-		                        </configuration>
-		                    </execution>
-		                </executions>
-		
-		                <dependencies>
-		                    <dependency>
-		                        <groupId>hu.blackbelt.judo.template</groupId>
-		                        <artifactId>judo-esm-fullstack-project-template</artifactId>
-		                        <version>${judo-esm-fullstack-project-template-version-defined}</version>
-		                    </dependency>
-		                </dependencies>
-		            </plugin>
-		        </plugins>
-		    </build>
-		</profile>
-	</profiles>
+                                        <frontendType>${frontendType}</frontendType>
+                                    </templateParameters>
+                                </configuration>
+                            </execution>
+                        </executions>
+        
+                        <dependencies>
+                            <dependency>
+                                <groupId>hu.blackbelt.judo.template</groupId>
+                                <artifactId>judo-esm-fullstack-project-template</artifactId>
+                                <version>${judo-esm-fullstack-project-template-version-defined}</version>
+                            </dependency>
+                        </dependencies>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 
-	<repositories>
-		<repository>
-			<id>judo-ng</id>
-			<url>https://nexus.judo.technology/repository/maven-judong</url>
-			<snapshots>
-				<enabled>false</enabled>
-			</snapshots>
-			<releases>
-				<enabled>true</enabled>
-			</releases>
-		</repository>
-	</repositories>
+    <repositories>
+        <repository>
+            <id>judo-ng</id>
+            <url>https://nexus.judo.technology/repository/maven-judong</url>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+        </repository>
+    </repositories>
 </project>
