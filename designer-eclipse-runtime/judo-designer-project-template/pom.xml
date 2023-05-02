@@ -15,6 +15,7 @@
 
         <sqlDialects>postgresql,hsqldb</sqlDialects>
         <validateModels>true</validateModels>
+        <useCache>false</useCache>
 
         <judo-meta-esm-version-defined>0.0.0</judo-meta-esm-version-defined>
         <judo-tatami-version-defined>0.0.0</judo-tatami-version-defined>
@@ -127,6 +128,7 @@
                                     <ignoreAsm2Script>true</ignoreAsm2Script>
                                     <dialectList>${sqlDialects}</dialectList>
                                     <validateModels>${validateModels}</validateModels>
+                                    <useCache>${useCache}</useCache>
                                 </configuration>
                             </execution>
                         </executions>
