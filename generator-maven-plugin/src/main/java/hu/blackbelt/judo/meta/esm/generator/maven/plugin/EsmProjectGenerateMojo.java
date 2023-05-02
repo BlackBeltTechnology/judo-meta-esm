@@ -58,6 +58,9 @@ public class EsmProjectGenerateMojo extends AbstractEsmProjectMojo {
     @Parameter(property="scanDependencies", defaultValue = "true")
     private Boolean scanDependencies;
 
+    @Parameter(property="validateChecksum", defaultValue = "true")
+    private Boolean validateChecksum;
+
     @Override
     public void performExecutionOnEsmParameters(EsmGeneratorParameter.EsmGeneratorParameterBuilder esmGeneratorParameterBuilder) throws Exception {
         LinkedHashMap<String, URI> uriMap = new LinkedHashMap<>();
@@ -128,6 +131,7 @@ public class EsmProjectGenerateMojo extends AbstractEsmProjectMojo {
                                 .helpers(resolvedHelpers)
                                 .contextAccessor(contextAccessorClass.get())
                                 .build()))
+                .validateChecksum(validateChecksum)
                 .extraContextVariables(() -> extras);
 
         EsmGenerator.generateToDirectory(esmGeneratorParameterBuilder);

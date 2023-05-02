@@ -72,6 +72,7 @@ public class EsmGenerator {
                 .discriminatorTargetNameResolver(a -> a.getFQName().replaceAll("[^\\.A-Za-z0-9_]", "_").toLowerCase())
                 .log(parameter.log)
                 .performExecutor(p -> execute(parameter))
+                .validateChecksum(parameter.validateChecksum)
                 .build();
     }
 
