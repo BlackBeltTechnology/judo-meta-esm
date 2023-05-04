@@ -55,4 +55,7 @@ public final class EsmGeneratorParameter {
 
     @Builder.Default
     Supplier<Map<String, ?>> extraContextVariables = () -> ImmutableMap.of();
+
+    @Builder.Default
+    boolean validateChecksum = true;
 }
