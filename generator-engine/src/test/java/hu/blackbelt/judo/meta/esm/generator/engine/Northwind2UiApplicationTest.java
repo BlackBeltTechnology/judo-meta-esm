@@ -136,6 +136,7 @@ public class Northwind2UiApplicationTest {
 
         assertThat(!new File(testOutput, "Admin/actorToDelete").exists());
 
+        assertThat(!new File(testOutput, "Admin/actorToNotGenerated").exists());
 
     }
 
