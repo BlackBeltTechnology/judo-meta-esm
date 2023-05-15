@@ -2797,8 +2797,8 @@ public class EsmValidationStructureTest {
     }
 
     @Test
-    void testTargetIsNotAbstractIfCreateable() throws Exception {
-        log.info("Testing constraint: TargetIsNotAbstractIfCreateable");
+    void testTargetIsNotAbstract() throws Exception {
+        log.info("Testing constraint: TargetIsNotAbstract");
 
         EntityType order = newEntityTypeBuilder().withName("order").build();
         order.setMapping(newMappingBuilder().withTarget(order).build());
@@ -2854,7 +2854,7 @@ public class EsmValidationStructureTest {
         });
 
         runEpsilon(ImmutableList.of(
-                "TargetIsNotAbstractIfCreateable|Creatable relation's (items) target must be mapped to non abstract entity type: orderDetail"), null);
+                "TargetIsNotAbstract|Relation's (order.details) target must be mapped to non abstract entity type: orderDetail"), null);
     }
 
     @Test
