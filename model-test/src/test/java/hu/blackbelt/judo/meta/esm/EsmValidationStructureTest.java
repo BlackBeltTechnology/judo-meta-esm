@@ -2854,8 +2854,7 @@ public class EsmValidationStructureTest {
         });
 
         runEpsilon(ImmutableList.of(
-                "TargetIsNotAbstract|Relation's (items) target must be mapped to non abstract entity type: orderDetail",
-                "TargetIsNotAbstract|Relation's (details) target must be mapped to non abstract entity type: orderDetail"), null);
+                "TargetIsNotAbstract|Relation's (order.details) target must be mapped to non abstract entity type: orderDetail"), null);
     }
 
     @Test

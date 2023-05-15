@@ -36,9 +36,9 @@ context ESM!RelationFeature {
 	
 //in the designer creatable flag cannot be set if target is abstract; this rule is for models created with builders   
     constraint TargetIsNotAbstract {
-		guard: (self.relationKind == RelationKind#COMPOSITION or self.relationKind == RelationKind#AGGREGATION) and self.target.isMapped()
+		guard: self.relationKind == RelationKind#COMPOSITION and self.target.isMapped()
 		check: not self.target.mapping.target.isAbstract()
-		message: "Relation's (" + self.name + ") target must be mapped to non abstract entity type: " + self.target.mapping.target.name
+		message: "Relation's (" + self.eContainer.name + "." + self.name + ") target must be mapped to non abstract entity type: " + self.target.mapping.target.name
 	}
   
     constraint AggregationIfContainerIsUnmapped {
