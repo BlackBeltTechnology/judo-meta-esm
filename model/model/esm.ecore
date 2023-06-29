@@ -445,6 +445,18 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="defaultLanguage" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
           defaultValueLiteral="en-US"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="applicationLogo" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="textPrimaryColor" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
+          defaultValueLiteral="#17191DFF"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="textSecondaryColor" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
+          defaultValueLiteral="#434448FF"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="primaryColor" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
+          defaultValueLiteral="#E7501DFF"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="subtitleColor" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
+          defaultValueLiteral="#8C8C8C"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="secondaryColor" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
+          defaultValueLiteral="#3C4166FF"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="backgroundColor" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
+          defaultValueLiteral="#FAFAFAFF"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Claim" eSuperTypes="#//namespace/Element">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="claimType" lowerBound="1"
