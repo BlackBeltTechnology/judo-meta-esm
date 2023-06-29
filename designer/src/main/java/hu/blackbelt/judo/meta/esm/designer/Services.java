@@ -228,9 +228,9 @@ public class Services {
         access.setUpper(-1);
 
         access.setTargetDefinedCRUD(false);
-        access.setCreateable(true);
-        access.setDeleteable(true);
-        access.setUpdateable(true);
+        access.setCreateable(false);
+        access.setDeleteable(false);
+        access.setUpdateable(false);
 
         access.setName(access.getUniqueName(target.getName().substring(0, 1).toLowerCase() + target.getName().substring(1)));
 
@@ -317,9 +317,9 @@ public class Services {
         self.getElements().add(entity);
         entity.setName(entity.getUniqueName("Entity"));
 
-        entity.setCreateable(true);
-        entity.setUpdateable(true);
-        entity.setDeleteable(true);
+        entity.setCreateable(false);
+        entity.setUpdateable(false);
+        entity.setDeleteable(false);
 
         Mapping mapping = StructureFactory.eINSTANCE.createMapping();
         mapping.setTarget(entity);
@@ -1358,7 +1358,10 @@ public class Services {
         rel.setDefaultExpression("");
         rel.setGetterExpression("");
         rel.setRangeExpression("");
-        rel.setTargetDefinedCRUD(true);
+        rel.setTargetDefinedCRUD(false);
+        rel.setCreateable(false);
+        rel.setUpdateable(false);
+        rel.setDeleteable(false);
 
         if (self instanceof EntityType) {
             rel.setBinding(rel);
@@ -1382,7 +1385,10 @@ public class Services {
         rel.setDefaultExpression("");
         rel.setRangeExpression("");
         rel.setInherited(StructureFactory.eINSTANCE.createInheritedRelationFeatureReference());
-        rel.setTargetDefinedCRUD(true);
+        rel.setTargetDefinedCRUD(false);
+        rel.setCreateable(false);
+        rel.setUpdateable(false);
+        rel.setDeleteable(false);
 
         TwoWayRelationMember relBack = StructureFactory.eINSTANCE.createTwoWayRelationMember();
         relBack.setTarget(self);
@@ -1393,7 +1399,10 @@ public class Services {
         relBack.setRangeExpression("");
         relBack.setInherited(StructureFactory.eINSTANCE.createInheritedRelationFeatureReference());
         relBack.setUpper(1);
-        relBack.setTargetDefinedCRUD(true);
+        relBack.setTargetDefinedCRUD(false);
+        relBack.setCreateable(false);
+        relBack.setUpdateable(false);
+        relBack.setDeleteable(false);
 
         rel.setPartner(relBack);
         relBack.setPartner(rel);
