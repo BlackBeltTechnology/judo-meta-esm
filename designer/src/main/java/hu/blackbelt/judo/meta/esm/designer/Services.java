@@ -283,6 +283,10 @@ public class Services {
         return actor;
     }
 
+    public static void updatePrimaryColor(ActorType self, String value) {
+    	self.setPrimaryColor(value);
+    }
+
     public static TransferObjectType addRepresentations(TransferObjectType self) {
         createRepresentation(self, "ClassTree", "Structure");
 
