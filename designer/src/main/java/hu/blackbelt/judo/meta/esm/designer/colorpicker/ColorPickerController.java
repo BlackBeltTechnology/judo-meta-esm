@@ -42,11 +42,6 @@ import org.eclipse.swt.graphics.RGBA;
 public class ColorPickerController extends AbstractEEFCustomWidgetController implements IColorPickerController {
 
 	/**
-	 * Default color code.
-	 */
-	private static final int DEFAULT_COLOR_CODE = 255;
-
-	/**
 	 * Value expression id.
 	 */
 	private static final String VALUE_EXPRESSION_ID = "valueExpression"; //$NON-NLS-1$
@@ -55,11 +50,6 @@ public class ColorPickerController extends AbstractEEFCustomWidgetController imp
 	 * Add expression id.
 	 */
 	private static final String EDIT_EXPRESSION_ID = "editExpression"; //$NON-NLS-1$
-
-	/**
-	 * Separator.
-	 */
-	private static final String SEPARATOR = ","; //$NON-NLS-1$
 
 	/**
 	 * The consumer of a new value of the color.
@@ -107,35 +97,11 @@ public class ColorPickerController extends AbstractEEFCustomWidgetController imp
 	 *            The string representation of the new color
 	 */
 	private void computeNewColorValue(String value) {
-		int red = DEFAULT_COLOR_CODE;
-		int green = DEFAULT_COLOR_CODE;
-		int blue = DEFAULT_COLOR_CODE;
-
-		if (value != null) {
-			try {
-	
-		        if (value.matches("^#([A-Fa-f0-9]{8}|[A-Fa-f0-9]{6})$")) {
-		            // We have a hex value with either 6 (rgb) or 8 (rgba) digits
-		            red = Integer.parseInt(value.substring(1, 3), 16);
-		            green = Integer.parseInt(value.substring(3, 5), 16);
-		            blue = Integer.parseInt(value.substring(5, 7), 16);
-	
-		            final Color color;
-		            if (value.length() > 7) {
-		                int a = Integer.parseInt(value.substring(7, 9), 16);
-		                color = new Color(red, green, blue, a);
-		            } else {
-		                color = new Color(red, green, blue);
-		            }
-		            
-					//final Color color = ColorHelper.getColor(red, green, blue);
-					Optional.ofNullable(this.newValueConsumer).ifPresent(consumer -> {
-						consumer.accept(color);
-					});
-		        }
-			} catch (@SuppressWarnings("unused") NumberFormatException e) {
-				// TODO Log warning about unexpected result format from the expression.
-			}
+		final Color color = ColorHelper.parseColor(value);
+		if (color != null) {
+			Optional.ofNullable(this.newValueConsumer).ifPresent(consumer -> {
+				consumer.accept(color);
+			});			
 		}
 	}
 
@@ -160,12 +126,7 @@ public class ColorPickerController extends AbstractEEFCustomWidgetController imp
 			this.getCustomExpression(EDIT_EXPRESSION_ID).ifPresent(editExpression -> {
 				Map<String, Object> variables = new HashMap<String, Object>();
 				variables.putAll(this.variableManager.getVariables());
-				variables.put(EEFExpressionUtils.EEFText.NEW_VALUE, 
-						"#" + Integer.toHexString(color.rgb.red) + 
-						Integer.toHexString(color.rgb.green) + 
-						Integer.toHexString(color.rgb.blue) + 
-						Integer.toHexString(color.alpha));
-
+				variables.put(EEFExpressionUtils.EEFText.NEW_VALUE, ColorHelper.toColor(new Color(color.rgb.red, color.rgb.green, color.rgb.blue, color.alpha)));
 				EvalFactory.of(this.interpreter, variables).call(editExpression);
 			});
 		});

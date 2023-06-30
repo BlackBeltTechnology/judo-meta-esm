@@ -1,5 +1,7 @@
 package hu.blackbelt.judo.meta.esm.designer.colorpicker;
 
+import java.util.Optional;
+
 /*-
  * #%L
  * Judo :: Esm :: Model :: Sirius Designer eclipse plugin
@@ -34,6 +36,11 @@ public final class ColorHelper {
      * Key prefix.
      */
     private static final String KEY_PREFIX = ColorHelper.class.getCanonicalName() + "."; //$NON-NLS-1$
+
+	/**
+	 * Default color code.
+	 */
+	private static final int DEFAULT_COLOR_CODE = 255;
 
     /**
      * Private constructor.
@@ -105,5 +112,43 @@ public final class ColorHelper {
      */
     private static String getColorKey(int red, int green, int blue) {
         return KEY_PREFIX + "_COLOR_" + red + "_" + green + "_" + blue; //$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$
+    }
+    
+    
+    public static Color parseColor(String value) {
+		int red = DEFAULT_COLOR_CODE;
+		int green = DEFAULT_COLOR_CODE;
+		int blue = DEFAULT_COLOR_CODE;
+
+		if (value != null) {
+			try {
+	
+		        if (value.matches("^#([A-Fa-f0-9]{8}|[A-Fa-f0-9]{6})$")) {
+		            // We have a hex value with either 6 (rgb) or 8 (rgba) digits
+		            red = Integer.parseInt(value.substring(1, 3), 16);
+		            green = Integer.parseInt(value.substring(3, 5), 16);
+		            blue = Integer.parseInt(value.substring(5, 7), 16);
+	
+		            final Color color;
+		            if (value.length() > 7) {
+		                int a = Integer.parseInt(value.substring(7, 9), 16);
+		                color = new Color(red, green, blue, a);
+		            } else {
+		                color = new Color(red, green, blue);
+		            }
+		            return color;
+		        }
+			} catch (@SuppressWarnings("unused") NumberFormatException e) {
+				// TODO Log warning about unexpected result format from the expression.
+			}
+		}
+    	return null;
+    }
+    
+    public static String toColor(Color color) {
+    	return "#" + Integer.toHexString(color.getRed()) + 
+		Integer.toHexString(color.getGreen()) + 
+		Integer.toHexString(color.getBlue()) + 
+		Integer.toHexString(color.getAlpha());
     }
 }

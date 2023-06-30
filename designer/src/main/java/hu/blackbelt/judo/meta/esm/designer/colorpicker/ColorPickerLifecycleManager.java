@@ -32,17 +32,18 @@ import org.eclipse.sirius.common.interpreter.api.IVariableManager;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.events.MouseAdapter;
 import org.eclipse.swt.events.MouseEvent;
+import org.eclipse.swt.graphics.Color;
 import org.eclipse.swt.graphics.RGB;
 import org.eclipse.swt.graphics.RGBA;
-import org.eclipse.swt.graphics.Rectangle;
-import org.eclipse.swt.layout.GridData;
-import org.eclipse.swt.layout.GridLayout;
+import org.eclipse.swt.layout.RowData;
+import org.eclipse.swt.layout.RowLayout;
 import org.eclipse.swt.widgets.ColorDialog;
 import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Control;
 import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.Scale;
 import org.eclipse.swt.widgets.Shell;
+import org.eclipse.swt.widgets.Text;
 
 /**
  * This class will be used in order to manager the lifecycle of a color picker.
@@ -54,10 +55,19 @@ public class ColorPickerLifecycleManager extends AbstractEEFWidgetLifecycleManag
 	private EEFCustomWidgetDescription description;
 
 	/**
+	 * Color as string
+	 */
+	private Text text;
+	
+	/**
 	 * The color picker.
 	 */
 	private ColorPicker colorPicker;
 	
+	
+	/**
+	 * Alpha settings
+	 */
 	private Scale scale;
 	
 	private RGB color;
@@ -96,29 +106,51 @@ public class ColorPickerLifecycleManager extends AbstractEEFWidgetLifecycleManag
 	protected void createMainControl(Composite parent, IEEFFormContainer formContainer) {
 		EEFWidgetFactory widgetFactory = formContainer.getWidgetFactory();
 
+        RowLayout rowLayout = new RowLayout();
+        rowLayout.marginLeft = 10;
+        rowLayout.spacing = 15;		
+                
 		Composite pageComposite = new Composite(parent, SWT.NONE);
-		pageComposite.setLayout(new GridLayout(2, false));
-		pageComposite.setLayoutData(new GridData());
-		pageComposite.setSize (200, 20);
+		pageComposite.setLayout(rowLayout);
 
+		// Create the color text
+		this.text = new Text(pageComposite, SWT.BORDER);
+		RowData textLayoutData = new RowData();
+		textLayoutData.width = 80;
+		this.text.setLayoutData(textLayoutData);
+		this.text.redraw();
+		
 		// Create the color picker
 		this.colorPicker = new ColorPicker(pageComposite);
-		colorPicker.redraw();
+		RowData colorPickerLayoutData = new RowData();
+		colorPickerLayoutData.width = 76;
+        this.colorPicker.setLayoutData(colorPickerLayoutData);
+        this.colorPicker.redraw();
 
-		// Set scale
+		// Create alpha scale
         this.scale = new Scale (pageComposite, SWT.BORDER);
-        scale.setBounds (10, 10, 100, 20);
-        scale.setMinimum(0);
-    	scale.setMaximum (255);
-    	scale.setPageIncrement(16);
-    	scale.redraw();
+        this.scale.setMinimum(0);
+        this.scale.setMaximum (255);
+        this.scale.setPageIncrement(16);
+        this.scale.redraw();
+		RowData scalePickerLayoutData = new RowData();
+		scalePickerLayoutData.width = 100;
+        this.scale.setLayoutData(scalePickerLayoutData);
     	
-		//widgetFactory.paintBordersFor(parent);
     	
     	scale.addListener(SWT.Selection, e -> {
     		this.alpha = scale.getSelection();
 			controller.updateValue(new RGBA(color.red, color.green, color.blue, alpha));
 	    });
+    	
+    	text.addListener(SWT.Modify, e -> {
+    		Color updatedColor = ColorHelper.parseColor(text.getText());
+    		if (updatedColor != null) {
+        		this.color = updatedColor.getRGB();
+        		this.alpha = updatedColor.getAlpha();
+    			controller.updateValue(new RGBA(color.red, color.green, color.blue, alpha));    			
+    		}
+    	});
 
 		this.controller = new ColorPickerController(this.description, this.variableManager, this.interpreter, this.editingContextAdapter);
 	}
@@ -178,6 +210,10 @@ public class ColorPickerLifecycleManager extends AbstractEEFWidgetLifecycleManag
 			if (!scale.isDisposed() && scale.getSelection() != value.getAlpha()) {
 				this.alpha = value.getAlpha();				
 				scale.setSelection(value.getAlpha());
+			}
+			String valueAsString = ColorHelper.toColor(value);
+			if (!text.isDisposed() && !text.getText().equals(valueAsString)) {
+				text.setText(valueAsString);
 			}
 		});
 	}

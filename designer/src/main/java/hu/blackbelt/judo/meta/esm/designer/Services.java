@@ -292,11 +292,11 @@ public class Services {
     }
 
     public static void updateTextPrimaryColor(ActorType self, String value) {
-    	self.setPrimaryColor(value);
+    	self.setTextPrimaryColor(value);
     }
     
     public static void updateTextSecondaryColor(ActorType self, String value) {
-    	self.setSecondaryColor(value);
+    	self.setTextSecondaryColor(value);
     }
 
     public static void updateBackgroundColor(ActorType self, String value) {
