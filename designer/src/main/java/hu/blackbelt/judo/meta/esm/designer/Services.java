@@ -286,6 +286,26 @@ public class Services {
     public static void updatePrimaryColor(ActorType self, String value) {
     	self.setPrimaryColor(value);
     }
+    
+    public static void updateSecondaryColor(ActorType self, String value) {
+    	self.setSecondaryColor(value);
+    }
+
+    public static void updateTextPrimaryColor(ActorType self, String value) {
+    	self.setPrimaryColor(value);
+    }
+    
+    public static void updateTextSecondaryColor(ActorType self, String value) {
+    	self.setSecondaryColor(value);
+    }
+
+    public static void updateBackgroundColor(ActorType self, String value) {
+    	self.setBackgroundColor(value);
+    }
+
+    public static void updateSubtitleColor(ActorType self, String value) {
+    	self.setSubtitleColor(value);
+    }
 
     public static TransferObjectType addRepresentations(TransferObjectType self) {
         createRepresentation(self, "ClassTree", "Structure");

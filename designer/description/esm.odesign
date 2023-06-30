@@ -6036,10 +6036,6 @@
         </controls>
         <controls xsi:type="properties:LabelDescription" name="ActorType::PropertiesGroup::PrimaryColorLabel" labelExpression="Primary color:" helpExpression="aql:'Primary color. It have to be defined in #rrggbbaa form'" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN"/>
         <controls xsi:type="properties:ContainerDescription" name="ActorType::PropertiesGroup::PrimaryColor">
-          <controls xsi:type="properties:CustomDescription" name="ActorType::PropertiesGroup::PrimaryColorPicker" labelExpression="Primary color:" helpExpression="aql:'Primary color. It have to be defined in #rrggbbaa form'" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN">
-            <customExpressions name="editExpression" customExpression="aql:self.updatePrimaryColor(newValue)"/>
-            <customExpressions name="valueExpression" customExpression="aql:self.primaryColor"/>
-          </controls>
           <controls xsi:type="properties:TextDescription" name="ActorType::PropertiesGroup::PrimaryColorText" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN" valueExpression="aql:self.primaryColor">
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">
@@ -6047,42 +6043,86 @@
               </firstModelOperations>
             </initialOperation>
           </controls>
+          <controls xsi:type="properties:CustomDescription" name="ActorType::PropertiesGroup::PrimaryColorPicker" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN">
+            <customExpressions name="editExpression" customExpression="aql:self.updatePrimaryColor(newValue)"/>
+            <customExpressions name="valueExpression" customExpression="aql:self.primaryColor"/>
+          </controls>
           <layout xsi:type="properties:GridLayoutDescription" numberOfColumns="2"/>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="ActorType::PropertiesGroup::SecondaryColor" labelExpression="Secondary color:" helpExpression="aql:'Secondary color. It have to be defined in #rrggbbaa form'" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN" valueExpression="aql:self.secondaryColor">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">
-              <subModelOperations xsi:type="tool_1:SetValue" featureName="secondaryColor" valueExpression="var:newValue"/>
-            </firstModelOperations>
-          </initialOperation>
+        <controls xsi:type="properties:LabelDescription" name="ActorType::PropertiesGroup::SecondaryColorLabel" labelExpression="Secondary color:" helpExpression="aql:'Secondary color. It have to be defined in #rrggbbaa form'" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN"/>
+        <controls xsi:type="properties:ContainerDescription" name="ActorType::PropertiesGroup::SecondaryColor">
+          <controls xsi:type="properties:TextDescription" name="ActorType::PropertiesGroup::SecondaryColorText" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN" valueExpression="aql:self.secondaryColor">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="secondaryColor" valueExpression="var:newValue"/>
+              </firstModelOperations>
+            </initialOperation>
+          </controls>
+          <controls xsi:type="properties:CustomDescription" name="ActorType::PropertiesGroup::SecondaryColorPicker" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN">
+            <customExpressions name="editExpression" customExpression="aql:self.updateSecondaryColor(newValue)"/>
+            <customExpressions name="valueExpression" customExpression="aql:self.secondaryColor"/>
+          </controls>
+          <layout xsi:type="properties:GridLayoutDescription" numberOfColumns="2"/>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="ActorType::PropertiesGroup::TextPrimaryColor" labelExpression="Text primary color:" helpExpression="aql:'Text primary color. It have to be defined in #rrggbbaa form'" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN" valueExpression="aql:self.textPrimaryColor">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">
-              <subModelOperations xsi:type="tool_1:SetValue" featureName="textPrimaryColor" valueExpression="var:newValue"/>
-            </firstModelOperations>
-          </initialOperation>
+        <controls xsi:type="properties:LabelDescription" name="ActorType::PropertiesGroup::TextPrimaryColorLabel" labelExpression="Text primary color:" helpExpression="aql:'Text primary color. It have to be defined in #rrggbbaa form'" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN"/>
+        <controls xsi:type="properties:ContainerDescription" name="ActorType::PropertiesGroup::TextPrimaryColor">
+          <controls xsi:type="properties:TextDescription" name="ActorType::PropertiesGroup::TextPrimaryColorText" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN" valueExpression="aql:self.textPrimaryColor">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="textPrimaryColor" valueExpression="var:newValue"/>
+              </firstModelOperations>
+            </initialOperation>
+          </controls>
+          <controls xsi:type="properties:CustomDescription" name="ActorType::PropertiesGroup::TextPrimaryColorPicker" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN">
+            <customExpressions name="editExpression" customExpression="aql:self.updateTextPrimaryColor(newValue)"/>
+            <customExpressions name="valueExpression" customExpression="aql:self.textPrimaryColor"/>
+          </controls>
+          <layout xsi:type="properties:GridLayoutDescription" numberOfColumns="2"/>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="ActorType::PropertiesGroup::TextSecondaryColor" labelExpression="Text secondary color:" helpExpression="aql:'Text secondary color. It have to be defined in #rrggbbaa form'" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN" valueExpression="aql:self.textSecondaryColor">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">
-              <subModelOperations xsi:type="tool_1:SetValue" featureName="textSecondaryColor" valueExpression="var:newValue"/>
-            </firstModelOperations>
-          </initialOperation>
+        <controls xsi:type="properties:LabelDescription" name="ActorType::PropertiesGroup::TextSecondaryColorLabel" labelExpression="Text secondary color:" helpExpression="aql:'Text secondary color. It have to be defined in #rrggbbaa form'" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN"/>
+        <controls xsi:type="properties:ContainerDescription" name="ActorType::PropertiesGroup::TextSecondaryColor">
+          <controls xsi:type="properties:TextDescription" name="ActorType::PropertiesGroup::TextSecondaryColorText" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN" valueExpression="aql:self.textSecondaryColor">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="textSecondaryColor" valueExpression="var:newValue"/>
+              </firstModelOperations>
+            </initialOperation>
+          </controls>
+          <controls xsi:type="properties:CustomDescription" name="ActorType::PropertiesGroup::TextSecondaryColorPicker" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN">
+            <customExpressions name="editExpression" customExpression="aql:self.updateTextSecondaryColor(newValue)"/>
+            <customExpressions name="valueExpression" customExpression="aql:self.textSecondaryColor"/>
+          </controls>
+          <layout xsi:type="properties:GridLayoutDescription" numberOfColumns="2"/>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="ActorType::PropertiesGroup::BackgroundColor" labelExpression="Background color:" helpExpression="aql:'Background color. It have to be defined in #rrggbbaa form'" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN" valueExpression="aql:self.backgroundColor">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">
-              <subModelOperations xsi:type="tool_1:SetValue" featureName="backgroundColor" valueExpression="var:newValue"/>
-            </firstModelOperations>
-          </initialOperation>
+        <controls xsi:type="properties:LabelDescription" name="ActorType::PropertiesGroup::BackgroundColorLabel" labelExpression="Background color:" helpExpression="aql:'Background color. It have to be defined in #rrggbbaa form'" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN"/>
+        <controls xsi:type="properties:ContainerDescription" name="ActorType::PropertiesGroup::BackgroundColor">
+          <controls xsi:type="properties:TextDescription" name="ActorType::PropertiesGroup::BackgroundColorText" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN" valueExpression="aql:self.backgroundColor">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="backgroundColor" valueExpression="var:newValue"/>
+              </firstModelOperations>
+            </initialOperation>
+          </controls>
+          <controls xsi:type="properties:CustomDescription" name="ActorType::PropertiesGroup::BackgroundColorPicker" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN">
+            <customExpressions name="editExpression" customExpression="aql:self.updateBackgroundColor(newValue)"/>
+            <customExpressions name="valueExpression" customExpression="aql:self.backgroundColor"/>
+          </controls>
+          <layout xsi:type="properties:GridLayoutDescription" numberOfColumns="2"/>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="ActorType::PropertiesGroup::SubtitleColor" labelExpression="Subtitle color:" helpExpression="aql:'Subtitle color. It have to be defined in #rrggbbaa form'" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN" valueExpression="aql:self.subtitleColor">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">
-              <subModelOperations xsi:type="tool_1:SetValue" featureName="subtitleColor" valueExpression="var:newValue"/>
-            </firstModelOperations>
-          </initialOperation>
+        <controls xsi:type="properties:LabelDescription" name="ActorType::PropertiesGroup::SubtitleColorLabel" labelExpression="Subtitle color:" helpExpression="aql:'Subtitle color. It have to be defined in #rrggbbaa form'" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN"/>
+        <controls xsi:type="properties:ContainerDescription" name="ActorType::PropertiesGroup::SubtitleColor">
+          <controls xsi:type="properties:TextDescription" name="ActorType::PropertiesGroup::SubtitleColorText" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN" valueExpression="aql:self.subtitleColor">
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="subtitleColor" valueExpression="var:newValue"/>
+              </firstModelOperations>
+            </initialOperation>
+          </controls>
+          <controls xsi:type="properties:CustomDescription" name="ActorType::PropertiesGroup::SubtitleColorPicker" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN">
+            <customExpressions name="editExpression" customExpression="aql:self.updateSubtitleColor(newValue)"/>
+            <customExpressions name="valueExpression" customExpression="aql:self.subtitleColor"/>
+          </controls>
+          <layout xsi:type="properties:GridLayoutDescription" numberOfColumns="2"/>
         </controls>
       </groups>
     </categories>

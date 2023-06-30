@@ -1,5 +1,25 @@
 package hu.blackbelt.judo.meta.esm.designer.colorpicker;
 
+/*-
+ * #%L
+ * Judo :: Esm :: Model :: Sirius Designer eclipse plugin
+ * %%
+ * Copyright (C) 2018 - 2022 BlackBelt Technology
+ * %%
+ * This program and the accompanying materials are made available under the
+ * terms of the Eclipse Public License 2.0 which is available at
+ * http://www.eclipse.org/legal/epl-2.0.
+ *
+ * This Source Code may also be made available under the following Secondary
+ * Licenses when the conditions for such availability set forth in the Eclipse
+ * Public License, v. 2.0 are satisfied: GNU General Public License, version 2
+ * with the GNU Classpath Exception which is
+ * available at https://www.gnu.org/software/classpath/license.html.
+ *
+ * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
+ * #L%
+ */
+
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.custom.CLabel;
 import org.eclipse.swt.graphics.Color;
@@ -10,6 +30,7 @@ import org.eclipse.swt.graphics.RGBA;
 import org.eclipse.swt.graphics.Rectangle;
 import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Display;
+import org.eclipse.swt.widgets.Scale;
 
 /**
  * A button that displays a solid block of color and allows the user to pick a
@@ -56,8 +77,7 @@ public class ColorPicker extends CLabel {
      * @return The color imae
      */
     public Image getColorImage(Color color) {
-        Display display = Display.getCurrent();
-
+        Display display = Display.getCurrent();        
         image = new Image(display, new Rectangle(10, 10, WIDTH, HEIGHT));
         GC gc = new GC(image);
         gc.setBackground(color);
@@ -72,7 +92,7 @@ public class ColorPicker extends CLabel {
      * @param selected
      *            The selection.
      */
-    private void update(RGBA selected) {
+    private void update(RGB selected) {
         this.selectedColor = ColorHelper.getColor(selected);
         if (image != null) {
             image.dispose();
@@ -104,7 +124,7 @@ public class ColorPicker extends CLabel {
         if (backgroundColor == null) {
             throw new IllegalArgumentException("null"); //$NON-NLS-1$
         }
-        update(backgroundColor.getRGBA());
+        update(backgroundColor.getRGB());
     }
 
     @Override

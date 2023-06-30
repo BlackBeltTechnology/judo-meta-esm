@@ -1,15 +1,24 @@
-/*******************************************************************************
- * Copyright (c) 2016, 2018 Obeo.
- * All rights reserved. This program and the accompanying materials
- * are made available under the terms of the Eclipse Public License v2.0
- * which accompanies this distribution, and is available at
- * https://www.eclipse.org/legal/epl-2.0
- *
- * SPDX-License-Identifier: EPL-2.0
- *
- * Contributors: Obeo - initial API and implementation
- *******************************************************************************/
 package hu.blackbelt.judo.meta.esm.designer.colorpicker;
+
+/*-
+ * #%L
+ * Judo :: Esm :: Model :: Sirius Designer eclipse plugin
+ * %%
+ * Copyright (C) 2018 - 2022 BlackBelt Technology
+ * %%
+ * This program and the accompanying materials are made available under the
+ * terms of the Eclipse Public License 2.0 which is available at
+ * http://www.eclipse.org/legal/epl-2.0.
+ *
+ * This Source Code may also be made available under the following Secondary
+ * Licenses when the conditions for such availability set forth in the Eclipse
+ * Public License, v. 2.0 are satisfied: GNU General Public License, version 2
+ * with the GNU Classpath Exception which is
+ * available at https://www.gnu.org/software/classpath/license.html.
+ *
+ * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
+ * #L%
+ */
 
 import org.eclipse.eef.EEFCustomWidgetDescription;
 import org.eclipse.eef.EEFWidgetDescription;
@@ -25,16 +34,18 @@ import org.eclipse.swt.events.MouseAdapter;
 import org.eclipse.swt.events.MouseEvent;
 import org.eclipse.swt.graphics.RGB;
 import org.eclipse.swt.graphics.RGBA;
+import org.eclipse.swt.graphics.Rectangle;
+import org.eclipse.swt.layout.GridData;
+import org.eclipse.swt.layout.GridLayout;
 import org.eclipse.swt.widgets.ColorDialog;
 import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Control;
 import org.eclipse.swt.widgets.Display;
+import org.eclipse.swt.widgets.Scale;
 import org.eclipse.swt.widgets.Shell;
 
 /**
  * This class will be used in order to manager the lifecycle of a color picker.
- *
- * @author mbats
  */
 public class ColorPickerLifecycleManager extends AbstractEEFWidgetLifecycleManager {
 	/**
@@ -46,6 +57,11 @@ public class ColorPickerLifecycleManager extends AbstractEEFWidgetLifecycleManag
 	 * The color picker.
 	 */
 	private ColorPicker colorPicker;
+	
+	private Scale scale;
+	
+	private RGB color;
+	private int alpha = -1;
 
 	/**
 	 * The controller.
@@ -80,10 +96,29 @@ public class ColorPickerLifecycleManager extends AbstractEEFWidgetLifecycleManag
 	protected void createMainControl(Composite parent, IEEFFormContainer formContainer) {
 		EEFWidgetFactory widgetFactory = formContainer.getWidgetFactory();
 
+		Composite pageComposite = new Composite(parent, SWT.NONE);
+		pageComposite.setLayout(new GridLayout(2, false));
+		pageComposite.setLayoutData(new GridData());
+		pageComposite.setSize (200, 20);
+
 		// Create the color picker
-		this.colorPicker = new ColorPicker(parent);
+		this.colorPicker = new ColorPicker(pageComposite);
 		colorPicker.redraw();
+
+		// Set scale
+        this.scale = new Scale (pageComposite, SWT.BORDER);
+        scale.setBounds (10, 10, 100, 20);
+        scale.setMinimum(0);
+    	scale.setMaximum (255);
+    	scale.setPageIncrement(16);
+    	scale.redraw();
+    	
 		//widgetFactory.paintBordersFor(parent);
+    	
+    	scale.addListener(SWT.Selection, e -> {
+    		this.alpha = scale.getSelection();
+			controller.updateValue(new RGBA(color.red, color.green, color.blue, alpha));
+	    });
 
 		this.controller = new ColorPickerController(this.description, this.variableManager, this.interpreter, this.editingContextAdapter);
 	}
@@ -124,20 +159,25 @@ public class ColorPickerLifecycleManager extends AbstractEEFWidgetLifecycleManag
 				if (colorPicker.getSelectedColor() != null && colorPicker.getSelectedColor().getRGB() != null) {
 					dialog.setRGB(colorPicker.getSelectedColor().getRGB());
 				}
-				RGB selected = dialog.open();
-				if (selected != null) {
-					controller.updateValue(new RGBA(selected.red, selected.green, selected.blue, 255));
+				color = dialog.open();
+				if (color != null) {
+					controller.updateValue(new RGBA(color.red, color.green, color.blue, alpha));
 				}
 			}
 		};
 		this.colorPicker.addMouseListener(mouseListener);
 
 		this.controller.onNewValue((value) -> {
+			this.color = value.getRGB();
 			if (!colorPicker.isDisposed() && !(colorPicker.getBackground() != null && colorPicker.getBackground().equals(value))) {
 				colorPicker.setImage(colorPicker.getColorImage(value));
 				if (!colorPicker.isEnabled()) {
 					colorPicker.setEnabled(true);
 				}
+			}
+			if (!scale.isDisposed() && scale.getSelection() != value.getAlpha()) {
+				this.alpha = value.getAlpha();				
+				scale.setSelection(value.getAlpha());
 			}
 		});
 	}
