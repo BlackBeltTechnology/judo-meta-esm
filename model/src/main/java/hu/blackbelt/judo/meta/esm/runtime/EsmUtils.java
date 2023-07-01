@@ -28,6 +28,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
+import hu.blackbelt.eclipse.emf.genmodel.generator.helper.templates.ModelResourceSupport;
 import hu.blackbelt.judo.meta.esm.accesspoint.Access;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorKind;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
@@ -46,6 +47,7 @@ import hu.blackbelt.judo.meta.esm.measure.DurationUnit;
 import hu.blackbelt.judo.meta.esm.measure.Measure;
 import hu.blackbelt.judo.meta.esm.measure.Unit;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
+import hu.blackbelt.judo.meta.esm.namespace.Namespace;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
@@ -61,9 +63,14 @@ import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
 import hu.blackbelt.judo.meta.esm.ui.Container;
 import hu.blackbelt.judo.meta.esm.ui.DataField;
+import hu.blackbelt.judo.meta.esm.ui.Layout;
 import hu.blackbelt.judo.meta.esm.ui.OperationForm;
 import hu.blackbelt.judo.meta.esm.ui.ReferenceField;
 import hu.blackbelt.judo.meta.esm.ui.TabularReferenceField;
+import hu.blackbelt.judo.meta.esm.ui.TransferObjectForm;
+import hu.blackbelt.judo.meta.esm.ui.TransferObjectTable;
+import hu.blackbelt.judo.meta.esm.ui.TransferObjectView;
+import hu.blackbelt.judo.meta.esm.ui.UiFactory;
 
 public class EsmUtils {
 
@@ -1519,5 +1526,75 @@ public class EsmUtils {
         public String toString() {
             return dividend + "/" + divisor;
         }
+    }
+    
+    private static Comparator<NamespaceElement> packageAndClassComparator = (o1, o2) -> {
+		if (o1 instanceof Package) {
+			if (o2 instanceof Package) {
+				return o1.getName().compareTo(o2.getName());
+			} else {
+				return -1;
+			}
+		} else if (o2 instanceof Package) {
+			return 1;
+		} else {
+			return o1.getName().compareTo(o2.getName());
+		}
+	};
+    
+    public static void sortModelElements(Namespace element) {
+    	    	
+    	ECollections.<NamespaceElement>sort((EList<NamespaceElement>) element.getElements(), packageAndClassComparator);  	
+    	element.getElements()
+    		.stream()
+    		.filter(e -> e instanceof Namespace)
+    		.map(e -> (Namespace) e)
+    		.forEach(e -> sortModelElements(e));
+    }    
+
+
+    public static void fixTransferUi(TransferObjectType self) {
+        TransferObjectView objectView = self.getView();
+        if (objectView == null) {
+        	objectView = UiFactory.eINSTANCE.createTransferObjectView();
+            objectView.setLayout(Layout.VERTICAL);
+            self.setView(objectView);
+            objectView.setName((self.getName() == null ? "" : self.getName() + " ") + "View / Edit");
+            objectView.setLabel((self.getName() == null ? "" : self.getName() + " ") + "View / Edit");        	
+        } else {
+            objectView.setName((self.getName() == null ? "" : self.getName() + " ") + "View Edit");
+            objectView.setLabel((self.getName() == null ? "" : self.getName() + " ") + "View / Edit");        	
+        }
+
+        TransferObjectForm objectForm = self.getForm();
+        if (objectForm == null) {
+        	objectForm = UiFactory.eINSTANCE.createTransferObjectForm();
+		    objectForm.setLayout(Layout.VERTICAL);
+		    self.setForm(objectForm);
+		    objectForm.setName((self.getName() == null ? "" : self.getName() + " ") + "Form");
+		    objectForm.setLabel((self.getName() == null ? "" : self.getName() + " ") + "Form");        	
+        } else {
+		    objectForm.setName((self.getName() == null ? "" : self.getName() + " ") + "Form");
+		    objectForm.setLabel((self.getName() == null ? "" : self.getName() + " ") + "Form");        	
+        }
+
+        TransferObjectTable objectTable = self.getTable();
+        if (objectTable == null) {        		
+	    	objectTable = UiFactory.eINSTANCE.createTransferObjectTable();
+	        self.setTable(objectTable);
+	        objectTable.setName((self.getName() == null ? "" : self.getName() + " ") + "Table");
+	        objectTable.setLabel((self.getName() == null ? "" : self.getName() + " ") + "Table");
+        } else {
+	        objectTable.setName((self.getName() == null ? "" : self.getName() + " ") + "Table");
+	        objectTable.setLabel((self.getName() == null ? "" : self.getName() + " ") + "Table");        	
+        }
+    }
+
+    public static void fixModel(Model model) {
+    	model.eResource().getAllContents().forEachRemaining(e -> {
+    		if (e instanceof TransferObjectType) {
+        		fixTransferUi((TransferObjectType) e);    			
+    		}
+    	});
     }
 }

@@ -27,15 +27,15 @@ import java.util.stream.Collectors;
 import org.eclipse.emf.ecore.*;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.util.*;
-import org.eclipse.emf.transaction.RecordingCommand;
-import org.eclipse.emf.transaction.TransactionalEditingDomain;
-import org.eclipse.emf.transaction.util.TransactionUtil;
 import org.eclipse.jface.dialogs.MessageDialog;
 import org.eclipse.core.runtime.NullProgressMonitor;
+import org.eclipse.emf.common.command.Command;
 import org.eclipse.emf.common.notify.Adapter;
-import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.common.util.*;
 import org.eclipse.sirius.business.api.dialect.DialectManager;
+import org.eclipse.sirius.business.api.dialect.command.CreateRepresentationCommand;
+import org.eclipse.sirius.business.api.dialect.command.RenameRepresentationCommand;
+import org.eclipse.sirius.business.api.query.DRepresentationQuery;
 import org.eclipse.sirius.business.api.session.Session;
 import org.eclipse.sirius.business.api.session.SessionManager;
 import org.eclipse.sirius.common.ui.tools.api.util.EclipseUIUtil;
@@ -43,6 +43,7 @@ import org.eclipse.sirius.diagram.*;
 import org.eclipse.sirius.diagram.ui.tools.api.editor.DDiagramEditor;
 import org.eclipse.sirius.ui.business.api.dialect.DialectUIManager;
 import org.eclipse.sirius.viewpoint.DRepresentation;
+import org.eclipse.sirius.viewpoint.DRepresentationDescriptor;
 import org.eclipse.sirius.viewpoint.description.RepresentationDescription;
 import org.eclipse.sirius.viewpoint.description.Viewpoint;
 import org.eclipse.swt.widgets.Display;
@@ -57,6 +58,7 @@ import hu.blackbelt.judo.meta.esm.namespace.*;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.accesspoint.*;
 import hu.blackbelt.judo.meta.esm.operation.*;
+import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 
 /**
  * The services class used by VSM.
@@ -92,75 +94,6 @@ public class Services {
         }
 
         return result;
-    }
-
-    private static class JudoDesignerResourceAdapter extends EContentAdapter {
-        @Override
-        public void notifyChanged(final Notification notification) {
-            super.notifyChanged(notification);
-
-            final EObject notificationObject;
-
-            // The notification instance
-            if (notification.getNotifier() instanceof EObject) {
-                notificationObject = (EObject)notification.getNotifier();
-
-                if (notificationObject.eResource() == null) {
-                    return;
-                }
-
-                if (!notificationObject.eResource().isLoaded()) {
-                    return;
-                }
-            } else {
-                return;
-            }
-
-            // This notification belongs to a feature
-            final EReference notificationReference;
-
-            if (notification.getFeature() instanceof EReference) {
-                notificationReference = (EReference) notification.getFeature();
-            } else {
-                return;
-            }
-
-
-            TransactionalEditingDomain domain = TransactionUtil.getEditingDomain(notificationObject);
-            domain.getCommandStack().execute(new RecordingCommand(domain) {
-
-                @Override
-                protected void doExecute() {
-                    if (notificationObject instanceof RelationFeature) {
-                        RelationFeature relation = (RelationFeature) notificationObject;
-                        if (notificationReference.getName().equals("target")) {
-                            if (notification.getEventType() == Notification.SET) {
-                                purifyRelation(relation);
-
-                                if (relation instanceof TwoWayRelationMember) {
-                                    TwoWayRelationMember twRelation = (TwoWayRelationMember) relation;
-                                    twRelation.getTarget().getRelations().add(twRelation.getPartner());
-                                }
-                            }
-                        }
-                    }
-
-                    if (notificationObject instanceof TransferObjectType) {
-                        if (notificationReference.getName().equals("relations")) {
-                            if (notification.getEventType() == Notification.ADD) {
-                                if (notification.getNewValue() instanceof RelationFeature) {
-                                    purifyRelation((RelationFeature) notification.getNewValue());
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-        }
-    }
-
-    public static boolean getValami() {
-        return true;
     }
 
     public static void buildListeners(Resource resource) {
@@ -283,31 +216,17 @@ public class Services {
         return actor;
     }
 
-    public static TransferObjectType addRepresentations(TransferObjectType self) {
-        createRepresentation(self, "ClassTree", "Structure");
+    public static TransferObjectType updateRepresentations(TransferObjectType self) {
+    	EsmUtils.fixTransferUi(self);
 
-        TransferObjectView objectView = UiFactory.eINSTANCE.createTransferObjectView();
-        objectView.setLayout(Layout.VERTICAL);
-        self.setView(objectView);
-        objectView.setName((self.getName() == null ? "" : self.getName() + "_") + "View");
-        objectView.setLabel((self.getName() == null ? "" : self.getName() + " ") + "View");
-
-        createRepresentation(objectView, "TransferObjectViewTree", (self.getName() == null ? "" : self.getName() + " ") + "View/Edit Page");
-
-        TransferObjectForm objectForm = UiFactory.eINSTANCE.createTransferObjectForm();
-        objectForm.setLayout(Layout.VERTICAL);
-        self.setForm(objectForm);
-        objectForm.setName((self.getName() == null ? "" : self.getName() + "_") + "Form");
-        objectForm.setLabel((self.getName() == null ? "" : self.getName() + " ") + "Form");
-
-        createRepresentation(objectForm, "TransferObjectFormTree", (self.getName() == null ? "" : self.getName() + " ") + "Create Page");
-
-        TransferObjectTable objectTable = UiFactory.eINSTANCE.createTransferObjectTable();
-        self.setTable(objectTable);
-        objectTable.setName((self.getName() == null ? "" : self.getName() + "_") + "Table");
-        objectTable.setLabel((self.getName() == null ? "" : self.getName() + " ") + "Table");
-
-        createRepresentation(objectTable, "TransferObjectTableTree", (self.getName() == null ? "" : self.getName() + " ") + "Table Page");
+    	updateRepresentation(self, "ClassTree",
+    			(self.getName() == null ? "" : self.getName() + " ") + "Strucure");
+        updateRepresentation(self.getView(), "TransferObjectViewTree",
+        		(self.getName() == null ? "" : self.getName() + " ") + "View/Edit Page");
+        updateRepresentation(self.getForm(), "TransferObjectFormTree",
+        		(self.getName() == null ? "" : self.getName() + " ") + "Form Page");
+        updateRepresentation(self.getTable(), "TransferObjectTableTree",
+        		(self.getName() == null ? "" : self.getName() + " ") + "Table Page");
 
         return self;
     }
@@ -325,7 +244,7 @@ public class Services {
         mapping.setTarget(entity);
         entity.setMapping(mapping);
 
-        addRepresentations(entity);
+        updateRepresentations(entity);
 
         return entity;
     }
@@ -335,7 +254,7 @@ public class Services {
         self.getElements().add(trobj);
         trobj.setName(trobj.getUniqueName("TransferObject"));
 
-        addRepresentations(trobj);
+        updateRepresentations(trobj);
 
         return trobj;
     }
@@ -358,38 +277,54 @@ public class Services {
     }
 
     public static boolean navigateToViewTree(EObject self) {
-        return navigateToTree(self, "TransferObjectViewTree", "View / Edit Page");
+        return navigateToTree(self, "TransferObjectViewTree", 
+        		(((TransferObjectType) self).getName() == null ? "" 
+        				: ((TransferObjectType) self).getName() + " ") + "View / Edit Page");
     }
 
     public static boolean navigateToFormTree(EObject self) {
-        return navigateToTree(self, "TransferObjectFormTree", "Create Page");
+        return navigateToTree(self, "TransferObjectFormTree",
+        		(((TransferObjectType) self).getName() == null ? "" 
+        				: ((TransferObjectType) self).getName() + " ") + "Form Page");
     }
 
     public static boolean navigateToTableTree(EObject self) {
-        return navigateToTree(self, "TransferObjectTableTree", "Table Page");
+        return navigateToTree(self, "TransferObjectTableTree",
+        		(((TransferObjectType) self).getName() == null ? "" 
+        				: ((TransferObjectType) self).getName() + " ") + "Table Page");
     }
 
-    public static boolean navigateToTree(EObject self, final String treeName, final String name) {
+    public static boolean navigateToTree(EObject self, final String treeName, final String name) {        
+    	DRepresentation representation = updateRepresentation(self, treeName, name);
         Session session = SessionManager.INSTANCE.getSession(self);
+    	DialectUIManager.INSTANCE.openEditor(session, representation, new NullProgressMonitor());
+        return true;
+    }
+
+    public static DRepresentation updateRepresentation(EObject self, final String representationName, final String name) {
+        Session session = SessionManager.INSTANCE.getSession(self);
+        if (session == null) {
+        	throw new IllegalArgumentException("No session");
+        }
         DRepresentation representation;
         Optional<DRepresentation> existingRepresentation = DialectManager.INSTANCE.getRepresentations(self, session).stream()
-                .filter(r -> DialectManager.INSTANCE.getDescription(r).getName().equals(treeName))
+                .filter(r -> DialectManager.INSTANCE.getDescription(r).getName().equals(representationName))
                 .findAny();
 
         if (existingRepresentation.isPresent()) {
             representation = existingRepresentation.get();
+            if (!representation.getName().equals(name)) {
+                DRepresentationDescriptor descriptor = new DRepresentationQuery(representation, session).getRepresentationDescriptor();
+            	Command renameCommand = new RenameRepresentationCommand(session.getTransactionalEditingDomain(), descriptor, name);
+              	session.getTransactionalEditingDomain().getCommandStack().execute(renameCommand);            	  
+                SessionManager.INSTANCE.notifyRepresentationRenamed(session);
+            }
         } else {
-            representation = createRepresentation(self, treeName, name);
+        	representation = DialectManager.INSTANCE.createRepresentation(name, self, 
+        			findRepresentationDescription(session, representationName), session, new NullProgressMonitor());
+            SessionManager.INSTANCE.notifyRepresentationCreated(session);
         }
-
-        DialectUIManager.INSTANCE.openEditor(session, representation, new NullProgressMonitor());
-
-        return true;
-    }
-
-    public static DRepresentation createRepresentation(EObject self, final String representation, final String name) {
-        Session session = SessionManager.INSTANCE.getSession(self);
-        return DialectManager.INSTANCE.createRepresentation(name, self, findRepresentationDescription(session, representation), session, new NullProgressMonitor());
+        return representation;        
     }
 
     public static RepresentationDescription findRepresentationDescription(Session session, String descriptionName) {
@@ -466,29 +401,6 @@ public class Services {
 
         return elist;
     }
-
-    // returns a unique name staring with the namePrefix
-    // in case of no collision it returns namePrefix
-    // in case of collision it returns namePrefix appended with an underscore and a number
-    /*
-    public static String getUniqueName(NamedElement self, String namePrefix) {
-        int number = 1;
-        Optional<EObject> collidingEObject;
-        String name;
-
-        do {
-            String candidate = namePrefix + (number == 1 ? "" : ("_" + number));
-            name = candidate;
-            number = number + 1;
-
-            collidingEObject = self.eContainer().eContents().stream()
-                                .filter(eobj -> eobj instanceof NamedElement && candidate.equalsIgnoreCase( ((NamedElement) eobj).getName() ))
-                                .findAny();
-        } while (collidingEObject.isPresent());
-
-        return name;
-    }
-    */
 
     // returns a unique name staring with the metaclass name
     // in case of no collision it returns the metaclass name
@@ -720,6 +632,7 @@ public class Services {
             DataFeature df = iterator.next();
             createAttributeBinding(trObj, df);
        }
+       updateRepresentations(trObj);
 
 
         /*
