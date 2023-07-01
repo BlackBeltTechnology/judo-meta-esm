@@ -130,45 +130,47 @@ public class JudoModelingProjectWorkspaceConfigurator {
             }
 
             URI modelUri = loadOrCreateEsmModelFile();
-            processProjectFiles();
-            fixProjectName();
+            if (modelUri != null) {
+                processProjectFiles();
+                fixProjectName();
 
-            processExcludeFilter(project, "target", false, false, true, false, true, true);
-            processExcludeFilter(project, "build", false, false, true, false, true, true);
-            processExcludeFilter(project, "HornetqJournalStore", false, false, true, false, true, true);
-            processExcludeFilter(project, "hsqldb", false, false, true, false, true, true);
-            processExcludeFilter(project, "ObjectStore", false, false, true, false, true, true);
-            processExcludeFilter(project, ".flutter", false, false, true, false, true, true);
-            processExcludeFilter(project, ".dart_tool", false, false, true, false, true, true);
-            processExcludeFilter(project, ".nodejs", false, false, true, false, true, true);
-            processExcludeFilter(project, "node_modules", false, false, true, false, true, true);
+                processExcludeFilter(project, "target", false, false, true, false, true, true);
+                processExcludeFilter(project, "build", false, false, true, false, true, true);
+                processExcludeFilter(project, "HornetqJournalStore", false, false, true, false, true, true);
+                processExcludeFilter(project, "hsqldb", false, false, true, false, true, true);
+                processExcludeFilter(project, "ObjectStore", false, false, true, false, true, true);
+                processExcludeFilter(project, ".flutter", false, false, true, false, true, true);
+                processExcludeFilter(project, ".dart_tool", false, false, true, false, true, true);
+                processExcludeFilter(project, ".nodejs", false, false, true, false, true, true);
+                processExcludeFilter(project, "node_modules", false, false, true, false, true, true);
 
-            processExcludeFilter(project, "*-esm.model", false, false, true, true, false, true);
-            processExcludeFilter(project, "*-ui.model", false, false, true, true, false, true);
-            processExcludeFilter(project, "*-keycloak.model", false, false, true, true, false, true);
-            processExcludeFilter(project, "*-asm.model", false, false, true, true, false, true);
-            processExcludeFilter(project, "*-psm.model", false, false, true, true, false, true);
-            processExcludeFilter(project, "*-expression.model", false, false, true, true, false, true);
-            processExcludeFilter(project, "*-measure.model", false, false, true, true, false, true);
-            processExcludeFilter(project, "*-script.model", false, false, true, true, false, true);
-            processExcludeFilter(project, "*-rdbms_*.model", false, false, true, true, false, true);
-            processExcludeFilter(project, "*-psm2asm.model", false, false, true, true, false, true);
-            processExcludeFilter(project, "*-psm2measure.model", false, false, true, true, false, true);
-            processExcludeFilter(project, "*-asm2keycloak.model", false, false, true, true, false, true);
-            processExcludeFilter(project, "*-asm2rdbms_*.model", false, false, true, true, false, true);
+                processExcludeFilter(project, "*-esm.model", false, false, true, true, false, true);
+                processExcludeFilter(project, "*-ui.model", false, false, true, true, false, true);
+                processExcludeFilter(project, "*-keycloak.model", false, false, true, true, false, true);
+                processExcludeFilter(project, "*-asm.model", false, false, true, true, false, true);
+                processExcludeFilter(project, "*-psm.model", false, false, true, true, false, true);
+                processExcludeFilter(project, "*-expression.model", false, false, true, true, false, true);
+                processExcludeFilter(project, "*-measure.model", false, false, true, true, false, true);
+                processExcludeFilter(project, "*-script.model", false, false, true, true, false, true);
+                processExcludeFilter(project, "*-rdbms_*.model", false, false, true, true, false, true);
+                processExcludeFilter(project, "*-psm2asm.model", false, false, true, true, false, true);
+                processExcludeFilter(project, "*-psm2measure.model", false, false, true, true, false, true);
+                processExcludeFilter(project, "*-asm2keycloak.model", false, false, true, true, false, true);
+                processExcludeFilter(project, "*-asm2rdbms_*.model", false, false, true, true, false, true);
 
-            ModelingProject nature = (ModelingProject) project.getNature(ModelingProject.NATURE_ID);
-            processProjectNatures();
+                ModelingProject nature = (ModelingProject) project.getNature(ModelingProject.NATURE_ID);
+                processProjectNatures();
 
-            project.open(progressMonitor);
-            Session session = nature.getSession();
+                project.open(progressMonitor);
+                Session session = nature.getSession();
 
-            addResourceToRepresentation(modelUri, session);
-            findAndAddViewpoint(session);
-            DRepresentation representation = createRepresentation(session);
-            DialectUIManager.INSTANCE.openEditor(session, representation, progressMonitor);
+                addResourceToRepresentation(modelUri, session);
+                findAndAddViewpoint(session);
+                DRepresentation representation = createRepresentation(session);
+                DialectUIManager.INSTANCE.openEditor(session, representation, progressMonitor);
 
-            saveSessionAndRefresh(session);
+                saveSessionAndRefresh(session);            	
+            }
 
         } catch (Exception e) {
             if (deleteOnError) {
@@ -220,7 +222,6 @@ public class JudoModelingProjectWorkspaceConfigurator {
                     projectCreationData.getProjectName(), progressMonitor);
 
             session.getTransactionalEditingDomain().getCommandStack().execute(createViewCommand);
-
             SessionManager.INSTANCE.notifyRepresentationCreated(session);
         }
 
@@ -383,7 +384,8 @@ public class JudoModelingProjectWorkspaceConfigurator {
         }
 
         if (modelsFound.size() == 0 && projectCreationData == null) {
-            throw new Exception("No model found in project to import");
+        	return null;
+            // throw new Exception("No model found in project to import");
         }
 
         IResource modelResource = null;

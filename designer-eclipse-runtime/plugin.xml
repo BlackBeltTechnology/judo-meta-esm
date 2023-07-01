@@ -205,6 +205,24 @@
 			</action>
 
 			<action 
+				id="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.popupMenus.sortmodel"
+				class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.SortModelActionDelegate"
+				label="%popup.sortmodel.label" 
+				icon="icons/icons8-sort-16.png" 
+				menubarPath="additions" 
+				enablesFor="1">
+			</action>
+
+			<action 
+				id="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.popupMenus.sortmodel"
+				class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.FixModelActionDelegate"
+				label="%popup.fixmodel.label" 
+				icon="icons/icons8-holding-wrench-16.png" 
+				menubarPath="additions" 
+				enablesFor="1">
+			</action>
+
+			<action 
 				id="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.popupMenus.validate"
 				class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.ModelValidationActionDelegate"
 				label="%popup.validate.label" 
