@@ -1755,5 +1755,66 @@ public class Services {
     	}    	
     	return null;
     }
+    
+    
+    /*
+    public static Container copyViewVisualElements(Container self,  TransferObjectView view) {
+    	for (Component comp : view.getComponents()) {
+    		
+    	}
+    	return self;    	
+    }
+    
+    public static Component copyComponentForTransferObject(Component component, TransferObjectType type) {
+    	boolean copy = false;
+    	Component newComponent = fixReferences(EcoreUtil.copy(component));
+    	
+    	if (newComponent.getHiddenBy() != null) {
+    		newComponent.setHiddenBy(type.getAllAttributes().stream().filter(a -> a.getName().equals(newComponent.getHiddenBy().getName())).findFirst().orElse(null));
+    	}
+       	if (newComponent.getEnabledBy() != null) {
+    		newComponent.setEnabledBy(type.getAllAttributes().stream()
+    				.filter(a -> a.getName().equals(newComponent.getEnabledBy().getName())).findFirst().orElse(null));
+    	}    	
+    	if (newComponent instanceof Container) {
+    		Container container = (Container) component;
+    		if (container.get)
+    	}
+    	
+    }
+    
+    public static Component fixReferences(Component component, TransferObjectType type) {
+    	
+    	if (component.getHiddenBy() != null) {
+    		component.setHiddenBy(type.getAllAttributes().stream()
+    				.filter(a -> a.getName().equals(component.getHiddenBy().getName())).findFirst().orElse(null));
+    	}
+       	if (component.getEnabledBy() != null) {
+    		component.setEnabledBy(type.getAllAttributes().stream()
+    				.filter(a -> a.getName().equals(component.getEnabledBy().getName())).findFirst().orElse(null));
+    	}    	
+    	if (component instanceof Container) {
+    		Container container = (Container) component;
+    		for (Component comp : container.getComponents()) {
+    			Component validated = fixReferences(comp, type);
+    			if (validated == null) {
+    				EcoreUtil.delete(comp);
+    			}
+    		}
+    	}
+    	
+    	return component;
+    } */
+    
+    
+    
+    public List<DataMember> getAvailableDataFieldMembers(DataField self) {    	
+    	
+        UniqueEList<DataMember> elist = new UniqueEList<DataMember>();
+        elist.addAll(getOwnerTransferObject(self).getAllAttributes().stream()
+        		.map(a -> (DataMember) a).collect(Collectors.toList()));
+        return elist;
+    	
+    }
 
 }

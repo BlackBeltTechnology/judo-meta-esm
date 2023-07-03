@@ -3372,6 +3372,59 @@
             </initialOperation>
           </menuItemDescriptions>
         </popupMenus>
+        <popupMenus name="Copy elements from View/Form..." precondition="aql:self.oclIsKindOf(ui::Container)">
+          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="Copy elements from View" precondition="aql:self.oclIsKindOf(ui::Container)">
+            <view name="views"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="properties:DialogModelOperation" titleExpression="Select View to copy">
+                <buttons labelExpression="Cancel" closeDialogOnClick="true" rollbackChangesOnClose="true">
+                  <initialOperation/>
+                </buttons>
+                <buttons labelExpression="OK" isEnabledExpression="aql:viewToCopy &lt;> null" default="true" closeDialogOnClick="true">
+                  <initialOperation>
+                    <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Container)">
+                      <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:viewToCopy">
+                        <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="New Dialog">
+                          <buttons labelExpression="Cancel" closeDialogOnClick="true" rollbackChangesOnClose="true">
+                            <initialOperation/>
+                          </buttons>
+                          <buttons labelExpression="OK" default="true" closeDialogOnClick="true">
+                            <initialOperation/>
+                          </buttons>
+                          <page name="Default Page" labelExpression="Page" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@popupMenus.3/@menuItemDescriptions.0/@initialOperation/@firstModelOperations/@buttons.1/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.0"/>
+                          <groups name="Default Group" labelExpression="Group" semanticCandidateExpression="var:self">
+                            <controls xsi:type="properties:LabelDescription" name="Tests" labelExpression="Test" valueExpression="self.name" displayExpression="self.name"/>
+                          </groups>
+                        </subModelOperations>
+                      </subModelOperations>
+                    </firstModelOperations>
+                  </initialOperation>
+                </buttons>
+                <page name="Default Page" labelExpression="Page" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@popupMenus.3/@menuItemDescriptions.0/@initialOperation/@firstModelOperations/@groups.0"/>
+                <groups name="Default Group" labelExpression="Transfer object view selection" semanticCandidateExpression="var:self">
+                  <controls xsi:type="properties:SelectDescription" name="CopyVisualElements::TransferObjectView" labelExpression="Transfer Object View From:" helpExpression="The qualified name of the type of the transfer object view." valueExpression="aql:viewToCopy" candidatesExpression="aql:self.getAllInstancesOf(ui::TransferObjectView)->sortedBy(t | t.oclAsType(namespace::NamedElement).getFQName())" candidateDisplayExpression="aql:candidate.oclAsType(namespace::NamedElement).getFQName()">
+                    <initialOperation>
+                      <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Container)">
+                        <subModelOperations xsi:type="tool_1:Let" variableName="viewToCopy" valueExpression="var:newValue"/>
+                      </firstModelOperations>
+                    </initialOperation>
+                    <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+                      <labelFontFormat>bold</labelFontFormat>
+                    </style>
+                  </controls>
+                </groups>
+              </firstModelOperations>
+            </initialOperation>
+          </menuItemDescriptions>
+          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="copyContainers" label="Copy containers" precondition="aql:self.oclIsKindOf(ui::Container)">
+            <view name="views">
+              <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedContainers" candidatesExpression="aql:self.target.getAllInstancesOf(ui::Container)" multiple="true"/>
+            </view>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:For" expression="aql:selectedContainers" iteratorName="container"/>
+            </initialOperation>
+          </menuItemDescriptions>
+        </popupMenus>
       </subItemMappings>
       <ownedRepresentationNavigationDescriptions xsi:type="description_2:TreeNavigationDescription" name="TargetTableNavigation" label="Target" precondition="aql:self.oclIsKindOf(ui::TabularReferenceField) and self.targetDefinedTabular" browseExpression="aql:self.oclAsType(ui::TabularReferenceField).relationFeature.getMember().target.oclAsType(structure::TransferObjectType).table" navigationNameExpression="aql:'Table of ' + self.oclAsType(ui::TabularReferenceField).relationFeature.getMember().target.getFQName()" treeDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']">
         <containerViewVariable name="containerView"/>
@@ -6271,7 +6324,10 @@
         </controls>
       </groups>
       <groups name="VisualElement::DataField" labelExpression="Widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:LabelDescription" name="VisualElement::DataField::Attribute" labelExpression="Attribute:" helpExpression="The attribute of the transfer object whose value is displayed." valueExpression="aql:self.dataFeature.getMember().getDisplayLabel()">
+        <controls xsi:type="properties:SelectDescription" name="VisualElement::DataField::Attribute" labelExpression="Attribute:" helpExpression="The attribute of the transfer object whose value is displayed." valueExpression="aql:self.dataFeature.getMember()" candidatesExpression="aql:self.getAvailableDataFieldMembers()->prepend(null)" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="var:newValue"/>
+          </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
