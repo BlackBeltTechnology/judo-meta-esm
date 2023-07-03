@@ -239,18 +239,6 @@ public class Services {
     public static void updateSubtitleColor(ActorType self, String value) {
     	self.setSubtitleColor(value);
     }
-
-    public static TransferObjectType addRepresentations(TransferObjectType self) {
-        createRepresentation(self, "ClassTree", "Structure");
-
-        TransferObjectView objectView = UiFactory.eINSTANCE.createTransferObjectView();
-        objectView.setLayout(Layout.VERTICAL);
-        self.setView(objectView);
-        objectView.setName((self.getName() == null ? "" : self.getName() + "_") + "View");
-        objectView.setLabel((self.getName() == null ? "" : self.getName() + " ") + "View");
-
-        createRepresentation(objectView, "TransferObjectViewTree", (self.getName() == null ? "" : self.getName() + " ") + "View/Edit Page");
-    }
       
     public static TransferObjectType updateRepresentations(TransferObjectType self) {
         EsmUtils.fixTransferUi(self);

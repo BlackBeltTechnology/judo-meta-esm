@@ -139,8 +139,6 @@ public class JudoModelingProjectWorkspaceConfigurator {
                 processExcludeFilter(project, "HornetqJournalStore", false, false, true, false, true, true);
                 processExcludeFilter(project, "hsqldb", false, false, true, false, true, true);
                 processExcludeFilter(project, "ObjectStore", false, false, true, false, true, true);
-                processExcludeFilter(project, ".flutter", false, false, true, false, true, true);
-                processExcludeFilter(project, ".dart_tool", false, false, true, false, true, true);
                 processExcludeFilter(project, ".nodejs", false, false, true, false, true, true);
                 processExcludeFilter(project, "node_modules", false, false, true, false, true, true);
 
@@ -385,7 +383,6 @@ public class JudoModelingProjectWorkspaceConfigurator {
 
         if (modelsFound.size() == 0 && projectCreationData == null) {
         	return null;
-            // throw new Exception("No model found in project to import");
         }
 
         IResource modelResource = null;

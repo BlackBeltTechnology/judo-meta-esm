@@ -34,16 +34,14 @@ public class FixModelActionDelegate extends AbstractModelActionDelegate {
     @Override
     void process(IAction action, EsmModelResolver modelResolver) {
         if (modelResolver.isResolved()) {
-            if (modelResolver.isResolved()) {
-            	Model model = (Model) modelResolver.getEsmModel();
-                TransactionalEditingDomain domain = TransactionUtil.getEditingDomain(model);
-                domain.getCommandStack().execute(new RecordingCommand(domain) {
-                    @Override
-                    protected void doExecute() {
-                    	EsmUtils.fixModel(model);
-                    }
-                });
-            }
+        	Model model = (Model) modelResolver.getEsmModel();
+            TransactionalEditingDomain domain = TransactionUtil.getEditingDomain(model);
+            domain.getCommandStack().execute(new RecordingCommand(domain) {
+                @Override
+                protected void doExecute() {
+                	EsmUtils.fixModel(model);
+                }
+            });
         }
     }
 
