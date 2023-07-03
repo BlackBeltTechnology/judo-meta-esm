@@ -216,10 +216,46 @@ public class Services {
         return actor;
     }
 
-    public static TransferObjectType updateRepresentations(TransferObjectType self) {
-    	EsmUtils.fixTransferUi(self);
+    public static void updatePrimaryColor(ActorType self, String value) {
+    	self.setPrimaryColor(value);
+    }
+    
+    public static void updateSecondaryColor(ActorType self, String value) {
+    	self.setSecondaryColor(value);
+    }
 
-    	updateRepresentation(self, "ClassTree",
+    public static void updateTextPrimaryColor(ActorType self, String value) {
+    	self.setTextPrimaryColor(value);
+    }
+    
+    public static void updateTextSecondaryColor(ActorType self, String value) {
+    	self.setTextSecondaryColor(value);
+    }
+
+    public static void updateBackgroundColor(ActorType self, String value) {
+    	self.setBackgroundColor(value);
+    }
+
+    public static void updateSubtitleColor(ActorType self, String value) {
+    	self.setSubtitleColor(value);
+    }
+
+    public static TransferObjectType addRepresentations(TransferObjectType self) {
+        createRepresentation(self, "ClassTree", "Structure");
+
+        TransferObjectView objectView = UiFactory.eINSTANCE.createTransferObjectView();
+        objectView.setLayout(Layout.VERTICAL);
+        self.setView(objectView);
+        objectView.setName((self.getName() == null ? "" : self.getName() + "_") + "View");
+        objectView.setLabel((self.getName() == null ? "" : self.getName() + " ") + "View");
+
+        createRepresentation(objectView, "TransferObjectViewTree", (self.getName() == null ? "" : self.getName() + " ") + "View/Edit Page");
+    }
+      
+    public static TransferObjectType updateRepresentations(TransferObjectType self) {
+        EsmUtils.fixTransferUi(self);
+
+        updateRepresentation(self, "ClassTree",
     			(self.getName() == null ? "" : self.getName() + " ") + "Strucure");
         updateRepresentation(self.getView(), "TransferObjectViewTree",
         		(self.getName() == null ? "" : self.getName() + " ") + "View/Edit Page");

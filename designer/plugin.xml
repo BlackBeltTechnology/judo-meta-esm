@@ -22,4 +22,15 @@
 	  </product>
   </extension>
 -->
+
+   <extension
+         point="org.eclipse.eef.ide.ui.eefLifecycleManagerProvider">
+      <descriptor
+            class="hu.blackbelt.judo.meta.esm.designer.colorpicker.ColorPickerProvider"
+            description="%colorPicker.Description"
+            id="hu.blackbelt.judo.meta.esm.designer.colorpicker.widget.colorpicker"
+            label="%colorPicker.Label">
+      </descriptor>
+   </extension>
+
 </plugin>
