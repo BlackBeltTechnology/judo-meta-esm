@@ -6347,9 +6347,13 @@
         </controls>
       </groups>
       <groups name="VisualElement::OperationForm" labelExpression="Widget properties" domainClass="ui::OperationForm" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:SelectDescription" name="VisualElement::OperationForm::Operation" labelExpression="Operation:" helpExpression="The operation of the transfer object that will be invoked." valueExpression="//aql:self.getOperationReference().getMember()" candidatesExpression="//aql:self.getAvailableOperationFormMembers()" candidateDisplayExpression="//aql:if candidate &lt;> null then candidate.name else '' endif">
+        <controls xsi:type="properties:SelectDescription" name="VisualElement::OperationForm::Operation" labelExpression="Operation:" helpExpression="The operation of the transfer object that will be invoked." valueExpression="aql:self.getOperationReference().getMember()" candidatesExpression="aql:self.getAvailableOperationFormMembers()" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
           <initialOperation>
-            <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="//aql:self.setOperation(newValue.oclAsType(operation::Operation).name)"/>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::Operation)">
+              <subModelOperations xsi:type="tool_1:Let" variableName="operationName" valueExpression="aql:newValue.oclAsType(operation::Operation).name">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="operation" valueExpression="var:operationName"/>
+              </subModelOperations>
+            </firstModelOperations>
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
@@ -6464,7 +6468,7 @@
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="relationFeature" valueExpression="var:newValue">
               <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:newValue">
-                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.columns.clear()"/>
+                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.getColumns().clear()"/>
               </subModelOperations>
             </firstModelOperations>
           </initialOperation>
