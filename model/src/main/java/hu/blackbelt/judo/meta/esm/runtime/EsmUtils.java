@@ -1559,10 +1559,10 @@ public class EsmUtils {
         	objectView = UiFactory.eINSTANCE.createTransferObjectView();
             objectView.setLayout(Layout.VERTICAL);
             self.setView(objectView);
-            objectView.setName((self.getName() == null ? "" : self.getName() + "_") + "ViewEdit");
+            objectView.setName((self.getName() == null ? "" : self.getName() + "_") + "View_Edit");
             objectView.setLabel((self.getName() == null ? "" : self.getName() + " ") + "View / Edit");        	
         } else {
-            objectView.setName((self.getName() == null ? "" : self.getName() + "_") + "ViewEdit");
+            objectView.setName((self.getName() == null ? "" : self.getName() + "_") + "View_Edit");
             objectView.setLabel((self.getName() == null ? "" : self.getName() + " ") + "View / Edit");        	
         }
 
