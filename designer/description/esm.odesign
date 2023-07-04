@@ -3417,11 +3417,16 @@
             </initialOperation>
           </menuItemDescriptions>
           <menuItemDescriptions xsi:type="tool_1:OperationAction" name="copyContainers" label="Copy containers" precondition="aql:self.oclIsKindOf(ui::Container)">
-            <view name="views">
+            <view name="containerPerformOn">
               <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedContainers" candidatesExpression="aql:self.target.getAllInstancesOf(ui::Container)->concat(self.target.getAllInstancesOf(namespace::Namespace))->concat(self.target.getAllInstancesOf(structure::TransferObjectType))" multiple="true" tree="true" rootExpression="aql:self.target.getModel()" childrenExpression="aql:if self.oclIsKindOf(namespace::Namespace) then self.oclAsType(namespace::Namespace).elements else if self.oclIsKindOf(ui::Container) then self.oclAsType(ui::Container).components else if self.oclIsKindOf(structure::TransferObjectType) then Sequence{self.oclAsType(structure::TransferObjectType).view, self.oclAsType(structure::TransferObjectType).form} else null endif endif endif" message="Please select container to copy"/>
             </view>
             <initialOperation>
-              <firstModelOperations xsi:type="tool_1:For" expression="aql:selectedContainers" iteratorName="container"/>
+              <firstModelOperations xsi:type="tool_1:For" expression="aql:selectedContainers" iteratorName="container">
+                <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:containerPerformedOn.oclAsType(ui::Container)"/>
+                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:container.oclIsKindOf(ui::Container)">
+                  <subModelOperations xsi:type="tool_1:Let" variableName="tmp2" valueExpression="aql:self.copyContainer(container)"/>
+                </subModelOperations>
+              </firstModelOperations>
             </initialOperation>
           </menuItemDescriptions>
         </popupMenus>
@@ -6324,7 +6329,7 @@
         </controls>
       </groups>
       <groups name="VisualElement::DataField" labelExpression="Widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:SelectDescription" name="VisualElement::DataField::Attribute" labelExpression="Attribute:" helpExpression="The attribute of the transfer object whose value is displayed." valueExpression="aql:self.dataFeature.getMember()" candidatesExpression="aql:self.getAvailableDataFieldMembers()->prepend(null)" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
+        <controls xsi:type="properties:SelectDescription" name="VisualElement::DataField::Attribute" labelExpression="Attribute:" helpExpression="The attribute of the transfer object whose value is displayed." valueExpression="aql:self.dataFeature.getMember()" candidatesExpression="aql:self.getAvailableDataFieldMembers()" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="dataFeature" valueExpression="var:newValue"/>
           </initialOperation>
@@ -6342,7 +6347,13 @@
         </controls>
       </groups>
       <groups name="VisualElement::OperationForm" labelExpression="Widget properties" domainClass="ui::OperationForm" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:LabelDescription" name="VisualElement::OperationForm::Operation" labelExpression="Operation:" helpExpression="The operation of the transfer object that will be invoked." valueExpression="aql:self.getOperationReference().getMember().getDisplayLabel()">
+        <controls xsi:type="properties:SelectDescription" name="VisualElement::OperationForm::Operation" labelExpression="Operation:" helpExpression="The operation of the transfer object that will be invoked." valueExpression="//aql:self.getOperationReference().getMember()" candidatesExpression="//aql:self.getAvailableOperationFormMembers()" candidateDisplayExpression="//aql:if candidate &lt;> null then candidate.name else '' endif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="//aql:self.setOperation(newValue.oclAsType(operation::Operation).name)"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
+        <controls xsi:type="properties:LabelDescription" name="VisualElement::OperationForm::OperationOld" labelExpression="Operation:" helpExpression="The operation of the transfer object that will be invoked." valueExpression="aql:self.getOperationReference().getMember().getDisplayLabel()">
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
@@ -6449,10 +6460,15 @@
         </controls>
       </groups>
       <groups name="VisualElement::TabluarReference" labelExpression="aql:'Relation widget properties'" domainClass="ui::TabularReferenceField" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:LabelDescription" name="VisualElement::TabluarReference::Relation" labelExpression="Relation:" helpExpression="The relation of the transfer object whose value is displayed." valueExpression="aql:self.relationFeature.getMember().getDisplayLabel()">
-          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
+        <controls xsi:type="properties:SelectDescription" name="VisualElement::TabluarReference::Relation" labelExpression="Relation:" helpExpression="The relation of the transfer object whose value is displayed." valueExpression="aql:self.relationFeature.getMember()" candidatesExpression="aql:self.getAvailableTabularReferenceFieldMembers()" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="relationFeature" valueExpression="var:newValue">
+              <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:newValue">
+                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.columns.clear()"/>
+              </subModelOperations>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
         <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::TargetDefined" labelExpression="Columns defined by:" helpExpression="If the columns are target defined the list of columns are received from the relations target table." isEnabledExpression="aql:self.isTable()" valueExpression="aql:self.targetDefinedTabular or not self.isTable()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Target' else 'Relation' endif ">
           <initialOperation>
