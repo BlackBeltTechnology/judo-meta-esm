@@ -6467,8 +6467,10 @@
         <controls xsi:type="properties:SelectDescription" name="VisualElement::TabluarReference::Relation" labelExpression="Relation:" helpExpression="The relation of the transfer object whose value is displayed." valueExpression="aql:self.relationFeature.getMember()" candidatesExpression="aql:self.getAvailableTabularReferenceFieldMembers()" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="relationFeature" valueExpression="var:newValue">
-              <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:newValue">
-                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.getColumns().clear()"/>
+              <subModelOperations xsi:type="tool_1:For" expression="aql:self.columns" iteratorName="column">
+                <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:column">
+                  <subModelOperations xsi:type="tool_1:RemoveElement"/>
+                </subModelOperations>
               </subModelOperations>
             </firstModelOperations>
           </initialOperation>

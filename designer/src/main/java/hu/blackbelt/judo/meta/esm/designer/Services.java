@@ -1773,22 +1773,14 @@ public class Services {
 
     	if ((toCopy instanceof TransferObjectView) || (toCopy instanceof TransferObjectForm)) {
         	for (Component comp : toCopy.getComponents()) {
-        		try {
-	        		Component newComponent = EcoreUtil.copy(comp);
-		    		fixReferences(newComponent, target);
-	        		self.getComponents().add(newComponent);
-        		} catch (Exception e) {
-        			e.printStackTrace();
-        		}
+        		Component newComponent = EcoreUtil.copy(comp);
+	    		fixReferences(newComponent, target);
+        		self.getComponents().add(newComponent);
         	}    		
     	} else if (toCopy instanceof Group) {
-    		try {
-	    		Component newComponent = EcoreUtil.copy((Group) toCopy);
-	    		fixReferences(newComponent, target);
-	    		self.getComponents().add(newComponent);
-    		} catch (Exception e) {
-    			e.printStackTrace();
-    		}
+    		Component newComponent = EcoreUtil.copy((Group) toCopy);
+    		fixReferences(newComponent, target);
+    		self.getComponents().add(newComponent);
     	}
     	return self;    	
     }
