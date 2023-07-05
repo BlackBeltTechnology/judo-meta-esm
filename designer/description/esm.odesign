@@ -3379,10 +3379,8 @@
             </view>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:For" expression="aql:selectedContainers" iteratorName="container">
-                <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:containerPerformedOn.oclAsType(ui::Container)"/>
                 <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:container.oclIsKindOf(ui::Container)">
-                  <subModelOperations xsi:type="tool_1:Let" variableName="tttttt" valueExpression="aql:self.showMessageDialog('Fontos: ' + self.name + ' - ' + containerPerformedOn.target.name)"/>
-                  <subModelOperations xsi:type="tool_1:Let" variableName="tmp2" valueExpression="aql:containerPerformedOn.target.copyContainer(self)"/>
+                  <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:containerPerformedOn.target.copyContainer(self)"/>
                 </subModelOperations>
               </firstModelOperations>
             </initialOperation>
@@ -3629,6 +3627,20 @@
         <popupMenus name="SplitContainer" label="Split container..." precondition="aql:self.oclIsKindOf(ui::Container)">
           <menuItemDescriptions xsi:type="tool_1:MenuItemDescriptionReference" item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@popupMenus.2/@menuItemDescriptions.0"/>
           <menuItemDescriptions xsi:type="tool_1:MenuItemDescriptionReference" item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@popupMenus.2/@menuItemDescriptions.1"/>
+        </popupMenus>
+        <popupMenus name="Copy elements from View/Form..." precondition="aql:self.oclIsKindOf(ui::Container)">
+          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="copyContainers" label="Copy containers" precondition="aql:self.oclIsKindOf(ui::Container)">
+            <view name="containerPerformedOn">
+              <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedContainers" candidatesExpression="aql:self.target.getAllInstancesOf(ui::Container)->concat(self.target.getAllInstancesOf(namespace::Namespace))->concat(self.target.getAllInstancesOf(structure::TransferObjectType))" multiple="true" tree="true" rootExpression="aql:self.target.getModel()" childrenExpression="aql:if self.oclIsKindOf(namespace::Namespace) then self.oclAsType(namespace::Namespace).elements else if self.oclIsKindOf(ui::Container) then self.oclAsType(ui::Container).components else if self.oclIsKindOf(structure::TransferObjectType) then Sequence{self.oclAsType(structure::TransferObjectType).view, self.oclAsType(structure::TransferObjectType).form} else null endif endif endif" message="Please select container to copy"/>
+            </view>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:For" expression="aql:selectedContainers" iteratorName="container">
+                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:container.oclIsKindOf(ui::Container)">
+                  <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:containerPerformedOn.target.copyContainer(self)"/>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </menuItemDescriptions>
         </popupMenus>
       </subItemMappings>
     </ownedRepresentations>
