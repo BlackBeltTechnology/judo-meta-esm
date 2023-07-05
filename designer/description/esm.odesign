@@ -3373,58 +3373,16 @@
           </menuItemDescriptions>
         </popupMenus>
         <popupMenus name="Copy elements from View/Form..." precondition="aql:self.oclIsKindOf(ui::Container)">
-          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="Copy elements from View" precondition="aql:self.oclIsKindOf(ui::Container)">
-            <view name="views"/>
-            <initialOperation>
-              <firstModelOperations xsi:type="properties:DialogModelOperation" titleExpression="Select View to copy">
-                <buttons labelExpression="Cancel" closeDialogOnClick="true" rollbackChangesOnClose="true">
-                  <initialOperation/>
-                </buttons>
-                <buttons labelExpression="OK" isEnabledExpression="aql:viewToCopy &lt;> null" default="true" closeDialogOnClick="true">
-                  <initialOperation>
-                    <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Container)">
-                      <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:viewToCopy">
-                        <subModelOperations xsi:type="properties:DialogModelOperation" titleExpression="New Dialog">
-                          <buttons labelExpression="Cancel" closeDialogOnClick="true" rollbackChangesOnClose="true">
-                            <initialOperation/>
-                          </buttons>
-                          <buttons labelExpression="OK" default="true" closeDialogOnClick="true">
-                            <initialOperation/>
-                          </buttons>
-                          <page name="Default Page" labelExpression="Page" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@popupMenus.3/@menuItemDescriptions.0/@initialOperation/@firstModelOperations/@buttons.1/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.0"/>
-                          <groups name="Default Group" labelExpression="Group" semanticCandidateExpression="var:self">
-                            <controls xsi:type="properties:LabelDescription" name="Tests" labelExpression="Test" valueExpression="self.name" displayExpression="self.name"/>
-                          </groups>
-                        </subModelOperations>
-                      </subModelOperations>
-                    </firstModelOperations>
-                  </initialOperation>
-                </buttons>
-                <page name="Default Page" labelExpression="Page" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@popupMenus.3/@menuItemDescriptions.0/@initialOperation/@firstModelOperations/@groups.0"/>
-                <groups name="Default Group" labelExpression="Transfer object view selection" semanticCandidateExpression="var:self">
-                  <controls xsi:type="properties:SelectDescription" name="CopyVisualElements::TransferObjectView" labelExpression="Transfer Object View From:" helpExpression="The qualified name of the type of the transfer object view." valueExpression="aql:viewToCopy" candidatesExpression="aql:self.getAllInstancesOf(ui::TransferObjectView)->sortedBy(t | t.oclAsType(namespace::NamedElement).getFQName())" candidateDisplayExpression="aql:candidate.oclAsType(namespace::NamedElement).getFQName()">
-                    <initialOperation>
-                      <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Container)">
-                        <subModelOperations xsi:type="tool_1:Let" variableName="viewToCopy" valueExpression="var:newValue"/>
-                      </firstModelOperations>
-                    </initialOperation>
-                    <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
-                      <labelFontFormat>bold</labelFontFormat>
-                    </style>
-                  </controls>
-                </groups>
-              </firstModelOperations>
-            </initialOperation>
-          </menuItemDescriptions>
           <menuItemDescriptions xsi:type="tool_1:OperationAction" name="copyContainers" label="Copy containers" precondition="aql:self.oclIsKindOf(ui::Container)">
-            <view name="containerPerformOn">
+            <view name="containerPerformedOn">
               <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedContainers" candidatesExpression="aql:self.target.getAllInstancesOf(ui::Container)->concat(self.target.getAllInstancesOf(namespace::Namespace))->concat(self.target.getAllInstancesOf(structure::TransferObjectType))" multiple="true" tree="true" rootExpression="aql:self.target.getModel()" childrenExpression="aql:if self.oclIsKindOf(namespace::Namespace) then self.oclAsType(namespace::Namespace).elements else if self.oclIsKindOf(ui::Container) then self.oclAsType(ui::Container).components else if self.oclIsKindOf(structure::TransferObjectType) then Sequence{self.oclAsType(structure::TransferObjectType).view, self.oclAsType(structure::TransferObjectType).form} else null endif endif endif" message="Please select container to copy"/>
             </view>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:For" expression="aql:selectedContainers" iteratorName="container">
                 <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:containerPerformedOn.oclAsType(ui::Container)"/>
                 <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:container.oclIsKindOf(ui::Container)">
-                  <subModelOperations xsi:type="tool_1:Let" variableName="tmp2" valueExpression="aql:self.copyContainer(container)"/>
+                  <subModelOperations xsi:type="tool_1:Let" variableName="tttttt" valueExpression="aql:self.showMessageDialog('Fontos: ' + self.name + ' - ' + containerPerformedOn.target.name)"/>
+                  <subModelOperations xsi:type="tool_1:Let" variableName="tmp2" valueExpression="aql:containerPerformedOn.target.copyContainer(self)"/>
                 </subModelOperations>
               </firstModelOperations>
             </initialOperation>
@@ -6241,7 +6199,7 @@
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//structure"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//type"/>
     <metamodels href="http://blackbelt.hu/judo/meta/esm#//ui"/>
-    <categories name="2. Componet">
+    <categories name="2. Component">
       <pages name="Component" domainClass="ui::Component" semanticCandidateExpression="var:self" preconditionExpression="aql:false">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
           <initialOperation>
