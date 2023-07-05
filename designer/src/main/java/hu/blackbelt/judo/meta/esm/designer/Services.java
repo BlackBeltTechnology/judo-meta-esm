@@ -1785,10 +1785,57 @@ public class Services {
     	return self;    	
     }
     
+    
+    public DataFeatureReference getDataFeatureReferenceForType(TransferObjectType type, DataFeature dataFeatureLookingFor) {
+    	DataFeatureReference ret = null;
+   		DataFeature dataFeature = type.getAllAttributes().stream()
+   				.filter(a -> a.getName().equals(dataFeatureLookingFor.getName()))
+   				.findFirst().orElse(null);
+        if (dataFeature != null) {
+            if (type.getAttributes().contains(dataFeature)) {
+                ret = dataFeature;
+            } else {
+                ret = dataFeature.getInherited();
+            }       	
+        }
+        return ret;
+    }
+
+    public RelationFeatureReference getRelationFeatureReferenceForType(TransferObjectType type, RelationFeature relationFeatureLookingFor) {
+    	RelationFeatureReference ret = null;
+    	RelationFeature relationFeature = type.getAllRelations().stream(
+    			).filter(a -> a.getName().equals(relationFeatureLookingFor.getName()))
+    			.findFirst().orElse(null);
+        if (relationFeature != null) {
+            if (type.getRelations().contains(relationFeature)) {
+                ret = relationFeature;
+            } else {
+                ret = relationFeature.getInherited();
+            }       	
+        }
+        return ret;
+    }
+    
+    public Tabular fixTabularColumns(Tabular tabular, TransferObjectType type) {
+   		List<Column> columnsToRemove = new ArrayList<>();
+   		for (Column column : tabular.getColumns()) {
+   			DataColumn dataColumn = (DataColumn) column;
+   			DataFeatureReference dataFeatureReference = 
+   					getDataFeatureReferenceForType(type, dataColumn.getDataFeature().getMember());
+   			if (dataFeatureReference == null) {
+   				columnsToRemove.add(dataColumn);
+   			} else {
+   				dataColumn.setDataFeature(dataFeatureReference);
+   			}
+   		}
+		EcoreUtil.removeAll(columnsToRemove);
+		return tabular;
+    }
+
     public void fixReferences(Component component, TransferObjectType type) {
     	
     	if (component.getHiddenBy() != null) {
-    		component.setHiddenBy(type.getAllAttributes().stream()
+    		    		component.setHiddenBy(type.getAllAttributes().stream()
     				.filter(a -> a.getName().equals(component.getHiddenBy().getName())).findFirst().orElse(null));
     	}
        	if (component.getEnabledBy() != null) {
@@ -1803,27 +1850,32 @@ public class Services {
        	}
        	if (component instanceof DataField) {
        		DataField dataField = (DataField) component;
-       		dataField.setDataFeature(type.getAllAttributes().stream()
-    				.filter(a -> a.getName().equals(dataField.getName())).findFirst().orElse(null));       		
+       		DataFeatureReference dataFeatureReference = 
+       				getDataFeatureReferenceForType(type, dataField.getDataFeature().getMember());
+            dataField.setDataFeature(dataFeatureReference);
        	}
        	if (component instanceof ReferenceField) {
        		ReferenceField referenceField = (ReferenceField) component;
-       		referenceField.setRelationFeature(type.getAllRelations().stream()
-    				.filter(a -> a.getName().equals(referenceField.getName())).findFirst().orElse(null));       		
+       		RelationFeatureReference relationFeatureReference = 
+       				getRelationFeatureReferenceForType(type, referenceField.getRelationFeature().getMember());
+        	referenceField.setRelationFeature(relationFeatureReference);
        	}
        	if (component instanceof ActionGroup) {
        		ActionGroup actionGroup = (ActionGroup) component;
     		for (OperationForm comp : actionGroup.getActions()) {
     			fixReferences(comp, type);
     		}       		
-       	}
-       	
+       	}       	
     	if (component instanceof Container) {
     		Container container = (Container) component;
     		for (Component comp : container.getComponents()) {
     			fixReferences(comp, type);
     		}
     	}
+       	if (component instanceof TabularReferenceField) {
+       		TabularReferenceField tabular = (TabularReferenceField) component;
+       		fixTabularColumns(tabular, (TransferObjectType) tabular.getRelationFeature().getMember().getTarget());
+       	}
     }
         
     public List<DataMember> getAvailableDataFieldMembers(DataField self) {
