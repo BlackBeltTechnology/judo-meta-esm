@@ -1755,5 +1755,116 @@ public class Services {
     	}    	
     	return null;
     }
+    
+
+    public List<EObject> copyContainers(List self, Container toCopy) {
+    	List<EObject> toIterate = new UniqueEList<>(self);
+    	List<EObject> ret = new UniqueEList<>();
+    	for (EObject iter : toIterate) {
+    		if (iter instanceof Container) {
+    			ret.add(copyContainer((Container) iter, toCopy));
+    		}
+    	}    	
+    	return ret;    	
+    }
+
+    public Container copyContainer(Container self, Container toCopy) {
+    	TransferObjectType target = (TransferObjectType) self.getRoot().eContainer();
+
+    	if ((toCopy instanceof TransferObjectView) || (toCopy instanceof TransferObjectForm)) {
+        	for (Component comp : toCopy.getComponents()) {
+        		Component newComponent = EcoreUtil.copy(comp);
+	    		fixReferences(newComponent, target);
+        		self.getComponents().add(newComponent);
+        	}    		
+    	} else if (toCopy instanceof Group) {
+    		Component newComponent = EcoreUtil.copy((Group) toCopy);
+    		fixReferences(newComponent, target);
+    		self.getComponents().add(newComponent);
+    	}
+    	return self;    	
+    }
+    
+    /*
+    public static Component copyComponentForTransferObject(Component component, TransferObjectType type) {
+    	boolean copy = false;
+    	Component newComponent = fixReferences(EcoreUtil.copy(component));
+    	
+    	if (newComponent.getHiddenBy() != null) {
+    		newComponent.setHiddenBy(type.getAllAttributes().stream().filter(a -> a.getName().equals(newComponent.getHiddenBy().getName())).findFirst().orElse(null));
+    	}
+       	if (newComponent.getEnabledBy() != null) {
+    		newComponent.setEnabledBy(type.getAllAttributes().stream()
+    				.filter(a -> a.getName().equals(newComponent.getEnabledBy().getName())).findFirst().orElse(null));
+    	}    	
+    	if (newComponent instanceof Container) {
+    		Container container = (Container) component;
+    		if (container.get)
+    	}
+    	
+    }
+    */
+    
+    public void fixReferences(Component component, TransferObjectType type) {
+    	
+    	if (component.getHiddenBy() != null) {
+    		component.setHiddenBy(type.getAllAttributes().stream()
+    				.filter(a -> a.getName().equals(component.getHiddenBy().getName())).findFirst().orElse(null));
+    	}
+       	if (component.getEnabledBy() != null) {
+    		component.setEnabledBy(type.getAllAttributes().stream()
+    				.filter(a -> a.getName().equals(component.getEnabledBy().getName())).findFirst().orElse(null));
+    	}    	
+       	
+       	if (component instanceof SwitchView) {
+       		for (Group tab : ((SwitchView) component).getTabs()) {
+       			fixReferences(tab, type);
+       		}
+       	}
+       	if (component instanceof DataField) {
+       		DataField dataField = (DataField) component;
+       		dataField.setDataFeature(type.getAllAttributes().stream()
+    				.filter(a -> a.getName().equals(dataField.getName())).findFirst().orElse(null));       		
+       	}
+       	if (component instanceof ReferenceField) {
+       		ReferenceField referenceField = (ReferenceField) component;
+       		referenceField.setRelationFeature(type.getAllRelations().stream()
+    				.filter(a -> a.getName().equals(referenceField.getName())).findFirst().orElse(null));       		
+       	}
+       	if (component instanceof ActionGroup) {
+       		ActionGroup actionGroup = (ActionGroup) component;
+    		for (OperationForm comp : actionGroup.getActions()) {
+    			fixReferences(comp, type);
+    		}       		
+       	}
+       	
+    	if (component instanceof Container) {
+    		Container container = (Container) component;
+    		for (Component comp : container.getComponents()) {
+    			fixReferences(comp, type);
+    		}
+    	}
+    }
+        
+    public List<DataMember> getAvailableDataFieldMembers(DataField self) {
+        UniqueEList<DataMember> elist = new UniqueEList<DataMember>();
+        elist.addAll(getOwnerTransferObject(self).getAllAttributes().stream()
+        		.map(a -> (DataMember) a).collect(Collectors.toList()));
+        return elist;    	
+    }
+
+    public List<RelationFeature> getAvailableTabularReferenceFieldMembers(TabularReferenceField self) {    	
+        UniqueEList<RelationFeature> elist = new UniqueEList<RelationFeature>();
+        elist.addAll(getOwnerTransferObject(self).getAllRelations().stream()
+        		.collect(Collectors.toList()));
+        return elist;	
+    }
+    
+    public List<Operation> getAvailableOperationFormMembers(OperationForm self) {
+        UniqueEList<Operation> elist = new UniqueEList<Operation>();
+        elist.addAll(getOwnerTransferObject(self).getAllOperations().stream()
+        		.collect(Collectors.toList()));
+        return elist;	
+    }
 
 }
