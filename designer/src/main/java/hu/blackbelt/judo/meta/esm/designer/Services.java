@@ -1785,26 +1785,6 @@ public class Services {
     	return self;    	
     }
     
-    /*
-    public static Component copyComponentForTransferObject(Component component, TransferObjectType type) {
-    	boolean copy = false;
-    	Component newComponent = fixReferences(EcoreUtil.copy(component));
-    	
-    	if (newComponent.getHiddenBy() != null) {
-    		newComponent.setHiddenBy(type.getAllAttributes().stream().filter(a -> a.getName().equals(newComponent.getHiddenBy().getName())).findFirst().orElse(null));
-    	}
-       	if (newComponent.getEnabledBy() != null) {
-    		newComponent.setEnabledBy(type.getAllAttributes().stream()
-    				.filter(a -> a.getName().equals(newComponent.getEnabledBy().getName())).findFirst().orElse(null));
-    	}    	
-    	if (newComponent instanceof Container) {
-    		Container container = (Container) component;
-    		if (container.get)
-    	}
-    	
-    }
-    */
-    
     public void fixReferences(Component component, TransferObjectType type) {
     	
     	if (component.getHiddenBy() != null) {
