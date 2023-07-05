@@ -1559,10 +1559,10 @@ public class EsmUtils {
         	objectView = UiFactory.eINSTANCE.createTransferObjectView();
             objectView.setLayout(Layout.VERTICAL);
             self.setView(objectView);
-            objectView.setName((self.getName() == null ? "" : self.getName() + " ") + "View / Edit");
+            objectView.setName((self.getName() == null ? "" : self.getName() + "_") + "ViewEdit");
             objectView.setLabel((self.getName() == null ? "" : self.getName() + " ") + "View / Edit");        	
         } else {
-            objectView.setName((self.getName() == null ? "" : self.getName() + " ") + "View Edit");
+            objectView.setName((self.getName() == null ? "" : self.getName() + "_") + "ViewEdit");
             objectView.setLabel((self.getName() == null ? "" : self.getName() + " ") + "View / Edit");        	
         }
 
@@ -1571,10 +1571,10 @@ public class EsmUtils {
         	objectForm = UiFactory.eINSTANCE.createTransferObjectForm();
 		    objectForm.setLayout(Layout.VERTICAL);
 		    self.setForm(objectForm);
-		    objectForm.setName((self.getName() == null ? "" : self.getName() + " ") + "Form");
+		    objectForm.setName((self.getName() == null ? "" : self.getName() + "_") + "Form");
 		    objectForm.setLabel((self.getName() == null ? "" : self.getName() + " ") + "Form");        	
         } else {
-		    objectForm.setName((self.getName() == null ? "" : self.getName() + " ") + "Form");
+		    objectForm.setName((self.getName() == null ? "" : self.getName() + "_") + "Form");
 		    objectForm.setLabel((self.getName() == null ? "" : self.getName() + " ") + "Form");        	
         }
 
@@ -1582,10 +1582,10 @@ public class EsmUtils {
         if (objectTable == null) {        		
 	    	objectTable = UiFactory.eINSTANCE.createTransferObjectTable();
 	        self.setTable(objectTable);
-	        objectTable.setName((self.getName() == null ? "" : self.getName() + " ") + "Table");
+	        objectTable.setName((self.getName() == null ? "" : self.getName() + "_") + "Table");
 	        objectTable.setLabel((self.getName() == null ? "" : self.getName() + " ") + "Table");
         } else {
-	        objectTable.setName((self.getName() == null ? "" : self.getName() + " ") + "Table");
+	        objectTable.setName((self.getName() == null ? "" : self.getName() + "_") + "Table");
 	        objectTable.setLabel((self.getName() == null ? "" : self.getName() + " ") + "Table");        	
         }
     }
