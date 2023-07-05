@@ -788,7 +788,7 @@
         <genOperations ecoreOperation="esm.ecore#//ui/DataField/includesFeature" body="if (!(element instanceof hu.blackbelt.judo.meta.esm.structure.DataFeatureReference)) return false;&#xA;return this.getDataFeature().getMember() == element;">
           <genParameters ecoreParameter="esm.ecore#//ui/DataField/includesFeature/element"/>
         </genOperations>
-        <genOperations ecoreOperation="esm.ecore#//ui/DataField/getName" body="return this.getDataFeature().getMember().getName();"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/DataField/getName" body="String name = (String)this.eDynamicGet(NamespacePackage.NAMED_ELEMENT__NAME, NamespacePackage.Literals.NAMED_ELEMENT__NAME, true, true);&#xA;return name == null || name.trim().equals(&quot;&quot;) ?  this.getDataFeature().getMember().getName() : name;&#xA;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/OperationForm">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/OperationForm/operation"/>
@@ -804,7 +804,7 @@
         </genOperations>
         <genOperations ecoreOperation="esm.ecore#//ui/OperationForm/getOperationReference"
             body="hu.blackbelt.judo.meta.esm.structure.TransferObjectType trObj = (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.getRoot().eContainer();&#xA;return trObj.getOperationReferenceByName(this.getOperation());"/>
-        <genOperations ecoreOperation="esm.ecore#//ui/OperationForm/getName" body="return this.getOperation();"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/OperationForm/getName" body="String name = (String)this.eDynamicGet(NamespacePackage.NAMED_ELEMENT__NAME, NamespacePackage.Literals.NAMED_ELEMENT__NAME, true, true);&#xA;return name == null || name.trim().equals(&quot;&quot;) ? this.getOperation() : name;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/TransferObjectTable" labelFeature="#//esm/ui/VisualElement/label">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectTable/masterDetail"/>
@@ -838,7 +838,7 @@
             body="if (!(element instanceof hu.blackbelt.judo.meta.esm.structure.RelationFeatureReference)) return false;&#xA;return this.getRelationFeature().getMember() == element;">
           <genParameters ecoreParameter="esm.ecore#//ui/ReferenceField/includesFeature/element"/>
         </genOperations>
-        <genOperations ecoreOperation="esm.ecore#//ui/ReferenceField/getName" body="return this.getRelationFeature().getMember().getName();"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/ReferenceField/getName" body="String name = (String)this.eDynamicGet(NamespacePackage.NAMED_ELEMENT__NAME, NamespacePackage.Literals.NAMED_ELEMENT__NAME, true, true);&#xA;return name == null || name.trim().equals(&quot;&quot;) ?  this.getRelationFeature().getMember().getName() : name;&#xA;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/TransferObjectView">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectView/titleFrom"/>

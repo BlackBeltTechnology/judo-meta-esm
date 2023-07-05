@@ -1755,5 +1755,148 @@ public class Services {
     	}    	
     	return null;
     }
+    
+
+    public List<EObject> copyContainers(List self, Container toCopy) {
+    	List<EObject> toIterate = new UniqueEList<>(self);
+    	List<EObject> ret = new UniqueEList<>();
+    	for (EObject iter : toIterate) {
+    		if (iter instanceof Container) {
+    			ret.add(copyContainer((Container) iter, toCopy));
+    		}
+    	}    	
+    	return ret;    	
+    }
+
+    public Container copyContainer(Container self, Container toCopy) {
+    	TransferObjectType target = (TransferObjectType) self.getRoot().eContainer();
+
+    	if ((toCopy instanceof TransferObjectView) || (toCopy instanceof TransferObjectForm)) {
+        	for (Component comp : toCopy.getComponents()) {
+        		Component newComponent = EcoreUtil.copy(comp);
+	    		fixReferences(newComponent, target);
+        		self.getComponents().add(newComponent);
+        	}    		
+    	} else if (toCopy instanceof Group) {
+    		Component newComponent = EcoreUtil.copy((Group) toCopy);
+    		fixReferences(newComponent, target);
+    		self.getComponents().add(newComponent);
+    	}
+    	return self;    	
+    }
+    
+    
+    public DataFeatureReference getDataFeatureReferenceForType(TransferObjectType type, DataFeature dataFeatureLookingFor) {
+    	DataFeatureReference ret = null;
+   		DataFeature dataFeature = type.getAllAttributes().stream()
+   				.filter(a -> a.getName().equals(dataFeatureLookingFor.getName()))
+   				.findFirst().orElse(null);
+        if (dataFeature != null) {
+            if (type.getAttributes().contains(dataFeature)) {
+                ret = dataFeature;
+            } else {
+                ret = dataFeature.getInherited();
+            }       	
+        }
+        return ret;
+    }
+
+    public RelationFeatureReference getRelationFeatureReferenceForType(TransferObjectType type, RelationFeature relationFeatureLookingFor) {
+    	RelationFeatureReference ret = null;
+    	RelationFeature relationFeature = type.getAllRelations().stream(
+    			).filter(a -> a.getName().equals(relationFeatureLookingFor.getName()))
+    			.findFirst().orElse(null);
+        if (relationFeature != null) {
+            if (type.getRelations().contains(relationFeature)) {
+                ret = relationFeature;
+            } else {
+                ret = relationFeature.getInherited();
+            }       	
+        }
+        return ret;
+    }
+    
+    public Tabular fixTabularColumns(Tabular tabular, TransferObjectType type) {
+   		List<Column> columnsToRemove = new ArrayList<>();
+   		for (Column column : tabular.getColumns()) {
+   			DataColumn dataColumn = (DataColumn) column;
+   			DataFeatureReference dataFeatureReference = 
+   					getDataFeatureReferenceForType(type, dataColumn.getDataFeature().getMember());
+   			if (dataFeatureReference == null) {
+   				columnsToRemove.add(dataColumn);
+   			} else {
+   				dataColumn.setDataFeature(dataFeatureReference);
+   			}
+   		}
+		EcoreUtil.removeAll(columnsToRemove);
+		return tabular;
+    }
+
+    public void fixReferences(Component component, TransferObjectType type) {
+    	
+    	if (component.getHiddenBy() != null) {
+    		    		component.setHiddenBy(type.getAllAttributes().stream()
+    				.filter(a -> a.getName().equals(component.getHiddenBy().getName())).findFirst().orElse(null));
+    	}
+       	if (component.getEnabledBy() != null) {
+    		component.setEnabledBy(type.getAllAttributes().stream()
+    				.filter(a -> a.getName().equals(component.getEnabledBy().getName())).findFirst().orElse(null));
+    	}    	
+       	
+       	if (component instanceof SwitchView) {
+       		for (Group tab : ((SwitchView) component).getTabs()) {
+       			fixReferences(tab, type);
+       		}
+       	}
+       	if (component instanceof DataField) {
+       		DataField dataField = (DataField) component;
+       		DataFeatureReference dataFeatureReference = 
+       				getDataFeatureReferenceForType(type, dataField.getDataFeature().getMember());
+            dataField.setDataFeature(dataFeatureReference);
+       	}
+       	if (component instanceof ReferenceField) {
+       		ReferenceField referenceField = (ReferenceField) component;
+       		RelationFeatureReference relationFeatureReference = 
+       				getRelationFeatureReferenceForType(type, referenceField.getRelationFeature().getMember());
+        	referenceField.setRelationFeature(relationFeatureReference);
+       	}
+       	if (component instanceof ActionGroup) {
+       		ActionGroup actionGroup = (ActionGroup) component;
+    		for (OperationForm comp : actionGroup.getActions()) {
+    			fixReferences(comp, type);
+    		}       		
+       	}       	
+    	if (component instanceof Container) {
+    		Container container = (Container) component;
+    		for (Component comp : container.getComponents()) {
+    			fixReferences(comp, type);
+    		}
+    	}
+       	if (component instanceof TabularReferenceField) {
+       		TabularReferenceField tabular = (TabularReferenceField) component;
+       		fixTabularColumns(tabular, (TransferObjectType) tabular.getRelationFeature().getMember().getTarget());
+       	}
+    }
+        
+    public List<DataMember> getAvailableDataFieldMembers(DataField self) {
+        UniqueEList<DataMember> elist = new UniqueEList<DataMember>();
+        elist.addAll(getOwnerTransferObject(self).getAllAttributes().stream()
+        		.map(a -> (DataMember) a).collect(Collectors.toList()));
+        return elist;    	
+    }
+
+    public List<RelationFeature> getAvailableTabularReferenceFieldMembers(TabularReferenceField self) {    	
+        UniqueEList<RelationFeature> elist = new UniqueEList<RelationFeature>();
+        elist.addAll(getOwnerTransferObject(self).getAllRelations().stream()
+        		.collect(Collectors.toList()));
+        return elist;	
+    }
+    
+    public List<Operation> getAvailableOperationFormMembers(OperationForm self) {
+        UniqueEList<Operation> elist = new UniqueEList<Operation>();
+        elist.addAll(getOwnerTransferObject(self).getAllOperations().stream()
+        		.collect(Collectors.toList()));
+        return elist;	
+    }
 
 }
