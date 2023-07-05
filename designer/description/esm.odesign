@@ -6409,7 +6409,7 @@
           </style>
         </controls>
         <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::OnBlur" numberOfColumns="0" extends="//@extensions.7/@categories.1/@groups.1/@controls.1"/>
-        <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::SmallTable" labelExpression="Small Table:" helpExpression="If checked, all rows in the Table will appear without any pagination controls" isEnabledExpression="aql:self.relationFeature.relationKind = structure::RelationKind::AGGREGATION or self.relationFeature.relationKind = structure::RelationKind::COMPOSITION" valueExpression="aql:self.smallTable" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif">
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::SmallTable" labelExpression="Small Table:" helpExpression="If checked, all rows in the Table will appear without any pagination controls" isEnabledExpression="aql:self.relationFeature.getMember().upper == -1 and (self.relationFeature.relationKind = structure::RelationKind::AGGREGATION or self.relationFeature.relationKind = structure::RelationKind::COMPOSITION)" valueExpression="aql:self.smallTable" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TabularReferenceField)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="smallTable" valueExpression="var:newValue"/>
@@ -6436,7 +6436,7 @@
             </firstModelOperations>
           </initialOperation>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="VisualElement::TabluarReference::RowsPerPage" labelExpression="Rows per page:" helpExpression="Displays the given number of rows for each table page" valueExpression="aql:self.rowsPerPage">
+        <controls xsi:type="properties:TextDescription" name="VisualElement::TabluarReference::RowsPerPage" labelExpression="Rows per page:" helpExpression="Displays the given number of rows for each table page" isEnabledExpression="aql:self.relationFeature.getMember().upper == -1" valueExpression="aql:self.rowsPerPage">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TabularReferenceField)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="rowsPerPage" valueExpression="var:newValue"/>
