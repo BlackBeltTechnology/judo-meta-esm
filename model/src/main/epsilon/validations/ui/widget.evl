@@ -1,0 +1,8 @@
+context ESM!Widget {
+    
+    constraint WidgetNameIsUniqueInContainer {
+        check: not esmUtils.getAllWidgetsOfContainer(self.getRoot()).excluding(self).exists(o | o.name == self.name)
+        message: "Widget " + self.name + " name is not unique in container: " + self.getRoot().getFQName() + "."
+    }
+    
+}

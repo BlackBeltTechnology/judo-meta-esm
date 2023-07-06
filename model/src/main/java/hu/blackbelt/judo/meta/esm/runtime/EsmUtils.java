@@ -71,6 +71,7 @@ import hu.blackbelt.judo.meta.esm.ui.TransferObjectForm;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectTable;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectView;
 import hu.blackbelt.judo.meta.esm.ui.UiFactory;
+import hu.blackbelt.judo.meta.esm.ui.Widget;
 
 public class EsmUtils {
 
@@ -1501,6 +1502,22 @@ public class EsmUtils {
         });
     }
 
+    public static Set<Widget> getAllWidgetsOfContainer(final Container container) {
+        final Set<Widget> widgets = new HashSet<>();
+        addWidgetsOfContainer(container, widgets);
+        return widgets;
+    }
+
+    private static void addWidgetsOfContainer(Container container, Set<Widget> widgets) {
+        container.getComponents().stream().forEach(c -> {
+            if (c instanceof Container) {
+                addWidgetsOfContainer((Container) c, widgets);
+            } else if (c instanceof Widget) {
+            	widgets.add((Widget) c);
+            }
+        });
+    }
+
     /**
      * Rate of two doubles. Used to check consistency of duration units.
      */
@@ -1559,10 +1576,10 @@ public class EsmUtils {
         	objectView = UiFactory.eINSTANCE.createTransferObjectView();
             objectView.setLayout(Layout.VERTICAL);
             self.setView(objectView);
-            objectView.setName((self.getName() == null ? "" : self.getName() + "_") + "ViewEdit");
+            objectView.setName((self.getName() == null ? "" : self.getName() + "_") + "View_Edit");
             objectView.setLabel((self.getName() == null ? "" : self.getName() + " ") + "View / Edit");        	
         } else {
-            objectView.setName((self.getName() == null ? "" : self.getName() + "_") + "ViewEdit");
+            objectView.setName((self.getName() == null ? "" : self.getName() + "_") + "View_Edit");
             objectView.setLabel((self.getName() == null ? "" : self.getName() + " ") + "View / Edit");        	
         }
 

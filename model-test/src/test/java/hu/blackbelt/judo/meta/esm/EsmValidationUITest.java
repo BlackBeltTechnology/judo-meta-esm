@@ -182,12 +182,12 @@ public class EsmValidationUITest {
         });
 
         runEpsilon(ImmutableList.of(
-                "OperationIsValid|Operation: operation3 of operation form M::entityType::form::operation3 must belong to the root type: entityType",
+                "OperationIsValid|Operation: operation3 of operation form M::entityType::form::opForm must belong to the root type: entityType",
                 "DataFeatureInTableIsValid|Attribute: attribute3 of data column M::entityType::table::attribute3 must belong to the root type: entityType",
-                "DataFeatureIsValid|Attribute: attribute3 of data field M::entityType::view::group1::attribute3 must belong to the root type: entityType",
-                "RelationFeatureIsValid|Reference: relation3 of reference field M::entityType::view::group1::group2::relation3 must belong to the root type: entityType"),
+                "DataFeatureIsValid|Attribute: attribute3 of data field M::entityType::view::group1::dataField must belong to the root type: entityType",
+                "RelationFeatureIsValid|Reference: relation3 of reference field M::entityType::view::group1::group2::refField must belong to the root type: entityType"),
                 ImmutableList.of(
-                        "RelationFeatureTargetShouldHaveTableIfTargetDefinedTabular|Relation feature of target defined tabular: relation3 should reference a transfer object type with table.",
+                        "RelationFeatureTargetShouldHaveTableIfTargetDefinedTabular|Relation feature of target defined tabular: refField should reference a transfer object type with table.",
                         "AtLeastOneActorIsDefined|At least one Actor should be defined."));
     }
 
@@ -255,6 +255,7 @@ public class EsmValidationUITest {
                 .withColumns(newDataColumnBuilder().withName(attribute.getName())
                     .withVisible(true).withDataFeature(attribute).build())
                 .withTargetDefinedTabular(false).build();
+
         TabularReferenceField tabular2 = newTabularReferenceFieldBuilder().withName(relation1.getName())
                 .withLabel(relation1.getName().toUpperCase()).withRelationFeature(relation1).withCol(12)
                 .withColumns(newDataColumnBuilder().withName(attribute.getName())
@@ -289,15 +290,12 @@ public class EsmValidationUITest {
         esmModel.addContent(model);
 
         runEpsilon(ImmutableList.of(
-                "DataFeatureIsMappedToOneDataField|Attribute: attribute1 of data field Model::E1::E1Form::g1::g2::attribute1 is referenced by other data fields.",
-                "DataFeatureIsMappedToOneDataField|Attribute: attribute1 of data field Model::E1::E1Form::attribute1 is referenced by other data fields.",
-                "RelationFeatureIsMappedToOneReferenceField|Reference: relation1 of reference field Model::E1::E1Form::g1::g2::relation1 is referenced by other reference fields.",
-                "OperationIsMappedToOneOperationForm|Operation: E1.operation1 of operation form Model::E1::E1Form::g1::operation1 is referenced by other operation forms.",
-                "RelationFeatureIsMappedToOneReferenceField|Reference: relation1 of reference field Model::E1::E1Form::g1::relation1 is referenced by other reference fields.",
-                "OperationIsMappedToOneOperationForm|Operation: E1.operation1 of operation form Model::E1::E1Form::operation1 is referenced by other operation forms."),
+        		"WidgetNameIsUniqueInContainer|Widget attribute1Field name is not unique in container: Model::E1::E1Form.",
+        		"WidgetNameIsUniqueInContainer|Widget operation1 name is not unique in container: Model::E1::E1Form.",
+        		"WidgetNameIsUniqueInContainer|Widget relation1 name is not unique in container: Model::E1::E1Form."),
                 null);
     }
-
+    
     @Test
     void testConfirmationTypeAndEnabledBy() throws Exception {
         log.info("Testing constraint: ConfirmationConditionIsSet, ConfirmationConditionIsValid, ConfirmationConditionIsBooleanType, ConfirmationMessageIsSetForConditional, ConfirmationMessageIsSetForMandatory, EnabledByIsValid, EnabledByIsBooleanType");
@@ -431,10 +429,10 @@ public class EsmValidationUITest {
                 "ConfirmationConditionIsValid|Confirmation condition must be an attribute of the root type (operation: E1.operation3 of operation form: Model::E1::E1View::operation3)",
                 "ConfirmationMessageIsSetForMandatory|Confirmation message must be set, because confirmation type is MANDATORY (operation: E1.operation5 of operation form: Model::E1::E1View::operation5)",
                 "ConfirmationConditionIsBooleanType|Confirmation condition must be a boolean attribute of the root type (operation: E1.operation2 of operation form: Model::E1::E1View::operation2)",
-                "EnabledByIsValid|Enabled By condition must be an attribute of the root type: E1 (component: Model::E1::E1View::attribute)",
+                "EnabledByIsValid|Enabled By condition must be an attribute of the root type: E1 (component: Model::E1::E1View::attributeField)",
                 "EnabledByIsBooleanType|Enabled By condition must be a boolean attribute of the root type: E1 (component: Model::E1::E1View::relation1)",
-                "EnabledByIsBooleanType|Enabled By condition must be a boolean attribute of the root type: E1 (component: Model::E1::E1View::attribute)",
-                "EnabledByIsValid|Enabled By condition must be an attribute of the root type: E1 (component: Model::E1::E1View::enabler)"),
+                "EnabledByIsBooleanType|Enabled By condition must be a boolean attribute of the root type: E1 (component: Model::E1::E1View::attributeField)",
+                "EnabledByIsValid|Enabled By condition must be an attribute of the root type: E1 (component: Model::E1::E1View::enablerField)"),
                 null);
     }
 
