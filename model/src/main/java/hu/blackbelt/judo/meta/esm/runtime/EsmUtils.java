@@ -61,6 +61,7 @@ import hu.blackbelt.judo.meta.esm.structure.RelationFeatureReference;
 import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
+import hu.blackbelt.judo.meta.esm.ui.ActionGroup;
 import hu.blackbelt.judo.meta.esm.ui.Container;
 import hu.blackbelt.judo.meta.esm.ui.DataField;
 import hu.blackbelt.judo.meta.esm.ui.Layout;
@@ -1496,6 +1497,8 @@ public class EsmUtils {
         container.getComponents().stream().forEach(c -> {
             if (c instanceof Container) {
                 addOperationFormsOfContainer((Container) c, operationForms);
+            } else if (c instanceof ActionGroup) {
+            	operationForms.addAll(((ActionGroup) c).getActions());
             } else if (c instanceof OperationForm) {
                 operationForms.add((OperationForm) c);
             }
@@ -1512,6 +1515,8 @@ public class EsmUtils {
         container.getComponents().stream().forEach(c -> {
             if (c instanceof Container) {
                 addWidgetsOfContainer((Container) c, widgets);
+            } else if (c instanceof ActionGroup) {
+            	widgets.addAll(((ActionGroup) c).getActions());
             } else if (c instanceof Widget) {
             	widgets.add((Widget) c);
             }
