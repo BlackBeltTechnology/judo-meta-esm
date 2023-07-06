@@ -71,6 +71,7 @@ import hu.blackbelt.judo.meta.esm.ui.TransferObjectForm;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectTable;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectView;
 import hu.blackbelt.judo.meta.esm.ui.UiFactory;
+import hu.blackbelt.judo.meta.esm.ui.Widget;
 
 public class EsmUtils {
 
@@ -1497,6 +1498,22 @@ public class EsmUtils {
                 addOperationFormsOfContainer((Container) c, operationForms);
             } else if (c instanceof OperationForm) {
                 operationForms.add((OperationForm) c);
+            }
+        });
+    }
+
+    public static Set<Widget> getAllWidgetsOfContainer(final Container container) {
+        final Set<Widget> widgets = new HashSet<>();
+        addWidgetsOfContainer(container, widgets);
+        return widgets;
+    }
+
+    private static void addWidgetsOfContainer(Container container, Set<Widget> widgets) {
+        container.getComponents().stream().forEach(c -> {
+            if (c instanceof Container) {
+                addWidgetsOfContainer((Container) c, widgets);
+            } else if (c instanceof Widget) {
+            	widgets.add((Widget) c);
             }
         });
     }

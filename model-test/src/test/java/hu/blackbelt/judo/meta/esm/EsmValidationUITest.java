@@ -192,6 +192,111 @@ public class EsmValidationUITest {
     }
 
     @Test
+    void testWidgets() throws Exception {
+        log.info("Testing constraint: DataFeatureIsMappedToOneDataField, OperationIsMappedToOneOperationForm, RelationFeatureIsMappedToOneReferenceField");
+
+        StringType str = newStringTypeBuilder().withName("string").withMaxLength(8).build();
+
+        final String MODEL_NAME = "Model";
+        final String ENTITY_TYPE_NAME_1 = "E1";
+        final String ENTITY_TYPE_NAME_2 = "E2";
+
+        final EntityType e1 = newEntityTypeBuilder()
+                .withName(ENTITY_TYPE_NAME_1)
+                .withCreateable(false)
+                .withUpdateable(false)
+                .withDeleteable(false)
+                .build();
+        useEntityType(e1).withMappedEntity(e1).build();
+        final EntityType e2 = newEntityTypeBuilder()
+                .withName(ENTITY_TYPE_NAME_2)
+                .withCreateable(false)
+                .withUpdateable(false)
+                .withDeleteable(false)
+                .build();
+        useEntityType(e2).withMappedEntity(e2).build();
+
+        Operation op1 = newOperationBuilder().withName("operation1").withBinding("").withOperationType(OperationType.INSTANCE).withCustomImplementation(false)
+                .withBody("//todo").build();
+        useEntityType(e1).withOperations(op1).build();
+
+        OneWayRelationMember relation1 = newOneWayRelationMemberBuilder()
+                .withName("relation1")
+                .withLower(0)
+                .withUpper(-1)
+                .withTarget(e2)
+                .withMemberType(MemberType.STORED)
+                .withRelationKind(RelationKind.ASSOCIATION)
+                .withCreateable(true)
+                .build();
+        relation1.setBinding(relation1);
+        useEntityType(e1).withRelations(relation1).build();
+
+        DataMember attribute1 = newDataMemberBuilder()
+                .withName("attribute1")
+                .withMemberType(MemberType.STORED)
+                .withDataType(str)
+                .withIdentifier(true)
+                .build();
+        attribute1.setBinding(attribute1);
+        useEntityType(e1).withAttributes(attribute1).build();
+
+        DataMember attribute = newDataMemberBuilder()
+                .withName("attribute")
+                .withMemberType(MemberType.STORED)
+                .withDataType(str)
+                .withIdentifier(true)
+                .build();
+        attribute.setBinding(attribute);
+        useEntityType(e2).withAttributes(attribute).build();
+
+        TabularReferenceField tabular1 = newTabularReferenceFieldBuilder().withName(relation1.getName())
+                .withLabel(relation1.getName().toUpperCase()).withRelationFeature(relation1).withCol(12)
+                .withColumns(newDataColumnBuilder().withName(attribute.getName())
+                    .withVisible(true).withDataFeature(attribute).build())
+                .withTargetDefinedTabular(false).build();
+
+        TabularReferenceField tabular2 = newTabularReferenceFieldBuilder().withName(relation1.getName())
+                .withLabel(relation1.getName().toUpperCase()).withRelationFeature(relation1).withCol(12)
+                .withColumns(newDataColumnBuilder().withName(attribute.getName())
+                    .withVisible(true).withDataFeature(attribute).build())
+                .withTargetDefinedTabular(false).build();
+
+        DataField dataField1 = newDataFieldBuilder().withName(attribute1.getName()+ "Field").withDataFeature(attribute1).build();
+        DataField dataField2 = newDataFieldBuilder().withName(attribute1.getName()+ "Field").withDataFeature(attribute1).build();
+
+        OperationForm opForm1 = newOperationFormBuilder().withName(op1.getName()).withOperation(op1.getName()).build();
+        OperationForm opForm2 = newOperationFormBuilder().withName(op1.getName()).withOperation(op1.getName()).build();
+
+        TransferObjectForm form = newTransferObjectFormBuilder()
+                .withName(e1.getName() + "Form")
+                .withFrame(false)
+                .withComponents(dataField1,
+                        newGroupBuilder().withName("g1").withComponents(
+                                newGroupBuilder().withName("g2").withComponents(
+                                        dataField2,
+                                        tabular1
+                                        ).build(),
+                                opForm1,
+                                tabular2
+                                ).build(),
+                        opForm2)
+                .build();
+        useEntityType(e1).withForm(form).build();
+
+        final Model model = newModelBuilder().withName(MODEL_NAME)
+                .withElements(e1, e2, str).build();
+
+        esmModel.addContent(model);
+
+        runEpsilon(ImmutableList.of(
+        		"WidgetNameIsUniqueInContainer|Widget attribute1Field name is not unique in container: Model::E1::E1Form.",
+        		"WidgetNameIsUniqueInContainer|Widget operation1 name is not unique in container: Model::E1::E1Form.",
+        		"WidgetNameIsUniqueInContainer|Widget relation1 name is not unique in container: Model::E1::E1Form."),
+                null);
+    }
+    
+    @Test
     void testConfirmationTypeAndEnabledBy() throws Exception {
         log.info("Testing constraint: ConfirmationConditionIsSet, ConfirmationConditionIsValid, ConfirmationConditionIsBooleanType, ConfirmationMessageIsSetForConditional, ConfirmationMessageIsSetForMandatory, EnabledByIsValid, EnabledByIsBooleanType");
 
