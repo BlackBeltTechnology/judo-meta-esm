@@ -61,6 +61,7 @@ import hu.blackbelt.judo.meta.esm.structure.RelationFeatureReference;
 import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
+import hu.blackbelt.judo.meta.esm.ui.ActionGroup;
 import hu.blackbelt.judo.meta.esm.ui.Container;
 import hu.blackbelt.judo.meta.esm.ui.DataField;
 import hu.blackbelt.judo.meta.esm.ui.Layout;
@@ -71,6 +72,7 @@ import hu.blackbelt.judo.meta.esm.ui.TransferObjectForm;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectTable;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectView;
 import hu.blackbelt.judo.meta.esm.ui.UiFactory;
+import hu.blackbelt.judo.meta.esm.ui.Widget;
 
 public class EsmUtils {
 
@@ -1495,8 +1497,28 @@ public class EsmUtils {
         container.getComponents().stream().forEach(c -> {
             if (c instanceof Container) {
                 addOperationFormsOfContainer((Container) c, operationForms);
+            } else if (c instanceof ActionGroup) {
+            	operationForms.addAll(((ActionGroup) c).getActions());
             } else if (c instanceof OperationForm) {
                 operationForms.add((OperationForm) c);
+            }
+        });
+    }
+
+    public static Set<Widget> getAllWidgetsOfContainer(final Container container) {
+        final Set<Widget> widgets = new HashSet<>();
+        addWidgetsOfContainer(container, widgets);
+        return widgets;
+    }
+
+    private static void addWidgetsOfContainer(Container container, Set<Widget> widgets) {
+        container.getComponents().stream().forEach(c -> {
+            if (c instanceof Container) {
+                addWidgetsOfContainer((Container) c, widgets);
+            } else if (c instanceof ActionGroup) {
+            	widgets.addAll(((ActionGroup) c).getActions());
+            } else if (c instanceof Widget) {
+            	widgets.add((Widget) c);
             }
         });
     }
@@ -1559,10 +1581,10 @@ public class EsmUtils {
         	objectView = UiFactory.eINSTANCE.createTransferObjectView();
             objectView.setLayout(Layout.VERTICAL);
             self.setView(objectView);
-            objectView.setName((self.getName() == null ? "" : self.getName() + "_") + "ViewEdit");
+            objectView.setName((self.getName() == null ? "" : self.getName() + "_") + "View_Edit");
             objectView.setLabel((self.getName() == null ? "" : self.getName() + " ") + "View / Edit");        	
         } else {
-            objectView.setName((self.getName() == null ? "" : self.getName() + "_") + "ViewEdit");
+            objectView.setName((self.getName() == null ? "" : self.getName() + "_") + "View_Edit");
             objectView.setLabel((self.getName() == null ? "" : self.getName() + " ") + "View / Edit");        	
         }
 
