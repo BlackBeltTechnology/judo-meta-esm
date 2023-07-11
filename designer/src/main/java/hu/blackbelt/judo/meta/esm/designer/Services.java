@@ -301,21 +301,23 @@ public class Services {
     }
 
     public static boolean navigateToViewTree(EObject self) {
-        return navigateToTree(self, "TransferObjectViewTree", 
-        		(((TransferObjectType) self).getName() == null ? "" 
-        				: ((TransferObjectType) self).getName() + " ") + "View / Edit Page");
+    	TransferObjectType type = (TransferObjectType) (((TransferObjectView) self).eContainer());
+
+    	return navigateToTree(self, "TransferObjectViewTree", 
+        		(type.getName() == null ? "" : type.getName() + " ") + "View / Edit Page");
     }
 
     public static boolean navigateToFormTree(EObject self) {
+    	TransferObjectType type = (TransferObjectType) (((TransferObjectForm) self).eContainer());
         return navigateToTree(self, "TransferObjectFormTree",
-        		(((TransferObjectType) self).getName() == null ? "" 
-        				: ((TransferObjectType) self).getName() + " ") + "Form Page");
+        		(type.getName() == null ? "" : type.getName() + " ") + "Form Page");
     }
 
     public static boolean navigateToTableTree(EObject self) {
-        return navigateToTree(self, "TransferObjectTableTree",
-        		(((TransferObjectType) self).getName() == null ? "" 
-        				: ((TransferObjectType) self).getName() + " ") + "Table Page");
+    	TransferObjectType type = (TransferObjectType) (((TransferObjectTable) self).eContainer());
+
+    	return navigateToTree(self, "TransferObjectTableTree",
+        		(type.getName() == null ? "" : type.getName() + " ") + "Table Page");
     }
 
     public static boolean navigateToTree(EObject self, final String treeName, final String name) {        
