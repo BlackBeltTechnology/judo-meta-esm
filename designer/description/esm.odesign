@@ -145,11 +145,24 @@
                           </firstModelOperations>
                         </initialOperation>
                       </buttons>
-                      <page name="Default Page" domainClass="structure::DataMember" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createAttribute']/@initialOperation/@firstModelOperations/@subModelOperations.1/@subModelOperations.0/@subModelOperations.0/@groups.0 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createAttribute']/@initialOperation/@firstModelOperations/@subModelOperations.1/@subModelOperations.0/@subModelOperations.0/@groups.1"/>
+                      <page name="Default Page" domainClass="structure::DataMember" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createAttribute']/@initialOperation/@firstModelOperations/@subModelOperations.1/@subModelOperations.0/@subModelOperations.0/@groups.0 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createAttribute']/@initialOperation/@firstModelOperations/@subModelOperations.1/@subModelOperations.0/@subModelOperations.0/@groups.1 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createAttribute']/@initialOperation/@firstModelOperations/@subModelOperations.1/@subModelOperations.0/@subModelOperations.0/@groups.2"/>
                       <groups name="EntityAttributeGroup" labelExpression="Group" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType)" extends="//@extensions.4/@categories.1/@groups.0">
                         <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
                       </groups>
                       <groups name="TransferAttributeGroup" labelExpression="Group" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::TransferObjectType)" extends="//@extensions.5/@categories.1/@groups.0">
+                        <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
+                      </groups>
+                      <groups name="RequiredGroup" domainClass="structure::DataMember" semanticCandidateExpression="var:self">
+                        <controls xsi:type="properties:RadioDescription" name="EntityAttribute::StoredGroup::Required" labelExpression="Required:" helpExpression="If an attribute is required its value is not allowed to be UNDEFINED. A newly created entity instance must have this attribute set." isEnabledExpression="aql:self.isEnabled() and self.getMember().memberType &lt;> structure::MemberType::DERIVED" valueExpression="aql:self.getMember().required" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+                          <initialOperation>
+                            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember()">
+                              <subModelOperations xsi:type="tool_1:SetValue" featureName="required" valueExpression="var:newValue"/>
+                            </firstModelOperations>
+                          </initialOperation>
+                          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+                            <labelFontFormat>bold</labelFontFormat>
+                          </style>
+                        </controls>
                         <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
                       </groups>
                     </subModelOperations>
