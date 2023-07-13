@@ -41,6 +41,8 @@ import org.eclipse.sirius.business.api.session.SessionManager;
 import org.eclipse.sirius.common.ui.tools.api.util.EclipseUIUtil;
 import org.eclipse.sirius.diagram.*;
 import org.eclipse.sirius.diagram.ui.tools.api.editor.DDiagramEditor;
+import org.eclipse.sirius.tree.DTree;
+import org.eclipse.sirius.tree.DTreeItem;
 import org.eclipse.sirius.ui.business.api.dialect.DialectUIManager;
 import org.eclipse.sirius.viewpoint.DRepresentation;
 import org.eclipse.sirius.viewpoint.DRepresentationDescriptor;
@@ -822,6 +824,54 @@ public class Services {
         }
 
         return self;
+    }
+
+    public static List<NamedElement> getMissingElementsFromView(TransferObjectType self) {
+        EList<NamedElement> result = new UniqueEList<>();
+        for (DataFeature attr : self.getAllAttributes()) {
+            if (!attr.isIsQuery()) {
+                if (!self.getView().includesFeature(attr)) {
+                    result.add(attr);
+                }
+            }
+        }
+        for (RelationFeature rel : self.getAllRelations()) {
+            if (!rel.isIsQuery()) {
+                if (!self.getView().includesFeature(rel)) {
+                    result.add(rel);
+                }
+            }
+        }
+        for (Operation op : self.getAllOperations()) {
+            if (!self.getView().includesFeature(op)) {
+                result.add(op);
+            }
+        }   	
+    	return result;
+    }
+
+    public static List<NamedElement> getMissingElementsFromForm(TransferObjectType self) {
+        EList<NamedElement> result = new UniqueEList<>();
+        for (DataFeature attr : self.getAllAttributes()) {
+            if (!attr.isIsQuery()) {
+                if (!self.getForm().includesFeature(attr)) {
+                    result.add(attr);
+                }
+            }
+        }
+        for (RelationFeature rel : self.getAllRelations()) {
+            if (!rel.isIsQuery()) {
+                if (!self.getForm().includesFeature(rel)) {
+                    result.add(rel);
+                }
+            }
+        }
+        for (Operation op : self.getAllOperations()) {
+            if (!self.getForm().includesFeature(op)) {
+                result.add(op);
+            }
+        }   	
+    	return result;
     }
 
     public static boolean addFeaturesToRepresentations(TransferObjectType self) {

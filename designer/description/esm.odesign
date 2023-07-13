@@ -3206,7 +3206,7 @@
         <popupMenus name="CreateWidget" label="Create widget...">
           <menuItemDescriptions xsi:type="tool_1:OperationAction" name="addFeatureFromTransferObject" label="Feature from transfer object" precondition="aql:self.oclIsKindOf(ui::Container)">
             <view name="views">
-              <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedFeatures" candidatesExpression="aql:views.oclAsType(tree::DTreeItem).target.eContainerOrSelf(structure::TransferObjectType).getAllFeatures()->select(e |  not e.isQuery)->select(e | not views.oclAsType(tree::DTreeItem).target.oclAsType(ui::VisualElement).getRoot().includesFeature(e))->sortedBy(e | e.name)" multiple="true"/>
+              <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedFeatures" candidatesExpression="aql:views.oclAsType(tree::DTreeItem).target.eContainerOrSelf(structure::TransferObjectType).getMissingElementsFromView()->sortedBy(e | e.name)" multiple="true"/>
             </view>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:For" expression="aql:selectedFeatures" iteratorName="feature">
@@ -3599,7 +3599,7 @@
         <popupMenus name="CreateWidget" label="Create widget...">
           <menuItemDescriptions xsi:type="tool_1:OperationAction" name="addFeatureFromTransferObject" label="Feature from transfer object" precondition="aql:self.oclIsKindOf(ui::Container)">
             <view name="views">
-              <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedFeatures" candidatesExpression="aql:views.oclAsType(tree::DTreeItem).target.eContainerOrSelf(structure::TransferObjectType).getAllAttributes()->select(e |  not e.isQuery)->concat(views.oclAsType(tree::DTreeItem).target.eContainerOrSelf(structure::TransferObjectType).getAllRelations())->select(e | not views.oclAsType(tree::DTreeItem).target.oclAsType(ui::VisualElement).getRoot().includesFeature(e))->sortedBy(e | e.name)" multiple="true"/>
+              <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedFeatures" candidatesExpression="aql:views.oclAsType(tree::DTreeItem).target.eContainerOrSelf(structure::TransferObjectType).getMissingElementsFromForm()->sortedBy(e | e.name)" multiple="true"/>
             </view>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:For" expression="aql:selectedFeatures" iteratorName="feature">
