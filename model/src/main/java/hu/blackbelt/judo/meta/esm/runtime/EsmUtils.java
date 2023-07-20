@@ -28,10 +28,13 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
+import javax.management.InstanceAlreadyExistsException;
+
 import hu.blackbelt.eclipse.emf.genmodel.generator.helper.templates.ModelResourceSupport;
 import hu.blackbelt.judo.meta.esm.accesspoint.Access;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorKind;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
+import hu.blackbelt.judo.meta.esm.accesspoint.impl.ActorTypeImpl;
 import hu.blackbelt.judo.meta.esm.structure.*;
 import hu.blackbelt.judo.meta.esm.type.BinaryType;
 import org.eclipse.emf.common.notify.Notifier;
@@ -41,15 +44,19 @@ import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.common.util.UniqueEList;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.resource.ResourceSet;
+import org.eclipse.jdt.core.dom.InstanceofExpression;
 
 import hu.blackbelt.judo.meta.esm.measure.DurationType;
 import hu.blackbelt.judo.meta.esm.measure.DurationUnit;
 import hu.blackbelt.judo.meta.esm.measure.Measure;
 import hu.blackbelt.judo.meta.esm.measure.Unit;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
+import hu.blackbelt.judo.meta.esm.namespace.NamedElement;
 import hu.blackbelt.judo.meta.esm.namespace.Namespace;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
+import hu.blackbelt.judo.meta.esm.namespace.impl.AnnotationImpl;
+import hu.blackbelt.judo.meta.esm.namespace.impl.PackageImpl;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.operation.Parameter;
@@ -61,6 +68,8 @@ import hu.blackbelt.judo.meta.esm.structure.RelationFeatureReference;
 import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
+import hu.blackbelt.judo.meta.esm.structure.impl.EntityTypeImpl;
+import hu.blackbelt.judo.meta.esm.structure.impl.TransferObjectTypeImpl;
 import hu.blackbelt.judo.meta.esm.ui.ActionGroup;
 import hu.blackbelt.judo.meta.esm.ui.Container;
 import hu.blackbelt.judo.meta.esm.ui.DataField;
@@ -1550,18 +1559,29 @@ public class EsmUtils {
         }
     }
     
+	private static List<String> elementTypeOrderList = List.of(
+    		ActorTypeImpl.class.getName(), 
+			PackageImpl.class.getName(), 
+    		EntityTypeImpl.class.getName(),
+    		TransferObjectTypeImpl.class.getName());
+    
+    
     private static Comparator<NamespaceElement> packageAndClassComparator = (o1, o2) -> {
-		if (o1 instanceof Package) {
-			if (o2 instanceof Package) {
-				return o1.getName().compareTo(o2.getName());
-			} else {
-				return -1;
-			}
-		} else if (o2 instanceof Package) {
-			return 1;
-		} else {
-			return o1.getName().compareTo(o2.getName());
-		}
+
+    	Integer o1type = elementTypeOrderList.indexOf(o1.getClass().getName());
+    	if (o1type == -1) {
+    		o1type = Integer.MAX_VALUE;
+    	}
+    	Integer o2type = elementTypeOrderList.indexOf(o2.getClass().getName());
+    	if (o2type == -1) {
+    		o2type = Integer.MAX_VALUE;
+    	}
+    	
+    	int type = o1type.compareTo(o2type);
+    	if (type != 0) {
+    		return type;
+    	}    	
+		return o1.getName().compareTo(o2.getName());
 	};
     
     public static void sortModelElements(Namespace element) {
@@ -1619,4 +1639,42 @@ public class EsmUtils {
     		}
     	});
     }
+    
+
+    private static Comparator<MemberType> memberTypeComparator = (o1, o2) -> {
+    	if (o1 == o2) {
+    		return 0;
+    	} else if (o1 == MemberType.DERIVED) {
+    		return 1;
+    	} else if (o2 == MemberType.DERIVED) {
+    		return -1;
+    	} else {
+    		return 0;
+    	}
+    };
+    
+    private static Comparator<DataFeature> classDataFeatureComparator = (o1, o2) -> {
+    	int member = memberTypeComparator.compare(o1.getMember().getMemberType(), o2.getMember().getMemberType());
+    	if (member != 0) {
+    		return member;
+    	}
+		return o1.getMember().getName().compareTo(o2.getMember().getName());    	
+	};
+
+    private static Comparator<RelationFeature> classRelatationFeatureComparator = (o1, o2) -> {
+    	int member = memberTypeComparator.compare(o1.getMember().getMemberType(), o2.getMember().getMemberType());
+    	if (member != 0) {
+    		return member;
+    	}
+		return o1.getMember().getName().compareTo(o2.getMember().getName());    	
+    };
+
+    public static void sortClassFeatures(hu.blackbelt.judo.meta.esm.structure.Class clazz) {    	    	
+    	EList<DataFeature> attributes = clazz.getAttributes();
+    	ECollections.sort(attributes, classDataFeatureComparator);
+    	
+    	EList<RelationFeature> relations = clazz.getRelations();
+    	ECollections.sort(relations, classRelatationFeatureComparator);    	
+    }    
+
 }
