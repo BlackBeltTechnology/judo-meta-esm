@@ -782,21 +782,21 @@ public class Services {
 
     public static DataField setDefaultIcon(DataField self) {
         if (self.getDataFeature().getMember().getDataType() instanceof StringType) {
-            self.setIconName("text_fields");
+            self.setIconName("format-size");
         } else if (self.getDataFeature().getMember().getDataType() instanceof NumericType) {
-            self.setIconName("dialpad");
+            self.setIconName("numeric");
         } else if (self.getDataFeature().getMember().getDataType() instanceof TimestampType) {
-            self.setIconName("schedule");
+            self.setIconName("calendar-clock");
         } else if (self.getDataFeature().getMember().getDataType() instanceof TimeType) {
-            self.setIconName("schedule");
+            self.setIconName("clock-digital");
         } else if (self.getDataFeature().getMember().getDataType() instanceof DateType) {
-            self.setIconName("calendar_today");
+            self.setIconName("calendar-blank");
         } else if (self.getDataFeature().getMember().getDataType() instanceof PasswordType) {
-            self.setIconName("vpn_key");
+            self.setIconName("form-textbox-password");
         } else if (self.getDataFeature().getMember().getDataType() instanceof BooleanType) {
-            self.setIconName("list");
+            self.setIconName("toggle-switch");
         } else if (self.getDataFeature().getMember().getDataType() instanceof EnumerationType) {
-            self.setIconName("list");
+            self.setIconName("format-list-numbered");
         } else if (self.getDataFeature().getMember().getDataType() instanceof BinaryType) {
             self.setIconName("file-document-outline");
         }
@@ -806,19 +806,21 @@ public class Services {
 
     public static DataColumn setDefaultIcon(DataColumn self) {
         if (self.getDataFeature().getMember().getDataType() instanceof StringType) {
-            self.setIconName("text_fields");
+            self.setIconName("format-size");
         } else if (self.getDataFeature().getMember().getDataType() instanceof NumericType) {
-            self.setIconName("dialpad");
+            self.setIconName("numeric");
         } else if (self.getDataFeature().getMember().getDataType() instanceof TimestampType) {
-            self.setIconName("schedule");
+            self.setIconName("calendar-clock");
+        } else if (self.getDataFeature().getMember().getDataType() instanceof TimeType) {
+            self.setIconName("clock-digital");
         } else if (self.getDataFeature().getMember().getDataType() instanceof DateType) {
-            self.setIconName("calendar_today");
+            self.setIconName("calendar-blank");
         } else if (self.getDataFeature().getMember().getDataType() instanceof PasswordType) {
-            self.setIconName("vpn_key");
+            self.setIconName("form-textbox-password");
         } else if (self.getDataFeature().getMember().getDataType() instanceof BooleanType) {
-            self.setIconName("check_box");
+            self.setIconName("toggle-switch");
         } else if (self.getDataFeature().getMember().getDataType() instanceof EnumerationType) {
-            self.setIconName("list");
+            self.setIconName("format-list-numbered");
         } else if (self.getDataFeature().getMember().getDataType() instanceof BinaryType) {
             self.setIconName("file-document-outline");
         }
@@ -1949,6 +1951,11 @@ public class Services {
         elist.addAll(getOwnerTransferObject(self).getAllOperations().stream()
         		.collect(Collectors.toList()));
         return elist;	
+    }
+
+    public hu.blackbelt.judo.meta.esm.structure.Class sortClassFeatures(hu.blackbelt.judo.meta.esm.structure.Class clazz) {
+    	EsmUtils.sortClassFeatures(clazz);
+    	return clazz;
     }
 
 }
