@@ -1885,6 +1885,16 @@
               </firstModelOperations>
             </initialOperation>
           </ownedTools>
+          <ownedTools xsi:type="tool_1:GroupMenu" name="groupMenuTransferObjectTypeTools" locationURI="menu:root">
+            <itemDescriptions xsi:type="tool_1:OperationAction" name="sortClassElements" label="Sort attributes and relations" precondition="aql:views->size() = 1 and views->first().target.oclIsKindOf(structure::Class)">
+              <view name="views"/>
+              <initialOperation>
+                <firstModelOperations xsi:type="tool_1:For" expression="aql:views.target.oclAsType(structure::Class)" iteratorName="clazz">
+                  <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:clazz.sortClassFeatures()"/>
+                </firstModelOperations>
+              </initialOperation>
+            </itemDescriptions>
+          </ownedTools>
         </toolSections>
         <toolSections name="sectionTransferObject" label="Transfer object">
           <ownedTools xsi:type="tool:ContainerCreationDescription" documentation="A transfer object is a container for a set of aggregated and derived data that is transferred&#xA;between the service layer and any upper layers (e.g. user interface or external system). " name="createTransferObjectType" label="Transfer object" forceRefresh="true" containerMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/unmappedtransferobject.png">
