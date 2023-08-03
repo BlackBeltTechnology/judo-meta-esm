@@ -747,6 +747,7 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="titleFrom" eType="#//ui/TitleFrom"
           defaultValueLiteral="LABEL"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="titleAttribute" eType="#//structure/DataFeature"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="openInDialog" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="TransferObjectForm" eSuperTypes="#//ui/Container">
       <eOperations name="getRoot" eType="#//ui/VisualElement"/>

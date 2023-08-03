@@ -6654,6 +6654,14 @@
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectView::Main::OpenInDialog" labelExpression="Open in dialog:" helpExpression="Whether the View should open in a dialog, or a navigation to the page should occur" valueExpression="aql:self.openInDialog" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectView)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="openInDialog" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
       </groups>
     </categories>
     <categories name="2. TransferObjectForm">
