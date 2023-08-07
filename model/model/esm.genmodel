@@ -726,6 +726,10 @@
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/BooleanWidget/CHECKBOX"/>
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/BooleanWidget/COMBO"/>
       </genEnums>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//ui/TabOrientation">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/TabOrientation/HORIZONTAL"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/TabOrientation/VERTICAL"/>
+      </genEnums>
       <genClasses ecoreClass="esm.ecore#//ui/Group">
         <genOperations ecoreOperation="esm.ecore#//ui/Group/getDisplayLabel" body="String label = this.getEffectiveLabel();&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL) label = label + &quot; (H)&quot;;&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.VERTICAL) label = label + &quot; (V)&quot;;&#xA;return label;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Group/getContainerLayout" body="if (this.eContainer() instanceof hu.blackbelt.judo.meta.esm.ui.Container) return ((hu.blackbelt.judo.meta.esm.ui.Container)this.eContainer()).getEffectiveLayout();&#xA;return hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL;"/>
@@ -879,6 +883,7 @@
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/SwitchView">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//ui/SwitchView/tabs"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/SwitchView/orientation"/>
         <genOperations ecoreOperation="esm.ecore#//ui/SwitchView/includesFeature"
             body="for (hu.blackbelt.judo.meta.esm.ui.Group group : this.getTabs()) {&#xA;&#x9;if (group.includesFeature(element)) return true;&#xA;}&#xA;return false;">
           <genParameters ecoreParameter="esm.ecore#//ui/SwitchView/includesFeature/element"/>
