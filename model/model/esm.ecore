@@ -777,6 +777,7 @@
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="tabs" upperBound="-1"
           eType="#//ui/Group" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="orientation" eType="#//ui/TabOrientation"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="TabularReferenceField" eSuperTypes="#//ui/Tabular #//ui/ReferenceField">
       <eOperations name="getColumnsOwner" eType="#//structure/TransferObjectType"/>
@@ -928,6 +929,10 @@
     <eClassifiers xsi:type="ecore:EEnum" name="BooleanWidget">
       <eLiterals name="CHECKBOX"/>
       <eLiterals name="COMBO" value="1"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="TabOrientation">
+      <eLiterals name="HORIZONTAL"/>
+      <eLiterals name="VERTICAL" value="1"/>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>
