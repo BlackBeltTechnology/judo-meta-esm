@@ -6579,8 +6579,16 @@
     </categories>
     <categories name="2. Group">
       <pages name="GroupMain" labelExpression="Group" domainClass="ui::Group" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0" extends="//@extensions.7/@categories.0/@pages.0"/>
-      <pages name="TabBarMain" labelExpression="Tabs" domainClass="ui::TabBar" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0" extends="//@extensions.7/@categories.0/@pages.0"/>
+      <pages name="TabBarMain" labelExpression="Tabs" domainClass="ui::TabBar" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.4/@groups.0" extends="//@extensions.7/@categories.0/@pages.0"/>
       <pages name="StepperMain" labelExpression="Stepper" domainClass="ui::Stepper" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0" extends="//@extensions.7/@categories.0/@pages.0"/>
+      <groups name="Component::TabProperties" labelExpression="Tab Bar properties" domainClass="ui::Component" semanticCandidateExpression="var:self">
+        <controls xsi:type="properties:RadioDescription" name="Component::TabProperties::Orientation" labelExpression="Orientation:" helpExpression="This defines the orientation of tabs inside the tab-bar." valueExpression="aql:self.orientation" candidatesExpression="aql:Sequence{ui::TabOrientation::HORIZONTAL,ui::TabOrientation::VERTICAL}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="orientation" valueExpression="aql:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
+      </groups>
     </categories>
     <categories name="2. Layout">
       <pages name="Layout" labelExpression="Layout" domainClass="ui::Component" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.5/@groups.0" extends="//@extensions.7/@categories.0/@pages.0"/>
