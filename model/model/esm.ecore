@@ -650,7 +650,6 @@
       <eOperations name="getContainerAlign" lowerBound="1" eType="#//ui/Align"/>
       <eOperations name="isVerticalGrow" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isHorizontalGrow" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="enabledBy" eType="#//structure/DataFeature"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="col" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
           defaultValueLiteral="4"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="stretch" lowerBound="1"
@@ -660,6 +659,7 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="fit" lowerBound="1" eType="#//ui/Fit"
           defaultValueLiteral="LOOSE"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="hiddenBy" eType="#//structure/DataFeature"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="enabledBy" eType="#//structure/DataFeature"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="Layout">
       <eLiterals name="HORIZONTAL"/>
@@ -670,6 +670,7 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="onBlur" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="false"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="requiredBy" eType="#//structure/DataFeature"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="DataField" eSuperTypes="#//ui/Widget">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
@@ -748,11 +749,13 @@
           defaultValueLiteral="LABEL"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="titleAttribute" eType="#//structure/DataFeature"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="openInDialog" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="dialogSize" eType="#//ui/DialogSize"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="TransferObjectForm" eSuperTypes="#//ui/Container">
       <eOperations name="getRoot" eType="#//ui/VisualElement"/>
       <eOperations name="getEffectiveLayout" lowerBound="1" eType="#//ui/Layout"/>
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="dialogSize" eType="#//ui/DialogSize"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="DataColumn" eSuperTypes="#//ui/Column">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
@@ -933,6 +936,14 @@
     <eClassifiers xsi:type="ecore:EEnum" name="TabOrientation">
       <eLiterals name="HORIZONTAL"/>
       <eLiterals name="VERTICAL" value="1"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="DialogSize">
+      <eLiterals name="UNDEFINED"/>
+      <eLiterals name="XS" value="1"/>
+      <eLiterals name="SM" value="2"/>
+      <eLiterals name="MD" value="3"/>
+      <eLiterals name="LG" value="4"/>
+      <eLiterals name="XL" value="5"/>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>
