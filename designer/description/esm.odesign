@@ -6308,6 +6308,12 @@
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
+        <controls xsi:type="properties:SelectDescription" name="VisualElement::PropertiesGroup::RequiredBy" labelExpression="Required by:" helpExpression="Select a boolean attribute." isEnabledExpression="aql:self.oclIsKindOf(ui::Widget)" valueExpression="aql:if self.oclIsKindOf(ui::Widget) then self.oclAsType(ui::Widget).requiredBy else null endif" candidatesExpression="aql:self.getBooleanDataMembers()->prepend(null)" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="requiredBy" valueExpression="aql:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
         <controls xsi:type="properties:RadioDescription" name="VisualElement::PropertiesGroup::CustomImplementation" labelExpression="Custom Implementation:" helpExpression="If set to true, the given element will be marked for custom implementation. The generated code will provide abstractions for developers to provide a custom implementation." valueExpression="aql:self.customImplementation" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif " numberOfColumns="0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="customImplementation" valueExpression="var:newValue"/>
@@ -6670,6 +6676,14 @@
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
+        <controls xsi:type="properties:SelectDescription" name="TransferObjectView::Main::DialogSize" labelExpression="Dialog size:" helpExpression="Only applies if the open in dialog setting is set to true." isEnabledExpression="aql:self.openInDialog == true" valueExpression="aql:self.dialogSize" candidatesExpression="aql:Sequence{ui::DialogSize::UNDEFINED, ui::DialogSize::XS, ui::DialogSize::SM, ui::DialogSize::MD, ui::DialogSize::LG, ui::DialogSize::XL}" candidateDisplayExpression="aql:candidate.toString().toLower()">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectView)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="dialogSize" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
       </groups>
     </categories>
     <categories name="2. TransferObjectForm">
@@ -6679,6 +6693,14 @@
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
+        </controls>
+        <controls xsi:type="properties:SelectDescription" name="TransferObjectForm::Main::DialogSize" labelExpression="Dialog size:" valueExpression="aql:self.dialogSize" candidatesExpression="aql:Sequence{ui::DialogSize::UNDEFINED, ui::DialogSize::XS, ui::DialogSize::SM, ui::DialogSize::MD, ui::DialogSize::LG, ui::DialogSize::XL}" candidateDisplayExpression="aql:candidate.toString().toLower()">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectForm)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="dialogSize" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
       </groups>
     </categories>
