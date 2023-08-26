@@ -21,7 +21,7 @@ package hu.blackbelt.judo.meta.esm;
  */
 
 import com.google.common.collect.ImmutableList;
-import hu.blackbelt.epsilon.runtime.execution.api.Log;
+import org.slf4j.Logger;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
@@ -60,7 +60,7 @@ public class EsmValidationOperationTest {
         try {
             log.debug("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
             Assertions.assertTrue(esmModel.isValid());
-            try (Log bufferedLogger = new BufferedSlf4jLogger(log)) {
+            try (BufferedSlf4jLogger bufferedLogger = new BufferedSlf4jLogger(log)) {
                 EsmEpsilonValidator.validateEsm(bufferedLogger, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
                                                 expectedErrors, expectedWarnings);
             }
