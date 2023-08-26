@@ -21,7 +21,7 @@ package hu.blackbelt.judo.meta.esm.runtime;
  */
 
 import hu.blackbelt.epsilon.runtime.execution.ExecutionContext;
-import hu.blackbelt.epsilon.runtime.execution.api.Log;
+import org.slf4j.Logger;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.ScriptExecutionException;
 import org.eclipse.epsilon.common.util.UriUtil;
@@ -39,13 +39,13 @@ import static java.util.Collections.singletonMap;
 
 public class EsmEpsilonValidator {
 
-    public static void validateEsm(Log log,
+    public static void validateEsm(Logger log,
                                    EsmModel esmModel,
                                    URI scriptRoot) throws ScriptExecutionException, URISyntaxException, EsmModel.EsmValidationException {
         validateEsm(log, esmModel, scriptRoot, null, null);
     }
 
-    public static void validateEsm(Log log,
+    public static void validateEsm(Logger log,
                                    EsmModel esmModel,
                                    URI scriptRoot,
                                    Collection<String> expectedErrors,
