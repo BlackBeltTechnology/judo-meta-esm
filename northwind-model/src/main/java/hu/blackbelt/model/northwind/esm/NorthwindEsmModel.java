@@ -20,7 +20,7 @@ package hu.blackbelt.model.northwind.esm;
  * #L%
  */
 
-import hu.blackbelt.epsilon.runtime.execution.api.Log;
+import org.slf4j.Logger;
 import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import lombok.extern.slf4j.Slf4j;
@@ -39,7 +39,7 @@ public class NorthwindEsmModel {
     public static EsmModel fullDemo() throws Exception {
         EsmModel esmModel = loadEsmModel(esmLoadArgumentsBuilder()
                 .uri(org.eclipse.emf.common.util.URI.createURI(getNorthwindEsmModelUri().toString())));
-        try (Log bufferedLog = new BufferedSlf4jLogger(log)) {
+        try (BufferedSlf4jLogger bufferedLog = new BufferedSlf4jLogger(log)) {
             validateEsm(bufferedLog, esmModel, calculateEsmValidationScriptURI());
         }
         return esmModel;
