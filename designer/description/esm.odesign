@@ -151,7 +151,7 @@
                           </firstModelOperations>
                         </initialOperation>
                       </buttons>
-                      <page name="Default Page" domainClass="structure::DataMember" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createAttribute']/@initialOperation/@firstModelOperations/@subModelOperations.1/@subModelOperations.0/@subModelOperations.0/@groups.0 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createAttribute']/@initialOperation/@firstModelOperations/@subModelOperations.1/@subModelOperations.0/@subModelOperations.0/@groups.1 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createAttribute']/@initialOperation/@firstModelOperations/@subModelOperations.1/@subModelOperations.0/@subModelOperations.0/@groups.2 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createAttribute']/@initialOperation/@firstModelOperations/@subModelOperations.1/@subModelOperations.0/@subModelOperations.0/@groups.3 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createAttribute']/@initialOperation/@firstModelOperations/@subModelOperations.1/@subModelOperations.0/@subModelOperations.0/@groups.4 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createAttribute']/@initialOperation/@firstModelOperations/@subModelOperations.1/@subModelOperations.0/@subModelOperations.0/@groups.5"/>
+                      <page name="Default Page" domainClass="structure::DataMember" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createAttribute']/@initialOperation/@firstModelOperations/@subModelOperations.1/@subModelOperations.0/@subModelOperations.0/@groups.0 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createAttribute']/@initialOperation/@firstModelOperations/@subModelOperations.1/@subModelOperations.0/@subModelOperations.0/@groups.1 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createAttribute']/@initialOperation/@firstModelOperations/@subModelOperations.1/@subModelOperations.0/@subModelOperations.0/@groups.2 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createAttribute']/@initialOperation/@firstModelOperations/@subModelOperations.1/@subModelOperations.0/@subModelOperations.0/@groups.3"/>
                       <groups name="EntityAttributeGroup" labelExpression="Group" domainClass="structure::DataMember" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType)" extends="//@extensions.4/@categories.1/@groups.0">
                         <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
                       </groups>
@@ -182,26 +182,6 @@
                             <labelFontFormat>bold</labelFontFormat>
                           </style>
                         </controls>
-                        <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
-                      </groups>
-                      <groups name="TransferObjectAttribute::DerivedGroup">
-                        <controls xsi:type="properties:CustomDescription" name="EntityAttribute::DerivedGroup::GetterExpression" labelExpression="Getter expression:" helpExpression="The getter expression is used to return the value of the derived attribute." isEnabledExpression="aql:self.getMember().memberType = structure::MemberType::DERIVED">
-                          <customExpressions name="value" customExpression="aql:self.getMember().getterExpression"/>
-                          <customOperations name="setValue">
-                            <initialOperation>
-                              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember()">
-                                <subModelOperations xsi:type="tool_1:SetValue" featureName="getterExpression" valueExpression="aql:newValue"/>
-                              </firstModelOperations>
-                            </initialOperation>
-                          </customOperations>
-                          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
-                            <labelFontFormat>bold</labelFontFormat>
-                          </style>
-                        </controls>
-                        <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
-                      </groups>
-                      <groups name="TransferObjectAttribute::DefaultGroup">
-                        <controls xsi:type="properties:CustomDescription" name="TransferObjectAttribute::TransientGroup::DefaultExpression" isEnabledExpression="aql:self.getMember().memberType &lt;> structure::MemberType::DERIVED" extends="//@extensions.4/@categories.1/@groups.2/@controls.2"/>
                         <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
                       </groups>
                     </subModelOperations>
@@ -235,7 +215,7 @@
                         </firstModelOperations>
                       </initialOperation>
                     </buttons>
-                    <page name="Default Page" domainClass="structure::ReferenceTypedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createOneWayAssociation']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.0 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createOneWayAssociation']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.1 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createOneWayAssociation']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.2 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createOneWayAssociation']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.3 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createOneWayAssociation']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.4"/>
+                    <page name="Default Page" domainClass="structure::ReferenceTypedElement" semanticCandidateExpression="var:self" groups="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createOneWayAssociation']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.0 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createOneWayAssociation']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.1 //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@toolSections.4/@ownedTools[name='createOneWayAssociation']/@initialOperation/@firstModelOperations/@subModelOperations.0/@subModelOperations.0/@groups.2"/>
                     <groups name="OneWayRelationGroup" labelExpression="Group" domainClass="structure::ReferenceTypedElement" semanticCandidateExpression="var:self" preconditionExpression="aql:self.eContainer().oclIsTypeOf(structure::EntityType)" extends="//@extensions.4/@categories.2/@groups.0">
                       <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
                     </groups>
@@ -253,28 +233,6 @@
                           <labelFontFormat>bold</labelFontFormat>
                         </style>
                       </controls>
-                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
-                    </groups>
-                    <groups name="OneWayRelation::DerivedGroup" labelExpression="Derived properties" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self" preconditionExpression="aql:self.getMember().memberType = structure::MemberType::DERIVED">
-                      <controls xsi:type="properties:CustomDescription" name="OneWayRelation::DerivedGroup::GetterExpression" labelExpression="Getter expression:" helpExpression="The getter expression is used to return the value of the derived association." isEnabledExpression="aql:self.getMember().memberType == structure::MemberType::DERIVED">
-                        <customExpressions name="value" customExpression="aql:self.getMember().oclAsType(structure::OneWayRelationMember).getterExpression"/>
-                        <customOperations name="setValue">
-                          <initialOperation>
-                            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember().oclAsType(structure::OneWayRelationMember)">
-                              <subModelOperations xsi:type="tool_1:SetValue" featureName="getterExpression" valueExpression="var:newValue"/>
-                            </firstModelOperations>
-                          </initialOperation>
-                        </customOperations>
-                        <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
-                          <labelFontFormat>bold</labelFontFormat>
-                        </style>
-                      </controls>
-                      <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
-                    </groups>
-                    <groups name="TransferObjectRelation::DefaultGroup" labelExpression="Default properties" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self">
-                      <controls xsi:type="properties:CustomDescription" name="TransferObjectRelation::TransientGroup::DefaultExpression" isEnabledExpression="aql:self.getMember().memberType &lt;> structure::MemberType::DERIVED" extends="//@extensions.4/@categories.2/@groups.2/@controls.1"/>
-                      <controls xsi:type="properties:RadioDescription" name="TransferObjectRelation::TransientGroup::RangeType" isEnabledExpression="aql:self.getMember().memberType &lt;> structure::MemberType::DERIVED" numberOfColumns="0" extends="//@extensions.4/@categories.2/@groups.2/@controls.2"/>
-                      <controls xsi:type="properties:CustomDescription" name="TransferObjectRelation::TransientGroup::RangeExpression" labelExpression="Range expression:" isEnabledExpression="aql:self.getMember().memberType &lt;> structure::MemberType::DERIVED" extends="//@extensions.4/@categories.2/@groups.2/@controls.3"/>
                       <style barStyle="NO_TITLE" toggleStyle="NONE" expandedByDefault="true"/>
                     </groups>
                   </subModelOperations>
