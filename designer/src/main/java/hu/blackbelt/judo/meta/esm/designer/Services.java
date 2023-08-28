@@ -1958,4 +1958,34 @@ public class Services {
     	return clazz;
     }
 
+    private void collectAllDescendants(MenuItem menuItem, List<MenuItemGroup> collection) {
+    	if (menuItem instanceof MenuItemGroup) {
+    		MenuItemGroup mg = (MenuItemGroup) menuItem;
+    		collection.add(mg);
+    		for (MenuItem mi : mg.getMenuItems()) {
+    			collectAllDescendants(mi, collection);
+    		}
+    	}
+    }
+
+    private List<MenuItemGroup> getAllDescendantsGroup(MenuItem menuItem) {
+    	List<MenuItemGroup> ret = new UniqueEList<MenuItemGroup>();
+    	collectAllDescendants(menuItem, ret);
+    	return ret;
+    }
+
+    public List<MenuItemGroup> getSelectableMenuItemGroups(MenuItem menuItem) {
+    	// Original acceleo: aql:self.eContainer().oclAsType(accesspoint::ActorType).menuItems->filter(ui::MenuItemGroup)->sortedBy(i | i.getEffectiveLabel())->prepend(null)
+    	List<MenuItemGroup> descendants = getAllDescendantsGroup(menuItem);
+    		
+    	@SuppressWarnings({ "unchecked", "rawtypes" })
+		EList<MenuItemGroup> ret = new BasicEList(((ActorType) menuItem.eContainer()).getMenuItems().stream()
+    		.filter(m -> m instanceof MenuItemGroup)
+    		.filter(m -> !descendants.contains(m))
+    		.sorted(Comparator.comparing(MenuItem::getEffectiveLabel)).collect(Collectors.toList()));
+    	return ret;
+    	
+    	
+    }
+    
 }
