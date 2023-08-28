@@ -20,6 +20,8 @@ package hu.blackbelt.judo.meta.esm.generator.maven.plugin;
  * #L%
  */
 
+import com.google.common.base.Charsets;
+import com.google.common.collect.Maps;
 import hu.blackbelt.judo.generator.commons.ModelGenerator;
 import hu.blackbelt.judo.generator.commons.TemplateHelperFinder;
 import hu.blackbelt.judo.meta.esm.generator.engine.EsmGenerator;
@@ -48,6 +50,9 @@ public class EsmProjectGenerateMojo extends AbstractEsmProjectMojo {
 
     @Parameter(property = "helpers")
     private List<String> helpers = new ArrayList<>();
+
+    @Parameter(property="parameterFile", defaultValue = "judo.properties")
+    private File parameterFile;
 
     @Parameter(property="templateParameters")
     private HashMap<String, String> templateParameters;
@@ -124,6 +129,11 @@ public class EsmProjectGenerateMojo extends AbstractEsmProjectMojo {
                 ));
 
         extras.putAll(repoSession.getConfigProperties());
+        if (parameterFile.exists()) {
+            Properties prop = new Properties();
+            prop.load(new FileReader(parameterFile, Charsets.UTF_8));
+            extras.putAll(Maps.fromProperties(prop));
+        }
         extras.putAll(templateParameters);
 
 
