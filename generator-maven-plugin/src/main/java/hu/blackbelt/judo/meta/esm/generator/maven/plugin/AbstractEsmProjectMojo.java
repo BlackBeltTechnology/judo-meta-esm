@@ -219,17 +219,25 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
             if (subUrl.equals("")) {
                 return file;
             } else {
+                if (file.isDirectory()) {
+                    File ret = new File(file, subUrl);
+                    if (!ret.exists()) {
+                        getLog().warn("File " + ret.toString() + " does not exists.");
+                    }
+                    return ret;
                 // Extract file from JAR or ZIP
-                File fileFromArchive = null;
-                try {
-                    fileFromArchive = getFileFromArchive(file, subUrl);
-                } catch (IOException e) {
-                    throw new MojoExecutionException("Could not decompress: " + fileFromArchive.getAbsolutePath() + " file: " + fileFromArchive);
+                } else {
+                    File fileFromArchive = null;
+                    try {
+                        fileFromArchive = getFileFromArchive(file, subUrl);
+                    } catch (IOException e) {
+                        throw new MojoExecutionException("Could not decompress: " + file.getAbsolutePath() + " file: " + subUrl);
+                    }
+                    if (fileFromArchive == null || !fileFromArchive.exists()) {
+                        throw new MojoExecutionException("File " + subUrl + " does not exists in " + file.getAbsolutePath());
+                    }
+                    return fileFromArchive;
                 }
-                if (fileFromArchive == null || !fileFromArchive.exists()) {
-                    throw new MojoExecutionException("File " + subUrl + " does not exists in " + file.getAbsolutePath());
-                }
-                return fileFromArchive;
             }
         } else {
             File file = new File(url);

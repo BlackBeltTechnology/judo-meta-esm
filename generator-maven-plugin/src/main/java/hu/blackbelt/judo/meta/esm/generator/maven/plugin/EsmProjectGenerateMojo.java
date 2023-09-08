@@ -129,7 +129,7 @@ public class EsmProjectGenerateMojo extends AbstractEsmProjectMojo {
                 ));
 
         extras.putAll(repoSession.getConfigProperties());
-        if (parameterFile.exists()) {
+        if (parameterFile != null && parameterFile.exists()) {
             Properties prop = new Properties();
             prop.load(new FileReader(parameterFile, Charsets.UTF_8));
             extras.putAll(Maps.fromProperties(prop));
