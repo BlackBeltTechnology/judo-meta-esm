@@ -48,6 +48,7 @@ import org.eclipse.m2e.core.MavenPlugin;
 import org.eclipse.m2e.core.internal.IMavenConstants;
 import org.eclipse.m2e.core.project.IMavenProjectFacade;
 import org.eclipse.m2e.core.project.IMavenProjectRegistry;
+import org.eclipse.m2e.core.project.IProjectConfiguration;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
 import org.eclipse.m2e.internal.launch.Messages;
 import org.eclipse.osgi.util.NLS;
@@ -167,7 +168,7 @@ public class MavenUtil {
         IFile pomFile = basedir.getFile(new Path(IMavenConstants.POM_FILE_NAME));
         IMavenProjectFacade projectFacade = projectManager.create(pomFile, false, progressMonitor);
         if (projectFacade != null) {
-            ResolverConfiguration configuration = projectFacade.getResolverConfiguration();
+            IProjectConfiguration configuration = projectFacade.getConfiguration();
 
             String selectedProfiles = configuration.getSelectedProfiles();
             if (selectedProfiles != null && selectedProfiles.length() > 0) {
