@@ -6477,6 +6477,26 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:TextDescription" name="VisualElement::TabluarReference::CrudOperationsDisplayed" labelExpression="CRUD operations displayed:" helpExpression="Displays the given number of CRUD operations as button" valueExpression="aql:self.crudOperationsDisplayed">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TabularReferenceField)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="crudOperationsDisplayed" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:TextDescription" name="VisualElement::TabluarReference::TransferOperationsDisplayed" labelExpression="Transfer operations displayed:" helpExpression="Displays the given number of transfer operations as button" valueExpression="aql:self.transferOperationsDisplayed">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TabularReferenceField)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="crudOperationsDisplayed" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
       </groups>
     </categories>
     <categories name="2. Column">
@@ -6674,6 +6694,26 @@
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectTable)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="rowsPerPage" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:TextDescription" name="TransferObjectTable::Main::CrudOperationsDisplayed" labelExpression="CRUD operations displayed:" helpExpression="Displays the given number of CRUD operations as button" valueExpression="aql:self.crudOperationsDisplayed">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectTable)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="crudOperationsDisplayed" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:TextDescription" name="TransferObjectTable::Main::TransferOperationsDisplayed" labelExpression="Transfer operations displayed:" helpExpression="Displays the given number of transfer operations as button" valueExpression="aql:self.transferOperationsDisplayed">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectTable)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="crudOperationsDisplayed" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
