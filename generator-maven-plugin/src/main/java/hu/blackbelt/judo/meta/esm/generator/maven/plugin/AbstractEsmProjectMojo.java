@@ -87,9 +87,6 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
     @Parameter(property = "destination", defaultValue = "${project.basedir}/target/backend-project")
     private File destination;
 
-    @Parameter(property = "modelName")
-    private String modelName;
-
     @Parameter(property = "actors")
     private List<String> actors;
 
@@ -102,29 +99,20 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
     public EsmGeneratorParameter.EsmGeneratorParameterBuilder addEsmModel(EsmGeneratorParameter.EsmGeneratorParameterBuilder esmGeneratorParameterBuilder) throws MojoExecutionException {
         URI esmUri = null;
         EsmModel esmModel = null;
-        EsmModelResourceSupport esmModelResourceSupport = null;
 
         if (esm != null && !esm.trim().equals("")) {
             esmUri = getArtifact(esm).toURI();
 
-            if (modelName == null || modelName.trim().equals("")) {
-                try {
-                    esmModel = EsmModel.loadEsmModel(esmLoadArgumentsBuilder()
-                            .inputStream(
-                                    of(esmUri).orElseThrow(() ->
-                                                    new IllegalArgumentException("esmModel or esmModelSourceUri have to be defined"))
-                                            .toURL().openStream())
-                            .validateModel(false));
+            try {
+                esmModel = EsmModel.loadEsmModel(esmLoadArgumentsBuilder()
+                        .inputStream(
+                                of(esmUri).orElseThrow(() ->
+                                                new IllegalArgumentException("esmModel or esmModelSourceUri have to be defined"))
+                                        .toURL().openStream())
+                        .validateModel(false));
 
-                    esmModelResourceSupport = EsmModelResourceSupport.esmModelResourceSupportBuilder()
-                            .resourceSet(esmModel.getResourceSet())
-                            .build();
-
-                    modelName = esmModelResourceSupport.getStreamOfEsmNamespaceModel()
-                            .findFirst().orElseThrow(() -> new IllegalStateException("Cannot find Model element")).getName();
-                } catch (IOException | EsmModel.EsmValidationException e) {
-                    throw new MojoExecutionException("Could not load model: ", e);
-                }
+            } catch (IOException | EsmModel.EsmValidationException e) {
+                throw new MojoExecutionException("Could not load model: ", e);
             }
         }
         esmGeneratorParameterBuilder.esmModel(esmModel);
