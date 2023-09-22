@@ -6332,6 +6332,16 @@
             </firstModelOperations>
           </initialOperation>
         </controls>
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::OperationForm::IsBulk" labelExpression="Is bulk operation:" helpExpression="Only applicable for operations without inputs and outputs and without confirmations" isEnabledExpression="aql:self.confirmationType == ui::ConfirmationType::NONE and self.getOperationReference().getMember().input == null and self.getOperationReference().getMember().output == null" valueExpression="aql:self.isBulk" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::OperationForm)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="isBulk" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
       </groups>
       <groups name="VisualElement::OperationForm::ConfirmationCondition" labelExpression="Widget properties" domainClass="ui::OperationForm" semanticCandidateExpression="var:self" preconditionExpression="aql:self.confirmationType == ui::ConfirmationType::CONDITIONAL">
         <controls xsi:type="properties:SelectDescription" name="VisualElement::OperationForm::ConfirmationCondition" labelExpression="Confirmation condition:" helpExpression="Select a boolean attribute." valueExpression="aql:self.confirmationCondition" candidatesExpression="aql:self.getRoot().eContainer().getAllAttributes()->select(a | a.dataType.oclIsKindOf(type::BooleanType))" candidateDisplayExpression="aql:candidate.name">
