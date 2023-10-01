@@ -51,8 +51,14 @@ context ESM!OperationForm {
         message: "Mapped input of operation: " + self.getRoot().eContainer.name + "." + self.`operation` + " should have a table defined."
     }
 
+    critique MappedInputTargetHasAttributes {
+        guard: self.satisfies("MappedInputTargetTableIsDefined")
+        check: self.getOperationReference().getMember().input.target.getAllAttributes().size() > 0
+        message: "Columns are not defined for viewable table: " + self.getRoot().eContainer.name + "." + self.`operation`
+    }
+
     constraint MappedInputTargetTableHasColumn {
-        guard: self.satisfies("OperationIsValid") and self.getOperationReference().getMember().input.isDefined() and self.getOperationReference().getMember().input.target.isMapped()
+        guard: self.satisfies("MappedInputTargetHasAttributes")
         check: self.getOperationReference().getMember().input.target.table.isDefined() and self.getOperationReference().getMember().input.table.columns.notEmpty()
         message: "Columns are not defined for viewable (target defined) table: " + self.getRoot().eContainer.name + "." + self.`operation`
     }
