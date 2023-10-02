@@ -21,6 +21,7 @@ package hu.blackbelt.judo.meta.esm;
  */
 
 import com.google.common.collect.ImmutableList;
+import hu.blackbelt.judo.meta.esm.accesspoint.Access;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
 import org.slf4j.Logger;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
@@ -43,14 +44,14 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 
-import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newAccessBuilder;
-import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newActorTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.*;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
 import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newOperationBuilder;
 import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newParameterBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.*;
 import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.*;
 import static hu.blackbelt.judo.meta.esm.ui.util.builder.UiBuilders.*;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @Slf4j
 public class EsmValidationUITest {
@@ -601,6 +602,81 @@ public class EsmValidationUITest {
         runEpsilon(ImmutableList.of("MappedInputTargetTableIsDefined|Mapped input of operation: entityWithOperations.operation1 should have a table defined.",
                         "MappedInputTargetTableHasColumn|Columns are not defined for mapped input target's table: entityWithOperations.operation3",
                         "MappedInputTargetHasAttributes|Attributes are not defined for mapped input target: entityWithOperations.operation2"),
+                null);
+    }
+
+    @Test
+    void testEmptyTables() throws Exception {
+        log.info("Testing constraints: ExposedTableTargetHasAttributes, MappedInputTargetHasAttributes, ExposedTableTargetHasAttributes");
+
+        final String MODEL_NAME = "Model";
+        final String ENTITY_TYPE_NAME_1 = "E1";
+        final String ENTITY_TYPE_NAME_2 = "E2";
+        final String ACTOR_TYPE_NAME = "Actor";
+
+        StringType string = newStringTypeBuilder().withName("string")
+                .withMaxLength(256)
+                .build();
+
+        ActorType actor = newActorTypeBuilder()
+                .withName(ACTOR_TYPE_NAME)
+                .withRealm("sandbox")
+                .build();
+
+        final EntityType e1 = newEntityTypeBuilder()
+                .withName(ENTITY_TYPE_NAME_1)
+                .withCreateable(false)
+                .withUpdateable(false)
+                .withDeleteable(false)
+                .build();
+        e1.setMappedEntity(e1);
+        final EntityType e2 = newEntityTypeBuilder()
+                .withName(ENTITY_TYPE_NAME_2)
+                .withCreateable(false)
+                .withUpdateable(false)
+                .withDeleteable(false)
+                .build();
+        e2.setMappedEntity(e2);
+
+        OneWayRelationMember relation = newOneWayRelationMemberBuilder().withName("e2s").withTarget(e2).withUpper(-1).build();
+        relation.setBinding(relation);
+
+        useEntityType(e1).withRelations(relation).build();
+
+        Access access1 = newAccessBuilder().withName("e1")
+                .withTarget(e1)
+                .withLower(0)
+                .withUpper(-1)
+                .withCreateable(true)
+                .withTargetDefinedCRUD(false)
+                .build();
+
+        useActorType(actor).withAccesses(access1).build();
+
+        TransferObjectForm form1 = newTransferObjectFormBuilder().withName("formE1").withComponents(newGroupBuilder().withName("empty").withLabel("empty").build()).build();
+        TransferObjectView view1 = newTransferObjectViewBuilder().withName("viewE1").withComponents(
+                newGroupBuilder().withName("empty")
+                        .withLabel("empty")
+                        .withComponents(
+                                newTabularReferenceFieldBuilder().withName("tableWithNoColumns").withRelationFeature(relation).build()
+                        )
+                        .build()).build();
+        TransferObjectTable table1 = newTransferObjectTableBuilder().withName("table1").build();
+
+        TransferObjectForm form2 = newTransferObjectFormBuilder().withName("formE2").withComponents(newGroupBuilder().withName("empty").withLabel("empty").build()).build();
+        TransferObjectView view2 = newTransferObjectViewBuilder().withName("viewE2").withComponents(newGroupBuilder().withName("empty").withLabel("empty").build()).build();
+        TransferObjectTable table2 = newTransferObjectTableBuilder().withName("table2").build();
+
+        useEntityType(e1).withView(view1).withForm(form1).withTable(table1).build();
+        useEntityType(e2).withView(view2).withForm(form2).withTable(table2).build();
+
+        final Model model = newModelBuilder().withName(MODEL_NAME)
+                .withElements(actor, e1, string, e2).build();
+
+        esmModel.addContent(model);
+
+        runEpsilon(ImmutableList.of("ExposedTableTargetHasAttributes|Columns are not defined for the viewable table of E1",
+                        "ExposedTableTargetHasAttributes|Columns are not defined for viewable table: E1.e2s"),
                 null);
     }
 
