@@ -51,8 +51,11 @@ public class EsmProjectGenerateMojo extends AbstractEsmProjectMojo {
     @Parameter(property = "helpers")
     private List<String> helpers = new ArrayList<>();
 
-    @Parameter(property="parameterFile", defaultValue = "judo.properties")
-    private File parameterFile;
+    @Parameter(property="parameterFiles", defaultValue = "judo.versions.properties,generator.parameters.properties")
+    private List<File> parameterFiles;
+
+    @Parameter(property="variablePrecedence", defaultValue = "projectProperties,templateVariables,propertiesFiles,environmentVariables,systemProperties")
+    private List<String> variablePrecedence;
 
     @Parameter(property="templateParameters")
     private HashMap<String, String> templateParameters;
@@ -69,14 +72,21 @@ public class EsmProjectGenerateMojo extends AbstractEsmProjectMojo {
     @Parameter(property="scanPackages")
     private List<String> scanPackages;
 
+
+    LinkedHashMap<String, URI> uriMap = new LinkedHashMap<>();
+
     @Override
-    public void performExecutionOnEsmParameters(EsmGeneratorParameter.EsmGeneratorParameterBuilder esmGeneratorParameterBuilder) throws Exception {
-        LinkedHashMap<String, URI> uriMap = new LinkedHashMap<>();
+    public Map<String, URI> provideUriMap() throws MojoExecutionException {
         if (uris != null) {
             for (String uri : uris) {
                 uriMap.put(uri, getResolvedTemplateDirectory(uri).toURI());
             }
         }
+        return uriMap;
+    }
+
+    @Override
+    public void performExecutionOnEsmParameters(EsmGeneratorParameter.EsmGeneratorParameterBuilder esmGeneratorParameterBuilder) throws Exception {
 
         Collection<Class> resolvedHelpers = new HashSet<>();
         for (String helperClass : helpers) {
@@ -121,21 +131,54 @@ public class EsmProjectGenerateMojo extends AbstractEsmProjectMojo {
             }
         }
 
-        Map<String, Object> extras = project.getProperties().entrySet().stream().collect(
-                Collectors.toMap(
-                        e -> String.valueOf(e.getKey()),
-                        e -> e.getValue(),
-                        (prev, next) -> next, HashMap::new
-                ));
+        Map<String, Object> extras = new LinkedHashMap<>();
 
-        extras.putAll(repoSession.getConfigProperties());
-        if (parameterFile != null && parameterFile.exists()) {
-            Properties prop = new Properties();
-            prop.load(new FileReader(parameterFile, Charsets.UTF_8));
-            extras.putAll(Maps.fromProperties(prop));
+
+        for (String precedence : variablePrecedence) {
+
+            if (precedence.equalsIgnoreCase("environmentVariables")) {
+                extras.putAll(generalizeTemplateVariableNames(System.getenv().entrySet().stream().collect(
+                        Collectors.toMap(
+                                e -> String.valueOf(e.getKey()),
+                                e -> e.getValue(),
+                                (prev, next) -> next, HashMap::new
+                        ))));
+            } else if (precedence.equalsIgnoreCase("systemVariables")) {
+                extras.putAll(generalizeTemplateVariableNames(System.getenv().entrySet().stream().collect(
+                        Collectors.toMap(
+                                e -> String.valueOf(e.getKey()),
+                                e -> e.getValue(),
+                                (prev, next) -> next, HashMap::new
+                        ))));
+            } else if (precedence.equalsIgnoreCase("projectProperties")) {
+                extras.putAll(generalizeTemplateVariableNames(project.getProperties().entrySet().stream().collect(
+                        Collectors.toMap(
+                                e -> String.valueOf(e.getKey()),
+                                e -> (String) e.getValue(),
+                                (prev, next) -> next, HashMap::new
+                        ))));
+
+            } else if (precedence.equalsIgnoreCase("propertiesFiles")) {
+                if (parameterFiles != null && parameterFiles.size() > 0) {
+                    for (File parameterFile : parameterFiles) {
+                        if (parameterFile != null) {
+                            if (!parameterFile.exists()) {
+                                parameterFile = new File(destination, parameterFile.getName());
+                            }
+                            if (parameterFile.exists()) {
+                                Properties prop = new Properties();
+                                prop.load(new FileReader(parameterFile, Charsets.UTF_8));
+                                extras.putAll(generalizeTemplateVariableNames(Maps.fromProperties(prop)));
+                            } else {
+                                getLog().warn("File is missing:" + parameterFile.getAbsolutePath());
+                            }
+                        }
+                    }
+                }
+            } else if (precedence.equalsIgnoreCase("templateVariables")) {
+                extras.putAll(generalizeTemplateVariableNames(templateParameters));
+            }
         }
-        extras.putAll(templateParameters);
-
 
         esmGeneratorParameterBuilder.generatorContext(ModelGenerator.createGeneratorContext(
                         ModelGenerator.CreateGeneratorContextArgument.builder()
@@ -149,4 +192,16 @@ public class EsmProjectGenerateMojo extends AbstractEsmProjectMojo {
 
         EsmGenerator.generateToDirectory(esmGeneratorParameterBuilder);
     }
+
+
+    private Map<String, String> generalizeTemplateVariableNames(Map<String, String> parametrers) {
+        return parametrers.entrySet().stream().collect(
+                Collectors.toMap(
+                        e -> EsmGenerator.generalizeName(String.valueOf(e.getKey())),
+                        e -> e.getValue(),
+                        (prev, next) -> next, HashMap::new
+                ));
+    }
+
+
 }

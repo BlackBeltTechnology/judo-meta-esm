@@ -85,7 +85,7 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
     private String esm;
 
     @Parameter(property = "destination", defaultValue = "${project.basedir}/target/backend-project")
-    private File destination;
+    protected File destination;
 
     @Parameter(property = "actors")
     private List<String> actors;
@@ -95,6 +95,7 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
 
     public abstract void performExecutionOnEsmParameters(EsmGeneratorParameter.EsmGeneratorParameterBuilder builder) throws Exception;
 
+    public abstract Map<String, URI> provideUriMap() throws MojoExecutionException;
 
     public EsmGeneratorParameter.EsmGeneratorParameterBuilder addEsmModel(EsmGeneratorParameter.EsmGeneratorParameterBuilder esmGeneratorParameterBuilder) throws MojoExecutionException {
         URI esmUri = null;
@@ -122,10 +123,12 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
     @Override
     public void execute() throws MojoExecutionException, MojoFailureException {
 
+        Map<String, URI> uriMap = provideUriMap();
+
         // Needed for to access project's dependencies.
         // Info: http://blog.chalda.cz/2018/02/17/Maven-plugin-and-fight-with-classloading.html
         try {
-            setContextClassLoader();
+            setContextClassLoader(uriMap);
         } catch (Exception e) {
             throw new MojoExecutionException("Failed to set classloader", e);
         }
@@ -151,7 +154,7 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
     }
 
 
-    private void setContextClassLoader() throws DependencyResolutionRequiredException, MalformedURLException {
+    private void setContextClassLoader(Map<String, URI> uriMap) throws DependencyResolutionRequiredException, MalformedURLException, MojoExecutionException {
         // Project dependencies
         for (Object mavenCompilePath : project.getCompileClasspathElements()) {
             String currentPathProcessed = (String) mavenCompilePath;
@@ -167,6 +170,13 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
         final ClassRealm classRealm = pluginDescriptor.getClassRealm();
         for (URL url : classRealm.getURLs()) {
             classPathUrls.add(url);
+        }
+
+        // Add extra URI's
+        if (uriMap != null) {
+            for (URI uri : uriMap.values()) {
+                classPathUrls.add(uri.toURL());
+            }
         }
 
         URL[] urlsForClassLoader = classPathUrls.toArray(new URL[classPathUrls.size()]);
