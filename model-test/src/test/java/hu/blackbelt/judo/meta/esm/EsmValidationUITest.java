@@ -41,6 +41,7 @@ import org.junit.jupiter.api.*;
 
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.List;
 
 import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newAccessBuilder;
 import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newActorTypeBuilder;
@@ -499,16 +500,15 @@ public class EsmValidationUITest {
                 null);
     }
 
+
     @Test
     void testOperationInputTargetHasTableOrTableColumns() throws Exception {
         log.info("Testing constraints: MappedInputTargetTableIsDefined, MappedInputTargetHasAttribute, MappedInputTargetTableHasColumn");
-
 
         // Mapped entity without table
         EntityType entity1 = newEntityTypeBuilder().withName("entity1").build();
         useEntityType(entity1)
                 .withMapping(newMappingBuilder().withTarget(entity1).build())
-                //.withTable(newTransferObjectTableBuilder().withName("entityTable").withLabel("table").build())
                 .withForm(newTransferObjectFormBuilder().withName("entity1Form").build())
                 .build();
 
@@ -522,7 +522,7 @@ public class EsmValidationUITest {
 
         OperationForm opForm1 = newOperationFormBuilder().withName(operation1.getName()).withOperation(operation1.getName()).withLabel("OP1").build();
 
-        // Mapped entity with table
+        // Mapped entity with table withoutAttribute
         EntityType entity2 = newEntityTypeBuilder().withName("entity2").build();
         useEntityType(entity2)
                 .withMapping(newMappingBuilder().withTarget(entity2).build())
@@ -540,6 +540,38 @@ public class EsmValidationUITest {
 
         OperationForm opForm2 = newOperationFormBuilder().withName(operation2.getName()).withOperation(operation2.getName()).withLabel("OP2").build();
 
+        // Mapped entity with table withAttributes
+        StringType str = newStringTypeBuilder()
+                .withName("String")
+                .withMaxLength(256)
+                .build();
+        DataMember name = newDataMemberBuilder()
+                .withName("name")
+                .withDataType(str)
+                .withMemberType(MemberType.STORED)
+                .build();
+        useDataMember(name)
+                .withBinding(name)
+                .build();
+
+        EntityType entity3 = newEntityTypeBuilder().withName("entity3").build();
+        useEntityType(entity3)
+                .withMapping(newMappingBuilder().withTarget(entity3).build())
+                .withAttributes(name)
+                .withTable(newTransferObjectTableBuilder().withName("entity3Table").withLabel("entity3Table").build())
+                .withForm(newTransferObjectFormBuilder().withName("entity3Form").build())
+                .build();
+
+        Operation operation3 = newOperationBuilder().withName("operation3")
+                .withOperationType(OperationType.STATIC)
+                .withInput(newParameterBuilder().withName("input").withTarget(entity3).build())
+                .withCustomImplementation(false)
+                .withBody("//todo")
+                .withBinding("")
+                .build();
+
+        OperationForm opForm3 = newOperationFormBuilder().withName(operation3.getName()).withOperation(operation3.getName()).withLabel("OP3").build();
+
         EntityType entityWithOperations = newEntityTypeBuilder().withName("entityWithOperations").build();
         useEntityType(entityWithOperations)
                 .withMapping(newMappingBuilder().withTarget(entityWithOperations).build())
@@ -548,10 +580,11 @@ public class EsmValidationUITest {
                         .withLabel("entityWithOperationsView")
                         .withComponents(
                                 opForm1,
-                                opForm2
+                                opForm2,
+                                opForm3
                         )
                         .build())
-                .withOperations(operation1, operation2)
+                .withOperations(operation1, operation2, operation3)
                 .build();
 
         ActorType actor = newActorTypeBuilder()
@@ -561,11 +594,12 @@ public class EsmValidationUITest {
 
         final Model model = newModelBuilder()
                 .withName("model")
-                .withElements(Arrays.asList(entity1, entity2, entityWithOperations, actor))
+                .withElements(Arrays.asList(str, entity1, entity2, entity3, entityWithOperations, actor))
                 .build();
 
         esmModel.addContent(model);
-        runEpsilon(ImmutableList.of("MappedInputTargetTableIsDefined|Mapped input of operation: entityWithOperations.operation1 should have a table defined."),
+        runEpsilon(ImmutableList.of("MappedInputTargetTableIsDefined|Mapped input of operation: entityWithOperations.operation1 should have a table defined.",
+                        "MappedInputTargetTableHasColumn|Columns are not defined for mapped input target's table: entityWithOperations.operation3"),
                 ImmutableList.of("MappedInputTargetHasAttributes|Columns are not defined for viewable table: entityWithOperations.operation2"));
     }
 
