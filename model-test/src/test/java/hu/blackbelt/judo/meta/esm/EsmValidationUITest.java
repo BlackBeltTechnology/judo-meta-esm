@@ -599,7 +599,8 @@ public class EsmValidationUITest {
 
         esmModel.addContent(model);
         runEpsilon(ImmutableList.of("MappedInputTargetTableIsDefined|Mapped input of operation: entityWithOperations.operation1 should have a table defined.",
-                        "MappedInputTargetTableHasColumn|Columns are not defined for mapped input target's table: entityWithOperations.operation3"),
+                        "MappedInputTargetTableHasColumn|Columns are not defined for mapped input target's table: entityWithOperations.operation3",
+                        "MappedInputTargetTableHasColumn|Columns are not defined for mapped input target's table: entityWithOperations.operation2"),
                 ImmutableList.of("MappedInputTargetHasAttributes|Attributes are not defined for mapped input target: entityWithOperations.operation2"));
     }
 

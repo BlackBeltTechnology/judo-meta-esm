@@ -1,7 +1,7 @@
 context ESM!TransferObjectTable {
     
     constraint ExposedTransferObjectTableHasColumns {
-        guard: self.satisfies("ExposedTableTargetHasAttributes")
+        guard: ESM!Access.all().exists(a | a.upper <> 1 and a.eContainer.kind == ESM!ActorKind#HUMAN and a.target == self.eContainer)
         check: self.columns.notEmpty()
         message: "Columns are not defined for the viewable table of " + self.eContainer.name + ". (" +  
           ESM!Access.all().select(a | a.upper <> 1 and a.eContainer.kind == ESM!ActorKind#HUMAN and a.target == self.eContainer)
@@ -13,4 +13,6 @@ context ESM!TransferObjectTable {
         check: self.eContainer.getAllAttributes().size() > 0
         message: "Columns are not defined for the viewable table of " + self.eContainer.name
     }
+
 }
+
