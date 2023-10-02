@@ -76,6 +76,7 @@
 		<logback-test-config>${maven.multiModuleProjectDirectory}/logback-test.xml</logback-test-config>
 		<tycho-version>4.0.2</tycho-version>
 		<slf4j-version>2.0.7</slf4j-version>
+		<logback-version>1.4.11</logback-version>
 
 		<surefire-version>3.1.2</surefire-version>
 
@@ -579,7 +580,13 @@
 			<dependency>
 				<groupId>ch.qos.logback</groupId>
 				<artifactId>logback-classic</artifactId>
-				<version>1.4.11</version>
+				<version>${logback-version}</version>
+				<exclusions>
+					<exclusion>
+						<artifactId>slf4j-api</artifactId>
+						<groupId>org.slf4j</groupId>
+					</exclusion>
+				</exclusions>
 			</dependency>
 
 		</dependencies>
