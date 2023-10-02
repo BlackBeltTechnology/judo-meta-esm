@@ -13,6 +13,4 @@ context ESM!TransferObjectTable {
         check: self.eContainer.getAllAttributes().size() > 0
         message: "Columns are not defined for the viewable table of " + self.eContainer.name
     }
-
 }
-

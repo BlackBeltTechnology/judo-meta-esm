@@ -62,5 +62,4 @@ context ESM!OperationForm {
         check: self.getOperationReference().getMember().input.target.getAllAttributes().size() > 0
         message: "Attributes are not defined for mapped input target: " + self.getRoot().eContainer.name + "." + self.`operation`
     }
-
 }
