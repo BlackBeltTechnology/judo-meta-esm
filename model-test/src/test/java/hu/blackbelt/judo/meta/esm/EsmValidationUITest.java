@@ -21,6 +21,7 @@ package hu.blackbelt.judo.meta.esm;
  */
 
 import com.google.common.collect.ImmutableList;
+import hu.blackbelt.judo.meta.esm.type.NumericType;
 import org.slf4j.Logger;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
@@ -40,14 +41,15 @@ import org.junit.jupiter.api.*;
 
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.List;
 
 import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newAccessBuilder;
 import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newActorTypeBuilder;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
 import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newOperationBuilder;
+import static hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders.newParameterBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.*;
-import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newBooleanTypeBuilder;
-import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
+import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.*;
 import static hu.blackbelt.judo.meta.esm.ui.util.builder.UiBuilders.*;
 
 @Slf4j
@@ -496,6 +498,109 @@ public class EsmValidationUITest {
         esmModel.addContent(model);
         runEpsilon(ImmutableList.of("ExposedTransferObjectTableHasColumns|Columns are not defined for the viewable table of object. (actor.objects)"),
                 null);
+    }
+
+
+    @Test
+    void testOperationInputTargetHasTableOrTableColumns() throws Exception {
+        log.info("Testing constraints: MappedInputTargetTableIsDefined, MappedInputTargetHasAttributes, MappedInputTargetTableHasColumn");
+
+        // Mapped entity without table
+        EntityType entity1 = newEntityTypeBuilder().withName("entity1").build();
+        useEntityType(entity1)
+                .withMapping(newMappingBuilder().withTarget(entity1).build())
+                .withForm(newTransferObjectFormBuilder().withName("entity1Form").build())
+                .build();
+
+        Operation operation1 = newOperationBuilder().withName("operation1")
+                .withOperationType(OperationType.STATIC)
+                .withInput(newParameterBuilder().withName("input").withTarget(entity1).build())
+                .withCustomImplementation(false)
+                .withBody("// ignored")
+                .withBinding("")
+                .build();
+
+        OperationForm opForm1 = newOperationFormBuilder().withName(operation1.getName()).withOperation(operation1.getName()).withLabel("OP1").build();
+
+        // Mapped entity with table withoutAttribute
+        EntityType entity2 = newEntityTypeBuilder().withName("entity2").build();
+        useEntityType(entity2)
+                .withMapping(newMappingBuilder().withTarget(entity2).build())
+                .withTable(newTransferObjectTableBuilder().withName("entity2Table").withLabel("entity2Table").build())
+                .withForm(newTransferObjectFormBuilder().withName("entity2Form").build())
+                .build();
+
+        Operation operation2 = newOperationBuilder().withName("operation2")
+                .withOperationType(OperationType.STATIC)
+                .withInput(newParameterBuilder().withName("input").withTarget(entity2).build())
+                .withCustomImplementation(false)
+                .withBody("// ignored")
+                .withBinding("")
+                .build();
+
+        OperationForm opForm2 = newOperationFormBuilder().withName(operation2.getName()).withOperation(operation2.getName()).withLabel("OP2").build();
+
+        // Mapped entity with table withAttributes
+        StringType str = newStringTypeBuilder()
+                .withName("String")
+                .withMaxLength(256)
+                .build();
+        DataMember name = newDataMemberBuilder()
+                .withName("name")
+                .withDataType(str)
+                .withMemberType(MemberType.STORED)
+                .build();
+        useDataMember(name)
+                .withBinding(name)
+                .build();
+
+        EntityType entity3 = newEntityTypeBuilder().withName("entity3").build();
+        useEntityType(entity3)
+                .withMapping(newMappingBuilder().withTarget(entity3).build())
+                .withAttributes(name)
+                .withTable(newTransferObjectTableBuilder().withName("entity3Table").withLabel("entity3Table").build())
+                .withForm(newTransferObjectFormBuilder().withName("entity3Form").build())
+                .build();
+
+        Operation operation3 = newOperationBuilder().withName("operation3")
+                .withOperationType(OperationType.STATIC)
+                .withInput(newParameterBuilder().withName("input").withTarget(entity3).build())
+                .withCustomImplementation(false)
+                .withBody("// ignored")
+                .withBinding("")
+                .build();
+
+        OperationForm opForm3 = newOperationFormBuilder().withName(operation3.getName()).withOperation(operation3.getName()).withLabel("OP3").build();
+
+        EntityType entityWithOperations = newEntityTypeBuilder().withName("entityWithOperations").build();
+        useEntityType(entityWithOperations)
+                .withMapping(newMappingBuilder().withTarget(entityWithOperations).build())
+                .withView(newTransferObjectViewBuilder()
+                        .withName("entityWithOperationsView")
+                        .withLabel("entityWithOperationsView")
+                        .withComponents(
+                                opForm1,
+                                opForm2,
+                                opForm3
+                        )
+                        .build())
+                .withOperations(operation1, operation2, operation3)
+                .build();
+
+        ActorType actor = newActorTypeBuilder()
+                .withName("actor")
+                .withKind(ActorKind.HUMAN)
+                .build();
+
+        final Model model = newModelBuilder()
+                .withName("model")
+                .withElements(Arrays.asList(str, entity1, entity2, entity3, entityWithOperations, actor))
+                .build();
+
+        esmModel.addContent(model);
+        runEpsilon(ImmutableList.of("MappedInputTargetTableIsDefined|Mapped input of operation: entityWithOperations.operation1 should have a table defined.",
+                        "MappedInputTargetTableHasColumn|Columns are not defined for mapped input target's table: entityWithOperations.operation3"),
+                ImmutableList.of("MappedInputTargetHasAttributes|Columns are not defined for viewable table: entityWithOperations.operation2"));
     }
 
     @Test
