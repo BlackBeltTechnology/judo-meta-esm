@@ -105,7 +105,9 @@ public class EsmValidationTypeTest {
 
         esmModel.addContent(model);
 
-        runEpsilon(ImmutableList.of("MaxLengthIsNotTooLarge|MaxLength must be less than/equals to 4000: " + str.getName()), null);
+        runEpsilon(ImmutableList.of(),
+                ImmutableList.of("MaxLengthIsNotTooLarge|MaxLength is recommended to be less than/equals to 4000: " + str.getName(),
+                        "AtLeastOneActorIsDefined|At least one Actor should be defined."));
     }
 
     @Test
