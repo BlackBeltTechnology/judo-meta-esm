@@ -503,7 +503,7 @@ public class EsmValidationUITest {
 
     @Test
     void testOperationInputTargetHasTableOrTableColumns() throws Exception {
-        log.info("Testing constraints: MappedInputTargetTableIsDefined, MappedInputTargetHasAttribute, MappedInputTargetTableHasColumn");
+        log.info("Testing constraints: MappedInputTargetTableIsDefined, MappedInputTargetHasAttributes, MappedInputTargetTableHasColumn");
 
         // Mapped entity without table
         EntityType entity1 = newEntityTypeBuilder().withName("entity1").build();
@@ -516,7 +516,7 @@ public class EsmValidationUITest {
                 .withOperationType(OperationType.STATIC)
                 .withInput(newParameterBuilder().withName("input").withTarget(entity1).build())
                 .withCustomImplementation(false)
-                .withBody("//todo")
+                .withBody("// ignored")
                 .withBinding("")
                 .build();
 
@@ -534,7 +534,7 @@ public class EsmValidationUITest {
                 .withOperationType(OperationType.STATIC)
                 .withInput(newParameterBuilder().withName("input").withTarget(entity2).build())
                 .withCustomImplementation(false)
-                .withBody("//todo")
+                .withBody("// ignored")
                 .withBinding("")
                 .build();
 
@@ -566,7 +566,7 @@ public class EsmValidationUITest {
                 .withOperationType(OperationType.STATIC)
                 .withInput(newParameterBuilder().withName("input").withTarget(entity3).build())
                 .withCustomImplementation(false)
-                .withBody("//todo")
+                .withBody("// ignored")
                 .withBinding("")
                 .build();
 
