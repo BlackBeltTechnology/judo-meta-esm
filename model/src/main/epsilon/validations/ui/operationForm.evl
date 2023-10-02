@@ -51,4 +51,16 @@ context ESM!OperationForm {
         message: "Mapped input of operation: " + self.getRoot().eContainer.name + "." + self.`operation` + " should have a table defined."
     }
 
+    constraint MappedInputTargetTableHasColumn {
+        guard: self.satisfies("MappedInputTargetHasAttributes")
+        check: self.getOperationReference().getMember().input.target.table.columns.notEmpty()
+        message: "Columns are not defined for mapped input target's table: " + self.getRoot().eContainer.name + "." + self.`operation`
+    }
+
+    constraint MappedInputTargetHasAttributes {
+        guard: self.satisfies("MappedInputTargetTableIsDefined")
+        check: self.getOperationReference().getMember().input.target.getAllAttributes().size() > 0
+        message: "Attributes are not defined for mapped input target: " + self.getRoot().eContainer.name + "." + self.`operation`
+    }
+
 }
