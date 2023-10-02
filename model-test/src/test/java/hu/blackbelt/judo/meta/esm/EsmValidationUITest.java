@@ -187,8 +187,7 @@ public class EsmValidationUITest {
                 "OperationIsValid|Operation: operation3 of operation form M::entityType::form::opForm must belong to the root type: entityType",
                 "DataFeatureInTableIsValid|Attribute: attribute3 of data column M::entityType::table::attribute3 must belong to the root type: entityType",
                 "DataFeatureIsValid|Attribute: attribute3 of data field M::entityType::view::group1::dataField must belong to the root type: entityType",
-                "RelationFeatureIsValid|Reference: relation3 of reference field M::entityType::view::group1::group2::refField must belong to the root type: entityType",
-                "ExposedTargetDefinedTableHasColumns|Columns are not defined for viewable (target defined) table: entityType.relation3"),
+                "RelationFeatureIsValid|Reference: relation3 of reference field M::entityType::view::group1::group2::refField must belong to the root type: entityType"),
                 ImmutableList.of(
                         "RelationFeatureTargetShouldHaveTableIfTargetDefinedTabular|Relation feature of target defined tabular: refField should reference a transfer object type with table.",
                         "AtLeastOneActorIsDefined|At least one Actor should be defined."));
@@ -601,8 +600,8 @@ public class EsmValidationUITest {
         esmModel.addContent(model);
         runEpsilon(ImmutableList.of("MappedInputTargetTableIsDefined|Mapped input of operation: entityWithOperations.operation1 should have a table defined.",
                         "MappedInputTargetTableHasColumn|Columns are not defined for mapped input target's table: entityWithOperations.operation3",
-                        "MappedInputTargetTableHasColumn|Columns are not defined for mapped input target's table: entityWithOperations.operation2"),
-                ImmutableList.of("MappedInputTargetHasAttributes|Attributes are not defined for mapped input target: entityWithOperations.operation2"));
+                        "MappedInputTargetHasAttributes|Attributes are not defined for mapped input target: entityWithOperations.operation2"),
+                null);
     }
 
     @Test
