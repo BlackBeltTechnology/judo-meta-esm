@@ -528,7 +528,6 @@ public class EsmValidationUITest {
         useEntityType(entity2)
                 .withMapping(newMappingBuilder().withTarget(entity2).build())
                 .withTable(newTransferObjectTableBuilder().withName("entity2Table").withLabel("entity2Table").build())
-                .withForm(newTransferObjectFormBuilder().withName("entity2Form").build())
                 .build();
 
         Operation operation2 = newOperationBuilder().withName("operation2")
@@ -560,7 +559,6 @@ public class EsmValidationUITest {
                 .withMapping(newMappingBuilder().withTarget(entity3).build())
                 .withAttributes(name)
                 .withTable(newTransferObjectTableBuilder().withName("entity3Table").withLabel("entity3Table").build())
-                .withForm(newTransferObjectFormBuilder().withName("entity3Form").build())
                 .build();
 
         Operation operation3 = newOperationBuilder().withName("operation3")
