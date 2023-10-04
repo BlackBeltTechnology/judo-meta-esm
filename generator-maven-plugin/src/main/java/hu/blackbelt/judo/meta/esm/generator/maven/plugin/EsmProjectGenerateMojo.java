@@ -51,7 +51,7 @@ public class EsmProjectGenerateMojo extends AbstractEsmProjectMojo {
     @Parameter(property = "helpers")
     private List<String> helpers = new ArrayList<>();
 
-    @Parameter(property="parameterFiles", defaultValue = "judo.versions.properties,generator.parameters.properties")
+    @Parameter(property="parameterFiles", defaultValue = "judo-version.properties,generator-parameter.properties")
     private List<File> parameterFiles;
 
     @Parameter(property="variablePrecedence", defaultValue = "projectProperties,templateVariables,propertiesFiles,environmentVariables,systemProperties")
