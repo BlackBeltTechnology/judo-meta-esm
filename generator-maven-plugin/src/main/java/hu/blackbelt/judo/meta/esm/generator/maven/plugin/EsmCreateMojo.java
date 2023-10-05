@@ -27,12 +27,13 @@ import hu.blackbelt.judo.generator.commons.TemplateHelperFinder;
 import hu.blackbelt.judo.meta.esm.generator.engine.EsmGenerator;
 import hu.blackbelt.judo.meta.esm.generator.engine.EsmGeneratorParameter;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
+import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.MojoFailureException;
-import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.plugins.annotations.ResolutionScope;
+import org.apache.commons.text.StringSubstitutor;
 
 import java.io.File;
 import java.io.FileReader;
@@ -45,50 +46,58 @@ import java.util.stream.Collectors;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.LoadArguments.esmLoadArgumentsBuilder;
 
 @Mojo(name = "create",
-        defaultPhase = LifecyclePhase.GENERATE_RESOURCES,
+        requiresProject = false,
         requiresDependencyResolution = ResolutionScope.NONE)
 public class EsmCreateMojo extends AbstractEsmProjectMojo {
 
-    @Parameter(property = "modelName", required = true)
+    @Parameter(name = "modelName", property = "modelName", required = true)
     private String modelName;
 
-    @Parameter(property = "groupId", required = true)
+    @Parameter(name = "groupId", property = "projectGroupId", required = true)
     private String groupId;
 
-    @Parameter(property = "version", defaultValue = "1.0.0-SNAPSHOT")
+    @Parameter(name = "version", property = "projectVersion", defaultValue = "1.0.0-SNAPSHOT")
     private String version;
 
-    @Parameter(property = "type", defaultValue = "fullstack-project")
+    @Parameter(name = "type", property = "projectType", defaultValue = "fullstack-project")
     private String type;
 
-    @Parameter(property = "uris", defaultValue = "mvn:hu.blackbelt.judo.template:judo-esm-fullstack-project-template-common:${judo-esm-fullstack-project-template-version}," +
+    @Parameter(name = "uris", property = "projectUris", defaultValue = "mvn:hu.blackbelt.judo.template:judo-esm-fullstack-project-template-common:${judo-esm-fullstack-project-template-version}," +
             "mvn:hu.blackbelt.judo.template:judo-esm-fullstack-project-template-root:${judo-esm-fullstack-project-template-version}")
     private List<String> uris = new ArrayList<>();
 
-    @Parameter(property = "helpers")
+    @Parameter(name = "helpers", property = "projectHelpers")
     private List<String> helpers = new ArrayList<>();
 
+    @Parameter(name = "versionProperties", property = "versionProperties", defaultValue = "./judo-version.properties")
+    protected File versionProperties;
 
-    @Parameter(property = "parameterDirectory", defaultValue = "${project.basedir}")
-    protected File parameterDirectory;
-
-    @Parameter(property="parameterFiles", defaultValue = "judo-version.properties")
-    private List<File> parameterFiles;
-
-    @Parameter(property="contextAccessor")
+    @Parameter(name = "contextAccessor", property = "contextAccessor")
     private String contextAccessor;
 
-    @Parameter(property="scanDependencies", defaultValue = "true")
+    @Parameter(name = "scanDependencies", property = "scanDependencies", defaultValue = "true")
     private Boolean scanDependencies;
 
-    @Parameter(property="validateChecksum", defaultValue = "true")
+    @Parameter(name = "validateChecksum", property = "validateChecksum", defaultValue = "true")
     private Boolean validateChecksum;
 
-    @Parameter(property="scanPackages")
+    @Parameter(name = "scanPackages", property="scanPackages")
     private List<String> scanPackages;
 
+    @Parameter(name = "modelDirectory", property = "modelDirectory", defaultValue = "./model")
+    protected File modelDirectory;
+
+    @Parameter(name = "destination", property = "projectDestination", defaultValue = "./")
+    protected File destination;
 
     LinkedHashMap<String, URI> uriMap = new LinkedHashMap<>();
+
+    Map<String, Object> judoVersionProperties = new LinkedHashMap<>();
+
+    @Override
+    public File getDestination() {
+        return destination;
+    }
 
     @Override
     public void execute() throws MojoExecutionException, MojoFailureException {
@@ -97,10 +106,49 @@ public class EsmCreateMojo extends AbstractEsmProjectMojo {
                     .inputStream(this.getClass().getClassLoader().getResource("DefaultModel.model").openStream())
                     .validateModel(false));
 
-            esmModel.saveEsmModel();
+            if (!modelDirectory.exists()) {
+                modelDirectory.mkdirs();
+            }
+            File modelFile = new File(modelDirectory, modelName + ".model");
+            EsmModelResourceSupport esmModelResourceSupport =
+                    EsmModelResourceSupport.esmModelResourceSupportBuilder()
+                            .resourceSet(esmModel.getResourceSet())
+                            .uri(esmModel.getUri())
+                            .build();
+            esmModelResourceSupport.getStreamOfEsmNamespaceModel().findFirst().orElseThrow().setName(modelName);
+            esmModel.saveEsmModel(EsmModel.SaveArguments.esmSaveArgumentsBuilder()
+                            .file(modelFile)
+                    .build());
+            esm = modelFile.getAbsolutePath();
         } catch (IOException | EsmModel.EsmValidationException e) {
             throw new MojoExecutionException("Could not load model: ", e);
         }
+
+        if (versionProperties.exists()) {
+            Properties prop = new Properties();
+            try {
+                prop.load(new FileReader(versionProperties, Charsets.UTF_8));
+            } catch (IOException e) {
+                throw new MojoExecutionException("Could not load properties file: " + versionProperties.getAbsolutePath(), e);
+            }
+            List<String> newUris = new ArrayList<>();
+            for (String uri : uris) {
+                newUris.add(StringSubstitutor.replace(uri, prop));
+            }
+            uris.clear();
+            uris.addAll(newUris);
+            for (String uri : newUris) {
+                getLog().info("URI: " + uri);
+            }
+            judoVersionProperties.putAll(generalizeTemplateVariableNames(Maps.fromProperties(prop)));
+        } else {
+            throw new MojoExecutionException("Could not load " + versionProperties.getAbsolutePath());
+        }
+        judoVersionProperties.put("createdModelName", modelName);
+        judoVersionProperties.put("groupId", groupId);
+        judoVersionProperties.put("version", version);
+
+        // judoVersionProperties.forEach((k, v) -> getLog().info(k + ": " + v));
 
         super.execute();
     }
@@ -161,29 +209,6 @@ public class EsmCreateMojo extends AbstractEsmProjectMojo {
             }
         }
 
-        Map<String, Object> extras = new LinkedHashMap<>();
-        if (parameterFiles != null && parameterFiles.size() > 0) {
-            for (File parameterFile : parameterFiles) {
-                if (parameterFile != null) {
-                    if (!parameterFile.exists() && parameterDirectory != null) {
-                        parameterFile = new File(parameterDirectory, parameterFile.getName());
-                    }
-                    if (!parameterFile.exists()) {
-                        parameterFile = new File(destination, parameterFile.getName());
-                    }
-                    if (parameterFile.exists()) {
-                        Properties prop = new Properties();
-                        prop.load(new FileReader(parameterFile, Charsets.UTF_8));
-                        extras.putAll(generalizeTemplateVariableNames(Maps.fromProperties(prop)));
-                    } else {
-                        getLog().warn("File is missing:" + parameterFile.getAbsolutePath());
-                    }
-                }
-            }
-        }
-        extras.put("modelName", modelName);
-        extras.put("groupId", groupId);
-        extras.put("version", version);
 
         esmGeneratorParameterBuilder.generatorContext(ModelGenerator.createGeneratorContext(
                         ModelGenerator.CreateGeneratorContextArgument.builder()
@@ -193,7 +218,7 @@ public class EsmCreateMojo extends AbstractEsmProjectMojo {
                                 .contextAccessor(contextAccessorClass.get())
                                 .build()))
                 .validateChecksum(validateChecksum)
-                .extraContextVariables(() -> extras);
+                .extraContextVariables(() -> judoVersionProperties);
 
         EsmGenerator.generateToDirectory(esmGeneratorParameterBuilder);
     }

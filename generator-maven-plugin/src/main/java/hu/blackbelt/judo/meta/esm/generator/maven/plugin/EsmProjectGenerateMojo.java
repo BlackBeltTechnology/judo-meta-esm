@@ -44,13 +44,14 @@ public class EsmProjectGenerateMojo extends AbstractEsmProjectMojo {
     @Parameter(property = "type", defaultValue = "fullstack-project")
     private String type;
 
+    @Parameter(name = "destination", property = "destination", defaultValue = "${project.basedir}/target/backend-project")
+    protected File destination;
 
     @Parameter(property = "uris")
     private List<String> uris = new ArrayList<>();
 
     @Parameter(property = "helpers")
     private List<String> helpers = new ArrayList<>();
-
 
     @Parameter(property = "parameterDirectory", defaultValue = "${project.basedir}/target/backend-project")
     protected File parameterDirectory;
@@ -87,6 +88,11 @@ public class EsmProjectGenerateMojo extends AbstractEsmProjectMojo {
             }
         }
         return uriMap;
+    }
+
+    @Override
+    public File getDestination() {
+        return destination;
     }
 
     @Override
@@ -183,7 +189,9 @@ public class EsmProjectGenerateMojo extends AbstractEsmProjectMojo {
                     }
                 }
             } else if (precedence.equalsIgnoreCase("templateVariables")) {
-                extras.putAll(generalizeTemplateVariableNames(templateParameters));
+                if (templateParameters != null) {
+                    extras.putAll(generalizeTemplateVariableNames(templateParameters));
+                }
             }
         }
 
@@ -202,7 +210,7 @@ public class EsmProjectGenerateMojo extends AbstractEsmProjectMojo {
 
 
     private Map<String, String> generalizeTemplateVariableNames(Map<String, String> parametrers) {
-        return parametrers.entrySet().stream().collect(
+        return parametrers.entrySet().stream().filter(e -> e.getKey() != null && e.getValue() != null).collect(
                 Collectors.toMap(
                         e -> EsmGenerator.generalizeName(String.valueOf(e.getKey())),
                         e -> e.getValue(),

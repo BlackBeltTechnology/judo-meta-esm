@@ -82,10 +82,7 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
     private PluginDescriptor pluginDescriptor;
 
     @Parameter(property = "esm")
-    private String esm;
-
-    @Parameter(property = "destination", defaultValue = "${project.basedir}/target/backend-project")
-    protected File destination;
+    public String esm;
 
     @Parameter(property = "actors")
     private List<String> actors;
@@ -96,6 +93,8 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
     public abstract void performExecutionOnEsmParameters(EsmGeneratorParameter.EsmGeneratorParameterBuilder builder) throws Exception;
 
     public abstract Map<String, URI> provideUriMap() throws MojoExecutionException;
+
+    public abstract File getDestination();
 
     public EsmGeneratorParameter.EsmGeneratorParameterBuilder addEsmModel(EsmGeneratorParameter.EsmGeneratorParameterBuilder esmGeneratorParameterBuilder) throws MojoExecutionException {
         URI esmUri = null;
@@ -137,8 +136,8 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
         addEsmModel(esmGeneratorParameterBuilder);
 
         esmGeneratorParameterBuilder
-                .targetDirectoryResolver(() -> destination)
-                .actorTypeTargetDirectoryResolver(a -> destination)
+                .targetDirectoryResolver(() -> getDestination())
+                .actorTypeTargetDirectoryResolver(a -> getDestination())
                 .actorTypePredicate(a -> actors == null || actors.isEmpty() || actors.contains(a.getFQName()));
 
         try {
