@@ -41,7 +41,7 @@ import java.util.stream.Collectors;
 public class EsmProjectGenerateMojo extends AbstractEsmProjectMojo {
 
 
-    @Parameter(property = "type", required = true)
+    @Parameter(property = "type", defaultValue = "fullstack-project")
     private String type;
 
 
@@ -50,6 +50,10 @@ public class EsmProjectGenerateMojo extends AbstractEsmProjectMojo {
 
     @Parameter(property = "helpers")
     private List<String> helpers = new ArrayList<>();
+
+
+    @Parameter(property = "parameterDirectory", defaultValue = "${project.basedir}/target/backend-project")
+    protected File parameterDirectory;
 
     @Parameter(property="parameterFiles", defaultValue = "judo-version.properties,generator-parameter.properties")
     private List<File> parameterFiles;
@@ -162,6 +166,9 @@ public class EsmProjectGenerateMojo extends AbstractEsmProjectMojo {
                 if (parameterFiles != null && parameterFiles.size() > 0) {
                     for (File parameterFile : parameterFiles) {
                         if (parameterFile != null) {
+                            if (!parameterFile.exists() && parameterDirectory != null) {
+                                parameterFile = new File(parameterDirectory, parameterFile.getName());
+                            }
                             if (!parameterFile.exists()) {
                                 parameterFile = new File(destination, parameterFile.getName());
                             }

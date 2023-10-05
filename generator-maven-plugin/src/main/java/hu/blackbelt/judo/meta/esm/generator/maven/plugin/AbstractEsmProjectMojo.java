@@ -100,7 +100,6 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
     public EsmGeneratorParameter.EsmGeneratorParameterBuilder addEsmModel(EsmGeneratorParameter.EsmGeneratorParameterBuilder esmGeneratorParameterBuilder) throws MojoExecutionException {
         URI esmUri = null;
         EsmModel esmModel = null;
-
         if (esm != null && !esm.trim().equals("")) {
             esmUri = getArtifact(esm).toURI();
 
