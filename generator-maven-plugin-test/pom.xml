@@ -81,7 +81,7 @@
 
                     <execution>
                         <id>execute-esm-test-model-from-file</id>
-                        <phase>generate-test-resources</phase>
+                        <phase>process-test-resources</phase>
                         <goals>
                             <goal>generate</goal>
                         </goals>
@@ -99,14 +99,13 @@
                                 <artifactId>${project.artifactId}</artifactId>
                                 <version>${project.version}</version>
                                 <projectPostfix>-custom</projectPostfix>
-                                <languages></languages>
                             </templateParameters>
                         </configuration>
                     </execution>
 
                     <execution>
                         <id>execute-psm-checksum-from-file</id>
-                        <phase>generate-test-resources</phase>
+                        <phase>process-test-resources</phase>
                         <goals>
                             <goal>checksum</goal>
                         </goals>
@@ -119,7 +118,7 @@
 
                     <execution>
                         <id>execute-esm-test-model-from-artifact</id>
-                        <phase>generate-test-resources</phase>
+                        <phase>process-test-resources</phase>
                         <goals>
                             <goal>generate</goal>
                         </goals>
@@ -141,7 +140,7 @@
 
                     <execution>
                         <id>execute-esm-test-model-from-artifact-singleclient</id>
-                        <phase>generate-test-resources</phase>
+                        <phase>process-test-resources</phase>
                         <goals>
                             <goal>generate</goal>
                         </goals>
