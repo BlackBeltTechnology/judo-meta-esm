@@ -209,7 +209,7 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
             // The file should exists, but we never know.
             File file = resolutionResult.getArtifact().getFile();
             if (file == null || !file.exists()) {
-                getLog().warn("Artifact " + url.toString() + " has no attached file. Its content will not be copied in the target model directory.");
+                throw new MojoExecutionException("Artifact " + url.toString() + " has no attached file. Its content will not be copied in the target model directory.");
             }
 
             if (subUrl.equals("")) {
@@ -218,7 +218,7 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
                 if (file.isDirectory()) {
                     File ret = new File(file, subUrl);
                     if (!ret.exists()) {
-                        getLog().warn("File " + ret.toString() + " does not exists.");
+                        throw new MojoExecutionException("File " + ret.toString() + " does not exists.");
                     }
                     return ret;
                 // Extract file from JAR or ZIP
@@ -238,7 +238,7 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
         } else {
             File file = new File(url);
             if (file == null || !file.exists()) {
-                getLog().warn("File " + url.toString() + " does not exists.");
+                throw new MojoExecutionException("File " + url.toString() + " does not exists.");
             }
             return file;
         }
@@ -345,7 +345,7 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
             // The file should exists, but we never know.
             File file = resolutionResult.getArtifact().getFile();
             if (file == null || !file.exists()) {
-                getLog().warn("Artifact " + url.toString() + " has no attached file. Its content will not be copied in the target model directory.");
+                throw new MojoExecutionException("Artifact " + url.toString() + " has no attached file. Its content will not be copied in the target model directory.");
             }
 
             if (!file.getName().toLowerCase().endsWith(".jar") &&
@@ -370,7 +370,7 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
         } else {
             File file = new File(url);
             if (file == null || !file.exists() || !file.isDirectory()) {
-                getLog().warn("Directory " + url.toString() + " does not existt.");
+                throw new MojoExecutionException("Directory " + url.toString() + " does not existt.");
             }
             return file;
         }

@@ -44,7 +44,7 @@ public class EsmProjectGenerateMojo extends AbstractEsmProjectMojo {
     @Parameter(property = "type", defaultValue = "fullstack-project")
     private String type;
 
-    @Parameter(name = "destination", property = "destination", defaultValue = "${project.basedir}/target/backend-project")
+    @Parameter(name = "destination", property = "destination", defaultValue = "${project.basedir}/target/fullstack-project")
     protected File destination;
 
     @Parameter(property = "uris")
@@ -53,10 +53,10 @@ public class EsmProjectGenerateMojo extends AbstractEsmProjectMojo {
     @Parameter(property = "helpers")
     private List<String> helpers = new ArrayList<>();
 
-    @Parameter(property = "parameterDirectory", defaultValue = "${project.basedir}/target/backend-project")
+    @Parameter(property = "parameterDirectory", defaultValue = "${project.basedir}/target/fullstack-project")
     protected File parameterDirectory;
 
-    @Parameter(property="parameterFiles", defaultValue = "judo-version.properties,generator-parameter.properties")
+    @Parameter(property="parameterFiles", defaultValue = "judo-version.properties,generator-paramete    r.properties")
     private List<File> parameterFiles;
 
     @Parameter(property="variablePrecedence", defaultValue = "projectProperties,templateVariables,propertiesFiles,environmentVariables,systemProperties")
