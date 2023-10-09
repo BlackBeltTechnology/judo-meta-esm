@@ -82,13 +82,7 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
     private PluginDescriptor pluginDescriptor;
 
     @Parameter(property = "esm")
-    private String esm;
-
-    @Parameter(property = "destination", defaultValue = "${project.basedir}/target/backend-project")
-    private File destination;
-
-    @Parameter(property = "modelName")
-    private String modelName;
+    public String esm;
 
     @Parameter(property = "actors")
     private List<String> actors;
@@ -98,33 +92,26 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
 
     public abstract void performExecutionOnEsmParameters(EsmGeneratorParameter.EsmGeneratorParameterBuilder builder) throws Exception;
 
+    public abstract Map<String, URI> provideUriMap() throws MojoExecutionException;
+
+    public abstract File getDestination();
 
     public EsmGeneratorParameter.EsmGeneratorParameterBuilder addEsmModel(EsmGeneratorParameter.EsmGeneratorParameterBuilder esmGeneratorParameterBuilder) throws MojoExecutionException {
         URI esmUri = null;
         EsmModel esmModel = null;
-        EsmModelResourceSupport esmModelResourceSupport = null;
-
         if (esm != null && !esm.trim().equals("")) {
             esmUri = getArtifact(esm).toURI();
 
-            if (modelName == null || modelName.trim().equals("")) {
-                try {
-                    esmModel = EsmModel.loadEsmModel(esmLoadArgumentsBuilder()
-                            .inputStream(
-                                    of(esmUri).orElseThrow(() ->
-                                                    new IllegalArgumentException("esmModel or esmModelSourceUri have to be defined"))
-                                            .toURL().openStream())
-                            .validateModel(false));
+            try {
+                esmModel = EsmModel.loadEsmModel(esmLoadArgumentsBuilder()
+                        .inputStream(
+                                of(esmUri).orElseThrow(() ->
+                                                new IllegalArgumentException("esmModel or esmModelSourceUri have to be defined"))
+                                        .toURL().openStream())
+                        .validateModel(false));
 
-                    esmModelResourceSupport = EsmModelResourceSupport.esmModelResourceSupportBuilder()
-                            .resourceSet(esmModel.getResourceSet())
-                            .build();
-
-                    modelName = esmModelResourceSupport.getStreamOfEsmNamespaceModel()
-                            .findFirst().orElseThrow(() -> new IllegalStateException("Cannot find Model element")).getName();
-                } catch (IOException | EsmModel.EsmValidationException e) {
-                    throw new MojoExecutionException("Could not load model: ", e);
-                }
+            } catch (IOException | EsmModel.EsmValidationException e) {
+                throw new MojoExecutionException("Could not load model: ", e);
             }
         }
         esmGeneratorParameterBuilder.esmModel(esmModel);
@@ -134,10 +121,12 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
     @Override
     public void execute() throws MojoExecutionException, MojoFailureException {
 
+        Map<String, URI> uriMap = provideUriMap();
+
         // Needed for to access project's dependencies.
         // Info: http://blog.chalda.cz/2018/02/17/Maven-plugin-and-fight-with-classloading.html
         try {
-            setContextClassLoader();
+            setContextClassLoader(uriMap);
         } catch (Exception e) {
             throw new MojoExecutionException("Failed to set classloader", e);
         }
@@ -147,8 +136,8 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
         addEsmModel(esmGeneratorParameterBuilder);
 
         esmGeneratorParameterBuilder
-                .targetDirectoryResolver(() -> destination)
-                .actorTypeTargetDirectoryResolver(a -> destination)
+                .targetDirectoryResolver(() -> getDestination())
+                .actorTypeTargetDirectoryResolver(a -> getDestination())
                 .actorTypePredicate(a -> actors == null || actors.isEmpty() || actors.contains(a.getFQName()));
 
         try {
@@ -163,7 +152,7 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
     }
 
 
-    private void setContextClassLoader() throws DependencyResolutionRequiredException, MalformedURLException {
+    private void setContextClassLoader(Map<String, URI> uriMap) throws DependencyResolutionRequiredException, MalformedURLException, MojoExecutionException {
         // Project dependencies
         for (Object mavenCompilePath : project.getCompileClasspathElements()) {
             String currentPathProcessed = (String) mavenCompilePath;
@@ -179,6 +168,13 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
         final ClassRealm classRealm = pluginDescriptor.getClassRealm();
         for (URL url : classRealm.getURLs()) {
             classPathUrls.add(url);
+        }
+
+        // Add extra URI's
+        if (uriMap != null) {
+            for (URI uri : uriMap.values()) {
+                classPathUrls.add(uri.toURL());
+            }
         }
 
         URL[] urlsForClassLoader = classPathUrls.toArray(new URL[classPathUrls.size()]);
@@ -213,28 +209,36 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
             // The file should exists, but we never know.
             File file = resolutionResult.getArtifact().getFile();
             if (file == null || !file.exists()) {
-                getLog().warn("Artifact " + url.toString() + " has no attached file. Its content will not be copied in the target model directory.");
+                throw new MojoExecutionException("Artifact " + url.toString() + " has no attached file. Its content will not be copied in the target model directory.");
             }
 
             if (subUrl.equals("")) {
                 return file;
             } else {
+                if (file.isDirectory()) {
+                    File ret = new File(file, subUrl);
+                    if (!ret.exists()) {
+                        throw new MojoExecutionException("File " + ret.toString() + " does not exists.");
+                    }
+                    return ret;
                 // Extract file from JAR or ZIP
-                File fileFromArchive = null;
-                try {
-                    fileFromArchive = getFileFromArchive(file, subUrl);
-                } catch (IOException e) {
-                    throw new MojoExecutionException("Could not decompress: " + fileFromArchive.getAbsolutePath() + " file: " + fileFromArchive);
+                } else {
+                    File fileFromArchive = null;
+                    try {
+                        fileFromArchive = getFileFromArchive(file, subUrl);
+                    } catch (IOException e) {
+                        throw new MojoExecutionException("Could not decompress: " + file.getAbsolutePath() + " file: " + subUrl);
+                    }
+                    if (fileFromArchive == null || !fileFromArchive.exists()) {
+                        throw new MojoExecutionException("File " + subUrl + " does not exists in " + file.getAbsolutePath());
+                    }
+                    return fileFromArchive;
                 }
-                if (fileFromArchive == null || !fileFromArchive.exists()) {
-                    throw new MojoExecutionException("File " + subUrl + " does not exists in " + file.getAbsolutePath());
-                }
-                return fileFromArchive;
             }
         } else {
             File file = new File(url);
             if (file == null || !file.exists()) {
-                getLog().warn("File " + url.toString() + " does not exists.");
+                throw new MojoExecutionException("File " + url.toString() + " does not exists.");
             }
             return file;
         }
@@ -341,7 +345,7 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
             // The file should exists, but we never know.
             File file = resolutionResult.getArtifact().getFile();
             if (file == null || !file.exists()) {
-                getLog().warn("Artifact " + url.toString() + " has no attached file. Its content will not be copied in the target model directory.");
+                throw new MojoExecutionException("Artifact " + url.toString() + " has no attached file. Its content will not be copied in the target model directory.");
             }
 
             if (!file.getName().toLowerCase().endsWith(".jar") &&
@@ -366,7 +370,7 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
         } else {
             File file = new File(url);
             if (file == null || !file.exists() || !file.isDirectory()) {
-                getLog().warn("Directory " + url.toString() + " does not existt.");
+                throw new MojoExecutionException("Directory " + url.toString() + " does not existt.");
             }
             return file;
         }

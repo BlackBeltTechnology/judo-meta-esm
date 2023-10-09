@@ -22,17 +22,36 @@ package hu.blackbelt.judo.meta.esm.generator.maven.plugin;
 
 import hu.blackbelt.judo.meta.esm.generator.engine.EsmGenerator;
 import hu.blackbelt.judo.meta.esm.generator.engine.EsmGeneratorParameter;
+import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
+import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.plugins.annotations.ResolutionScope;
+
+import java.io.File;
+import java.net.URI;
+import java.util.Map;
 
 @Mojo(name = "checksum",
         defaultPhase = LifecyclePhase.GENERATE_RESOURCES,
         requiresDependencyResolution = ResolutionScope.COMPILE)
 public class EsmProjectCalculateChecksumMojo extends AbstractEsmProjectMojo {
 
+    @Parameter(name = "destination", property = "projectDestination", defaultValue = "${project.basedir}")
+    protected File destination;
+
     @Override
     public void performExecutionOnEsmParameters(EsmGeneratorParameter.EsmGeneratorParameterBuilder psmGeneratorParameterBuilder) throws Exception {
         EsmGenerator.recalculateChecksumForDirectory(psmGeneratorParameterBuilder);
+    }
+
+    @Override
+    public Map<String, URI> provideUriMap() throws MojoExecutionException {
+        return null;
+    }
+
+    @Override
+    public File getDestination() {
+        return destination;
     }
 }
