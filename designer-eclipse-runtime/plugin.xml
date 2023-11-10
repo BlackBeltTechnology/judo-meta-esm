@@ -10,6 +10,13 @@
 	            class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.JudoProjectNature">
 	        </run>
 	    </runtime>
+	    <requires-nature
+	            id="org.eclipse.jdt.core.javanature">
+	    </requires-nature>
+	    <requires-nature
+	            id="org.eclipse.sirius.nature.modelingproject">
+	    </requires-nature>
+
 	</extension>
 
 	<extension point="org.eclipse.ui.perspectives">

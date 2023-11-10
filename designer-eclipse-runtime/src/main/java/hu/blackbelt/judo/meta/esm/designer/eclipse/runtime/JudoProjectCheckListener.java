@@ -48,13 +48,44 @@ public class JudoProjectCheckListener implements IResourceChangeListener {
             event.getDelta().accept(new IResourceDeltaVisitor() {
                 public boolean visit(final IResourceDelta delta) throws CoreException {
                     IResource resource = delta.getResource();
-                    if (((resource.getType() & IResource.PROJECT) != 0)
-                            && resource.getProject().isOpen()
-                            && delta.getKind() == IResourceDelta.CHANGED
-                            && ((delta.getFlags() & IResourceDelta.OPEN) != 0)) {
+                    
+                    
+                    if ((resource.getType() & IResource.PROJECT) != 0) {
+                        boolean isFlagNoChange = delta.getFlags() == IResourceDelta.NO_CHANGE;
+                        boolean isFlagOpen = (delta.getFlags() & IResourceDelta.OPEN) != 0;
+                        boolean isFlagChange = (delta.getFlags() & IResourceDelta.CHANGED) != 0;
+                        boolean isFlagAdded = (delta.getFlags() & IResourceDelta.ADDED) != 0;
+                        boolean isFlagRemoved = (delta.getFlags() & IResourceDelta.REMOVED) != 0;
+                        boolean isFlagContent = (delta.getFlags() & IResourceDelta.CONTENT) != 0;
+                        boolean isFlagMovedFrom = (delta.getFlags() & IResourceDelta.MOVED_FROM) != 0;
+                        boolean isFlagMovedTo = (delta.getFlags() & IResourceDelta.MOVED_TO) != 0;
+                        boolean isFlagCopiedFrom = (delta.getFlags() & IResourceDelta.COPIED_FROM) != 0;
+                        boolean isFlagSynced = (delta.getFlags() & IResourceDelta.SYNC) != 0;
+                        boolean isFlagType = (delta.getFlags() & IResourceDelta.TYPE) != 0;
+                        
+                        boolean isKindNoChange = delta.getKind() == IResourceDelta.NO_CHANGE;
+                        boolean isKindOpen = (delta.getKind() & IResourceDelta.OPEN) != 0;
+                        boolean isKindChange = (delta.getKind() & IResourceDelta.CHANGED) != 0;
+                        boolean isKindAdded = (delta.getKind() & IResourceDelta.ADDED) != 0;
+                        boolean isKindRemoved = (delta.getKind() & IResourceDelta.REMOVED) != 0;
+                        boolean isKindContent = (delta.getKind() & IResourceDelta.CONTENT) != 0;
+                        boolean isKindMovedFrom = (delta.getKind() & IResourceDelta.MOVED_FROM) != 0;
+                        boolean isKindMovedTo = (delta.getKind() & IResourceDelta.MOVED_TO) != 0;
+                        boolean isKindCopiedFrom = (delta.getKind() & IResourceDelta.COPIED_FROM) != 0;
+                        boolean isKindSynced = (delta.getKind() & IResourceDelta.SYNC) != 0;
+                        boolean isKindType = (delta.getKind() & IResourceDelta.TYPE) != 0;
+                        
+                        
+                        boolean isProjectAvailable = resource.getProject() != null;
+                        //boolean isProjectOpen = isProjectAvailable && resource.getProject().isOpen();
 
-                        IProject project = (IProject) resource;
-                        processProject(project);
+                        boolean closingProject = isFlagOpen && isKindChange;
+                        boolean openingProject = !isFlagOpen && isKindChange;
+                        
+                        if (!isFlagNoChange && (openingProject || isKindAdded)) {
+                          IProject project = (IProject) resource;
+                          processProject(project);                        	
+                        }
                     }
                     return true;
                 }

@@ -83,7 +83,7 @@ import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport.LoadArguments;
 public class JudoModelingProjectWorkspaceConfigurator {
 
     private IProject project;
-    private IProgressMonitor progressMonitor;
+    private IProgressMonitor parentProgressMonitor;
     private ProjectCreationData projectCreationData;
     boolean deleteOnError = false;
 
@@ -102,9 +102,9 @@ public class JudoModelingProjectWorkspaceConfigurator {
         }
 
         if (progressMonitor == null) {
-            this.progressMonitor = new NullProgressMonitor();
+            this.parentProgressMonitor = new NullProgressMonitor();
         } else {
-            this.progressMonitor = progressMonitor;
+            this.parentProgressMonitor = progressMonitor;
         }
 
         this.projectCreationData = data;
@@ -119,82 +119,89 @@ public class JudoModelingProjectWorkspaceConfigurator {
 
     private void configureProject() throws Exception {
         try {
+            SubMonitor progressMonitor = SubMonitor.convert(parentProgressMonitor, 100);
+        	boolean newProject = false;
             if (project == null) {
+            	newProject = true;
                 project = ModelingProjectManager.INSTANCE.createNewModelingProject(projectCreationData.getProjectName(), null, true,
-                        progressMonitor);
-            } else {
-                if (!project.isOpen()) {
-                    SubMonitor sub = SubMonitor.convert(progressMonitor, 100);
-                    project.open(sub);
-                }
+                		progressMonitor.split(10));
             }
-
-            URI modelUri = loadOrCreateEsmModelFile();
+            URI modelUri = loadOrCreateEsmModelFile(progressMonitor.split(10));
             if (modelUri != null) {
-                processProjectFiles();
-                fixProjectName();
+                processProjectFiles(progressMonitor.split(10));
+                fixProjectName(progressMonitor.split(10));
 
-                processExcludeFilter(project, "target", false, false, true, false, true, true);
-                processExcludeFilter(project, "build", false, false, true, false, true, true);
-                processExcludeFilter(project, "HornetqJournalStore", false, false, true, false, true, true);
-                processExcludeFilter(project, "hsqldb", false, false, true, false, true, true);
-                processExcludeFilter(project, "ObjectStore", false, false, true, false, true, true);
-                processExcludeFilter(project, ".nodejs", false, false, true, false, true, true);
-                processExcludeFilter(project, "node_modules", false, false, true, false, true, true);
+                processExcludeFilter(project, "target", false, false, true, false, true, true, progressMonitor.split(1));
+                processExcludeFilter(project, "build", false, false, true, false, true, true, progressMonitor.split(1));
+                processExcludeFilter(project, "HornetqJournalStore", false, false, true, false, true, true, progressMonitor.split(1));
+                processExcludeFilter(project, "hsqldb", false, false, true, false, true, true, progressMonitor.split(1));
+                processExcludeFilter(project, "ObjectStore", false, false, true, false, true, true, progressMonitor.split(1));
+                processExcludeFilter(project, ".nodejs", false, false, true, false, true, true, progressMonitor.split(1));
+                processExcludeFilter(project, "node_modules", false, false, true, false, true, true, progressMonitor.split(1));
 
-                processExcludeFilter(project, "*-esm.model", false, false, true, true, false, true);
-                processExcludeFilter(project, "*-ui.model", false, false, true, true, false, true);
-                processExcludeFilter(project, "*-keycloak.model", false, false, true, true, false, true);
-                processExcludeFilter(project, "*-asm.model", false, false, true, true, false, true);
-                processExcludeFilter(project, "*-psm.model", false, false, true, true, false, true);
-                processExcludeFilter(project, "*-expression.model", false, false, true, true, false, true);
-                processExcludeFilter(project, "*-measure.model", false, false, true, true, false, true);
-                processExcludeFilter(project, "*-script.model", false, false, true, true, false, true);
-                processExcludeFilter(project, "*-rdbms_*.model", false, false, true, true, false, true);
-                processExcludeFilter(project, "*-psm2asm.model", false, false, true, true, false, true);
-                processExcludeFilter(project, "*-psm2measure.model", false, false, true, true, false, true);
-                processExcludeFilter(project, "*-asm2keycloak.model", false, false, true, true, false, true);
-                processExcludeFilter(project, "*-asm2rdbms_*.model", false, false, true, true, false, true);
+                processExcludeFilter(project, "*-esm.model", false, false, true, true, false, true, progressMonitor.split(1));
+                processExcludeFilter(project, "*-ui.model", false, false, true, true, false, true, progressMonitor.split(1));
+                processExcludeFilter(project, "*-keycloak.model", false, false, true, true, false, true, progressMonitor.split(1));
+                processExcludeFilter(project, "*-asm.model", false, false, true, true, false, true, progressMonitor.split(1));
+                processExcludeFilter(project, "*-psm.model", false, false, true, true, false, true, progressMonitor.split(1));
+                processExcludeFilter(project, "*-expression.model", false, false, true, true, false, true, progressMonitor.split(1));
+                processExcludeFilter(project, "*-measure.model", false, false, true, true, false, true, progressMonitor.split(1));
+                processExcludeFilter(project, "*-script.model", false, false, true, true, false, true, progressMonitor.split(1));
+                processExcludeFilter(project, "*-rdbms_*.model", false, false, true, true, false, true, progressMonitor.split(1));
+                processExcludeFilter(project, "*-psm2asm.model", false, false, true, true, false, true, progressMonitor.split(1));
+                processExcludeFilter(project, "*-psm2measure.model", false, false, true, true, false, true, progressMonitor.split(1));
+                processExcludeFilter(project, "*-asm2keycloak.model", false, false, true, true, false, true, progressMonitor.split(1));
+                processExcludeFilter(project, "*-asm2rdbms_*.model", false, false, true, true, false, true, progressMonitor.split(1));
 
                 ModelingProject nature = (ModelingProject) project.getNature(ModelingProject.NATURE_ID);
-                processProjectNatures();
+                processProjectNatures(progressMonitor.split(10));
+                if (newProject) {
+                    project.open(progressMonitor.split(10));
+                }
 
-                project.open(progressMonitor);
-                Session session = nature.getSession();
-
-                addResourceToRepresentation(modelUri, session);
-                findAndAddViewpoint(session);
-                DRepresentation representation = createRepresentation(session);
-                DialectUIManager.INSTANCE.openEditor(session, representation, progressMonitor);
-
-                saveSessionAndRefresh(session);            	
+                if (project.isOpen()) {
+	                Session session = nature.getSession();
+	                if (session == null) {
+	                	session = ModelingProjectManager.INSTANCE.createLocalRepresentationsFile(project, progressMonitor.split(10));
+	                }
+	                if (session != null) {
+		                addResourceToRepresentation(modelUri, session, progressMonitor.split(10));
+		                findAndAddViewpoint(session, progressMonitor.split(10));
+		                DRepresentation representation = createRepresentation(session, progressMonitor.split(10));
+		                DialectUIManager.INSTANCE.openEditor(session, representation, progressMonitor.split(10));
+		
+		                saveSessionAndRefresh(session, progressMonitor.split(10));	                	
+	                }
+	
+                }
             }
-
+            progressMonitor.setWorkRemaining(0);
         } catch (Exception e) {
             if (deleteOnError) {
                 project.delete(true, null);
                 project = null;
                 throw e;
             }
-        }
+        }       
     }
 
-    private void fixProjectName() throws CoreException {
+    private void fixProjectName(SubMonitor progressMonitor) throws CoreException {
         final IProjectDescription desc = project.getDescription();
 
-        if (!projectCreationData.getProjectName().equals(desc.getName())) {
-            desc.setName(projectCreationData.getProjectName());
-            desc.setLocationURI(desc.getLocationURI());
-            project.move(desc, false, progressMonitor);
-        }
+//        if (!projectCreationData.getProjectName().equals(desc.getName())) {
+//            desc.setName(projectCreationData.getProjectName());
+//            desc.setLocationURI(desc.getLocationURI());
+//            project.move(desc, true, progressMonitor);
+//        }
+        progressMonitor.setWorkRemaining(0);
     }
 
-    private void saveSessionAndRefresh(Session session) throws CoreException {
+    private void saveSessionAndRefresh(Session session, IProgressMonitor progressMonitor) throws CoreException {
         session.save(progressMonitor);
         project.refreshLocal(IResource.DEPTH_INFINITE, progressMonitor);
     }
 
-    private DRepresentation createRepresentation(Session session) throws Exception {
+    private DRepresentation createRepresentation(Session session, IProgressMonitor progressMonitor) throws Exception {
         EObject rootObject = session.getSemanticResources().iterator().next().getContents().get(0);
         Collection<RepresentationDescription> descriptions = DialectManager.INSTANCE
                 .getAvailableRepresentationDescriptions(session.getSelectedViewpoints(false), rootObject);
@@ -232,7 +239,7 @@ public class JudoModelingProjectWorkspaceConfigurator {
         return representation;
     }
 
-    private void findAndAddViewpoint(Session session) throws Exception {
+    private void findAndAddViewpoint(Session session, IProgressMonitor progressMonitor) throws Exception {
         Set<Viewpoint> availableViewpoints = ViewpointSelection.getViewpoints("model");
         if (availableViewpoints.isEmpty()) {
             throw new Exception("Could not found viewport for model file extension ");
@@ -249,23 +256,24 @@ public class JudoModelingProjectWorkspaceConfigurator {
         domain.getCommandStack().execute(command);
     }
 
-    private void addResourceToRepresentation(URI modelUri, Session session) {
+    private void addResourceToRepresentation(URI modelUri, Session session, IProgressMonitor progressMonitor) {
+    	
         AddSemanticResourceCommand addCommandToSession = new AddSemanticResourceCommand(session, modelUri,
                 progressMonitor);
         session.getTransactionalEditingDomain().getCommandStack().execute(addCommandToSession);
         session.save(progressMonitor);
     }
 
-    private IFolder createFolder() throws CoreException {
+    private IFolder createFolder(SubMonitor progressMonitor) throws CoreException {
         IFolder folder = project.getFolder("model");
         if (!folder.exists()) {
-            folder.create(true, true, progressMonitor);
+            folder.create(true, true, progressMonitor.split(1));
         }
         return folder;
     }
 
 
-    private void processProjectNatures() throws CoreException {
+    private void processProjectNatures(SubMonitor progressMonitor) throws CoreException {
 
         IProjectDescription description = project.getDescription();
 
@@ -279,9 +287,9 @@ public class JudoModelingProjectWorkspaceConfigurator {
         List<String> naturesToAdd = new ArrayList<String>();
 
         String[] naturesRequired = new String[] {
-                JudoProjectNature.NATURE_ID,
+                //JudoProjectNature.NATURE_ID,
                 "org.eclipse.m2e.core.maven2Nature",
-                "org.eclipse.jdt.core.javanature",
+                //"org.eclipse.jdt.core.javanature",
                 "org.eclipse.sirius.nature.modelingproject"
         };
 
@@ -300,17 +308,21 @@ public class JudoModelingProjectWorkspaceConfigurator {
 
         // validate the natures
         IWorkspace workspace = ResourcesPlugin.getWorkspace();
-        IStatus status = workspace.validateNatureSet(newNatureArray);
+        
+        if (naturesToAdd.size() > 0) {
+            IStatus status = workspace.validateNatureSet(newNatureArray);
 
-        // only apply new nature, if the status is ok
-        if (status.getCode() == IStatus.OK) {
-            description.setNatureIds(newNatureArray);
-            project.setDescription(description, null);
+            // only apply new nature, if the status is ok
+            if (status.getCode() == IStatus.OK) {
+                description.setNatureIds(newNatureArray);
+                project.setDescription(description, progressMonitor);
+            }        	
         }
+        progressMonitor.setWorkRemaining(0);
     }
 
     private void processExcludeFilter(IProject project, String directory, boolean caseSensitive, boolean regexp,
-            boolean excludeAll, boolean files, boolean folders, boolean inheritable) throws CoreException {
+            boolean excludeAll, boolean files, boolean folders, boolean inheritable, SubMonitor progressMonitor) throws CoreException {
 
         int flag = 0;
 
@@ -344,9 +356,10 @@ public class JudoModelingProjectWorkspaceConfigurator {
                 FileInfoMatcherDescription desc =
                         new FileInfoMatcherDescription("org.eclipse.ui.ide.multiFilter", filterExpression);
                 project.createFilter(flag,
-                        desc, IResource.BACKGROUND_REFRESH, null);
+                        desc, IResource.BACKGROUND_REFRESH, progressMonitor);
             }
         }
+        progressMonitor.setWorkRemaining(0);
     }
 
 
@@ -357,9 +370,9 @@ public class JudoModelingProjectWorkspaceConfigurator {
         return resourceName.matches("[_a-zA-Z0-9]*\\.model");
     }
 
-    private URI loadOrCreateEsmModelFile() throws Exception {
+    private URI loadOrCreateEsmModelFile(SubMonitor progressMonitor) throws Exception {
 
-        IFolder modelFolder = createFolder();
+        IFolder modelFolder = createFolder(progressMonitor);
 
         List<IFile> modelsFound = new ArrayList<>();
 
@@ -438,7 +451,7 @@ public class JudoModelingProjectWorkspaceConfigurator {
                         .validateModel(false)
                         .toEsmModelResourceSupportSaveArgumentsBuilder());
 
-                modelResource.delete(false, progressMonitor);
+                modelResource.delete(false, progressMonitor.split(10));
             }
             return modelUri;
 
@@ -463,11 +476,11 @@ public class JudoModelingProjectWorkspaceConfigurator {
         return data.getProjectName() + ".model";
     }
 
-    private void processProjectFiles()
+    private void processProjectFiles(SubMonitor progressMonitor)
             throws IOException, CoreException, FileNotFoundException {
 
         if (projectCreationData.getGroupId() != null && projectCreationData.getArtifactId() != null) {
-            templateFile("pom.xml", "pom.xml", null);
+            templateFile("pom.xml", "pom.xml", null, progressMonitor);
         }
 
         IFolder launcherFolder = project.getFolder("launcher");
@@ -475,19 +488,19 @@ public class JudoModelingProjectWorkspaceConfigurator {
             launcherFolder.create(false, false, progressMonitor);
         }
 
-        templateFile("Compile Model.launch", "Compile " + projectCreationData.getProjectName() + " Model.launch", launcherFolder);
-        templateFile("Generate Project.launch", "Generate " + projectCreationData.getProjectName() + ".launch", launcherFolder);
-        templateFile("Update JUDO Versions.launch", "Update " + projectCreationData.getProjectName() + " JUDO Versions.launch", launcherFolder);
-        templateFile("Update JUDO Module Versions.launch", "Update " + projectCreationData.getProjectName() + " JUDO Module Versions.launch", launcherFolder);
+        templateFile("Compile Model.launch", "Compile " + projectCreationData.getProjectName() + " Model.launch", launcherFolder, progressMonitor.split(1));
+        templateFile("Generate Project.launch", "Generate " + projectCreationData.getProjectName() + ".launch", launcherFolder, progressMonitor.split(1));
+        templateFile("Update JUDO Versions.launch", "Update " + projectCreationData.getProjectName() + " JUDO Versions.launch", launcherFolder, progressMonitor.split(1));
+        templateFile("Update JUDO Module Versions.launch", "Update " + projectCreationData.getProjectName() + " JUDO Module Versions.launch", launcherFolder, progressMonitor.split(1));
 
         IFolder mvnFolder = project.getFolder(".mvn");
         if (!mvnFolder.exists()) {
-            mvnFolder.create(false, false, progressMonitor);
+            mvnFolder.create(false, false, progressMonitor.split(1));
         }
-        templateFile("jvm.config", "jvm.config", mvnFolder);
+        templateFile("jvm.config", "jvm.config", mvnFolder, progressMonitor);
     }
 
-    private void templateFile(String template, String targetFile, IFolder target) throws CoreException, UnsupportedEncodingException {
+    private void templateFile(String template, String targetFile, IFolder target, SubMonitor progressMonitor) throws CoreException, UnsupportedEncodingException {
         IFile generatedFile;
         if (target == null) {
             generatedFile = project.getFile(targetFile);
@@ -508,7 +521,7 @@ public class JudoModelingProjectWorkspaceConfigurator {
             } else {
                 generatedFile = target.getFile(targetFile);
             }
-            generatedFile.create(new ByteArrayInputStream(templateString.getBytes("UTF-8")), true, progressMonitor);
+            generatedFile.create(new ByteArrayInputStream(templateString.getBytes("UTF-8")), true, progressMonitor.split(1));
         }
     }
 
