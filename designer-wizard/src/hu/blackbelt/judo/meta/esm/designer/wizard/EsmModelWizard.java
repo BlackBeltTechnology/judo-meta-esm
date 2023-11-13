@@ -43,7 +43,7 @@ import org.eclipse.ui.INewWizard;
 import org.eclipse.ui.IWorkbench;
 
 import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.JudoModelingProjectWorkspaceConfigurator;
-import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.versionupdater.JudoVersionUpdateLauncher;
+import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.versionupdater.JudoProjectGeneratorLauncher;
 import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.ProjectCreationData;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel.EsmValidationException;
@@ -92,7 +92,7 @@ public class EsmModelWizard extends Wizard implements INewWizard {
                                 .withArtifactId(projectName)
                                 .build();
                         configurator = JudoModelingProjectWorkspaceConfigurator.run(null, monitor, data);
-                        JudoVersionUpdateLauncher.updateVersions(configurator.getProject(), monitor);
+                        JudoProjectGeneratorLauncher.createNewProject(project, groupId, monitor);
 
                     } catch (Exception e) {
                         Activator.log.error(e, "Error on project create (creator): ");

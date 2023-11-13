@@ -26,7 +26,7 @@ import org.eclipse.core.runtime.NullProgressMonitor;
 import org.eclipse.jface.action.IAction;
 
 import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.EsmModelResolver;
-import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.versionupdater.JudoVersionUpdateLauncher;
+import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.versionupdater.JudoProjectGeneratorLauncher;
 
 public class UpdateVersionsActionDelegate extends AbstractModelActionDelegate {
 
@@ -35,7 +35,7 @@ public class UpdateVersionsActionDelegate extends AbstractModelActionDelegate {
         if (modelResolver.isResolved()) {
             if (modelResolver.isResolved()) {
                 try {
-                    JudoVersionUpdateLauncher.updateVersions(modelResolver.getProject(), new NullProgressMonitor());
+                    JudoProjectGeneratorLauncher.updateVersions(modelResolver.getProject(), new NullProgressMonitor());
                 } catch (CoreException e) {
                 }
             }

@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Properties;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -70,6 +71,7 @@ import org.eclipse.sirius.viewpoint.DRepresentation;
 import org.eclipse.sirius.viewpoint.description.RepresentationDescription;
 import org.eclipse.sirius.viewpoint.description.Viewpoint;
 
+import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.versionupdater.JudoProjectGeneratorLauncher;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel.SaveArguments;
 import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
@@ -123,12 +125,23 @@ public class JudoModelingProjectWorkspaceConfigurator {
         	boolean newProject = false;
             if (project == null) {
             	newProject = true;
+            	// Read updater maven plugin version
+            	InputStream input = this.getClass().getClassLoader().getResourceAsStream("judo-version.properties");
+            	Properties prop = new Properties();;
+            	prop.load(input);
+            	
+            	String updaterVersion = (String) prop.get("judo-version-updater-maven-plugin-version");
+            	
+            	
                 project = ModelingProjectManager.INSTANCE.createNewModelingProject(projectCreationData.getProjectName(), null, true,
                 		progressMonitor.split(10));
+
+            	if (updaterVersion != null) {
+                    JudoProjectGeneratorLauncher.createNewProject(project, updaterVersion, getProjectCreationData(), progressMonitor.split(10));            	}
+
             }
             URI modelUri = loadOrCreateEsmModelFile(progressMonitor.split(10));
             if (modelUri != null) {
-                processProjectFiles(progressMonitor.split(10));
                 fixProjectName(progressMonitor.split(10));
 
                 processExcludeFilter(project, "target", false, false, true, false, true, true, progressMonitor.split(1));
@@ -474,55 +487,6 @@ public class JudoModelingProjectWorkspaceConfigurator {
 
     private static String modelFileName(ProjectCreationData data) {
         return data.getProjectName() + ".model";
-    }
-
-    private void processProjectFiles(SubMonitor progressMonitor)
-            throws IOException, CoreException, FileNotFoundException {
-
-        if (projectCreationData.getGroupId() != null && projectCreationData.getArtifactId() != null) {
-            templateFile("pom.xml", "pom.xml", null, progressMonitor);
-        }
-
-        IFolder launcherFolder = project.getFolder("launcher");
-        if (!launcherFolder.exists()) {
-            launcherFolder.create(false, false, progressMonitor);
-        }
-
-        templateFile("Compile Model.launch", "Compile " + projectCreationData.getProjectName() + " Model.launch", launcherFolder, progressMonitor.split(1));
-        templateFile("Generate Project.launch", "Generate " + projectCreationData.getProjectName() + ".launch", launcherFolder, progressMonitor.split(1));
-        templateFile("Update JUDO Versions.launch", "Update " + projectCreationData.getProjectName() + " JUDO Versions.launch", launcherFolder, progressMonitor.split(1));
-        templateFile("Update JUDO Module Versions.launch", "Update " + projectCreationData.getProjectName() + " JUDO Module Versions.launch", launcherFolder, progressMonitor.split(1));
-
-        IFolder mvnFolder = project.getFolder(".mvn");
-        if (!mvnFolder.exists()) {
-            mvnFolder.create(false, false, progressMonitor.split(1));
-        }
-        templateFile("jvm.config", "jvm.config", mvnFolder, progressMonitor);
-    }
-
-    private void templateFile(String template, String targetFile, IFolder target, SubMonitor progressMonitor) throws CoreException, UnsupportedEncodingException {
-        IFile generatedFile;
-        if (target == null) {
-            generatedFile = project.getFile(targetFile);
-        } else {
-            generatedFile = target.getFile(targetFile);
-        }
-        if (!generatedFile.exists()) {
-            InputStream templateStream = JudoModelingProjectWorkspaceConfigurator.class.getResourceAsStream("/judo-designer-project-template/" + template);
-            String templateString = new BufferedReader(new InputStreamReader(templateStream, "UTF-8")).lines().collect(Collectors.joining(System.lineSeparator()));
-            templateString = templateString.replaceAll("__groupId__", projectCreationData.getGroupId());
-            templateString = templateString.replaceAll("__artifactId__", projectCreationData.getArtifactId());
-            templateString = templateString.replaceAll("__version__", "1.0.0-SNAPSHOT");
-            templateString = templateString.replaceAll("__modelFile__", "model/" + modelFileName(projectCreationData));
-            templateString = templateString.replaceAll("__modelName__", projectCreationData.getProjectName());
-
-            if (target == null) {
-                generatedFile = project.getFile(targetFile);
-            } else {
-                generatedFile = target.getFile(targetFile);
-            }
-            generatedFile.create(new ByteArrayInputStream(templateString.getBytes("UTF-8")), true, progressMonitor.split(1));
-        }
     }
 
     public IProject getProject() {

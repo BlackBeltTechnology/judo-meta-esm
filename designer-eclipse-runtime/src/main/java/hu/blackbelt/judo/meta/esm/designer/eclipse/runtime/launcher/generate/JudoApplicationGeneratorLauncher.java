@@ -34,7 +34,7 @@ import org.eclipse.m2e.actions.MavenLaunchConstants;
 
 import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.LaunchUtil;
 import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.MavenUtil;
-import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.versionupdater.JudoVersionUpdateLauncher;
+import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.versionupdater.JudoProjectGeneratorLauncher;
 
 @SuppressWarnings("restriction")
 public class JudoApplicationGeneratorLauncher {

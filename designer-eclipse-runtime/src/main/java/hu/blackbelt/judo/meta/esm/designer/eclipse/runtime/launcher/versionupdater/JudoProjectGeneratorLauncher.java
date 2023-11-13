@@ -38,36 +38,36 @@ import org.eclipse.m2e.actions.MavenLaunchConstants;
 import org.eclipse.ui.console.ConsolePlugin;
 import org.eclipse.ui.console.IConsole;
 
+import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.ProjectCreationData;
 import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.LaunchUtil;
 import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.MavenUtil;
 
 @SuppressWarnings("restriction")
-public class JudoVersionUpdateLauncher {
+public class JudoProjectGeneratorLauncher {
 
     public static ILaunchConfigurationType getLaunchConfigurationType() {
         return DebugPlugin.getDefault().getLaunchManager()
                   .getLaunchConfigurationType(MavenLaunchConstants.LAUNCH_CONFIGURATION_TYPE_ID);
 }
 
-    public static void updateVersions(IProject project, IProgressMonitor progress) throws CoreException {
+    public static void createNewProject(IProject project, String updaterVersion, ProjectCreationData data, IProgressMonitor progress) throws CoreException {
 
-        String[] runSteps = new String[] { "updateJudoVersions", "updateJudoModuleVersions" };
+        ILaunchConfigurationWorkingCopy config = MavenUtil
+                .launch("CreateNewProject", getLaunchConfigurationType(), project, 
+                		"hu.blackbelt.judo:judo-version-updater-maven-plugin:" + updaterVersion + ":create-judo-project -U", progress);
 
-        for (String step : runSteps) {
+        config.setAttribute(LaunchUtil.JUDO_PLATFORM_LAUNCHER_TYPE, JudoProjectGeneratorLauncher.class.getName());
+        config.setAttribute("org.eclipse.jdt.launching.VM_ARGUMENTS", "-DmodelName=" + data.getProjectName() + 
+        		" -DprojectGroupId=" + data.getGroupId() + 
+        		" -DprojectArtifactId=" + data.getArtifactId() +             		
+        		" -DprojectVersion=" + data.getVersion());
 
-            ILaunchConfigurationWorkingCopy config = MavenUtil
-                    .launch("UpdateVersions-" + step, getLaunchConfigurationType(), project, "validate -U", progress);
-
-            config.setAttribute(LaunchUtil.JUDO_PLATFORM_LAUNCHER_TYPE, JudoVersionUpdateLauncher.class.getName());
-            config.setAttribute("org.eclipse.jdt.launching.VM_ARGUMENTS", "-D" + step + "=true");
-
-            ILaunch launch = DebugUITools.buildAndLaunch(config, ILaunchManager.RUN_MODE, progress);
-            if (launch != null) {
-                while (!launch.isTerminated()) {
-                    try {
-                        Thread.sleep(100L);
-                    } catch (InterruptedException e) {
-                    }
+        ILaunch launch = DebugUITools.buildAndLaunch(config, ILaunchManager.RUN_MODE, progress);
+        if (launch != null) {
+            while (!launch.isTerminated()) {
+                try {
+                    Thread.sleep(100L);
+                } catch (InterruptedException e) {
                 }
             }
         }

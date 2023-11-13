@@ -1,4 +1,4 @@
-package hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.modelcompiler;
+package hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.generateproject;
 
 /*-
  * #%L
@@ -34,21 +34,24 @@ import org.eclipse.m2e.actions.MavenLaunchConstants;
 
 import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.LaunchUtil;
 import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.MavenUtil;
+import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.versionupdater.JudoProjectGeneratorLauncher;
 
 @SuppressWarnings("restriction")
-public class JudoModelCompilerLauncher {
+public class JudoApplicationGeneratorLauncher {
 
     public static ILaunchConfigurationType getLaunchConfigurationType() {
         return DebugPlugin.getDefault().getLaunchManager()
                   .getLaunchConfigurationType(MavenLaunchConstants.LAUNCH_CONFIGURATION_TYPE_ID);
 }
 
-    public static void compileModel(IProject project, IProgressMonitor progress) throws CoreException {
+    public static void generateApplication(IProject project, IProgressMonitor progress) throws CoreException {
 
             ILaunchConfigurationWorkingCopy config = MavenUtil
-                    .launch("CompileModel", getLaunchConfigurationType(), project, "clean install", progress);
+                    .launch("GenerateApplication", getLaunchConfigurationType(), project, "install", progress);
 
-            config.setAttribute(LaunchUtil.JUDO_PLATFORM_LAUNCHER_TYPE, JudoModelCompilerLauncher.class.getName());
+            config.setAttribute(LaunchUtil.JUDO_PLATFORM_LAUNCHER_TYPE, JudoApplicationGeneratorLauncher.class.getName());
+            config.setAttribute("org.eclipse.jdt.launching.VM_ARGUMENTS", "-DgenerateProject=true -DskipModels=true");
+
 
             //DebugUITools.launch(config, ILaunchManager.RUN_MODE);
             ILaunch launch = DebugUITools.buildAndLaunch(config, ILaunchManager.RUN_MODE, progress);
