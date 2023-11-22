@@ -36,7 +36,6 @@ import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.EsmModelResolver;
 import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.backend.JudoApplicationBackendLaunchStateTracker.IBackendStateChangeListener;
 import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.buildapplication.JudoBuildApplicationLaunchStateTracker;
 import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.buildapplication.JudoBuildApplicationLaunchStateTracker.IBuildApplicationStateChangeListener;
-import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.modelcompiler.JudoModelCompilerLauncher;
 
 public class BuildApplicationActionDelegate extends AbstractModelActionDelegate
     implements IBuildApplicationStateChangeListener, IBackendStateChangeListener, IWorkbenchWindowActionDelegate  {

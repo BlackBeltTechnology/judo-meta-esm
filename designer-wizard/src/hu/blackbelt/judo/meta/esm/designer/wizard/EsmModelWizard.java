@@ -26,6 +26,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 
+import org.eclipse.core.resources.IProject;
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.core.runtime.IStatus;
@@ -43,7 +44,7 @@ import org.eclipse.ui.INewWizard;
 import org.eclipse.ui.IWorkbench;
 
 import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.JudoModelingProjectWorkspaceConfigurator;
-import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.versionupdater.JudoVersionUpdateLauncher;
+import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.versionupdater.JudoProjectGeneratorLauncher;
 import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.ProjectCreationData;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel.EsmValidationException;
@@ -90,9 +91,10 @@ public class EsmModelWizard extends Wizard implements INewWizard {
                                 .withTemplateModel(selectedModel)
                                 .withGroupId(groupId)
                                 .withArtifactId(projectName)
+                                .withVersion("1.0.0-SNAPSHOT")
                                 .build();
                         configurator = JudoModelingProjectWorkspaceConfigurator.run(null, monitor, data);
-                        JudoVersionUpdateLauncher.updateVersions(configurator.getProject(), monitor);
+                        //JudoProjectGeneratorLauncher.createNewProject(configurator.getProject(), data, monitor);
 
                     } catch (Exception e) {
                         Activator.log.error(e, "Error on project create (creator): ");

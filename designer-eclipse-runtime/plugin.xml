@@ -10,6 +10,13 @@
 	            class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.JudoProjectNature">
 	        </run>
 	    </runtime>
+	    <requires-nature
+	            id="org.eclipse.jdt.core.javanature">
+	    </requires-nature>
+	    <requires-nature
+	            id="org.eclipse.sirius.nature.modelingproject">
+	    </requires-nature>
+
 	</extension>
 
 	<extension point="org.eclipse.ui.perspectives">
@@ -119,17 +126,6 @@
 			</action>
 
 			<action 
-				id="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.actionSets.compile"
-				class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.ModelCompileActionDelegate"
-   		        label="%menu.compile.label"
-		        icon="icons/icons8-application_2-16.png"
- 		        tooltip="%menu.compile.label"
-			    menubarPath="org.eclipse.ui.run/group"
-			    toolbarPath="Normal/additions"
-				enablesFor="1">
-			</action>
-
-			<action 
 				id="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.actionSets.validate"
 				class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.ModelValidationActionDelegate"
 				label="%menu.validate.label" 
@@ -191,15 +187,6 @@
 				class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.GenerateApplicationActionDelegate"
    		        label="%popup.generate.label"
 		        icon="icons/icons8-build-16.png"
-				menubarPath="additions" 
-				enablesFor="1">
-			</action>
-
-			<action 
-				id="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.popupMenus.compile"
-				class="hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions.ModelCompileActionDelegate"
-   		        label="%popup.compile.label"
-		        icon="icons/icons8-application_2-16.png"
 				menubarPath="additions" 
 				enablesFor="1">
 			</action>
