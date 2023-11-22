@@ -125,19 +125,9 @@ public class JudoModelingProjectWorkspaceConfigurator {
         	boolean newProject = false;
             if (project == null) {
             	newProject = true;
-            	// Read updater maven plugin version
-            	InputStream input = this.getClass().getClassLoader().getResourceAsStream("judo-version.properties");
-            	Properties prop = new Properties();;
-            	prop.load(input);
-            	
-            	String updaterVersion = (String) prop.get("judo-version-updater-maven-plugin-version");
-            	
-            	
                 project = ModelingProjectManager.INSTANCE.createNewModelingProject(projectCreationData.getProjectName(), null, true,
                 		progressMonitor.split(10));
-
-            	if (updaterVersion != null) {
-                    JudoProjectGeneratorLauncher.createNewProject(project, updaterVersion, getProjectCreationData(), progressMonitor.split(10));            	}
+                JudoProjectGeneratorLauncher.createNewProject(project, getProjectCreationData(), progressMonitor.split(10));            	
 
             }
             URI modelUri = loadOrCreateEsmModelFile(progressMonitor.split(10));

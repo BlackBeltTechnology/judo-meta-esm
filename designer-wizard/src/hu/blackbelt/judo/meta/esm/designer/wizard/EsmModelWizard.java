@@ -26,6 +26,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 
+import org.eclipse.core.resources.IProject;
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.core.runtime.IStatus;
@@ -92,7 +93,7 @@ public class EsmModelWizard extends Wizard implements INewWizard {
                                 .withArtifactId(projectName)
                                 .build();
                         configurator = JudoModelingProjectWorkspaceConfigurator.run(null, monitor, data);
-                        JudoProjectGeneratorLauncher.createNewProject(project, groupId, monitor);
+                        JudoProjectGeneratorLauncher.createNewProject(configurator.getProject(), data, monitor);
 
                     } catch (Exception e) {
                         Activator.log.error(e, "Error on project create (creator): ");

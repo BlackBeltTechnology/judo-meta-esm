@@ -16,6 +16,37 @@
 	<name>Judo :: Esm :: Model :: Designer eclipse runtime plugin</name>
 	<description>Judo ESM model designer eclipse plugin</description>
 
+	<build>
+		<plugins>
+			<plugin>
+                <groupId>com.google.code.maven-replacer-plugin</groupId>
+                <artifactId>replacer</artifactId>
+                <version>1.5.3</version>
+                <executions>
+                    <execution>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>replace</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <ignoreMissingFile>false</ignoreMissingFile>
+                    <basedir>${basedir}/src/main/resources</basedir>
+                    <includes>
+                        <include>**/*.properties</include>
+                    </includes>
+                    <replacements>
+						<replacement>
+						    <token>^(judo-version-updater-maven-plugin-version\=)(.*)$</token>
+						    <value>$1${judo-version-updater-maven-plugin-version}</value>
+						</replacement>
+                    </replacements>
+                </configuration>
+            </plugin>
+		</plugins>
+	</build>
+
 	<dependencies>
 		<dependency>
 			<groupId>org.eclipse.platform</groupId>

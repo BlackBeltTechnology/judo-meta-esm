@@ -1,5 +1,9 @@
 package hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.versionupdater;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Properties;
+
 /*-
  * #%L
  * Judo :: Esm :: Model :: Designer eclipse runtime plugin
@@ -45,12 +49,30 @@ import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.MavenUtil;
 @SuppressWarnings("restriction")
 public class JudoProjectGeneratorLauncher {
 
+	public static String getUpdaterVersion() {
+    	// Read updater maven plugin version
+    	InputStream input = JudoProjectGeneratorLauncher.class.getClassLoader().getResourceAsStream("judo-version.properties");
+    	Properties prop = new Properties();;
+    	try {
+			prop.load(input);
+	    	String updaterVersion = (String) prop.get("judo-version-updater-maven-plugin-version");
+	    	return updaterVersion;
+    	} catch (IOException e) {
+    		return null;
+		}
+	}
+	
     public static ILaunchConfigurationType getLaunchConfigurationType() {
         return DebugPlugin.getDefault().getLaunchManager()
                   .getLaunchConfigurationType(MavenLaunchConstants.LAUNCH_CONFIGURATION_TYPE_ID);
-}
+    }
 
-    public static void createNewProject(IProject project, String updaterVersion, ProjectCreationData data, IProgressMonitor progress) throws CoreException {
+    public static void createNewProject(IProject project, ProjectCreationData data, IProgressMonitor progress) throws CoreException {
+
+    	String updaterVersion = getUpdaterVersion();
+    	if (updaterVersion == null) {
+    		return;
+    	}
 
         ILaunchConfigurationWorkingCopy config = MavenUtil
                 .launch("CreateNewProject", getLaunchConfigurationType(), project, 
@@ -72,4 +94,31 @@ public class JudoProjectGeneratorLauncher {
             }
         }
     }
+
+
+    public static void updateVersions(IProject project, IProgressMonitor progress) throws CoreException {
+
+    	String updaterVersion = getUpdaterVersion();
+    	if (updaterVersion == null) {
+    		return;
+    	}	
+
+        ILaunchConfigurationWorkingCopy config = MavenUtil
+                .launch("UpdateJudoVersions", getLaunchConfigurationType(), project, 
+                		"hu.blackbelt.judo:judo-version-updater-maven-plugin:" + updaterVersion + ":update-judo-versions -U", progress);
+
+        config.setAttribute(LaunchUtil.JUDO_PLATFORM_LAUNCHER_TYPE, JudoProjectGeneratorLauncher.class.getName());
+        config.setAttribute("org.eclipse.jdt.launching.VM_ARGUMENTS", "-DskipApplicationBuild=true"); 
+        
+        ILaunch launch = DebugUITools.buildAndLaunch(config, ILaunchManager.RUN_MODE, progress);
+        if (launch != null) {
+            while (!launch.isTerminated()) {
+                try {
+                    Thread.sleep(100L);
+                } catch (InterruptedException e) {
+                }
+            }
+        }
+    }
+
 }
