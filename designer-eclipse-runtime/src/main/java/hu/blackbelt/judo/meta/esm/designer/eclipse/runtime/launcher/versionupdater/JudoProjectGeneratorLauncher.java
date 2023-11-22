@@ -82,7 +82,8 @@ public class JudoProjectGeneratorLauncher {
         config.setAttribute("org.eclipse.jdt.launching.VM_ARGUMENTS", "-DmodelName=" + data.getProjectName() + 
         		" -DprojectGroupId=" + data.getGroupId() + 
         		" -DprojectArtifactId=" + data.getArtifactId() +             		
-        		" -DprojectVersion=" + data.getVersion());
+        		" -DprojectVersion=" + data.getVersion() +
+        		" -Dversion=" + data.getVersion()); 
 
         ILaunch launch = DebugUITools.buildAndLaunch(config, ILaunchManager.RUN_MODE, progress);
         if (launch != null) {
@@ -98,17 +99,11 @@ public class JudoProjectGeneratorLauncher {
 
     public static void updateVersions(IProject project, IProgressMonitor progress) throws CoreException {
 
-    	String updaterVersion = getUpdaterVersion();
-    	if (updaterVersion == null) {
-    		return;
-    	}	
-
         ILaunchConfigurationWorkingCopy config = MavenUtil
-                .launch("UpdateJudoVersions", getLaunchConfigurationType(), project, 
-                		"hu.blackbelt.judo:judo-version-updater-maven-plugin:" + updaterVersion + ":update-judo-versions -U", progress);
+                .launch("GenerateApplication", getLaunchConfigurationType(), project, "compile", progress);
 
         config.setAttribute(LaunchUtil.JUDO_PLATFORM_LAUNCHER_TYPE, JudoProjectGeneratorLauncher.class.getName());
-        config.setAttribute("org.eclipse.jdt.launching.VM_ARGUMENTS", "-DskipApplicationBuild=true"); 
+        config.setAttribute("org.eclipse.jdt.launching.VM_ARGUMENTS", "-DgenerateRoot=true -DskipApplicationBuild=true -DupdateJudoVersions=true"); 
         
         ILaunch launch = DebugUITools.buildAndLaunch(config, ILaunchManager.RUN_MODE, progress);
         if (launch != null) {

@@ -42,15 +42,15 @@ public class JudoApplicationGeneratorLauncher {
     public static ILaunchConfigurationType getLaunchConfigurationType() {
         return DebugPlugin.getDefault().getLaunchManager()
                   .getLaunchConfigurationType(MavenLaunchConstants.LAUNCH_CONFIGURATION_TYPE_ID);
-}
+    }
 
     public static void generateApplication(IProject project, IProgressMonitor progress) throws CoreException {
 
             ILaunchConfigurationWorkingCopy config = MavenUtil
-                    .launch("GenerateApplication", getLaunchConfigurationType(), project, "install", progress);
+                    .launch("GenerateApplication", getLaunchConfigurationType(), project, "compile", progress);
 
             config.setAttribute(LaunchUtil.JUDO_PLATFORM_LAUNCHER_TYPE, JudoApplicationGeneratorLauncher.class.getName());
-            config.setAttribute("org.eclipse.jdt.launching.VM_ARGUMENTS", "-DgenerateProject=true -DskipModels=true");
+            config.setAttribute("org.eclipse.jdt.launching.VM_ARGUMENTS", "-DgenerateApplication=true -DskipApplicationBuild=true");
 
 
             //DebugUITools.launch(config, ILaunchManager.RUN_MODE);

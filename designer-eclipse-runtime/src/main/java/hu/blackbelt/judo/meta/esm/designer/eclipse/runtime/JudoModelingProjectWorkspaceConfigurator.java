@@ -128,7 +128,6 @@ public class JudoModelingProjectWorkspaceConfigurator {
                 project = ModelingProjectManager.INSTANCE.createNewModelingProject(projectCreationData.getProjectName(), null, true,
                 		progressMonitor.split(10));
                 JudoProjectGeneratorLauncher.createNewProject(project, getProjectCreationData(), progressMonitor.split(10));            	
-
             }
             URI modelUri = loadOrCreateEsmModelFile(progressMonitor.split(10));
             if (modelUri != null) {
@@ -166,6 +165,7 @@ public class JudoModelingProjectWorkspaceConfigurator {
 	                Session session = nature.getSession();
 	                if (session == null) {
 	                	session = ModelingProjectManager.INSTANCE.createLocalRepresentationsFile(project, progressMonitor.split(10));
+		                saveSessionAndRefresh(session, progressMonitor.split(10));	                	
 	                }
 	                if (session != null) {
 		                addResourceToRepresentation(modelUri, session, progressMonitor.split(10));

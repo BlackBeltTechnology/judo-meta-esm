@@ -1,5 +1,7 @@
 package hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions;
 
+import java.lang.reflect.InvocationTargetException;
+
 /*-
  * #%L
  * Judo :: Esm :: Model :: Designer eclipse runtime plugin
@@ -22,8 +24,10 @@ package hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.actions;
 
 
 import org.eclipse.core.runtime.CoreException;
-import org.eclipse.core.runtime.NullProgressMonitor;
+import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.jface.action.IAction;
+import org.eclipse.jface.operation.IRunnableWithProgress;
+import org.eclipse.ui.PlatformUI;
 
 import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.EsmModelResolver;
 import hu.blackbelt.judo.meta.esm.designer.eclipse.runtime.launcher.versionupdater.JudoProjectGeneratorLauncher;
@@ -35,8 +39,15 @@ public class UpdateVersionsActionDelegate extends AbstractModelActionDelegate {
         if (modelResolver.isResolved()) {
             if (modelResolver.isResolved()) {
                 try {
-                    JudoProjectGeneratorLauncher.updateVersions(modelResolver.getProject(), new NullProgressMonitor());
-                } catch (CoreException e) {
+                    PlatformUI.getWorkbench().getProgressService().run(true, true, new IRunnableWithProgress() {
+                        @Override
+                        public void run(IProgressMonitor monitor) throws InvocationTargetException, InterruptedException {
+                            try {
+								JudoProjectGeneratorLauncher.updateVersions(modelResolver.getProject(), monitor);
+							} catch (CoreException e) {
+							}
+                        }});
+                } catch (InvocationTargetException | InterruptedException e) {
                 }
             }
         }
