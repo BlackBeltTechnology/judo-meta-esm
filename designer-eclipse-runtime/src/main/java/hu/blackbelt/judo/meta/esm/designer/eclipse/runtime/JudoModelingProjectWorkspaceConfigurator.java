@@ -131,8 +131,6 @@ public class JudoModelingProjectWorkspaceConfigurator {
             }
             URI modelUri = loadOrCreateEsmModelFile(progressMonitor.split(10));
             if (modelUri != null) {
-                fixProjectName(progressMonitor.split(10));
-
                 processExcludeFilter(project, "target", false, false, true, false, true, true, progressMonitor.split(1));
                 processExcludeFilter(project, "build", false, false, true, false, true, true, progressMonitor.split(1));
                 processExcludeFilter(project, "HornetqJournalStore", false, false, true, false, true, true, progressMonitor.split(1));
@@ -186,17 +184,6 @@ public class JudoModelingProjectWorkspaceConfigurator {
                 throw e;
             }
         }       
-    }
-
-    private void fixProjectName(SubMonitor progressMonitor) throws CoreException {
-        final IProjectDescription desc = project.getDescription();
-
-//        if (!projectCreationData.getProjectName().equals(desc.getName())) {
-//            desc.setName(projectCreationData.getProjectName());
-//            desc.setLocationURI(desc.getLocationURI());
-//            project.move(desc, true, progressMonitor);
-//        }
-        progressMonitor.setWorkRemaining(0);
     }
 
     private void saveSessionAndRefresh(Session session, IProgressMonitor progressMonitor) throws CoreException {
@@ -290,9 +277,7 @@ public class JudoModelingProjectWorkspaceConfigurator {
         List<String> naturesToAdd = new ArrayList<String>();
 
         String[] naturesRequired = new String[] {
-                //JudoProjectNature.NATURE_ID,
                 "org.eclipse.m2e.core.maven2Nature",
-                //"org.eclipse.jdt.core.javanature",
                 "org.eclipse.sirius.nature.modelingproject"
         };
 

@@ -94,8 +94,6 @@ public class EsmModelWizard extends Wizard implements INewWizard {
                                 .withVersion("1.0.0-SNAPSHOT")
                                 .build();
                         configurator = JudoModelingProjectWorkspaceConfigurator.run(null, monitor, data);
-                        //JudoProjectGeneratorLauncher.createNewProject(configurator.getProject(), data, monitor);
-
                     } catch (Exception e) {
                         Activator.log.error(e, "Error on project create (creator): ");
                         MessageBox msg = new MessageBox(getShell(), ERROR);

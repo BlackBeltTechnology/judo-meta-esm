@@ -77,7 +77,6 @@ public class JudoProjectCheckListener implements IResourceChangeListener {
                         
                         
                         boolean isProjectAvailable = resource.getProject() != null;
-                        //boolean isProjectOpen = isProjectAvailable && resource.getProject().isOpen();
 
                         boolean closingProject = isFlagOpen && isKindChange;
                         boolean openingProject = !isFlagOpen && isKindChange;
