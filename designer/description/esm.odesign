@@ -6550,6 +6550,14 @@
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::PropertiesGroup::CustomImplementation" labelExpression="Custom Implementation:" helpExpression="If set to true, the given element will be marked for custom implementation. The generated code will provide abstractions for developers to provide a custom implementation." valueExpression="aql:self.customImplementation" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif " numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="customImplementation" valueExpression="var:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
       </groups>
       <groups name="Column::DataColumn" labelExpression="Column properties" domainClass="ui::DataColumn" semanticCandidateExpression="aql:self.getColumn()">
         <controls xsi:type="properties:LabelDescription" name="VisualElement::DataColumn::Attribute" labelExpression="Attribute:" helpExpression="The attribute of the transfer object whose value is displayed." valueExpression="aql:self.getColumn().dataFeature.getMember().getFQName() + ' : ' + self.getColumn().dataFeature.getMember().dataType.name">
