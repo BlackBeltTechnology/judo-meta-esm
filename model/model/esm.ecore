@@ -690,6 +690,8 @@
           eType="#//ui/TextWidget" defaultValueLiteral="INPUT"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="booleanWidget" eType="#//ui/BooleanWidget"
           defaultValueLiteral="CHECKBOX"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="valueLabelPlacement"
+          eType="#//ui/Placement" defaultValueLiteral="DEFAULT"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="OperationForm" eSuperTypes="#//ui/Widget">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
@@ -957,6 +959,13 @@
       <eLiterals name="MD" value="3"/>
       <eLiterals name="LG" value="4"/>
       <eLiterals name="XL" value="5"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="Placement">
+      <eLiterals name="TOP"/>
+      <eLiterals name="START" value="1"/>
+      <eLiterals name="BOTTOM" value="2"/>
+      <eLiterals name="END" value="3"/>
+      <eLiterals name="DEFAULT" value="5"/>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>
