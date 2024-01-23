@@ -1301,6 +1301,10 @@ public class EsmUtils {
                 ((TransferObjectType) referenceTypedElement.getTarget()).getMapping() != null;
     }
 
+    public static boolean isExportSupported(ReferenceTypedElement referenceTypedElement) {
+        return referenceTypedElement.isExportable() && isListSupported(referenceTypedElement);
+    }
+
     public static boolean isCreateSupported(ReferenceTypedElement referenceTypedElement) {
         return ((referenceTypedElement instanceof Access) && (referenceTypedElement.eContainer() instanceof ActorType) ||
                 (referenceTypedElement instanceof RelationFeature)

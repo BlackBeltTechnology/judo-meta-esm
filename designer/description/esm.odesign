@@ -5534,6 +5534,16 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::CRUDGroup::Exportable" labelExpression="Export is allowed:" helpExpression="If export is allowed external clients are allowed to export instances from the association." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().isExportAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="exportable" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
       </groups>
     </categories>
     <categories name="1. TwoWayRelation">
@@ -6136,7 +6146,7 @@
       <groups name="Access::CRUDGroup" labelExpression="aql:'CRUD of ' + self.getFQName() + ' ' + self.getCRUDLabel()" domainClass="accesspoint::Access" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:RadioDescription" name="Access::CRUDGroup::TargetDefined" labelExpression="Defined by:" valueExpression="aql:self.targetDefinedCRUD" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Target' else 'Relation' endif ">
           <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::Access)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="targetDefinedCRUD" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
@@ -6146,7 +6156,7 @@
         </controls>
         <controls xsi:type="properties:RadioDescription" name="Access::CRUDGroup::Createable" labelExpression="Create is allowed:" helpExpression="If create is allowed external clients are allowed to create instances in the association." isEnabledExpression="aql:not self.target.isAbstract() and not self.targetDefinedCRUD" valueExpression="aql:self.isCreateAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::Access)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="createable" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
@@ -6156,7 +6166,7 @@
         </controls>
         <controls xsi:type="properties:RadioDescription" name="Access::CRUDGroup::Updateable" labelExpression="Update is allowed:" helpExpression="If update is allowed external clients are allowed to modify the attributes and associations of instances in the association." isEnabledExpression="aql:not self.targetDefinedCRUD" valueExpression="aql:self.isUpdateAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::Access)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="updateable" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
@@ -6166,8 +6176,18 @@
         </controls>
         <controls xsi:type="properties:RadioDescription" name="Access::CRUDGroup::Deleteable" labelExpression="Delete is allowed:" helpExpression="If delete is allowed external clients are allowed to delete an instances from the association." isEnabledExpression="aql:not self.targetDefinedCRUD" valueExpression="aql:self.isDeleteAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::Access)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="deleteable" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="Access::CRUDGroup::Exportable" labelExpression="Export is allowed:" helpExpression="If export is allowed external clients are allowed to export instances from the association." valueExpression="aql:self.isExportAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::Access)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="exportable" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
