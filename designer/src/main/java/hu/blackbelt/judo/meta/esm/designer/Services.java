@@ -246,7 +246,7 @@ public class Services {
         EsmUtils.fixTransferUi(self);
 
         updateRepresentation(self, "ClassTree",
-    			(self.getName() == null ? "" : self.getName() + " ") + "Strucure");
+    			(self.getName() == null ? "" : self.getName() + " ") + "Structure");
         updateRepresentation(self.getView(), "TransferObjectViewTree",
         		(self.getName() == null ? "" : self.getName() + " ") + "View/Edit Page");
         updateRepresentation(self.getForm(), "TransferObjectFormTree",
