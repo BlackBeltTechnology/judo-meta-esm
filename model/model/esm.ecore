@@ -763,6 +763,8 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="titleAttribute" eType="#//structure/DataFeature"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="openInDialog" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="dialogSize" eType="#//ui/DialogSize"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="additionalMaskFeatures"
+          upperBound="-1" eType="#//structure/DataFeature"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="TransferObjectForm" eSuperTypes="#//ui/Container">
       <eOperations name="getRoot" eType="#//ui/VisualElement"/>
@@ -785,6 +787,8 @@
       <eOperations name="unsortAll"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="columns" upperBound="-1"
           eType="#//ui/Column" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="additionalMaskFeatures"
+          upperBound="-1" eType="#//structure/DataFeature"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="SwitchView" abstract="true" eSuperTypes="#//ui/Component">
       <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">

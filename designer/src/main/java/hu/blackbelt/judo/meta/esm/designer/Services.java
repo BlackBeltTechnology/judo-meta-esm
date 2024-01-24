@@ -914,6 +914,29 @@ public class Services {
         return true;
     }
 
+
+
+    public static List<DataFeature> getTransferObjectTypeAttributes(TransferObjectType self) {
+        UniqueEList<DataFeature> ret = new UniqueEList<DataFeature>();
+    	for (DataFeature attr : self.getAllAttributes()) {
+            if (!attr.isIsQuery()) {
+            	ret.add(attr);            	
+            }
+        }
+    	return ret;
+    }
+
+    public static List<DataFeature> getTabularSelectableAttributes(Tabular self) {
+    	TransferObjectType transfer = (TransferObjectType) self.getColumnsOwner();
+    	return getTransferObjectTypeAttributes(transfer);
+    }
+
+    public static List<DataFeature> getTransferObjectViewSelectableAttributes(TransferObjectView self) {
+    	TransferObjectType transfer = (TransferObjectType) self.eContainer();
+    	return getTransferObjectTypeAttributes(transfer);
+    }
+
+    
     public static DataField addDataField(Container self, DataFeatureReference attrRef) {
         TransferObjectType trObj = (TransferObjectType)self.getRoot().eContainer();
         DataField dataField = UiFactory.eINSTANCE.createDataField();
