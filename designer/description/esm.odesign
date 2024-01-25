@@ -6851,7 +6851,7 @@
           <onClickOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self"/>
           </onClickOperation>
-          <actions labelExpression="Unset Attribuyes">
+          <actions labelExpression="Unset Attributes">
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:Let" valueExpression="var:self">
                 <subModelOperations xsi:type="tool_1:For" expression="var:selection">
@@ -7075,7 +7075,7 @@
           <onClickOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectView)"/>
           </onClickOperation>
-          <actions labelExpression="Unset Attribuyes">
+          <actions labelExpression="Unset Attributes">
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:Let" valueExpression="var:self">
                 <subModelOperations xsi:type="tool_1:For" expression="var:selection">
