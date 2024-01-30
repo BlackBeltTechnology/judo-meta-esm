@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xmi:id="_JYjAEOq1EemUZMITjXqp8w" name="northwind" metaVersion="1.1.0.20211122_123425_fb6f169e_develop" advanced="true">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xmi:id="_JYjAEOq1EemUZMITjXqp8w" name="northwind" metaVersion="1.2.0.20231220_172300_03232454_develop" advanced="true" version="$MODEL_VERSION_PLACEHOLDER$">
   <elements xsi:type="namespace:Package" xmi:id="_g0GS4B1REemwg4NgOjaKeA" name="measures">
     <elements xsi:type="measure:Measure" xmi:id="_oNT8IB1REemwg4NgOjaKeA" name="Mass">
       <units xmi:id="_2IFN4B1REemwg4NgOjaKeA" name="milligram" rateDividend="1.0E-6" rateDivisor="1.0" symbol="mg"/>
@@ -438,9 +438,9 @@
         <inherited xmi:id="_sRB4vfKfEeqHK7TZJcAcOA"/>
       </operations>
       <operations xmi:id="_sRB4vvKfEeqHK7TZJcAcOA" name="changeShipment" customImplementation="false" body="return northwind::services::OrderInfo!sort()!head()" stateful="true" operationType="INSTANCE" binding="" initializer="false">
-        <faults xmi:id="_sRB4ksiNDeqHK7TZJcAcOA" lower="1" upper="1" target="_oWVh0CgLEeyt0OOGdqq6_A" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
-        <input xmi:id="_sRB4v_KfEeqHK7TZJcAcOA" lower="1" upper="1" target="_s8Eh_f8MEem4dONaAfrVDg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
-        <output xmi:id="_sRB4wPKfEeqHK7TZJcAcOA" lower="1" upper="1" target="_s8FI9f8MEem4dONaAfrVDg" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+        <faults xmi:id="_sRB4ksiNDeqHK7TZJcAcOA" lower="1" upper="1" target="_oWVh0CgLEeyt0OOGdqq6_A" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
+        <input xmi:id="_sRB4v_KfEeqHK7TZJcAcOA" lower="1" upper="1" target="_s8Eh_f8MEem4dONaAfrVDg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
+        <output xmi:id="_sRB4wPKfEeqHK7TZJcAcOA" lower="1" upper="1" target="_s8FI9f8MEem4dONaAfrVDg" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
         <inherited xmi:id="_sRB4wfKfEeqHK7TZJcAcOA"/>
       </operations>
     </elements>
@@ -596,8 +596,8 @@
       <mapping xmi:id="_s8Cswv8MEem4dONaAfrVDg" target="_JYmDcOq1EemUZMITjXqp8w" filter=""/>
       <form xmi:id="_sRDt4_KfEeqHK7TZJcAcOA" name="CategoryInfoForm" label="CategoryInfoForm" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
         <components xsi:type="ui:Group" xmi:id="_sRDt5PKfEeqHK7TZJcAcOA" name="Content" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="15" stretch="BOTH" row="1" fit="LOOSE">
-          <components xsi:type="ui:DataField" xmi:id="_sRDt5fKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8Csvv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_sRDt5vKfEeqHK7TZJcAcOA" name="products" label="products" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRDt4PKfEeqHK7TZJcAcOA" targetDefinedTabular="true">
+          <components xsi:type="ui:DataField" xmi:id="_sRDt5fKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8Csvv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_sRDt5vKfEeqHK7TZJcAcOA" name="products" label="products" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRDt4PKfEeqHK7TZJcAcOA" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
             <columns xsi:type="ui:DataColumn" xmi:id="_sRDt5_KfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" visible="true" sort="NONE" dataFeature="_sREVLfKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_sRDt6PKfEeqHK7TZJcAcOA" name="productName" label="productName" visible="true" sort="NONE" dataFeature="_sREVLvKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_sRDt6fKfEeqHK7TZJcAcOA" name="weight" label="weight" visible="true" sort="NONE" dataFeature="_sREVMPKfEeqHK7TZJcAcOA"/>
@@ -608,12 +608,12 @@
           <components xsi:type="ui:ActionButton" xmi:id="_sRDt7PKfEeqHK7TZJcAcOA" name="submitButton" label="Submit" iconName="done" col="15" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
         </components>
       </form>
-      <table xmi:id="_sRDt7fKfEeqHK7TZJcAcOA" name="CategoryInfoTable" label="Categories" iconName="category">
+      <table xmi:id="_sRDt7fKfEeqHK7TZJcAcOA" name="CategoryInfoTable" label="Categories" iconName="category" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
         <columns xsi:type="ui:DataColumn" xmi:id="_sRDt7vKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_s8Csvv8MEem4dONaAfrVDg"/>
       </table>
-      <view xmi:id="_sRDt7_KfEeqHK7TZJcAcOA" name="CategoryView" label="CategoryView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_sRDt8PKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8Csvv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_sRDt8fKfEeqHK7TZJcAcOA" name="products" label="products" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRDt4PKfEeqHK7TZJcAcOA" targetDefinedTabular="true">
+      <view xmi:id="_sRDt7_KfEeqHK7TZJcAcOA" name="CategoryView" label="CategoryView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+        <components xsi:type="ui:DataField" xmi:id="_sRDt8PKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8Csvv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_sRDt8fKfEeqHK7TZJcAcOA" name="products" label="products" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRDt4PKfEeqHK7TZJcAcOA" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_sRDt8vKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" visible="true" sort="NONE" dataFeature="_sREVLfKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_sRDt8_KfEeqHK7TZJcAcOA" name="productName" label="productName" visible="true" sort="NONE" dataFeature="_sREVLvKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_sRDt9PKfEeqHK7TZJcAcOA" name="weight" label="weight" visible="true" sort="NONE" dataFeature="_sREVMPKfEeqHK7TZJcAcOA"/>
@@ -632,24 +632,24 @@
       </attributes>
       <form xmi:id="_sRDt-PKfEeqHK7TZJcAcOA" name="CommentForm" label="CommentForm" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
         <components xsi:type="ui:Group" xmi:id="_sRDt-fKfEeqHK7TZJcAcOA" name="Content" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="15" stretch="BOTH" row="1" fit="LOOSE">
-          <components xsi:type="ui:DataField" xmi:id="_sRDt-vKfEeqHK7TZJcAcOA" name="note" label="note" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8DTwP8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:DataField" xmi:id="_sRDt-_KfEeqHK7TZJcAcOA" name="author" label="author" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8DTxP8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:DataField" xmi:id="_sRDt_PKfEeqHK7TZJcAcOA" name="timestamp" label="timestamp" iconName="schedule" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8DTyP8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRDt-vKfEeqHK7TZJcAcOA" name="note" label="note" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8DTwP8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRDt-_KfEeqHK7TZJcAcOA" name="author" label="author" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8DTxP8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRDt_PKfEeqHK7TZJcAcOA" name="timestamp" label="timestamp" iconName="schedule" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8DTyP8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
         </components>
         <components xsi:type="ui:Group" xmi:id="_sRDt_fKfEeqHK7TZJcAcOA" name="Buttons" layout="HORIZONTAL" horizontal="SPACE_AROUND" vertical="TOP" frame="false" col="15" stretch="HORIZONTAL" row="1" fit="LOOSE">
           <components xsi:type="ui:ActionButton" xmi:id="_sRDt_vKfEeqHK7TZJcAcOA" name="cancelButton" label="Cancel" iconName="clear" col="15" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" action="CANCEL"/>
           <components xsi:type="ui:ActionButton" xmi:id="_sRDt__KfEeqHK7TZJcAcOA" name="submitButton" label="Submit" iconName="done" col="15" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
         </components>
       </form>
-      <table xmi:id="_sRDuAPKfEeqHK7TZJcAcOA" name="CommentTable" label="CommentTable">
+      <table xmi:id="_sRDuAPKfEeqHK7TZJcAcOA" name="CommentTable" label="CommentTable" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
         <columns xsi:type="ui:DataColumn" xmi:id="_sRDuAfKfEeqHK7TZJcAcOA" name="note" label="note" visible="true" sort="NONE" dataFeature="_s8DTwP8MEem4dONaAfrVDg"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_sRDuAvKfEeqHK7TZJcAcOA" name="author" label="author" visible="true" sort="NONE" dataFeature="_s8DTxP8MEem4dONaAfrVDg"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_sRDuA_KfEeqHK7TZJcAcOA" name="timestamp" label="timestamp" visible="true" sort="NONE" dataFeature="_s8DTyP8MEem4dONaAfrVDg"/>
       </table>
-      <view xmi:id="_sRDuBPKfEeqHK7TZJcAcOA" name="CommentView" label="CommentView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_sRDuBfKfEeqHK7TZJcAcOA" name="note" label="note" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8DTwP8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_sRDuBvKfEeqHK7TZJcAcOA" name="author" label="author" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8DTxP8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_sRDuB_KfEeqHK7TZJcAcOA" name="timestamp" label="timestamp" iconName="schedule" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8DTyP8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
+      <view xmi:id="_sRDuBPKfEeqHK7TZJcAcOA" name="CommentView" label="CommentView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+        <components xsi:type="ui:DataField" xmi:id="_sRDuBfKfEeqHK7TZJcAcOA" name="note" label="note" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8DTwP8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRDuBvKfEeqHK7TZJcAcOA" name="author" label="author" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8DTxP8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRDuB_KfEeqHK7TZJcAcOA" name="timestamp" label="timestamp" iconName="schedule" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8DTyP8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8DTzP8MEem4dONaAfrVDg" name="InternationalOrderInfo" createable="false" updateable="false" deleteable="false">
@@ -669,15 +669,15 @@
       </operations>
       <form xmi:id="_sREU9fKfEeqHK7TZJcAcOA" name="InternationalOrderInfoForm" label="InternationalOrderInfoForm" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
         <components xsi:type="ui:Group" xmi:id="_sREU9vKfEeqHK7TZJcAcOA" name="Content" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="BOTH" row="1" fit="LOOSE">
-          <components xsi:type="ui:DataField" xmi:id="_bkKjsDSTEeuqJdxygIlDEw" name="orderDate" iconName="schedule" col="2" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRE8MfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:DataField" xmi:id="_bkKjsTSTEeuqJdxygIlDEw" name="totalWeight" iconName="dialpad" col="2" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjEfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:DataField" xmi:id="_bkKjsjSTEeuqJdxygIlDEw" name="totalPrice" iconName="dialpad" col="2" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRE8NPKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:DataField" xmi:id="_bkKjszSTEeuqJdxygIlDEw" name="exciseTax" label="exciseTax" iconName="dialpad" col="2" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8DT4_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:DataField" xmi:id="_bkKjtDSTEeuqJdxygIlDEw" name="customsDescription" label="customsDescription" iconName="text_fields" col="4" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8DT3_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_bkLKwDSTEeuqJdxygIlDEw" name="shipper" label="Shipper" iconName="local_shipping" col="6" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" relationFeature="_sRE8LvKfEeqHK7TZJcAcOA" targetDefinedTabular="false">
+          <components xsi:type="ui:DataField" xmi:id="_bkKjsDSTEeuqJdxygIlDEw" name="orderDate" iconName="schedule" col="2" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRE8MfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_bkKjsTSTEeuqJdxygIlDEw" name="totalWeight" iconName="dialpad" col="2" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjEfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_bkKjsjSTEeuqJdxygIlDEw" name="totalPrice" iconName="dialpad" col="2" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRE8NPKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_bkKjszSTEeuqJdxygIlDEw" name="exciseTax" label="exciseTax" iconName="dialpad" col="2" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8DT4_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_bkKjtDSTEeuqJdxygIlDEw" name="customsDescription" label="customsDescription" iconName="text_fields" col="4" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8DT3_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_bkLKwDSTEeuqJdxygIlDEw" name="shipper" label="Shipper" iconName="local_shipping" col="6" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" relationFeature="_sRE8LvKfEeqHK7TZJcAcOA" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
             <columns xsi:type="ui:DataColumn" xmi:id="_bkLKwTSTEeuqJdxygIlDEw" name="companyName" label="companyName" visible="true" sort="NONE" dataFeature="_sRE8IvKfEeqHK7TZJcAcOA"/>
           </components>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_bkLKwjSTEeuqJdxygIlDEw" name="items" label="Items" iconName="shopping_basket" col="12" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRE8LfKfEeqHK7TZJcAcOA" targetDefinedTabular="false">
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_bkLKwjSTEeuqJdxygIlDEw" name="items" label="Items" iconName="shopping_basket" col="12" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRE8LfKfEeqHK7TZJcAcOA" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
             <columns xsi:type="ui:DataColumn" xmi:id="_bkLKwzSTEeuqJdxygIlDEw" name="unitPrice" label="unitPrice" visible="true" sort="NONE" dataFeature="_sRFjUPKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_bkLx0DSTEeuqJdxygIlDEw" name="quantity" label="quantity" visible="true" sort="NONE" dataFeature="_sRFjUvKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_bkLx0TSTEeuqJdxygIlDEw" name="discount" label="discount" visible="true" sort="NONE" dataFeature="_sRFjVPKfEeqHK7TZJcAcOA"/>
@@ -685,10 +685,10 @@
             <columns xsi:type="ui:DataColumn" xmi:id="_bkLx0zSTEeuqJdxygIlDEw" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_sRFjWPKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_bkLx1DSTEeuqJdxygIlDEw" name="price" label="price" visible="true" sort="NONE" dataFeature="_sRFjWvKfEeqHK7TZJcAcOA"/>
           </components>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_bkMY4DSTEeuqJdxygIlDEw" name="categories" label="Categories" iconName="category" col="6" stretch="BOTH" row="3" fit="LOOSE" onBlur="false" relationFeature="_sRE8L_KfEeqHK7TZJcAcOA" targetDefinedTabular="true">
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_bkMY4DSTEeuqJdxygIlDEw" name="categories" label="Categories" iconName="category" col="6" stretch="BOTH" row="3" fit="LOOSE" onBlur="false" relationFeature="_sRE8L_KfEeqHK7TZJcAcOA" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
             <columns xsi:type="ui:DataColumn" xmi:id="_bkMY4TSTEeuqJdxygIlDEw" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
           </components>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_bkMY4jSTEeuqJdxygIlDEw" name="comments" label="Comments" iconName="comment" col="6" stretch="BOTH" row="3" fit="LOOSE" onBlur="false" relationFeature="_sRE8MPKfEeqHK7TZJcAcOA" targetDefinedTabular="false">
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_bkMY4jSTEeuqJdxygIlDEw" name="comments" label="Comments" iconName="comment" col="6" stretch="BOTH" row="3" fit="LOOSE" onBlur="false" relationFeature="_sRE8MPKfEeqHK7TZJcAcOA" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
             <columns xsi:type="ui:DataColumn" xmi:id="_bkMY4zSTEeuqJdxygIlDEw" name="note" label="note" visible="true" sort="NONE" dataFeature="_sRDt9fKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_bkMY5DSTEeuqJdxygIlDEw" name="author" label="author" visible="true" sort="NONE" dataFeature="_sRDt9vKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_bkMY5TSTEeuqJdxygIlDEw" name="timestamp" label="timestamp" visible="true" sort="NONE" dataFeature="_sRDt9_KfEeqHK7TZJcAcOA"/>
@@ -699,7 +699,7 @@
           <components xsi:type="ui:ActionButton" xmi:id="_sREVDvKfEeqHK7TZJcAcOA" name="submitButton" label="Submit" iconName="done" col="2" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
         </components>
       </form>
-      <table xmi:id="_sREVD_KfEeqHK7TZJcAcOA" name="InternationalOrderInfoTable" label="International Orders" iconName="map">
+      <table xmi:id="_sREVD_KfEeqHK7TZJcAcOA" name="InternationalOrderInfoTable" label="International Orders" iconName="map" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
         <columns xsi:type="ui:DataColumn" xmi:id="_sREVEPKfEeqHK7TZJcAcOA" name="customsDescription" label="customsDescription" visible="true" sort="NONE" dataFeature="_s8DT3_8MEem4dONaAfrVDg"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_sREVEfKfEeqHK7TZJcAcOA" name="exciseTax" label="exciseTax" visible="true" sort="NONE" dataFeature="_s8DT4_8MEem4dONaAfrVDg"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_s5kl0B3VEeuA6bcKQY8GcQ" name="orderDate" visible="true" sort="NONE" dataFeature="_s8FJCv8MEem4dONaAfrVDg">
@@ -715,19 +715,19 @@
           <columnReference xmi:id="_s5lz8R3VEeuA6bcKQY8GcQ"/>
         </columns>
       </table>
-      <view xmi:id="_sREVFvKfEeqHK7TZJcAcOA" name="InternationalOrderInfoView" label="InternationalOrderInfoView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_bkM_8DSTEeuqJdxygIlDEw" name="orderDate" iconName="schedule" col="2" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRE8MfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_bkNnADSTEeuqJdxygIlDEw" name="totalWeight" iconName="dialpad" col="2" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjEfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_bkNnATSTEeuqJdxygIlDEw" name="totalPrice" iconName="dialpad" col="2" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRE8NPKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_bkNnAjSTEeuqJdxygIlDEw" name="exciseTax" label="exciseTax" iconName="dialpad" col="2" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8DT4_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_bkNnAzSTEeuqJdxygIlDEw" name="shipperName" iconName="text_fields" col="4" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRE8MvKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_bkNnBDSTEeuqJdxygIlDEw" name="customsDescription" label="customsDescription" iconName="text_fields" col="4" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8DT3_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_bkNnBTSTEeuqJdxygIlDEw" name="comments" label="Comments" iconName="comment" col="4" stretch="BOTH" row="2" fit="LOOSE" onBlur="false" relationFeature="_sRE8MPKfEeqHK7TZJcAcOA" targetDefinedTabular="false">
+      <view xmi:id="_sREVFvKfEeqHK7TZJcAcOA" name="InternationalOrderInfoView" label="InternationalOrderInfoView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+        <components xsi:type="ui:DataField" xmi:id="_bkM_8DSTEeuqJdxygIlDEw" name="orderDate" iconName="schedule" col="2" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRE8MfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_bkNnADSTEeuqJdxygIlDEw" name="totalWeight" iconName="dialpad" col="2" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjEfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_bkNnATSTEeuqJdxygIlDEw" name="totalPrice" iconName="dialpad" col="2" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRE8NPKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_bkNnAjSTEeuqJdxygIlDEw" name="exciseTax" label="exciseTax" iconName="dialpad" col="2" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8DT4_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_bkNnAzSTEeuqJdxygIlDEw" name="shipperName" iconName="text_fields" col="4" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRE8MvKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_bkNnBDSTEeuqJdxygIlDEw" name="customsDescription" label="customsDescription" iconName="text_fields" col="4" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8DT3_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_bkNnBTSTEeuqJdxygIlDEw" name="comments" label="Comments" iconName="comment" col="4" stretch="BOTH" row="2" fit="LOOSE" onBlur="false" relationFeature="_sRE8MPKfEeqHK7TZJcAcOA" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_bkNnBjSTEeuqJdxygIlDEw" name="timestamp" label="timestamp" visible="true" sort="NONE" dataFeature="_sRDt9_KfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_bkNnBzSTEeuqJdxygIlDEw" name="author" label="author" visible="true" sort="NONE" dataFeature="_sRDt9vKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_bkNnCDSTEeuqJdxygIlDEw" name="note" label="note" visible="true" sort="NONE" dataFeature="_sRDt9fKfEeqHK7TZJcAcOA"/>
         </components>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_bkOOEDSTEeuqJdxygIlDEw" name="items" label="Items" iconName="shopping_basket" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRE8LfKfEeqHK7TZJcAcOA" targetDefinedTabular="false">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_bkOOEDSTEeuqJdxygIlDEw" name="items" label="Items" iconName="shopping_basket" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRE8LfKfEeqHK7TZJcAcOA" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_bkOOETSTEeuqJdxygIlDEw" name="productName" label="productName" visible="true" sort="NONE" dataFeature="_sRFjVvKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_bkOOEjSTEeuqJdxygIlDEw" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_sRFjWPKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_bkOOEzSTEeuqJdxygIlDEw" name="unitPrice" label="unitPrice" visible="true" sort="NONE" dataFeature="_sRFjUPKfEeqHK7TZJcAcOA"/>
@@ -735,7 +735,7 @@
           <columns xsi:type="ui:DataColumn" xmi:id="_bkO1ITSTEeuqJdxygIlDEw" name="discount" label="discount" visible="true" sort="NONE" dataFeature="_sRFjVPKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_bkO1IjSTEeuqJdxygIlDEw" name="price" label="price" visible="true" sort="NONE" dataFeature="_sRFjWvKfEeqHK7TZJcAcOA"/>
         </components>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_bkO1IzSTEeuqJdxygIlDEw" name="categories" label="Categories" iconName="category" col="12" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRE8L_KfEeqHK7TZJcAcOA" targetDefinedTabular="true">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_bkO1IzSTEeuqJdxygIlDEw" name="categories" label="Categories" iconName="category" col="12" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRE8L_KfEeqHK7TZJcAcOA" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_bkO1JDSTEeuqJdxygIlDEw" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
         </components>
         <components xsi:type="ui:OperationForm" xmi:id="_bkO1JTSTEeuqJdxygIlDEw" name="ship" label="ship" col="2" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" operation="ship"/>
@@ -763,10 +763,10 @@
       <mapping xmi:id="_s8Eh6_8MEem4dONaAfrVDg" target="_JYofpOq1EemUZMITjXqp8w" filter=""/>
       <form xmi:id="_sREVMfKfEeqHK7TZJcAcOA" name="ProductInfoForm" label="ProductInfoForm" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
         <components xsi:type="ui:Group" xmi:id="_sRE8APKfEeqHK7TZJcAcOA" name="Content" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="15" stretch="BOTH" row="1" fit="LOOSE">
-          <components xsi:type="ui:DataField" xmi:id="_sRE8AfKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8Eh4_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:DataField" xmi:id="_sRE8AvKfEeqHK7TZJcAcOA" name="productName" label="productName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8Eh5_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:DataField" xmi:id="_sRE8A_KfEeqHK7TZJcAcOA" name="weight" label="weight" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sREVL_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_sRE8BPKfEeqHK7TZJcAcOA" name="category" label="category" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8D6-f8MEem4dONaAfrVDg" targetDefinedTabular="true">
+          <components xsi:type="ui:DataField" xmi:id="_sRE8AfKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8Eh4_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRE8AvKfEeqHK7TZJcAcOA" name="productName" label="productName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8Eh5_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRE8A_KfEeqHK7TZJcAcOA" name="weight" label="weight" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sREVL_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_sRE8BPKfEeqHK7TZJcAcOA" name="category" label="category" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8D6-f8MEem4dONaAfrVDg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
             <columns xsi:type="ui:DataColumn" xmi:id="_sRE8BfKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
           </components>
         </components>
@@ -775,16 +775,16 @@
           <components xsi:type="ui:ActionButton" xmi:id="_sRE8CPKfEeqHK7TZJcAcOA" name="submitButton" label="Submit" iconName="done" col="15" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
         </components>
       </form>
-      <table xmi:id="_sRE8CfKfEeqHK7TZJcAcOA" name="ProductInfoTable" label="ProductInfoTable">
+      <table xmi:id="_sRE8CfKfEeqHK7TZJcAcOA" name="ProductInfoTable" label="ProductInfoTable" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
         <columns xsi:type="ui:DataColumn" xmi:id="_sRE8CvKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" visible="true" sort="NONE" dataFeature="_s8Eh4_8MEem4dONaAfrVDg"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_sRE8C_KfEeqHK7TZJcAcOA" name="productName" label="productName" visible="true" sort="NONE" dataFeature="_s8Eh5_8MEem4dONaAfrVDg"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_sRE8DPKfEeqHK7TZJcAcOA" name="weight" label="weight" visible="true" sort="NONE" dataFeature="_sREVL_KfEeqHK7TZJcAcOA"/>
       </table>
-      <view xmi:id="_sRE8DfKfEeqHK7TZJcAcOA" name="ProductInfoView" label="ProductInfoView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_sRE8DvKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8Eh4_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_sRE8D_KfEeqHK7TZJcAcOA" name="productName" label="productName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8Eh5_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_sRE8EPKfEeqHK7TZJcAcOA" name="weight" label="weight" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sREVL_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_sRE8EfKfEeqHK7TZJcAcOA" name="category" label="category" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8D6-f8MEem4dONaAfrVDg" targetDefinedTabular="true">
+      <view xmi:id="_sRE8DfKfEeqHK7TZJcAcOA" name="ProductInfoView" label="ProductInfoView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+        <components xsi:type="ui:DataField" xmi:id="_sRE8DvKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8Eh4_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRE8D_KfEeqHK7TZJcAcOA" name="productName" label="productName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8Eh5_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRE8EPKfEeqHK7TZJcAcOA" name="weight" label="weight" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sREVL_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_sRE8EfKfEeqHK7TZJcAcOA" name="category" label="category" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8D6-f8MEem4dONaAfrVDg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_sRE8EvKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
         </components>
       </view>
@@ -798,21 +798,21 @@
       </attributes>
       <form xmi:id="_sRE8FfKfEeqHK7TZJcAcOA" name="ShipmentChangeForm" label="ShipmentChangeForm" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
         <components xsi:type="ui:Group" xmi:id="_sRE8FvKfEeqHK7TZJcAcOA" name="Content" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="15" stretch="BOTH" row="1" fit="LOOSE">
-          <components xsi:type="ui:DataField" xmi:id="_sRE8F_KfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8Eh_v8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:DataField" xmi:id="_sRE8GPKfEeqHK7TZJcAcOA" name="orderDate" label="orderDate" iconName="schedule" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8EiAv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRE8F_KfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8Eh_v8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRE8GPKfEeqHK7TZJcAcOA" name="orderDate" label="orderDate" iconName="schedule" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8EiAv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
         </components>
         <components xsi:type="ui:Group" xmi:id="_sRE8GfKfEeqHK7TZJcAcOA" name="Buttons" layout="HORIZONTAL" horizontal="SPACE_AROUND" vertical="TOP" frame="false" col="15" stretch="HORIZONTAL" row="1" fit="LOOSE">
           <components xsi:type="ui:ActionButton" xmi:id="_sRE8GvKfEeqHK7TZJcAcOA" name="cancelButton" label="Cancel" iconName="clear" col="15" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" action="CANCEL"/>
           <components xsi:type="ui:ActionButton" xmi:id="_sRE8G_KfEeqHK7TZJcAcOA" name="submitButton" label="Submit" iconName="done" col="15" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
         </components>
       </form>
-      <table xmi:id="_sRE8HPKfEeqHK7TZJcAcOA" name="ShipmentChangeTable" label="ShipmentChangeTable">
+      <table xmi:id="_sRE8HPKfEeqHK7TZJcAcOA" name="ShipmentChangeTable" label="ShipmentChangeTable" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
         <columns xsi:type="ui:DataColumn" xmi:id="_sRE8HfKfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" visible="true" sort="NONE" dataFeature="_s8Eh_v8MEem4dONaAfrVDg"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_sRE8HvKfEeqHK7TZJcAcOA" name="orderDate" label="orderDate" visible="true" sort="NONE" dataFeature="_s8EiAv8MEem4dONaAfrVDg"/>
       </table>
-      <view xmi:id="_sRE8H_KfEeqHK7TZJcAcOA" name="ShipmentChangeView" label="ShipmentChangeView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_sRE8IPKfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8Eh_v8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_sRE8IfKfEeqHK7TZJcAcOA" name="orderDate" label="orderDate" iconName="schedule" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8EiAv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
+      <view xmi:id="_sRE8H_KfEeqHK7TZJcAcOA" name="ShipmentChangeView" label="ShipmentChangeView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+        <components xsi:type="ui:DataField" xmi:id="_sRE8IPKfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8Eh_v8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRE8IfKfEeqHK7TZJcAcOA" name="orderDate" label="orderDate" iconName="schedule" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8EiAv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8EiBv8MEem4dONaAfrVDg" name="ShipperInfo" createable="false" updateable="false" deleteable="false">
@@ -822,18 +822,18 @@
       <mapping xmi:id="_s8EiC_8MEem4dONaAfrVDg" target="_JYofyuq1EemUZMITjXqp8w" filter=""/>
       <form xmi:id="_sRE8I_KfEeqHK7TZJcAcOA" name="ShipperInfoForm" label="ShipperInfoForm" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
         <components xsi:type="ui:Group" xmi:id="_sRE8JPKfEeqHK7TZJcAcOA" name="Content" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="15" stretch="BOTH" row="1" fit="LOOSE">
-          <components xsi:type="ui:DataField" xmi:id="_sRE8JfKfEeqHK7TZJcAcOA" name="companyName" label="companyName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8EiB_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRE8JfKfEeqHK7TZJcAcOA" name="companyName" label="companyName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8EiB_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
         </components>
         <components xsi:type="ui:Group" xmi:id="_sRE8JvKfEeqHK7TZJcAcOA" name="Buttons" layout="HORIZONTAL" horizontal="SPACE_AROUND" vertical="TOP" frame="false" col="15" stretch="HORIZONTAL" row="1" fit="LOOSE">
           <components xsi:type="ui:ActionButton" xmi:id="_sRE8J_KfEeqHK7TZJcAcOA" name="cancelButton" label="Cancel" iconName="clear" col="15" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" action="CANCEL"/>
           <components xsi:type="ui:ActionButton" xmi:id="_sRE8KPKfEeqHK7TZJcAcOA" name="submitButton" label="Submit" iconName="done" col="15" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
         </components>
       </form>
-      <table xmi:id="_sRE8KfKfEeqHK7TZJcAcOA" name="ShipperInfoTable" label="Shippers" iconName="local_shipping">
+      <table xmi:id="_sRE8KfKfEeqHK7TZJcAcOA" name="ShipperInfoTable" label="Shippers" iconName="local_shipping" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
         <columns xsi:type="ui:DataColumn" xmi:id="_sRE8KvKfEeqHK7TZJcAcOA" name="companyName" label="companyName" visible="true" sort="NONE" dataFeature="_s8EiB_8MEem4dONaAfrVDg"/>
       </table>
-      <view xmi:id="_sRE8K_KfEeqHK7TZJcAcOA" name="ShipperInfoView" label="ShipperInfoView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_sRE8LPKfEeqHK7TZJcAcOA" name="companyName" label="companyName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8EiB_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
+      <view xmi:id="_sRE8K_KfEeqHK7TZJcAcOA" name="ShipperInfoView" label="ShipperInfoView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+        <components xsi:type="ui:DataField" xmi:id="_sRE8LPKfEeqHK7TZJcAcOA" name="companyName" label="companyName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8EiB_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8FI9f8MEem4dONaAfrVDg" name="OrderInfo" createable="false" updateable="false" deleteable="false" queries="_5oP44DGrEeycj4Di8JAXGw _fEUeADy-EeyCvetv08d6fA">
@@ -878,18 +878,18 @@
         <inherited xmi:id="_sRFjE_KfEeqHK7TZJcAcOA"/>
       </operations>
       <operations xmi:id="_sRFjFPKfEeqHK7TZJcAcOA" name="changeShipment" customImplementation="true" body="" stateful="true" operationType="MAPPED" binding="changeShipment" initializer="false">
-        <faults xmi:id="_sRFjFvjePdmHK7TZJcAcOA" lower="1" upper="1" target="_oWVh0CgLEeyt0OOGdqq6_A" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
-        <input xmi:id="_sRFjFfKfEeqHK7TZJcAcOA" lower="1" upper="1" target="_s8Eh_f8MEem4dONaAfrVDg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
-        <output xmi:id="_sRFjFvKfEeqHK7TZJcAcOA" lower="1" upper="1" target="_s8FI9f8MEem4dONaAfrVDg" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+        <faults xmi:id="_sRFjFvjePdmHK7TZJcAcOA" lower="1" upper="1" target="_oWVh0CgLEeyt0OOGdqq6_A" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
+        <input xmi:id="_sRFjFfKfEeqHK7TZJcAcOA" lower="1" upper="1" target="_s8Eh_f8MEem4dONaAfrVDg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY" rangeExpression=""/>
+        <output xmi:id="_sRFjFvKfEeqHK7TZJcAcOA" lower="1" upper="1" target="_s8FI9f8MEem4dONaAfrVDg" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
         <inherited xmi:id="_sRFjF_KfEeqHK7TZJcAcOA"/>
       </operations>
       <form xmi:id="_sRFjGPKfEeqHK7TZJcAcOA" name="OrderInfoForm" label="OrderInfoForm" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
         <components xsi:type="ui:Group" xmi:id="_sRFjGfKfEeqHK7TZJcAcOA" name="Content" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="15" stretch="BOTH" row="1" fit="LOOSE">
-          <components xsi:type="ui:DataField" xmi:id="_sRFjGvKfEeqHK7TZJcAcOA" name="orderDate" label="orderDate" iconName="schedule" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8FJCv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:DataField" xmi:id="_sRFjG_KfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8FJDv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:DataField" xmi:id="_sRFjHPKfEeqHK7TZJcAcOA" name="totalPrice" label="totalPrice" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRE8M_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:DataField" xmi:id="_sRFjHfKfEeqHK7TZJcAcOA" name="totalWeight" label="totalWeight" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjEPKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_CCMg4P0SEeqnGJV9BO3mwA" name="items" label="items" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FI9v8MEem4dONaAfrVDg" targetDefinedTabular="true">
+          <components xsi:type="ui:DataField" xmi:id="_sRFjGvKfEeqHK7TZJcAcOA" name="orderDate" label="orderDate" iconName="schedule" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8FJCv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRFjG_KfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8FJDv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRFjHPKfEeqHK7TZJcAcOA" name="totalPrice" label="totalPrice" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRE8M_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRFjHfKfEeqHK7TZJcAcOA" name="totalWeight" label="totalWeight" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjEPKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_CCMg4P0SEeqnGJV9BO3mwA" name="items" label="items" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FI9v8MEem4dONaAfrVDg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
             <columns xsi:type="ui:DataColumn" xmi:id="_CCMg4f0SEeqnGJV9BO3mwA" name="unitPrice" label="unitPrice" visible="true" sort="NONE" dataFeature="_sRFjUPKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_CCMg4v0SEeqnGJV9BO3mwA" name="quantity" label="quantity" visible="true" sort="NONE" dataFeature="_sRFjUvKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_CCMg4_0SEeqnGJV9BO3mwA" name="discount" label="discount" visible="true" sort="NONE" dataFeature="_sRFjVPKfEeqHK7TZJcAcOA"/>
@@ -897,13 +897,13 @@
             <columns xsi:type="ui:DataColumn" xmi:id="_CCNH8P0SEeqnGJV9BO3mwA" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_sRFjWPKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_CCNH8f0SEeqnGJV9BO3mwA" name="price" label="price" visible="true" sort="NONE" dataFeature="_sRFjWvKfEeqHK7TZJcAcOA"/>
           </components>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_CCNH8v0SEeqnGJV9BO3mwA" name="shipper" label="shipper" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FI-_8MEem4dONaAfrVDg" targetDefinedTabular="true">
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_CCNH8v0SEeqnGJV9BO3mwA" name="shipper" label="shipper" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FI-_8MEem4dONaAfrVDg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
             <columns xsi:type="ui:DataColumn" xmi:id="_CCNH8_0SEeqnGJV9BO3mwA" name="companyName" label="companyName" visible="true" sort="NONE" dataFeature="_sRE8IvKfEeqHK7TZJcAcOA"/>
           </components>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_CCNH9P0SEeqnGJV9BO3mwA" name="categories" label="categories" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FJAP8MEem4dONaAfrVDg" targetDefinedTabular="true">
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_CCNH9P0SEeqnGJV9BO3mwA" name="categories" label="categories" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FJAP8MEem4dONaAfrVDg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
             <columns xsi:type="ui:DataColumn" xmi:id="_CCNH9f0SEeqnGJV9BO3mwA" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
           </components>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_CCNH9v0SEeqnGJV9BO3mwA" name="comments" label="comments" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FJBf8MEem4dONaAfrVDg" targetDefinedTabular="true">
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_CCNH9v0SEeqnGJV9BO3mwA" name="comments" label="comments" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FJBf8MEem4dONaAfrVDg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
             <columns xsi:type="ui:DataColumn" xmi:id="_CCNH9_0SEeqnGJV9BO3mwA" name="note" label="note" visible="true" sort="NONE" dataFeature="_sRDt9fKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_CCNH-P0SEeqnGJV9BO3mwA" name="author" label="author" visible="true" sort="NONE" dataFeature="_sRDt9vKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_CCNH-f0SEeqnGJV9BO3mwA" name="timestamp" label="timestamp" visible="true" sort="NONE" dataFeature="_sRDt9_KfEeqHK7TZJcAcOA"/>
@@ -914,18 +914,18 @@
           <components xsi:type="ui:ActionButton" xmi:id="_sRFjL_KfEeqHK7TZJcAcOA" name="submitButton" label="Submit" iconName="done" col="15" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
         </components>
       </form>
-      <table xmi:id="_sRFjMPKfEeqHK7TZJcAcOA" name="OrderInfoTable" label="OrderInfoTable">
+      <table xmi:id="_sRFjMPKfEeqHK7TZJcAcOA" name="OrderInfoTable" label="OrderInfoTable" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
         <columns xsi:type="ui:DataColumn" xmi:id="_sRFjMfKfEeqHK7TZJcAcOA" name="orderDate" label="orderDate" visible="true" sort="NONE" dataFeature="_s8FJCv8MEem4dONaAfrVDg"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_sRFjMvKfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" visible="true" sort="NONE" dataFeature="_s8FJDv8MEem4dONaAfrVDg"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_sRFjM_KfEeqHK7TZJcAcOA" name="totalPrice" label="totalPrice" visible="true" sort="NONE" dataFeature="_sRE8M_KfEeqHK7TZJcAcOA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_sRFjNPKfEeqHK7TZJcAcOA" name="totalWeight" label="totalWeight" visible="true" sort="NONE" dataFeature="_sRFjEPKfEeqHK7TZJcAcOA"/>
       </table>
-      <view xmi:id="_sRFjNfKfEeqHK7TZJcAcOA" name="OrderInfoView" label="OrderInfoView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_sRFjNvKfEeqHK7TZJcAcOA" name="orderDate" label="orderDate" iconName="schedule" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8FJCv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_sRFjN_KfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8FJDv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_sRFjOPKfEeqHK7TZJcAcOA" name="totalPrice" label="totalPrice" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRE8M_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_sRFjOfKfEeqHK7TZJcAcOA" name="totalWeight" label="totalWeight" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjEPKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_CCNH-v0SEeqnGJV9BO3mwA" name="items" label="items" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FI9v8MEem4dONaAfrVDg" targetDefinedTabular="true">
+      <view xmi:id="_sRFjNfKfEeqHK7TZJcAcOA" name="OrderInfoView" label="OrderInfoView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+        <components xsi:type="ui:DataField" xmi:id="_sRFjNvKfEeqHK7TZJcAcOA" name="orderDate" label="orderDate" iconName="schedule" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8FJCv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRFjN_KfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8FJDv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRFjOPKfEeqHK7TZJcAcOA" name="totalPrice" label="totalPrice" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRE8M_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRFjOfKfEeqHK7TZJcAcOA" name="totalWeight" label="totalWeight" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjEPKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_CCNH-v0SEeqnGJV9BO3mwA" name="items" label="items" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FI9v8MEem4dONaAfrVDg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_CCNH-_0SEeqnGJV9BO3mwA" name="unitPrice" label="unitPrice" visible="true" sort="NONE" dataFeature="_sRFjUPKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_CCNvAP0SEeqnGJV9BO3mwA" name="quantity" label="quantity" visible="true" sort="NONE" dataFeature="_sRFjUvKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_CCNvAf0SEeqnGJV9BO3mwA" name="discount" label="discount" visible="true" sort="NONE" dataFeature="_sRFjVPKfEeqHK7TZJcAcOA"/>
@@ -933,13 +933,13 @@
           <columns xsi:type="ui:DataColumn" xmi:id="_CCNvA_0SEeqnGJV9BO3mwA" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_sRFjWPKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_CCNvBP0SEeqnGJV9BO3mwA" name="price" label="price" visible="true" sort="NONE" dataFeature="_sRFjWvKfEeqHK7TZJcAcOA"/>
         </components>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_CCOWEP0SEeqnGJV9BO3mwA" name="shipper" label="shipper" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FI-_8MEem4dONaAfrVDg" targetDefinedTabular="true">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_CCOWEP0SEeqnGJV9BO3mwA" name="shipper" label="shipper" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FI-_8MEem4dONaAfrVDg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_CCOWEf0SEeqnGJV9BO3mwA" name="companyName" label="companyName" visible="true" sort="NONE" dataFeature="_sRE8IvKfEeqHK7TZJcAcOA"/>
         </components>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_CCOWEv0SEeqnGJV9BO3mwA" name="categories" label="categories" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FJAP8MEem4dONaAfrVDg" targetDefinedTabular="true">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_CCOWEv0SEeqnGJV9BO3mwA" name="categories" label="categories" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FJAP8MEem4dONaAfrVDg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_CCOWE_0SEeqnGJV9BO3mwA" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
         </components>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_CCOWFP0SEeqnGJV9BO3mwA" name="comments" label="comments" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FJBf8MEem4dONaAfrVDg" targetDefinedTabular="true">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_CCOWFP0SEeqnGJV9BO3mwA" name="comments" label="comments" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FJBf8MEem4dONaAfrVDg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_CCOWFf0SEeqnGJV9BO3mwA" name="note" label="note" visible="true" sort="NONE" dataFeature="_sRDt9fKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_CCOWFv0SEeqnGJV9BO3mwA" name="author" label="author" visible="true" sort="NONE" dataFeature="_sRDt9vKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_CCOWF_0SEeqnGJV9BO3mwA" name="timestamp" label="timestamp" visible="true" sort="NONE" dataFeature="_sRDt9_KfEeqHK7TZJcAcOA"/>
@@ -976,18 +976,18 @@
       <mapping xmi:id="_s8FwA_8MEem4dONaAfrVDg" target="_JYn4nuq1EemUZMITjXqp8w" filter=""/>
       <form xmi:id="_sRFjW_KfEeqHK7TZJcAcOA" name="OrderItemForm" label="OrderItemForm" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
         <components xsi:type="ui:Group" xmi:id="_sRFjXPKfEeqHK7TZJcAcOA" name="Content" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="15" stretch="BOTH" row="1" fit="LOOSE">
-          <components xsi:type="ui:DataField" xmi:id="_sRFjXfKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjT_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:DataField" xmi:id="_sRFjXvKfEeqHK7TZJcAcOA" name="quantity" label="quantity" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjUfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:DataField" xmi:id="_sRFjX_KfEeqHK7TZJcAcOA" name="discount" label="discount" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjU_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:DataField" xmi:id="_sRFjYPKfEeqHK7TZJcAcOA" name="productName" label="productName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjVfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:DataField" xmi:id="_sRFjYfKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjV_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:DataField" xmi:id="_sRFjYvKfEeqHK7TZJcAcOA" name="price" label="price" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjWfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_sRFjY_KfEeqHK7TZJcAcOA" name="product" label="product" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRFjS_KfEeqHK7TZJcAcOA" targetDefinedTabular="true">
+          <components xsi:type="ui:DataField" xmi:id="_sRFjXfKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjT_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRFjXvKfEeqHK7TZJcAcOA" name="quantity" label="quantity" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjUfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRFjX_KfEeqHK7TZJcAcOA" name="discount" label="discount" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjU_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRFjYPKfEeqHK7TZJcAcOA" name="productName" label="productName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjVfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRFjYfKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjV_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_sRFjYvKfEeqHK7TZJcAcOA" name="price" label="price" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjWfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_sRFjY_KfEeqHK7TZJcAcOA" name="product" label="product" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRFjS_KfEeqHK7TZJcAcOA" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
             <columns xsi:type="ui:DataColumn" xmi:id="_sRFjZPKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" visible="true" sort="NONE" dataFeature="_sREVLfKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_sRFjZfKfEeqHK7TZJcAcOA" name="productName" label="productName" visible="true" sort="NONE" dataFeature="_sREVLvKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_sRFjZvKfEeqHK7TZJcAcOA" name="weight" label="weight" visible="true" sort="NONE" dataFeature="_sREVMPKfEeqHK7TZJcAcOA"/>
           </components>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_sRFjZ_KfEeqHK7TZJcAcOA" name="category" label="category" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRFjTfKfEeqHK7TZJcAcOA" targetDefinedTabular="true">
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_sRFjZ_KfEeqHK7TZJcAcOA" name="category" label="category" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRFjTfKfEeqHK7TZJcAcOA" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
             <columns xsi:type="ui:DataColumn" xmi:id="_sRFjaPKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
           </components>
         </components>
@@ -996,7 +996,7 @@
           <components xsi:type="ui:ActionButton" xmi:id="_sRFja_KfEeqHK7TZJcAcOA" name="submitButton" label="Submit" iconName="done" col="15" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
         </components>
       </form>
-      <table xmi:id="_sRFjbPKfEeqHK7TZJcAcOA" name="OrderItemTable" label="OrderItemTable">
+      <table xmi:id="_sRFjbPKfEeqHK7TZJcAcOA" name="OrderItemTable" label="OrderItemTable" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
         <columns xsi:type="ui:DataColumn" xmi:id="_sRFjbfKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" visible="true" sort="NONE" dataFeature="_sRFjT_KfEeqHK7TZJcAcOA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_sRFjbvKfEeqHK7TZJcAcOA" name="quantity" label="quantity" visible="true" sort="NONE" dataFeature="_sRFjUfKfEeqHK7TZJcAcOA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_sRFjb_KfEeqHK7TZJcAcOA" name="discount" label="discount" visible="true" sort="NONE" dataFeature="_sRFjU_KfEeqHK7TZJcAcOA"/>
@@ -1004,19 +1004,19 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_sRFjcfKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_sRFjV_KfEeqHK7TZJcAcOA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_sRFjcvKfEeqHK7TZJcAcOA" name="price" label="price" visible="true" sort="NONE" dataFeature="_sRFjWfKfEeqHK7TZJcAcOA"/>
       </table>
-      <view xmi:id="_sRFjc_KfEeqHK7TZJcAcOA" name="OrderItemView" label="OrderItemView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_sRFjdPKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjT_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_sRGKIPKfEeqHK7TZJcAcOA" name="quantity" label="quantity" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjUfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_sRGKIfKfEeqHK7TZJcAcOA" name="discount" label="discount" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjU_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_sRGKIvKfEeqHK7TZJcAcOA" name="productName" label="productName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjVfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_sRGKI_KfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjV_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_sRGKJPKfEeqHK7TZJcAcOA" name="price" label="price" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjWfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_sRGKJfKfEeqHK7TZJcAcOA" name="product" label="product" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRFjS_KfEeqHK7TZJcAcOA" targetDefinedTabular="true">
+      <view xmi:id="_sRFjc_KfEeqHK7TZJcAcOA" name="OrderItemView" label="OrderItemView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+        <components xsi:type="ui:DataField" xmi:id="_sRFjdPKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjT_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRGKIPKfEeqHK7TZJcAcOA" name="quantity" label="quantity" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjUfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRGKIfKfEeqHK7TZJcAcOA" name="discount" label="discount" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjU_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRGKIvKfEeqHK7TZJcAcOA" name="productName" label="productName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjVfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRGKI_KfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjV_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_sRGKJPKfEeqHK7TZJcAcOA" name="price" label="price" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjWfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_sRGKJfKfEeqHK7TZJcAcOA" name="product" label="product" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRFjS_KfEeqHK7TZJcAcOA" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_sRGKJvKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" visible="true" sort="NONE" dataFeature="_sREVLfKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_sRGKJ_KfEeqHK7TZJcAcOA" name="productName" label="productName" visible="true" sort="NONE" dataFeature="_sREVLvKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_sRGKKPKfEeqHK7TZJcAcOA" name="weight" label="weight" visible="true" sort="NONE" dataFeature="_sREVMPKfEeqHK7TZJcAcOA"/>
         </components>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_sRGKKfKfEeqHK7TZJcAcOA" name="category" label="category" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRFjTfKfEeqHK7TZJcAcOA" targetDefinedTabular="true">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_sRGKKfKfEeqHK7TZJcAcOA" name="category" label="category" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRFjTfKfEeqHK7TZJcAcOA" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_sRGKKvKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
         </components>
       </view>
@@ -1039,40 +1039,40 @@
         <inherited xmi:id="_uMQMUCgLEeyt0OOGdqq6_A"/>
       </attributes>
       <form xmi:id="_oXNEgCgLEeyt0OOGdqq6_A" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
-      <table xmi:id="_oXexUCgLEeyt0OOGdqq6_A" name="Table"/>
-      <view xmi:id="_oW5igCgLEeyt0OOGdqq6_A" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+      <table xmi:id="_oXexUCgLEeyt0OOGdqq6_A" name="Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0"/>
+      <view xmi:id="_oW5igCgLEeyt0OOGdqq6_A" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_qbPjMDGrEeycj4Di8JAXGw" name="TimestampQueryParameter" createable="false" updateable="false" deleteable="false">
       <attributes xsi:type="structure:DataMember" xmi:id="_tEZ90DGrEeycj4Di8JAXGw" name="timestamp" dataType="_Z9J8IIN1EeiLE-B2bbL0fg" defaultExpression="" getterExpression="" identifier="false" memberType="TRANSIENT">
         <inherited xmi:id="_tEdBIDGrEeycj4Di8JAXGw"/>
       </attributes>
       <form xmi:id="_qcECkDGrEeycj4Di8JAXGw" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
-      <table xmi:id="_qcVIUDGrEeycj4Di8JAXGw" name="Table"/>
-      <view xmi:id="_qbxHoDGrEeycj4Di8JAXGw" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+      <table xmi:id="_qcVIUDGrEeycj4Di8JAXGw" name="Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0"/>
+      <view xmi:id="_qbxHoDGrEeycj4Di8JAXGw" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_MrxNIDGsEeycj4Di8JAXGw" name="WeightQueryParameter" createable="false" updateable="false" deleteable="false">
       <attributes xsi:type="structure:DataMember" xmi:id="_PJJOgDGsEeycj4Di8JAXGw" name="weight" dataType="_h2iYkB1XEemwg4NgOjaKeA" defaultExpression="" getterExpression="" identifier="false" memberType="TRANSIENT">
         <inherited xmi:id="_PJMR0DGsEeycj4Di8JAXGw"/>
       </attributes>
       <form xmi:id="_MsK1wDGsEeycj4Di8JAXGw" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
-      <table xmi:id="_MsXDADGsEeycj4Di8JAXGw" name="Table"/>
-      <view xmi:id="_Mr-ogDGsEeycj4Di8JAXGw" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+      <table xmi:id="_MsXDADGsEeycj4Di8JAXGw" name="Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0"/>
+      <view xmi:id="_Mr-ogDGsEeycj4Di8JAXGw" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_HFXccDy8EeyCvetv08d6fA" name="Stats" createable="false" updateable="false" deleteable="false" queries="_o-er8Dy8EeyCvetv08d6fA">
       <attributes xsi:type="structure:DataMember" xmi:id="_o-er8Dy8EeyCvetv08d6fA" name="numberOfOrdersWithDiscount" input="_hNzk8Dy8EeyCvetv08d6fA" isQuery="true" dataType="_TXtg8IUcEeipmMyz9cMCRA" defaultExpression="" getterExpression="northwind::entities::Order!filter(o | o.orderDetails!sum(od | od.quantity * od.unitPrice * od.discount) > input.value)!count()" identifier="false" memberType="DERIVED">
         <inherited xmi:id="_o-hIMDy8EeyCvetv08d6fA"/>
       </attributes>
       <form xmi:id="_HF9SUDy8EeyCvetv08d6fA" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
-      <table xmi:id="_HGO_IDy8EeyCvetv08d6fA" name="Table"/>
-      <view xmi:id="_HFuo0Dy8EeyCvetv08d6fA" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+      <table xmi:id="_HGO_IDy8EeyCvetv08d6fA" name="Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0"/>
+      <view xmi:id="_HFuo0Dy8EeyCvetv08d6fA" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_hNzk8Dy8EeyCvetv08d6fA" name="IntegerQueryParameter" createable="false" updateable="false" deleteable="false">
       <attributes xsi:type="structure:DataMember" xmi:id="_i8JWEDy8EeyCvetv08d6fA" name="value" dataType="_TXtg8IUcEeipmMyz9cMCRA" defaultExpression="" getterExpression="" identifier="false" memberType="TRANSIENT">
         <inherited xmi:id="_i8NAcDy8EeyCvetv08d6fA"/>
       </attributes>
       <form xmi:id="_hOL_cDy8EeyCvetv08d6fA" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
-      <table xmi:id="_hOXloDy8EeyCvetv08d6fA" name="Table"/>
-      <view xmi:id="_hOAZQDy8EeyCvetv08d6fA" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+      <table xmi:id="_hOXloDy8EeyCvetv08d6fA" name="Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0"/>
+      <view xmi:id="_hOAZQDy8EeyCvetv08d6fA" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
     </elements>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_sRGxNfKfEeqHK7TZJcAcOA" name="AuthExternalAP" createable="false" updateable="false" deleteable="false" actorType="_CCO9M_0SEeqnGJV9BO3mwA">
@@ -1106,29 +1106,29 @@
     </attributes>
     <mapping xmi:id="_sRGxRfKfEeqHK7TZJcAcOA" target="_JYmqgOq1EemUZMITjXqp8w"/>
   </elements>
-  <elements xsi:type="accesspoint:ActorType" xmi:id="_CCOWHP0SEeqnGJV9BO3mwA" name="InternalUser" realm="" anonymous="true" kind="HUMAN" managed="false">
+  <elements xsi:type="accesspoint:ActorType" xmi:id="_CCOWHP0SEeqnGJV9BO3mwA" name="InternalUser" realm="" anonymous="true" kind="HUMAN" managed="false" defaultLanguage="en-US" textPrimaryColor="#17191DFF" textSecondaryColor="#434448FF" primaryColor="#3C4166FF" subtitleColor="#8C8C8C" secondaryColor="#E7501DFF" backgroundColor="#FAFAFAFF">
     <accesses xmi:id="_CCOWHf0SEeqnGJV9BO3mwA" lower="0" upper="-1" target="_s8DTzP8MEem4dONaAfrVDg" name="allInternationalOrders" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
     <accesses xmi:id="_CCOWHv0SEeqnGJV9BO3mwA" lower="0" upper="-1" target="_s8EiBv8MEem4dONaAfrVDg" name="allShippers" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_1KlKIAP0EeubvcpwHCb3xg" name="Menu" hidden="false" access="_CCOWHf0SEeqnGJV9BO3mwA"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_1KlKIQP0EeubvcpwHCb3xg" name="Menu_2" hidden="false" access="_CCOWHv0SEeqnGJV9BO3mwA"/>
   </elements>
-  <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9If0SEeqnGJV9BO3mwA" name="ExternalUser" realm="" anonymous="true" kind="HUMAN" managed="false">
+  <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9If0SEeqnGJV9BO3mwA" name="ExternalUser" realm="" anonymous="true" kind="HUMAN" managed="false" defaultLanguage="en-US" textPrimaryColor="#17191DFF" textSecondaryColor="#434448FF" primaryColor="#3C4166FF" subtitleColor="#8C8C8C" secondaryColor="#E7501DFF" backgroundColor="#FAFAFAFF">
     <accesses xmi:id="_CCO9Iv0SEeqnGJV9BO3mwA" lower="0" upper="-1" target="_JYpGxeq1EemUZMITjXqp8w" name="allCategories" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
     <accesses xmi:id="_CCO9I_0SEeqnGJV9BO3mwA" lower="0" upper="-1" target="_s8D6-P8MEem4dONaAfrVDg" name="allProducts" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_1KlKIwP0EeubvcpwHCb3xg" name="Menu" hidden="false" access="_CCO9Iv0SEeqnGJV9BO3mwA"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_1KlKJAP0EeubvcpwHCb3xg" name="Menu_2" hidden="false" access="_CCO9I_0SEeqnGJV9BO3mwA"/>
   </elements>
-  <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9J_0SEeqnGJV9BO3mwA" name="AuthInternalUser" realm="sandbox" principal="_sRGxO_KfEeqHK7TZJcAcOA" anonymous="true" kind="HUMAN" managed="true">
+  <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9J_0SEeqnGJV9BO3mwA" name="AuthInternalUser" realm="sandbox" principal="_sRGxO_KfEeqHK7TZJcAcOA" anonymous="true" kind="HUMAN" managed="true" defaultLanguage="en-US" textPrimaryColor="#17191DFF" textSecondaryColor="#434448FF" primaryColor="#3C4166FF" subtitleColor="#8C8C8C" secondaryColor="#E7501DFF" backgroundColor="#FAFAFAFF">
     <claims xmi:id="_CCO9KP0SEeqnGJV9BO3mwA" claimType="EMAIL" attribute="_sRGxQPKfEeqHK7TZJcAcOA"/>
     <accesses xmi:id="_CCO9Kf0SEeqnGJV9BO3mwA" lower="0" upper="-1" target="_s8DTzP8MEem4dONaAfrVDg" name="allInternationalOrders" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
     <accesses xmi:id="_CCO9Kv0SEeqnGJV9BO3mwA" lower="0" upper="-1" target="_s8EiBv8MEem4dONaAfrVDg" name="allShippers" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_1KlKJgP0EeubvcpwHCb3xg" name="Menu" hidden="false" access="_CCO9Kf0SEeqnGJV9BO3mwA"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_1KlKJwP0EeubvcpwHCb3xg" name="Menu_2" hidden="false" access="_CCO9Kv0SEeqnGJV9BO3mwA"/>
   </elements>
-  <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9MP0SEeqnGJV9BO3mwA" name="Admin" realm="sandbox" principal="_sRGKK_KfEeqHK7TZJcAcOA" anonymous="true" kind="HUMAN" managed="true">
+  <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9MP0SEeqnGJV9BO3mwA" name="Admin" realm="sandbox" principal="_sRGKK_KfEeqHK7TZJcAcOA" anonymous="true" kind="HUMAN" managed="true" defaultLanguage="en-US" textPrimaryColor="#17191DFF" textSecondaryColor="#434448FF" primaryColor="#3C4166FF" subtitleColor="#8C8C8C" secondaryColor="#E7501DFF" backgroundColor="#FAFAFAFF">
     <claims xmi:id="_CCO9Mf0SEeqnGJV9BO3mwA" claimType="EMAIL" attribute="_sRGKNvKfEeqHK7TZJcAcOA"/>
   </elements>
-  <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9M_0SEeqnGJV9BO3mwA" name="AuthExternalUser" realm="sandbox" principal="_sRGxNfKfEeqHK7TZJcAcOA" anonymous="false" kind="HUMAN" managed="true">
+  <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9M_0SEeqnGJV9BO3mwA" name="AuthExternalUser" realm="sandbox" principal="_sRGxNfKfEeqHK7TZJcAcOA" anonymous="false" kind="HUMAN" managed="true" defaultLanguage="en-US" textPrimaryColor="#17191DFF" textSecondaryColor="#434448FF" primaryColor="#3C4166FF" subtitleColor="#8C8C8C" secondaryColor="#E7501DFF" backgroundColor="#FAFAFAFF">
     <claims xmi:id="_1KlKLAP0EeubvcpwHCb3xg" claimType="EMAIL" attribute="_sRGxOvKfEeqHK7TZJcAcOA"/>
   </elements>
   <mimeTypes xmi:id="_SZ-ABCUcDeipeMyz9cMCRA" type="image" subType="*"/>

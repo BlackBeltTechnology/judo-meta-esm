@@ -1976,6 +1976,20 @@ public class Services {
         return elist;	
     }
 
+    public List<Container> getAvaliableActionContainers(PerformableAction self) {
+        UniqueEList<Container> elist = new UniqueEList<Container>();
+        
+    	if (self instanceof Component) {
+    		Component component = (Component) self;
+            elist.addAll(getAllInstancesOf(component, UiPackage.eINSTANCE.getEClassifier("Container"))
+    		.stream().map(v -> (Container) v)
+    		.filter(g -> g.getRoot() == component.getRoot())
+    		.toList());
+    	}
+
+        return elist;
+    }
+    
     public hu.blackbelt.judo.meta.esm.structure.Class sortClassFeatures(hu.blackbelt.judo.meta.esm.structure.Class clazz) {
     	EsmUtils.sortClassFeatures(clazz);
     	return clazz;
