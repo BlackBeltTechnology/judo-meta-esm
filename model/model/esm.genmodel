@@ -192,6 +192,8 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/ReferenceTypedElement/deleteable"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/ReferenceTypedElement/targetDefinedCRUD"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/ReferenceTypedElement/exportable"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//structure/ReferenceTypedElement/staticCreateAccess"/>
         <genOperations ecoreOperation="esm.ecore#//structure/ReferenceTypedElement/getCRUDLabel"
             body="String tmp = &quot;&quot;;&#xA;&#xA;if (this.isCreateAllowed() || this.isUpdateAllowed() || this.isDeleteAllowed()) {&#xA;&#x9;tmp += &quot;{&quot;;&#xA;&#x9;if (this.isCreateAllowed()) tmp += &quot;C&quot;;&#xA;&#x9;if (this.isCreateAllowed() &amp;&amp; (this.isUpdateAllowed() || this.isDeleteAllowed())) tmp += &quot;,&quot;;&#xA;&#xA;&#x9;if (this.isUpdateAllowed()) tmp += &quot;U&quot;;&#xA;&#x9;if (this.isUpdateAllowed() &amp;&amp; this.isDeleteAllowed()) tmp += &quot;,&quot;;&#xA;&#xA;&#x9;if (this.isDeleteAllowed()) tmp += &quot;D&quot;;&#xA;&#x9;tmp += &quot;}&quot;; &#xA;}&#xA;&#xA;return tmp;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/ReferenceTypedElement/isCreateAllowed"
