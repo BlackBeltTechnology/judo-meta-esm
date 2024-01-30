@@ -2004,10 +2004,7 @@ public class Services {
     	EntityType baseE = getEntityType(base);
     	EntityType testE = getEntityType(test);
 
-    	if (testE != null && baseE != null && testE.getSelfAndAllSubClasses().contains(baseE)) {
-    		return true;
-    	}
-    	return false;
+    	return testE != null && baseE != null && testE.getSelfAndAllSubClasses().contains(baseE);    		
     }
     
     
