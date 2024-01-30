@@ -1989,7 +1989,43 @@ public class Services {
 
         return elist;
     }
+
+    public EntityType getEntityType(Class clazz) {
+    	EntityType entityType = null;
+    	if (clazz instanceof EntityType) {
+        	entityType = (EntityType) clazz;
+    	} else if (clazz.isMapped()) {
+    		entityType = ((TransferObjectType) clazz).getMappedEntity();
+    	}
+    	return entityType;
+    }
     
+    public boolean isEntityAssignable(Class base, Class test) {
+    	EntityType baseE = getEntityType(base);
+    	EntityType testE = getEntityType(test);
+
+    	if (testE != null && baseE != null && testE.getSelfAndAllSubClasses().contains(baseE)) {
+    		return true;
+    	}
+    	return false;
+    }
+    
+    
+    public List<Access> getAvaliableStaticCreateAccess(ReferenceTypedElement self) {
+        UniqueEList<Access> elist = new UniqueEList<Access>();
+        
+        if (self.getTarget().isMapped()) {
+	        elist.addAll(getAllInstancesOf(self, AccesspointPackage.eINSTANCE.getEClassifier("Access"))
+			.stream().map(v -> (Access) v)
+			.filter(a -> a.getTarget().isMapped())
+			.filter(a -> a.isCreateAllowed())
+			.filter(a -> isEntityAssignable(self.getTarget(), a.getTarget()))
+			.toList());
+        }
+
+        return elist;
+    }
+
     public hu.blackbelt.judo.meta.esm.structure.Class sortClassFeatures(hu.blackbelt.judo.meta.esm.structure.Class clazz) {
     	EsmUtils.sortClassFeatures(clazz);
     	return clazz;
