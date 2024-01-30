@@ -6679,7 +6679,7 @@
         </controls>
       </groups>
       <groups name="VisualElement::PerformableAction" labelExpression="Performable action" domainClass="ui::PerformableAction" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:SelectDescription" name="VisualElement::PerformableAction::ActionContainer" labelExpression="Action container:" helpExpression="Select a container wher action performed from." isEnabledExpression="aql:self.isPerformable()" valueExpression="aql:self.actionContainer" candidatesExpression="aql:self.getAvaliableActionContainers()->prepend(null)" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
+        <controls xsi:type="properties:SelectDescription" name="VisualElement::PerformableAction::ActionContainer" labelExpression="Action container:" helpExpression="Select a container for the action. The action will move to either the heading of a Card, or the Page action section." isEnabledExpression="aql:self.isPerformable()" valueExpression="aql:self.actionContainer" candidatesExpression="aql:self.getAvaliableActionContainers()->prepend(null)" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="actionContainer" valueExpression="aql:newValue"/>
           </initialOperation>
