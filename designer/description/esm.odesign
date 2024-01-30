@@ -5838,6 +5838,16 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:SelectDescription" name="TransferObjectRelation::MappedGroup::StaticCreate" labelExpression="Access to use for static create:" helpExpression="The access to use for static create. The access Create CRUD option have to be set." isEnabledExpression="aql:self.oclIsKindOf(structure::RelationFeatureReference) and not self.getMember().isComposition() and self.getMember().isAssociation() and self.getMember().memberType = structure::MemberType::STORED" valueExpression="aql:self.getMember().staticCreateAccess" candidatesExpression="aql:self.getMember().getAvaliableStaticCreateAccess()->prepend(null)" candidateDisplayExpression="aql:if candidate.oclIsKindOf(accesspoint::Access) then candidate.oclAsType(accesspoint::Access).getDisplayLabel() else '' endif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="staticCreateAccess" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
       </groups>
     </categories>
     <categories name="1. TwoWayRelation">
