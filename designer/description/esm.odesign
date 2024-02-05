@@ -6825,7 +6825,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::CountRows" labelExpression="Count  rows:" helpExpression="If set to true, the table shows total row count. " valueExpression="aql:self.countRows" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif " numberOfColumns="0">
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::CountRows" labelExpression="Count rows:" helpExpression="If set to true, the table shows total row count. " valueExpression="aql:self.countRows" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif " numberOfColumns="0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="countRows" valueExpression="var:newValue"/>
           </initialOperation>
@@ -7187,7 +7187,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="TransferObjectTable::Main::RowsPerPage::CountRows" labelExpression="Count  rows:" helpExpression="If set to true, the table shows total row count. " valueExpression="aql:self.countRows" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif " numberOfColumns="0">
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectTable::Main::RowsPerPage::CountRows" labelExpression="Count rows:" helpExpression="If set to true, the table shows total row count. " valueExpression="aql:self.countRows" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif " numberOfColumns="0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="countRows" valueExpression="var:newValue"/>
           </initialOperation>
