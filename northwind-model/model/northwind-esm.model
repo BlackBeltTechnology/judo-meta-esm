@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xmi:id="_JYjAEOq1EemUZMITjXqp8w" name="northwind" metaVersion="1.2.0.20231220_172300_03232454_develop" advanced="true" version="$MODEL_VERSION_PLACEHOLDER$">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xmi:id="_JYjAEOq1EemUZMITjXqp8w" name="northwind" metaVersion="1.2.0.20240126_072422_fbc05a10_develop" advanced="true" version="$MODEL_VERSION_PLACEHOLDER$">
   <elements xsi:type="namespace:Package" xmi:id="_g0GS4B1REemwg4NgOjaKeA" name="measures">
     <elements xsi:type="measure:Measure" xmi:id="_oNT8IB1REemwg4NgOjaKeA" name="Mass">
       <units xmi:id="_2IFN4B1REemwg4NgOjaKeA" name="milligram" rateDividend="1.0E-6" rateDivisor="1.0" symbol="mg"/>
@@ -1120,7 +1120,7 @@
   </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9J_0SEeqnGJV9BO3mwA" name="AuthInternalUser" realm="sandbox" principal="_sRGxO_KfEeqHK7TZJcAcOA" anonymous="true" kind="HUMAN" managed="true" defaultLanguage="en-US" textPrimaryColor="#17191DFF" textSecondaryColor="#434448FF" primaryColor="#3C4166FF" subtitleColor="#8C8C8C" secondaryColor="#E7501DFF" backgroundColor="#FAFAFAFF">
     <claims xmi:id="_CCO9KP0SEeqnGJV9BO3mwA" claimType="EMAIL" attribute="_sRGxQPKfEeqHK7TZJcAcOA"/>
-    <accesses xmi:id="_CCO9Kf0SEeqnGJV9BO3mwA" lower="0" upper="-1" target="_s8DTzP8MEem4dONaAfrVDg" name="allInternationalOrders" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <accesses xmi:id="_CCO9Kf0SEeqnGJV9BO3mwA" lower="0" upper="-1" target="_s8DTzP8MEem4dONaAfrVDg" name="allInternationalOrders" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" exportable="true" accessType="ALL"/>
     <accesses xmi:id="_CCO9Kv0SEeqnGJV9BO3mwA" lower="0" upper="-1" target="_s8EiBv8MEem4dONaAfrVDg" name="allShippers" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_1KlKJgP0EeubvcpwHCb3xg" name="Menu" hidden="false" access="_CCO9Kf0SEeqnGJV9BO3mwA"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_1KlKJwP0EeubvcpwHCb3xg" name="Menu_2" hidden="false" access="_CCO9Kv0SEeqnGJV9BO3mwA"/>
