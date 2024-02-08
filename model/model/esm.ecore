@@ -768,12 +768,15 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="dialogSize" eType="#//ui/DialogSize"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="additionalMaskFeatures"
           upperBound="-1" eType="#//structure/DataFeature"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="autoCloseOnSave" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="TransferObjectForm" eSuperTypes="#//ui/Container">
       <eOperations name="getRoot" eType="#//ui/VisualElement"/>
       <eOperations name="getEffectiveLayout" lowerBound="1" eType="#//ui/Layout"/>
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="dialogSize" eType="#//ui/DialogSize"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="autoOpenAfterCreate"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="DataColumn" eSuperTypes="#//ui/Column">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
