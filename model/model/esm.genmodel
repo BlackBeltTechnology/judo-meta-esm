@@ -881,6 +881,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectView/dialogSize"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//ui/TransferObjectView/additionalMaskFeatures"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectView/autoCloseOnSave"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectView/getRoot"
             body="return this;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectView/getEffectiveLayout"
@@ -890,6 +891,7 @@
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/TransferObjectForm">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectForm/dialogSize"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectForm/autoOpenAfterCreate"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectForm/getRoot"
             body="return this;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectForm/getEffectiveLayout"

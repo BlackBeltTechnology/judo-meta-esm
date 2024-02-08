@@ -7149,6 +7149,14 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectView::Main::AutoCloseOnSave" labelExpression="Auto-close on save:" helpExpression="If the page is opened in a dialog, enabling this automatically closes it once the user successfully saved changes" valueExpression="aql:self.autoCloseOnSave" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectView)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="autoCloseOnSave" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
       </groups>
     </categories>
     <categories name="2. TransferObjectForm">
@@ -7163,6 +7171,14 @@
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectForm)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="dialogSize" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectForm::Main::AutoOpenAfterCreate" labelExpression="Auto-open after create:" helpExpression="If the operation creates a mapped element, enabling this will automatically open the created element after the operation succeeded." valueExpression="aql:self.autoOpenAfterCreate" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectForm)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="autoOpenAfterCreate" valueExpression="aql:newValue"/>
             </firstModelOperations>
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
