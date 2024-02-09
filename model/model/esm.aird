@@ -2042,7 +2042,7 @@
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="esm.ecore#//structure"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_HlEyEL7lEe6QLctaAwTOzw" name="ui action container CD" repPath="#_HlBHsL7lEe6QLctaAwTOzw" changeId="1706599887147">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_HlEyEL7lEe6QLctaAwTOzw" name="ui action container CD" repPath="#_HlBHsL7lEe6QLctaAwTOzw" changeId="1707503119564">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="esm.ecore#//ui"/>
       </ownedRepresentationDescriptors>
@@ -29021,7 +29021,7 @@
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='EC%20EReferenceNode']"/>
       </ownedElements>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_jBV1OL9BEe6QLctaAwTOzw" sourceNode="_SgCDwL7lEe6QLctaAwTOzw" targetNode="_gaS6YL9BEe6QLctaAwTOzw" beginLabel="[0..1] performableActions" endLabel="[0..1] actionContainer">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_jBV1OL9BEe6QLctaAwTOzw" sourceNode="_SgCDwL7lEe6QLctaAwTOzw" targetNode="_gaS6YL9BEe6QLctaAwTOzw" beginLabel="[0..*] performableActions" endLabel="[0..1] actionContainer">
       <target xmi:type="ecore:EReference" href="esm.ecore#//ui/PerformableAction/actionContainer"/>
       <semanticElements xmi:type="ecore:EReference" href="esm.ecore#//ui/PerformableAction/actionContainer"/>
       <semanticElements xmi:type="ecore:EReference" href="esm.ecore#//ui/Container/performableActions"/>

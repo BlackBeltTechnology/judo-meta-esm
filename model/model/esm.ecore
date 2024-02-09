@@ -643,8 +643,8 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="frame" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="false"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="performableActions" eType="#//ui/PerformableAction"
-          eOpposite="#//ui/PerformableAction/actionContainer"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="performableActions" upperBound="-1"
+          eType="#//ui/PerformableAction" eOpposite="#//ui/PerformableAction/actionContainer"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Component" abstract="true" eSuperTypes="#//ui/FormElement">
       <eOperations name="moveUp" lowerBound="1" eType="#//ui/Component"/>
