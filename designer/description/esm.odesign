@@ -6730,7 +6730,7 @@
         </controls>
       </groups>
       <groups name="VisualElement::DataField::Numeric" labelExpression="Numeric widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::NumericType)" extends="//@extensions.7/@categories.1/@groups.1">
-        <controls xsi:type="properties:RadioDescription" name="VisualElement::DataField::Numeric::FormatValue" labelExpression="Format value:" helpExpression="If checked, the numeric values will be formatted both in inputs and in table cells. Otherwise values will be used as plain numeric values." valueExpression="aql:self.formatValue" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif">
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::DataField::Numeric::FormatValue" labelExpression="Format value:" helpExpression="If checked, the numeric values will be formatted both in inputs. Otherwise values will be used as plain numeric values." valueExpression="aql:self.formatValue" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="formatValue" valueExpression="var:newValue"/>
           </initialOperation>
