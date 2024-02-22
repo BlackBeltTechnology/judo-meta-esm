@@ -1330,7 +1330,7 @@ public class Services {
                     for (Column column : referenceField.getColumns()) {
                         DataColumn dataColumn = (DataColumn)column;
 
-                        if (!(columnsOwner.getAllAttributes().contains(dataColumn.getDataFeature().getMember()))) {
+                        if (columnsOwner != null && !(columnsOwner.getAllAttributes().contains(dataColumn.getDataFeature().getMember()))) {
                             toRemove.add(column);
                         }
                     }
