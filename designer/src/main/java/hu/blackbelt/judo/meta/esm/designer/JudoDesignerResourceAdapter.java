@@ -52,7 +52,9 @@ class JudoDesignerResourceAdapter extends EContentAdapter {
 
                                 if (relation instanceof TwoWayRelationMember) {
                                     TwoWayRelationMember twRelation = (TwoWayRelationMember) relation;
-                                    twRelation.getTarget().getRelations().add(twRelation.getPartner());
+                                    if (twRelation.getTarget() != null) {
+            							twRelation.getTarget().getRelations().add(twRelation.getPartner());
+            						}
                                 }
                             }
                         }
