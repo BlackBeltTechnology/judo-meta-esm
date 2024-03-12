@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Properties;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -50,6 +51,7 @@ import org.eclipse.core.runtime.IStatus;
 import org.eclipse.core.runtime.NullProgressMonitor;
 import org.eclipse.core.runtime.SubMonitor;
 import org.eclipse.emf.common.command.Command;
+import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.util.EcoreUtil;
@@ -57,8 +59,10 @@ import org.eclipse.emf.transaction.RecordingCommand;
 import org.eclipse.emf.transaction.TransactionalEditingDomain;
 import org.eclipse.sirius.business.api.dialect.DialectManager;
 import org.eclipse.sirius.business.api.dialect.command.CreateRepresentationCommand;
+import org.eclipse.sirius.business.api.dialect.command.RenameRepresentationCommand;
 import org.eclipse.sirius.business.api.helper.SiriusResourceHelper;
 import org.eclipse.sirius.business.api.modelingproject.ModelingProject;
+import org.eclipse.sirius.business.api.query.DRepresentationQuery;
 import org.eclipse.sirius.business.api.session.Session;
 import org.eclipse.sirius.business.api.session.SessionManager;
 import org.eclipse.sirius.tools.api.command.semantic.AddSemanticResourceCommand;
@@ -68,6 +72,7 @@ import org.eclipse.sirius.ui.business.api.viewpoint.ViewpointSelectionCallbackWi
 import org.eclipse.sirius.ui.business.internal.commands.ChangeViewpointSelectionCommand;
 import org.eclipse.sirius.ui.tools.api.project.ModelingProjectManager;
 import org.eclipse.sirius.viewpoint.DRepresentation;
+import org.eclipse.sirius.viewpoint.DRepresentationDescriptor;
 import org.eclipse.sirius.viewpoint.description.RepresentationDescription;
 import org.eclipse.sirius.viewpoint.description.Viewpoint;
 
@@ -168,12 +173,10 @@ public class JudoModelingProjectWorkspaceConfigurator {
 	                if (session != null) {
 		                addResourceToRepresentation(modelUri, session, progressMonitor.split(10));
 		                findAndAddViewpoint(session, progressMonitor.split(10));
-		                DRepresentation representation = createRepresentation(session, progressMonitor.split(10));
-		                DialectUIManager.INSTANCE.openEditor(session, representation, progressMonitor.split(10));
-		
+		                DRepresentation representation = createRepresentation(session, progressMonitor.split(10));		
 		                saveSessionAndRefresh(session, progressMonitor.split(10));	                	
+		                DialectUIManager.INSTANCE.openEditor(session, representation, progressMonitor.split(10));
 	                }
-	
                 }
             }
             progressMonitor.setWorkRemaining(0);
