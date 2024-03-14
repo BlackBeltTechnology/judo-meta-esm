@@ -2910,13 +2910,6 @@
                 <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
               </style>
             </conditionalStyles>
-            <conditionalStyles predicateExpression="aql:self.isAssociation() and not self.isReadOnly() and self.lower > 0">
-              <style labelSize="10" labelExpression="aql:self.getSimpleDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/derived-association.png">
-                <labelFormat>bold</labelFormat>
-                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
-                <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
-              </style>
-            </conditionalStyles>
           </subItemMappings>
           <subItemMappings name="ModelTree::Operation" domainClass="operation::Operation" semanticCandidatesExpression="aql:self.oclAsType(structure::TransferObjectType).operations">
             <defaultStyle labelSize="10" labelExpression="aql:self.getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/action.png">
@@ -4112,13 +4105,6 @@
             </conditionalStyles>
             <conditionalStyles predicateExpression="aql:self.isComposition() and not self.isReadOnly() and self.lower > 0">
               <style labelSize="10" labelExpression="aql:self.getSimpleDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/containment.png">
-                <labelFormat>bold</labelFormat>
-                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
-                <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
-              </style>
-            </conditionalStyles>
-            <conditionalStyles predicateExpression="aql:self.isAssociation() and not self.isReadOnly() and self.lower > 0">
-              <style labelSize="10" labelExpression="aql:self.getSimpleDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/derived-association.png">
                 <labelFormat>bold</labelFormat>
                 <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
                 <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
