@@ -4189,7 +4189,7 @@
             </conditionalStyles>
             <delete name="Delete">
               <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
-                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self."/>
+                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.deleteOperation()"/>
               </firstModelOperation>
               <variables name="root" documentation="The semantic element of the tree."/>
               <variables name="element" documentation="The currently edited element."/>
