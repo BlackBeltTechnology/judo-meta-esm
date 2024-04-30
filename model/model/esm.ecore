@@ -699,6 +699,8 @@
           eType="#//ui/Placement" defaultValueLiteral="DEFAULT"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="formatValue" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isTypeAheadField" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="false"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="OperationForm" eSuperTypes="#//ui/Widget #//ui/PerformableAction">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
@@ -800,6 +802,8 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="additionalMaskFeatures"
           upperBound="-1" eType="#//structure/DataFeature"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="countRows" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="checkboxSelection" eType="#//ui/CheckboxSelection"
+          defaultValueLiteral="ENABLED"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="SwitchView" abstract="true" eSuperTypes="#//ui/Component">
       <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
@@ -996,6 +1000,11 @@
       <eOperations name="isPerformable" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="actionContainer" eType="#//ui/Container"
           eOpposite="#//ui/Container/performableActions"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="CheckboxSelection">
+      <eLiterals name="AUTO"/>
+      <eLiterals name="ENABLED" value="1"/>
+      <eLiterals name="DISABLED" value="2"/>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>
