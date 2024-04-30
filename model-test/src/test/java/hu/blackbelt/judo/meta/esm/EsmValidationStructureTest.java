@@ -3112,7 +3112,7 @@ public class EsmValidationStructureTest {
                 .build();
         esmModel.addContent(m);
         runEpsilon(ImmutableList.of(
-                "IdentifierCannotBeDecimalNumber|Identifier stored data member: value (in: Item) cannot be numeric decimal."), null);
+                "IdentifierCannotBeNumberWithScale|Identifier stored data member: value (in: Item) cannot be numeric type with scale."), null);
     }
 
     private static void decorateWithIdAttribute(EntityType entityType, NumericType type) {
