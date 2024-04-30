@@ -92,7 +92,7 @@ public class EsmValidationStructureTest {
         Package p1 = newPackageBuilder().withName("pkg1").withElements(entity1).build();
         Package p2 = newPackageBuilder().withName("pkg2").withElements(entity2).build();
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entity1, numeric);
         decorateWithIdAttribute(entity2, numeric);
 
@@ -154,7 +154,7 @@ public class EsmValidationStructureTest {
 
         EntityType entityType = newEntityTypeBuilder().withName("entityType").build();
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType, numeric);
 
         Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, numeric)).build();
@@ -186,7 +186,7 @@ public class EsmValidationStructureTest {
                 .withBody("").build();
         entityType1.getOperations().add(abstractOp);
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType1, numeric);
 
         Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType1, entityType2, entityType3, numeric)).build();
@@ -259,7 +259,7 @@ public class EsmValidationStructureTest {
         entityType3.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType).build());
         entityType3.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType2).build());
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType, numeric);
         decorateWithIdAttribute(entityType2, numeric);
 
@@ -290,7 +290,7 @@ public class EsmValidationStructureTest {
         entityType3.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType).build());
         entityType3.getGeneralizations().add(newGeneralizationBuilder().withTarget(entityType2).build());
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType, numeric);
         decorateWithIdAttribute(entityType2, numeric);
         decorateWithIdAttribute(entityType3, numeric);
@@ -319,7 +319,7 @@ public class EsmValidationStructureTest {
         E1.getGeneralizations().add(newGeneralizationBuilder().withTarget(T1).build());
         T2.getGeneralizations().add(newGeneralizationBuilder().withTarget(E2).build());
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(E1, numeric);
         decorateWithIdAttribute(E2, numeric);
 
@@ -344,7 +344,7 @@ public class EsmValidationStructureTest {
 
         T2.getGeneralizations().add(newGeneralizationBuilder().withTarget(T1).build());
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(E1, numeric);
 
         Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(E1, T1, T2, numeric)).build();
@@ -406,7 +406,7 @@ public class EsmValidationStructureTest {
                 .add(newGeneralizationBuilder().withTarget(wrongTransferObjectType1).build());
 
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(correctEntityType1, numeric);
         decorateWithIdAttribute(correctEntityType3, numeric);
         decorateWithIdAttribute(wrongEntityType1, numeric);
@@ -494,7 +494,7 @@ public class EsmValidationStructureTest {
                 .withGeneralizations(ImmutableList.of(gen1, gen2)).build();
         type.setMapping(newMappingBuilder().withTarget(entityType2).build());
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType1, numeric);
         decorateWithIdAttribute(entityType2, numeric);
 
@@ -545,7 +545,7 @@ public class EsmValidationStructureTest {
         child.getGeneralizations().add(newGeneralizationBuilder().withTarget(parent).build());
         parent.getGeneralizations().add(newGeneralizationBuilder().withTarget(grandParent).build());
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(grandParent, numeric);
 
         Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(grandParent, parent, child, str, numeric)).build();
@@ -576,7 +576,7 @@ public class EsmValidationStructureTest {
                 .withAttributes(ImmutableList.of(member1, member2)).build();
         entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType, numeric);
 
         Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, str, numeric)).build();
@@ -629,7 +629,7 @@ public class EsmValidationStructureTest {
                 .withAttributes(ImmutableList.of(member1, member2)).build();
         entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType, numeric);
 
         Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, str, numeric)).build();
@@ -666,7 +666,7 @@ public class EsmValidationStructureTest {
 
         entityType.getGeneralizations().add(newGeneralizationBuilder().withTarget(parent).build());
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(parent, numeric);
 
         Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, str, parent, numeric)).build();
@@ -744,7 +744,7 @@ public class EsmValidationStructureTest {
 
         entityType.getGeneralizations().add(newGeneralizationBuilder().withTarget(parent).build());
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(parent, numeric);
 
         Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, str, parent, numeric)).build();
@@ -836,7 +836,7 @@ public class EsmValidationStructureTest {
                 .withAttributes(bound,bound2,bound3)
                 .build();
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType1, numeric);
         decorateWithIdAttribute(entityType2, numeric);
 
@@ -885,7 +885,7 @@ public class EsmValidationStructureTest {
         TransferObjectType transferObject = newTransferObjectTypeBuilder().withName("transferObject")
                 .withMapping(newMappingBuilder().withTarget(entityType).build()).withAttributes(ImmutableList.of(bound,boundRequired)).build();
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType, numeric);
 
         Model m = newModelBuilder().withName("M")
@@ -962,7 +962,7 @@ public class EsmValidationStructureTest {
 
         entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType, numeric);
         decorateWithIdAttribute(target, numeric);
         decorateWithIdAttribute(mapping, numeric);
@@ -1008,7 +1008,7 @@ public class EsmValidationStructureTest {
 
         entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType, numeric);
         decorateWithIdAttribute(target, numeric);
         decorateWithIdAttribute(mapping, numeric);
@@ -1052,7 +1052,7 @@ public class EsmValidationStructureTest {
 
         entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(target, numeric);
         decorateWithIdAttribute(entityType, numeric);
         decorateWithIdAttribute(mapping, numeric);
@@ -1084,7 +1084,7 @@ public class EsmValidationStructureTest {
                 .withGetterExpression("")
                 .withTarget(transferTarget).build();
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(mapping, numeric);
 
         Model m = newModelBuilder().withName("M")
@@ -1137,7 +1137,7 @@ public class EsmValidationStructureTest {
         child.getGeneralizations().add(newGeneralizationBuilder().withTarget(parent).build());
         parent.getGeneralizations().add(newGeneralizationBuilder().withTarget(grandParent).build());
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(target1, numeric);
         decorateWithIdAttribute(target2, numeric);
         decorateWithIdAttribute(target3, numeric);
@@ -1184,7 +1184,7 @@ public class EsmValidationStructureTest {
                 .withRelationKind(RelationKind.AGGREGATION).withTarget(entityType).build();
         target.getRelations().add(relation2);
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType, numeric);
         decorateWithIdAttribute(mapping, numeric);
 
@@ -1217,7 +1217,7 @@ public class EsmValidationStructureTest {
 
         entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType, numeric);
         decorateWithIdAttribute(target, numeric);
 
@@ -1253,7 +1253,7 @@ public class EsmValidationStructureTest {
         transferObjectType.setMapping(newMappingBuilder().withTarget(target).build());
 
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(target, numeric);
 
         Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObjectType, target, numeric)).build();
@@ -1288,7 +1288,7 @@ public class EsmValidationStructureTest {
 
         entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType, numeric);
         decorateWithIdAttribute(target, numeric);
 
@@ -1321,7 +1321,7 @@ public class EsmValidationStructureTest {
 
         entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType, numeric);
         decorateWithIdAttribute(target, numeric);
 
@@ -1355,7 +1355,7 @@ public class EsmValidationStructureTest {
 
         entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType, numeric);
         decorateWithIdAttribute(target, numeric);
 
@@ -1387,7 +1387,7 @@ public class EsmValidationStructureTest {
         EntityType entityType = newEntityTypeBuilder().withName("entityType").withRelations(relation).build();
         entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(target, numeric);
         decorateWithIdAttribute(entityType, numeric);
         Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, target, numeric)).build();
@@ -1419,7 +1419,7 @@ public class EsmValidationStructureTest {
         EntityType entityType = newEntityTypeBuilder().withName("entityType").withRelations(relation).build();
         entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType, numeric);
         decorateWithIdAttribute(target, numeric);
 
@@ -1454,7 +1454,7 @@ public class EsmValidationStructureTest {
                 .withRelations(bound).build();
         transferObjectType.setMapping(newMappingBuilder().withTarget(target).build());
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(target, numeric);
 
         Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(transferObjectType, target, numeric)).build();
@@ -1497,7 +1497,7 @@ public class EsmValidationStructureTest {
 
         transferObject.getRelations().add(bound);
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType, numeric);
         decorateWithIdAttribute(target, numeric);
 
@@ -1566,7 +1566,7 @@ public class EsmValidationStructureTest {
         transferObject.getRelations().add(bound3);
         bound3.setBinding(binding2);
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType, numeric);
         decorateWithIdAttribute(target, numeric);
         decorateWithIdAttribute(wrongTarget, numeric);
@@ -1616,7 +1616,7 @@ public class EsmValidationStructureTest {
         transferObject.getRelations().add(bound);
         bound.setBinding(binding);
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType, numeric);
         decorateWithIdAttribute(target, numeric);
         decorateWithIdAttribute(wrongTarget, numeric);
@@ -1666,7 +1666,7 @@ public class EsmValidationStructureTest {
         entityType.getRelations().add(relation);
         relation.setBinding(relation);
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType, numeric);
         decorateWithIdAttribute(targetMapping, numeric);
 
@@ -1709,7 +1709,7 @@ public class EsmValidationStructureTest {
         entityType.getRelations().add(bound);
         bound.setBinding(binding);
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType, numeric);
         decorateWithIdAttribute(target, numeric);
 
@@ -1745,7 +1745,7 @@ public class EsmValidationStructureTest {
 
         entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType, numeric);
         decorateWithIdAttribute(target, numeric);
 
@@ -1780,7 +1780,7 @@ public class EsmValidationStructureTest {
 
         thisRelation.setPartner(thisRelation);
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(thisType, numeric);
         decorateWithIdAttribute(thatType, numeric);
 
@@ -1825,7 +1825,7 @@ public class EsmValidationStructureTest {
         thatRelation.setPartner(otherRelation);
         otherRelation.setPartner(thisRelation);
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(thisType, numeric);
         decorateWithIdAttribute(thatType, numeric);
 
@@ -1849,7 +1849,7 @@ public class EsmValidationStructureTest {
     void testValidPartnerType() throws Exception {
         log.info("Testing constraint: ValidPartnerType");
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
 
         EntityType thisType = newEntityTypeBuilder().withName("this").build();
         thisType.setMapping(newMappingBuilder().withTarget(thisType).build());
@@ -1910,7 +1910,7 @@ public class EsmValidationStructureTest {
         thisRelation.setPartner(thatRelation);
         thatRelation.setPartner(thisRelation);
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(thisType, numeric);
         decorateWithIdAttribute(thatType, numeric);
 
@@ -1958,7 +1958,7 @@ public class EsmValidationStructureTest {
         thisRelation.setPartner(thatRelation);
         thatRelation.setPartner(thisRelation);
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(thisType, numeric);
         decorateWithIdAttribute(mapping, numeric);
 
@@ -2003,7 +2003,7 @@ public class EsmValidationStructureTest {
         e1.getRelations().add(r1);
         e2.getRelations().add(r2);
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(e1, numeric);
         decorateWithIdAttribute(e2, numeric);
 
@@ -2045,7 +2045,7 @@ public class EsmValidationStructureTest {
         thisRelation.setPartner(thatRelation);
         thatRelation.setPartner(thisRelation);
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(thisType, numeric);
         decorateWithIdAttribute(thatType, numeric);
 
@@ -2088,7 +2088,7 @@ public class EsmValidationStructureTest {
                 .withGeneralizations(ImmutableList.of(gen1, gen2)).withSequences(sequence2).build();
         entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(parent1, numeric);
         decorateWithIdAttribute(parent2, numeric);
 
@@ -2112,7 +2112,7 @@ public class EsmValidationStructureTest {
 
         entityType.getSequences().add(sequence);
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType, numeric);
 
         Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, numeric)).build();
@@ -2134,7 +2134,7 @@ public class EsmValidationStructureTest {
 
         entityType.getSequences().add(sequence);
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType, numeric);
 
         Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, numeric)).build();
@@ -2159,7 +2159,7 @@ public class EsmValidationStructureTest {
         entityType.getSequences().add(sequence);
         entityType.getSequences().add(sequence2);
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(entityType, numeric);
 
         Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, numeric)).build();
@@ -2194,7 +2194,7 @@ public class EsmValidationStructureTest {
                 .withGeneralizations(ImmutableList.of(gen1, gen2)).withConstraints(constraint2).build();
         entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(parent1, numeric);
         decorateWithIdAttribute(parent2, numeric);
 
@@ -2351,7 +2351,7 @@ public class EsmValidationStructureTest {
                 newGeneralizationBuilder().withTarget(parent2).build(),
                 newGeneralizationBuilder().withTarget(parent3).build()));
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(grandParent1, numeric);
         decorateWithIdAttribute(grandParent2, numeric);
         decorateWithIdAttribute(parent3, numeric);
@@ -2613,7 +2613,7 @@ public class EsmValidationStructureTest {
                 newGeneralizationBuilder().withTarget(parentTO2).build(),
                 newGeneralizationBuilder().withTarget(parentTO3).build()));
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(grandParent1, numeric);
         decorateWithIdAttribute(grandParent2, numeric);
         decorateWithIdAttribute(parent3, numeric);
@@ -2639,7 +2639,7 @@ public class EsmValidationStructureTest {
     void testAllRequiredFeaturesHaveBindingIfCreatable() throws Exception {
         log.info("Testing constraint: AllRequiredFeaturesHaveBindingIfCreatable");
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
 
         EntityType order = newEntityTypeBuilder().withName("order").build();
         order.setMapping(newMappingBuilder().withTarget(order).build());
@@ -2777,7 +2777,7 @@ public class EsmValidationStructureTest {
                 .build();
         thatTransfer.getRelations().add(thatBound);
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(thisType, numeric);
         decorateWithIdAttribute(thatType, numeric);
 
@@ -2839,7 +2839,7 @@ public class EsmValidationStructureTest {
         items.setBinding(details);
         orderInfo.getRelations().add(items);
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(order, numeric);
         decorateWithIdAttribute(orderDetail, numeric);
 
@@ -2889,7 +2889,7 @@ public class EsmValidationStructureTest {
 
         useEntityType(order).withAttributes(member1,member2).withRelations(relation).build();
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(order, numeric);
         decorateWithIdAttribute(orderDetail, numeric);
 
@@ -2944,7 +2944,7 @@ public class EsmValidationStructureTest {
         Access access2 = newAccessBuilder().withName("orders").withCreateable(true).withUpdateable(true).withTarget(order).withUpper(-1).build();
         ActorType systemActor = newActorTypeBuilder().withName("system").withKind(ActorKind.SYSTEM).withAccesses(access2).build();
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         decorateWithIdAttribute(order, numeric);
         decorateWithIdAttribute(orderDetail, numeric);
 
@@ -3081,6 +3081,38 @@ public class EsmValidationStructureTest {
         runEpsilon(ImmutableList.of(
                 "QueryMustBeAssociation|Query relation Box.ballsNotMatchingColor must be derived association.",
                 "QueryMustBeAssociation|Query relation Box.ballsMatchingColor must be derived association."), null);
+    }
+
+    @Test
+    void testIdentifierCannotBeDecimalNumber() throws Exception {
+        log.info("Testing constraint: IdentifierCannotBeDecimalNumber");
+
+        StringType stringType = newStringTypeBuilder().withName("String").withMaxLength(255).build();
+        NumericType numericType = newNumericTypeBuilder().withName("Decimal").withPrecision(5).withScale(1).build();
+
+        EntityType itemType = newEntityTypeBuilder()
+                .withName("Item")
+                .withAttributes(newDataMemberBuilder()
+                                .withName("name")
+                                .withDataType(stringType)
+                                .withMemberType(MemberType.STORED)
+                                .build(),
+                        newDataMemberBuilder()
+                                .withName("value")
+                                .withDataType(numericType)
+                                .withMemberType(MemberType.STORED)
+                                .withIdentifier(true)
+                                .build())
+                .build();
+        useEntityType(itemType).withMapping(newMappingBuilder().withTarget(itemType).build()).build();
+
+        Model m = newModelBuilder()
+                .withName("M")
+                .withElements(stringType, numericType, itemType)
+                .build();
+        esmModel.addContent(m);
+        runEpsilon(ImmutableList.of(
+                "IdentifierCannotBeDecimalNumber|Identifier stored data member: value (in: Item) cannot be numeric decimal."), null);
     }
 
     private static void decorateWithIdAttribute(EntityType entityType, NumericType type) {
