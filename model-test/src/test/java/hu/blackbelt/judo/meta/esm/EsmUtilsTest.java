@@ -86,7 +86,7 @@ public class EsmUtilsTest {
     void testGetInheritedOperationImplementationsByName() throws Exception {
 
         final String operationName = "operation";
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
         Operation operation0 = newOperationBuilder().withName(operationName)
                 .withOperationType(OperationType.ABSTRACT)
                 .withBinding("")
@@ -146,7 +146,7 @@ public class EsmUtilsTest {
     @Test
     void testGetUnboundRequiredFeaturesOfMappingTarget() throws Exception {
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
 
         EntityType order = newEntityTypeBuilder().withName("order").build();
         order.setMapping(newMappingBuilder().withTarget(order).build());
@@ -272,7 +272,7 @@ public class EsmUtilsTest {
     @Test
     void testGetAllExposedTransferObjectTypesFromAccessPoint() throws Exception {
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
 
         EntityType e0 = newEntityTypeBuilder().withName("E0").build();
         e0.setMapping(newMappingBuilder().withTarget(e0).build());
@@ -454,7 +454,7 @@ public class EsmUtilsTest {
     @Test
     void testGetAllExposedTransferObjectRelationFromAccessPointRelation() throws Exception {
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
 
         EntityType base1 = newEntityTypeBuilder().withName("base1").build();
         base1.setMapping(newMappingBuilder().withTarget(base1).build());
@@ -647,7 +647,7 @@ public class EsmUtilsTest {
     @Test
     void testgetAllDescendantsOfTransferObjectType() throws Exception {
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
 
         EntityType e1 = newEntityTypeBuilder().withName("E1").build();
         e1.setMapping(newMappingBuilder().withTarget(e1).build());
@@ -885,7 +885,7 @@ public class EsmUtilsTest {
     @Test
     public void testIsGetTemplateSupported() throws Exception {
 
-        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(1).build();
+        NumericType numeric = newNumericTypeBuilder().withName("numeric").withPrecision(2).withScale(0).build();
 
         TransferObjectType t0 = newTransferObjectTypeBuilder().withName("t0").build();
         EntityType e0 = newEntityTypeBuilder().withName("e0").build();
