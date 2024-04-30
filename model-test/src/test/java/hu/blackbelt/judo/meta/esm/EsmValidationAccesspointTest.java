@@ -88,7 +88,7 @@ public class EsmValidationAccesspointTest {
         NumericType numeric = newNumericTypeBuilder()
                 .withName("numeric")
                 .withPrecision(2)
-                .withScale(1)
+                .withScale(0)
                 .build();
 
         DataMember id1 = newDataMemberBuilder()
@@ -161,7 +161,7 @@ public class EsmValidationAccesspointTest {
         NumericType numeric = newNumericTypeBuilder()
                 .withName("numeric")
                 .withPrecision(2)
-                .withScale(1)
+                .withScale(0)
                 .build();
 
         DataMember id = newDataMemberBuilder()
@@ -216,7 +216,7 @@ public class EsmValidationAccesspointTest {
         NumericType numeric = newNumericTypeBuilder()
                 .withName("numeric")
                 .withPrecision(2)
-                .withScale(1)
+                .withScale(0)
                 .build();
         DataMember id = newDataMemberBuilder()
                 .withName("id")

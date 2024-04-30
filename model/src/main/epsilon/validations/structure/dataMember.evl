@@ -94,6 +94,14 @@ context ESM!DataMember {
         check: self.eContainer.isKindOf(ESM!EntityType)
         message: "Container of stored data member: " + self.name + " must be in entity type."
     }
+
+    constraint IdentifierCannotBeNumberWithScale {
+        guard: self.satisfies("ContainerIsEntityTypeIfStored")
+                and self.identifier
+                and self.dataType.isKindOf(ESM!NumericType)
+        check: self.dataType.scale == 0
+        message: "Identifier stored data member: " + self.name + " (in: " + self.eContainer.name + ") cannot be numeric type with scale."
+    }
     
     //binding is self if owner is entity type
     critique BindingIsSelfIfStored {
