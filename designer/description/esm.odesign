@@ -6714,6 +6714,12 @@
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::DataField::String::TypeaheadField" labelExpression="Typeahead Field:" helpExpression="Typeahead fields can load previously filled data for user convenience" valueExpression="aql:self.isTypeAheadField" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="isTypeAheadField" valueExpression="var:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
       </groups>
       <groups name="VisualElement::DataField::Numeric" labelExpression="Numeric widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::NumericType)" extends="//@extensions.7/@categories.1/@groups.1">
         <controls xsi:type="properties:RadioDescription" name="VisualElement::DataField::Numeric::FormatValue" labelExpression="Format value:" helpExpression="If checked, the numeric values will be formatted in inputs. Otherwise values will be used as plain numeric values." valueExpression="aql:self.formatValue" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif">
@@ -6920,6 +6926,14 @@
           </style>
         </controls>
         <controls xsi:type="properties-ext-widgets-reference:ExtReferenceDescription"/>
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::CheckboxSelection" labelExpression="Checkbox selection:" helpExpression="Defines whether checkbox selection should be available for the table. The mode &quot;AUTO&quot; is not implemented yet." valueExpression="aql:self.checkboxSelection" candidatesExpression="aql:Sequence{ui::CheckboxSelection::ENABLED, ui::CheckboxSelection::DISABLED, ui::CheckboxSelection::AUTO}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="checkboxSelection" valueExpression="aql:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
       </groups>
     </categories>
     <categories name="2. Column">
@@ -7291,6 +7305,14 @@
               </firstModelOperations>
             </initialOperation>
           </actions>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectTable::Main::CheckboxSelection" labelExpression="Checkbox selection:" helpExpression="Defines whether checkbox selection should be available for the table. The mode &quot;AUTO&quot; is not implemented yet." valueExpression="aql:self.checkboxSelection" candidatesExpression="aql:Sequence{ui::CheckboxSelection::ENABLED, ui::CheckboxSelection::DISABLED, ui::CheckboxSelection::AUTO}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="checkboxSelection" valueExpression="aql:newValue"/>
+          </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
