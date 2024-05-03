@@ -6642,7 +6642,7 @@
             </firstModelOperations>
           </initialOperation>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="VisualElement::OperationForm::IsBulk" labelExpression="Is bulk operation:" helpExpression="Only applicable for operations without inputs and outputs and without confirmations" isEnabledExpression="aql:self.confirmationType == ui::ConfirmationType::NONE and self.getOperationReference().getMember().input == null and self.getOperationReference().getMember().output == null" valueExpression="aql:self.isBulk" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::OperationForm::IsBulk" labelExpression="Is bulk operation:" helpExpression="Allows the operation to be called on multiple instances. Potential confirmations and return types will be ignored." valueExpression="aql:self.isBulk" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::OperationForm)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="isBulk" valueExpression="aql:newValue"/>
