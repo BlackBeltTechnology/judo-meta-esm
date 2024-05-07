@@ -718,6 +718,8 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="confirmationCondition"
           eType="#//structure/DataFeature"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="isBulk" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="postCallAccessNavigation"
+          eType="#//accesspoint/Access"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="TransferObjectTable" eSuperTypes="#//ui/Tabular #//ui/VisualElement">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
@@ -751,6 +753,8 @@
           containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="sort" lowerBound="1"
           eType="#//ui/ColumnSort" defaultValueLiteral="NONE"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="sortPrecedence" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EIntegerObject"
+          defaultValueLiteral="0"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="ReferenceField" abstract="true" eSuperTypes="#//ui/Widget #//ui/PerformableAction">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
@@ -804,6 +808,10 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="countRows" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="checkboxSelection" eType="#//ui/CheckboxSelection"
           defaultValueLiteral="ENABLED"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="rowOperations" upperBound="-1"
+          eType="#//ui/OperationForm" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="tableOperations" upperBound="-1"
+          eType="#//ui/OperationForm" containment="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="SwitchView" abstract="true" eSuperTypes="#//ui/Component">
       <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
