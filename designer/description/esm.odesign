@@ -3309,18 +3309,148 @@
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
           </style>
         </conditionalStyles>
-        <subItemMappings name="Column" domainClass="ui::Column" semanticCandidatesExpression="aql:if self.oclIsKindOf(ui::TabularReferenceField) then self.oclAsType(ui::TabularReferenceField).getVisibleColumns() else null endif">
-          <defaultStyle labelSize="10" labelExpression="aql:self.oclAsType(ui::Column).getDisplayLabel()">
+        <subItemMappings name="TransferObjectViewTreeTable::Columns" domainClass="ui::TabularReferenceField" semanticCandidatesExpression="aql:self">
+          <defaultStyle labelSize="10" showIcon="false" labelExpression="Columns">
+            <labelFormat>bold</labelFormat>
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
           </defaultStyle>
-          <delete name="Delete" precondition="aql:self.eContainer().oclIsKindOf(ui::TabularReferenceField)">
+          <subItemMappings name="Column" domainClass="ui::Column" semanticCandidatesExpression="aql:if self.oclIsKindOf(ui::TabularReferenceField) then self.oclAsType(ui::TabularReferenceField).getVisibleColumns() else null endif">
+            <defaultStyle labelSize="10" labelExpression="aql:self.oclAsType(ui::Column).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </defaultStyle>
+            <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::DataColumn) and self.dataFeature.oclIsKindOf(structure::InheritedDataFeatureReference)">
+              <style labelSize="10" labelExpression="aql:self.oclAsType(ui::VisualElement).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif">
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+                <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+              </style>
+            </conditionalStyles>
+            <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::DataColumn) and self.sort == ui::ColumnSort::ASC">
+              <style labelSize="10" labelExpression="aql:self.oclAsType(ui::Column).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/ascending.gif">
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+                <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+              </style>
+            </conditionalStyles>
+            <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::DataColumn) and self.sort == ui::ColumnSort::DESC">
+              <style labelSize="10" labelExpression="aql:self.oclAsType(ui::Column).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/descending.gif">
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+                <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+              </style>
+            </conditionalStyles>
+            <delete name="Delete" label="Delete">
+              <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
+                <subModelOperations xsi:type="tool_1:RemoveElement"/>
+              </firstModelOperation>
+              <variables name="root" documentation="The semantic element of the tree."/>
+              <variables name="element" documentation="The currently edited element."/>
+            </delete>
+          </subItemMappings>
+          <dropTools name="dropColumn" precondition="aql:newContainer.oclIsKindOf(ui::Tabular)" forceRefresh="true" elementsToSelect="aql:element">
+            <firstModelOperation xsi:type="tool_1:If" conditionExpression="aql:newContainer.oclIsKindOf(ui::Tabular) and element.oclIsKindOf(ui::Column) and newContainer = element.eContainer()">
+              <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:newContainer.oclAsType(ui::Tabular)">
+                <subModelOperations xsi:type="tool_1:Let" variableName="position" valueExpression="aql:precedingSiblings->size() + 1">
+                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.columns->indexOf(element) &lt;= precedingSiblings->size()">
+                    <subModelOperations xsi:type="tool_1:Let" variableName="position" valueExpression="aql:precedingSiblings->size()"/>
+                  </subModelOperations>
+                  <subModelOperations xsi:type="tool_1:Unset" featureName="columns" elementExpression="var:element"/>
+                  <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.columns->insertAt(position, element)">
+                    <subModelOperations xsi:type="tool_1:Unset" featureName="columns" elementExpression="feature:columns"/>
+                    <subModelOperations xsi:type="tool_1:SetValue" featureName="columns" valueExpression="var:tmp"/>
+                  </subModelOperations>
+                </subModelOperations>
+              </subModelOperations>
+            </firstModelOperation>
+            <oldContainer name="oldContainer"/>
+            <newContainer name="newContainer"/>
+            <element name="element"/>
+            <newViewContainer name="newViewContainer"/>
+            <precedingSiblings name="precedingSiblings" documentation="The list of all the preceding siblings in a Drag and Drop operation"/>
+          </dropTools>
+          <delete name="noDelete" precondition="aql:false">
+            <variables name="root" documentation="The semantic element of the tree."/>
+            <variables name="element" documentation="The currently edited element."/>
+          </delete>
+          <popupMenus name="CreateWidget" label="Create widget...">
+            <menuItemDescriptions xsi:type="tool_1:OperationAction" name="addColumnFromTransferObject" label="Column from transfer object" precondition="aql:self.oclIsKindOf(ui::Tabular)">
+              <view name="views">
+                <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedAttributes" candidatesExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).getColumnsOwner().getAllAttributes()->select(e |  not e.isQuery)->select(e | views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).columns.oclAsType(ui::DataColumn).dataFeature.getMember()->excludes(e))" multiple="true"/>
+              </view>
+              <initialOperation>
+                <firstModelOperations xsi:type="tool_1:For" expression="aql:selectedAttributes" iteratorName="attr">
+                  <subModelOperations xsi:type="tool_1:Let" variableName="dataColumn" valueExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).addDataColumn(attr.oclAsType(structure::DataFeature))"/>
+                </firstModelOperations>
+              </initialOperation>
+            </menuItemDescriptions>
+          </popupMenus>
+        </subItemMappings>
+        <subItemMappings name="TransferObjectViewTreeTable::TableActions" domainClass="ui::TabularReferenceField" semanticCandidatesExpression="aql:self">
+          <defaultStyle labelSize="10" showIcon="false" labelExpression="Table actions">
+            <labelFormat>bold</labelFormat>
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+          </defaultStyle>
+          <subItemMappings name="OperationForm" domainClass="ui::OperationForm" semanticCandidatesExpression="aql:self.tableOperations">
+            <defaultStyle labelSize="10" labelExpression="aql:self.oclAsType(ui::OperationForm).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/operationform.gif">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </defaultStyle>
+          </subItemMappings>
+          <delete name="Delete" label="Delete">
             <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
               <subModelOperations xsi:type="tool_1:RemoveElement"/>
             </firstModelOperation>
             <variables name="root" documentation="The semantic element of the tree."/>
             <variables name="element" documentation="The currently edited element."/>
           </delete>
+          <popupMenus name="Create operations...">
+            <menuItemDescriptions xsi:type="tool_1:OperationAction" name="addTableAcrtionsFromOwnerTransferObject" label="Action from owner transfer object" precondition="aql:self.oclIsKindOf(ui::Tabular)" inverseSelectionOrder="true" icon="/hu.blackbelt.judo.meta.esm.designer/icons/button.gif">
+              <view name="transferObjectTable">
+                <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedOperations" candidatesExpression="aql:transferObjectTable.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).availableOperationsForTable()" multiple="true"/>
+              </view>
+              <initialOperation>
+                <firstModelOperations xsi:type="tool_1:For" expression="aql:selectedOperations" iteratorName="operation">
+                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:operation.oclIsKindOf(operation::Operation)">
+                    <subModelOperations xsi:type="tool_1:Let" variableName="operationForm" valueExpression="aql:transferObjectTable.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).addOperationFormToTableActions(operation.oclAsType(operation::Operation))"/>
+                  </subModelOperations>
+                </firstModelOperations>
+              </initialOperation>
+            </menuItemDescriptions>
+          </popupMenus>
+        </subItemMappings>
+        <subItemMappings name="TransferObjectViewTreeTable::RowActions" domainClass="ui::TabularReferenceField" semanticCandidatesExpression="aql:self">
+          <defaultStyle labelSize="10" showIcon="false" labelExpression="Row actions">
+            <labelFormat>bold</labelFormat>
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+          </defaultStyle>
+          <subItemMappings name="OperationForm" domainClass="ui::OperationForm" semanticCandidatesExpression="aql:self.rowOperations">
+            <defaultStyle labelSize="10" labelExpression="aql:self.oclAsType(ui::OperationForm).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/operationform.gif">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </defaultStyle>
+          </subItemMappings>
+          <delete name="Delete" label="Delete">
+            <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
+              <subModelOperations xsi:type="tool_1:RemoveElement"/>
+            </firstModelOperation>
+            <variables name="root" documentation="The semantic element of the tree."/>
+            <variables name="element" documentation="The currently edited element."/>
+          </delete>
+          <popupMenus name="Create operations...">
+            <menuItemDescriptions xsi:type="tool_1:OperationAction" name="addTableAcrtionsFromOwnerTransferObject" label="Action from target transfer object" precondition="aql:self.oclIsKindOf(ui::Tabular)" inverseSelectionOrder="true" icon="/hu.blackbelt.judo.meta.esm.designer/icons/button.gif">
+              <view name="transferObjectTable">
+                <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedOperations" candidatesExpression="aql:transferObjectTable.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).availableOperationsForTableRow()" multiple="true"/>
+              </view>
+              <initialOperation>
+                <firstModelOperations xsi:type="tool_1:For" expression="aql:selectedOperations" iteratorName="operation">
+                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:operation.oclIsKindOf(operation::Operation)">
+                    <subModelOperations xsi:type="tool_1:Let" variableName="operationForm" valueExpression="aql:transferObjectTable.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).addOperationFormToTableRowActions(operation.oclAsType(operation::Operation))"/>
+                  </subModelOperations>
+                </firstModelOperations>
+              </initialOperation>
+            </menuItemDescriptions>
+          </popupMenus>
         </subItemMappings>
         <dropTools name="dropComponentToContainer" precondition="aql:newContainer.oclIsKindOf(ui::Container)" forceRefresh="true" elementsToSelect="aql:element">
           <firstModelOperation xsi:type="tool_1:If" conditionExpression="aql:newContainer.oclIsKindOf(ui::Container) and element.oclIsKindOf(ui::Component)">
@@ -3878,35 +4008,99 @@
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//structure"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//type"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//ui"/>
-      <subItemMappings name="Component" domainClass="ui::TransferObjectTable" semanticCandidatesExpression="aql:if containerView.oclIsTypeOf(tree::DTree) then self else null endif" reusedTreeItemMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']/@subItemMappings[name='Component']">
+      <subItemMappings name="TransferObjectTableTree:Component" domainClass="ui::TransferObjectTable" semanticCandidatesExpression="aql:if containerView.oclIsTypeOf(tree::DTree) then self else null endif" reusedTreeItemMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']/@subItemMappings[name='TransferObjectTableTree%3AComponent']">
         <defaultStyle labelSize="10" labelExpression="aql:self.getDisplayLabel()">
           <labelFormat>bold</labelFormat>
           <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
           <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
         </defaultStyle>
-        <subItemMappings name="Column" domainClass="ui::Column" semanticCandidatesExpression="aql:self.columns">
-          <defaultStyle labelSize="10" labelExpression="aql:self.oclAsType(ui::Column).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif">
+        <subItemMappings name="TransferObjectTableTree::Columns" domainClass="ui::TransferObjectTable" semanticCandidatesExpression="aql:self">
+          <defaultStyle labelSize="10" showIcon="false" labelExpression="Columns">
+            <labelFormat>bold</labelFormat>
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
           </defaultStyle>
-          <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::DataColumn) and self.dataFeature.oclIsKindOf(structure::InheritedDataFeatureReference)">
-            <style labelSize="10" labelExpression="aql:self.oclAsType(ui::VisualElement).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif">
-              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
-              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
-            </style>
-          </conditionalStyles>
-          <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::DataColumn) and self.sort == ui::ColumnSort::ASC">
-            <style labelSize="10" labelExpression="aql:self.oclAsType(ui::Column).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/ascending.gif">
+          <subItemMappings name="Column" domainClass="ui::Column" semanticCandidatesExpression="aql:self.columns">
+            <defaultStyle labelSize="10" labelExpression="aql:self.oclAsType(ui::Column).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif">
               <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
               <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
-            </style>
-          </conditionalStyles>
-          <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::DataColumn) and self.sort == ui::ColumnSort::DESC">
-            <style labelSize="10" labelExpression="aql:self.oclAsType(ui::Column).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/descending.gif">
+            </defaultStyle>
+            <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::DataColumn) and self.dataFeature.oclIsKindOf(structure::InheritedDataFeatureReference)">
+              <style labelSize="10" labelExpression="aql:self.oclAsType(ui::VisualElement).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif">
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+                <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+              </style>
+            </conditionalStyles>
+            <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::DataColumn) and self.sort == ui::ColumnSort::ASC">
+              <style labelSize="10" labelExpression="aql:self.oclAsType(ui::Column).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/ascending.gif">
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+                <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+              </style>
+            </conditionalStyles>
+            <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::DataColumn) and self.sort == ui::ColumnSort::DESC">
+              <style labelSize="10" labelExpression="aql:self.oclAsType(ui::Column).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/descending.gif">
+                <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+                <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+              </style>
+            </conditionalStyles>
+            <delete name="Delete" label="Delete">
+              <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
+                <subModelOperations xsi:type="tool_1:RemoveElement"/>
+              </firstModelOperation>
+              <variables name="root" documentation="The semantic element of the tree."/>
+              <variables name="element" documentation="The currently edited element."/>
+            </delete>
+          </subItemMappings>
+          <dropTools name="dropColumn" precondition="aql:newContainer.oclIsKindOf(ui::Tabular)" forceRefresh="true" elementsToSelect="aql:element">
+            <firstModelOperation xsi:type="tool_1:If" conditionExpression="aql:newContainer.oclIsKindOf(ui::Tabular) and element.oclIsKindOf(ui::Column) and newContainer = element.eContainer()">
+              <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:newContainer.oclAsType(ui::Tabular)">
+                <subModelOperations xsi:type="tool_1:Let" variableName="position" valueExpression="aql:precedingSiblings->size() + 1">
+                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.columns->indexOf(element) &lt;= precedingSiblings->size()">
+                    <subModelOperations xsi:type="tool_1:Let" variableName="position" valueExpression="aql:precedingSiblings->size()"/>
+                  </subModelOperations>
+                  <subModelOperations xsi:type="tool_1:Unset" featureName="columns" elementExpression="var:element"/>
+                  <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.columns->insertAt(position, element)">
+                    <subModelOperations xsi:type="tool_1:Unset" featureName="columns" elementExpression="feature:columns"/>
+                    <subModelOperations xsi:type="tool_1:SetValue" featureName="columns" valueExpression="var:tmp"/>
+                  </subModelOperations>
+                </subModelOperations>
+              </subModelOperations>
+            </firstModelOperation>
+            <oldContainer name="oldContainer"/>
+            <newContainer name="newContainer"/>
+            <element name="element"/>
+            <newViewContainer name="newViewContainer"/>
+            <precedingSiblings name="precedingSiblings" documentation="The list of all the preceding siblings in a Drag and Drop operation"/>
+          </dropTools>
+          <delete name="noDelete" precondition="aql:false">
+            <variables name="root" documentation="The semantic element of the tree."/>
+            <variables name="element" documentation="The currently edited element."/>
+          </delete>
+          <popupMenus name="CreateWidget" label="Create widget...">
+            <menuItemDescriptions xsi:type="tool_1:OperationAction" name="addColumnFromTransferObject" label="Column from transfer object" precondition="aql:self.oclIsKindOf(ui::Tabular)">
+              <view name="views">
+                <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedAttributes" candidatesExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).getColumnsOwner().getAllAttributes()->select(e |  not e.isQuery)->select(e | views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).columns.oclAsType(ui::DataColumn).dataFeature.getMember()->excludes(e))" multiple="true"/>
+              </view>
+              <initialOperation>
+                <firstModelOperations xsi:type="tool_1:For" expression="aql:selectedAttributes" iteratorName="attr">
+                  <subModelOperations xsi:type="tool_1:Let" variableName="dataColumn" valueExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).addDataColumn(attr.oclAsType(structure::DataFeature))"/>
+                </firstModelOperations>
+              </initialOperation>
+            </menuItemDescriptions>
+          </popupMenus>
+        </subItemMappings>
+        <subItemMappings name="TransferObjectTableTree::TableActions" domainClass="ui::TransferObjectTable" semanticCandidatesExpression="aql:self">
+          <defaultStyle labelSize="10" showIcon="false" labelExpression="Table actions">
+            <labelFormat>bold</labelFormat>
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+          </defaultStyle>
+          <subItemMappings name="OperationForm" domainClass="ui::OperationForm" semanticCandidatesExpression="aql:self.tableOperations">
+            <defaultStyle labelSize="10" labelExpression="aql:self.oclAsType(ui::OperationForm).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/operationform.gif">
               <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
               <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
-            </style>
-          </conditionalStyles>
+            </defaultStyle>
+          </subItemMappings>
           <delete name="Delete" label="Delete">
             <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
               <subModelOperations xsi:type="tool_1:RemoveElement"/>
@@ -3914,44 +4108,55 @@
             <variables name="root" documentation="The semantic element of the tree."/>
             <variables name="element" documentation="The currently edited element."/>
           </delete>
+          <popupMenus name="Create operations...">
+            <menuItemDescriptions xsi:type="tool_1:OperationAction" name="addTableAcrtionsFromOwnerTransferObject" label="Action from owner transfer object" precondition="aql:self.oclIsKindOf(ui::Tabular)" inverseSelectionOrder="true" icon="/hu.blackbelt.judo.meta.esm.designer/icons/button.gif">
+              <view name="transferObjectTable">
+                <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedOperations" candidatesExpression="aql:transferObjectTable.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).availableOperationsForTable()" multiple="true"/>
+              </view>
+              <initialOperation>
+                <firstModelOperations xsi:type="tool_1:For" expression="aql:selectedOperations" iteratorName="operation">
+                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:operation.oclIsKindOf(operation::Operation)">
+                    <subModelOperations xsi:type="tool_1:Let" variableName="operationForm" valueExpression="aql:transferObjectTable.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).addOperationFormToTableActions(operation.oclAsType(operation::Operation))"/>
+                  </subModelOperations>
+                </firstModelOperations>
+              </initialOperation>
+            </menuItemDescriptions>
+          </popupMenus>
         </subItemMappings>
-        <dropTools name="dropColumn" precondition="aql:newContainer.oclIsKindOf(ui::Tabular)" forceRefresh="true" elementsToSelect="aql:element">
-          <firstModelOperation xsi:type="tool_1:If" conditionExpression="aql:newContainer.oclIsKindOf(ui::Tabular) and element.oclIsKindOf(ui::Column) and newContainer = element.eContainer()">
-            <subModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:newContainer.oclAsType(ui::Tabular)">
-              <subModelOperations xsi:type="tool_1:Let" variableName="position" valueExpression="aql:precedingSiblings->size() + 1">
-                <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.columns->indexOf(element) &lt;= precedingSiblings->size()">
-                  <subModelOperations xsi:type="tool_1:Let" variableName="position" valueExpression="aql:precedingSiblings->size()"/>
-                </subModelOperations>
-                <subModelOperations xsi:type="tool_1:Unset" featureName="columns" elementExpression="var:element"/>
-                <subModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.columns->insertAt(position, element)">
-                  <subModelOperations xsi:type="tool_1:Unset" featureName="columns" elementExpression="feature:columns"/>
-                  <subModelOperations xsi:type="tool_1:SetValue" featureName="columns" valueExpression="var:tmp"/>
-                </subModelOperations>
-              </subModelOperations>
-            </subModelOperations>
-          </firstModelOperation>
-          <oldContainer name="oldContainer"/>
-          <newContainer name="newContainer"/>
-          <element name="element"/>
-          <newViewContainer name="newViewContainer"/>
-          <precedingSiblings name="precedingSiblings" documentation="The list of all the preceding siblings in a Drag and Drop operation"/>
-        </dropTools>
-        <delete name="noDelete" precondition="aql:false">
-          <variables name="root" documentation="The semantic element of the tree."/>
-          <variables name="element" documentation="The currently edited element."/>
-        </delete>
-        <popupMenus name="CreateWidget" label="Create widget...">
-          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="addColumnFromTransferObject" label="Column from transfer object" precondition="aql:self.oclIsKindOf(ui::Tabular)">
-            <view name="views">
-              <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedAttributes" candidatesExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).getColumnsOwner().getAllAttributes()->select(e |  not e.isQuery)->select(e | views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).columns.oclAsType(ui::DataColumn).dataFeature.getMember()->excludes(e))" multiple="true"/>
-            </view>
-            <initialOperation>
-              <firstModelOperations xsi:type="tool_1:For" expression="aql:selectedAttributes" iteratorName="attr">
-                <subModelOperations xsi:type="tool_1:Let" variableName="dataColumn" valueExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).addDataColumn(attr.oclAsType(structure::DataFeature))"/>
-              </firstModelOperations>
-            </initialOperation>
-          </menuItemDescriptions>
-        </popupMenus>
+        <subItemMappings name="TransferObjectTableTree::RowActions" domainClass="ui::TransferObjectTable" semanticCandidatesExpression="aql:self">
+          <defaultStyle labelSize="10" showIcon="false" labelExpression="Row actions">
+            <labelFormat>bold</labelFormat>
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+          </defaultStyle>
+          <subItemMappings name="OperationForm" domainClass="ui::OperationForm" semanticCandidatesExpression="aql:self.rowOperations">
+            <defaultStyle labelSize="10" labelExpression="aql:self.oclAsType(ui::OperationForm).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/operationform.gif">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </defaultStyle>
+          </subItemMappings>
+          <delete name="Delete" label="Delete">
+            <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
+              <subModelOperations xsi:type="tool_1:RemoveElement"/>
+            </firstModelOperation>
+            <variables name="root" documentation="The semantic element of the tree."/>
+            <variables name="element" documentation="The currently edited element."/>
+          </delete>
+          <popupMenus name="Create operations...">
+            <menuItemDescriptions xsi:type="tool_1:OperationAction" name="addTableAcrtionsFromOwnerTransferObject" label="Action from target transfer object" precondition="aql:self.oclIsKindOf(ui::Tabular)" inverseSelectionOrder="true" icon="/hu.blackbelt.judo.meta.esm.designer/icons/button.gif">
+              <view name="transferObjectTable">
+                <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedOperations" candidatesExpression="aql:transferObjectTable.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).availableOperationsForTableRow()" multiple="true"/>
+              </view>
+              <initialOperation>
+                <firstModelOperations xsi:type="tool_1:For" expression="aql:selectedOperations" iteratorName="operation">
+                  <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:operation.oclIsKindOf(operation::Operation)">
+                    <subModelOperations xsi:type="tool_1:Let" variableName="operationForm" valueExpression="aql:transferObjectTable.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).addOperationFormToTableRowActions(operation.oclAsType(operation::Operation))"/>
+                  </subModelOperations>
+                </firstModelOperations>
+              </initialOperation>
+            </menuItemDescriptions>
+          </popupMenus>
+        </subItemMappings>
       </subItemMappings>
     </ownedRepresentations>
     <ownedRepresentations xsi:type="description_2:TreeDescription" name="ClassTree" initialisation="true" domainClass="structure::TransferObjectType">
@@ -6652,6 +6857,14 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:SelectDescription" name="VisualElement::OperationForm::PostCallAccessNavigation" labelExpression="Post call navigation to access:" helpExpression="Navigate to access of same type of operation output instance after successfull call." valueExpression="aql:self.postCallAccessNavigation" candidatesExpression="aql:self.getSelectableOutputNavigationAccesses()" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::OperationForm)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="postCallAccessNavigation" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
       </groups>
       <groups name="VisualElement::OperationForm::ConfirmationCondition" labelExpression="Widget properties" domainClass="ui::OperationForm" semanticCandidateExpression="var:self" preconditionExpression="aql:self.confirmationType == ui::ConfirmationType::CONDITIONAL">
         <controls xsi:type="properties:SelectDescription" name="VisualElement::OperationForm::ConfirmationCondition" labelExpression="Confirmation condition:" helpExpression="Select a boolean attribute." valueExpression="aql:self.confirmationCondition" candidatesExpression="aql:self.getRoot().eContainer().getAllAttributes()->select(a | a.dataType.oclIsKindOf(type::BooleanType))" candidateDisplayExpression="aql:candidate.name">
@@ -6996,6 +7209,13 @@
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
+        </controls>
+        <controls xsi:type="properties:TextDescription" name="VisualElement::DataColumn::SortPrecedence" labelExpression="Sort precedence:" helpExpression="Set the sort precedence for multiple sort. Please use unique value for it." valueExpression="aql:self.sortPrecedence">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="var:self">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="sortPrecedence" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
         </controls>
         <controls xsi:type="properties:TextDescription" name="VisualElement::DataColumn::Width" labelExpression="Width:" helpExpression="Width of the column. It is frontend dependent how to be processed. For example in material use: 100px" valueExpression="aql:self.width">
           <initialOperation>
