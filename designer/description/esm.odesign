@@ -6568,6 +6568,10 @@
           <customExpressions name="editExpression" customExpression="aql:self.updateSubtitleColor(newValue)"/>
           <customExpressions name="valueExpression" customExpression="aql:self.subtitleColor"/>
         </controls>
+        <controls xsi:type="properties:CustomDescription" name="ActorType::PropertiesGroup::PaperBackgroundColorPicker" labelExpression="Paper background color:" helpExpression="aql:'Paper background. It have to be defined in #rrggbbaa form'" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN">
+          <customExpressions name="editExpression" customExpression="aql:self.updatePaperBackgroundColor(newValue)"/>
+          <customExpressions name="valueExpression" customExpression="aql:self.paperBackgroundColor"/>
+        </controls>
       </groups>
     </categories>
     <categories name="2. Access">
