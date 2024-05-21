@@ -241,6 +241,10 @@ public class Services {
     public static void updateSubtitleColor(ActorType self, String value) {
     	self.setSubtitleColor(value);
     }
+    
+    public static void updatePaperBackgroundColor(ActorType self, String value) {
+    	self.setPaperBackgroundColor(value);
+    }
       
     public static TransferObjectType updateRepresentations(TransferObjectType self) {
         EsmUtils.fixTransferUi(self);
