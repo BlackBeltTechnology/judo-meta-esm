@@ -2101,6 +2101,11 @@ public class Services {
            	ret.addAll(owner.getAllOperations().stream()
            			.filter(o -> o.getOperationType() == OperationType.STATIC)
            			.filter(o -> !existingOps.contains(o)).collect(Collectors.toSet()));       		
+           	
+           	ret.addAll(self.getColumnsOwner().getAllOperations().stream()
+           			.filter(o -> o.getOperationType() == OperationType.INSTANCE || o.getOperationType() == OperationType.MAPPED)
+           			.filter(o -> o.getInput() == null && o.getOutput() == null)
+           			.filter(o -> !existingOps.contains(o)).collect(Collectors.toSet()));       		
        	}
        	if (self instanceof TabularReferenceField) {
 
@@ -2108,6 +2113,12 @@ public class Services {
            			.filter(o -> o.getOperationType() != OperationType.ABSTRACT)
            			.filter(o -> o.getOperationType() != OperationType.INITIALIZER)
            			.filter(o -> !existingOps.contains(o)).collect(Collectors.toSet()));       		
+
+           	ret.addAll(self.getColumnsOwner().getAllOperations().stream()
+           			.filter(o -> o.getOperationType() == OperationType.INSTANCE || o.getOperationType() == OperationType.MAPPED)
+           			.filter(o -> o.getInput() == null && o.getOutput() == null)
+           			.filter(o -> !existingOps.contains(o)).collect(Collectors.toSet()));       		
+
        	}
        	return ret;           	
     }
