@@ -1806,9 +1806,13 @@ public class Services {
     		MenuItem menuItem = (MenuItem) self;
     		ActorType actorType = (ActorType) menuItem.eContainer();
     		return actorType.getPrincipal();
+    	} else if (self instanceof TableOperation) {
+    		TableOperation tableOperation = (TableOperation) self;
+    		return (TransferObjectType) ((Component) tableOperation.eContainer()).getRoot().eContainer();
     	}    	
     	return null;
     }
+
     
     public List<DataMember> getBooleanDataMembers(VisualElement self) {
         UniqueEList<DataMember> elist = new UniqueEList<DataMember>();
@@ -2057,11 +2061,10 @@ public class Services {
     		.filter(m -> m instanceof MenuItemGroup)
     		.filter(m -> !descendants.contains(m))
     		.sorted(Comparator.comparing(MenuItem::getEffectiveLabel)).collect(Collectors.toList()));
-    	return ret;
-    	
-    	
+    	return ret;    	    	
     }
-
+    
+    
     
     public List<Access> getSelectableOutputNavigationAccesses(OperationForm operationForm) {
     	List<Access> ret = new UniqueEList<>();
@@ -2079,33 +2082,43 @@ public class Services {
 
     	return ret;    	    	
     }
-    
-    public static OperationForm addOperationFormToTableActions(Tabular self, OperationReference opRef) {
-        OperationForm opForm = UiFactory.eINSTANCE.createOperationForm();
 
-        self.getTableOperations().add(opForm);
+    
+    public static TableOperation operationToTableOperation(OperationReference opRef, boolean isBulk) {
+    	TableOperation tabOp = UiFactory.eINSTANCE.createTableOperation();
+    	tabOp.setIsBulk(isBulk);
+    	
+    	OperationForm opForm = UiFactory.eINSTANCE.createOperationForm();
         opForm.setOperation(opRef.getMember().getName());
         opForm.setIconName("chevron_right");
         opForm.setLabel(opForm.getEffectiveLabel());
+        
+        tabOp.setName(opRef.getMember().getDisplayLabel() + (isBulk ? " (BULK)" : ""));
 
-        return opForm;
+    	tabOp.setOperationForm(opForm);
+ 
+        return tabOp;
+    }
+
+    public static TableOperation addOperationFormToTableActions(Tabular self, OperationReference opRef, boolean isBulk) {
+    	TableOperation tableOp = operationToTableOperation(opRef, isBulk);
+        self.getTableOperations().add(tableOp);
+        return tableOp;
     }
 
     
     public static List<Operation> availableOperationsForTable(Tabular self) {
        	List<Operation> ret = new UniqueEList<>();
-       	Set<Operation> existingOps = self.getTableOperations().stream().map(f -> f.getOperationReference().getMember()).collect(Collectors.toSet());
-        TransferObjectType owner = (TransferObjectType) self.getRoot().eContainer();
+       	Set<Operation> existingOps = self.getTableOperations().stream()
+       			.filter(f -> !f.isIsBulk())
+       			.map(f -> f.getOperationForm().getOperationReference().getMember()).collect(Collectors.toSet());
+
+       	TransferObjectType owner = (TransferObjectType) self.getRoot().eContainer();
 
        	if (self instanceof TransferObjectTable) {
            	ret.addAll(owner.getAllOperations().stream()
            			.filter(o -> o.getOperationType() == OperationType.STATIC)
-           			.filter(o -> !existingOps.contains(o)).collect(Collectors.toSet()));       		
-           	
-           	ret.addAll(self.getColumnsOwner().getAllOperations().stream()
-           			.filter(o -> o.getOperationType() == OperationType.INSTANCE || o.getOperationType() == OperationType.MAPPED)
-           			.filter(o -> o.getInput() == null && o.getOutput() == null)
-           			.filter(o -> !existingOps.contains(o)).collect(Collectors.toSet()));       		
+           			.filter(o -> !existingOps.contains(o)).collect(Collectors.toSet()));       		           	
        	}
        	if (self instanceof TabularReferenceField) {
 
@@ -2114,6 +2127,26 @@ public class Services {
            			.filter(o -> o.getOperationType() != OperationType.INITIALIZER)
            			.filter(o -> !existingOps.contains(o)).collect(Collectors.toSet()));       		
 
+       	}
+       	return ret;           	
+    }
+
+
+    public static List<Operation> availableBulkOperationsForTable(Tabular self) {
+       	List<Operation> ret = new UniqueEList<>();
+       	Set<Operation> existingOps = self.getTableOperations().stream()
+       			.filter(f -> f.isIsBulk())
+       			.map(f -> f.getOperationForm().getOperationReference().getMember()).collect(Collectors.toSet());
+
+       	TransferObjectType owner = (TransferObjectType) self.getRoot().eContainer();
+
+       	if (self instanceof TransferObjectTable) {
+           	ret.addAll(self.getColumnsOwner().getAllOperations().stream()
+           			.filter(o -> o.getOperationType() == OperationType.INSTANCE || o.getOperationType() == OperationType.MAPPED)
+           			.filter(o -> o.getInput() == null && o.getOutput() == null)
+           			.filter(o -> !existingOps.contains(o)).collect(Collectors.toSet()));       		
+       	}
+       	if (self instanceof TabularReferenceField) {
            	ret.addAll(self.getColumnsOwner().getAllOperations().stream()
            			.filter(o -> o.getOperationType() == OperationType.INSTANCE || o.getOperationType() == OperationType.MAPPED)
            			.filter(o -> o.getInput() == null && o.getOutput() == null)
@@ -2123,22 +2156,17 @@ public class Services {
        	return ret;           	
     }
 
-    
-    public static OperationForm addOperationFormToTableRowActions(Tabular self, OperationReference opRef) {
-        OperationForm opForm = UiFactory.eINSTANCE.createOperationForm();
 
-        self.getRowOperations().add(opForm);
-        opForm.setOperation(opRef.getMember().getName());
-        opForm.setIconName("chevron_right");
-        opForm.setLabel(opForm.getEffectiveLabel());
-
-        return opForm;
+    public static TableOperation addOperationFormToTableRowActions(Tabular self, OperationReference opRef) {
+    	TableOperation tableOp = operationToTableOperation(opRef, false);
+        self.getRowOperations().add(tableOp);
+        return tableOp;
     }
 
     
     public static List<Operation> availableOperationsForTableRow(Tabular self) {
        	List<Operation> ret = new UniqueEList<>();
-       	Set<Operation> existingOps = self.getRowOperations().stream().map(f -> f.getOperationReference().getMember()).collect(Collectors.toSet());
+       	Set<Operation> existingOps = self.getRowOperations().stream().map(f -> f.getOperationForm().getOperationReference().getMember()).collect(Collectors.toSet());
        	if (self instanceof TransferObjectTable) {
            	ret.addAll(self.getColumnsOwner().getAllOperations().stream()
            			.filter(o -> o.getOperationType() == OperationType.INSTANCE || o.getOperationType() == OperationType.MAPPED)

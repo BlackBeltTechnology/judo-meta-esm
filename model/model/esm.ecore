@@ -720,7 +720,6 @@
           eType="#//ui/ConfirmationType"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="confirmationCondition"
           eType="#//structure/DataFeature"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isBulk" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="postCallAccessNavigation"
           eType="#//accesspoint/Access"/>
     </eClassifiers>
@@ -812,9 +811,9 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="checkboxSelection" eType="#//ui/CheckboxSelection"
           defaultValueLiteral="ENABLED"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="rowOperations" upperBound="-1"
-          eType="#//ui/OperationForm" containment="true"/>
+          eType="#//ui/TableOperation" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="tableOperations" upperBound="-1"
-          eType="#//ui/OperationForm" containment="true"/>
+          eType="#//ui/TableOperation" containment="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="SwitchView" abstract="true" eSuperTypes="#//ui/Component">
       <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
@@ -831,6 +830,7 @@
       <eOperations name="isTable" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isButton" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isPerformable" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="isTag" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="targetDefinedTabular"
           lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="true"/>
@@ -1016,6 +1016,11 @@
       <eLiterals name="AUTO"/>
       <eLiterals name="ENABLED" value="1"/>
       <eLiterals name="DISABLED" value="2"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="TableOperation" eSuperTypes="#//ui/VisualElement">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isBulk" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="operationForm" lowerBound="1"
+          eType="#//ui/OperationForm" containment="true"/>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>
