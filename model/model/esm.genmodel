@@ -833,7 +833,6 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/OperationForm/confirmationType"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//ui/OperationForm/confirmationCondition"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/OperationForm/isBulk"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//ui/OperationForm/postCallAccessNavigation"/>
         <genOperations ecoreOperation="esm.ecore#//ui/OperationForm/getDisplayLabel"
@@ -964,6 +963,8 @@
             body="return this.getRepresentationComponent() == null ? this.isNavigation() : this.getRepresentationComponent().equals(&quot;button&quot;);"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TabularReferenceField/isPerformable"
             body="return this.getRepresentationComponent() == null ? this.isNavigation() : this.getRepresentationComponent().equals(&quot;button&quot;);&#xA;"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/TabularReferenceField/isTag"
+            body="return this.getRepresentationComponent() == null ? this.isNavigation() : this.getRepresentationComponent().equals(&quot;tag&quot;);&#xA;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/VisualElement">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/VisualElement/label"/>
@@ -1035,6 +1036,10 @@
             ecoreFeature="ecore:EReference esm.ecore#//ui/PerformableAction/actionContainer"/>
         <genOperations ecoreOperation="esm.ecore#//ui/PerformableAction/isPerformable"
             body="return true;"/>
+      </genClasses>
+      <genClasses ecoreClass="esm.ecore#//ui/TableOperation">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TableOperation/isBulk"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//ui/TableOperation/operationForm"/>
       </genClasses>
     </nestedGenPackages>
   </genPackages>
