@@ -1840,7 +1840,7 @@
             </initialOperation>
           </ownedTools>
           <ownedTools xsi:type="tool_1:GroupMenu" name="groupMenuTransferObjectTypeTools" locationURI="menu:root">
-            <itemDescriptions xsi:type="tool_1:OperationAction" name="sortClassElements" label="Sort attributes and relations" precondition="aql:views->size() > 0 and views->forAll(o | o.target.oclIsKindOf(structure::Class))" forceRefresh="true">
+            <itemDescriptions xsi:type="tool_1:OperationAction" name="sortClassElements" label="Sort attributes, relations and operations" precondition="aql:views->size() > 0 and views->forAll(o | o.target.oclIsKindOf(structure::Class))">
               <view name="views"/>
               <initialOperation>
                 <firstModelOperations xsi:type="tool_1:For" expression="aql:views.target.oclAsType(structure::Class)" iteratorName="clazz">
@@ -4644,6 +4644,14 @@
                   </subModelOperations>
                 </subModelOperations>
               </firstModelOperations>
+            </initialOperation>
+          </menuItemDescriptions>
+        </popupMenus>
+        <popupMenus name="ClassTree::Class::OrderItems" label="Sort features...">
+          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="ClassTree::Class::OrderItems:OrderFeatures" label="Sort attributes, relations and operations">
+            <view name="views"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:Let" variableName="operation" valueExpression="aql:self.sortClassFeatures()"/>
             </initialOperation>
           </menuItemDescriptions>
         </popupMenus>
