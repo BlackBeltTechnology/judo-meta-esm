@@ -1840,7 +1840,7 @@
             </initialOperation>
           </ownedTools>
           <ownedTools xsi:type="tool_1:GroupMenu" name="groupMenuTransferObjectTypeTools" locationURI="menu:root">
-            <itemDescriptions xsi:type="tool_1:OperationAction" name="sortClassElements" label="Sort attributes and relations" precondition="aql:views->size() = 1 and views->first().target.oclIsKindOf(structure::Class)">
+            <itemDescriptions xsi:type="tool_1:OperationAction" name="sortClassElements" label="Sort attributes and relations" precondition="aql:views->size() > 0 and views->forAll(o | o.target.oclIsKindOf(structure::Class))" forceRefresh="true">
               <view name="views"/>
               <initialOperation>
                 <firstModelOperations xsi:type="tool_1:For" expression="aql:views.target.oclAsType(structure::Class)" iteratorName="clazz">
