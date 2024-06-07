@@ -1656,7 +1656,19 @@ public class EsmUtils {
     		return 0;
     	}
     };
-    
+
+    private static Comparator<OperationType> operationTypeComparator = (o1, o2) -> {
+        if (o1 == o2) {
+            return 0;
+        } else if (o1 == OperationType.STATIC) {
+            return 1;
+        } else if (o2 == OperationType.STATIC) {
+            return -1;
+        } else {
+            return 0;
+        }
+    };
+
     private static Comparator<DataFeature> classDataFeatureComparator = (o1, o2) -> {
     	int member = memberTypeComparator.compare(o1.getMember().getMemberType(), o2.getMember().getMemberType());
     	if (member != 0) {
@@ -1673,12 +1685,25 @@ public class EsmUtils {
 		return o1.getMember().getName().compareTo(o2.getMember().getName());    	
     };
 
+    private static Comparator<Operation> transferOperationComparator = (o1, o2) -> {
+        int member = operationTypeComparator.compare(o1.getMember().getOperationType(), o2.getMember().getOperationType());
+        if (member != 0) {
+            return member;
+        }
+        return o1.getMember().getName().compareTo(o2.getMember().getName());
+    };
+
     public static void sortClassFeatures(hu.blackbelt.judo.meta.esm.structure.Class clazz) {    	    	
     	EList<DataFeature> attributes = clazz.getAttributes();
     	ECollections.sort(attributes, classDataFeatureComparator);
     	
     	EList<RelationFeature> relations = clazz.getRelations();
-    	ECollections.sort(relations, classRelatationFeatureComparator);    	
+    	ECollections.sort(relations, classRelatationFeatureComparator);
+
+        if (clazz instanceof TransferObjectType) {
+            EList<Operation> operations = ((TransferObjectType) clazz).getOperations();
+            ECollections.sort(operations, transferOperationComparator);
+        }
     }    
 
 }
