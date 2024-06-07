@@ -3845,6 +3845,24 @@
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
           </defaultStyle>
+          <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::DataColumn) and self.dataFeature.oclIsKindOf(structure::InheritedDataFeatureReference)">
+            <style labelSize="10" labelExpression="aql:self.oclAsType(ui::VisualElement).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </style>
+          </conditionalStyles>
+          <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::DataColumn) and self.sort == ui::ColumnSort::ASC">
+            <style labelSize="10" labelExpression="aql:self.oclAsType(ui::Column).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/ascending.gif">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </style>
+          </conditionalStyles>
+          <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::DataColumn) and self.sort == ui::ColumnSort::DESC">
+            <style labelSize="10" labelExpression="aql:self.oclAsType(ui::Column).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/descending.gif">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </style>
+          </conditionalStyles>
           <delete name="Delete" precondition="aql:self.eContainer().oclIsKindOf(ui::TabularReferenceField)">
             <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
               <subModelOperations xsi:type="tool_1:RemoveElement"/>
@@ -3858,6 +3876,24 @@
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
           </defaultStyle>
+          <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::DataColumn) and self.dataFeature.oclIsKindOf(structure::InheritedDataFeatureReference)">
+            <style labelSize="10" labelExpression="aql:self.oclAsType(ui::VisualElement).getDisplayLabel() + ' {read-only}'" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </style>
+          </conditionalStyles>
+          <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::DataColumn) and self.sort == ui::ColumnSort::ASC">
+            <style labelSize="10" labelExpression="aql:self.oclAsType(ui::Column).getDisplayLabel() + ' {read-only}'" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/ascending.gif">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </style>
+          </conditionalStyles>
+          <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::DataColumn) and self.sort == ui::ColumnSort::DESC">
+            <style labelSize="10" labelExpression="aql:self.oclAsType(ui::Column).getDisplayLabel() + ' {read-only}'" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/descending.gif">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+              <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
+            </style>
+          </conditionalStyles>
           <delete name="Delete" precondition="aql:self.eContainer().oclIsKindOf(ui::TabularReferenceField)">
             <firstModelOperation xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
               <subModelOperations xsi:type="tool_1:RemoveElement"/>
