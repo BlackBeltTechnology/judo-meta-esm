@@ -1700,7 +1700,7 @@ public class EsmUtils {
     	EList<RelationFeature> relations = clazz.getRelations();
     	ECollections.sort(relations, classRelatationFeatureComparator);
 
-        if ( clazz instanceof TransferObjectType) {
+        if (clazz instanceof TransferObjectType) {
             EList<Operation> operations = ((TransferObjectType) clazz).getOperations();
             ECollections.sort(operations, transferOperationComparator);
         }
