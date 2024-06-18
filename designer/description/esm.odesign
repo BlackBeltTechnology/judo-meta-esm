@@ -7296,7 +7296,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="VisualElement::DataColumn::Sort" labelExpression="Sorting:" helpExpression="If the table is sorted by the column." isEnabledExpression="aql:not self.getColumn().dataFeature.getMember().dataType.oclIsKindOf(type::EnumerationType) and not self.getColumn().dataFeature.getMember().dataType.oclIsKindOf(type::BinaryType) " valueExpression="aql:self.sort" candidatesExpression="aql:Sequence{ui::ColumnSort::NONE, ui::ColumnSort::ASC, ui::ColumnSort::DESC}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()" numberOfColumns="0">
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::DataColumn::Sort" labelExpression="Sorting:" helpExpression="If the table is sorted by the column." isEnabledExpression="aql:not self.getColumn().dataFeature.getMember().dataType.oclIsKindOf(type::BinaryType) " valueExpression="aql:self.sort" candidatesExpression="aql:Sequence{ui::ColumnSort::NONE, ui::ColumnSort::ASC, ui::ColumnSort::DESC}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()" numberOfColumns="0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="sort" valueExpression="var:newValue"/>
