@@ -7650,7 +7650,7 @@
       </groups>
     </categories>
     <categories name="2. Table Operation">
-      <pages name="TableOperation" labelExpression="Table Operation" domainClass="ui::TableOperation" semanticCandidateExpression="var:self" groups="//@extensions.7/@categories.9/@groups.0 //@extensions.7/@categories.9/@groups.1"/>
+      <pages name="TableOperation" labelExpression="Table Operation" domainClass="ui::TableOperation" semanticCandidateExpression="var:self" groups="//@extensions.7/@categories.9/@groups.0 //@extensions.7/@categories.9/@groups.1 //@extensions.7/@categories.9/@groups.2"/>
       <groups name="TableOperation::TableOperationGroup" labelExpression="Table Operation properties" domainClass="ui::TableOperation" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:TextDescription" name="TableOperation::Name" labelExpression="Name:" isEnabledExpression="aql:false" valueExpression="aql:self.name">
           <initialOperation>
@@ -7664,6 +7664,33 @@
         </controls>
       </groups>
       <groups name="TableOperation::Widget" labelExpression="Operation" semanticCandidateExpression="aql:self.oclAsType(ui::TableOperation).operationForm.oclAsType(ui::OperationForm)" preconditionExpression="aql:self.oclIsTypeOf(ui::TableOperation)" extends="//@extensions.7/@categories.1/@groups.0"/>
+      <groups name="TableOperation::OperationForm" labelExpression="Widget properties" domainClass="ui::OperationForm" semanticCandidateExpression="aql:self.oclAsType(ui::TableOperation).operationForm.oclAsType(ui::OperationForm)" preconditionExpression="aql:self.oclIsTypeOf(ui::TableOperation)">
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::OperationForm::ConfirmationType" labelExpression="Confirmation dialog:" helpExpression="aql:'NONE - The operation is executed without prior confirmation.\nCONDITIONAL - A dialog will be displayed accordingly to the value of the selected boolean data.\nMANDATORY - A confirmation dialog will be displayed before the operation execution.'" valueExpression="aql:self.confirmationType" candidatesExpression="aql:Sequence{ui::ConfirmationType::NONE, ui::ConfirmationType::CONDITIONAL, ui::ConfirmationType::MANDATORY}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::OperationForm)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="confirmationType" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:TextAreaDescription" name="VisualElement::OperationForm::ConfirmationMessage" labelExpression="Confirmation message:" helpExpression="The message to display before the operation execution." isEnabledExpression="aql:self.confirmationType &lt;> ui::ConfirmationType::NONE" valueExpression="aql:if (self.confirmationType &lt;> ui::ConfirmationType::NONE) then self.confirmationMessage else '' endif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::OperationForm)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="confirmationMessage" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+        </controls>
+        <controls xsi:type="properties:SelectDescription" name="VisualElement::OperationForm::ConfirmationCondition" labelExpression="Confirmation condition:" helpExpression="Select a boolean attribute." isEnabledExpression="aql:not self.isIsBulk()" valueExpression="aql:self.confirmationCondition" candidatesExpression="aql:self.getAvailableConditionAttributes()" candidateDisplayExpression="aql:candidate.name">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::OperationForm)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="confirmationCondition" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
+      </groups>
     </categories>
     <categories name="2. Containments">
       <pages name="Containments" labelExpression="Containments" domainClass="ui::Container" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.10/@groups.0" extends="//@extensions.7/@categories.0/@pages.0"/>

@@ -842,7 +842,7 @@
           <genParameters ecoreParameter="esm.ecore#//ui/OperationForm/includesFeature/element"/>
         </genOperations>
         <genOperations ecoreOperation="esm.ecore#//ui/OperationForm/getOperationReference"
-            body="hu.blackbelt.judo.meta.esm.structure.TransferObjectType trObj = (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.getRoot().eContainer();&#xA;return trObj.getOperationReferenceByName(this.getOperation());"/>
+            body="if (this.eContainer() instanceof  hu.blackbelt.judo.meta.esm.ui.TableOperation) {&#xA;    hu.blackbelt.judo.meta.esm.ui.TableOperation tableOperation =  (hu.blackbelt.judo.meta.esm.ui.TableOperation) this.eContainer();&#xA;    return tableOperation.getOperation();&#xA;}&#xA;hu.blackbelt.judo.meta.esm.structure.TransferObjectType trObj = (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.getRoot().eContainer();&#xA;return trObj.getOperationReferenceByName(this.getOperation());"/>
         <genOperations ecoreOperation="esm.ecore#//ui/OperationForm/getName" body="String name = (String)this.eDynamicGet(NamespacePackage.NAMED_ELEMENT__NAME, NamespacePackage.Literals.NAMED_ELEMENT__NAME, true, true);&#xA;return name == null || name.trim().equals(&quot;&quot;) ? this.getOperation() : name;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/TransferObjectTable" labelFeature="#//esm/ui/VisualElement/label">
@@ -1040,6 +1040,12 @@
       <genClasses ecoreClass="esm.ecore#//ui/TableOperation">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TableOperation/isBulk"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//ui/TableOperation/operationForm"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//ui/TableOperation/operation"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/TableOperation/isTableOperation"
+            body="if (((hu.blackbelt.judo.meta.esm.ui.Tabular) this.eContainer()).getTableOperations().contains(this)) {&#xA;&#x9;return true;&#xA;} else {&#xA;&#x9;return false;&#xA;}"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/TableOperation/isRowOperation"
+            body="if (((hu.blackbelt.judo.meta.esm.ui.Tabular) this.eContainer()).getRowOperations().contains(this)) {&#xA;&#x9;return true;&#xA;} else {&#xA;&#x9;return false;&#xA;}"/>
       </genClasses>
     </nestedGenPackages>
   </genPackages>

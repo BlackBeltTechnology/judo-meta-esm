@@ -2087,6 +2087,7 @@ public class Services {
     public static TableOperation operationToTableOperation(OperationReference opRef, boolean isBulk) {
     	TableOperation tabOp = UiFactory.eINSTANCE.createTableOperation();
     	tabOp.setIsBulk(isBulk);
+    	tabOp.setOperation(opRef.getMember());
     	
     	OperationForm opForm = UiFactory.eINSTANCE.createOperationForm();
         opForm.setOperation(opRef.getMember().getName());
@@ -2139,7 +2140,6 @@ public class Services {
        			.map(f -> f.getOperationForm().getOperationReference().getMember()).collect(Collectors.toSet());
 
        	TransferObjectType owner = (TransferObjectType) self.getRoot().eContainer();
-
        	if (self instanceof TransferObjectTable) {
            	ret.addAll(self.getColumnsOwner().getAllOperations().stream()
            			.filter(o -> o.getOperationType() == OperationType.INSTANCE || o.getOperationType() == OperationType.MAPPED)
@@ -2178,6 +2178,27 @@ public class Services {
            			.filter(o -> !existingOps.contains(o)).collect(Collectors.toSet()));       		
        	}       	
        	return ret;           	
+    }
+    
+    public static Boolean isOperationBulk(OperationForm self) {
+       	TableOperation tableOperation = (TableOperation) self.eContainer();       	
+       	return tableOperation.isIsBulk();
+    }
+
+    public static List<DataFeature> getAvailableConditionAttributes(OperationForm self) {
+       	List<DataFeature> ret = new UniqueEList<>();
+       	
+       	TableOperation tableOperation = (TableOperation) self.eContainer();
+       	
+       	OperationReference opRef =  self.getOperationReference();
+       	if (tableOperation.isIsBulk() || opRef == null) {
+       		return ret;
+       	}
+       	TransferObjectType trnasfer = (TransferObjectType) opRef.getMember().eContainer();
+       	
+       	ret.addAll(trnasfer.getAllAttributes().stream().filter(a -> (a.getDataType() instanceof BooleanType)).collect(Collectors.toList()));
+       	
+       	return ret;
     }
 
 }
