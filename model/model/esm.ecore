@@ -1020,6 +1020,7 @@
     <eClassifiers xsi:type="ecore:EClass" name="TableOperation" eSuperTypes="#//ui/VisualElement">
       <eOperations name="isTableOperation" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isRowOperation" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="getRoot" eType="#//ui/VisualElement"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="isBulk" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="operationForm" lowerBound="1"
           eType="#//ui/OperationForm" containment="true"/>
