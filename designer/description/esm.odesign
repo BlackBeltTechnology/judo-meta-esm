@@ -7665,7 +7665,7 @@
       </groups>
       <groups name="TableOperation::Widget" labelExpression="Operation" semanticCandidateExpression="aql:self.oclAsType(ui::TableOperation).operationForm.oclAsType(ui::OperationForm)" preconditionExpression="aql:self.oclIsTypeOf(ui::TableOperation)" extends="//@extensions.7/@categories.1/@groups.0"/>
       <groups name="TableOperation::OperationForm" labelExpression="Widget properties" domainClass="ui::OperationForm" semanticCandidateExpression="aql:self.oclAsType(ui::TableOperation).operationForm.oclAsType(ui::OperationForm)" preconditionExpression="aql:self.oclIsTypeOf(ui::TableOperation)">
-        <controls xsi:type="properties:RadioDescription" name="VisualElement::OperationForm::ConfirmationType" labelExpression="Confirmation dialog:" helpExpression="aql:'NONE - The operation is executed without prior confirmation.\nCONDITIONAL - A dialog will be displayed accordingly to the value of the selected boolean data.\nMANDATORY - A confirmation dialog will be displayed before the operation execution.'" valueExpression="aql:self.confirmationType" candidatesExpression="aql:Sequence{ui::ConfirmationType::NONE, ui::ConfirmationType::CONDITIONAL, ui::ConfirmationType::MANDATORY}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()" numberOfColumns="0">
+        <controls xsi:type="properties:RadioDescription" name="TableOperation::OperationForm::ConfirmationType" labelExpression="Confirmation dialog:" helpExpression="aql:'NONE - The operation is executed without prior confirmation.\nCONDITIONAL - A dialog will be displayed accordingly to the value of the selected boolean data.\nMANDATORY - A confirmation dialog will be displayed before the operation execution.'" valueExpression="aql:self.confirmationType" candidatesExpression="aql:Sequence{ui::ConfirmationType::NONE, ui::ConfirmationType::CONDITIONAL, ui::ConfirmationType::MANDATORY}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()" numberOfColumns="0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::OperationForm)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="confirmationType" valueExpression="aql:newValue"/>
@@ -7675,17 +7675,25 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:TextAreaDescription" name="VisualElement::OperationForm::ConfirmationMessage" labelExpression="Confirmation message:" helpExpression="The message to display before the operation execution." isEnabledExpression="aql:self.confirmationType &lt;> ui::ConfirmationType::NONE" valueExpression="aql:if (self.confirmationType &lt;> ui::ConfirmationType::NONE) then self.confirmationMessage else '' endif">
+        <controls xsi:type="properties:TextAreaDescription" name="TableOperation::OperationForm::ConfirmationMessage" labelExpression="Confirmation message:" helpExpression="The message to display before the operation execution." isEnabledExpression="aql:self.confirmationType &lt;> ui::ConfirmationType::NONE" valueExpression="aql:if (self.confirmationType &lt;> ui::ConfirmationType::NONE) then self.confirmationMessage else '' endif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::OperationForm)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="confirmationMessage" valueExpression="aql:newValue"/>
             </firstModelOperations>
           </initialOperation>
         </controls>
-        <controls xsi:type="properties:SelectDescription" name="VisualElement::OperationForm::ConfirmationCondition" labelExpression="Confirmation condition:" helpExpression="Select a boolean attribute." isEnabledExpression="aql:not self.isIsBulk()" valueExpression="aql:self.confirmationCondition" candidatesExpression="aql:self.getAvailableConditionAttributes()" candidateDisplayExpression="aql:candidate.name">
+        <controls xsi:type="properties:SelectDescription" name="TableOperation::OperationForm::ConfirmationCondition" labelExpression="Confirmation condition:" helpExpression="Select a boolean attribute." isEnabledExpression="aql:not self.isIsBulk()" valueExpression="aql:self.confirmationCondition" candidatesExpression="aql:self.getAvailableConditionAttributes()" candidateDisplayExpression="aql:candidate.name">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::OperationForm)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="confirmationCondition" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
+        <controls xsi:type="properties:SelectDescription" name="TableOperation::OperationForm::PostCallAccessNavigation" labelExpression="Post call navigation to access:" helpExpression="Navigate to access of same type of operation output instance after successfull call." valueExpression="aql:self.postCallAccessNavigation" candidatesExpression="aql:self.getSelectableOutputNavigationAccesses()" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::OperationForm)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="postCallAccessNavigation" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
