@@ -1047,6 +1047,7 @@
         <genOperations ecoreOperation="esm.ecore#//ui/TableOperation/isRowOperation"
             body="if (((hu.blackbelt.judo.meta.esm.ui.Tabular) this.eContainer()).getRowOperations().contains(this)) {&#xA;&#x9;return true;&#xA;} else {&#xA;&#x9;return false;&#xA;}"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TableOperation/getRoot" body="return ((hu.blackbelt.judo.meta.esm.ui.VisualElement)this.eContainer()).getRoot();"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/TableOperation/getFQName" body="if (this.eContainer() != null)&#xA;&#x9;return ((NamedElement)this.eContainer()).getFQName();&#xA;else&#xA;&#x9;return &quot;&quot;;"/>
       </genClasses>
     </nestedGenPackages>
   </genPackages>
