@@ -2090,7 +2090,9 @@ public class Services {
     	tabOp.setOperation(opRef.getMember());
     	
     	OperationForm opForm = UiFactory.eINSTANCE.createOperationForm();
-        opForm.setOperation(opRef.getMember().getName() + (isBulk ? "Bulk" : ""));
+        opForm.setOperation(opRef.getMember().getName());
+        opForm.setName(opRef.getMember().getName() + (isBulk ? "Bulk" : ""));
+
         opForm.setIconName("chevron_right");
         opForm.setLabel(opForm.getEffectiveLabel());
         
