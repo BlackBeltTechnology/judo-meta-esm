@@ -2094,7 +2094,8 @@ public class Services {
         opForm.setIconName("chevron_right");
         opForm.setLabel(opForm.getEffectiveLabel());
         
-        tabOp.setName(opRef.getMember().getDisplayLabel() + (isBulk ? " (BULK)" : ""));
+        tabOp.setName(opRef.getMember().getName());
+        tabOp.setLabel(opRef.getMember().getDisplayLabel() + (isBulk ? " (BULK)" : ""));
 
     	tabOp.setOperationForm(opForm);
  
