@@ -190,7 +190,6 @@ public class EsmValidationUITest {
                 "DataFeatureIsValid|Attribute: attribute3 of data field M::entityType::view::group1::dataField must belong to the root type: entityType",
                 "RelationFeatureIsValid|Reference: relation3 of reference field M::entityType::view::group1::group2::refField must belong to the root type: entityType"),
                 ImmutableList.of(
-                        "RelationFeatureTargetShouldHaveTableIfTargetDefinedTabular|Relation feature of target defined tabular: refField should reference a transfer object type with table.",
                         "AtLeastOneActorIsDefined|At least one Actor should be defined."));
     }
 
@@ -257,13 +256,13 @@ public class EsmValidationUITest {
                 .withLabel(relation1.getName().toUpperCase()).withRelationFeature(relation1).withCol(12)
                 .withColumns(newDataColumnBuilder().withName(attribute.getName())
                     .withVisible(true).withDataFeature(attribute).build())
-                .withTargetDefinedTabular(false).build();
+                .build();
 
         TabularReferenceField tabular2 = newTabularReferenceFieldBuilder().withName(relation1.getName())
                 .withLabel(relation1.getName().toUpperCase()).withRelationFeature(relation1).withCol(12)
                 .withColumns(newDataColumnBuilder().withName(attribute.getName())
                     .withVisible(true).withDataFeature(attribute).build())
-                .withTargetDefinedTabular(false).build();
+                .build();
 
         DataField dataField1 = newDataFieldBuilder().withName(attribute1.getName()+ "Field").withDataFeature(attribute1).build();
         DataField dataField2 = newDataFieldBuilder().withName(attribute1.getName()+ "Field").withDataFeature(attribute1).build();
@@ -377,7 +376,6 @@ public class EsmValidationUITest {
                 .withLabel(relation1.getName().toUpperCase()).withRelationFeature(relation1).withCol(12)
                 .withColumns(newDataColumnBuilder().withName(attribute2.getName())
                         .withVisible(true).withDataFeature(attribute2).build())
-                .withTargetDefinedTabular(false)
                 .withEnabledBy(attribute1) //wrong type
                 .build();
 
@@ -646,7 +644,6 @@ public class EsmValidationUITest {
                 .withLower(0)
                 .withUpper(-1)
                 .withCreateable(true)
-                .withTargetDefinedCRUD(false)
                 .build();
 
         useActorType(actor).withAccesses(access1).build();

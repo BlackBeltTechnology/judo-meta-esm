@@ -3216,7 +3216,7 @@
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//structure"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//type"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//ui"/>
-      <subItemMappings name="TransferObjectViewTree:Component" navigationDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@ownedRepresentationNavigationDescriptions[name='TargetTableNavigation']" domainClass="ui::FormElement" semanticCandidatesExpression="aql:if containerView.oclIsTypeOf(tree::DTree) then self else if self.oclIsKindOf(ui::Container) then self.oclAsType(ui::Container).components else if self.oclIsKindOf(ui::SwitchView) then self.oclAsType(ui::SwitchView).tabs else if self.oclIsKindOf(ui::ActionGroup) then self.oclAsType(ui::ActionGroup).actions else null endif endif endif endif" reusedTreeItemMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']">
+      <subItemMappings name="TransferObjectViewTree:Component" domainClass="ui::FormElement" semanticCandidatesExpression="aql:if containerView.oclIsTypeOf(tree::DTree) then self else if self.oclIsKindOf(ui::Container) then self.oclAsType(ui::Container).components else if self.oclIsKindOf(ui::SwitchView) then self.oclAsType(ui::SwitchView).tabs else if self.oclIsKindOf(ui::ActionGroup) then self.oclAsType(ui::ActionGroup).actions else null endif endif endif endif" reusedTreeItemMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']">
         <defaultStyle labelSize="10" labelExpression="aql:self.name">
           <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
           <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
@@ -3380,6 +3380,12 @@
                 <firstModelOperations xsi:type="tool_1:For" expression="aql:selectedAttributes" iteratorName="attr">
                   <subModelOperations xsi:type="tool_1:Let" variableName="dataColumn" valueExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).addDataColumn(attr.oclAsType(structure::DataFeature))"/>
                 </firstModelOperations>
+              </initialOperation>
+            </menuItemDescriptions>
+            <menuItemDescriptions xsi:type="tool_1:OperationAction" name="addColumnFromTransferObjectTable" label="All columns from transfer table" precondition="aql:self.oclIsKindOf(ui::TabularReferenceField) and self.oclAsType(ui::TabularReferenceField).relationFeature.getMember().target.table &lt;> null">
+              <view name="transferObjectView"/>
+              <initialOperation>
+                <firstModelOperations xsi:type="tool_1:Let" variableName="operation" valueExpression="aql:transferObjectView.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).copyColumns()"/>
               </initialOperation>
             </menuItemDescriptions>
           </popupMenus>
@@ -3574,7 +3580,7 @@
               </firstModelOperations>
             </initialOperation>
           </menuItemDescriptions>
-          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="addColumnFromTransferObject" label="Column from transfer object" precondition="aql:self.oclIsKindOf(ui::TabularReferenceField) and self.isTable() and not self.targetDefinedTabular" icon="/hu.blackbelt.judo.meta.esm.designer/icons/column.gif">
+          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="addColumnFromTransferObject" label="Column from transfer object" precondition="aql:self.oclIsKindOf(ui::TabularReferenceField) and self.isTable()" icon="/hu.blackbelt.judo.meta.esm.designer/icons/column.gif">
             <view name="views">
               <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedAttributes" candidatesExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).getColumnsOwner().getAllAttributes()->select(e | not e.isQuery)->select(e | views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).columns.oclAsType(ui::DataColumn).dataFeature.getMember()->excludes(e))" multiple="true"/>
             </view>
@@ -3752,11 +3758,6 @@
           </menuItemDescriptions>
         </popupMenus>
       </subItemMappings>
-      <ownedRepresentationNavigationDescriptions xsi:type="description_2:TreeNavigationDescription" name="TargetTableNavigation" label="Target" precondition="aql:self.oclIsKindOf(ui::TabularReferenceField) and self.targetDefinedTabular" browseExpression="aql:self.oclAsType(ui::TabularReferenceField).relationFeature.getMember().target.oclAsType(structure::TransferObjectType).table" navigationNameExpression="aql:'Table of ' + self.oclAsType(ui::TabularReferenceField).relationFeature.getMember().target.getFQName()" treeDescription="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']">
-        <containerViewVariable name="containerView"/>
-        <containerVariable name="container"/>
-        <representationNameVariable name="treeName"/>
-      </ownedRepresentationNavigationDescriptions>
     </ownedRepresentations>
     <ownedRepresentations xsi:type="description_2:TreeDescription" name="TransferObjectFormTree" initialisation="true" domainClass="ui::VisualElement">
       <metamodel href="http://blackbelt.hu/judo/meta/esm#/"/>
@@ -3769,7 +3770,7 @@
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//structure"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//type"/>
       <metamodel href="http://blackbelt.hu/judo/meta/esm#//ui"/>
-      <subItemMappings name="TransferObjectFormTree:Component" navigationDescriptions="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@ownedRepresentationNavigationDescriptions[name='TargetTableNavigation']" domainClass="ui::FormElement" semanticCandidatesExpression="aql:if containerView.oclIsTypeOf(tree::DTree) then self else if self.oclIsKindOf(ui::Container) then self.oclAsType(ui::Container).components else if self.oclIsKindOf(ui::SwitchView) then self.oclAsType(ui::SwitchView).tabs else null endif endif endif" reusedTreeItemMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']/@subItemMappings[name='TransferObjectFormTree%3AComponent']" specialize="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']">
+      <subItemMappings name="TransferObjectFormTree:Component" domainClass="ui::FormElement" semanticCandidatesExpression="aql:if containerView.oclIsTypeOf(tree::DTree) then self else if self.oclIsKindOf(ui::Container) then self.oclAsType(ui::Container).components else if self.oclIsKindOf(ui::SwitchView) then self.oclAsType(ui::SwitchView).tabs else null endif endif endif" reusedTreeItemMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']/@subItemMappings[name='TransferObjectFormTree%3AComponent']" specialize="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']">
         <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::TransferObjectForm)">
           <style labelSize="10" labelExpression="aql:self.oclAsType(ui::VisualElement).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/view.gif">
             <labelFormat>bold</labelFormat>
@@ -5252,17 +5253,7 @@
         </controls>
       </groups>
       <groups name="Operation::CRUDGroup" labelExpression="aql:'CRUD of ' + self.getMember().getFQName() + ' ' + self.getMember().getCRUDLabel()" domainClass="operation::OperationReference" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:RadioDescription" name="Operation::CRUDGroup::TargetDefined" labelExpression="Defined by:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().output.targetDefinedCRUD" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Target' else 'Operation' endif ">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember().output">
-              <subModelOperations xsi:type="tool_1:SetValue" featureName="targetDefinedCRUD" valueExpression="var:newValue"/>
-            </firstModelOperations>
-          </initialOperation>
-          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']">
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
-        <controls xsi:type="properties:RadioDescription" name="Operation::CRUDGroup::Updateable" labelExpression="Update is allowed:" helpExpression="If update is allowed external clients are allowed to modify the attributes and associations of instances in the association." isEnabledExpression="aql:self.isEnabled() and not self.getMember().output.targetDefinedCRUD" valueExpression="aql:self.getMember().output.isUpdateAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="Operation::CRUDGroup::Updateable" labelExpression="Update is allowed:" helpExpression="If update is allowed external clients are allowed to modify the attributes and associations of instances in the association." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().output.isUpdateAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember().output">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="updateable" valueExpression="var:newValue"/>
@@ -5272,7 +5263,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="Operation::CRUDGroup::Deleteable" labelExpression="Delete is allowed:" helpExpression="If delete is allowed external clients are allowed to delete an instances from the association." isEnabledExpression="aql:self.isEnabled() and not self.getMember().output.targetDefinedCRUD" valueExpression="aql:self.getMember().output.isDeleteAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="Operation::CRUDGroup::Deleteable" labelExpression="Delete is allowed:" helpExpression="If delete is allowed external clients are allowed to delete an instances from the association." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().output.isDeleteAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember().output">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="deleteable" valueExpression="var:newValue"/>
@@ -6096,17 +6087,7 @@
         </controls>
       </groups>
       <groups name="OneWayRelation::CRUDGroup" labelExpression="aql:'CRUD of ' + self.getMember().getFQName() + ' ' + self.getMember().getCRUDLabel()" domainClass="structure::RelationFeatureReference" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::CRUDGroup::TargetDefined" labelExpression="Defined by:" isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().targetDefinedCRUD" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Target' else 'Relation' endif ">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
-              <subModelOperations xsi:type="tool_1:SetValue" featureName="targetDefinedCRUD" valueExpression="var:newValue"/>
-            </firstModelOperations>
-          </initialOperation>
-          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
-        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::CRUDGroup::Createable" labelExpression="Create is allowed:" helpExpression="If create is allowed external clients are allowed to create instances in the association." isEnabledExpression="aql:self.isEnabled() and not self.getMember().target.isAbstract() and not self.getMember().targetDefinedCRUD and not self.getMember().oclAsType(structure::OneWayRelationMember).isDerived()" valueExpression="aql:self.getMember().isCreateAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::CRUDGroup::Createable" labelExpression="Create is allowed:" helpExpression="If create is allowed external clients are allowed to create instances in the association." isEnabledExpression="aql:self.isEnabled() and not self.getMember().target.isAbstract() and not self.getMember().oclAsType(structure::OneWayRelationMember).isDerived()" valueExpression="aql:self.getMember().isCreateAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="createable" valueExpression="var:newValue"/>
@@ -6116,7 +6097,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::CRUDGroup::Updateable" labelExpression="Update is allowed:" helpExpression="If update is allowed external clients are allowed to modify the attributes and associations of instances in the association." isEnabledExpression="aql:self.isEnabled() and not self.getMember().targetDefinedCRUD" valueExpression="aql:self.getMember().isUpdateAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::CRUDGroup::Updateable" labelExpression="Update is allowed:" helpExpression="If update is allowed external clients are allowed to modify the attributes and associations of instances in the association." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().isUpdateAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="updateable" valueExpression="var:newValue"/>
@@ -6126,7 +6107,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::CRUDGroup::Deleteable" labelExpression="Delete is allowed:" helpExpression="If delete is allowed external clients are allowed to delete an instances from the association." isEnabledExpression="aql:self.isEnabled() and not self.getMember().targetDefinedCRUD" valueExpression="aql:self.getMember().isDeleteAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="OneWayRelation::CRUDGroup::Deleteable" labelExpression="Delete is allowed:" helpExpression="If delete is allowed external clients are allowed to delete an instances from the association." isEnabledExpression="aql:self.isEnabled()" valueExpression="aql:self.getMember().isDeleteAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::RelationFeatureReference).getMember()">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="deleteable" valueExpression="var:newValue"/>
@@ -6760,17 +6741,7 @@
         </controls>
       </groups>
       <groups name="Access::CRUDGroup" labelExpression="aql:'CRUD of ' + self.getFQName() + ' ' + self.getCRUDLabel()" domainClass="accesspoint::Access" semanticCandidateExpression="var:self">
-        <controls xsi:type="properties:RadioDescription" name="Access::CRUDGroup::TargetDefined" labelExpression="Defined by:" valueExpression="aql:self.targetDefinedCRUD" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Target' else 'Relation' endif ">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::Access)">
-              <subModelOperations xsi:type="tool_1:SetValue" featureName="targetDefinedCRUD" valueExpression="var:newValue"/>
-            </firstModelOperations>
-          </initialOperation>
-          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
-        <controls xsi:type="properties:RadioDescription" name="Access::CRUDGroup::Createable" labelExpression="Create is allowed:" helpExpression="If create is allowed external clients are allowed to create instances in the association." isEnabledExpression="aql:not self.target.isAbstract() and not self.targetDefinedCRUD" valueExpression="aql:self.isCreateAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="Access::CRUDGroup::Createable" labelExpression="Create is allowed:" helpExpression="If create is allowed external clients are allowed to create instances in the association." isEnabledExpression="aql:not self.target.isAbstract()" valueExpression="aql:self.isCreateAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::Access)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="createable" valueExpression="var:newValue"/>
@@ -6780,7 +6751,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="Access::CRUDGroup::Updateable" labelExpression="Update is allowed:" helpExpression="If update is allowed external clients are allowed to modify the attributes and associations of instances in the association." isEnabledExpression="aql:not self.targetDefinedCRUD" valueExpression="aql:self.isUpdateAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="Access::CRUDGroup::Updateable" labelExpression="Update is allowed:" helpExpression="If update is allowed external clients are allowed to modify the attributes and associations of instances in the association." valueExpression="aql:self.isUpdateAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::Access)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="updateable" valueExpression="var:newValue"/>
@@ -6790,7 +6761,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="Access::CRUDGroup::Deleteable" labelExpression="Delete is allowed:" helpExpression="If delete is allowed external clients are allowed to delete an instances from the association." isEnabledExpression="aql:not self.targetDefinedCRUD" valueExpression="aql:self.isDeleteAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="Access::CRUDGroup::Deleteable" labelExpression="Delete is allowed:" helpExpression="If delete is allowed external clients are allowed to delete an instances from the association." valueExpression="aql:self.isDeleteAllowed()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::Access)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="deleteable" valueExpression="var:newValue"/>
@@ -7102,16 +7073,6 @@
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::TargetDefined" labelExpression="Columns defined by:" helpExpression="If the columns are target defined the list of columns are received from the relations target table." isEnabledExpression="aql:self.isTable()" valueExpression="aql:self.targetDefinedTabular or not self.isTable()" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Target' else 'Relation' endif ">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TabularReferenceField)">
-              <subModelOperations xsi:type="tool_1:SetValue" featureName="targetDefinedTabular" valueExpression="var:newValue"/>
-            </firstModelOperations>
-          </initialOperation>
-          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
-            <labelFontFormat>bold</labelFontFormat>
-          </style>
-        </controls>
         <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::OnBlur" numberOfColumns="0" extends="//@extensions.7/@categories.1/@groups.1/@controls.1"/>
         <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::SmallTable" labelExpression="Small Table:" helpExpression="If checked, all rows in the Table will appear without any pagination controls" isEnabledExpression="aql:self.relationFeature.getMember().upper == -1 and (self.relationFeature.relationKind = structure::RelationKind::AGGREGATION or self.relationFeature.relationKind = structure::RelationKind::COMPOSITION)" valueExpression="aql:self.smallTable" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif">
           <initialOperation>
@@ -7231,7 +7192,7 @@
                       </firstModelOperations>
                     </initialOperation>
                   </buttons>
-                  <page name="Default Page" labelExpression="Select attribute to add additional query features" domainClass="ui::TabularReferenceField" semanticCandidateExpression="var:self" groups="//@extensions.7/@categories.2/@groups.9/@controls.12/@actions.1/@initialOperation/@firstModelOperations/@subModelOperations.0/@groups.0"/>
+                  <page name="Default Page" labelExpression="Select attribute to add additional query features" domainClass="ui::TabularReferenceField" semanticCandidateExpression="var:self" groups="//@extensions.7/@categories.2/@groups.9/@controls.11/@actions.1/@initialOperation/@firstModelOperations/@subModelOperations.0/@groups.0"/>
                   <groups name="Default Group" labelExpression="Selected attribute" domainClass="ui::TabularReferenceField" semanticCandidateExpression="var:self">
                     <controls xsi:type="properties:SelectDescription" name="VisualElement::TabluarReference::AddtionalQueriedAttributes::AddFeature" labelExpression="Set feature:" valueExpression="var:instance" candidatesExpression="aql:self.getTabularSelectableAttributes() - self.additionalMaskFeatures" candidateDisplayExpression="aql:candidate.name">
                       <initialOperation>
