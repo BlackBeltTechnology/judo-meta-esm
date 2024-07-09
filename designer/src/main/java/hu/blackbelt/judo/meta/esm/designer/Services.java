@@ -81,7 +81,7 @@ public class Services {
     }
 
     public static EList<AbstractColumnReference> getVisibleColumns(TabularReferenceField self) {
-        UniqueEList<AbstractColumnReference> res§ult = new UniqueEList<>();
+        UniqueEList<AbstractColumnReference> result = new UniqueEList<>();
 
         result.addAll(self.getColumns());
 
