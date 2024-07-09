@@ -2208,4 +2208,16 @@ public class Services {
     	return true;
     }
 
+    public List<String> getRepresentationTypes(TabularReferenceField self) {
+       	List<String> ret = new UniqueEList<>();
+       	ret.add("table");
+   		if (self.getRelationFeature().getMember().isAssociation() && self.getRoot() instanceof TransferObjectView) {
+   			ret.add("button");
+   		}
+       	if (self.getRelationFeature().getMember().getUpper() == -1) {
+       		ret.add("tag");
+       	}
+       	return ret;
+    }
+    
 }

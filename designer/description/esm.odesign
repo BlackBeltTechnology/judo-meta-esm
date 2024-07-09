@@ -3240,7 +3240,7 @@
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
           </style>
         </conditionalStyles>
-        <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::TabularReferenceField) and not self.isTable()">
+        <conditionalStyles predicateExpression="aql:self.oclIsTypeOf(ui::TabularReferenceField) and self.isButton()">
           <style labelSize="10" labelExpression="aql:self.oclAsType(ui::VisualElement).getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/button.gif">
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
@@ -3309,7 +3309,7 @@
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
           </style>
         </conditionalStyles>
-        <subItemMappings name="TransferObjectViewTreeTable::Columns" domainClass="ui::TabularReferenceField" preconditionExpression="aql:self.isTag() or self.isTable()" semanticCandidatesExpression="aql:self">
+        <subItemMappings name="TransferObjectViewTreeTable::Columns" domainClass="ui::TabularReferenceField" semanticCandidatesExpression="aql:self">
           <defaultStyle labelSize="10" showIcon="false" labelExpression="Columns">
             <labelFormat>bold</labelFormat>
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
@@ -3853,7 +3853,7 @@
             <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='white']"/>
           </style>
         </conditionalStyles>
-        <subItemMappings name="TransferObjectFormTreeTable::Columns" domainClass="ui::TabularReferenceField" preconditionExpression="aql:self.isTag() or self.isTable()" semanticCandidatesExpression="aql:self">
+        <subItemMappings name="TransferObjectFormTreeTable::Columns" domainClass="ui::TabularReferenceField" semanticCandidatesExpression="aql:self">
           <defaultStyle labelSize="10" showIcon="false" labelExpression="Columns">
             <labelFormat>bold</labelFormat>
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
@@ -7109,7 +7109,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::RepresentationComponent" labelExpression="Representation:" helpExpression="How the association relation will be represented in UI." isEnabledExpression="aql:self.relationFeature.relationKind = structure::RelationKind::ASSOCIATION" valueExpression="aql:self.representationComponent" candidatesExpression="aql:if self.relationFeature.getMember().upper == -1 then Sequence{'button', 'table', 'tag'} else Sequence{'button', 'table'} endif" candidateDisplayExpression="aql:candidate.toLower().toUpperFirst()">
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::RepresentationComponent" labelExpression="Representation:" helpExpression="How the relation will be represented in UI." valueExpression="aql:self.representationComponent" candidatesExpression="aql:self.getRepresentationTypes()" candidateDisplayExpression="aql:candidate.toLower().toUpperFirst()">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TabularReferenceField)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="representationComponent" valueExpression="var:newValue"/>
