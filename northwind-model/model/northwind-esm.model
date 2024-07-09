@@ -208,7 +208,7 @@
   </elements>
   <elements xsi:type="namespace:Package" xmi:id="_JYmDYOq1EemUZMITjXqp8w" name="entities">
     <elements xsi:type="structure:EntityType" xmi:id="_JYmDYeq1EemUZMITjXqp8w" name="Address" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYmDYuq1EemUZMITjXqp8w" lower="1" upper="1" target="_JYmDfuq1EemUZMITjXqp8w" name="city" createable="false" updateable="false" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYmDYuq1EemUZMITjXqp8w" lower="1" upper="1" target="_JYmDfuq1EemUZMITjXqp8w" name="city" createable="false" updateable="false" deleteable="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY">
         <inherited xmi:id="_sQ_ccPKfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmDZeq1EemUZMITjXqp8w" name="address" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" identifier="false" memberType="STORED">
@@ -223,10 +223,10 @@
       <mapping xmi:id="_JYmDb-q1EemUZMITjXqp8w" target="_JYmDYeq1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYmDcOq1EemUZMITjXqp8w" name="Category" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmDceq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYofpOq1EemUZMITjXqp8w" name="products" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYofpuq1EemUZMITjXqp8w" primary="true">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmDceq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYofpOq1EemUZMITjXqp8w" name="products" createable="true" updateable="true" deleteable="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYofpuq1EemUZMITjXqp8w" primary="true">
         <inherited xmi:id="_sQ_cdPKfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmDcuq1EemUZMITjXqp8w" lower="0" upper="1" target="_JYmqgOq1EemUZMITjXqp8w" name="owner" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYmqiOq1EemUZMITjXqp8w" primary="true">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmDcuq1EemUZMITjXqp8w" lower="0" upper="1" target="_JYmqgOq1EemUZMITjXqp8w" name="owner" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYmqiOq1EemUZMITjXqp8w" primary="true">
         <inherited xmi:id="_sQ_cdfKfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmDc-q1EemUZMITjXqp8w" name="categoryName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" identifier="true" memberType="STORED">
@@ -247,7 +247,7 @@
       <mapping xmi:id="_JYmDg-q1EemUZMITjXqp8w" target="_JYmDfuq1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYmDhOq1EemUZMITjXqp8w" name="Company" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmDheq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYofpOq1EemUZMITjXqp8w" name="manufacturedProducts" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYofpeq1EemUZMITjXqp8w" primary="true">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmDheq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYofpOq1EemUZMITjXqp8w" name="manufacturedProducts" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYofpeq1EemUZMITjXqp8w" primary="true">
         <inherited xmi:id="_sRADgPKfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYmDhuq1EemUZMITjXqp8w" name="companyName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" identifier="false" memberType="STORED">
@@ -269,31 +269,31 @@
       <mapping xmi:id="_JYmqeOq1EemUZMITjXqp8w" target="_JYmDhOq1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYmqeeq1EemUZMITjXqp8w" name="Customer" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmqeuq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYnRrOq1EemUZMITjXqp8w" name="orders" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYnRreq1EemUZMITjXqp8w" primary="true">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmqeuq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYnRrOq1EemUZMITjXqp8w" name="orders" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYnRreq1EemUZMITjXqp8w" primary="true">
         <inherited xmi:id="_sRADhvKfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYmqe-q1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYmDYeq1EemUZMITjXqp8w" name="addresses" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" relationKind="COMPOSITION" memberType="STORED" rangeType="ANY">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYmqe-q1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYmDYeq1EemUZMITjXqp8w" name="addresses" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" relationKind="COMPOSITION" memberType="STORED" rangeType="ANY">
         <inherited xmi:id="_sRADh_KfEeqHK7TZJcAcOA"/>
       </relations>
       <mapping xmi:id="_JYmqf-q1EemUZMITjXqp8w" target="_JYmqeeq1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYmqgOq1EemUZMITjXqp8w" name="Employee" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmqgeq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYnRrOq1EemUZMITjXqp8w" name="orders" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYnRruq1EemUZMITjXqp8w" primary="true">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmqgeq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYnRrOq1EemUZMITjXqp8w" name="orders" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYnRruq1EemUZMITjXqp8w" primary="true">
         <inherited xmi:id="_sRADiPKfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYmqguq1EemUZMITjXqp8w" lower="0" upper="1" target="_JYmDYeq1EemUZMITjXqp8w" name="address" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" relationKind="COMPOSITION" memberType="STORED" rangeType="ANY">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYmqguq1EemUZMITjXqp8w" lower="0" upper="1" target="_JYmDYeq1EemUZMITjXqp8w" name="address" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" relationKind="COMPOSITION" memberType="STORED" rangeType="ANY">
         <inherited xmi:id="_sRADifKfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmqheq1EemUZMITjXqp8w" lower="0" upper="1" target="_JYmqgOq1EemUZMITjXqp8w" name="reportsTo" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYmqhuq1EemUZMITjXqp8w" primary="true">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmqheq1EemUZMITjXqp8w" lower="0" upper="1" target="_JYmqgOq1EemUZMITjXqp8w" name="reportsTo" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYmqhuq1EemUZMITjXqp8w" primary="true">
         <inherited xmi:id="_sRADivKfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmqhuq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYmqgOq1EemUZMITjXqp8w" name="employees" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYmqheq1EemUZMITjXqp8w" primary="false">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmqhuq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYmqgOq1EemUZMITjXqp8w" name="employees" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYmqheq1EemUZMITjXqp8w" primary="false">
         <inherited xmi:id="_sRADi_KfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmqh-q1EemUZMITjXqp8w" lower="0" upper="1" target="_JYpGu-q1EemUZMITjXqp8w" name="territory" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYpGvOq1EemUZMITjXqp8w" primary="true">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmqh-q1EemUZMITjXqp8w" lower="0" upper="1" target="_JYpGu-q1EemUZMITjXqp8w" name="territory" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYpGvOq1EemUZMITjXqp8w" primary="true">
         <inherited xmi:id="_sRAqkPKfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmqiOq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYmDcOq1EemUZMITjXqp8w" name="category" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYmDcuq1EemUZMITjXqp8w" primary="false">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYmqiOq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYmDcOq1EemUZMITjXqp8w" name="category" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYmDcuq1EemUZMITjXqp8w" primary="false">
         <inherited xmi:id="_sRAqkfKfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_sRAqkvKfEeqHK7TZJcAcOA" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_sRAqkvKfEeqHK7TZJcAcOA" getterExpression="" identifier="true" memberType="STORED">
@@ -358,7 +358,7 @@
       </operations>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYnRl-q1EemUZMITjXqp8w" name="MailingList" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYnRmOq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYn4v-q1EemUZMITjXqp8w" name="person" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYnRmOq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYn4v-q1EemUZMITjXqp8w" name="person" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY">
         <inherited xmi:id="_sRBRoPKfEeqHK7TZJcAcOA"/>
       </relations>
       <mapping xmi:id="_JYnRnOq1EemUZMITjXqp8w" target="_JYnRl-q1EemUZMITjXqp8w" filter=""/>
@@ -385,22 +385,22 @@
       </operations>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYnRrOq1EemUZMITjXqp8w" name="Order" createable="false" updateable="false" deleteable="false" abstract="true">
-      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYnRreq1EemUZMITjXqp8w" lower="0" upper="1" target="_JYmqeeq1EemUZMITjXqp8w" name="customer" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYmqeuq1EemUZMITjXqp8w" primary="false">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYnRreq1EemUZMITjXqp8w" lower="0" upper="1" target="_JYmqeeq1EemUZMITjXqp8w" name="customer" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYmqeuq1EemUZMITjXqp8w" primary="false">
         <inherited xmi:id="_sRBRp_KfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYnRruq1EemUZMITjXqp8w" lower="0" upper="1" target="_JYmqgOq1EemUZMITjXqp8w" name="employee" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYmqgeq1EemUZMITjXqp8w" primary="false">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYnRruq1EemUZMITjXqp8w" lower="0" upper="1" target="_JYmqgOq1EemUZMITjXqp8w" name="employee" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYmqgeq1EemUZMITjXqp8w" primary="false">
         <inherited xmi:id="_sRBRqPKfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYnRr-q1EemUZMITjXqp8w" lower="0" upper="1" target="_JYofyuq1EemUZMITjXqp8w" name="shipper" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYofy-q1EemUZMITjXqp8w" primary="true">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYnRr-q1EemUZMITjXqp8w" lower="0" upper="1" target="_JYofyuq1EemUZMITjXqp8w" name="shipper" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYofy-q1EemUZMITjXqp8w" primary="true">
         <inherited xmi:id="_sRBRqfKfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYnRsOq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYmDYeq1EemUZMITjXqp8w" name="shipAddress" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" relationKind="COMPOSITION" memberType="STORED" rangeType="ANY">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYnRsOq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYmDYeq1EemUZMITjXqp8w" name="shipAddress" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" relationKind="COMPOSITION" memberType="STORED" rangeType="ANY">
         <inherited xmi:id="_sRBRqvKfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYnRs-q1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYn4nuq1EemUZMITjXqp8w" name="orderDetails" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" relationKind="COMPOSITION" memberType="STORED" rangeType="ANY">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYnRs-q1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYn4nuq1EemUZMITjXqp8w" name="orderDetails" createable="true" updateable="true" deleteable="true" reverseCascadeDelete="false" relationKind="COMPOSITION" memberType="STORED" rangeType="ANY">
         <inherited xmi:id="_sRB4sPKfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYnRtuq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYmDcOq1EemUZMITjXqp8w" name="categories" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.orderDetails.product.category">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYnRtuq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYmDcOq1EemUZMITjXqp8w" name="categories" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.orderDetails.product.category">
         <inherited xmi:id="_sRB4sfKfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYnRueq1EemUZMITjXqp8w" name="orderDate" dataType="_Z9J8IIN1EeiLE-B2bbL0fg" required="true" identifier="false" memberType="STORED">
@@ -438,17 +438,17 @@
         <inherited xmi:id="_sRB4vfKfEeqHK7TZJcAcOA"/>
       </operations>
       <operations xmi:id="_sRB4vvKfEeqHK7TZJcAcOA" name="changeShipment" customImplementation="false" body="return northwind::services::OrderInfo!sort()!head()" stateful="true" operationType="INSTANCE" binding="" initializer="false">
-        <faults xmi:id="_sRB4ksiNDeqHK7TZJcAcOA" lower="1" upper="1" target="_oWVh0CgLEeyt0OOGdqq6_A" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
-        <input xmi:id="_sRB4v_KfEeqHK7TZJcAcOA" lower="1" upper="1" target="_s8Eh_f8MEem4dONaAfrVDg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
-        <output xmi:id="_sRB4wPKfEeqHK7TZJcAcOA" lower="1" upper="1" target="_s8FI9f8MEem4dONaAfrVDg" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
+        <faults xmi:id="_sRB4ksiNDeqHK7TZJcAcOA" lower="1" upper="1" target="_oWVh0CgLEeyt0OOGdqq6_A" name="fault" createable="false" updateable="false" deleteable="false" rangeType="ANY"/>
+        <input xmi:id="_sRB4v_KfEeqHK7TZJcAcOA" lower="1" upper="1" target="_s8Eh_f8MEem4dONaAfrVDg" name="input" createable="false" updateable="false" deleteable="false" rangeType="ANY"/>
+        <output xmi:id="_sRB4wPKfEeqHK7TZJcAcOA" lower="1" upper="1" target="_s8FI9f8MEem4dONaAfrVDg" name="output" createable="false" updateable="false" deleteable="false" rangeType="ANY"/>
         <inherited xmi:id="_sRB4wfKfEeqHK7TZJcAcOA"/>
       </operations>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYn4nuq1EemUZMITjXqp8w" name="OrderDetail" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYn4n-q1EemUZMITjXqp8w" lower="1" upper="1" target="_JYofpOq1EemUZMITjXqp8w" name="product" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYn4n-q1EemUZMITjXqp8w" lower="1" upper="1" target="_JYofpOq1EemUZMITjXqp8w" name="product" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY">
         <inherited xmi:id="_sRB4wvKfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYn4ouq1EemUZMITjXqp8w" lower="0" upper="1" target="_JYmDcOq1EemUZMITjXqp8w" name="category" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.product.category">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYn4ouq1EemUZMITjXqp8w" lower="0" upper="1" target="_JYmDcOq1EemUZMITjXqp8w" name="category" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.product.category">
         <inherited xmi:id="_sRB4w_KfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYn4peq1EemUZMITjXqp8w" name="unitPrice" dataType="_VDVVQIUcEeipmMyz9cMCRA" required="true" identifier="false" memberType="STORED">
@@ -475,7 +475,7 @@
       <mapping xmi:id="_JYn4uOq1EemUZMITjXqp8w" target="_JYn4nuq1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYn4ueq1EemUZMITjXqp8w" name="PaymentList" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYn4uuq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYmqgOq1EemUZMITjXqp8w" name="employees" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JYn4uuq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYmqgOq1EemUZMITjXqp8w" name="employees" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY">
         <inherited xmi:id="_sRCfwPKfEeqHK7TZJcAcOA"/>
       </relations>
       <mapping xmi:id="_JYn4vuq1EemUZMITjXqp8w" target="_JYn4ueq1EemUZMITjXqp8w" filter=""/>
@@ -493,16 +493,16 @@
       <mapping xmi:id="_JYofo-q1EemUZMITjXqp8w" target="_JYn4v-q1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYofpOq1EemUZMITjXqp8w" name="Product" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYofpeq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYmDhOq1EemUZMITjXqp8w" name="manufacturers" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYmDheq1EemUZMITjXqp8w" primary="false">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYofpeq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYmDhOq1EemUZMITjXqp8w" name="manufacturers" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYmDheq1EemUZMITjXqp8w" primary="false">
         <inherited xmi:id="_sRCfxPKfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYofpuq1EemUZMITjXqp8w" lower="1" upper="1" target="_JYmDcOq1EemUZMITjXqp8w" name="category" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYmDceq1EemUZMITjXqp8w" primary="false">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYofpuq1EemUZMITjXqp8w" lower="1" upper="1" target="_JYmDcOq1EemUZMITjXqp8w" name="category" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYmDceq1EemUZMITjXqp8w" primary="false">
         <inherited xmi:id="_sRCfxfKfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYofp-q1EemUZMITjXqp8w" lower="0" upper="1" target="_JYpGs-q1EemUZMITjXqp8w" name="supplier" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYpGtOq1EemUZMITjXqp8w" primary="true">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYofp-q1EemUZMITjXqp8w" lower="0" upper="1" target="_JYpGs-q1EemUZMITjXqp8w" name="supplier" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYpGtOq1EemUZMITjXqp8w" primary="true">
         <inherited xmi:id="_sRCfxvKfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYofqOq1EemUZMITjXqp8w" lower="0" upper="1" target="_JYof0Oq1EemUZMITjXqp8w" name="store" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYpGsOq1EemUZMITjXqp8w" primary="true">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYofqOq1EemUZMITjXqp8w" lower="0" upper="1" target="_JYof0Oq1EemUZMITjXqp8w" name="store" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYpGsOq1EemUZMITjXqp8w" primary="true">
         <inherited xmi:id="_sRCfx_KfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYofqeq1EemUZMITjXqp8w" name="productName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" identifier="false" memberType="STORED">
@@ -535,7 +535,7 @@
       <mapping xmi:id="_JYofwuq1EemUZMITjXqp8w" target="_JYofpOq1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYofw-q1EemUZMITjXqp8w" name="Region" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYofxOq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYpGu-q1EemUZMITjXqp8w" name="territories" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYpGveq1EemUZMITjXqp8w" primary="true">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYofxOq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYpGu-q1EemUZMITjXqp8w" name="territories" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYpGveq1EemUZMITjXqp8w" primary="true">
         <inherited xmi:id="_sRDG0PKfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYofxeq1EemUZMITjXqp8w" name="regionDescription" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" identifier="false" memberType="STORED">
@@ -544,23 +544,23 @@
       <mapping xmi:id="_JYofyeq1EemUZMITjXqp8w" target="_JYofw-q1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYofyuq1EemUZMITjXqp8w" name="Shipper" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYofy-q1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYnRrOq1EemUZMITjXqp8w" name="shipperOrders" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYnRr-q1EemUZMITjXqp8w" primary="false">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYofy-q1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYnRrOq1EemUZMITjXqp8w" name="shipperOrders" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYnRr-q1EemUZMITjXqp8w" primary="false">
         <inherited xmi:id="_sRDG0vKfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYofzOq1EemUZMITjXqp8w" lower="0" upper="1" target="_JYpGu-q1EemUZMITjXqp8w" name="territory" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYpGvuq1EemUZMITjXqp8w" primary="true">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYofzOq1EemUZMITjXqp8w" lower="0" upper="1" target="_JYpGu-q1EemUZMITjXqp8w" name="territory" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYpGvuq1EemUZMITjXqp8w" primary="true">
         <inherited xmi:id="_sRDG0_KfEeqHK7TZJcAcOA"/>
       </relations>
       <generalizations xmi:id="_JYofzeq1EemUZMITjXqp8w" target="_JYmDhOq1EemUZMITjXqp8w"/>
       <mapping xmi:id="_JYofz-q1EemUZMITjXqp8w" target="_JYofyuq1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYof0Oq1EemUZMITjXqp8w" name="Store" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYpGsOq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYofpOq1EemUZMITjXqp8w" name="products" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYofqOq1EemUZMITjXqp8w" primary="false">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYpGsOq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYofpOq1EemUZMITjXqp8w" name="products" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYofqOq1EemUZMITjXqp8w" primary="false">
         <inherited xmi:id="_sRDG1PKfEeqHK7TZJcAcOA"/>
       </relations>
       <mapping xmi:id="_JYpGsuq1EemUZMITjXqp8w" target="_JYof0Oq1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYpGs-q1EemUZMITjXqp8w" name="Supplier" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYpGtOq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYofpOq1EemUZMITjXqp8w" name="suppliedProducts" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYofp-q1EemUZMITjXqp8w" primary="false">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYpGtOq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYofpOq1EemUZMITjXqp8w" name="suppliedProducts" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYofp-q1EemUZMITjXqp8w" primary="false">
         <inherited xmi:id="_sRDG1fKfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYpGteq1EemUZMITjXqp8w" name="homePage" dataType="_A5EFMIN4EeiLE-B2bbL0fg" identifier="false" memberType="STORED">
@@ -570,13 +570,13 @@
       <mapping xmi:id="_JYpGuuq1EemUZMITjXqp8w" target="_JYpGs-q1EemUZMITjXqp8w" filter=""/>
     </elements>
     <elements xsi:type="structure:EntityType" xmi:id="_JYpGu-q1EemUZMITjXqp8w" name="Territory" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYpGvOq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYmqgOq1EemUZMITjXqp8w" name="employees" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYmqh-q1EemUZMITjXqp8w" primary="false">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYpGvOq1EemUZMITjXqp8w" lower="0" upper="-1" target="_JYmqgOq1EemUZMITjXqp8w" name="employees" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYmqh-q1EemUZMITjXqp8w" primary="false">
         <inherited xmi:id="_sRDG1_KfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYpGveq1EemUZMITjXqp8w" lower="0" upper="1" target="_JYofw-q1EemUZMITjXqp8w" name="region" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYofxOq1EemUZMITjXqp8w" primary="false">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYpGveq1EemUZMITjXqp8w" lower="0" upper="1" target="_JYofw-q1EemUZMITjXqp8w" name="region" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYofxOq1EemUZMITjXqp8w" primary="false">
         <inherited xmi:id="_sRDG2PKfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYpGvuq1EemUZMITjXqp8w" lower="0" upper="1" target="_JYofyuq1EemUZMITjXqp8w" name="shipper" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYofzOq1EemUZMITjXqp8w" primary="false">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_JYpGvuq1EemUZMITjXqp8w" lower="0" upper="1" target="_JYofyuq1EemUZMITjXqp8w" name="shipper" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_JYofzOq1EemUZMITjXqp8w" primary="false">
         <inherited xmi:id="_sRDG2fKfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_JYpGv-q1EemUZMITjXqp8w" name="territoryDescription" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" identifier="false" memberType="STORED">
@@ -587,7 +587,7 @@
   </elements>
   <elements xsi:type="namespace:Package" xmi:id="_JYpGxOq1EemUZMITjXqp8w" name="services">
     <elements xsi:type="structure:TransferObjectType" xmi:id="_JYpGxeq1EemUZMITjXqp8w" name="CategoryInfo" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRDt4PKfEeqHK7TZJcAcOA" lower="0" upper="-1" target="_s8D6-P8MEem4dONaAfrVDg" name="products" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" rangeExpression="northwind::entities::Product" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="_JYmDceq1EemUZMITjXqp8w" getterExpression="self.products">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRDt4PKfEeqHK7TZJcAcOA" lower="0" upper="-1" target="_s8D6-P8MEem4dONaAfrVDg" name="products" createable="true" updateable="true" deleteable="true" reverseCascadeDelete="false" rangeExpression="northwind::entities::Product" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="_JYmDceq1EemUZMITjXqp8w" getterExpression="self.products">
         <inherited xmi:id="_sRDt4fKfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_s8Csvv8MEem4dONaAfrVDg" name="categoryName" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" binding="_JYmDc-q1EemUZMITjXqp8w" getterExpression="self.categoryName" identifier="false" memberType="MAPPED">
@@ -597,7 +597,7 @@
       <form xmi:id="_sRDt4_KfEeqHK7TZJcAcOA" name="CategoryInfoForm" label="CategoryInfoForm" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
         <components xsi:type="ui:Group" xmi:id="_sRDt5PKfEeqHK7TZJcAcOA" name="Content" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="15" stretch="BOTH" row="1" fit="LOOSE">
           <components xsi:type="ui:DataField" xmi:id="_sRDt5fKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8Csvv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_sRDt5vKfEeqHK7TZJcAcOA" name="products" label="products" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRDt4PKfEeqHK7TZJcAcOA" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_sRDt5vKfEeqHK7TZJcAcOA" name="products" label="products" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRDt4PKfEeqHK7TZJcAcOA" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
             <columns xsi:type="ui:DataColumn" xmi:id="_sRDt5_KfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" visible="true" sort="NONE" dataFeature="_sREVLfKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_sRDt6PKfEeqHK7TZJcAcOA" name="productName" label="productName" visible="true" sort="NONE" dataFeature="_sREVLvKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_sRDt6fKfEeqHK7TZJcAcOA" name="weight" label="weight" visible="true" sort="NONE" dataFeature="_sREVMPKfEeqHK7TZJcAcOA"/>
@@ -613,7 +613,7 @@
       </table>
       <view xmi:id="_sRDt7_KfEeqHK7TZJcAcOA" name="CategoryView" label="CategoryView" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
         <components xsi:type="ui:DataField" xmi:id="_sRDt8PKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8Csvv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_sRDt8fKfEeqHK7TZJcAcOA" name="products" label="products" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRDt4PKfEeqHK7TZJcAcOA" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_sRDt8fKfEeqHK7TZJcAcOA" name="products" label="products" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRDt4PKfEeqHK7TZJcAcOA" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_sRDt8vKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" visible="true" sort="NONE" dataFeature="_sREVLfKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_sRDt8_KfEeqHK7TZJcAcOA" name="productName" label="productName" visible="true" sort="NONE" dataFeature="_sREVLvKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_sRDt9PKfEeqHK7TZJcAcOA" name="weight" label="weight" visible="true" sort="NONE" dataFeature="_sREVMPKfEeqHK7TZJcAcOA"/>
@@ -674,10 +674,10 @@
           <components xsi:type="ui:DataField" xmi:id="_bkKjsjSTEeuqJdxygIlDEw" name="totalPrice" iconName="dialpad" col="2" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRE8NPKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
           <components xsi:type="ui:DataField" xmi:id="_bkKjszSTEeuqJdxygIlDEw" name="exciseTax" label="exciseTax" iconName="dialpad" col="2" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8DT4_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
           <components xsi:type="ui:DataField" xmi:id="_bkKjtDSTEeuqJdxygIlDEw" name="customsDescription" label="customsDescription" iconName="text_fields" col="4" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8DT3_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_bkLKwDSTEeuqJdxygIlDEw" name="shipper" label="Shipper" iconName="local_shipping" col="6" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" relationFeature="_sRE8LvKfEeqHK7TZJcAcOA" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_bkLKwDSTEeuqJdxygIlDEw" name="shipper" label="Shipper" iconName="local_shipping" col="6" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" relationFeature="_sRE8LvKfEeqHK7TZJcAcOA" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
             <columns xsi:type="ui:DataColumn" xmi:id="_bkLKwTSTEeuqJdxygIlDEw" name="companyName" label="companyName" visible="true" sort="NONE" dataFeature="_sRE8IvKfEeqHK7TZJcAcOA"/>
           </components>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_bkLKwjSTEeuqJdxygIlDEw" name="items" label="Items" iconName="shopping_basket" col="12" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRE8LfKfEeqHK7TZJcAcOA" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_bkLKwjSTEeuqJdxygIlDEw" name="items" label="Items" iconName="shopping_basket" col="12" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRE8LfKfEeqHK7TZJcAcOA" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
             <columns xsi:type="ui:DataColumn" xmi:id="_bkLKwzSTEeuqJdxygIlDEw" name="unitPrice" label="unitPrice" visible="true" sort="NONE" dataFeature="_sRFjUPKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_bkLx0DSTEeuqJdxygIlDEw" name="quantity" label="quantity" visible="true" sort="NONE" dataFeature="_sRFjUvKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_bkLx0TSTEeuqJdxygIlDEw" name="discount" label="discount" visible="true" sort="NONE" dataFeature="_sRFjVPKfEeqHK7TZJcAcOA"/>
@@ -685,10 +685,10 @@
             <columns xsi:type="ui:DataColumn" xmi:id="_bkLx0zSTEeuqJdxygIlDEw" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_sRFjWPKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_bkLx1DSTEeuqJdxygIlDEw" name="price" label="price" visible="true" sort="NONE" dataFeature="_sRFjWvKfEeqHK7TZJcAcOA"/>
           </components>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_bkMY4DSTEeuqJdxygIlDEw" name="categories" label="Categories" iconName="category" col="6" stretch="BOTH" row="3" fit="LOOSE" onBlur="false" relationFeature="_sRE8L_KfEeqHK7TZJcAcOA" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_bkMY4DSTEeuqJdxygIlDEw" name="categories" label="Categories" iconName="category" col="6" stretch="BOTH" row="3" fit="LOOSE" onBlur="false" relationFeature="_sRE8L_KfEeqHK7TZJcAcOA" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
             <columns xsi:type="ui:DataColumn" xmi:id="_bkMY4TSTEeuqJdxygIlDEw" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
           </components>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_bkMY4jSTEeuqJdxygIlDEw" name="comments" label="Comments" iconName="comment" col="6" stretch="BOTH" row="3" fit="LOOSE" onBlur="false" relationFeature="_sRE8MPKfEeqHK7TZJcAcOA" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_bkMY4jSTEeuqJdxygIlDEw" name="comments" label="Comments" iconName="comment" col="6" stretch="BOTH" row="3" fit="LOOSE" onBlur="false" relationFeature="_sRE8MPKfEeqHK7TZJcAcOA" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
             <columns xsi:type="ui:DataColumn" xmi:id="_bkMY4zSTEeuqJdxygIlDEw" name="note" label="note" visible="true" sort="NONE" dataFeature="_sRDt9fKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_bkMY5DSTEeuqJdxygIlDEw" name="author" label="author" visible="true" sort="NONE" dataFeature="_sRDt9vKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_bkMY5TSTEeuqJdxygIlDEw" name="timestamp" label="timestamp" visible="true" sort="NONE" dataFeature="_sRDt9_KfEeqHK7TZJcAcOA"/>
@@ -722,12 +722,12 @@
         <components xsi:type="ui:DataField" xmi:id="_bkNnAjSTEeuqJdxygIlDEw" name="exciseTax" label="exciseTax" iconName="dialpad" col="2" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8DT4_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
         <components xsi:type="ui:DataField" xmi:id="_bkNnAzSTEeuqJdxygIlDEw" name="shipperName" iconName="text_fields" col="4" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRE8MvKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
         <components xsi:type="ui:DataField" xmi:id="_bkNnBDSTEeuqJdxygIlDEw" name="customsDescription" label="customsDescription" iconName="text_fields" col="4" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8DT3_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_bkNnBTSTEeuqJdxygIlDEw" name="comments" label="Comments" iconName="comment" col="4" stretch="BOTH" row="2" fit="LOOSE" onBlur="false" relationFeature="_sRE8MPKfEeqHK7TZJcAcOA" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_bkNnBTSTEeuqJdxygIlDEw" name="comments" label="Comments" iconName="comment" col="4" stretch="BOTH" row="2" fit="LOOSE" onBlur="false" relationFeature="_sRE8MPKfEeqHK7TZJcAcOA" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_bkNnBjSTEeuqJdxygIlDEw" name="timestamp" label="timestamp" visible="true" sort="NONE" dataFeature="_sRDt9_KfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_bkNnBzSTEeuqJdxygIlDEw" name="author" label="author" visible="true" sort="NONE" dataFeature="_sRDt9vKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_bkNnCDSTEeuqJdxygIlDEw" name="note" label="note" visible="true" sort="NONE" dataFeature="_sRDt9fKfEeqHK7TZJcAcOA"/>
         </components>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_bkOOEDSTEeuqJdxygIlDEw" name="items" label="Items" iconName="shopping_basket" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRE8LfKfEeqHK7TZJcAcOA" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_bkOOEDSTEeuqJdxygIlDEw" name="items" label="Items" iconName="shopping_basket" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRE8LfKfEeqHK7TZJcAcOA" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_bkOOETSTEeuqJdxygIlDEw" name="productName" label="productName" visible="true" sort="NONE" dataFeature="_sRFjVvKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_bkOOEjSTEeuqJdxygIlDEw" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_sRFjWPKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_bkOOEzSTEeuqJdxygIlDEw" name="unitPrice" label="unitPrice" visible="true" sort="NONE" dataFeature="_sRFjUPKfEeqHK7TZJcAcOA"/>
@@ -735,7 +735,7 @@
           <columns xsi:type="ui:DataColumn" xmi:id="_bkO1ITSTEeuqJdxygIlDEw" name="discount" label="discount" visible="true" sort="NONE" dataFeature="_sRFjVPKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_bkO1IjSTEeuqJdxygIlDEw" name="price" label="price" visible="true" sort="NONE" dataFeature="_sRFjWvKfEeqHK7TZJcAcOA"/>
         </components>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_bkO1IzSTEeuqJdxygIlDEw" name="categories" label="Categories" iconName="category" col="12" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRE8L_KfEeqHK7TZJcAcOA" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_bkO1IzSTEeuqJdxygIlDEw" name="categories" label="Categories" iconName="category" col="12" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRE8L_KfEeqHK7TZJcAcOA" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_bkO1JDSTEeuqJdxygIlDEw" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
         </components>
         <components xsi:type="ui:OperationForm" xmi:id="_bkO1JTSTEeuqJdxygIlDEw" name="ship" label="ship" col="2" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" operation="ship"/>
@@ -745,7 +745,7 @@
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8D6-P8MEem4dONaAfrVDg" name="ProductInfo" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8D6-f8MEem4dONaAfrVDg" lower="1" upper="1" target="_JYpGxeq1EemUZMITjXqp8w" name="category" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" rangeExpression="northwind::entities::Category" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_JYofpuq1EemUZMITjXqp8w" getterExpression="self.category">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8D6-f8MEem4dONaAfrVDg" lower="1" upper="1" target="_JYpGxeq1EemUZMITjXqp8w" name="category" createable="true" updateable="true" deleteable="true" reverseCascadeDelete="false" rangeExpression="northwind::entities::Category" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_JYofpuq1EemUZMITjXqp8w" getterExpression="self.category">
         <inherited xmi:id="_sREVLPKfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_s8Eh4_8MEem4dONaAfrVDg" name="unitPrice" dataType="_VDVVQIUcEeipmMyz9cMCRA" required="true" binding="_JYofr-q1EemUZMITjXqp8w" getterExpression="self.unitPrice" identifier="false" memberType="MAPPED">
@@ -766,7 +766,7 @@
           <components xsi:type="ui:DataField" xmi:id="_sRE8AfKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8Eh4_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
           <components xsi:type="ui:DataField" xmi:id="_sRE8AvKfEeqHK7TZJcAcOA" name="productName" label="productName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8Eh5_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
           <components xsi:type="ui:DataField" xmi:id="_sRE8A_KfEeqHK7TZJcAcOA" name="weight" label="weight" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sREVL_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_sRE8BPKfEeqHK7TZJcAcOA" name="category" label="category" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8D6-f8MEem4dONaAfrVDg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_sRE8BPKfEeqHK7TZJcAcOA" name="category" label="category" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8D6-f8MEem4dONaAfrVDg" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
             <columns xsi:type="ui:DataColumn" xmi:id="_sRE8BfKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
           </components>
         </components>
@@ -784,7 +784,7 @@
         <components xsi:type="ui:DataField" xmi:id="_sRE8DvKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8Eh4_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
         <components xsi:type="ui:DataField" xmi:id="_sRE8D_KfEeqHK7TZJcAcOA" name="productName" label="productName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8Eh5_8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
         <components xsi:type="ui:DataField" xmi:id="_sRE8EPKfEeqHK7TZJcAcOA" name="weight" label="weight" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sREVL_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_sRE8EfKfEeqHK7TZJcAcOA" name="category" label="category" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8D6-f8MEem4dONaAfrVDg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_sRE8EfKfEeqHK7TZJcAcOA" name="category" label="category" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8D6-f8MEem4dONaAfrVDg" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_sRE8EvKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
         </components>
       </view>
@@ -837,19 +837,19 @@
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8FI9f8MEem4dONaAfrVDg" name="OrderInfo" createable="false" updateable="false" deleteable="false" queries="_5oP44DGrEeycj4Di8JAXGw _fEUeADy-EeyCvetv08d6fA">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8FI9v8MEem4dONaAfrVDg" lower="0" upper="-1" target="_s8FwAv8MEem4dONaAfrVDg" name="items" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_JYnRs-q1EemUZMITjXqp8w" getterExpression="self.orderDetails">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8FI9v8MEem4dONaAfrVDg" lower="0" upper="-1" target="_s8FwAv8MEem4dONaAfrVDg" name="items" createable="true" updateable="true" deleteable="true" reverseCascadeDelete="false" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_JYnRs-q1EemUZMITjXqp8w" getterExpression="self.orderDetails">
         <inherited xmi:id="_sRE8LfKfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8FI-_8MEem4dONaAfrVDg" lower="0" upper="1" target="_s8EiBv8MEem4dONaAfrVDg" name="shipper" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="northwind::entities::Shipper!filter(s | s.companyName == 'DHL')!any()&#xA;" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_JYnRr-q1EemUZMITjXqp8w" getterExpression="self.shipper">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8FI-_8MEem4dONaAfrVDg" lower="0" upper="1" target="_s8EiBv8MEem4dONaAfrVDg" name="shipper" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" defaultExpression="northwind::entities::Shipper!filter(s | s.companyName == 'DHL')!any()&#xA;" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_JYnRr-q1EemUZMITjXqp8w" getterExpression="self.shipper">
         <inherited xmi:id="_sRE8LvKfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8FJAP8MEem4dONaAfrVDg" lower="0" upper="-1" target="_JYpGxeq1EemUZMITjXqp8w" name="categories" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" rangeExpression="northwind::entities::Category" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="_JYnRtuq1EemUZMITjXqp8w" getterExpression="self.categories">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8FJAP8MEem4dONaAfrVDg" lower="0" upper="-1" target="_JYpGxeq1EemUZMITjXqp8w" name="categories" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" rangeExpression="northwind::entities::Category" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="_JYnRtuq1EemUZMITjXqp8w" getterExpression="self.categories">
         <inherited xmi:id="_sRE8L_KfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8FJBf8MEem4dONaAfrVDg" lower="0" upper="-1" target="_s8CsxP8MEem4dONaAfrVDg" name="comments" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_s8FJBf8MEem4dONaAfrVDg" lower="0" upper="-1" target="_s8CsxP8MEem4dONaAfrVDg" name="comments" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY">
         <inherited xmi:id="_sRE8MPKfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_5oP44DGrEeycj4Di8JAXGw" lower="0" upper="-1" target="_s8D6-P8MEem4dONaAfrVDg" name="heavyProducts" input="_MrxNIDGsEeycj4Di8JAXGw" isQuery="true" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.orderDetails.product!filter(p | p.weight > input.weight)">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_5oP44DGrEeycj4Di8JAXGw" lower="0" upper="-1" target="_s8D6-P8MEem4dONaAfrVDg" name="heavyProducts" input="_MrxNIDGsEeycj4Di8JAXGw" isQuery="true" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.orderDetails.product!filter(p | p.weight > input.weight)">
         <inherited xmi:id="_5oWmkDGrEeycj4Di8JAXGw"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_s8FJCv8MEem4dONaAfrVDg" name="orderDate" dataType="_Z9J8IIN1EeiLE-B2bbL0fg" required="true" defaultExpression="northwind::types::Timestamp!now()" binding="_JYnRueq1EemUZMITjXqp8w" getterExpression="self.orderDate" identifier="false" memberType="MAPPED">
@@ -878,9 +878,9 @@
         <inherited xmi:id="_sRFjE_KfEeqHK7TZJcAcOA"/>
       </operations>
       <operations xmi:id="_sRFjFPKfEeqHK7TZJcAcOA" name="changeShipment" customImplementation="true" body="" stateful="true" operationType="MAPPED" binding="changeShipment" initializer="false">
-        <faults xmi:id="_sRFjFvjePdmHK7TZJcAcOA" lower="1" upper="1" target="_oWVh0CgLEeyt0OOGdqq6_A" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
-        <input xmi:id="_sRFjFfKfEeqHK7TZJcAcOA" lower="1" upper="1" target="_s8Eh_f8MEem4dONaAfrVDg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY" rangeExpression=""/>
-        <output xmi:id="_sRFjFvKfEeqHK7TZJcAcOA" lower="1" upper="1" target="_s8FI9f8MEem4dONaAfrVDg" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
+        <faults xmi:id="_sRFjFvjePdmHK7TZJcAcOA" lower="1" upper="1" target="_oWVh0CgLEeyt0OOGdqq6_A" name="fault" createable="false" updateable="false" deleteable="false" rangeType="ANY"/>
+        <input xmi:id="_sRFjFfKfEeqHK7TZJcAcOA" lower="1" upper="1" target="_s8Eh_f8MEem4dONaAfrVDg" name="input" createable="false" updateable="false" deleteable="false" rangeType="ANY" rangeExpression=""/>
+        <output xmi:id="_sRFjFvKfEeqHK7TZJcAcOA" lower="1" upper="1" target="_s8FI9f8MEem4dONaAfrVDg" name="output" createable="false" updateable="false" deleteable="false" rangeType="ANY"/>
         <inherited xmi:id="_sRFjF_KfEeqHK7TZJcAcOA"/>
       </operations>
       <form xmi:id="_sRFjGPKfEeqHK7TZJcAcOA" name="OrderInfoForm" label="OrderInfoForm" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
@@ -889,7 +889,7 @@
           <components xsi:type="ui:DataField" xmi:id="_sRFjG_KfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8FJDv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
           <components xsi:type="ui:DataField" xmi:id="_sRFjHPKfEeqHK7TZJcAcOA" name="totalPrice" label="totalPrice" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRE8M_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
           <components xsi:type="ui:DataField" xmi:id="_sRFjHfKfEeqHK7TZJcAcOA" name="totalWeight" label="totalWeight" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjEPKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_CCMg4P0SEeqnGJV9BO3mwA" name="items" label="items" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FI9v8MEem4dONaAfrVDg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_CCMg4P0SEeqnGJV9BO3mwA" name="items" label="items" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FI9v8MEem4dONaAfrVDg" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
             <columns xsi:type="ui:DataColumn" xmi:id="_CCMg4f0SEeqnGJV9BO3mwA" name="unitPrice" label="unitPrice" visible="true" sort="NONE" dataFeature="_sRFjUPKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_CCMg4v0SEeqnGJV9BO3mwA" name="quantity" label="quantity" visible="true" sort="NONE" dataFeature="_sRFjUvKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_CCMg4_0SEeqnGJV9BO3mwA" name="discount" label="discount" visible="true" sort="NONE" dataFeature="_sRFjVPKfEeqHK7TZJcAcOA"/>
@@ -897,13 +897,13 @@
             <columns xsi:type="ui:DataColumn" xmi:id="_CCNH8P0SEeqnGJV9BO3mwA" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_sRFjWPKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_CCNH8f0SEeqnGJV9BO3mwA" name="price" label="price" visible="true" sort="NONE" dataFeature="_sRFjWvKfEeqHK7TZJcAcOA"/>
           </components>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_CCNH8v0SEeqnGJV9BO3mwA" name="shipper" label="shipper" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FI-_8MEem4dONaAfrVDg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_CCNH8v0SEeqnGJV9BO3mwA" name="shipper" label="shipper" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FI-_8MEem4dONaAfrVDg" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
             <columns xsi:type="ui:DataColumn" xmi:id="_CCNH8_0SEeqnGJV9BO3mwA" name="companyName" label="companyName" visible="true" sort="NONE" dataFeature="_sRE8IvKfEeqHK7TZJcAcOA"/>
           </components>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_CCNH9P0SEeqnGJV9BO3mwA" name="categories" label="categories" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FJAP8MEem4dONaAfrVDg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_CCNH9P0SEeqnGJV9BO3mwA" name="categories" label="categories" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FJAP8MEem4dONaAfrVDg" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
             <columns xsi:type="ui:DataColumn" xmi:id="_CCNH9f0SEeqnGJV9BO3mwA" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
           </components>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_CCNH9v0SEeqnGJV9BO3mwA" name="comments" label="comments" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FJBf8MEem4dONaAfrVDg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_CCNH9v0SEeqnGJV9BO3mwA" name="comments" label="comments" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FJBf8MEem4dONaAfrVDg" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
             <columns xsi:type="ui:DataColumn" xmi:id="_CCNH9_0SEeqnGJV9BO3mwA" name="note" label="note" visible="true" sort="NONE" dataFeature="_sRDt9fKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_CCNH-P0SEeqnGJV9BO3mwA" name="author" label="author" visible="true" sort="NONE" dataFeature="_sRDt9vKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_CCNH-f0SEeqnGJV9BO3mwA" name="timestamp" label="timestamp" visible="true" sort="NONE" dataFeature="_sRDt9_KfEeqHK7TZJcAcOA"/>
@@ -925,7 +925,7 @@
         <components xsi:type="ui:DataField" xmi:id="_sRFjN_KfEeqHK7TZJcAcOA" name="shipperName" label="shipperName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_s8FJDv8MEem4dONaAfrVDg" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
         <components xsi:type="ui:DataField" xmi:id="_sRFjOPKfEeqHK7TZJcAcOA" name="totalPrice" label="totalPrice" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRE8M_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
         <components xsi:type="ui:DataField" xmi:id="_sRFjOfKfEeqHK7TZJcAcOA" name="totalWeight" label="totalWeight" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjEPKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_CCNH-v0SEeqnGJV9BO3mwA" name="items" label="items" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FI9v8MEem4dONaAfrVDg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_CCNH-v0SEeqnGJV9BO3mwA" name="items" label="items" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FI9v8MEem4dONaAfrVDg" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_CCNH-_0SEeqnGJV9BO3mwA" name="unitPrice" label="unitPrice" visible="true" sort="NONE" dataFeature="_sRFjUPKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_CCNvAP0SEeqnGJV9BO3mwA" name="quantity" label="quantity" visible="true" sort="NONE" dataFeature="_sRFjUvKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_CCNvAf0SEeqnGJV9BO3mwA" name="discount" label="discount" visible="true" sort="NONE" dataFeature="_sRFjVPKfEeqHK7TZJcAcOA"/>
@@ -933,13 +933,13 @@
           <columns xsi:type="ui:DataColumn" xmi:id="_CCNvA_0SEeqnGJV9BO3mwA" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_sRFjWPKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_CCNvBP0SEeqnGJV9BO3mwA" name="price" label="price" visible="true" sort="NONE" dataFeature="_sRFjWvKfEeqHK7TZJcAcOA"/>
         </components>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_CCOWEP0SEeqnGJV9BO3mwA" name="shipper" label="shipper" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FI-_8MEem4dONaAfrVDg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_CCOWEP0SEeqnGJV9BO3mwA" name="shipper" label="shipper" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FI-_8MEem4dONaAfrVDg" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_CCOWEf0SEeqnGJV9BO3mwA" name="companyName" label="companyName" visible="true" sort="NONE" dataFeature="_sRE8IvKfEeqHK7TZJcAcOA"/>
         </components>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_CCOWEv0SEeqnGJV9BO3mwA" name="categories" label="categories" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FJAP8MEem4dONaAfrVDg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_CCOWEv0SEeqnGJV9BO3mwA" name="categories" label="categories" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FJAP8MEem4dONaAfrVDg" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_CCOWE_0SEeqnGJV9BO3mwA" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
         </components>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_CCOWFP0SEeqnGJV9BO3mwA" name="comments" label="comments" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FJBf8MEem4dONaAfrVDg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_CCOWFP0SEeqnGJV9BO3mwA" name="comments" label="comments" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_s8FJBf8MEem4dONaAfrVDg" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_CCOWFf0SEeqnGJV9BO3mwA" name="note" label="note" visible="true" sort="NONE" dataFeature="_sRDt9fKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_CCOWFv0SEeqnGJV9BO3mwA" name="author" label="author" visible="true" sort="NONE" dataFeature="_sRDt9vKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_CCOWF_0SEeqnGJV9BO3mwA" name="timestamp" label="timestamp" visible="true" sort="NONE" dataFeature="_sRDt9_KfEeqHK7TZJcAcOA"/>
@@ -949,10 +949,10 @@
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8FwAv8MEem4dONaAfrVDg" name="OrderItem" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRFjS_KfEeqHK7TZJcAcOA" lower="1" upper="1" target="_s8D6-P8MEem4dONaAfrVDg" name="product" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" rangeExpression="northwind::entities::Product" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_JYn4n-q1EemUZMITjXqp8w" getterExpression="self.product">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRFjS_KfEeqHK7TZJcAcOA" lower="1" upper="1" target="_s8D6-P8MEem4dONaAfrVDg" name="product" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" rangeExpression="northwind::entities::Product" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_JYn4n-q1EemUZMITjXqp8w" getterExpression="self.product">
         <inherited xmi:id="_sRFjTPKfEeqHK7TZJcAcOA"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRFjTfKfEeqHK7TZJcAcOA" lower="0" upper="1" target="_JYpGxeq1EemUZMITjXqp8w" name="category" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" rangeExpression="northwind::entities::Category" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="_JYn4ouq1EemUZMITjXqp8w">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRFjTfKfEeqHK7TZJcAcOA" lower="0" upper="1" target="_JYpGxeq1EemUZMITjXqp8w" name="category" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" rangeExpression="northwind::entities::Category" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="_JYn4ouq1EemUZMITjXqp8w">
         <inherited xmi:id="_sRFjTvKfEeqHK7TZJcAcOA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_sRFjT_KfEeqHK7TZJcAcOA" name="unitPrice" dataType="_VDVVQIUcEeipmMyz9cMCRA" required="true" binding="_JYn4peq1EemUZMITjXqp8w" identifier="false" memberType="MAPPED">
@@ -982,12 +982,12 @@
           <components xsi:type="ui:DataField" xmi:id="_sRFjYPKfEeqHK7TZJcAcOA" name="productName" label="productName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjVfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
           <components xsi:type="ui:DataField" xmi:id="_sRFjYfKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjV_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
           <components xsi:type="ui:DataField" xmi:id="_sRFjYvKfEeqHK7TZJcAcOA" name="price" label="price" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjWfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_sRFjY_KfEeqHK7TZJcAcOA" name="product" label="product" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRFjS_KfEeqHK7TZJcAcOA" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_sRFjY_KfEeqHK7TZJcAcOA" name="product" label="product" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRFjS_KfEeqHK7TZJcAcOA" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
             <columns xsi:type="ui:DataColumn" xmi:id="_sRFjZPKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" visible="true" sort="NONE" dataFeature="_sREVLfKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_sRFjZfKfEeqHK7TZJcAcOA" name="productName" label="productName" visible="true" sort="NONE" dataFeature="_sREVLvKfEeqHK7TZJcAcOA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_sRFjZvKfEeqHK7TZJcAcOA" name="weight" label="weight" visible="true" sort="NONE" dataFeature="_sREVMPKfEeqHK7TZJcAcOA"/>
           </components>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_sRFjZ_KfEeqHK7TZJcAcOA" name="category" label="category" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRFjTfKfEeqHK7TZJcAcOA" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_sRFjZ_KfEeqHK7TZJcAcOA" name="category" label="category" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRFjTfKfEeqHK7TZJcAcOA" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
             <columns xsi:type="ui:DataColumn" xmi:id="_sRFjaPKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
           </components>
         </components>
@@ -1011,12 +1011,12 @@
         <components xsi:type="ui:DataField" xmi:id="_sRGKIvKfEeqHK7TZJcAcOA" name="productName" label="productName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjVfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
         <components xsi:type="ui:DataField" xmi:id="_sRGKI_KfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" iconName="text_fields" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjV_KfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
         <components xsi:type="ui:DataField" xmi:id="_sRGKJPKfEeqHK7TZJcAcOA" name="price" label="price" iconName="dialpad" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" dataFeature="_sRFjWfKfEeqHK7TZJcAcOA" enumWidget="RADIO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_sRGKJfKfEeqHK7TZJcAcOA" name="product" label="product" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRFjS_KfEeqHK7TZJcAcOA" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_sRGKJfKfEeqHK7TZJcAcOA" name="product" label="product" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRFjS_KfEeqHK7TZJcAcOA" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_sRGKJvKfEeqHK7TZJcAcOA" name="unitPrice" label="unitPrice" visible="true" sort="NONE" dataFeature="_sREVLfKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_sRGKJ_KfEeqHK7TZJcAcOA" name="productName" label="productName" visible="true" sort="NONE" dataFeature="_sREVLvKfEeqHK7TZJcAcOA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_sRGKKPKfEeqHK7TZJcAcOA" name="weight" label="weight" visible="true" sort="NONE" dataFeature="_sREVMPKfEeqHK7TZJcAcOA"/>
         </components>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_sRGKKfKfEeqHK7TZJcAcOA" name="category" label="category" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRFjTfKfEeqHK7TZJcAcOA" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_sRGKKfKfEeqHK7TZJcAcOA" name="category" label="category" col="15" stretch="BOTH" row="5" fit="LOOSE" onBlur="false" relationFeature="_sRFjTfKfEeqHK7TZJcAcOA" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_sRGKKvKfEeqHK7TZJcAcOA" name="categoryName" label="categoryName" visible="true" sort="NONE" dataFeature="_sRDt4vKfEeqHK7TZJcAcOA"/>
         </components>
       </view>
@@ -1076,22 +1076,22 @@
     </elements>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_sRGxNfKfEeqHK7TZJcAcOA" name="AuthExternalAP" createable="false" updateable="false" deleteable="false" actorType="_CCO9M_0SEeqnGJV9BO3mwA">
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRGxNvKfEeqHK7TZJcAcOA" lower="0" upper="-1" target="_s8D6-P8MEem4dONaAfrVDg" name="allProducts" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" rangeType="ANY" getterExpression="northwind::entities::Product">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRGxNvKfEeqHK7TZJcAcOA" lower="0" upper="-1" target="_s8D6-P8MEem4dONaAfrVDg" name="allProducts" createable="true" updateable="true" deleteable="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" rangeType="ANY" getterExpression="northwind::entities::Product">
       <inherited xmi:id="_sRGxN_KfEeqHK7TZJcAcOA"/>
     </relations>
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRGxOPKfEeqHK7TZJcAcOA" lower="0" upper="-1" target="_JYpGxeq1EemUZMITjXqp8w" name="allCategories" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" rangeType="ANY" getterExpression="northwind::entities::Category">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_sRGxOPKfEeqHK7TZJcAcOA" lower="0" upper="-1" target="_JYpGxeq1EemUZMITjXqp8w" name="allCategories" createable="true" updateable="true" deleteable="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" rangeType="ANY" getterExpression="northwind::entities::Category">
       <inherited xmi:id="_sRGxOfKfEeqHK7TZJcAcOA"/>
     </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="_sRGxOvKfEeqHK7TZJcAcOA" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" identifier="false" memberType="TRANSIENT"/>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_sRGxO_KfEeqHK7TZJcAcOA" name="AuthInternalAP" createable="false" updateable="false" deleteable="false" queries="_Vs8IIDGrEeycj4Di8JAXGw" actorType="_CCO9J_0SEeqnGJV9BO3mwA">
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_CCOWGP0SEeqnGJV9BO3mwA" lower="0" upper="-1" target="_s8DTzP8MEem4dONaAfrVDg" name="allInternationalOrders" createable="false" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="DERIVED" rangeType="ANY" getterExpression="northwind::entities::InternationalOrder">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_CCOWGP0SEeqnGJV9BO3mwA" lower="0" upper="-1" target="_s8DTzP8MEem4dONaAfrVDg" name="allInternationalOrders" createable="false" updateable="true" deleteable="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="DERIVED" rangeType="ANY" getterExpression="northwind::entities::InternationalOrder">
       <inherited xmi:id="_CCOWGf0SEeqnGJV9BO3mwA"/>
     </relations>
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_CCOWGv0SEeqnGJV9BO3mwA" lower="0" upper="-1" target="_s8EiBv8MEem4dONaAfrVDg" name="allShippers" createable="false" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="DERIVED" rangeType="ANY" getterExpression="northwind::entities::Shipper">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_CCOWGv0SEeqnGJV9BO3mwA" lower="0" upper="-1" target="_s8EiBv8MEem4dONaAfrVDg" name="allShippers" createable="false" updateable="true" deleteable="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="DERIVED" rangeType="ANY" getterExpression="northwind::entities::Shipper">
       <inherited xmi:id="_CCOWG_0SEeqnGJV9BO3mwA"/>
     </relations>
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_Vs8IIDGrEeycj4Di8JAXGw" lower="0" upper="-1" target="_s8DTzP8MEem4dONaAfrVDg" name="internationalOrdersFrom" input="_qbPjMDGrEeycj4Di8JAXGw" isQuery="true" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="DERIVED" rangeType="ANY" getterExpression="northwind::entities::InternationalOrder!filter(o | o.orderDate > input.timestamp)">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_Vs8IIDGrEeycj4Di8JAXGw" lower="0" upper="-1" target="_s8DTzP8MEem4dONaAfrVDg" name="internationalOrdersFrom" input="_qbPjMDGrEeycj4Di8JAXGw" isQuery="true" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="DERIVED" rangeType="ANY" getterExpression="northwind::entities::InternationalOrder!filter(o | o.orderDate > input.timestamp)">
       <inherited xmi:id="_VtCOwDGrEeycj4Di8JAXGw"/>
     </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="_sRGxQPKfEeqHK7TZJcAcOA" name="email" dataType="_Nppx8IUcEeipmMyz9cMCRA" required="true" defaultExpression="" binding="_sRAqkvKfEeqHK7TZJcAcOA" identifier="false" memberType="MAPPED"/>
@@ -1107,21 +1107,21 @@
     <mapping xmi:id="_sRGxRfKfEeqHK7TZJcAcOA" target="_JYmqgOq1EemUZMITjXqp8w"/>
   </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="_CCOWHP0SEeqnGJV9BO3mwA" name="InternalUser" realm="" anonymous="true" kind="HUMAN" managed="false" defaultLanguage="en-US" textPrimaryColor="#17191DFF" textSecondaryColor="#434448FF" primaryColor="#3C4166FF" subtitleColor="#8C8C8C" secondaryColor="#E7501DFF" backgroundColor="#FAFAFAFF">
-    <accesses xmi:id="_CCOWHf0SEeqnGJV9BO3mwA" lower="0" upper="-1" target="_s8DTzP8MEem4dONaAfrVDg" name="allInternationalOrders" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
-    <accesses xmi:id="_CCOWHv0SEeqnGJV9BO3mwA" lower="0" upper="-1" target="_s8EiBv8MEem4dONaAfrVDg" name="allShippers" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <accesses xmi:id="_CCOWHf0SEeqnGJV9BO3mwA" lower="0" upper="-1" target="_s8DTzP8MEem4dONaAfrVDg" name="allInternationalOrders" createable="true" updateable="true" deleteable="true" accessType="ALL"/>
+    <accesses xmi:id="_CCOWHv0SEeqnGJV9BO3mwA" lower="0" upper="-1" target="_s8EiBv8MEem4dONaAfrVDg" name="allShippers" createable="true" updateable="true" deleteable="true" accessType="ALL"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_1KlKIAP0EeubvcpwHCb3xg" name="Menu" hidden="false" access="_CCOWHf0SEeqnGJV9BO3mwA"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_1KlKIQP0EeubvcpwHCb3xg" name="Menu_2" hidden="false" access="_CCOWHv0SEeqnGJV9BO3mwA"/>
   </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9If0SEeqnGJV9BO3mwA" name="ExternalUser" realm="" anonymous="true" kind="HUMAN" managed="false" defaultLanguage="en-US" textPrimaryColor="#17191DFF" textSecondaryColor="#434448FF" primaryColor="#3C4166FF" subtitleColor="#8C8C8C" secondaryColor="#E7501DFF" backgroundColor="#FAFAFAFF">
-    <accesses xmi:id="_CCO9Iv0SEeqnGJV9BO3mwA" lower="0" upper="-1" target="_JYpGxeq1EemUZMITjXqp8w" name="allCategories" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
-    <accesses xmi:id="_CCO9I_0SEeqnGJV9BO3mwA" lower="0" upper="-1" target="_s8D6-P8MEem4dONaAfrVDg" name="allProducts" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <accesses xmi:id="_CCO9Iv0SEeqnGJV9BO3mwA" lower="0" upper="-1" target="_JYpGxeq1EemUZMITjXqp8w" name="allCategories" createable="true" updateable="true" deleteable="true" accessType="ALL"/>
+    <accesses xmi:id="_CCO9I_0SEeqnGJV9BO3mwA" lower="0" upper="-1" target="_s8D6-P8MEem4dONaAfrVDg" name="allProducts" createable="true" updateable="true" deleteable="true" accessType="ALL"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_1KlKIwP0EeubvcpwHCb3xg" name="Menu" hidden="false" access="_CCO9Iv0SEeqnGJV9BO3mwA"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_1KlKJAP0EeubvcpwHCb3xg" name="Menu_2" hidden="false" access="_CCO9I_0SEeqnGJV9BO3mwA"/>
   </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="_CCO9J_0SEeqnGJV9BO3mwA" name="AuthInternalUser" realm="sandbox" principal="_sRGxO_KfEeqHK7TZJcAcOA" anonymous="true" kind="HUMAN" managed="true" defaultLanguage="en-US" textPrimaryColor="#17191DFF" textSecondaryColor="#434448FF" primaryColor="#3C4166FF" subtitleColor="#8C8C8C" secondaryColor="#E7501DFF" backgroundColor="#FAFAFAFF">
     <claims xmi:id="_CCO9KP0SEeqnGJV9BO3mwA" claimType="EMAIL" attribute="_sRGxQPKfEeqHK7TZJcAcOA"/>
-    <accesses xmi:id="_CCO9Kf0SEeqnGJV9BO3mwA" lower="0" upper="-1" target="_s8DTzP8MEem4dONaAfrVDg" name="allInternationalOrders" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" exportable="true" accessType="ALL"/>
-    <accesses xmi:id="_CCO9Kv0SEeqnGJV9BO3mwA" lower="0" upper="-1" target="_s8EiBv8MEem4dONaAfrVDg" name="allShippers" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <accesses xmi:id="_CCO9Kf0SEeqnGJV9BO3mwA" lower="0" upper="-1" target="_s8DTzP8MEem4dONaAfrVDg" name="allInternationalOrders" createable="true" updateable="true" deleteable="true" exportable="true" accessType="ALL"/>
+    <accesses xmi:id="_CCO9Kv0SEeqnGJV9BO3mwA" lower="0" upper="-1" target="_s8EiBv8MEem4dONaAfrVDg" name="allShippers" createable="true" updateable="true" deleteable="true" accessType="ALL"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_1KlKJgP0EeubvcpwHCb3xg" name="Menu" hidden="false" access="_CCO9Kf0SEeqnGJV9BO3mwA"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_1KlKJwP0EeubvcpwHCb3xg" name="Menu_2" hidden="false" access="_CCO9Kv0SEeqnGJV9BO3mwA"/>
   </elements>
