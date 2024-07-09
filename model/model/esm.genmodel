@@ -190,18 +190,17 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/ReferenceTypedElement/createable"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/ReferenceTypedElement/updateable"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/ReferenceTypedElement/deleteable"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/ReferenceTypedElement/targetDefinedCRUD"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//structure/ReferenceTypedElement/exportable"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//structure/ReferenceTypedElement/staticCreateAccess"/>
         <genOperations ecoreOperation="esm.ecore#//structure/ReferenceTypedElement/getCRUDLabel"
             body="String tmp = &quot;&quot;;&#xA;&#xA;if (this.isCreateAllowed() || this.isUpdateAllowed() || this.isDeleteAllowed()) {&#xA;&#x9;tmp += &quot;{&quot;;&#xA;&#x9;if (this.isCreateAllowed()) tmp += &quot;C&quot;;&#xA;&#x9;if (this.isCreateAllowed() &amp;&amp; (this.isUpdateAllowed() || this.isDeleteAllowed())) tmp += &quot;,&quot;;&#xA;&#xA;&#x9;if (this.isUpdateAllowed()) tmp += &quot;U&quot;;&#xA;&#x9;if (this.isUpdateAllowed() &amp;&amp; this.isDeleteAllowed()) tmp += &quot;,&quot;;&#xA;&#xA;&#x9;if (this.isDeleteAllowed()) tmp += &quot;D&quot;;&#xA;&#x9;tmp += &quot;}&quot;; &#xA;}&#xA;&#xA;return tmp;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/ReferenceTypedElement/isCreateAllowed"
-            body="if (this.getTarget() == null) return false;&#xA;if (this.getTarget().isAbstract()) return false;&#xA;if (this.isTargetDefinedCRUD()) return this.getTarget().isCreateable();&#xA;return this.isCreateable();"/>
+            body="if (this.getTarget() == null) return false;&#xA;if (this.getTarget().isAbstract()) return false;&#xA;&#xA;return this.isCreateable();"/>
         <genOperations ecoreOperation="esm.ecore#//structure/ReferenceTypedElement/isUpdateAllowed"
-            body="if (this.getTarget() == null) return false;&#xA;if (this.isTargetDefinedCRUD()) return this.getTarget().isUpdateable();&#xA;return this.isUpdateable();"/>
+            body="if (this.getTarget() == null) return false;&#xA;&#xA;return this.isUpdateable();"/>
         <genOperations ecoreOperation="esm.ecore#//structure/ReferenceTypedElement/isDeleteAllowed"
-            body="if (this.getTarget() == null) return false;&#xA;if (this.isTargetDefinedCRUD()) return this.getTarget().isDeleteable();&#xA;return this.isDeleteable();"/>
+            body="if (this.getTarget() == null) return false;&#xA;return this.isDeleteable();"/>
         <genOperations ecoreOperation="esm.ecore#//structure/ReferenceTypedElement/getQueryDisplayLabel"
             body="String label = this.getName() + &quot;(&quot;;&#xA;if (this.getInput() != null) label += this.getInput().getDisplayLabel();&#xA;label += &quot;) : &quot;;&#xA;if (this.getTarget() != null) label += this.getTarget().getDisplayLabel();&#xA;return label;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/ReferenceTypedElement/isExportAllowed"
@@ -626,7 +625,7 @@
         <genOperations ecoreOperation="esm.ecore#//operation/Operation/getOutputType"
             body="if (this.getOutput() == null) return null;&#xA;return (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.getOutput().getTarget();"/>
         <genOperations ecoreOperation="esm.ecore#//operation/Operation/setOutputType"
-            body="Parameter p = this.getOutput();&#xA;if (newOutputType == null) {&#xA;&#x9;if (p != null) org.eclipse.emf.ecore.util.EcoreUtil.remove(p);&#xA;} else {&#xA;&#x9;if (p == null) {&#xA;&#x9;&#x9;p = hu.blackbelt.judo.meta.esm.operation.OperationFactory.eINSTANCE.createParameter();&#xA;&#x9;&#x9;this.setOutput(p);&#xA;&#x9;&#x9;p.setName(&quot;output&quot;);&#xA;&#x9;&#x9;p.setLower(1);&#xA;&#x9;&#x9;p.setUpper(1);&#xA;&#x9;&#x9;p.setTargetDefinedCRUD(true);&#xA;&#x9;}&#xA;&#x9;p.setTarget(newOutputType);&#xA;}">
+            body="Parameter p = this.getOutput();&#xA;if (newOutputType == null) {&#xA;&#x9;if (p != null) org.eclipse.emf.ecore.util.EcoreUtil.remove(p);&#xA;} else {&#xA;&#x9;if (p == null) {&#xA;&#x9;&#x9;p = hu.blackbelt.judo.meta.esm.operation.OperationFactory.eINSTANCE.createParameter();&#xA;&#x9;&#x9;this.setOutput(p);&#xA;&#x9;&#x9;p.setName(&quot;output&quot;);&#xA;&#x9;&#x9;p.setLower(1);&#xA;&#x9;&#x9;p.setUpper(1);&#xA;&#x9;&#x9;&#xA;&#x9;}&#xA;&#x9;p.setTarget(newOutputType);&#xA;}">
           <genParameters ecoreParameter="esm.ecore#//operation/Operation/setOutputType/newOutputType"/>
         </genOperations>
         <genOperations ecoreOperation="esm.ecore#//operation/Operation/getDescription"
@@ -944,7 +943,6 @@
             body="return this.getEffectiveLabel();"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/TabularReferenceField">
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TabularReferenceField/targetDefinedTabular"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TabularReferenceField/smallTable"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TabularReferenceField/representationComponent"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TabularReferenceField/buttonStyle"/>
