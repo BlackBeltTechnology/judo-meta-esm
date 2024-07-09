@@ -4020,6 +4020,12 @@
           <menuItemDescriptions xsi:type="tool_1:MenuItemDescriptionReference" item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@popupMenus.0/@menuItemDescriptions.4"/>
           <menuItemDescriptions xsi:type="tool_1:MenuItemDescriptionReference" item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@popupMenus.0/@menuItemDescriptions.5"/>
           <menuItemDescriptions xsi:type="tool_1:MenuItemDescriptionReference" item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@popupMenus.0/@menuItemDescriptions.6"/>
+          <menuItemDescriptions xsi:type="tool_1:OperationAction" name="addColumnFromTransferObjectTable" label="All columns from transfer table" precondition="aql:self.oclIsKindOf(ui::TabularReferenceField) and self.oclAsType(ui::TabularReferenceField).relationFeature.getMember().target.table &lt;> null">
+            <view name="transferObjectForm"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:Let" variableName="operation" valueExpression="aql:transferObjectForm.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).copyColumns()"/>
+            </initialOperation>
+          </menuItemDescriptions>
         </popupMenus>
         <popupMenus name="CreateContainer" label="Create container...">
           <menuItemDescriptions xsi:type="tool_1:MenuItemDescriptionReference" item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@popupMenus.1/@menuItemDescriptions.0"/>
