@@ -84,15 +84,7 @@ public class Services {
         UniqueEList<AbstractColumnReference> result = new UniqueEList<>();
 
         if (self.isTable()) {
-            if (self.isTargetDefinedTabular()) {
-                TransferObjectType target = (TransferObjectType)self.getRelationFeature().getMember().getTarget();
-                if (target.getTable() != null) {
-                    // target.getTable().getColumns().stream().map(c -> c.getColumnReference()).forEach(result::add);
-                    result.addAll(target.getTable().getColumns());
-                }
-            } else {
-                result.addAll(self.getColumns());
-            }
+            result.addAll(self.getColumns());
         }
 
         return result;
@@ -162,7 +154,6 @@ public class Services {
         access.setLower(0);
         access.setUpper(-1);
 
-        access.setTargetDefinedCRUD(false);
         access.setCreateable(false);
         access.setDeleteable(false);
         access.setUpdateable(false);
@@ -1003,7 +994,6 @@ public class Services {
         tabularReferenceField.setIconName("table_rows");
         tabularReferenceField.setLabel(tabularReferenceField.getEffectiveLabel());
         tabularReferenceField.setCol(12);
-        tabularReferenceField.setTargetDefinedTabular(false);
         tabularReferenceField.setRepresentationComponent(relRef.getMember().isAssociation() ? "button" : "table");
 
         if (relRef.getMember().getUpper() != 1 && relRef.getMember().isAggregation()) {
@@ -1288,7 +1278,6 @@ public class Services {
         }
 
         if (relation.getMemberType() == MemberType.TRANSIENT) {
-            relation.setTargetDefinedCRUD(true);
             relation.setCreateable(false);
             relation.setUpdateable(false);
             relation.setDeleteable(false);
@@ -1376,7 +1365,6 @@ public class Services {
         rel.setDefaultExpression("");
         rel.setGetterExpression("");
         rel.setRangeExpression("");
-        rel.setTargetDefinedCRUD(false);
         rel.setCreateable(false);
         rel.setUpdateable(false);
         rel.setDeleteable(false);
@@ -1403,7 +1391,6 @@ public class Services {
         rel.setDefaultExpression("");
         rel.setRangeExpression("");
         rel.setInherited(StructureFactory.eINSTANCE.createInheritedRelationFeatureReference());
-        rel.setTargetDefinedCRUD(false);
         rel.setCreateable(false);
         rel.setUpdateable(false);
         rel.setDeleteable(false);
@@ -1417,7 +1404,6 @@ public class Services {
         relBack.setRangeExpression("");
         relBack.setInherited(StructureFactory.eINSTANCE.createInheritedRelationFeatureReference());
         relBack.setUpper(1);
-        relBack.setTargetDefinedCRUD(false);
         relBack.setCreateable(false);
         relBack.setUpdateable(false);
         relBack.setDeleteable(false);
@@ -1463,7 +1449,6 @@ public class Services {
         twoWayRelation.setDefaultExpression(self.getDefaultExpression());
         twoWayRelation.setRangeExpression(self.getRangeExpression());
 
-        twoWayRelation.setTargetDefinedCRUD(self.isTargetDefinedCRUD());
         twoWayRelation.setCreateable(self.isCreateable());
         twoWayRelation.setUpdateable(self.isUpdateable());
         twoWayRelation.setDeleteable(self.isDeleteable());
@@ -1502,7 +1487,6 @@ public class Services {
         oneWayRelation.setDefaultExpression(self.getDefaultExpression());
         oneWayRelation.setRangeExpression(self.getRangeExpression());
 
-        oneWayRelation.setTargetDefinedCRUD(self.isTargetDefinedCRUD());
         oneWayRelation.setCreateable(self.isCreateable());
         oneWayRelation.setUpdateable(self.isUpdateable());
         oneWayRelation.setDeleteable(self.isDeleteable());
@@ -2202,6 +2186,28 @@ public class Services {
        	ret.addAll(trnasfer.getAllAttributes().stream().filter(a -> (a.getDataType() instanceof BooleanType)).collect(Collectors.toList()));
        	
        	return ret;
+    }
+    
+    public static boolean copyColumns(Tabular self) {
+    	
+    	if (self instanceof TabularReferenceField) {
+    		TabularReferenceField tabularReferenceField = (TabularReferenceField) self;
+
+        	List<String> existingColumns = tabularReferenceField.getColumns().stream().map(c -> c.getName()).toList();
+
+    		TransferObjectType transferObjectType = (TransferObjectType) tabularReferenceField.getRelationFeature().getMember().getTarget();
+    		if (transferObjectType.getTable() != null) {
+    			List<Column> columns = transferObjectType.getTable().getColumns().stream()
+    					.filter(c -> !existingColumns.contains(c.getName()))
+    					.toList();
+
+    			for (Column col : columns) {
+    				tabularReferenceField.getColumns().add(EcoreUtil.copy(col));
+    			}    			
+    		}
+    	}
+    	
+    	return true;
     }
 
 }
