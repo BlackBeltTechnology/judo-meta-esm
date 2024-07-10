@@ -1037,23 +1037,19 @@ public class EsmUtilsTest {
         TabularReferenceField tabular1 = newTabularReferenceFieldBuilder().withName(relation1.getName())
                 .withLabel(relation1.getName().toUpperCase()).withRelationFeature(relation1).withCol(12)
                 .withColumns(newDataColumnBuilder().withName(attribute.getName())
-                    .withVisible(true).withDataFeature(attribute).build())
-                .withTargetDefinedTabular(false).build();
+                    .withVisible(true).withDataFeature(attribute).build()).build();
         TabularReferenceField tabular2 = newTabularReferenceFieldBuilder().withName(relation2.getName())
                 .withLabel(relation2.getName().toUpperCase()).withRelationFeature(relation2).withCol(12)
                 .withColumns(newDataColumnBuilder().withName(attribute.getName())
-                    .withVisible(true).withDataFeature(attribute).build())
-                .withTargetDefinedTabular(false).build();
+                    .withVisible(true).withDataFeature(attribute).build()).build();
         TabularReferenceField tabular3 = newTabularReferenceFieldBuilder().withName(relation3.getName())
                 .withLabel(relation3.getName().toUpperCase()).withRelationFeature(relation3).withCol(12)
                 .withColumns(newDataColumnBuilder().withName(attribute.getName())
-                    .withVisible(true).withDataFeature(attribute).build())
-                .withTargetDefinedTabular(false).build();
+                    .withVisible(true).withDataFeature(attribute).build()).build();
         TabularReferenceField tabular4 = newTabularReferenceFieldBuilder().withName(relation4.getName())
                 .withLabel(relation4.getName().toUpperCase()).withRelationFeature(relation4).withCol(12)
                 .withColumns(newDataColumnBuilder().withName(attribute.getName())
-                    .withVisible(true).withDataFeature(attribute).build())
-                .withTargetDefinedTabular(false).build();
+                    .withVisible(true).withDataFeature(attribute).build()).build();
 
         DataField dataField1 = newDataFieldBuilder().withName(attribute1.getName()+ "Field").withDataFeature(attribute1).build();
         DataField dataField2 = newDataFieldBuilder().withName(attribute2.getName()+ "Field").withDataFeature(attribute2).build();
