@@ -2,7 +2,7 @@ package hu.blackbelt.judo.meta.esm.generator.maven.plugin;
 
 /*-
  * #%L
- * Judo :: PSM :: Model :: Generator :: Maven :: Plugin
+ * Judo :: ESM :: Model :: Generator :: Maven :: Plugin
  * %%
  * Copyright (C) 2018 - 2023 BlackBelt Technology
  * %%
