@@ -2,7 +2,7 @@ package hu.blackbelt.judo.meta.esm.generator.maven.plugin;
 
 /*-
  * #%L
- * Judo :: PSM :: Model :: Generator :: Maven :: Plugin
+ * Judo :: ESM :: Model :: Generator :: Maven :: Plugin
  * %%
  * Copyright (C) 2018 - 2023 BlackBelt Technology
  * %%
@@ -34,7 +34,8 @@ import java.util.Map;
 
 @Mojo(name = "checksum",
         defaultPhase = LifecyclePhase.GENERATE_RESOURCES,
-        requiresDependencyResolution = ResolutionScope.COMPILE)
+        requiresDependencyResolution = ResolutionScope.COMPILE,
+        threadSafe = true)
 public class EsmProjectCalculateChecksumMojo extends AbstractEsmProjectMojo {
 
     @Parameter(name = "destination", property = "projectDestination", defaultValue = "${project.basedir}")
