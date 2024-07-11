@@ -47,7 +47,8 @@ import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.LoadArguments.esmLoadA
 
 @Mojo(name = "create",
         requiresProject = false,
-        requiresDependencyResolution = ResolutionScope.NONE)
+        requiresDependencyResolution = ResolutionScope.NONE,
+        threadSafe = true)
 public class EsmCreateMojo extends AbstractEsmProjectMojo {
 
     @Parameter(name = "modelName", property = "modelName", required = true)

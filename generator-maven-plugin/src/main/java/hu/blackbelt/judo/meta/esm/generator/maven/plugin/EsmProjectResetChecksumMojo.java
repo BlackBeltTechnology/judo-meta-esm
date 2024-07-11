@@ -34,7 +34,8 @@ import java.util.Map;
 
 @Mojo(name = "resetChecksum",
         defaultPhase = LifecyclePhase.CLEAN,
-        requiresDependencyResolution = ResolutionScope.COMPILE)
+        requiresDependencyResolution = ResolutionScope.COMPILE,
+        threadSafe = true)
 public class EsmProjectResetChecksumMojo extends AbstractEsmProjectMojo {
 
     @Parameter(name = "destination", property = "projectDestination", defaultValue = "${project.basedir}")
