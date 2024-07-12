@@ -235,6 +235,66 @@ public class EsmGenerator {
         ModelGenerator.generateToDirectory(mapEsmParameters(parameter));
     }
 
+    public static void resetChecksumsInDirectory(EsmGeneratorParameter.EsmGeneratorParameterBuilder builder) throws Exception {
+        resetChecksumsInDirectory(builder.build());
+    }
+
+    public static void resetChecksumsInDirectory(EsmGeneratorParameter parameter) throws Exception {
+
+        GeneratorParameter<ActorType> genericParams = mapEsmParameters(parameter);
+
+        EsmModelResourceSupport modelResourceSupport = EsmModelResourceSupport.esmModelResourceSupportBuilder()
+                .resourceSet(parameter.esmModel.getResourceSet())
+                .build();
+
+        Set<ActorType> applications = modelResourceSupport
+                .getStreamOfEsmAccesspointActorType()
+                .filter(genericParams.getDiscriminatorPredicate())
+                .collect(Collectors.toSet());
+
+        ModelGenerator.resetChecksumsInDirectory(genericParams, applications);
+    }
+
+    public static void cleanGeneratedFromChecksumInDirectory(EsmGeneratorParameter.EsmGeneratorParameterBuilder builder) throws Exception {
+        cleanGeneratedFromChecksumInDirectory(builder.build());
+    }
+
+    public static void cleanGeneratedFromChecksumInDirectory(EsmGeneratorParameter parameter) throws Exception {
+
+        GeneratorParameter<ActorType> genericParams = mapEsmParameters(parameter);
+
+        EsmModelResourceSupport modelResourceSupport = EsmModelResourceSupport.esmModelResourceSupportBuilder()
+                .resourceSet(parameter.esmModel.getResourceSet())
+                .build();
+
+        Set<ActorType> applications = modelResourceSupport
+                .getStreamOfEsmAccesspointActorType()
+                .filter(genericParams.getDiscriminatorPredicate())
+                .collect(Collectors.toSet());
+
+        ModelGenerator.cleanGeneratedFromChecksumInDirectory(genericParams, applications);
+    }
+
+    public static void synchronizeGitignoreInDirectory(EsmGeneratorParameter.EsmGeneratorParameterBuilder builder) throws Exception {
+        synchronizeGitignoreInDirectory(builder.build());
+    }
+
+    public static void synchronizeGitignoreInDirectory(EsmGeneratorParameter parameter) throws Exception {
+
+        GeneratorParameter<ActorType> genericParams = mapEsmParameters(parameter);
+
+        EsmModelResourceSupport modelResourceSupport = EsmModelResourceSupport.esmModelResourceSupportBuilder()
+                .resourceSet(parameter.esmModel.getResourceSet())
+                .build();
+
+        Set<ActorType> applications = modelResourceSupport
+                .getStreamOfEsmAccesspointActorType()
+                .filter(genericParams.getDiscriminatorPredicate())
+                .collect(Collectors.toSet());
+
+        ModelGenerator.synchronizeGitignoreInDirectory(genericParams, applications);
+    }
+
 
     public static void recalculateChecksumForDirectory(EsmGeneratorParameter.EsmGeneratorParameterBuilder builder) throws Exception {
         recalculateChecksumForDirectory(builder.build());
