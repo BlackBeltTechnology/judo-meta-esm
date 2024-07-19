@@ -1320,7 +1320,7 @@ public class EsmUtils {
                         && (referenceTypedElement.eContainer() instanceof TransferObjectType)
                         && ((TransferObjectType) referenceTypedElement.eContainer()).getMapping() != null)
                 && (referenceTypedElement.getTarget() instanceof TransferObjectType)
-                && (lower < upper || (lower == 1 && lower == upper && !isComposition(referenceTypedElement) ) || upper == -1)
+                && (lower < upper || (lower == 1 && lower == upper && !isComposition(referenceTypedElement)) || upper == -1)
                 && ((TransferObjectType) referenceTypedElement.getTarget()).getMapping() != null
                 && (!GENERATE_CRUD_OPERATIONS_BASED_ON_FLAGS || referenceTypedElement.isCreateAllowed())
                 && !referenceTypedElement.getTarget().isAbstract();
