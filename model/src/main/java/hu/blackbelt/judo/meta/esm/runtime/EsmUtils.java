@@ -28,8 +28,6 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
-import javax.management.InstanceAlreadyExistsException;
-
 import hu.blackbelt.eclipse.emf.genmodel.generator.helper.templates.ModelResourceSupport;
 import hu.blackbelt.judo.meta.esm.accesspoint.Access;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorKind;
@@ -51,11 +49,9 @@ import hu.blackbelt.judo.meta.esm.measure.DurationUnit;
 import hu.blackbelt.judo.meta.esm.measure.Measure;
 import hu.blackbelt.judo.meta.esm.measure.Unit;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
-import hu.blackbelt.judo.meta.esm.namespace.NamedElement;
 import hu.blackbelt.judo.meta.esm.namespace.Namespace;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
-import hu.blackbelt.judo.meta.esm.namespace.impl.AnnotationImpl;
 import hu.blackbelt.judo.meta.esm.namespace.impl.PackageImpl;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
@@ -1268,8 +1264,8 @@ public class EsmUtils {
      * @return true if the relation is stored or its binding is stored, false otherwise
      */
     public static boolean isStored(RelationFeature relation) {
-        return relation.getMemberType().equals(MemberType.STORED) ||
-                (relation.getMemberType().equals(MemberType.MAPPED) && relation.getBinding() != null && relation.getBinding().getMemberType().equals(MemberType.STORED));
+        return MemberType.STORED.equals(relation.getMemberType()) ||
+                (MemberType.MAPPED.equals(relation.getMemberType()) && relation.getBinding() != null && MemberType.STORED.equals(relation.getBinding().getMemberType()));
     }
 
     /**
@@ -1306,17 +1302,25 @@ public class EsmUtils {
         return referenceTypedElement.isExportable() && isListSupported(referenceTypedElement);
     }
 
+    public static boolean isComposition(ReferenceTypedElement referenceTypedElement) {
+        return (referenceTypedElement instanceof RelationFeature relationFeature)
+                && (MemberType.STORED.equals(relationFeature.getMemberType()) && relationFeature.isComposition() ||
+                MemberType.MAPPED.equals(relationFeature.getMemberType())
+                        && relationFeature.getBinding() != null
+                        && MemberType.STORED.equals(relationFeature.getBinding().getMemberType())
+                        && relationFeature.getBinding().isComposition());
+    }
+
     public static boolean isCreateSupported(ReferenceTypedElement referenceTypedElement) {
+        int lower = referenceTypedElement.getLower();
+        int upper = referenceTypedElement.getUpper();
         return ((referenceTypedElement instanceof Access) && (referenceTypedElement.eContainer() instanceof ActorType) ||
                 (referenceTypedElement instanceof RelationFeature)
-                        && (MemberType.STORED.equals(((RelationFeature) referenceTypedElement).getMemberType()) ||
-                        MemberType.MAPPED.equals(((RelationFeature) referenceTypedElement).getMemberType())
-                                && (MemberType.STORED.equals((((RelationFeature) referenceTypedElement).getBinding()).getMemberType())
-                        ))
+                        && isStored((RelationFeature) referenceTypedElement)
                         && (referenceTypedElement.eContainer() instanceof TransferObjectType)
                         && ((TransferObjectType) referenceTypedElement.eContainer()).getMapping() != null)
                 && (referenceTypedElement.getTarget() instanceof TransferObjectType)
-                && (referenceTypedElement.getLower() < referenceTypedElement.getUpper() || referenceTypedElement.getUpper() == -1)
+                && (lower < upper || (lower == 1 && lower == upper && !isComposition(referenceTypedElement)) || upper == -1)
                 && ((TransferObjectType) referenceTypedElement.getTarget()).getMapping() != null
                 && (!GENERATE_CRUD_OPERATIONS_BASED_ON_FLAGS || referenceTypedElement.isCreateAllowed())
                 && !referenceTypedElement.getTarget().isAbstract();
