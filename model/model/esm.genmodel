@@ -850,6 +850,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectTable/crudOperationsDisplayed"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectTable/transferOperationsDisplayed"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectTable/selectorRowsPerPage"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectTable/selectorDialogSize"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectTable/getDisplayLabel"
             body="return this.getEffectiveLabel() + &quot;   ▶   &quot; + ((hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.eContainer()).getFQName();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectTable/getColumnsOwner"
@@ -951,6 +952,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TabularReferenceField/transferOperationsDisplayed"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TabularReferenceField/selectorRowsPerPage"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TabularReferenceField/autocompleteRows"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TabularReferenceField/selectorDialogSize"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TabularReferenceField/getColumnsOwner"
             body="return (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.getRelationFeature().getMember().getTarget();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TabularReferenceField/isNavigation"
