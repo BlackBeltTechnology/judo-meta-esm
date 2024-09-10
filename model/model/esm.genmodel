@@ -930,6 +930,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Tabular/checkboxSelection"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//ui/Tabular/rowOperations"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//ui/Tabular/tableOperations"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Tabular/isInlineEditable"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Tabular/getColumnsOwner"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Tabular/unsortAll" body="for (hu.blackbelt.judo.meta.esm.ui.Column column : this.getColumns()) column.setSort(hu.blackbelt.judo.meta.esm.ui.ColumnSort.NONE);"/>
       </genClasses>
