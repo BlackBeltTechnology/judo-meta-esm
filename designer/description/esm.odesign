@@ -7109,6 +7109,16 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::IsInlineEditable" labelExpression="Inline Editable:" isEnabledExpression="aql:self.relationFeature.getMember().upper == -1 and (self.relationFeature.relationKind = structure::RelationKind::AGGREGATION or self.relationFeature.relationKind = structure::RelationKind::COMPOSITION)" valueExpression="aql:self.isInlineEditable" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TabularReferenceField)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="isInlineEditable" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
         <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::RepresentationComponent" labelExpression="Representation:" helpExpression="How the relation will be represented in UI." valueExpression="aql:self.representationComponent" candidatesExpression="aql:self.getRepresentationTypes()" candidateDisplayExpression="aql:candidate.toLower().toUpperFirst()">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TabularReferenceField)">
@@ -7225,7 +7235,7 @@
                       </firstModelOperations>
                     </initialOperation>
                   </buttons>
-                  <page name="Default Page" labelExpression="Select attribute to add additional query features" domainClass="ui::TabularReferenceField" semanticCandidateExpression="var:self" groups="//@extensions.7/@categories.2/@groups.9/@controls.12/@actions.1/@initialOperation/@firstModelOperations/@subModelOperations.0/@groups.0"/>
+                  <page name="Default Page" labelExpression="Select attribute to add additional query features" domainClass="ui::TabularReferenceField" semanticCandidateExpression="var:self" groups="//@extensions.7/@categories.2/@groups.9/@controls.13/@actions.1/@initialOperation/@firstModelOperations/@subModelOperations.0/@groups.0"/>
                   <groups name="Default Group" labelExpression="Selected attribute" domainClass="ui::TabularReferenceField" semanticCandidateExpression="var:self">
                     <controls xsi:type="properties:SelectDescription" name="VisualElement::TabluarReference::AddtionalQueriedAttributes::AddFeature" labelExpression="Set feature:" valueExpression="var:instance" candidatesExpression="aql:self.getTabularSelectableAttributes() - self.additionalMaskFeatures" candidateDisplayExpression="aql:candidate.name">
                       <initialOperation>
@@ -7644,6 +7654,14 @@
         <controls xsi:type="properties:RadioDescription" name="TransferObjectTable::Main::CheckboxSelection" labelExpression="Checkbox selection:" helpExpression="Defines whether checkbox selection should be available for the table. The mode &quot;AUTO&quot; is not implemented yet." valueExpression="aql:self.checkboxSelection" candidatesExpression="aql:Sequence{ui::CheckboxSelection::ENABLED, ui::CheckboxSelection::DISABLED, ui::CheckboxSelection::AUTO}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()" numberOfColumns="0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="checkboxSelection" valueExpression="aql:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectTable::Main::IsInlineEditable" labelExpression="Inline editable:" valueExpression="aql:self.isInlineEditable" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="isInlineEditable" valueExpression="aql:newValue"/>
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
