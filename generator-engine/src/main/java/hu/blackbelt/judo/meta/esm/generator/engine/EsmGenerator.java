@@ -284,11 +284,11 @@ public class EsmGenerator {
         ModelGenerator.cleanGeneratedFromChecksumInDirectory(genericParams, applications);
     }
 
-    public static void synchronizeGitignoreInDirectory(EsmGeneratorParameter.EsmGeneratorParameterBuilder builder) throws Exception {
-        synchronizeGitignoreInDirectory(builder.build());
+    public static void synchronizeGitignoreInDirectory(EsmGeneratorParameter.EsmGeneratorParameterBuilder builder, Collection<String> ignoredFiles) throws Exception {
+        synchronizeGitignoreInDirectory(builder.build(), ignoredFiles);
     }
 
-    public static void synchronizeGitignoreInDirectory(EsmGeneratorParameter parameter) throws Exception {
+    public static void synchronizeGitignoreInDirectory(EsmGeneratorParameter parameter, Collection<String> ignoredFiles) throws Exception {
 
         GeneratorParameter<ActorType> genericParams = mapEsmParameters(parameter);
 
@@ -301,7 +301,7 @@ public class EsmGenerator {
                 .filter(genericParams.getDiscriminatorPredicate())
                 .collect(Collectors.toSet());
 
-        ModelGenerator.synchronizeGitignoreInDirectory(genericParams, applications);
+        ModelGenerator.synchronizeGitignoreInDirectory(genericParams, applications, (f) -> ignoredFiles.contains(f));
     }
 
 
