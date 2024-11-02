@@ -74,7 +74,7 @@
 		<maven.compiler.target>17</maven.compiler.target>
 		<!--suppress UnresolvedMavenProperty -->
 		<logback-test-config>${maven.multiModuleProjectDirectory}/logback-test.xml</logback-test-config>
-		<tycho-version>4.0.7</tycho-version>
+		<tycho-version>4.0.9</tycho-version>
 		<slf4j-version>2.0.7</slf4j-version>
 		<logback-version>1.4.11</logback-version>
 
@@ -109,7 +109,7 @@
 		<sonar.java.coveragePlugin>jacoco</sonar.java.coveragePlugin>
 		<sonar.language>java</sonar.language>
 		<sonar.java.source>${java.version}</sonar.java.source>
-		<jacoco.version>0.8.8</jacoco.version>
+		<jacoco.version>0.8.12</jacoco.version>
 
 	</properties>
 
@@ -299,7 +299,7 @@
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-compiler-plugin</artifactId>
-					<version>3.10.1</version>
+					<version>3.13.0</version>
 				</plugin>
 
 				<plugin>
@@ -628,7 +628,7 @@
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
-			<version>1.18.24</version>
+			<version>1.18.34</version>
 		</dependency>
 		<dependency>
 			<groupId>org.junit.jupiter</groupId>
