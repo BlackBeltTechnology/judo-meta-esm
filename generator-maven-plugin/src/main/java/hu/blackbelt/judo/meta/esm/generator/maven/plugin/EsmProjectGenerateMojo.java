@@ -144,7 +144,9 @@ public class EsmProjectGenerateMojo extends AbstractEsmProjectMojo {
 
         Map<String, Object> extras = new LinkedHashMap<>();
 
-
+        if (variablePrecedence == null) {
+            variablePrecedence = Arrays.stream("projectProperties,templateVariables,propertiesFiles,environmentVariables,systemProperties".split(",")).toList();
+        }
         for (String precedence : variablePrecedence) {
 
             if (precedence.equalsIgnoreCase("environmentVariables")) {

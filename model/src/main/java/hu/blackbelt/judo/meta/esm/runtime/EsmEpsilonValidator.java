@@ -75,6 +75,8 @@ public class EsmEpsilonValidator {
                             .source(UriUtil.resolve("esm.evl", scriptRoot))
                             .expectedErrors(expectedErrors)
                             .expectedWarnings(expectedWarnings)
+                            // TODO: https://github.com/eclipse/epsilon/issues/133
+                            .parallel(false)
                             .build());
         } catch (EvlScriptExecutionException ex) {
             log.error("EVL validation failed: " + ex.getMessage() +
