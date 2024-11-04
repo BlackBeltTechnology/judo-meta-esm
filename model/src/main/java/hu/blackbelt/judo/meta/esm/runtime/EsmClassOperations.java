@@ -23,12 +23,16 @@ public class EsmClassOperations {
     private Class clazz;
 
     private EsmClassOperations(final Resource resource) {
-    	ResourceSet resourceSet = resource.getResourceSet();
-        if (resourceSet == null) {
-        	this.cache = new EsmModelCache();
-        } else {
-            this.cache = EsmModelCache.getCache(resourceSet);                
-        }
+		if (resource != null) {
+			ResourceSet resourceSet = resource.getResourceSet();
+			if (resourceSet == null) {
+				this.cache = new EsmModelCache();
+			} else {
+				this.cache = EsmModelCache.getCache(resourceSet);
+			}
+		} else {
+			this.cache = new EsmModelCache();
+		}
     }
 
     public EsmClassOperations(final Class clazz) {
