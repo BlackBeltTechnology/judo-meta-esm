@@ -230,33 +230,33 @@
         <genOperations ecoreOperation="esm.ecore#//structure/Class/isMapped" body="return false;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/Class/isAbstract" body="return false;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/Class/getAllAttributes"
-            body="org.eclipse.emf.common.util.UniqueEList&lt;hu.blackbelt.judo.meta.esm.structure.DataFeature> tmp = new org.eclipse.emf.common.util.UniqueEList&lt;>();&#xA;tmp.addAll(this.getAttributes());&#xA;tmp.addAll(this.getInheritedAttributes());&#xA;return tmp;"/>
+            body="return new hu.blackbelt.judo.meta.esm.runtime.EsmClassOperations(this).getAllAttributes();&#xA;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/Class/getInheritedAttributes"
-            body="org.eclipse.emf.common.util.UniqueEList&lt;hu.blackbelt.judo.meta.esm.structure.DataFeature> tmp = new org.eclipse.emf.common.util.UniqueEList&lt;>();&#xA;for (hu.blackbelt.judo.meta.esm.structure.Class cls : this.getSuperClasses()) {&#xA;&#x9;tmp.addAll(cls.getAllAttributes());&#xA;}&#xA;return tmp;"/>
+            body="return new hu.blackbelt.judo.meta.esm.runtime.EsmClassOperations(this).getInheritedAttributes();&#xA;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/Class/getSuperClasses"
-            body="org.eclipse.emf.common.util.UniqueEList&lt;hu.blackbelt.judo.meta.esm.structure.Class> result = new org.eclipse.emf.common.util.UniqueEList&lt;>();&#xA;for (hu.blackbelt.judo.meta.esm.structure.Generalization gen : this.getGeneralizations()) {&#xA;&#x9;result.add(gen.getTarget());&#xA;}&#xA;return result;"/>
+            body="return new hu.blackbelt.judo.meta.esm.runtime.EsmClassOperations(this).getSuperClasses();&#xA;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/Class/getAllAttributeReferences"
-            body="org.eclipse.emf.common.util.UniqueEList&lt;hu.blackbelt.judo.meta.esm.structure.DataFeatureReference> tmp = new org.eclipse.emf.common.util.UniqueEList&lt;>();&#xA;for (hu.blackbelt.judo.meta.esm.structure.DataFeature attr : this.getAttributes()) tmp.add(attr.getInherited());&#xA;tmp.addAll(this.getAllInheritedAttributeReferences());&#xA;return tmp;"/>
+            body="return new hu.blackbelt.judo.meta.esm.runtime.EsmClassOperations(this).getAllAttributeReferences();&#xA;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/Class/getAllInheritedAttributeReferences"
-            body="org.eclipse.emf.common.util.UniqueEList&lt;hu.blackbelt.judo.meta.esm.structure.DataFeatureReference> tmp = new org.eclipse.emf.common.util.UniqueEList&lt;>();&#xA;for (hu.blackbelt.judo.meta.esm.structure.Class cls : this.getSuperClasses()) {&#xA;&#x9;tmp.addAll(cls.getAllAttributeReferences());&#xA;}&#xA;return tmp;"/>
+            body="return new hu.blackbelt.judo.meta.esm.runtime.EsmClassOperations(this).getAllInheritedAttributeReferences();&#xA;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/Class/getAllRelations"
-            body="org.eclipse.emf.common.util.UniqueEList&lt;hu.blackbelt.judo.meta.esm.structure.RelationFeature> tmp = new org.eclipse.emf.common.util.UniqueEList&lt;>();&#xA;tmp.addAll(this.getRelations());&#xA;tmp.addAll(this.getInheritedRelations());&#xA;return tmp;"/>
+            body="return new hu.blackbelt.judo.meta.esm.runtime.EsmClassOperations(this).getAllRelations();&#xA;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/Class/getInheritedRelations"
-            body="org.eclipse.emf.common.util.UniqueEList&lt;hu.blackbelt.judo.meta.esm.structure.RelationFeature> tmp = new org.eclipse.emf.common.util.UniqueEList&lt;>();&#xA;for (hu.blackbelt.judo.meta.esm.structure.Class cls : this.getSuperClasses()) {&#xA;&#x9;tmp.addAll(cls.getAllRelations());&#xA;}&#xA;return tmp;"/>
+            body="return new hu.blackbelt.judo.meta.esm.runtime.EsmClassOperations(this).getInheritedRelations();&#xA;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/Class/getAllRelationReferences"
-            body="org.eclipse.emf.common.util.UniqueEList&lt;hu.blackbelt.judo.meta.esm.structure.RelationFeatureReference> tmp = new org.eclipse.emf.common.util.UniqueEList&lt;>();&#xA;for (hu.blackbelt.judo.meta.esm.structure.RelationFeature rel : this.getRelations()) tmp.add(rel.getInherited());&#xA;tmp.addAll(this.getAllInheritedRelationReferences());&#xA;return tmp;"/>
+            body="return new hu.blackbelt.judo.meta.esm.runtime.EsmClassOperations(this).getAllRelationReferences();&#xA;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/Class/getAllInheritedRelationReferences"
-            body="org.eclipse.emf.common.util.UniqueEList&lt;hu.blackbelt.judo.meta.esm.structure.RelationFeatureReference> tmp = new org.eclipse.emf.common.util.UniqueEList&lt;>();&#xA;for (hu.blackbelt.judo.meta.esm.structure.Class cls : this.getSuperClasses()) {&#xA;&#x9;tmp.addAll(cls.getAllRelationReferences());&#xA;}&#xA;return tmp;"/>
+            body="return new hu.blackbelt.judo.meta.esm.runtime.EsmClassOperations(this).getAllInheritedRelationReferences();&#xA;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/Class/getAllSuperClasses"
-            body="org.eclipse.emf.common.util.UniqueEList&lt;hu.blackbelt.judo.meta.esm.structure.Class> tmp = new org.eclipse.emf.common.util.UniqueEList&lt;>();&#xA;tmp.addAll(this.getSuperClasses());&#xA;&#xA;for (hu.blackbelt.judo.meta.esm.structure.Class cls : this.getSuperClasses()) {&#xA;&#x9;tmp.addAll(cls.getAllSuperClasses());&#xA;}&#xA;&#xA;return tmp;"/>
+            body="return new hu.blackbelt.judo.meta.esm.runtime.EsmClassOperations(this).getAllSuperClasses();&#xA;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/Class/getSelfAndAllSuperClasses"
-            body="org.eclipse.emf.common.util.UniqueEList&lt;hu.blackbelt.judo.meta.esm.structure.Class> tmp = new org.eclipse.emf.common.util.UniqueEList&lt;>();&#xA;tmp.add(this);&#xA;tmp.addAll(this.getAllSuperClasses());&#xA;return tmp;&#xA;"/>
+            body="return new hu.blackbelt.judo.meta.esm.runtime.EsmClassOperations(this).getSelfAndAllSuperClasses();&#xA;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/Class/getSubClasses"
-            body="return new org.eclipse.emf.common.util.UniqueEList&lt;hu.blackbelt.judo.meta.esm.structure.Class>(&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;org.eclipse.emf.ecore.util.EcoreUtil.UsageCrossReferencer.find(this, this.eResource()).stream()&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;.filter(u -> u.getEObject() instanceof Generalization)&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;.map(u -> (hu.blackbelt.judo.meta.esm.structure.Class)u.getEObject().eContainer())&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;.collect(java.util.stream.Collectors.toSet()));"/>
+            body="return new hu.blackbelt.judo.meta.esm.runtime.EsmClassOperations(this).getSubClasses();&#xA;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/Class/getAllSubClasses"
-            body="org.eclipse.emf.common.util.UniqueEList&lt;hu.blackbelt.judo.meta.esm.structure.Class> tmp = new org.eclipse.emf.common.util.UniqueEList&lt;>();&#xA;tmp.addAll(this.getSubClasses());&#xA;&#xA;for (hu.blackbelt.judo.meta.esm.structure.Class cls : this.getSubClasses()) {&#xA;&#x9;tmp.addAll(cls.getAllSubClasses());&#xA;}&#xA;&#xA;return tmp;"/>
+            body="return new hu.blackbelt.judo.meta.esm.runtime.EsmClassOperations(this).getAllSubClasses();&#xA;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/Class/getSelfAndAllSubClasses"
-            body="org.eclipse.emf.common.util.UniqueEList&lt;hu.blackbelt.judo.meta.esm.structure.Class> tmp = new org.eclipse.emf.common.util.UniqueEList&lt;>();&#xA;tmp.add(this);&#xA;tmp.addAll(this.getAllSubClasses());&#xA;return tmp;"/>
+            body="return new hu.blackbelt.judo.meta.esm.runtime.EsmClassOperations(this).getSelfAndAllSubClasses();&#xA;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/Class/addGeneralization"
             body="hu.blackbelt.judo.meta.esm.structure.Generalization gen = hu.blackbelt.judo.meta.esm.structure.StructureFactory.eINSTANCE.createGeneralization();&#xA;gen.setTarget(superClass);&#xA;this.getGeneralizations().add(gen);&#xA;return gen;">
           <genParameters ecoreParameter="esm.ecore#//structure/Class/addGeneralization/superClass"/>
