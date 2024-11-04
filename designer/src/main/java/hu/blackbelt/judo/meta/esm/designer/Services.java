@@ -110,8 +110,20 @@ public class Services {
         resource.eAdapters().remove(removable);
     }
 
+    public static void checkLoaded(EObject self) {
+    	if (self == null) {
+    		return;
+    	}
+    	if (self.eResource() != null && !self.eResource().isLoaded()) {
+    		throw new RuntimeException("Model is not loaded");
+    	}    	
+    }
+
+    
     public static EList<EClass> getNamedMetaClasses(EObject self)  {
-        UniqueEList<EClass> result = new UniqueEList<>();
+    	checkLoaded(self);
+
+    	UniqueEList<EClass> result = new UniqueEList<>();
 
         TreeIterator<EObject> iter = hu.blackbelt.judo.meta.esm.EsmPackage.eINSTANCE.eAllContents();
 
@@ -130,7 +142,9 @@ public class Services {
     }
 
     public static EList<Annotation> getApplicableAnnotations(EObject self) {
-        UniqueEList<Annotation> result = new UniqueEList<>();
+    	checkLoaded(self);
+
+    	UniqueEList<Annotation> result = new UniqueEList<>();
 
         for (Annotation annotation : getModel(self).getAnnotations()) {
             if (annotation.getClassName().equals("") ||
@@ -145,7 +159,10 @@ public class Services {
     }
 
     public static Access createAccess(ActorType self, TransferObjectType target) {
-        Access access = AccesspointFactory.eINSTANCE.createAccess();
+    	checkLoaded(self);
+    	checkLoaded(target);
+
+    	Access access = AccesspointFactory.eINSTANCE.createAccess();
         self.getAccesses().add(access);
 
         access.setTarget(target);
@@ -168,7 +185,9 @@ public class Services {
     }
 
     public static boolean deleteAccess(Access self) {
-        ActorType actor = (ActorType)self.eContainer();
+    	checkLoaded(self);
+
+    	ActorType actor = (ActorType)self.eContainer();
 
         Iterator<MenuItem> iter = actor.getMenuItems().iterator();
 
@@ -191,7 +210,9 @@ public class Services {
     }
 
     public static ActorType createActor(Namespace self) {
-        ActorType actor = AccesspointFactory.eINSTANCE.createActorType();
+    	checkLoaded(self);
+
+    	ActorType actor = AccesspointFactory.eINSTANCE.createActorType();
         self.getElements().add(actor);
         actor.setName(actor.getUniqueName("Actor"));
 
@@ -208,35 +229,51 @@ public class Services {
     }
 
     public static void updatePrimaryColor(ActorType self, String value) {
+    	checkLoaded(self);
+    	
     	self.setPrimaryColor(value);
     }
     
     public static void updateSecondaryColor(ActorType self, String value) {
+    	checkLoaded(self);
+    	
     	self.setSecondaryColor(value);
     }
 
     public static void updateTextPrimaryColor(ActorType self, String value) {
+    	checkLoaded(self);
+    	
     	self.setTextPrimaryColor(value);
     }
     
     public static void updateTextSecondaryColor(ActorType self, String value) {
+    	checkLoaded(self);
+    	
     	self.setTextSecondaryColor(value);
     }
 
     public static void updateBackgroundColor(ActorType self, String value) {
+    	checkLoaded(self);
+    	
     	self.setBackgroundColor(value);
     }
 
     public static void updateSubtitleColor(ActorType self, String value) {
+    	checkLoaded(self);
+    	
     	self.setSubtitleColor(value);
     }
     
     public static void updatePaperBackgroundColor(ActorType self, String value) {
+    	checkLoaded(self);
+    	
     	self.setPaperBackgroundColor(value);
     }
       
     public static TransferObjectType updateRepresentations(TransferObjectType self) {
-        EsmUtils.fixTransferUi(self);
+    	checkLoaded(self);
+    	
+    	EsmUtils.fixTransferUi(self);
 
         updateRepresentation(self, "ClassTree",
     			(self.getName() == null ? "" : self.getName() + " ") + "Structure");
@@ -251,7 +288,9 @@ public class Services {
     }
 
     public static EntityType createEntity(Namespace self) {
-        EntityType entity = StructureFactory.eINSTANCE.createEntityType();
+    	checkLoaded(self);
+    	
+    	EntityType entity = StructureFactory.eINSTANCE.createEntityType();
         self.getElements().add(entity);
         entity.setName(entity.getUniqueName("Entity"));
 
@@ -269,7 +308,9 @@ public class Services {
     }
 
     public static TransferObjectType createTransferObject(Namespace self) {
-        TransferObjectType trobj = StructureFactory.eINSTANCE.createTransferObjectType();
+    	checkLoaded(self);
+    	
+    	TransferObjectType trobj = StructureFactory.eINSTANCE.createTransferObjectType();
         self.getElements().add(trobj);
         trobj.setName(trobj.getUniqueName("TransferObject"));
 
@@ -279,7 +320,9 @@ public class Services {
     }
 
     public static boolean navigateToActorMenu(ActorType self) {
-        Session session = SessionManager.INSTANCE.getSession(self);
+    	checkLoaded(self);
+    	
+    	Session session = SessionManager.INSTANCE.getSession(self);
         Optional<DRepresentation> existingRepresentation = DialectManager.INSTANCE.getRepresentations(self, session).stream()
                 .filter(r -> DialectManager.INSTANCE.getDescription(r).getName().equals("MenuTable"))
                 .findAny();
@@ -292,10 +335,14 @@ public class Services {
     }
 
     public static boolean navigateToClassTree(EObject self) {
-        return navigateToTree(self, "ClassTree", "Feature");
+    	checkLoaded(self);
+    	
+    	return navigateToTree(self, "ClassTree", "Feature");
     }
 
     public static boolean navigateToViewTree(EObject self) {
+    	checkLoaded(self);
+    	
     	TransferObjectType type = (TransferObjectType) (((TransferObjectView) self).eContainer());
 
     	return navigateToTree(self, "TransferObjectViewTree", 
@@ -303,12 +350,16 @@ public class Services {
     }
 
     public static boolean navigateToFormTree(EObject self) {
+    	checkLoaded(self);
+    	
     	TransferObjectType type = (TransferObjectType) (((TransferObjectForm) self).eContainer());
         return navigateToTree(self, "TransferObjectFormTree",
         		(type.getName() == null ? "" : type.getName() + " ") + "Form Page");
     }
 
     public static boolean navigateToTableTree(EObject self) {
+    	checkLoaded(self);
+    	
     	TransferObjectType type = (TransferObjectType) (((TransferObjectTable) self).eContainer());
 
     	return navigateToTree(self, "TransferObjectTableTree",
@@ -316,6 +367,8 @@ public class Services {
     }
 
     public static boolean navigateToTree(EObject self, final String treeName, final String name) {        
+    	checkLoaded(self);
+    	
     	DRepresentation representation = updateRepresentation(self, treeName, name);
         Session session = SessionManager.INSTANCE.getSession(self);
     	DialectUIManager.INSTANCE.openEditor(session, representation, new NullProgressMonitor());
@@ -323,7 +376,9 @@ public class Services {
     }
 
     public static DRepresentation updateRepresentation(EObject self, final String representationName, final String name) {
-        Session session = SessionManager.INSTANCE.getSession(self);
+    	checkLoaded(self);
+    	
+    	Session session = SessionManager.INSTANCE.getSession(self);
         if (session == null) {
         	throw new IllegalArgumentException("No session");
         }
@@ -349,7 +404,7 @@ public class Services {
     }
 
     public static RepresentationDescription findRepresentationDescription(Session session, String descriptionName) {
-        Collection<Viewpoint> selectedViewpoints = session.getSelectedViewpoints(false);
+    	Collection<Viewpoint> selectedViewpoints = session.getSelectedViewpoints(false);
         for (Viewpoint viewpoint : selectedViewpoints) {
             EList<RepresentationDescription> ownedRepresentations = viewpoint.getOwnedRepresentations();
             for (RepresentationDescription representationDescription : ownedRepresentations) {
@@ -374,7 +429,9 @@ public class Services {
 
     // returns the name of the current diagram element
     public static String getDiagramElementName(EObject self, Object obj) {
-        if (obj == null || !(obj instanceof DDiagramElement)) {
+    	checkLoaded(self);
+    	
+    	if (obj == null || !(obj instanceof DDiagramElement)) {
             return "";
         }
 
@@ -383,7 +440,9 @@ public class Services {
 
     // deletes the diagram
     public static boolean deleteDiagram(DSemanticDiagram self) {
-        EcoreUtil.delete(self);
+    	checkLoaded(self);
+    	
+    	EcoreUtil.delete(self);
 
         return true;
     }
@@ -398,13 +457,17 @@ public class Services {
 
     // returns the root model element
     public static Model getModel(EObject self) {
-        return (Model)EcoreUtil.getRootContainer(self);
+    	checkLoaded(self);
+    	
+    	return (Model)EcoreUtil.getRootContainer(self);
     }
 
     // returns all model element of a given type
     // parameter self is needed just for convention
     public static UniqueEList<EObject> getAllInstancesOf(EObject self, EClassifier classifier) {
-        UniqueEList<EObject> elist = new UniqueEList<EObject>();
+    	checkLoaded(self);
+    	
+    	UniqueEList<EObject> elist = new UniqueEList<EObject>();
         Model model = getModel(self);
 
         if (classifier.isInstance(model)) {
@@ -428,7 +491,9 @@ public class Services {
     // in case of collision it returns the metaclass name appended with an underscore and a number
     // the first character is lower case
     public static String getUniqueName(NamedElement self) {
-        String namePrefix = self.eClass().getName().substring(0, 1).toLowerCase() + self.eClass().getName().substring(1);
+    	checkLoaded(self);
+    	
+    	String namePrefix = self.eClass().getName().substring(0, 1).toLowerCase() + self.eClass().getName().substring(1);
 
         return self.getUniqueName(namePrefix);
     }
@@ -438,7 +503,9 @@ public class Services {
     // in case of collision it returns the target name appended with an underscore and a number
     // the first character is lower case
     public static String getUniqueName(ReferenceTypedElement self) {
-        if (self.getTarget() == null) {
+    	checkLoaded(self);
+    	
+    	if (self.getTarget() == null) {
             return getUniqueName((NamedElement)self);
         }
 
@@ -451,7 +518,9 @@ public class Services {
     // in case of no collision it returns the metaclass name
     // in case of collision it returns the metaclass name appended with an underscore and a number
     public static String getUniqueName(Class self) {
-        String namePrefix = self.eClass().getName();
+    	checkLoaded(self);
+    	
+    	String namePrefix = self.eClass().getName();
 
         return self.getUniqueName(namePrefix);
     }
@@ -459,7 +528,9 @@ public class Services {
     // returns true if the name is unique in its container in case insensitive manner
     // otherwise returns false
     public static boolean isUniqueName(NamedElement self) {
-        if (self.eContainer() == null) {
+    	checkLoaded(self);
+    	
+    	if (self.eContainer() == null) {
             return true;
         }
 
@@ -471,7 +542,9 @@ public class Services {
     // returns true if the name is unique in a class in case insensitive manner
     // otherwise returns false
     public static boolean isUniqueNameInClass(NamedElement self, Class cls) {
-        UniqueEList<EObject> elements = new UniqueEList<>();
+    	checkLoaded(self);
+    	
+    	UniqueEList<EObject> elements = new UniqueEList<>();
 
         elements.addAll(cls.getAllAttributes());
         elements.addAll(cls.getAllRelations());
@@ -489,7 +562,9 @@ public class Services {
     // in case of no collision it returns namePrefix
     // in case of collision it returns namePrefix appended with an underscore and a number
     public static int getNextOrdinal(EnumerationMember self) {
-        int i = 0;
+    	checkLoaded(self);
+    	
+    	int i = 0;
         Optional<EObject> collidingEObject;
 
         do {
@@ -511,7 +586,9 @@ public class Services {
     }
 
     public static boolean activateAllFilters(EObject self) {
-        DDiagram diagram = getActiveDiagram();
+    	checkLoaded(self);
+    	
+    	DDiagram diagram = getActiveDiagram();
 
         diagram.getActivatedFilters().addAll(diagram.getDescription().getFilters());
 
@@ -519,7 +596,10 @@ public class Services {
     }
 
     public static boolean setNamespace(NamespaceElement self, Namespace target) {
-        Namespace source = (Namespace)self.eContainer();
+    	checkLoaded(self);
+    	checkLoaded(target);
+    	
+    	Namespace source = (Namespace)self.eContainer();
         source.getElements().remove(self);
         target.getElements().add(self);
 
@@ -527,7 +607,10 @@ public class Services {
     }
 
     public static boolean hasAttributeBinding(TransferObjectType self, DataFeature dataFeature) {
-        for (Iterator<DataFeature> iterator = self.getAllAttributes().iterator(); iterator.hasNext();) {
+    	checkLoaded(self);
+    	checkLoaded(dataFeature);
+
+    	for (Iterator<DataFeature> iterator = self.getAllAttributes().iterator(); iterator.hasNext();) {
             DataMember attr = (DataMember)iterator.next();
 
             if (attr.getMemberType() == MemberType.MAPPED && attr.getBinding().isIdentical(dataFeature)) {
@@ -538,7 +621,10 @@ public class Services {
     }
 
     public static DataMember createAttributeBinding(TransferObjectType self, DataFeature dataFeature) {
-        DataMember attr = createAttribute(self);
+    	checkLoaded(self);
+    	checkLoaded(dataFeature);
+    	
+    	DataMember attr = createAttribute(self);
 
         attr.setName(dataFeature.getName());
         attr.setDataType(dataFeature.getDataType());
@@ -554,7 +640,10 @@ public class Services {
     }
 
     public static boolean hasRelationBinding(TransferObjectType self, RelationFeature relationFeature) {
-        for (Iterator<RelationFeature> iterator = self.getAllRelations().iterator(); iterator.hasNext();) {
+    	checkLoaded(self);
+    	checkLoaded(relationFeature);
+
+    	for (Iterator<RelationFeature> iterator = self.getAllRelations().iterator(); iterator.hasNext();) {
             OneWayRelationMember relation = (OneWayRelationMember)iterator.next();
 
             if (relation.getMemberType() == MemberType.MAPPED && relation.getBinding().isIdentical(relationFeature)) {
@@ -565,7 +654,10 @@ public class Services {
     }
 
     public static OneWayRelationMember createRelationBinding(TransferObjectType self, RelationFeature relationFeature) {
-        OneWayRelationMember rel = createOneWayRelation(self, relationFeature.getTarget());
+    	checkLoaded(self);
+    	checkLoaded(relationFeature);
+
+    	OneWayRelationMember rel = createOneWayRelation(self, relationFeature.getTarget());
 
         rel.setName(relationFeature.getName());
         rel.setLower(relationFeature.getLower());
@@ -582,7 +674,10 @@ public class Services {
     }
 
     public static boolean hasOperationBinding(TransferObjectType self, Operation operation) {
-        for (Iterator<Operation> iterator = self.getOperations().iterator(); iterator.hasNext();) {
+    	checkLoaded(self);
+    	checkLoaded(operation);
+
+    	for (Iterator<Operation> iterator = self.getOperations().iterator(); iterator.hasNext();) {
             Operation op = (Operation)iterator.next();
 
             if (op.getOperationType() == OperationType.MAPPED && op.getBinding().equals(operation.getName())) {
@@ -593,7 +688,10 @@ public class Services {
     }
 
     public static Operation createOperationBinding(TransferObjectType self, Operation operation) {
-        Operation op = createOperation(self, null);
+    	checkLoaded(self);
+    	checkLoaded(operation);
+
+    	Operation op = createOperation(self, null);
 
         op.setName(operation.getName());
         op.setOperationType(OperationType.MAPPED);
@@ -640,7 +738,10 @@ public class Services {
     }
 
     public static TransferObjectType addTransferObjectType(EntityType self, Namespace ns) {
-        TransferObjectType trObj = createTransferObject(ns);
+    	checkLoaded(self);
+    	checkLoaded(ns);
+    	
+    	TransferObjectType trObj = createTransferObject(ns);
         Mapping mapping = StructureFactory.eINSTANCE.createMapping();
 
         ns.getElements().add(trObj);
@@ -674,7 +775,9 @@ public class Services {
     }
 
     public static Boolean deleteReference(ClassReference self) {
-        if (self instanceof Mapping) {
+    	checkLoaded(self);
+
+    	if (self instanceof Mapping) {
             TransferObjectType owner = (TransferObjectType)self.eContainer();
             EcoreUtil.remove(self);
             purifyTransferObject(owner);
@@ -691,7 +794,9 @@ public class Services {
 
     // deletes the class and all of the references that designate the class
     public static Boolean deleteClass(Class self) {
-        EList<Class> superClasses = self.getAllSuperClasses();
+    	checkLoaded(self);
+
+    	EList<Class> superClasses = self.getAllSuperClasses();
 
         for (DataFeature attr: new UniqueEList<>(self.getAttributes())) {
             deleteAttribute(attr);
@@ -719,7 +824,9 @@ public class Services {
     }
 
     public static Boolean setEntityAbstract(EntityType self, Boolean value) {
-        self.setAbstract(value);
+    	checkLoaded(self);
+
+    	self.setAbstract(value);
 
         if (value) {
             self.setCreateable(false);
@@ -746,7 +853,9 @@ public class Services {
 
     // deletes the package recursively with all classes within the package
     public static Boolean deletePackage(Package self) {
-        UniqueEList<NamespaceElement> elements = new UniqueEList<>();
+    	checkLoaded(self);
+
+    	UniqueEList<NamespaceElement> elements = new UniqueEList<>();
         elements.addAll(self.getElements());
 
         Iterator<NamespaceElement> iter = elements.iterator();
@@ -774,7 +883,9 @@ public class Services {
     }
 
     public static DataField setDefaultIcon(DataField self) {
-        if (self.getDataFeature().getMember().getDataType() instanceof StringType) {
+    	checkLoaded(self);
+    	
+    	if (self.getDataFeature().getMember().getDataType() instanceof StringType) {
             self.setIconName("format-size");
         } else if (self.getDataFeature().getMember().getDataType() instanceof NumericType) {
             self.setIconName("numeric");
@@ -798,7 +909,9 @@ public class Services {
     }
 
     public static DataColumn setDefaultIcon(DataColumn self) {
-        if (self.getDataFeature().getMember().getDataType() instanceof StringType) {
+    	checkLoaded(self);
+    	
+    	if (self.getDataFeature().getMember().getDataType() instanceof StringType) {
             self.setIconName("format-size");
         } else if (self.getDataFeature().getMember().getDataType() instanceof NumericType) {
             self.setIconName("numeric");
@@ -822,7 +935,9 @@ public class Services {
     }
 
     public static List<NamedElement> getMissingElementsFromView(TransferObjectType self) {
-        EList<NamedElement> result = new UniqueEList<>();
+    	checkLoaded(self);
+    	
+    	EList<NamedElement> result = new UniqueEList<>();
         for (DataFeature attr : self.getAllAttributes()) {
             if (!attr.isIsQuery()) {
                 if (!self.getView().includesFeature(attr)) {
@@ -846,7 +961,9 @@ public class Services {
     }
 
     public static List<NamedElement> getMissingElementsFromForm(TransferObjectType self) {
-        EList<NamedElement> result = new UniqueEList<>();
+    	checkLoaded(self);
+    	
+    	EList<NamedElement> result = new UniqueEList<>();
         for (DataFeature attr : self.getAllAttributes()) {
             if (!attr.isIsQuery()) {
                 if (!self.getForm().includesFeature(attr)) {
@@ -870,7 +987,9 @@ public class Services {
     }
 
     public static boolean addFeaturesToRepresentations(TransferObjectType self) {
-        for (DataFeature attr : self.getAllAttributes()) {
+    	checkLoaded(self);
+    	
+    	for (DataFeature attr : self.getAllAttributes()) {
             if (!attr.isIsQuery()) {
                 if (!self.getView().includesFeature(attr)) {
                     addDataField(self.getView(), attr);
@@ -910,7 +1029,9 @@ public class Services {
 
 
     public static List<DataFeature> getTransferObjectTypeAttributes(TransferObjectType self) {
-        UniqueEList<DataFeature> ret = new UniqueEList<DataFeature>();
+    	checkLoaded(self);
+    	
+    	UniqueEList<DataFeature> ret = new UniqueEList<DataFeature>();
     	for (DataFeature attr : self.getAllAttributes()) {
             if (!attr.isIsQuery()) {
             	ret.add(attr);            	
@@ -920,18 +1041,25 @@ public class Services {
     }
 
     public static List<DataFeature> getTabularSelectableAttributes(Tabular self) {
+    	checkLoaded(self);
+    	
     	TransferObjectType transfer = (TransferObjectType) self.getColumnsOwner();
     	return getTransferObjectTypeAttributes(transfer);
     }
 
     public static List<DataFeature> getTransferObjectViewSelectableAttributes(TransferObjectView self) {
+    	checkLoaded(self);
+    	
     	TransferObjectType transfer = (TransferObjectType) self.eContainer();
     	return getTransferObjectTypeAttributes(transfer);
     }
 
     
     public static DataField addDataField(Container self, DataFeatureReference attrRef) {
-        TransferObjectType trObj = (TransferObjectType)self.getRoot().eContainer();
+    	checkLoaded(self);
+    	checkLoaded(attrRef);
+    	
+    	TransferObjectType trObj = (TransferObjectType)self.getRoot().eContainer();
         DataField dataField = UiFactory.eINSTANCE.createDataField();
 
         self.getComponents().add(dataField);
@@ -949,7 +1077,10 @@ public class Services {
     }
 
     public static DataColumn addDataColumn(Tabular self, DataFeatureReference attrRef) {
-        DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
+    	checkLoaded(self);
+    	checkLoaded(attrRef);
+
+    	DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
         self.getColumns().add(dataColumn);
 
         // dataColumn.setColumnReference(UiFactory.eINSTANCE.createColumnReference());
@@ -978,7 +1109,10 @@ public class Services {
     }
 
     public static TabularReferenceField addTabularReferenceField(Container self, RelationFeatureReference relRef) {
-        TransferObjectType trObj = (TransferObjectType)self.getRoot().eContainer();
+    	checkLoaded(self);
+    	checkLoaded(relRef);
+    	
+    	TransferObjectType trObj = (TransferObjectType)self.getRoot().eContainer();
         TabularReferenceField tabularReferenceField = UiFactory.eINSTANCE.createTabularReferenceField();
 
         self.getComponents().add(tabularReferenceField);
@@ -1013,7 +1147,10 @@ public class Services {
     }
 
     public static OperationForm addOperationForm(Container self, OperationReference opRef) {
-        OperationForm opForm = UiFactory.eINSTANCE.createOperationForm();
+    	checkLoaded(self);
+    	checkLoaded(opRef);
+    	
+    	OperationForm opForm = UiFactory.eINSTANCE.createOperationForm();
 
         self.getComponents().add(opForm);
         opForm.setOperation(opRef.getMember().getName());
@@ -1025,7 +1162,10 @@ public class Services {
     }
 
     public static OperationForm addOperationFormToActionGroup(ActionGroup self, OperationReference opRef) {
-        OperationForm opForm = UiFactory.eINSTANCE.createOperationForm();
+    	checkLoaded(self);
+    	checkLoaded(opRef);
+   	
+    	OperationForm opForm = UiFactory.eINSTANCE.createOperationForm();
 
         self.getActions().add(opForm);
         opForm.setOperation(opRef.getMember().getName());
@@ -1036,7 +1176,10 @@ public class Services {
     }
 
     public static Operation createOperation(TransferObjectType self, Class target) {
-        Operation op = OperationFactory.eINSTANCE.createOperation();
+    	checkLoaded(self);
+    	checkLoaded(target);
+    	
+    	Operation op = OperationFactory.eINSTANCE.createOperation();
         self.getOperations().add(op);
 
         if (target == null) {
@@ -1066,7 +1209,10 @@ public class Services {
     }
 
     public static Operation overrideOperation(TransferObjectType self, InheritedOperationReference inheritedOperation) {
-        Operation superOperation = inheritedOperation.getMember();
+    	checkLoaded(self);
+    	checkLoaded(inheritedOperation);
+
+    	Operation superOperation = inheritedOperation.getMember();
         Operation operation = createOperation(self, null);
 
         operation.setName(superOperation.getName());
@@ -1091,7 +1237,9 @@ public class Services {
     }
 
     public static DataMember createAttribute(TransferObjectType self) {
-        Model model = getModel(self);
+    	checkLoaded(self);
+    	
+    	Model model = getModel(self);
         Primitive defaultPrimitive = model.getDefaultPrimitive();
 
         if (defaultPrimitive == null)
@@ -1121,7 +1269,9 @@ public class Services {
     }
 
     public static DataMember createQuery(TransferObjectType self) {
-        DataMember attr = createAttribute(self);
+    	checkLoaded(self);
+    	
+    	DataMember attr = createAttribute(self);
 
         attr.setName(attr.getUniqueName("query"));
         attr.setMemberType(MemberType.DERIVED);
@@ -1132,7 +1282,9 @@ public class Services {
     }
 
     public static OneWayRelationMember createComplexQuery(TransferObjectType self) {
-        OneWayRelationMember rel = createOneWayRelation(self, self);
+    	checkLoaded(self);
+    	
+    	OneWayRelationMember rel = createOneWayRelation(self, self);
 
         rel.setName(rel.getUniqueName("query"));
         rel.setMemberType(MemberType.DERIVED);
@@ -1146,7 +1298,9 @@ public class Services {
 
     // deletes the operation and references to it
     public static Boolean deleteOperation(Operation self) {
-        UniqueEList<EObject> eObjects = getAllInstancesOf(self, UiPackage.eINSTANCE.getEClassifier("OperationForm"));
+    	checkLoaded(self);
+    	
+    	UniqueEList<EObject> eObjects = getAllInstancesOf(self, UiPackage.eINSTANCE.getEClassifier("OperationForm"));
         EcoreUtil.remove(self);
 
         eObjects.stream()
@@ -1159,7 +1313,9 @@ public class Services {
 
     // deletes the attribute and references to it
     public static Boolean deleteAttribute(DataFeature self) {
-        Collection<EStructuralFeature.Setting> usages = EcoreUtil.UsageCrossReferencer.find(self, self.eResource());
+    	checkLoaded(self);
+    	
+    	Collection<EStructuralFeature.Setting> usages = EcoreUtil.UsageCrossReferencer.find(self, self.eResource());
         usages.addAll(EcoreUtil.UsageCrossReferencer.find(self.getInherited(), self.eResource()));
 
         for (EStructuralFeature.Setting use : usages) {
@@ -1174,7 +1330,9 @@ public class Services {
     }
 
     public static DataMember fixAttributeProperties(DataMember self) {
-        TransferObjectType owner = (TransferObjectType)self.eContainer();
+    	checkLoaded(self);
+    	
+    	TransferObjectType owner = (TransferObjectType)self.eContainer();
 
         if (self.getMemberType() == MemberType.MAPPED && !owner.isMapped()) {
             self.setMemberType(MemberType.TRANSIENT);
@@ -1197,7 +1355,9 @@ public class Services {
     }
 
     public static DataFeature purifyAttribute(DataFeature self) {
-        fixAttributeProperties((DataMember)self);
+    	checkLoaded(self);
+    	
+    	fixAttributeProperties((DataMember)self);
 
         Collection<EStructuralFeature.Setting> usages = EcoreUtil.UsageCrossReferencer.find(self, self.eResource());
         usages.addAll(EcoreUtil.UsageCrossReferencer.find(self.getInherited(), self.eResource()));
@@ -1245,7 +1405,9 @@ public class Services {
     }
 
     public static RelationFeature fixRelationProperties(RelationFeature self) {
-        if (!(self instanceof OneWayRelationMember)) return self;
+    	checkLoaded(self);
+    	
+    	if (!(self instanceof OneWayRelationMember)) return self;
 
         OneWayRelationMember relation = (OneWayRelationMember)self;
         TransferObjectType source = (TransferObjectType)self.eContainer();
@@ -1290,7 +1452,9 @@ public class Services {
     }
 
     public static RelationFeature purifyRelation(RelationFeature self) {
-        fixRelationProperties(self);
+    	checkLoaded(self);
+    	
+    	fixRelationProperties(self);
 
         Collection<EStructuralFeature.Setting> usages = EcoreUtil.UsageCrossReferencer.find(self, self.eResource());
         usages.addAll(EcoreUtil.UsageCrossReferencer.find(self.getInherited(), self.eResource()));
@@ -1337,7 +1501,9 @@ public class Services {
     }
 
     public static TransferObjectType purifyTransferObject(TransferObjectType self) {
-        if (!self.isMapped()) {
+    	checkLoaded(self);
+    	
+    	if (!self.isMapped()) {
             self.setCreateable(false);
             self.setUpdateable(false);
             self.setDeleteable(false);
@@ -1355,7 +1521,10 @@ public class Services {
     }
 
     public static OneWayRelationMember createOneWayRelation(Class self, Class target) {
-        OneWayRelationMember rel = StructureFactory.eINSTANCE.createOneWayRelationMember();
+    	checkLoaded(self);
+    	checkLoaded(target);
+    	
+    	OneWayRelationMember rel = StructureFactory.eINSTANCE.createOneWayRelationMember();
         rel.setTarget(target);
         self.getRelations().add(rel);
 
@@ -1380,7 +1549,10 @@ public class Services {
     }
 
     public static TwoWayRelationMember createTwoWayRelation(Class self, Class target) {
-        TwoWayRelationMember rel = StructureFactory.eINSTANCE.createTwoWayRelationMember();
+    	checkLoaded(self);
+    	checkLoaded(target);
+
+    	TwoWayRelationMember rel = StructureFactory.eINSTANCE.createTwoWayRelationMember();
         rel.setTarget(target);
         rel.setPrimary(true);
         self.getRelations().add(rel);
@@ -1414,6 +1586,8 @@ public class Services {
 
     // deletes the relation and its partner if it exists
     public static Boolean deleteRelation(RelationFeature self) {
+    	checkLoaded(self);
+
         Collection<EStructuralFeature.Setting> usages = EcoreUtil.UsageCrossReferencer.find(self, self.eResource());
         usages.addAll(EcoreUtil.UsageCrossReferencer.find(self.getInherited(), self.eResource()));
 
@@ -1438,7 +1612,9 @@ public class Services {
     }
 
     public static TwoWayRelationMember replaceOneWayRelation(OneWayRelationMember self) {
-        TwoWayRelationMember twoWayRelation = createTwoWayRelation((TransferObjectType)self.eContainer(), self.getTarget());
+    	checkLoaded(self);
+
+    	TwoWayRelationMember twoWayRelation = createTwoWayRelation((TransferObjectType)self.eContainer(), self.getTarget());
 
         twoWayRelation.setName(self.getName());
         twoWayRelation.setLower(self.getLower());
@@ -1476,7 +1652,9 @@ public class Services {
     }
 
     public static OneWayRelationMember replaceTwoWayRelation(TwoWayRelationMember self) {
-        OneWayRelationMember oneWayRelation = createOneWayRelation((TransferObjectType)self.eContainer(), self.getTarget());
+    	checkLoaded(self);
+
+    	OneWayRelationMember oneWayRelation = createOneWayRelation((TransferObjectType)self.eContainer(), self.getTarget());
 
         oneWayRelation.setName(self.getName());
         oneWayRelation.setLower(self.getLower());
@@ -1515,7 +1693,9 @@ public class Services {
 
     // deletes the unit and all of the definition terms that designate the unit
     public static Boolean deleteUnit(Unit self) {
-        EList<EObject> terms = getAllInstancesOf(self, MeasurePackage.eINSTANCE.getEClassifier("MeasureDefinitionTerm"));
+    	checkLoaded(self);
+
+    	EList<EObject> terms = getAllInstancesOf(self, MeasurePackage.eINSTANCE.getEClassifier("MeasureDefinitionTerm"));
         Iterator<EObject> iter = terms.iterator();
 
         while (iter.hasNext()) {
@@ -1533,7 +1713,9 @@ public class Services {
 
     // deletes the measure with all units within the measure
     public static Boolean deleteMeasure(Measure self) {
-        UniqueEList<Unit> units = new UniqueEList<>();
+    	checkLoaded(self);
+
+    	UniqueEList<Unit> units = new UniqueEList<>();
         units.addAll(self.getUnits());
         Iterator<Unit> iter = units.iterator();
 
@@ -1549,7 +1731,9 @@ public class Services {
     // returns true if there is at least one PrimitiveTypedElement referring to the Primitive
     // returns false otherwise
     public static Boolean isReferred(Primitive self) {
-        EList<EObject> references = getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("PrimitiveTypedElement"));
+    	checkLoaded(self);
+
+    	EList<EObject> references = getAllInstancesOf(self, StructurePackage.eINSTANCE.getEClassifier("PrimitiveTypedElement"));
         Iterator<EObject> iter = references.iterator();
 
         while (iter.hasNext()) {
@@ -1566,7 +1750,9 @@ public class Services {
     // returns true if there is at least one MeasuredType referring to the Unit
     // returns false otherwise
     public static Boolean isReferred(Unit self) {
-        EList<EObject> references = getAllInstancesOf(self, MeasurePackage.eINSTANCE.getEClassifier("MeasuredType"));
+    	checkLoaded(self);
+
+    	EList<EObject> references = getAllInstancesOf(self, MeasurePackage.eINSTANCE.getEClassifier("MeasuredType"));
         Iterator<EObject> iter = references.iterator();
 
         while (iter.hasNext()) {
@@ -1583,7 +1769,9 @@ public class Services {
     // returns true if there is at least one MeasuredType referring to one of the Units of the Measure
     // returns false otherwise
     public static Boolean isReferred(Measure self) {
-        Iterator<Unit> iter = self.getUnits().iterator();
+    	checkLoaded(self);
+
+    	Iterator<Unit> iter = self.getUnits().iterator();
 
         while (iter.hasNext()) {
             if (isReferred(iter.next())) {
@@ -1595,16 +1783,22 @@ public class Services {
     }
 
     public static String getTooltip(PrimitiveTypedElement self) {
+    	checkLoaded(self);
+    	
         return self.getFQName() + " : " + self.getDataType().getDisplayLabel();
     }
 
     public static String getTooltip(DataMember self) {
-        return self.getFQName() + " : " + self.getDataType().getDisplayLabel()
+    	checkLoaded(self);
+
+    	return self.getFQName() + " : " + self.getDataType().getDisplayLabel()
                 + ((self.getGetterExpression() != null) ? self.getGetterExpression() : "");
     }
 
     public static UniqueEList<TransferObjectType> getCompatibleTransferObjects(TransferObjectType self) {
-        EList<TransferObjectType> result = new UniqueEList<>();
+    	checkLoaded(self);
+
+    	EList<TransferObjectType> result = new UniqueEList<>();
 
         result.add(self);
 
@@ -1632,7 +1826,9 @@ public class Services {
     }
 
     public static UniqueEList<TransferObjectType> getAccessibleTransferObjects(ActorType self) {
-        UniqueEList<TransferObjectType> objects = new UniqueEList<>();
+    	checkLoaded(self);
+
+    	UniqueEList<TransferObjectType> objects = new UniqueEList<>();
 
         if (self.getPrincipal() != null) {
             objects.add(self.getPrincipal());
@@ -1651,7 +1847,9 @@ public class Services {
     }
 
     public static UniqueEList<TransferObjectType> getAccessibleTransferObjects(TransferObjectType self, UniqueEList<TransferObjectType> objects) {
-        for (RelationFeature relation : self.getAllRelations()) {
+    	checkLoaded(self);
+
+    	for (RelationFeature relation : self.getAllRelations()) {
             TransferObjectType target = (TransferObjectType)relation.getTarget();
             if (!objects.contains(target)) {
                 objects.add(target);
@@ -1781,6 +1979,8 @@ public class Services {
     */
 
     public TransferObjectType getOwnerTransferObject(VisualElement self) {
+    	checkLoaded(self);
+
     	if (self instanceof Component) {
     		Component component = (Component) self;
     		return (TransferObjectType) component.getRoot().eContainer();
@@ -1797,13 +1997,17 @@ public class Services {
 
     
     public List<DataMember> getBooleanDataMembers(VisualElement self) {
-        UniqueEList<DataMember> elist = new UniqueEList<DataMember>();
+    	checkLoaded(self);
+
+    	UniqueEList<DataMember> elist = new UniqueEList<DataMember>();
         elist.addAll(getOwnerTransferObject(self).getAllAttributes().stream()
         		.filter(a -> a.getDataType() instanceof BooleanType).map(a -> (DataMember) a).collect(Collectors.toList()));
         return elist;
     }
     
     public DataFeature getHiddenBy(VisualElement self) {
+    	checkLoaded(self);
+
     	if (self instanceof Component) {
     		return ((Component) self).getHiddenBy();
     	} else if (self instanceof MenuItem) {
@@ -1814,6 +2018,8 @@ public class Services {
     }
 
     public DataFeature getEnabledBy(VisualElement self) {
+    	checkLoaded(self);
+
     	if (self instanceof Component) {
     		return ((Component) self).getEnabledBy();
     	} else if (self instanceof MenuItem) {
@@ -1825,6 +2031,8 @@ public class Services {
     
 
     public List<EObject> copyContainers(List self, Container toCopy) {
+    	checkLoaded(toCopy);
+
     	List<EObject> toIterate = new UniqueEList<>(self);
     	List<EObject> ret = new UniqueEList<>();
     	for (EObject iter : toIterate) {
@@ -1836,6 +2044,9 @@ public class Services {
     }
 
     public Container copyContainer(Container self, Container toCopy) {
+    	checkLoaded(self);
+    	checkLoaded(toCopy);
+
     	TransferObjectType target = (TransferObjectType) self.getRoot().eContainer();
 
     	if ((toCopy instanceof TransferObjectView) || (toCopy instanceof TransferObjectForm)) {
@@ -1854,6 +2065,9 @@ public class Services {
     
     
     public DataFeatureReference getDataFeatureReferenceForType(TransferObjectType type, DataFeature dataFeatureLookingFor) {
+    	checkLoaded(type);
+    	checkLoaded(dataFeatureLookingFor);
+
     	DataFeatureReference ret = null;
    		DataFeature dataFeature = type.getAllAttributes().stream()
    				.filter(a -> a.getName().equals(dataFeatureLookingFor.getName()))
@@ -1869,6 +2083,9 @@ public class Services {
     }
 
     public RelationFeatureReference getRelationFeatureReferenceForType(TransferObjectType type, RelationFeature relationFeatureLookingFor) {
+    	checkLoaded(type);
+    	checkLoaded(relationFeatureLookingFor);
+
     	RelationFeatureReference ret = null;
     	RelationFeature relationFeature = type.getAllRelations().stream(
     			).filter(a -> a.getName().equals(relationFeatureLookingFor.getName()))
@@ -1884,7 +2101,10 @@ public class Services {
     }
     
     public Tabular fixTabularColumns(Tabular tabular, TransferObjectType type) {
-   		List<Column> columnsToRemove = new ArrayList<>();
+    	checkLoaded(tabular);
+    	checkLoaded(type);
+
+    	List<Column> columnsToRemove = new ArrayList<>();
    		for (Column column : tabular.getColumns()) {
    			DataColumn dataColumn = (DataColumn) column;
    			DataFeatureReference dataFeatureReference = 
@@ -1900,6 +2120,8 @@ public class Services {
     }
 
     public void fixReferences(Component component, TransferObjectType type) {
+    	checkLoaded(component);
+    	checkLoaded(type);
     	
     	if (component.getHiddenBy() != null) {
     		    		component.setHiddenBy(type.getAllAttributes().stream()
@@ -1946,28 +2168,36 @@ public class Services {
     }
         
     public List<DataMember> getAvailableDataFieldMembers(DataField self) {
-        UniqueEList<DataMember> elist = new UniqueEList<DataMember>();
+    	checkLoaded(self);
+
+    	UniqueEList<DataMember> elist = new UniqueEList<DataMember>();
         elist.addAll(getOwnerTransferObject(self).getAllAttributes().stream()
         		.map(a -> (DataMember) a).collect(Collectors.toList()));
         return elist;    	
     }
 
     public List<RelationFeature> getAvailableTabularReferenceFieldMembers(TabularReferenceField self) {    	
-        UniqueEList<RelationFeature> elist = new UniqueEList<RelationFeature>();
+    	checkLoaded(self);
+
+    	UniqueEList<RelationFeature> elist = new UniqueEList<RelationFeature>();
         elist.addAll(getOwnerTransferObject(self).getAllRelations().stream()
         		.collect(Collectors.toList()));
         return elist;	
     }
     
     public List<Operation> getAvailableOperationFormMembers(OperationForm self) {
-        UniqueEList<Operation> elist = new UniqueEList<Operation>();
+    	checkLoaded(self);
+
+    	UniqueEList<Operation> elist = new UniqueEList<Operation>();
         elist.addAll(getOwnerTransferObject(self).getAllOperations().stream()
         		.collect(Collectors.toList()));
         return elist;	
     }
 
     public List<Container> getAvaliableActionContainers(PerformableAction self) {
-        UniqueEList<Container> elist = new UniqueEList<Container>();
+    	checkLoaded(self);
+
+    	UniqueEList<Container> elist = new UniqueEList<Container>();
         
     	if (self instanceof Component) {
     		Component component = (Component) self;
@@ -1991,6 +2221,9 @@ public class Services {
     }
     
     public boolean isEntityAssignable(Class base, Class test) {
+    	checkLoaded(test);
+    	checkLoaded(base);
+
     	EntityType baseE = getEntityType(base);
     	EntityType testE = getEntityType(test);
 
@@ -1999,7 +2232,9 @@ public class Services {
     
     
     public List<Access> getAvaliableStaticCreateAccess(ReferenceTypedElement self) {
-        UniqueEList<Access> elist = new UniqueEList<Access>();
+    	checkLoaded(self);
+
+    	UniqueEList<Access> elist = new UniqueEList<Access>();
         
         if (self.getTarget().isMapped()) {
 	        elist.addAll(getAllInstancesOf(self, AccesspointPackage.eINSTANCE.getEClassifier("Access"))
@@ -2014,11 +2249,15 @@ public class Services {
     }
 
     public hu.blackbelt.judo.meta.esm.structure.Class sortClassFeatures(hu.blackbelt.judo.meta.esm.structure.Class clazz) {
+    	checkLoaded(clazz);
+
     	EsmUtils.sortClassFeatures(clazz);
     	return clazz;
     }
 
     private void collectAllDescendants(MenuItem menuItem, List<MenuItemGroup> collection) {
+    	checkLoaded(menuItem);
+
     	if (menuItem instanceof MenuItemGroup) {
     		MenuItemGroup mg = (MenuItemGroup) menuItem;
     		collection.add(mg);
@@ -2029,12 +2268,16 @@ public class Services {
     }
 
     private List<MenuItemGroup> getAllDescendantsGroup(MenuItem menuItem) {
+    	checkLoaded(menuItem);
+
     	List<MenuItemGroup> ret = new UniqueEList<MenuItemGroup>();
     	collectAllDescendants(menuItem, ret);
     	return ret;
     }
 
     public List<MenuItemGroup> getSelectableMenuItemGroups(MenuItem menuItem) {
+    	checkLoaded(menuItem);
+
     	// Original acceleo: aql:self.eContainer().oclAsType(accesspoint::ActorType).menuItems->filter(ui::MenuItemGroup)->sortedBy(i | i.getEffectiveLabel())->prepend(null)
     	List<MenuItemGroup> descendants = getAllDescendantsGroup(menuItem);
     		
@@ -2049,6 +2292,8 @@ public class Services {
     
     
     public List<Access> getSelectableOutputNavigationAccesses(OperationForm operationForm) {
+    	checkLoaded(operationForm);
+
     	List<Access> ret = new UniqueEList<>();
     	ret.add(null);
     	TransferObjectType outputType = operationForm.getOperationReference().getMember().getOutputType();
@@ -2067,6 +2312,8 @@ public class Services {
 
     
     public static TableOperation operationToTableOperation(OperationReference opRef, boolean isBulk) {
+    	checkLoaded(opRef);
+
     	TableOperation tabOp = UiFactory.eINSTANCE.createTableOperation();
     	tabOp.setIsBulk(isBulk);
     	tabOp.setOperation(opRef.getMember());
@@ -2087,6 +2334,9 @@ public class Services {
     }
 
     public static TableOperation addOperationFormToTableActions(Tabular self, OperationReference opRef, boolean isBulk) {
+    	checkLoaded(self);
+    	checkLoaded(opRef);
+
     	TableOperation tableOp = operationToTableOperation(opRef, isBulk);
         self.getTableOperations().add(tableOp);
         return tableOp;
@@ -2094,7 +2344,9 @@ public class Services {
 
     
     public static List<Operation> availableOperationsForTable(Tabular self) {
-       	List<Operation> ret = new UniqueEList<>();
+    	checkLoaded(self);
+
+    	List<Operation> ret = new UniqueEList<>();
        	Set<Operation> existingOps = self.getTableOperations().stream()
        			.filter(f -> !f.isIsBulk())
        			.map(f -> f.getOperationForm().getOperationReference().getMember()).collect(Collectors.toSet());
@@ -2119,7 +2371,9 @@ public class Services {
 
 
     public static List<Operation> availableBulkOperationsForTable(Tabular self) {
-       	List<Operation> ret = new UniqueEList<>();
+    	checkLoaded(self);
+
+    	List<Operation> ret = new UniqueEList<>();
        	Set<Operation> existingOps = self.getTableOperations().stream()
        			.filter(f -> f.isIsBulk())
        			.map(f -> f.getOperationForm().getOperationReference().getMember()).collect(Collectors.toSet());
@@ -2143,6 +2397,9 @@ public class Services {
 
 
     public static TableOperation addOperationFormToTableRowActions(Tabular self, OperationReference opRef) {
+    	checkLoaded(self);
+    	checkLoaded(opRef);
+
     	TableOperation tableOp = operationToTableOperation(opRef, false);
         self.getRowOperations().add(tableOp);
         return tableOp;
@@ -2150,7 +2407,9 @@ public class Services {
 
     
     public static List<Operation> availableOperationsForTableRow(Tabular self) {
-       	List<Operation> ret = new UniqueEList<>();
+    	checkLoaded(self);
+
+    	List<Operation> ret = new UniqueEList<>();
        	Set<Operation> existingOps = self.getRowOperations().stream().map(f -> f.getOperationForm().getOperationReference().getMember()).collect(Collectors.toSet());
        	if (self instanceof TransferObjectTable) {
            	ret.addAll(self.getColumnsOwner().getAllOperations().stream()
@@ -2166,12 +2425,16 @@ public class Services {
     }
     
     public static Boolean isOperationBulk(OperationForm self) {
-       	TableOperation tableOperation = (TableOperation) self.eContainer();       	
+    	checkLoaded(self);
+
+    	TableOperation tableOperation = (TableOperation) self.eContainer();       	
        	return tableOperation.isIsBulk();
     }
 
     public static List<DataFeature> getAvailableConditionAttributes(OperationForm self) {
-       	List<DataFeature> ret = new UniqueEList<>();
+    	checkLoaded(self);
+
+    	List<DataFeature> ret = new UniqueEList<>();
        	
        	TableOperation tableOperation = (TableOperation) self.eContainer();
        	
@@ -2187,7 +2450,8 @@ public class Services {
     }
     
     public static boolean copyColumns(Tabular self) {
-    	
+    	checkLoaded(self);
+
     	if (self instanceof TabularReferenceField) {
     		TabularReferenceField tabularReferenceField = (TabularReferenceField) self;
 
@@ -2209,7 +2473,9 @@ public class Services {
     }
 
     public List<String> getRepresentationTypes(TabularReferenceField self) {
-       	List<String> ret = new UniqueEList<>();
+    	checkLoaded(self);
+
+    	List<String> ret = new UniqueEList<>();
        	ret.add("table");
    		if (self.getRelationFeature().getMember().isAssociation() && self.getRoot() instanceof TransferObjectView) {
    			ret.add("button");
