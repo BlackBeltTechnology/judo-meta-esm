@@ -61,6 +61,7 @@ public class EsmEpsilonValidator {
                                 .name("ESM")
                                 .resource(esmModel.getResource())
                                 .validateModel(false)
+                                .useCache(true)
                                 .build()))
                 .injectContexts(singletonMap("esmUtils", new EsmUtils()))
                 .build();
