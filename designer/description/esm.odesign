@@ -3390,7 +3390,7 @@
             </menuItemDescriptions>
           </popupMenus>
         </subItemMappings>
-        <subItemMappings name="TransferObjectViewTreeTable::TableActions" domainClass="ui::TabularReferenceField" preconditionExpression="aql: self.isTable()" semanticCandidatesExpression="aql:self">
+        <subItemMappings name="TransferObjectViewTreeTable::TableActions" domainClass="ui::TabularReferenceField" preconditionExpression="aql: self.isTable() or self.isCard()" semanticCandidatesExpression="aql:self">
           <defaultStyle labelSize="10" showIcon="false" labelExpression="Table actions">
             <labelFormat>bold</labelFormat>
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
@@ -3436,7 +3436,7 @@
             </menuItemDescriptions>
           </popupMenus>
         </subItemMappings>
-        <subItemMappings name="TransferObjectViewTreeTable::RowActions" domainClass="ui::TabularReferenceField" preconditionExpression="aql: self.isTable()" semanticCandidatesExpression="aql:self">
+        <subItemMappings name="TransferObjectViewTreeTable::RowActions" domainClass="ui::TabularReferenceField" preconditionExpression="aql: self.isTable() or self.isCard()" semanticCandidatesExpression="aql:self">
           <defaultStyle labelSize="10" showIcon="false" labelExpression="Row actions">
             <labelFormat>bold</labelFormat>
             <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
@@ -7662,6 +7662,16 @@
         <controls xsi:type="properties:RadioDescription" name="TransferObjectTable::Main::IsInlineEditable" labelExpression="Inline editable:" valueExpression="aql:self.isInlineEditable" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif" numberOfColumns="0">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="isInlineEditable" valueExpression="aql:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectTable::Main::RepresentationComponent" labelExpression="Representation:" helpExpression="How the relation will be represented in UI." valueExpression="aql:self.representationComponent" candidatesExpression="aql:self.getRepresentationTypes()" candidateDisplayExpression="aql:candidate.toLower().toUpperFirst()">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectTable)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="representationComponent" valueExpression="var:newValue"/>
+            </firstModelOperations>
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>

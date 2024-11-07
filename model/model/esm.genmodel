@@ -851,6 +851,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectTable/transferOperationsDisplayed"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectTable/selectorRowsPerPage"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectTable/selectorDialogSize"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectTable/representationComponent"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectTable/getDisplayLabel"
             body="return this.getEffectiveLabel() + &quot;   ▶   &quot; + ((hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.eContainer()).getFQName();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectTable/getColumnsOwner"
@@ -861,6 +862,11 @@
             body="for (hu.blackbelt.judo.meta.esm.ui.Column column : this.getColumns()) {&#xA;&#x9;if (column.includesFeature(element)) return true;&#xA;}&#xA;return false;">
           <genParameters ecoreParameter="esm.ecore#//ui/TransferObjectTable/includesFeature/element"/>
         </genOperations>
+        <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectTable/isTable"
+            body="return this.getRepresentationComponent() == null ? true : this.getRepresentationComponent().equals(&quot;table&quot;);"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectTable/isTag" body="return this.getRepresentationComponent() == null ? false : this.getRepresentationComponent().equals(&quot;tag&quot;);&#xA;"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectTable/isCard"
+            body="return this.getRepresentationComponent() == null ? false : this.getRepresentationComponent().equals(&quot;card&quot;);&#xA;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/Column">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Column/visible"/>
@@ -966,6 +972,8 @@
             body="return this.getRepresentationComponent() == null ? this.isNavigation() : this.getRepresentationComponent().equals(&quot;button&quot;);&#xA;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TabularReferenceField/isTag"
             body="return this.getRepresentationComponent() == null ? this.isNavigation() : this.getRepresentationComponent().equals(&quot;tag&quot;);&#xA;"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/TabularReferenceField/isCard"
+            body="return this.getRepresentationComponent() == null ? false : this.getRepresentationComponent().equals(&quot;card&quot;);&#xA;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/VisualElement">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/VisualElement/label"/>

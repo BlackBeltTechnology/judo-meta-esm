@@ -2482,7 +2482,17 @@ public class Services {
    		}
        	if (self.getRelationFeature().getMember().getUpper() == -1) {
        		ret.add("tag");
+       		ret.add("card");
        	}
+       	return ret;
+    }
+    
+    public List<String> getRepresentationTypes(TransferObjectTable self) {
+    	checkLoaded(self);
+
+    	List<String> ret = new UniqueEList<>();
+       	ret.add("table");
+   		ret.add("card");
        	return ret;
     }
     
