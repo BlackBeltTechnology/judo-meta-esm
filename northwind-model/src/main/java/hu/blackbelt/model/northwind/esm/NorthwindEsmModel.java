@@ -20,7 +20,6 @@ package hu.blackbelt.model.northwind.esm;
  * #L%
  */
 
-import org.slf4j.Logger;
 import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import lombok.extern.slf4j.Slf4j;
