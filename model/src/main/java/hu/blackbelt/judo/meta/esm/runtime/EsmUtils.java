@@ -1022,7 +1022,7 @@ public class EsmUtils {
     /**
      * Add aggregated transfer object types of the given transfer object type to the given set.
      *
-     * @param transferObjectType type
+     * @param type type
      * @param foundTransferObjectTypes set of transfer object types
      */
     private static void addAggregatedTypes(final TransferObjectType type,
