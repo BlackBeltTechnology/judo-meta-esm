@@ -496,6 +496,9 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/secondaryColor"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/backgroundColor"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/paperBackgroundColor"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/applicationBackgroundImage"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/applicationIcon"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/applicationTitle"/>
         <genOperations ecoreOperation="esm.ecore#//accesspoint/ActorType/getIdentifierClaim"
             body="if (this.getPrincipal() == null || !this.getPrincipal().isMapped()) return null;&#xA;&#xA;for (Claim claim : this.getClaims()) {&#xA;&#x9;if (claim.getClaimType() == hu.blackbelt.judo.meta.esm.accesspoint.ClaimType.USERNAME) return claim;&#xA;}&#xA;&#xA;for (Claim claim : this.getClaims()) {&#xA;&#x9;if (claim.getClaimType() == hu.blackbelt.judo.meta.esm.accesspoint.ClaimType.EMAIL) return claim;&#xA;}&#xA;&#xA;return null;"/>
         <genOperations ecoreOperation="esm.ecore#//accesspoint/ActorType/isEffectiveAnonymous"
@@ -820,6 +823,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/DataField/valueLabelPlacement"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/DataField/formatValue"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/DataField/isTypeAheadField"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/DataField/tooltipText"/>
         <genOperations ecoreOperation="esm.ecore#//ui/DataField/getDisplayLabel" body="return this.getEffectiveLabel() + &quot;   ▶   &quot; + this.getDataFeature().getMember().getDisplayLabel();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/DataField/includesFeature" body="if (!(element instanceof hu.blackbelt.judo.meta.esm.structure.DataFeatureReference)) return false;&#xA;return this.getDataFeature().getMember() == element;">
           <genParameters ecoreParameter="esm.ecore#//ui/DataField/includesFeature/element"/>
@@ -834,6 +838,8 @@
             ecoreFeature="ecore:EReference esm.ecore#//ui/OperationForm/confirmationCondition"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//ui/OperationForm/postCallAccessNavigation"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/OperationForm/generateActionsHook"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/OperationForm/generateVisualPropertiesHook"/>
         <genOperations ecoreOperation="esm.ecore#//ui/OperationForm/getDisplayLabel"
             body="String label = this.getEffectiveLabel();&#xA;if (this.getOperationReference() != null) label += &quot;   ▶   &quot; + this.getOperationReference().getMember().getDisplayLabel();&#xA;return label;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/OperationForm/includesFeature"
@@ -852,6 +858,8 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectTable/selectorRowsPerPage"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectTable/selectorDialogSize"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectTable/representationComponent"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectTable/generateVisualPropertiesHook"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectTable/generateActionsHook"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectTable/getDisplayLabel"
             body="return this.getEffectiveLabel() + &quot;   ▶   &quot; + ((hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.eContainer()).getFQName();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectTable/getColumnsOwner"
@@ -898,6 +906,8 @@
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//ui/TransferObjectView/additionalMaskFeatures"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectView/autoCloseOnSave"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectView/generateActionsHook"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectView/generateVisualPropertiesHook"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectView/getRoot"
             body="return this;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectView/getEffectiveLayout"
@@ -908,6 +918,8 @@
       <genClasses ecoreClass="esm.ecore#//ui/TransferObjectForm">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectForm/dialogSize"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectForm/autoOpenAfterCreate"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectForm/generateVisualPropertiesHook"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectForm/generateActionsHook"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectForm/getRoot"
             body="return this;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TransferObjectForm/getEffectiveLayout"

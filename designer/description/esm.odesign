@@ -6695,6 +6695,27 @@
           <customExpressions name="editExpression" customExpression="aql:self.updatePaperBackgroundColor(newValue)"/>
           <customExpressions name="valueExpression" customExpression="aql:self.paperBackgroundColor"/>
         </controls>
+        <controls xsi:type="properties:TextDescription" name="ActorType::PropertiesGroup::ApplicationIcon" labelExpression="Application Icon:" helpExpression="aql:'Icon file name. Will only work once the file has been placed under the architecture specific client asset folder.'" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN" valueExpression="aql:self.applicationIcon">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="applicationIcon" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+        </controls>
+        <controls xsi:type="properties:TextDescription" name="ActorType::PropertiesGroup::ApplicationTitle" labelExpression="Application Title:" helpExpression="aql:'Title to display in the browser tab and the footer'" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN" valueExpression="aql:self.applicationTitle">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="applicationTitle" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+        </controls>
+        <controls xsi:type="properties:TextDescription" name="ActorType::PropertiesGroup::ApplicationBackgroundImage" labelExpression="Background Image:" helpExpression="aql:'If defined, the application will load this file and set it as the backgorund globally'" isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN" valueExpression="aql:self.applicationBackgroundImage">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="applicationBackgroundImage" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+        </controls>
       </groups>
     </categories>
     <categories name="2. Access">
@@ -6930,6 +6951,13 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:TextAreaDescription" name="VisualElement::DataField::TooltipText" labelExpression="Tooltip Text:" helpExpression="This text will be displayed in a tooltip when the user hovers over the icon next to the input" lineCount="1" valueExpression="self.tooltipText">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::DataField)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="tooltipText" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+        </controls>
       </groups>
       <groups name="VisualElement::OperationForm" labelExpression="Widget properties" domainClass="ui::OperationForm" semanticCandidateExpression="var:self" preconditionExpression="aql:not self.eContainer().oclIsKindOf(ui::TableOperation)">
         <controls xsi:type="properties:SelectDescription" name="VisualElement::OperationForm::Operation" labelExpression="Operation:" helpExpression="The operation of the transfer object that will be invoked." valueExpression="aql:self.getOperationReference().getMember()" candidatesExpression="aql:self.getAvailableOperationFormMembers()" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
@@ -6968,6 +6996,22 @@
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::OperationForm)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="postCallAccessNavigation" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::OperationForm::GenerateVisualPropertiesHook" labelExpression="Generate Visual Properties Hook:" helpExpression="If true, the generated frontend will contain extension points where developers can implement visual behaviors." valueExpression="aql:self.generateVisualPropertiesHook" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::OperationForm)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="generateVisualPropertiesHook" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::OperationForm::GenerateActionsHook" labelExpression="Generate Actions Hook" helpExpression="If true, the generated frontend will support custom services where developers can implement actions manually." valueExpression="aql:self.generateActionsHook" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::OperationForm)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="generateActionsHook" valueExpression="aql:newValue"/>
             </firstModelOperations>
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
@@ -7109,7 +7153,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::IsInlineEditable" labelExpression="Inline Editable:" isEnabledExpression="aql:self.relationFeature.getMember().upper == -1 and (self.relationFeature.relationKind = structure::RelationKind::AGGREGATION or self.relationFeature.relationKind = structure::RelationKind::COMPOSITION)" valueExpression="aql:self.isInlineEditable" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif">
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::IsInlineEditable" labelExpression="Inline Editable:" isEnabledExpression="aql:self.relationFeature.getMember().upper == -1" valueExpression="aql:self.isInlineEditable" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TabularReferenceField)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="isInlineEditable" valueExpression="var:newValue"/>
@@ -7509,6 +7553,22 @@
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectView::Main::GenerateVisualPropertiesHook" labelExpression="Generate Visual Properties Hook:" helpExpression="If true, the generated frontend will contain extension points where developers can implement visual behaviors." valueExpression="aql:self.generateVisualPropertiesHook" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectView)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="generateVisualPropertiesHook" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectView::Main::GenerateActionsHook" labelExpression="Generate Actions Hook" helpExpression="If true, the generated frontend will support custom services where developers can implement actions manually." valueExpression="aql:self.generateActionsHook" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectView)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="generateActionsHook" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
       </groups>
     </categories>
     <categories name="2. TransferObjectForm">
@@ -7531,6 +7591,22 @@
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectForm)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="autoOpenAfterCreate" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectForm::Main::GenerateVisualPropertiesHook" labelExpression="Generate Visual Properties Hook:" helpExpression="If true, the generated frontend will contain extension points where developers can implement visual behaviors." valueExpression="aql:self.generateVisualPropertiesHook" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectForm)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="generateVisualPropertiesHook" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectForm::Main::GenerateActionsHook" labelExpression="Generate Actions Hook" helpExpression="If true, the generated frontend will support custom services where developers can implement actions manually." valueExpression="aql:self.generateActionsHook" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectForm)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="generateActionsHook" valueExpression="aql:newValue"/>
             </firstModelOperations>
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
@@ -7677,6 +7753,22 @@
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
             <labelFontFormat>bold</labelFontFormat>
           </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectTable::Main::GenerateVisualPropertiesHook" labelExpression="Generate Visual Properties Hook:" helpExpression="If true, the generated frontend will contain extension points where developers can implement visual behaviors." valueExpression="aql:self.generateVisualPropertiesHook" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectTable)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="generateVisualPropertiesHook" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="TransferObjectTable::Main::GenerateActionsHook" labelExpression="Generate Actions Hook" helpExpression="If true, the generated frontend will support custom services where developers can implement actions manually." valueExpression="aql:self.generateActionsHook" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectTable)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="generateActionsHook" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
       </groups>
     </categories>
