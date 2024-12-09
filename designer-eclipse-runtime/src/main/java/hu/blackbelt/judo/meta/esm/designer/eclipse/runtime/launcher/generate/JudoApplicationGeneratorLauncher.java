@@ -50,7 +50,7 @@ public class JudoApplicationGeneratorLauncher {
                     .launch("GenerateApplication", getLaunchConfigurationType(), project, "compile", progress);
 
             config.setAttribute(LaunchUtil.JUDO_PLATFORM_LAUNCHER_TYPE, JudoApplicationGeneratorLauncher.class.getName());
-            config.setAttribute("org.eclipse.jdt.launching.VM_ARGUMENTS", "-DgenerateApplication=true -DskipApplicationBuild=true");
+            config.setAttribute("org.eclipse.jdt.launching.VM_ARGUMENTS", "-DgenerateRoot=true -DgenerateApplication=true -DskipApplicationBuild=true");
 
 
             //DebugUITools.launch(config, ILaunchManager.RUN_MODE);
