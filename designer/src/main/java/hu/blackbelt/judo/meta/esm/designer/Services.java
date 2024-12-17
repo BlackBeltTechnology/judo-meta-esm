@@ -21,7 +21,6 @@ package hu.blackbelt.judo.meta.esm.designer;
  */
 
 import java.util.*;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 import org.eclipse.emf.ecore.*;
@@ -33,7 +32,6 @@ import org.eclipse.emf.common.command.Command;
 import org.eclipse.emf.common.notify.Adapter;
 import org.eclipse.emf.common.util.*;
 import org.eclipse.sirius.business.api.dialect.DialectManager;
-import org.eclipse.sirius.business.api.dialect.command.CreateRepresentationCommand;
 import org.eclipse.sirius.business.api.dialect.command.RenameRepresentationCommand;
 import org.eclipse.sirius.business.api.query.DRepresentationQuery;
 import org.eclipse.sirius.business.api.session.Session;
@@ -41,8 +39,6 @@ import org.eclipse.sirius.business.api.session.SessionManager;
 import org.eclipse.sirius.common.ui.tools.api.util.EclipseUIUtil;
 import org.eclipse.sirius.diagram.*;
 import org.eclipse.sirius.diagram.ui.tools.api.editor.DDiagramEditor;
-import org.eclipse.sirius.tree.DTree;
-import org.eclipse.sirius.tree.DTreeItem;
 import org.eclipse.sirius.ui.business.api.dialect.DialectUIManager;
 import org.eclipse.sirius.viewpoint.DRepresentation;
 import org.eclipse.sirius.viewpoint.DRepresentationDescriptor;
@@ -2002,6 +1998,20 @@ public class Services {
     	UniqueEList<DataMember> elist = new UniqueEList<DataMember>();
         elist.addAll(getOwnerTransferObject(self).getAllAttributes().stream()
         		.filter(a -> a.getDataType() instanceof BooleanType).map(a -> (DataMember) a).collect(Collectors.toList()));
+        
+        // we are only interested in row operations since table operations rely on the owner's boolean attributes which are already collected above
+        if (self instanceof OperationForm operationForm && operationForm.eContainer() instanceof TableOperation tableOperation && tableOperation.isRowOperation()) {
+        	Tabular tabular = (Tabular) tableOperation.eContainer();
+        	if (tabular instanceof TabularReferenceField tabularReferenceField) {
+        		elist.addAll(tabularReferenceField.getRelationFeature().getMember().getTarget().getAllAttributes().stream()
+            			.filter(a -> a.getDataType() instanceof BooleanType)
+            			.map(a -> (DataMember) a)
+            			.collect(Collectors.toList())
+    			);
+        	}
+        	
+        }
+        
         return elist;
     }
     
