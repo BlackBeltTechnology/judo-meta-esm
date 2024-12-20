@@ -499,6 +499,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/applicationBackgroundImage"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/applicationIcon"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/applicationTitle"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/supportGuestAccess"/>
         <genOperations ecoreOperation="esm.ecore#//accesspoint/ActorType/getIdentifierClaim"
             body="if (this.getPrincipal() == null || !this.getPrincipal().isMapped()) return null;&#xA;&#xA;for (Claim claim : this.getClaims()) {&#xA;&#x9;if (claim.getClaimType() == hu.blackbelt.judo.meta.esm.accesspoint.ClaimType.USERNAME) return claim;&#xA;}&#xA;&#xA;for (Claim claim : this.getClaims()) {&#xA;&#x9;if (claim.getClaimType() == hu.blackbelt.judo.meta.esm.accesspoint.ClaimType.EMAIL) return claim;&#xA;}&#xA;&#xA;return null;"/>
         <genOperations ecoreOperation="esm.ecore#//accesspoint/ActorType/isEffectiveAnonymous"
