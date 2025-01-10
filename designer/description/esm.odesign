@@ -7322,6 +7322,16 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:TextDescription" name="VisualElement::TabluarReference::ActionColumnWidth" helpExpression="Defined in pixels, if not present the UI will calculate it" labelExpression="Action Column Width:" valueExpression="aql:self.actionColumnWidth">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TabularReferenceField)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="self.actionColumnWidth" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
       </groups>
       <groups name="VisualElement::DataField::Binary" labelExpression="Binary widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::BinaryType)" extends="//@extensions.7/@categories.1/@groups.1"/>
     </categories>
@@ -7785,6 +7795,16 @@
             </firstModelOperations>
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
+        <controls xsi:type="properties:TextDescription" name="TransferObjectTable::Main::GenerateActionsHook" labelExpression="Action Column Width:" valueExpression="aql:self.actionColumnWidth">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectTable)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="self.actionColumnWidth" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
         </controls>
       </groups>
     </categories>
