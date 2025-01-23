@@ -6651,7 +6651,7 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="ActorType::RealmGroup::SupportGuestAccess" labelExpression="Support Guest Access:" helpExpression="If the Actor is not anonymous, should we support guest access on the UI or not. If true, users won't be automatically redirected to a login page if they are not authenticated yet." isEnabledExpression="aql:self.principal != null and self.principal.isMapped() and self.anonymous != true" valueExpression="aql:self.principal != null and self.principal.isMapped() and self.supportGuestAccess" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="ActorType::RealmGroup::SupportGuestAccess" labelExpression="Support Guest Access:" helpExpression="If the Actor is not anonymous, should we support guest access on the UI or not. If true, users won't be automatically redirected to a login page if they are not authenticated yet." isEnabledExpression="aql:not self.isEffectiveAnonymous()" valueExpression="aql:self.principal != null and self.principal.isMapped() and self.supportGuestAccess" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="supportGuestAccess" valueExpression="var:newValue"/>
           </initialOperation>
