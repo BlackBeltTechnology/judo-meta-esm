@@ -842,6 +842,7 @@
             ecoreFeature="ecore:EReference esm.ecore#//ui/OperationForm/postCallAccessNavigation"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/OperationForm/generateActionsHook"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/OperationForm/generateVisualPropertiesHook"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/OperationForm/tooltipText"/>
         <genOperations ecoreOperation="esm.ecore#//ui/OperationForm/getDisplayLabel"
             body="String label = this.getEffectiveLabel();&#xA;if (this.getOperationReference() != null) label += &quot;   ▶   &quot; + this.getOperationReference().getMember().getDisplayLabel();&#xA;return label;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/OperationForm/includesFeature"
