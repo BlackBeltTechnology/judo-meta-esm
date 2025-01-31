@@ -7877,6 +7877,13 @@
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
+        <controls xsi:type="properties:TextAreaDescription" name="TableOperation::OperationForm::TooltipText" labelExpression="Tooltip Text:" helpExpression="This text will be displayed in a tooltip when the user hovers over the icon next to the element" lineCount="3" valueExpression="aql:self.tooltipText">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::OperationForm)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="tooltipText" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+        </controls>
       </groups>
     </categories>
     <categories name="2. Containments">
