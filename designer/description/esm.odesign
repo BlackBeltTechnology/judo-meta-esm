@@ -7032,6 +7032,13 @@
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
+        <controls xsi:type="properties:TextAreaDescription" name="VisualElement::OperationForm::TooltipText" labelExpression="Tooltip Text:" helpExpression="This text will be displayed in a tooltip when the user hovers over the icon next to the element" lineCount="3" valueExpression="aql:self.tooltipText">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::OperationForm)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="tooltipText" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+        </controls>
       </groups>
       <groups name="VisualElement::OperationForm::ConfirmationCondition" labelExpression="Widget properties" domainClass="ui::OperationForm" semanticCandidateExpression="var:self" preconditionExpression="aql:self.confirmationType == ui::ConfirmationType::CONDITIONAL">
         <controls xsi:type="properties:SelectDescription" name="VisualElement::OperationForm::ConfirmationCondition" labelExpression="Confirmation condition:" helpExpression="Select a boolean attribute." valueExpression="aql:self.confirmationCondition" candidatesExpression="aql:self.getRoot().eContainer().getAllAttributes()->select(a | a.dataType.oclIsKindOf(type::BooleanType))" candidateDisplayExpression="aql:candidate.name">
