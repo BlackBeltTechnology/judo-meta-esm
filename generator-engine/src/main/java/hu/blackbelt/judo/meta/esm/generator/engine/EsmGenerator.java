@@ -24,6 +24,7 @@ import com.github.jknack.handlebars.Context;
 import com.github.jknack.handlebars.ValueResolver;
 import com.google.common.collect.ImmutableMap;
 import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
+import hu.blackbelt.judo.meta.esm.namespace.NamedElement;
 import org.slf4j.Logger;
 import hu.blackbelt.judo.generator.commons.*;
 import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
@@ -117,8 +118,9 @@ public class EsmGenerator {
         modelResourceSupport.getStreamOfEsmAccesspointActorType().forEach(
                 app -> result.getGeneratedByDiscriminator().put(app, ConcurrentHashMap.newKeySet()));
 
-        Set<ActorType> actorTypes = modelResourceSupport.getStreamOfEsmAccesspointActorType()
-                .filter(parameter.getDiscriminatorPredicate()).collect(Collectors.toSet());
+        List<ActorType> actorTypes = modelResourceSupport.getStreamOfEsmAccesspointActorType()
+                .filter(parameter.getDiscriminatorPredicate()).collect(Collectors.toList());
+        Collections.sort(actorTypes, Comparator.comparing(NamedElement::getFQName));
 
         Model model = modelResourceSupport.getStreamOfEsmNamespaceModel().findFirst()
                 .orElseThrow(() -> new RuntimeException("Could not find the model entry"));
