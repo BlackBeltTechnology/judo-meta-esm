@@ -7338,7 +7338,7 @@
         <controls xsi:type="properties:TextDescription" name="VisualElement::TabluarReference::ActionColumnWidth" labelExpression="Action Column Width:" helpExpression="Defined in pixels, if not present the UI will calculate it" valueExpression="aql:self.actionColumnWidth">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TabularReferenceField)">
-              <subModelOperations xsi:type="tool_1:SetValue" featureName="self.actionColumnWidth" valueExpression="var:newValue"/>
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="actionColumnWidth" valueExpression="aql:newValue"/>
             </firstModelOperations>
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
@@ -7809,10 +7809,10 @@
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
-        <controls xsi:type="properties:TextDescription" name="TransferObjectTable::Main::GenerateActionsHook" labelExpression="Action Column Width:" valueExpression="aql:self.actionColumnWidth">
+        <controls xsi:type="properties:TextDescription" name="TransferObjectTable::Main::ActionColumnWidth" labelExpression="Action Column Width:" valueExpression="aql:self.actionColumnWidth">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectTable)">
-              <subModelOperations xsi:type="tool_1:SetValue" featureName="self.actionColumnWidth" valueExpression="var:newValue"/>
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="actionColumnWidth" valueExpression="aql:newValue"/>
             </firstModelOperations>
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
