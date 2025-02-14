@@ -231,7 +231,6 @@ public class EsmValidationOperationTest {
         runEpsilon(ImmutableList.of("UnmappedTransferObjectTypeHasStaticOperations|Operation: unmapped.operation1 must be static in unmapped transfer object type",
                 "UnmappedTransferObjectTypeHasStaticOperations|Operation: unmapped.operation2 must be static in unmapped transfer object type",
                 "BindingOfMappedOperationIsValid|Binding of mapped operation: mapped.operation3 must be the name of a non static operation in the mapping of the referencing transfer object type",
-                "InstanceOperationBelongsToEntityType|Container of instance operation: unmapped.operation1 must be an entity type",
                 "AbstractOperationBelongsToEntityType|Container of abstract operation: unmapped.operation2 must be an abstract entity type"),
                 ImmutableList.of(
                         "MappedOperationShouldNotHaveImplementation|Mapped operation: mapped.operation3 should not have implementation.",
