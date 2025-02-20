@@ -51,11 +51,6 @@ context ESM!Operation {
 
 	guard: self.satisfies("NamedElementHasContainer") and self.operationType == ESM!OperationType#INSTANCE
 	
-	constraint InstanceOperationBelongsToEntityType {
-		check: self.eContainer.isKindOf(ESM!EntityType)
-		message: "Container of instance operation: " + self.eContainer.name + "." + self.name + " must be an entity type"
-	}
-	
 	constraint InstanceOperationHasImplementation {
 		check: self.customImplementation or (self.body.isDefined() and self.body.trim().length() > 0)
 		message: "Instance operation: " + self.eContainer.name + "." + self.name + " must have implementation"
@@ -168,13 +163,7 @@ context ESM!Operation {
 		check: self.operationType == ESM!OperationType#STATIC
 		message: "Operation: " + self.eContainer.name + "." + self.name + " must be static in unmapped transfer object type"
 	}	
-	
-	constraint MappedTransferObjectTypeHasStaticOrMappedOperations {
-		check: (self.eContainer.mapping.isDefined() and not self.eContainer.isKindOf(ESM!EntityType))
-			implies (self.operationType == ESM!OperationType#STATIC or self.operationType == ESM!OperationType#MAPPED)
-		message: "Operation: " + self.eContainer.name + "." + self.name + " in mapped transfer object type must be static or mapped"
-	}
-	
+		
     constraint StaticOperationIsNotOverridenByNonStaticOperation {
         guard: self.operationType <> ESM!OperationType#STATIC
         check: esmUtils.getInheritedStaticOperationsByName(self.eContainer, self.name).isEmpty()
