@@ -7192,6 +7192,16 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::OpenViewInDialog" labelExpression="Open View in dialog:" isEnabledExpression="aql:self.relationFeature.getMember().upper == -1" valueExpression="aql:self.openViewInDialog" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TabularReferenceField)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="openViewInDialog" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
         <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::RepresentationComponent" labelExpression="Representation:" helpExpression="How the relation will be represented in UI." valueExpression="aql:self.representationComponent" candidatesExpression="aql:self.getRepresentationTypes()" candidateDisplayExpression="aql:candidate.toLower().toUpperFirst()">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TabularReferenceField)">
@@ -7308,7 +7318,7 @@
                       </firstModelOperations>
                     </initialOperation>
                   </buttons>
-                  <page name="Default Page" labelExpression="Select attribute to add additional query features" domainClass="ui::TabularReferenceField" semanticCandidateExpression="var:self" groups="//@extensions.7/@categories.2/@groups.9/@controls.13/@actions.1/@initialOperation/@firstModelOperations/@subModelOperations.0/@groups.0"/>
+                  <page name="Default Page" labelExpression="Select attribute to add additional query features" domainClass="ui::TabularReferenceField" semanticCandidateExpression="var:self" groups="//@extensions.7/@categories.2/@groups.9/@controls.14/@actions.1/@initialOperation/@firstModelOperations/@subModelOperations.0/@groups.0"/>
                   <groups name="Default Group" labelExpression="Selected attribute" domainClass="ui::TabularReferenceField" semanticCandidateExpression="var:self">
                     <controls xsi:type="properties:SelectDescription" name="VisualElement::TabluarReference::AddtionalQueriedAttributes::AddFeature" labelExpression="Set feature:" valueExpression="var:instance" candidatesExpression="aql:self.getTabularSelectableAttributes() - self.additionalMaskFeatures" candidateDisplayExpression="aql:candidate.name">
                       <initialOperation>
@@ -7971,6 +7981,16 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="menuGroup" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="MenuItem::PropertiesGroup::OpenViewInDialog" labelExpression="Open View in dialog:" valueExpression="aql:self.openViewInDialog" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::MenuItem)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="openViewInDialog" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
         </controls>
         <style expandedByDefault="true"/>
       </groups>

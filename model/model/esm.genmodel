@@ -905,7 +905,6 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectView/titleFrom"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//ui/TransferObjectView/titleAttribute"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectView/openInDialog"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TransferObjectView/dialogSize"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//ui/TransferObjectView/additionalMaskFeatures"/>
@@ -977,6 +976,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TabularReferenceField/autocompleteRows"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TabularReferenceField/selectorDialogSize"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TabularReferenceField/actionColumnWidth"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/TabularReferenceField/openViewInDialog"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TabularReferenceField/getColumnsOwner"
             body="return (hu.blackbelt.judo.meta.esm.structure.TransferObjectType)this.getRelationFeature().getMember().getTarget();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/TabularReferenceField/isNavigation"
@@ -1025,6 +1025,7 @@
             ecoreFeature="ecore:EReference esm.ecore#//ui/MenuItem/enabledBy"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//ui/MenuItem/hiddenBy"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/MenuItem/openViewInDialog"/>
         <genOperations ecoreOperation="esm.ecore#//ui/MenuItem/getTargetName" body="return &quot;&quot;;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/MenuItem/getRelationName" body="return &quot;&quot;;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/MenuItem/moveUp" body="if (this.getMenuGroup() == null) {&#xA;&#x9;hu.blackbelt.judo.meta.esm.accesspoint.ActorType actor = (hu.blackbelt.judo.meta.esm.accesspoint.ActorType)this.eContainer();&#xA;&#x9;int pos = actor.getMenuItems().indexOf(this);&#xA;&#x9;actor.getMenuItems().move(pos - 1, this);&#xA;&#x9;if (pos > 0 &amp;&amp; actor.getMenuItems().get(pos).getMenuGroup() != null) this.moveUp();&#xA;} else {&#xA;&#x9;this.getMenuGroup().getMenuItems().move(this.getMenuGroup().getMenuItems().indexOf(this) - 1, this);&#xA;}&#xA;&#xA;return this;"/>
