@@ -5103,7 +5103,7 @@
             </initialOperation>
           </customOperations>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="Operation::InputGroupGroup::FeaturesAsOptional" labelExpression="Null valued features wrapped in optional:" helpExpression="Features not required does not allow null, instead of Optional.empty is used. It helps to keep SDK code cleaner." isEnabledExpression="aql:self.isEnabled() and self.getMember().input &lt;> null and not self.getMember().input.target.isMapped())" valueExpression="aql:self.getMember().input.wrapAsOptional" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+        <controls xsi:type="properties:RadioDescription" name="Operation::InputGroupGroup::FeaturesAsOptional" labelExpression="Null-valued features wrapped in Optionals:" helpExpression="For non-required features, Optional.empty() is used instead of null, ensuring cleaner SDK code.&#xA;&#xA;" isEnabledExpression="aql:self.isEnabled() and self.getMember().input &lt;> null and not self.getMember().input.target.isMapped())" valueExpression="aql:self.getMember().input.wrapAsOptional" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(operation::OperationReference).getMember().input">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="wrapAsOptional" valueExpression="aql:newValue"/>
