@@ -7047,6 +7047,14 @@
             </firstModelOperations>
           </initialOperation>
         </controls>
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::OperationForm::OpenOutputViewInDialog" labelExpression="Open output View in Dialog" helpExpression="If the output is mapped, we can explicitly define whether it should be open in a dialog or not" valueExpression="aql:self.openOutputViewInDialog" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::OperationForm)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="openOutputViewInDialog" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
       </groups>
       <groups name="VisualElement::OperationForm::ConfirmationCondition" labelExpression="Widget properties" domainClass="ui::OperationForm" semanticCandidateExpression="var:self" preconditionExpression="aql:self.confirmationType == ui::ConfirmationType::CONDITIONAL">
         <controls xsi:type="properties:SelectDescription" name="VisualElement::OperationForm::ConfirmationCondition" labelExpression="Confirmation condition:" helpExpression="Select a boolean attribute." valueExpression="aql:self.confirmationCondition" candidatesExpression="aql:self.getRoot().eContainer().getAllAttributes()->select(a | a.dataType.oclIsKindOf(type::BooleanType))" candidateDisplayExpression="aql:candidate.name">
@@ -7353,6 +7361,12 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:RadioDescription" name="VisualElement::TabluarReference::OpenViewInDialog" labelExpression="Open View in Dialog:" valueExpression="aql:self.openViewInDialog" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="openViewInDialog" valueExpression="aql:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
       </groups>
       <groups name="VisualElement::DataField::Binary" labelExpression="Binary widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::BinaryType)" extends="//@extensions.7/@categories.1/@groups.1"/>
     </categories>
@@ -7525,14 +7539,6 @@
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
         </controls>
-        <controls xsi:type="properties:RadioDescription" name="TransferObjectView::Main::OpenInDialog" labelExpression="Open in dialog:" helpExpression="Whether the View should open in a dialog, or a navigation to the page should occur" valueExpression="aql:self.openInDialog" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
-          <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectView)">
-              <subModelOperations xsi:type="tool_1:SetValue" featureName="openInDialog" valueExpression="aql:newValue"/>
-            </firstModelOperations>
-          </initialOperation>
-          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
-        </controls>
         <controls xsi:type="properties:SelectDescription" name="TransferObjectView::Main::DialogSize" labelExpression="Dialog size:" helpExpression="Only applies if the open in dialog setting is set to true." isEnabledExpression="aql:self.openInDialog == true" valueExpression="aql:self.dialogSize" candidatesExpression="aql:Sequence{ui::DialogSize::UNDEFINED, ui::DialogSize::XS, ui::DialogSize::SM, ui::DialogSize::MD, ui::DialogSize::LG, ui::DialogSize::XL}" candidateDisplayExpression="aql:candidate.toString().toLower()">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::TransferObjectView)">
@@ -7574,7 +7580,7 @@
                       </firstModelOperations>
                     </initialOperation>
                   </buttons>
-                  <page name="Default Page" labelExpression="Select attribute to add additional query features" domainClass="ui::TransferObjectView" semanticCandidateExpression="var:self" groups="//@extensions.7/@categories.6/@groups.0/@controls.5/@actions.1/@initialOperation/@firstModelOperations/@subModelOperations.0/@groups.0"/>
+                  <page name="Default Page" labelExpression="Select attribute to add additional query features" domainClass="ui::TransferObjectView" semanticCandidateExpression="var:self" groups="//@extensions.7/@categories.6/@groups.0/@controls.4/@actions.1/@initialOperation/@firstModelOperations/@subModelOperations.0/@groups.0"/>
                   <groups name="Default Group" labelExpression="Selected attribute" domainClass="ui::TransferObjectView" semanticCandidateExpression="var:self">
                     <controls xsi:type="properties:SelectDescription" name="TransferObjectView::AddtionalQueriedAttributes::AddFeature" labelExpression="Set feature:" valueExpression="var:instance" candidatesExpression="aql:self.getTransferObjectViewSelectableAttributes() - self.additionalMaskFeatures" candidateDisplayExpression="aql:candidate.name">
                       <initialOperation>
@@ -7892,6 +7898,14 @@
             </firstModelOperations>
           </initialOperation>
         </controls>
+        <controls xsi:type="properties:RadioDescription" name="TableOperation::OperationForm::OpenOutputViewInDialog" labelExpression="Open operation output view in dialog:" valueExpression="aql:self.openOutputViewInDialog" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::OperationForm)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="openOutputViewInDialog" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
       </groups>
     </categories>
     <categories name="2. Containments">
@@ -7979,6 +7993,16 @@
               <subModelOperations xsi:type="tool_1:SetValue" featureName="menuGroup" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="MenuItem::PropertiesGroup::OpenViewInDialog" labelExpression="Open View in Dialog:" valueExpression="aql:self.openViewInDialog" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif ">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::MenuItem)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="openViewInDialog" valueExpression="var:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
         </controls>
         <style expandedByDefault="true"/>
       </groups>
