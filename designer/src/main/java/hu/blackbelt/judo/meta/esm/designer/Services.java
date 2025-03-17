@@ -1991,20 +1991,19 @@ public class Services {
     	return null;
     }
 
-    
-    public List<DataMember> getBooleanDataMembers(VisualElement self) {
+    public List<DataMember> getTypedDataMembers(VisualElement self, java.lang.Class<? extends DataType> dataType) {
     	checkLoaded(self);
 
     	UniqueEList<DataMember> elist = new UniqueEList<DataMember>();
         elist.addAll(getOwnerTransferObject(self).getAllAttributes().stream()
-        		.filter(a -> a.getDataType() instanceof BooleanType).map(a -> (DataMember) a).collect(Collectors.toList()));
+        		.filter(a -> dataType.isInstance(a.getDataType())).map(a -> (DataMember) a).collect(Collectors.toList()));
         
         // we are only interested in row operations since table operations rely on the owner's boolean attributes which are already collected above
         if (self instanceof OperationForm operationForm && operationForm.eContainer() instanceof TableOperation tableOperation && tableOperation.isRowOperation()) {
         	Tabular tabular = (Tabular) tableOperation.eContainer();
         	if (tabular instanceof TabularReferenceField tabularReferenceField) {
         		elist.addAll(tabularReferenceField.getRelationFeature().getMember().getTarget().getAllAttributes().stream()
-            			.filter(a -> a.getDataType() instanceof BooleanType)
+            			.filter(a -> dataType.isInstance(a.getDataType()))
             			.map(a -> (DataMember) a)
             			.collect(Collectors.toList())
     			);
@@ -2015,6 +2014,26 @@ public class Services {
         return elist;
     }
     
+    public List<DataMember> getBooleanDataMembers(VisualElement self) {
+        return getTypedDataMembers(self, BooleanType.class);
+    }
+
+    public List<DataMember> getNumericDataMembers(VisualElement self) {
+        return getTypedDataMembers(self, NumericType.class);
+    }
+
+    public List<DataMember> getDateDataMembers(VisualElement self) {
+        return getTypedDataMembers(self, DateType.class);
+    }
+    
+    public List<DataMember> getTimestampDataMembers(VisualElement self) {
+        return getTypedDataMembers(self, TimestampType.class);
+    }
+
+    public List<DataMember> getTimeDataMembers(VisualElement self) {
+        return getTypedDataMembers(self, TimeType.class);
+    }
+
     public DataFeature getHiddenBy(VisualElement self) {
     	checkLoaded(self);
 
