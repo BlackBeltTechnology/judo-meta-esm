@@ -7159,7 +7159,7 @@
         </controls>
       </groups>
       <groups name="VisualElement::DataField::Timestamp" labelExpression="Timestamp widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::TimestampType)" extends="//@extensions.7/@categories.1/@groups.1">
-        <controls xsi:type="properties:SelectDescription" name="VisualElement::DataField::Timestamp::MinValueBy" labelExpression="Minimum value by:" helpExpression="Select a numeric attribute." isEnabledExpression="aql:self.oclIsKindOf(ui::Widget) and not self.eContainer().oclIsTypeOf(ui::TableOperation)" valueExpression="aql:if self.oclIsKindOf(ui::Widget) then self.oclAsType(ui::Widget).minValueBy else null endif" candidatesExpression="aql:self.getTimestampDataMembers()->prepend(null)" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
+        <controls xsi:type="properties:SelectDescription" name="VisualElement::DataField::Timestamp::MinValueBy" labelExpression="Minimum value by:" helpExpression="Select a timestamp attribute." isEnabledExpression="aql:self.oclIsKindOf(ui::Widget) and not self.eContainer().oclIsTypeOf(ui::TableOperation)" valueExpression="aql:if self.oclIsKindOf(ui::Widget) then self.oclAsType(ui::Widget).minValueBy else null endif" candidatesExpression="aql:self.getTimestampDataMembers()->prepend(null)" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:SetValue" featureName="minValueBy" valueExpression="aql:newValue"/>
           </initialOperation>
