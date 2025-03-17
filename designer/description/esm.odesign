@@ -7079,7 +7079,7 @@
       </groups>
     </categories>
     <categories name="2. Widget">
-      <pages name="Widget" labelExpression="Widget" domainClass="ui::Widget" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.2/@groups.1 //@extensions.7/@categories.2/@groups.0 //@extensions.7/@categories.2/@groups.5 //@extensions.7/@categories.2/@groups.3 //@extensions.7/@categories.2/@groups.6 //@extensions.7/@categories.2/@groups.2 //@extensions.7/@categories.2/@groups.4 //@extensions.7/@categories.2/@groups.7 //@extensions.7/@categories.2/@groups.8 //@extensions.7/@categories.2/@groups.9 //@extensions.7/@categories.1/@groups.2 //@extensions.7/@categories.1/@groups.3 //@extensions.7/@categories.1/@groups.4 //@extensions.7/@categories.1/@groups.5 //@extensions.7/@categories.2/@groups.10" extends="//@extensions.7/@categories.0/@pages.0"/>
+      <pages name="Widget" labelExpression="Widget" domainClass="ui::Widget" semanticCandidateExpression="var:self" preconditionExpression="aql:true" groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.2/@groups.1 //@extensions.7/@categories.2/@groups.0 //@extensions.7/@categories.2/@groups.5 //@extensions.7/@categories.2/@groups.3 //@extensions.7/@categories.2/@groups.6 //@extensions.7/@categories.2/@groups.2 //@extensions.7/@categories.2/@groups.4 //@extensions.7/@categories.2/@groups.8 //@extensions.7/@categories.2/@groups.9 //@extensions.7/@categories.2/@groups.10 //@extensions.7/@categories.1/@groups.2 //@extensions.7/@categories.1/@groups.3 //@extensions.7/@categories.1/@groups.4 //@extensions.7/@categories.1/@groups.5 //@extensions.7/@categories.2/@groups.11" extends="//@extensions.7/@categories.0/@pages.0"/>
       <groups name="VisualElement::DataField::Enum" labelExpression="Enumeration widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::EnumerationType)" extends="//@extensions.7/@categories.1/@groups.1">
         <controls xsi:type="properties:RadioDescription" name="VisualElement::DataField::Enum::EnumWidget" labelExpression="Widget type:" helpExpression="Sets whether radio buttons or combo box is used to list literals." valueExpression="aql:self.enumWidget" candidatesExpression="aql:Sequence{ui::EnumWidget::RADIO, ui::EnumWidget::COMBO}" candidateDisplayExpression="aql:candidate.toString()" numberOfColumns="0">
           <initialOperation>
@@ -7131,9 +7131,47 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:SelectDescription" name="VisualElement::DataField::Numeric::MinValueBy" labelExpression="Minimum value by:" helpExpression="Select a numeric attribute." isEnabledExpression="aql:self.oclIsKindOf(ui::Widget) and not self.eContainer().oclIsTypeOf(ui::TableOperation)" valueExpression="aql:if self.oclIsKindOf(ui::Widget) then self.oclAsType(ui::Widget).minValueBy else null endif" candidatesExpression="aql:self.getNumericDataMembers()->prepend(null)" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="minValueBy" valueExpression="aql:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
+        <controls xsi:type="properties:SelectDescription" name="VisualElement::DataField::Numeric::MaxValueBy" labelExpression="Maximum value by:" helpExpression="Select a numeric attribute." isEnabledExpression="aql:self.oclIsKindOf(ui::Widget) and not self.eContainer().oclIsTypeOf(ui::TableOperation)" valueExpression="aql:if self.oclIsKindOf(ui::Widget) then self.oclAsType(ui::Widget).maxValueBy else null endif" candidatesExpression="aql:self.getNumericDataMembers()->prepend(null)" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="maxValueBy" valueExpression="aql:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
       </groups>
-      <groups name="VisualElement::DataField::Date" labelExpression="Date widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::DateType)" extends="//@extensions.7/@categories.1/@groups.1"/>
-      <groups name="VisualElement::DataField::Timestamp" labelExpression="Timestamp widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::TimestampType)" extends="//@extensions.7/@categories.1/@groups.1"/>
+      <groups name="VisualElement::DataField::Date" labelExpression="Date widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::DateType)" extends="//@extensions.7/@categories.1/@groups.1">
+        <controls xsi:type="properties:SelectDescription" name="VisualElement::DataField::Date::MinValueBy" labelExpression="Minimum value by:" helpExpression="Select a date attribute." isEnabledExpression="aql:self.oclIsKindOf(ui::Widget) and not self.eContainer().oclIsTypeOf(ui::TableOperation)" valueExpression="aql:if self.oclIsKindOf(ui::Widget) then self.oclAsType(ui::Widget).minValueBy else null endif" candidatesExpression="aql:self.getDateDataMembers()->prepend(null)" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="minValueBy" valueExpression="aql:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
+        <controls xsi:type="properties:SelectDescription" name="VisualElement::DataField::Date::MaxValueBy" labelExpression="Maximum value by:" helpExpression="Select a date attribute." isEnabledExpression="aql:self.oclIsKindOf(ui::Widget) and not self.eContainer().oclIsTypeOf(ui::TableOperation)" valueExpression="aql:if self.oclIsKindOf(ui::Widget) then self.oclAsType(ui::Widget).maxValueBy else null endif" candidatesExpression="aql:self.getDateDataMembers()->prepend(null)" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="maxValueBy" valueExpression="aql:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
+      </groups>
+      <groups name="VisualElement::DataField::Timestamp" labelExpression="Timestamp widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::TimestampType)" extends="//@extensions.7/@categories.1/@groups.1">
+        <controls xsi:type="properties:SelectDescription" name="VisualElement::DataField::Timestamp::MinValueBy" labelExpression="Minimum value by:" helpExpression="Select a timestamp attribute." isEnabledExpression="aql:self.oclIsKindOf(ui::Widget) and not self.eContainer().oclIsTypeOf(ui::TableOperation)" valueExpression="aql:if self.oclIsKindOf(ui::Widget) then self.oclAsType(ui::Widget).minValueBy else null endif" candidatesExpression="aql:self.getTimestampDataMembers()->prepend(null)" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="minValueBy" valueExpression="aql:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
+        <controls xsi:type="properties:SelectDescription" name="VisualElement::DataField::Timestamp::MaxValueBy" labelExpression="Maximum value by:" helpExpression="Select a timestamp attribute." isEnabledExpression="aql:self.oclIsKindOf(ui::Widget) and not self.eContainer().oclIsTypeOf(ui::TableOperation)" valueExpression="aql:if self.oclIsKindOf(ui::Widget) then self.oclAsType(ui::Widget).maxValueBy else null endif" candidatesExpression="aql:self.getTimestampDataMembers()->prepend(null)" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="maxValueBy" valueExpression="aql:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
+      </groups>
       <groups name="VisualElement::DataField::Boolean" labelExpression="Boolean widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::BooleanType)" extends="//@extensions.7/@categories.1/@groups.1">
         <controls xsi:type="properties:SelectDescription" name="VisualElement::PropertiesGroup::Representation" labelExpression="Representation:" helpExpression="Select a boolean widget representation." valueExpression="aql:self.booleanWidget" candidatesExpression="aql:Sequence{ui::BooleanWidget::CHECKBOX, ui::BooleanWidget::COMBO}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()">
           <initialOperation>
@@ -7149,6 +7187,20 @@
         </controls>
       </groups>
       <groups name="VisualElement::DataField::Measured" labelExpression="Measured widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(measure::MeasuredType)" extends="//@extensions.7/@categories.1/@groups.1"/>
+      <groups name="VisualElement::DataField::Time" labelExpression="Time widget properties" domainClass="ui::DataField" semanticCandidateExpression="var:self" preconditionExpression="aql:self.dataFeature.getMember().dataType.oclIsTypeOf(type::TimeType)" extends="//@extensions.7/@categories.1/@groups.1">
+        <controls xsi:type="properties:SelectDescription" name="VisualElement::DataField::Timestamp::MinValueBy" labelExpression="Minimum value by:" helpExpression="Select a time attribute." isEnabledExpression="aql:self.oclIsKindOf(ui::Widget) and not self.eContainer().oclIsTypeOf(ui::TableOperation)" valueExpression="aql:if self.oclIsKindOf(ui::Widget) then self.oclAsType(ui::Widget).minValueBy else null endif" candidatesExpression="aql:self.getTimeDataMembers()->prepend(null)" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="minValueBy" valueExpression="aql:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
+        <controls xsi:type="properties:SelectDescription" name="VisualElement::DataField::Timestamp::MaxValueBy" labelExpression="Maximum value by:" helpExpression="Select a time attribute." isEnabledExpression="aql:self.oclIsKindOf(ui::Widget) and not self.eContainer().oclIsTypeOf(ui::TableOperation)" valueExpression="aql:if self.oclIsKindOf(ui::Widget) then self.oclAsType(ui::Widget).maxValueBy else null endif" candidatesExpression="aql:self.getTimeDataMembers()->prepend(null)" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="maxValueBy" valueExpression="aql:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
+      </groups>
       <groups name="VisualElement::Text" labelExpression="aql:'Text widget properties'" domainClass="ui::TextField" semanticCandidateExpression="var:self">
         <controls xsi:type="properties:TextDescription" name="text" labelExpression="Text:" helpExpression="The text that is displayed on the form." valueExpression="aql:self.text">
           <initialOperation>
@@ -7316,7 +7368,7 @@
                       </firstModelOperations>
                     </initialOperation>
                   </buttons>
-                  <page name="Default Page" labelExpression="Select attribute to add additional query features" domainClass="ui::TabularReferenceField" semanticCandidateExpression="var:self" groups="//@extensions.7/@categories.2/@groups.9/@controls.13/@actions.1/@initialOperation/@firstModelOperations/@subModelOperations.0/@groups.0"/>
+                  <page name="Default Page" labelExpression="Select attribute to add additional query features" domainClass="ui::TabularReferenceField" semanticCandidateExpression="var:self" groups="//@extensions.7/@categories.2/@groups.10/@controls.13/@actions.1/@initialOperation/@firstModelOperations/@subModelOperations.0/@groups.0"/>
                   <groups name="Default Group" labelExpression="Selected attribute" domainClass="ui::TabularReferenceField" semanticCandidateExpression="var:self">
                     <controls xsi:type="properties:SelectDescription" name="VisualElement::TabluarReference::AddtionalQueriedAttributes::AddFeature" labelExpression="Set feature:" valueExpression="var:instance" candidatesExpression="aql:self.getTabularSelectableAttributes() - self.additionalMaskFeatures" candidateDisplayExpression="aql:candidate.name">
                       <initialOperation>
