@@ -7667,6 +7667,22 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:RadioDescription" name="Filter::PropertiesGroup::MultiValue" labelExpression="Multi value:" helpExpression="If set to true, the given filters applied with logical OR. " valueExpression="aql:self.multiValue" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif " numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="multiValue" valueExpression="var:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="Filter::PropertiesGroup::Range" labelExpression="Range filter:" helpExpression="If set to true, the given filter used as minimum / maximum value. " valueExpression="aql:self.range" candidatesExpression="aql:Sequence{true, false}" candidateDisplayExpression="aql:if candidate then 'Yes' else 'No' endif " numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="range" valueExpression="var:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
       </groups>
       <groups name="Filter::DataFilter" labelExpression="Filter properties" domainClass="ui::DataFilter" semanticCandidateExpression="aql:self.getFilter()">
         <controls xsi:type="properties:LabelDescription" name="VisualElement::DataFilter::Attribute" labelExpression="Attribute:" helpExpression="The attribute of the transfer object whose value is displayed." valueExpression="aql:self.getFilter().dataFeature.getMember().getFQName() + ' : ' + self.getFilter().dataFeature.getMember().dataType.name">
