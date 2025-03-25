@@ -7625,7 +7625,7 @@
       </groups>
     </categories>
     <categories name="2. Filter">
-      <pages name="Filter" labelExpression="Filter" domainClass="ui::Filter" semanticCandidateExpression="var:self" preconditionExpression="aql:input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer())" groups="//@extensions.7/@categories.4/@groups.0 //@extensions.7/@categories.4/@groups.1">
+      <pages name="Filter" labelExpression="Filter" domainClass="ui::Filter" semanticCandidateExpression="var:self" preconditionExpression="aql:input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer())" groups="//@extensions.7/@categories.4/@groups.0 //@extensions.7/@categories.4/@groups.1 //@extensions.7/@categories.4/@groups.2">
         <actions tooltipExpression="Move up" imageExpression="/hu.blackbelt.judo.meta.esm.designer/icons/up.gif">
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:Let" variableName="tmp" valueExpression="aql:self.oclAsType(ui::Filter).moveUp()"/>
@@ -7698,6 +7698,51 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+      </groups>
+      <groups name="Filter::LayoutProperties" labelExpression="Layout properties" domainClass="ui::Filter" semanticCandidateExpression="aql:self.getFilter()">
+        <controls xsi:type="properties:TextDescription" name="Component::LayoutProperties::Col" labelExpression="Minimum width:" helpExpression="This defines the minimum width of the visual element." valueExpression="aql:self.col">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="col" valueExpression="var:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:TextDescription" name="Component::LayoutProperties::Row" labelExpression="Minimum height:" helpExpression="This defines the minimum height of the visual element." valueExpression="aql:self.row">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="row" valueExpression="var:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="Component::LayoutProperties::Stretch" labelExpression="Stretch:" helpExpression="This defines the alignment along the main axis (vertical or horizontal as it is set). It helps distribute extra free space leftover when between the contained visual elements." valueExpression="aql:self.stretch" candidatesExpression="aql:Sequence{ui::Stretch::NONE,ui::Stretch::HORIZONTAL, ui::Stretch::VERTICAL, ui::Stretch::BOTH}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="stretch" valueExpression="aql:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls xsi:type="properties:RadioDescription" name="Component::LayoutProperties::Fit" labelExpression="Fit:" helpExpression="This defines the if the widget tightly fits into its space or shrinks to as small at is is possible (Loose). " valueExpression="aql:self.fit" candidatesExpression="aql:Sequence{ui::Fit::LOOSE, ui::Fit::TIGHT}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()" numberOfColumns="0">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:SetValue" featureName="fit" valueExpression="aql:newValue"/>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <validationSet>
+          <propertyValidationRules name="widthMustBeGreater" level="ERROR" message="The minimum width must be greater than 0." targets="//@extensions.7/@categories.4/@groups.2/@controls.0">
+            <audits auditExpression="aql:self.oclAsType(ui::DataFilter).col > 0"/>
+          </propertyValidationRules>
+          <propertyValidationRules name="widthMustBeLessOrEqual" level="ERROR" message="The minimum width must be less or equal to 12." targets="//@extensions.7/@categories.4/@groups.2/@controls.0">
+            <audits auditExpression="aql:self.oclAsType(ui::DataFilter).col &lt;= 12"/>
+          </propertyValidationRules>
+          <propertyValidationRules name="hightMustBeGreater" level="ERROR" message="The minimum height must be greater than 0." targets="//@extensions.7/@categories.4/@groups.2/@controls.1">
+            <audits auditExpression="aql:self.oclAsType(ui::DataFilter).row > 0"/>
+          </propertyValidationRules>
+        </validationSet>
       </groups>
     </categories>
     <categories name="2. Group">

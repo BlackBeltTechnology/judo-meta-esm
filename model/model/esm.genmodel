@@ -1089,6 +1089,13 @@
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/Filter">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference esm.ecore#//ui/Filter/filterReference"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Filter/fit"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Filter/multiValue"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Filter/stretch"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Filter/col"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Filter/range"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Filter/alwaysShown"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Filter/row"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Filter/getDisplayLabel"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Filter/moveDown" body="hu.blackbelt.judo.meta.esm.ui.Tabular tabular = (hu.blackbelt.judo.meta.esm.ui.Tabular)this.eContainer();&#xA;tabular.getFilters().move(tabular.getFilters().indexOf(this) + 1, this);&#xA;return this;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Filter/getFilter" body="return this;"/>
@@ -1103,9 +1110,6 @@
       <genClasses ecoreClass="esm.ecore#//ui/DataFilter">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference esm.ecore#//ui/DataFilter/dataFeature"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/DataFilter/multiValue"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/DataFilter/range"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/DataFilter/alwaysShown"/>
         <genOperations ecoreOperation="esm.ecore#//ui/DataFilter/getDisplayLabel"
             body="return this.getEffectiveLabel() + &quot;   ▶   &quot; + this.getDataFeature().getMember().getDisplayLabel();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/DataFilter/getName" body="return this.getDataFeature() == null ? &quot;&quot; : this.getDataFeature().getMember().getName();"/>
