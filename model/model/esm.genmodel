@@ -1113,7 +1113,7 @@
             ecoreFeature="ecore:EReference esm.ecore#//ui/DataFilter/dataFeature"/>
         <genOperations ecoreOperation="esm.ecore#//ui/DataFilter/getDisplayLabel"
             body="return this.getEffectiveLabel() + &quot;   ▶   &quot; + this.getDataFeature().getMember().getDisplayLabel();"/>
-        <genOperations ecoreOperation="esm.ecore#//ui/DataFilter/getName" body="return this.getDataFeature() == null ? &quot;&quot; : this.getDataFeature().getMember().getName();"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/DataFilter/getName" body="return this.getDataFeature() == null ? &quot;&quot; : (this.getDataFeature().getMember().getName() + &quot;Filter&quot;);"/>
         <genOperations ecoreOperation="esm.ecore#//ui/DataFilter/includesFeature"
             body="if (!(element instanceof hu.blackbelt.judo.meta.esm.structure.DataFeatureReference)) return false;&#xA;return this.getDataFeature().getMember() == element;">
           <genParameters ecoreParameter="esm.ecore#//ui/DataFilter/includesFeature/element"/>
