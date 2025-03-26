@@ -946,7 +946,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/DataColumn/formatValue"/>
         <genOperations ecoreOperation="esm.ecore#//ui/DataColumn/getDisplayLabel"
             body="return this.getEffectiveLabel() + &quot;   ▶   &quot; + this.getDataFeature().getMember().getDisplayLabel();"/>
-        <genOperations ecoreOperation="esm.ecore#//ui/DataColumn/getName" body="return this.getDataFeature() == null ? &quot;&quot; : (this.getDataFeature().getMember().getName() + &quot;Column&quot;);"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/DataColumn/getName" body="return this.getDataFeature() == null ? &quot;&quot; : (this.getDataFeature().getMember().getName());"/>
         <genOperations ecoreOperation="esm.ecore#//ui/DataColumn/includesFeature"
             body="if (!(element instanceof hu.blackbelt.judo.meta.esm.structure.DataFeatureReference)) return false;&#xA;return this.getDataFeature().getMember() == element;">
           <genParameters ecoreParameter="esm.ecore#//ui/DataColumn/includesFeature/element"/>
