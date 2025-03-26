@@ -761,6 +761,17 @@
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/CheckboxSelection/ENABLED"/>
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/CheckboxSelection/DISABLED"/>
       </genEnums>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//ui/FilterOperationTypes">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/FilterOperationTypes/EQUAL"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/FilterOperationTypes/NOT_EQUAL"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/FilterOperationTypes/IS_EMPTY"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/FilterOperationTypes/IS_NOT_EMPTY"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/FilterOperationTypes/LESS"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/FilterOperationTypes/LESS_OR_EQUAL"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/FilterOperationTypes/GREATER"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/FilterOperationTypes/GREATER_OR_EQUAL"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/FilterOperationTypes/LIKE"/>
+      </genEnums>
       <genClasses ecoreClass="esm.ecore#//ui/Group">
         <genOperations ecoreOperation="esm.ecore#//ui/Group/getDisplayLabel" body="String label = this.getEffectiveLabel();&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL) label = label + &quot; (H)&quot;;&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.VERTICAL) label = label + &quot; (V)&quot;;&#xA;return label;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Group/getContainerLayout" body="if (this.eContainer() instanceof hu.blackbelt.judo.meta.esm.ui.Container) return ((hu.blackbelt.judo.meta.esm.ui.Container)this.eContainer()).getEffectiveLayout();&#xA;return hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL;"/>
@@ -1097,6 +1108,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Filter/range"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Filter/alwaysShown"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Filter/row"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Filter/defaultOperation"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Filter/getDisplayLabel"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Filter/moveDown" body="hu.blackbelt.judo.meta.esm.ui.Tabular tabular = (hu.blackbelt.judo.meta.esm.ui.Tabular)this.eContainer();&#xA;tabular.getFilters().move(tabular.getFilters().indexOf(this) + 1, this);&#xA;return this;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Filter/getFilter" body="return this;"/>
