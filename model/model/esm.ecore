@@ -1099,6 +1099,7 @@
           defaultValueLiteral="false"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="row" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
           defaultValueLiteral="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="defaultOperation" eType="#//ui/FilterOperationTypes"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="AbstractFilterReference" abstract="true">
       <eOperations name="getFilter" lowerBound="1" eType="#//ui/Filter"/>
@@ -1114,6 +1115,17 @@
       </eOperations>
       <eStructuralFeatures xsi:type="ecore:EReference" name="dataFeature" lowerBound="1"
           eType="#//structure/DataFeatureReference"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="FilterOperationTypes">
+      <eLiterals name="EQUAL"/>
+      <eLiterals name="NOT_EQUAL" value="1"/>
+      <eLiterals name="IS_EMPTY" value="2"/>
+      <eLiterals name="IS_NOT_EMPTY" value="3"/>
+      <eLiterals name="LESS" value="4"/>
+      <eLiterals name="LESS_OR_EQUAL" value="5"/>
+      <eLiterals name="GREATER" value="6"/>
+      <eLiterals name="GREATER_OR_EQUAL" value="7"/>
+      <eLiterals name="LIKE" value="8"/>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>

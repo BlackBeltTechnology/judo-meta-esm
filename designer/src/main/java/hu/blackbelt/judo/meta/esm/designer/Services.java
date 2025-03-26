@@ -964,6 +964,32 @@ public class Services {
         return self;
     }
 
+    public static DataFilter setDefaultFilterOperationType(DataFilter self) {
+    	checkLoaded(self);
+    	
+    	if (self.getDataFeature().getMember().getDataType() instanceof StringType) {
+            self.setDefaultOperation(FilterOperationTypes.LIKE);
+        } else if (self.getDataFeature().getMember().getDataType() instanceof NumericType) {
+            self.setDefaultOperation(FilterOperationTypes.EQUAL);
+        } else if (self.getDataFeature().getMember().getDataType() instanceof TimestampType) {
+            self.setDefaultOperation(FilterOperationTypes.EQUAL);
+        } else if (self.getDataFeature().getMember().getDataType() instanceof TimeType) {
+            self.setDefaultOperation(FilterOperationTypes.EQUAL);
+        } else if (self.getDataFeature().getMember().getDataType() instanceof DateType) {
+            self.setDefaultOperation(FilterOperationTypes.EQUAL);
+        } else if (self.getDataFeature().getMember().getDataType() instanceof PasswordType) {
+            self.setDefaultOperation(FilterOperationTypes.EQUAL);
+        } else if (self.getDataFeature().getMember().getDataType() instanceof BooleanType) {
+            self.setDefaultOperation(FilterOperationTypes.EQUAL);
+        } else if (self.getDataFeature().getMember().getDataType() instanceof EnumerationType) {
+            self.setDefaultOperation(FilterOperationTypes.EQUAL);
+        } else if (self.getDataFeature().getMember().getDataType() instanceof BinaryType) {
+            self.setDefaultOperation(FilterOperationTypes.EQUAL);
+        }
+
+        return self;
+    }
+
     public static List<NamedElement> getMissingElementsFromView(TransferObjectType self) {
     	checkLoaded(self);
     	
@@ -1151,10 +1177,73 @@ public class Services {
         self.getFilters().add(dataFilter);
 
         dataFilter.setDataFeature(attrRef.getMember());
-
+        
+        setDefaultFilterOperationType(dataFilter);
         setDefaultIcon(dataFilter);
         dataFilter.setLabel(dataFilter.getEffectiveLabel());
         return dataFilter;
+    }
+
+    public String getFilterOperationTypeCaption(FilterOperationTypes filterOperationType) {
+    	if (filterOperationType == null) {
+    		return "";
+    	} else {
+    		return filterOperationType.getLiteral();
+    	}
+    }
+    
+    public Collection<FilterOperationTypes> getFilterOperationCandidates(DataFilter filter) {
+    	DataMember dataMember = filter.getDataFeature().getMember();
+    	
+    	if (dataMember.getDataType() instanceof StringType) {
+    		return List.of(
+    				FilterOperationTypes.EQUAL, 
+    				FilterOperationTypes.NOT_EQUAL, 
+    				FilterOperationTypes.LIKE, 
+    				FilterOperationTypes.GREATER, 
+    				FilterOperationTypes.GREATER_OR_EQUAL, 
+    				FilterOperationTypes.LESS, 
+    				FilterOperationTypes.LESS_OR_EQUAL, 
+    				FilterOperationTypes.IS_EMPTY, 
+    				FilterOperationTypes.IS_NOT_EMPTY
+    		);
+        } else if (dataMember.getDataType() instanceof NumericType || 
+        		dataMember.getDataType() instanceof TimestampType || 
+        		dataMember.getDataType() instanceof TimeType ||
+        		dataMember.getDataType() instanceof DateType) {
+    		return List.of(
+    				FilterOperationTypes.EQUAL, 
+    				FilterOperationTypes.NOT_EQUAL, 
+    				FilterOperationTypes.GREATER, 
+    				FilterOperationTypes.GREATER_OR_EQUAL, 
+    				FilterOperationTypes.LESS, 
+    				FilterOperationTypes.LESS_OR_EQUAL, 
+    				FilterOperationTypes.IS_EMPTY, 
+    				FilterOperationTypes.IS_NOT_EMPTY
+    		);
+        } else if (dataMember.getDataType() instanceof PasswordType) {
+    		return List.of(
+    				FilterOperationTypes.IS_EMPTY, 
+    				FilterOperationTypes.IS_NOT_EMPTY
+    		);
+        } else if (dataMember.getDataType() instanceof BooleanType) {
+    		return List.of(
+    				FilterOperationTypes.EQUAL, 
+    				FilterOperationTypes.IS_EMPTY, 
+    				FilterOperationTypes.IS_NOT_EMPTY
+    		);
+        } else if (dataMember.getDataType() instanceof EnumerationType) {
+    		return List.of(
+    				FilterOperationTypes.EQUAL, 
+    				FilterOperationTypes.NOT_EQUAL, 
+    				FilterOperationTypes.IS_EMPTY, 
+    				FilterOperationTypes.IS_NOT_EMPTY
+    		);
+        } else if (dataMember.getDataType() instanceof BinaryType) {
+    		return List.of();
+        }
+		return List.of();
+
     }
 
     public static TabularReferenceField addTabularReferenceField(Container self, RelationFeatureReference relRef) {

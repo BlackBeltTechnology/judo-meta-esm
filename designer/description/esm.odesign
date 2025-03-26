@@ -7691,6 +7691,16 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls xsi:type="properties:SelectDescription" name="Filter::PropertiesGroup::DefaultOperationType" labelExpression="Operation type:" helpExpression="The default operation type of of filter. This type is used for permanent filter boxes." valueExpression="aql:self.defaultOperation" candidatesExpression="aql:self.getFilterOperationCandidates()" candidateDisplayExpression="aql:candidate.getFilterOperationTypeCaption()">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::Filter)">
+              <subModelOperations xsi:type="tool_1:Let" variableName="operationType" valueExpression="aql:newValue">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="defaultOperation" valueExpression="var:operationType"/>
+              </subModelOperations>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
+        </controls>
       </groups>
       <groups name="Filter::DataFilter" labelExpression="Filter properties" domainClass="ui::DataFilter" semanticCandidateExpression="aql:self.getFilter()">
         <controls xsi:type="properties:LabelDescription" name="VisualElement::DataFilter::Attribute" labelExpression="Attribute:" helpExpression="The attribute of the transfer object whose value is displayed." valueExpression="aql:self.getFilter().dataFeature.getMember().getFQName() + ' : ' + self.getFilter().dataFeature.getMember().dataType.name">
