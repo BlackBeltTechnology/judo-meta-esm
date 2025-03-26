@@ -968,23 +968,23 @@ public class Services {
     	checkLoaded(self);
     	
     	if (self.getDataFeature().getMember().getDataType() instanceof StringType) {
-            self.setDefaultOperation(FilterOperationTypes.LIKE);
+            self.setDefaultOperation(FilterOperationType.LIKE);
         } else if (self.getDataFeature().getMember().getDataType() instanceof NumericType) {
-            self.setDefaultOperation(FilterOperationTypes.EQUAL);
+            self.setDefaultOperation(FilterOperationType.EQUAL);
         } else if (self.getDataFeature().getMember().getDataType() instanceof TimestampType) {
-            self.setDefaultOperation(FilterOperationTypes.EQUAL);
+            self.setDefaultOperation(FilterOperationType.EQUAL);
         } else if (self.getDataFeature().getMember().getDataType() instanceof TimeType) {
-            self.setDefaultOperation(FilterOperationTypes.EQUAL);
+            self.setDefaultOperation(FilterOperationType.EQUAL);
         } else if (self.getDataFeature().getMember().getDataType() instanceof DateType) {
-            self.setDefaultOperation(FilterOperationTypes.EQUAL);
+            self.setDefaultOperation(FilterOperationType.EQUAL);
         } else if (self.getDataFeature().getMember().getDataType() instanceof PasswordType) {
-            self.setDefaultOperation(FilterOperationTypes.EQUAL);
+            self.setDefaultOperation(FilterOperationType.EQUAL);
         } else if (self.getDataFeature().getMember().getDataType() instanceof BooleanType) {
-            self.setDefaultOperation(FilterOperationTypes.EQUAL);
+            self.setDefaultOperation(FilterOperationType.EQUAL);
         } else if (self.getDataFeature().getMember().getDataType() instanceof EnumerationType) {
-            self.setDefaultOperation(FilterOperationTypes.EQUAL);
+            self.setDefaultOperation(FilterOperationType.EQUAL);
         } else if (self.getDataFeature().getMember().getDataType() instanceof BinaryType) {
-            self.setDefaultOperation(FilterOperationTypes.EQUAL);
+            self.setDefaultOperation(FilterOperationType.EQUAL);
         }
 
         return self;
@@ -1184,7 +1184,7 @@ public class Services {
         return dataFilter;
     }
 
-    public String getFilterOperationTypeCaption(FilterOperationTypes filterOperationType) {
+    public String getFilterOperationTypeCaption(FilterOperationType filterOperationType) {
     	if (filterOperationType == null) {
     		return "";
     	} else {
@@ -1192,52 +1192,52 @@ public class Services {
     	}
     }
     
-    public Collection<FilterOperationTypes> getFilterOperationCandidates(DataFilter filter) {
+    public Collection<FilterOperationType> getFilterOperationCandidates(DataFilter filter) {
     	DataMember dataMember = filter.getDataFeature().getMember();
     	
     	if (dataMember.getDataType() instanceof StringType) {
     		return List.of(
-    				FilterOperationTypes.EQUAL, 
-    				FilterOperationTypes.NOT_EQUAL, 
-    				FilterOperationTypes.LIKE, 
-    				FilterOperationTypes.GREATER, 
-    				FilterOperationTypes.GREATER_OR_EQUAL, 
-    				FilterOperationTypes.LESS, 
-    				FilterOperationTypes.LESS_OR_EQUAL, 
-    				FilterOperationTypes.IS_EMPTY, 
-    				FilterOperationTypes.IS_NOT_EMPTY
+    				FilterOperationType.EQUAL, 
+    				FilterOperationType.NOT_EQUAL, 
+    				FilterOperationType.LIKE, 
+    				FilterOperationType.GREATER, 
+    				FilterOperationType.GREATER_OR_EQUAL, 
+    				FilterOperationType.LESS, 
+    				FilterOperationType.LESS_OR_EQUAL, 
+    				FilterOperationType.IS_EMPTY, 
+    				FilterOperationType.IS_NOT_EMPTY
     		);
         } else if (dataMember.getDataType() instanceof NumericType || 
         		dataMember.getDataType() instanceof TimestampType || 
         		dataMember.getDataType() instanceof TimeType ||
         		dataMember.getDataType() instanceof DateType) {
     		return List.of(
-    				FilterOperationTypes.EQUAL, 
-    				FilterOperationTypes.NOT_EQUAL, 
-    				FilterOperationTypes.GREATER, 
-    				FilterOperationTypes.GREATER_OR_EQUAL, 
-    				FilterOperationTypes.LESS, 
-    				FilterOperationTypes.LESS_OR_EQUAL, 
-    				FilterOperationTypes.IS_EMPTY, 
-    				FilterOperationTypes.IS_NOT_EMPTY
+    				FilterOperationType.EQUAL, 
+    				FilterOperationType.NOT_EQUAL, 
+    				FilterOperationType.GREATER, 
+    				FilterOperationType.GREATER_OR_EQUAL, 
+    				FilterOperationType.LESS, 
+    				FilterOperationType.LESS_OR_EQUAL, 
+    				FilterOperationType.IS_EMPTY, 
+    				FilterOperationType.IS_NOT_EMPTY
     		);
         } else if (dataMember.getDataType() instanceof PasswordType) {
     		return List.of(
-    				FilterOperationTypes.IS_EMPTY, 
-    				FilterOperationTypes.IS_NOT_EMPTY
+    				FilterOperationType.IS_EMPTY, 
+    				FilterOperationType.IS_NOT_EMPTY
     		);
         } else if (dataMember.getDataType() instanceof BooleanType) {
     		return List.of(
-    				FilterOperationTypes.EQUAL, 
-    				FilterOperationTypes.IS_EMPTY, 
-    				FilterOperationTypes.IS_NOT_EMPTY
+    				FilterOperationType.EQUAL, 
+    				FilterOperationType.IS_EMPTY, 
+    				FilterOperationType.IS_NOT_EMPTY
     		);
         } else if (dataMember.getDataType() instanceof EnumerationType) {
     		return List.of(
-    				FilterOperationTypes.EQUAL, 
-    				FilterOperationTypes.NOT_EQUAL, 
-    				FilterOperationTypes.IS_EMPTY, 
-    				FilterOperationTypes.IS_NOT_EMPTY
+    				FilterOperationType.EQUAL, 
+    				FilterOperationType.NOT_EQUAL, 
+    				FilterOperationType.IS_EMPTY, 
+    				FilterOperationType.IS_NOT_EMPTY
     		);
         } else if (dataMember.getDataType() instanceof BinaryType) {
     		return List.of();
