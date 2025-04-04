@@ -751,6 +751,7 @@
       <eOperations name="isTable" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isTag" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isCard" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="getFiltersOwner" eType="#//structure/TransferObjectType"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="masterDetail" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="rowsPerPage" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EIntegerObject"
@@ -846,6 +847,7 @@
     <eClassifiers xsi:type="ecore:EClass" name="Tabular" abstract="true" eSuperTypes="#//ui/VisualElement">
       <eOperations name="getColumnsOwner" eType="#//structure/TransferObjectType"/>
       <eOperations name="unsortAll"/>
+      <eOperations name="getFiltersOwner" eType="#//structure/TransferObjectType"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="columns" upperBound="-1"
           eType="#//ui/Column" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="additionalMaskFeatures"
@@ -858,6 +860,8 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="tableOperations" upperBound="-1"
           eType="#//ui/TableOperation" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="isInlineEditable" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="filters" upperBound="-1"
+          eType="#//ui/Filter" containment="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="SwitchView" abstract="true" eSuperTypes="#//ui/Component">
       <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
@@ -876,6 +880,7 @@
       <eOperations name="isPerformable" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isTag" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
       <eOperations name="isCard" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eOperations name="getFiltersOwner" eType="#//structure/TransferObjectType"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="smallTable" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="false"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="representationComponent"
@@ -1073,6 +1078,55 @@
           eType="#//ui/OperationForm" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="operation" lowerBound="1"
           eType="#//operation/Operation"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Filter" abstract="true" eSuperTypes="#//ui/VisualElement #//ui/AbstractFilterReference">
+      <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eOperations name="moveDown" lowerBound="1" eType="#//ui/Filter"/>
+      <eOperations name="getFilter" lowerBound="1" eType="#//ui/Filter"/>
+      <eOperations name="moveUp" lowerBound="1" eType="#//ui/Filter"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="filterReference" eType="#//ui/FilterReference"
+          containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="fit" lowerBound="1" eType="#//ui/Fit"
+          defaultValueLiteral="LOOSE"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="multiValue" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="false"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="stretch" lowerBound="1"
+          eType="#//ui/Stretch" defaultValueLiteral="NONE"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="col" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          defaultValueLiteral="12"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="range" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="false"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="alwaysShown" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="false"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="row" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          defaultValueLiteral="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="defaultOperation" eType="#//ui/FilterOperationType"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="AbstractFilterReference" abstract="true">
+      <eOperations name="getFilter" lowerBound="1" eType="#//ui/Filter"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="FilterReference" eSuperTypes="#//ui/AbstractFilterReference">
+      <eOperations name="getFilter" lowerBound="1" eType="#//ui/Filter"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="DataFilter" eSuperTypes="#//ui/Filter">
+      <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eOperations name="getName" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+        <eParameters name="element" eType="#//namespace/Element"/>
+      </eOperations>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="dataFeature" lowerBound="1"
+          eType="#//structure/DataFeatureReference"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="FilterOperationType">
+      <eLiterals name="EQUAL"/>
+      <eLiterals name="NOT_EQUAL" value="1"/>
+      <eLiterals name="IS_EMPTY" value="2"/>
+      <eLiterals name="IS_NOT_EMPTY" value="3"/>
+      <eLiterals name="LESS" value="4"/>
+      <eLiterals name="LESS_OR_EQUAL" value="5"/>
+      <eLiterals name="GREATER" value="6"/>
+      <eLiterals name="GREATER_OR_EQUAL" value="7"/>
+      <eLiterals name="LIKE" value="8"/>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>
