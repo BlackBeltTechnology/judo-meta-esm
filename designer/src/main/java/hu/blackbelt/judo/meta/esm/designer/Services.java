@@ -84,6 +84,14 @@ public class Services {
         return result;
     }
 
+    public static EList<AbstractFilterReference> getVisibleFilters(TabularReferenceField self) {
+        UniqueEList<AbstractFilterReference> result = new UniqueEList<>();
+
+        result.addAll(self.getFilters());
+
+        return result;
+    }
+
     public static void buildListeners(Resource resource) {
         boolean adapterAdded = false;
         for (Adapter adapter : resource.eAdapters()) {
@@ -930,6 +938,58 @@ public class Services {
         return self;
     }
 
+    public static DataFilter setDefaultIcon(DataFilter self) {
+    	checkLoaded(self);
+    	
+    	if (self.getDataFeature().getMember().getDataType() instanceof StringType) {
+            self.setIconName("format-size");
+        } else if (self.getDataFeature().getMember().getDataType() instanceof NumericType) {
+            self.setIconName("numeric");
+        } else if (self.getDataFeature().getMember().getDataType() instanceof TimestampType) {
+            self.setIconName("calendar-clock");
+        } else if (self.getDataFeature().getMember().getDataType() instanceof TimeType) {
+            self.setIconName("clock-digital");
+        } else if (self.getDataFeature().getMember().getDataType() instanceof DateType) {
+            self.setIconName("calendar-blank");
+        } else if (self.getDataFeature().getMember().getDataType() instanceof PasswordType) {
+            self.setIconName("form-textbox-password");
+        } else if (self.getDataFeature().getMember().getDataType() instanceof BooleanType) {
+            self.setIconName("toggle-switch");
+        } else if (self.getDataFeature().getMember().getDataType() instanceof EnumerationType) {
+            self.setIconName("format-list-numbered");
+        } else if (self.getDataFeature().getMember().getDataType() instanceof BinaryType) {
+            self.setIconName("file-document-outline");
+        }
+
+        return self;
+    }
+
+    public static DataFilter setDefaultFilterOperationType(DataFilter self) {
+    	checkLoaded(self);
+    	
+    	if (self.getDataFeature().getMember().getDataType() instanceof StringType) {
+            self.setDefaultOperation(FilterOperationType.LIKE);
+        } else if (self.getDataFeature().getMember().getDataType() instanceof NumericType) {
+            self.setDefaultOperation(FilterOperationType.EQUAL);
+        } else if (self.getDataFeature().getMember().getDataType() instanceof TimestampType) {
+            self.setDefaultOperation(FilterOperationType.EQUAL);
+        } else if (self.getDataFeature().getMember().getDataType() instanceof TimeType) {
+            self.setDefaultOperation(FilterOperationType.EQUAL);
+        } else if (self.getDataFeature().getMember().getDataType() instanceof DateType) {
+            self.setDefaultOperation(FilterOperationType.EQUAL);
+        } else if (self.getDataFeature().getMember().getDataType() instanceof PasswordType) {
+            self.setDefaultOperation(FilterOperationType.EQUAL);
+        } else if (self.getDataFeature().getMember().getDataType() instanceof BooleanType) {
+            self.setDefaultOperation(FilterOperationType.EQUAL);
+        } else if (self.getDataFeature().getMember().getDataType() instanceof EnumerationType) {
+            self.setDefaultOperation(FilterOperationType.EQUAL);
+        } else if (self.getDataFeature().getMember().getDataType() instanceof BinaryType) {
+            self.setDefaultOperation(FilterOperationType.EQUAL);
+        }
+
+        return self;
+    }
+
     public static List<NamedElement> getMissingElementsFromView(TransferObjectType self) {
     	checkLoaded(self);
     	
@@ -998,6 +1058,11 @@ public class Services {
                 if (!self.getTable().includesFeature(attr)) {
                     addDataColumn(self.getTable(), attr);
                 }
+
+                if (!self.getTable().includesFeature(attr)) {
+                    addDataFilter(self.getTable(), attr);
+                }
+
             }
         }
 
@@ -1104,6 +1169,83 @@ public class Services {
         return dataColumn;
     }
 
+    public static DataFilter addDataFilter(Tabular self, DataFeatureReference attrRef) {
+    	checkLoaded(self);
+    	checkLoaded(attrRef);
+
+    	DataFilter dataFilter = UiFactory.eINSTANCE.createDataFilter();
+        self.getFilters().add(dataFilter);
+
+        dataFilter.setDataFeature(attrRef.getMember());
+        
+        setDefaultFilterOperationType(dataFilter);
+        setDefaultIcon(dataFilter);
+        dataFilter.setLabel(dataFilter.getEffectiveLabel());
+        return dataFilter;
+    }
+
+    public String getFilterOperationTypeCaption(FilterOperationType filterOperationType) {
+    	if (filterOperationType == null) {
+    		return "";
+    	} else {
+    		return filterOperationType.getLiteral();
+    	}
+    }
+    
+    public Collection<FilterOperationType> getFilterOperationCandidates(DataFilter filter) {
+    	DataMember dataMember = filter.getDataFeature().getMember();
+    	
+    	if (dataMember.getDataType() instanceof StringType) {
+    		return List.of(
+    				FilterOperationType.EQUAL, 
+    				FilterOperationType.NOT_EQUAL, 
+    				FilterOperationType.LIKE, 
+    				FilterOperationType.GREATER, 
+    				FilterOperationType.GREATER_OR_EQUAL, 
+    				FilterOperationType.LESS, 
+    				FilterOperationType.LESS_OR_EQUAL, 
+    				FilterOperationType.IS_EMPTY, 
+    				FilterOperationType.IS_NOT_EMPTY
+    		);
+        } else if (dataMember.getDataType() instanceof NumericType || 
+        		dataMember.getDataType() instanceof TimestampType || 
+        		dataMember.getDataType() instanceof TimeType ||
+        		dataMember.getDataType() instanceof DateType) {
+    		return List.of(
+    				FilterOperationType.EQUAL, 
+    				FilterOperationType.NOT_EQUAL, 
+    				FilterOperationType.GREATER, 
+    				FilterOperationType.GREATER_OR_EQUAL, 
+    				FilterOperationType.LESS, 
+    				FilterOperationType.LESS_OR_EQUAL, 
+    				FilterOperationType.IS_EMPTY, 
+    				FilterOperationType.IS_NOT_EMPTY
+    		);
+        } else if (dataMember.getDataType() instanceof PasswordType) {
+    		return List.of(
+    				FilterOperationType.IS_EMPTY, 
+    				FilterOperationType.IS_NOT_EMPTY
+    		);
+        } else if (dataMember.getDataType() instanceof BooleanType) {
+    		return List.of(
+    				FilterOperationType.EQUAL, 
+    				FilterOperationType.IS_EMPTY, 
+    				FilterOperationType.IS_NOT_EMPTY
+    		);
+        } else if (dataMember.getDataType() instanceof EnumerationType) {
+    		return List.of(
+    				FilterOperationType.EQUAL, 
+    				FilterOperationType.NOT_EQUAL, 
+    				FilterOperationType.IS_EMPTY, 
+    				FilterOperationType.IS_NOT_EMPTY
+    		);
+        } else if (dataMember.getDataType() instanceof BinaryType) {
+    		return List.of();
+        }
+		return List.of();
+
+    }
+
     public static TabularReferenceField addTabularReferenceField(Container self, RelationFeatureReference relRef) {
     	checkLoaded(self);
     	checkLoaded(relRef);
@@ -1130,6 +1272,8 @@ public class Services {
 
         for (DataFeature attr : relRef.getMember().getTarget().getAllAttributes()) {
             addDataColumn(tabularReferenceField, attr);
+            addDataFilter(tabularReferenceField, attr);
+
             /*
             DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
             tabularReferenceField.getColumns().add(dataColumn);
@@ -1315,7 +1459,7 @@ public class Services {
         usages.addAll(EcoreUtil.UsageCrossReferencer.find(self.getInherited(), self.eResource()));
 
         for (EStructuralFeature.Setting use : usages) {
-            if (use.getEObject() instanceof DataField || use.getEObject() instanceof DataColumn || use.getEObject() instanceof Claim) {
+            if (use.getEObject() instanceof DataField || use.getEObject() instanceof DataColumn || use.getEObject() instanceof DataFilter || use.getEObject() instanceof Claim) {
                 EcoreUtil.remove(use.getEObject());
             }
         }
@@ -1395,6 +1539,22 @@ public class Services {
                     }
                 }
             }
+
+            if (use.getEObject() instanceof DataFilter) {
+                DataFilter dataFilter = (DataFilter) use.getEObject();
+                Class owner = ((Tabular)dataFilter.eContainer()).getFiltersOwner();
+
+                if (!(owner.getAllAttributes().contains(self))) {
+                    EcoreUtil.remove(use.getEObject());
+                } else {
+                    if (dataFilter.eContainer() instanceof TransferObjectTable && owner.getAttributes().contains(self)) {
+                    	dataFilter.setDataFeature(self);
+                    } else {
+                    	dataFilter.setDataFeature(self.getInherited());
+                    }
+                }
+            }
+
         }
 
         return self;
@@ -1466,6 +1626,7 @@ public class Services {
             if (use.getEObject() instanceof TabularReferenceField) {
                 TabularReferenceField referenceField = (TabularReferenceField) use.getEObject();
                 Class columnsOwner = referenceField.getColumnsOwner();
+
                 Class owner = (Class)referenceField.getRoot().eContainer();
 
                 if (!(owner.getAllRelations().contains(self))) {
@@ -1483,6 +1644,14 @@ public class Services {
 
                         if (columnsOwner != null && !(columnsOwner.getAllAttributes().contains(dataColumn.getDataFeature().getMember()))) {
                             toRemove.add(column);
+                        }
+                    }
+
+                    for (Filter filter : referenceField.getFilters()) {
+                        DataFilter dataFilter = (DataFilter) filter;
+
+                        if (columnsOwner != null && !(columnsOwner.getAllAttributes().contains(dataFilter.getDataFeature().getMember()))) {
+                            toRemove.add(filter);
                         }
                     }
 
@@ -2148,6 +2317,25 @@ public class Services {
 		return tabular;
     }
 
+    public Tabular fixTabularFilters(Tabular tabular, TransferObjectType type) {
+    	checkLoaded(tabular);
+    	checkLoaded(type);
+
+    	List<Filter> filtersToRemove = new ArrayList<>();
+   		for (Filter filter : tabular.getFilters()) {
+   			DataFilter dataFilter = (DataFilter) filter;
+   			DataFeatureReference dataFeatureReference = 
+   					getDataFeatureReferenceForType(type, dataFilter.getDataFeature().getMember());
+   			if (dataFeatureReference == null) {
+   				filtersToRemove.add(dataFilter);
+   			} else {
+   				dataFilter.setDataFeature(dataFeatureReference);
+   			}
+   		}
+		EcoreUtil.removeAll(filtersToRemove);
+		return tabular;
+    }
+
     public void fixReferences(Component component, TransferObjectType type) {
     	checkLoaded(component);
     	checkLoaded(type);
@@ -2193,6 +2381,7 @@ public class Services {
        	if (component instanceof TabularReferenceField) {
        		TabularReferenceField tabular = (TabularReferenceField) component;
        		fixTabularColumns(tabular, (TransferObjectType) tabular.getRelationFeature().getMember().getTarget());
+       		fixTabularFilters(tabular, (TransferObjectType) tabular.getRelationFeature().getMember().getTarget());
        	}
     }
         
@@ -2494,6 +2683,29 @@ public class Services {
 
     			for (Column col : columns) {
     				tabularReferenceField.getColumns().add(EcoreUtil.copy(col));
+    			}    			
+    		}
+    	}
+    	
+    	return true;
+    }
+
+    public static boolean copyFilters(Tabular self) {
+    	checkLoaded(self);
+
+    	if (self instanceof TabularReferenceField) {
+    		TabularReferenceField tabularReferenceField = (TabularReferenceField) self;
+
+        	List<String> existingFilters = tabularReferenceField.getFilters().stream().map(c -> c.getName()).toList();
+
+    		TransferObjectType transferObjectType = (TransferObjectType) tabularReferenceField.getRelationFeature().getMember().getTarget();
+    		if (transferObjectType.getTable() != null) {
+    			List<Filter> filters = transferObjectType.getTable().getFilters().stream()
+    					.filter(c -> !existingFilters.contains(c.getName()))
+    					.toList();
+
+    			for (Filter col : filters) {
+    				tabularReferenceField.getFilters().add(EcoreUtil.copy(col));
     			}    			
     		}
     	}
