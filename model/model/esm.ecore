@@ -466,6 +466,8 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="applicationTitle" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="supportGuestAccess" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="false"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="menuOrientation" eType="#//ui/MenuOrientation"
+          defaultValueLiteral="VERTICAL"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Claim" eSuperTypes="#//namespace/Element">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="claimType" lowerBound="1"
@@ -1127,6 +1129,10 @@
       <eLiterals name="GREATER" value="6"/>
       <eLiterals name="GREATER_OR_EQUAL" value="7"/>
       <eLiterals name="LIKE" value="8"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="MenuOrientation">
+      <eLiterals name="VERTICAL"/>
+      <eLiterals name="HORIZONTAL" value="1"/>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>

@@ -500,6 +500,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/applicationIcon"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/applicationTitle"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/supportGuestAccess"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//accesspoint/ActorType/menuOrientation"/>
         <genOperations ecoreOperation="esm.ecore#//accesspoint/ActorType/getIdentifierClaim"
             body="if (this.getPrincipal() == null || !this.getPrincipal().isMapped()) return null;&#xA;&#xA;for (Claim claim : this.getClaims()) {&#xA;&#x9;if (claim.getClaimType() == hu.blackbelt.judo.meta.esm.accesspoint.ClaimType.USERNAME) return claim;&#xA;}&#xA;&#xA;for (Claim claim : this.getClaims()) {&#xA;&#x9;if (claim.getClaimType() == hu.blackbelt.judo.meta.esm.accesspoint.ClaimType.EMAIL) return claim;&#xA;}&#xA;&#xA;return null;"/>
         <genOperations ecoreOperation="esm.ecore#//accesspoint/ActorType/isEffectiveAnonymous"
@@ -771,6 +772,10 @@
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/FilterOperationType/GREATER"/>
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/FilterOperationType/GREATER_OR_EQUAL"/>
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/FilterOperationType/LIKE"/>
+      </genEnums>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//ui/MenuOrientation">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/MenuOrientation/VERTICAL"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/MenuOrientation/HORIZONTAL"/>
       </genEnums>
       <genClasses ecoreClass="esm.ecore#//ui/Group">
         <genOperations ecoreOperation="esm.ecore#//ui/Group/getDisplayLabel" body="String label = this.getEffectiveLabel();&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL) label = label + &quot; (H)&quot;;&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.VERTICAL) label = label + &quot; (V)&quot;;&#xA;return label;"/>
