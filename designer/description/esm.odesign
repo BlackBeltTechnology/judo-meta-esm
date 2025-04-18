@@ -6864,6 +6864,16 @@
             </firstModelOperations>
           </initialOperation>
         </controls>
+        <controls xsi:type="properties:RadioDescription" name="ActorType::PropertiesGroup::MenuOrientation" labelExpression="Menu Orientation:" valueExpression="aql:self.menuOrientation" candidatesExpression="aql:Sequence{ui::MenuOrientation::VERTICAL, ui::MenuOrientation::HORIZONTAL}" candidateDisplayExpression="aql:candidate.toString().toLower().toUpperFirst()">
+          <initialOperation>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::ActorType)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="menuOrientation" valueExpression="aql:newValue"/>
+            </firstModelOperations>
+          </initialOperation>
+          <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']">
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
       </groups>
     </categories>
     <categories name="2. Access">
