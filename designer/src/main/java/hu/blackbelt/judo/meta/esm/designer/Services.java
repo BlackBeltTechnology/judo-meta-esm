@@ -2162,10 +2162,20 @@ public class Services {
 
     public List<DataMember> getTypedDataMembers(VisualElement self, java.lang.Class<? extends DataType> dataType) {
     	checkLoaded(self);
+    	
+    	DataMember dm = null; 
+    	if (self instanceof DataField) {
+       		DataField dataField = (DataField) self;
+       		dm = dataField.getDataFeature().getMember();
+    	}
+    	final DataMember dmFinal = dm;
 
     	UniqueEList<DataMember> elist = new UniqueEList<DataMember>();
         elist.addAll(getOwnerTransferObject(self).getAllAttributes().stream()
-        		.filter(a -> dataType.isInstance(a.getDataType())).map(a -> (DataMember) a).collect(Collectors.toList()));
+        		.filter(a -> dataType.isInstance(a.getDataType()))
+        		.filter(a -> dmFinal == null || !a.getName().equals(dmFinal.getName()))
+        		.map(a -> (DataMember) a).collect(Collectors.toList()));
+       
         
         // we are only interested in row operations since table operations rely on the owner's boolean attributes which are already collected above
         if (self instanceof OperationForm operationForm && operationForm.eContainer() instanceof TableOperation tableOperation && tableOperation.isRowOperation()) {
