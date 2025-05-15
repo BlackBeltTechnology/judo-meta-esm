@@ -1134,5 +1134,11 @@
       <eLiterals name="VERTICAL"/>
       <eLiterals name="HORIZONTAL" value="1"/>
     </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="MenuItemOperation" eSuperTypes="#//ui/MenuItem">
+      <eOperations name="getOperationName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eOperations name="getTargetName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eOperations name="getEffectiveLabel" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="operation" eType="#//operation/Operation"/>
+    </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>

@@ -1136,6 +1136,16 @@
           <genParameters ecoreParameter="esm.ecore#//ui/DataFilter/includesFeature/element"/>
         </genOperations>
       </genClasses>
+      <genClasses ecoreClass="esm.ecore#//ui/MenuItemOperation">
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//ui/MenuItemOperation/operation"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/MenuItemOperation/getOperationName"
+            body="return  this.getOperation().getFQName();"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/MenuItemOperation/getTargetName"
+            body="return &quot;&quot;;"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/MenuItemOperation/getEffectiveLabel"
+            body="if (this.getLabel() == null || this.getLabel().equals(&quot;&quot;)) {&#xA;&#x9;return this.getOperation().getName().substring(0, 1).toUpperCase() + this.getOperation().getName().substring(1);&#xA;} else {&#xA;&#x9;return this.getLabel();&#xA;}"/>
+      </genClasses>
     </nestedGenPackages>
   </genPackages>
 </genmodel:GenModel>

@@ -2517,7 +2517,60 @@ public class Services {
     	return ret;    	    	
     }
     
-    
+
+    public List<Operation> getSelectableMenuItemOperations(MenuItem menuItem) {
+    	checkLoaded(menuItem);
+
+//    	// Original acceleo: aql:self.eContainer().oclAsType(accesspoint::ActorType).menuItems->filter(ui::MenuItemGroup)->sortedBy(i | i.getEffectiveLabel())->prepend(null)
+//    	List<MenuItemGroup> descendants = getAllDescendantsGroup(menuItem);
+//    		
+//    	@SuppressWarnings({ "unchecked", "rawtypes" })
+//		EList<MenuItemGroup> ret = new BasicEList(((ActorType) menuItem.eContainer()).getMenuItems().stream()
+//    		.filter(m -> m instanceof MenuItemGroup)
+//    		.filter(m -> !descendants.contains(m))
+//    		.sorted(Comparator.comparing(MenuItem::getEffectiveLabel)).collect(Collectors.toList()));
+//    	return ret;    	    	
+//    	return null;
+    	
+    	List<Operation> ret = new UniqueEList<>();
+
+    	
+    	EList<EObject> references = getAllInstancesOf(self, MeasurePackage.eINSTANCE.getEClassifier("MeasuredType"));
+        Iterator<EObject> iter = references.iterator();
+
+        while (iter.hasNext()) {
+            MeasuredType reference = (MeasuredType)iter.next();
+
+            if (reference.getStoreUnit() != null && reference.getStoreUnit().isIdentical(self)) {
+                return true;
+            }
+        }
+
+    	
+    	
+    	Set<Operation> existingOps = self.getTableOperations().stream()
+       			.filter(f -> f.isIsBulk())
+       			.map(f -> f.getOperationForm().getOperationReference().getMember()).collect(Collectors.toSet());
+
+       	TransferObjectType owner = (TransferObjectType) self.getRoot().eContainer();
+       	if (self instanceof TransferObjectTable) {
+           	ret.addAll(self.getColumnsOwner().getAllOperations().stream()
+           			.filter(o -> o.getOperationType() == OperationType.INSTANCE || o.getOperationType() == OperationType.MAPPED)
+           			.filter(o -> o.getInput() == null && o.getOutput() == null)
+           			.filter(o -> !existingOps.contains(o)).collect(Collectors.toSet()));       		
+       	}
+       	if (self instanceof TabularReferenceField) {
+           	ret.addAll(self.getColumnsOwner().getAllOperations().stream()
+           			.filter(o -> o.getOperationType() == OperationType.INSTANCE || o.getOperationType() == OperationType.MAPPED)
+           			.filter(o -> o.getInput() == null && o.getOutput() == null)
+           			.filter(o -> !existingOps.contains(o)).collect(Collectors.toSet()));       		
+
+       	}
+       	return ret;           	
+
+    	
+    }
+
     
     public List<Access> getSelectableOutputNavigationAccesses(OperationForm operationForm) {
     	checkLoaded(operationForm);
