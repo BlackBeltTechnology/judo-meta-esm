@@ -2153,6 +2153,10 @@ public class Services {
     		MenuItem menuItem = (MenuItem) self;
     		ActorType actorType = (ActorType) menuItem.eContainer();
     		return actorType.getPrincipal();
+    	} else if (self instanceof MenuItemOperation) {
+    		MenuItemOperation menuItem = (MenuItemOperation) self;
+    		ActorType actorType = (ActorType) menuItem.eContainer();
+    		return actorType.getPrincipal();
     	} else if (self instanceof TableOperation) {
     		TableOperation tableOperation = (TableOperation) self;
     		return (TransferObjectType) ((Component) tableOperation.eContainer()).getRoot().eContainer();
@@ -2171,12 +2175,14 @@ public class Services {
     	final DataMember dmFinal = dm;
 
     	UniqueEList<DataMember> elist = new UniqueEList<DataMember>();
-        elist.addAll(getOwnerTransferObject(self).getAllAttributes().stream()
-        		.filter(a -> dataType.isInstance(a.getDataType()))
-        		.filter(a -> dmFinal == null || !a.getName().equals(dmFinal.getName()))
-        		.map(a -> (DataMember) a).collect(Collectors.toList()));
-       
-        
+    	TransferObjectType transfer = getOwnerTransferObject(self);
+    	if (transfer != null) {    		
+            elist.addAll(transfer.getAllAttributes().stream()
+            		.filter(a -> dataType.isInstance(a.getDataType()))
+            		.filter(a -> dmFinal == null || !a.getName().equals(dmFinal.getName()))
+            		.map(a -> (DataMember) a).collect(Collectors.toList()));
+    	}
+
         // we are only interested in row operations since table operations rely on the owner's boolean attributes which are already collected above
         if (self instanceof OperationForm operationForm && operationForm.eContainer() instanceof TableOperation tableOperation && tableOperation.isRowOperation()) {
         	Tabular tabular = (Tabular) tableOperation.eContainer();
@@ -2399,8 +2405,11 @@ public class Services {
     	checkLoaded(self);
 
     	UniqueEList<DataMember> elist = new UniqueEList<DataMember>();
-        elist.addAll(getOwnerTransferObject(self).getAllAttributes().stream()
-        		.map(a -> (DataMember) a).collect(Collectors.toList()));
+    	TransferObjectType transfer = getOwnerTransferObject(self);
+    	if (transfer != null) {
+            elist.addAll(transfer.getAllAttributes().stream()
+            		.map(a -> (DataMember) a).collect(Collectors.toList()));    		
+    	}
         return elist;    	
     }
 
@@ -2408,8 +2417,13 @@ public class Services {
     	checkLoaded(self);
 
     	UniqueEList<RelationFeature> elist = new UniqueEList<RelationFeature>();
-        elist.addAll(getOwnerTransferObject(self).getAllRelations().stream()
-        		.collect(Collectors.toList()));
+
+    	TransferObjectType transfer = getOwnerTransferObject(self);
+    	if (transfer != null) {
+        	elist.addAll(transfer.getAllRelations().stream()
+            		.collect(Collectors.toList()));    		
+    	}
+
         return elist;	
     }
     
@@ -2417,8 +2431,12 @@ public class Services {
     	checkLoaded(self);
 
     	UniqueEList<Operation> elist = new UniqueEList<Operation>();
-        elist.addAll(getOwnerTransferObject(self).getAllOperations().stream()
-        		.collect(Collectors.toList()));
+    	TransferObjectType transfer = getOwnerTransferObject(self);
+    	if (transfer != null) {
+            elist.addAll(transfer.getAllOperations().stream()
+            		.collect(Collectors.toList()));    		
+    	}
+    	
         return elist;	
     }
 
@@ -2517,7 +2535,33 @@ public class Services {
     	return ret;    	    	
     }
     
-    
+
+    public List<Operation> getSelectableMenuItemOperations(Model model) {
+    	checkLoaded(model);
+
+      	List<Operation> ret = new UniqueEList<>();
+    	
+    	EList<EObject> references = getAllInstancesOf(model, StructurePackage.eINSTANCE.getEClassifier("TransferObjectType"));
+        Iterator<EObject> iter = references.iterator();
+
+        while (iter.hasNext()) {
+            TransferObjectType transfer = (TransferObjectType)iter.next();
+            ret.addAll(transfer.getAllOperations().stream()
+   			.filter(o -> o.getOperationType() == OperationType.STATIC).toList());
+        }
+
+    	for (TransferObjectType transferObjectType : getAllInstancesOf(model, AccesspointPackage.eINSTANCE.getEClassifier("Access"))
+			.stream().map(v -> (Access) v)
+			.filter(a -> a.getUpper() > 0)
+			.filter(a -> a.getTarget() instanceof TransferObjectType)
+			.map(a -> (TransferObjectType) a.getTarget())
+			.toList()) {
+            ret.addAll(transferObjectType.getAllOperations().stream()
+   			.filter(o -> o.getOperationType() == OperationType.INSTANCE).toList());    		
+    	}
+       	return ret;           	
+    }
+
     
     public List<Access> getSelectableOutputNavigationAccesses(OperationForm operationForm) {
     	checkLoaded(operationForm);
