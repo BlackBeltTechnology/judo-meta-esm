@@ -1144,7 +1144,7 @@
         <genOperations ecoreOperation="esm.ecore#//ui/MenuItemOperation/getTargetName"
             body="return &quot;&quot;;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/MenuItemOperation/getEffectiveLabel"
-            body="if (this.getLabel() == null || this.getLabel().equals(&quot;&quot;)) {&#xA;&#x9;return this.getOperation().getName().substring(0, 1).toUpperCase() + this.getOperation().getName().substring(1);&#xA;} else {&#xA;&#x9;return this.getLabel();&#xA;}"/>
+            body="if (this.getLabel() == null || this.getLabel().equals(&quot;&quot;)) {&#xA;&#x9;return this.getOperation().getMember().getName().substring(0, 1).toUpperCase() + this.getOperation().getMember().getName().substring(1);&#xA;} else {&#xA;&#x9;return this.getLabel();&#xA;}"/>
       </genClasses>
     </nestedGenPackages>
   </genPackages>
