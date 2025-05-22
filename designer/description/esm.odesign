@@ -8369,8 +8369,8 @@
         </controls>
         <controls xsi:type="properties:SelectDescription" name="MenuOperationItem::PropertiesGroup::TransferObjectType" labelExpression="Transfer object which used to call operation from" helpExpression="Operation to on on access's instance" valueExpression="aql:self.targetTransferObjectType" candidatesExpression="aql:self.getSelectableMenuItemOperationTransferObjects()" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
           <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::OperationForm)">
-              <subModelOperations xsi:type="tool_1:SetValue" featureName="postCallAccessNavigation" valueExpression="var:newValue"/>
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::TransferObjectType)">
+              <subModelOperations xsi:type="tool_1:SetValue" featureName="targetTransferObjectType" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
           <style labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']" labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"/>
