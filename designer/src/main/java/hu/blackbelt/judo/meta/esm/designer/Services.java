@@ -2535,33 +2535,6 @@ public class Services {
     	return ret;    	    	
     }
     
-
-    public List<Operation> getSelectableMenuItemOperations(Model model) {
-    	checkLoaded(model);
-
-      	List<Operation> ret = new UniqueEList<>();
-    	
-    	EList<EObject> references = getAllInstancesOf(model, StructurePackage.eINSTANCE.getEClassifier("TransferObjectType"));
-        Iterator<EObject> iter = references.iterator();
-
-        while (iter.hasNext()) {
-            TransferObjectType transfer = (TransferObjectType)iter.next();
-            ret.addAll(transfer.getAllOperations().stream()
-   			.filter(o -> o.getOperationType() == OperationType.STATIC).toList());
-        }
-
-    	for (TransferObjectType transferObjectType : getAllInstancesOf(model, AccesspointPackage.eINSTANCE.getEClassifier("Access"))
-			.stream().map(v -> (Access) v)
-			.filter(a -> a.getUpper() > 0)
-			.filter(a -> a.getTarget() instanceof TransferObjectType)
-			.map(a -> (TransferObjectType) a.getTarget())
-			.toList()) {
-            ret.addAll(transferObjectType.getAllOperations().stream()
-   			.filter(o -> o.getOperationType() == OperationType.INSTANCE).toList());    		
-    	}
-       	return ret;           	
-    }
-
     
     public List<Access> getSelectableOutputNavigationAccesses(OperationForm operationForm) {
     	checkLoaded(operationForm);
@@ -2580,6 +2553,47 @@ public class Services {
 			.toList());
 
     	return ret;    	    	
+    }
+
+    public List<Access> getSelectableMenuItemOperationAccesses(MenuItemOperation menuItemOperation) {
+    	checkLoaded(menuItemOperation);
+
+    	List<Access> ret = new UniqueEList<>();
+    	ret.add(null);
+    	ret.addAll(getAllInstancesOf(getModel(menuItemOperation), AccesspointPackage.eINSTANCE.getEClassifier("Access"))
+			.stream().map(v -> (Access) v)
+			.filter(a -> a.getUpper() > 0)
+			.filter(a -> a.getTarget() instanceof TransferObjectType).toList());
+    	return ret;    	    	
+    }
+
+    public List<TransferObjectType> getSelectableMenuItemOperationTransferObjects(MenuItemOperation menuItemOperation) {
+    	checkLoaded(menuItemOperation);
+    	List<TransferObjectType> ret = new UniqueEList<>();
+
+    	if (menuItemOperation.getTargetAccess() != null) {
+        	ret.add((TransferObjectType) menuItemOperation.getTargetAccess().getTarget());
+    	} else {
+        	ret.addAll(getAllInstancesOf(getModel(menuItemOperation), StructurePackage.eINSTANCE.getEClassifier("TransferObjectType")).stream().map(t -> (TransferObjectType) t).toList());
+    		
+    	}       	
+    	return ret;    	    	
+    }
+
+    
+    public List<Operation> getSelectableMenuItemOperations(MenuItemOperation menuItemOperation) {
+    	checkLoaded(menuItemOperation);
+
+      	List<Operation> ret = new UniqueEList<>();
+      	
+      	if (menuItemOperation.getTargetAccess() != null) {
+          	ret.addAll(menuItemOperation.getTargetTransferObjectType().getAllOperations().stream()
+    			.filter(o -> o.getOperationType() == OperationType.INSTANCE).toList()); 
+      	} else {
+      		ret.addAll(menuItemOperation.getTargetTransferObjectType().getAllOperations().stream()
+          		.filter(o -> o.getOperationType() == OperationType.STATIC).toList());
+      	}
+      	return ret;
     }
 
     

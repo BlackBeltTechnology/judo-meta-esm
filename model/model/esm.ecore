@@ -1138,7 +1138,13 @@
       <eOperations name="getOperationName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="getTargetName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="getEffectiveLabel" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="operation" eType="#//operation/Operation"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="operationForm" lowerBound="1"
+          eType="#//ui/OperationForm" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="targetOperation" lowerBound="1"
+          eType="#//operation/Operation"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="targetAccess" eType="#//accesspoint/Access"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="targetTransferObjectType"
+          lowerBound="1" eType="#//structure/TransferObjectType"/>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>

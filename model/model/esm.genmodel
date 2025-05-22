@@ -1137,14 +1137,20 @@
         </genOperations>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//ui/MenuItemOperation">
+        <genFeatures children="true" createChild="true" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//ui/MenuItemOperation/operationForm"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference esm.ecore#//ui/MenuItemOperation/operation"/>
+            ecoreFeature="ecore:EReference esm.ecore#//ui/MenuItemOperation/targetOperation"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//ui/MenuItemOperation/targetAccess"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//ui/MenuItemOperation/targetTransferObjectType"/>
         <genOperations ecoreOperation="esm.ecore#//ui/MenuItemOperation/getOperationName"
-            body="return  this.getOperation().getFQName();"/>
+            body="return  this.getTargetOperation().getFQName();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/MenuItemOperation/getTargetName"
             body="return &quot;&quot;;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/MenuItemOperation/getEffectiveLabel"
-            body="if (this.getLabel() == null || this.getLabel().equals(&quot;&quot;)) {&#xA;&#x9;return this.getOperation().getMember().getName().substring(0, 1).toUpperCase() + this.getOperation().getMember().getName().substring(1);&#xA;} else {&#xA;&#x9;return this.getLabel();&#xA;}"/>
+            body="if (this.getLabel() == null || this.getLabel().equals(&quot;&quot;)) {&#xA;&#x9;if (this.getTargetOperation() != null) {&#xA;&#x9;&#x9;return this.getTargetOperation().getMember().getName().substring(0, 1).toUpperCase() + this.getTargetOperation().getMember().getName().substring(1);&#xA;&#x9;}&#xA;    return &quot;&quot;;&#xA;} else {&#xA;&#x9;return this.getLabel();&#xA;}"/>
       </genClasses>
     </nestedGenPackages>
   </genPackages>
