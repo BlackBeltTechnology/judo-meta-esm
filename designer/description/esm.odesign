@@ -8357,8 +8357,8 @@
         </controls>
         <controls xsi:type="properties:SelectDescription" name="MenuOperationItem::PropertiesGroup::Access" labelExpression="Instance operation of access target:" helpExpression="Operation called from access's target instence" valueExpression="aql:self.targetAccess" candidatesExpression="aql:self.getSelectableMenuItemOperationAccesses()" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
           <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(accesspoint::Access)">
-              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.target &lt;> newValue.target">
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::MenuItemOperation)">
+              <subModelOperations xsi:type="tool_1:If" conditionExpression="aql:self.targetAccess.target &lt;> newValue.target">
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="targetOperation" valueExpression="aql:null"/>
                 <subModelOperations xsi:type="tool_1:SetValue" featureName="targetTransferObjectType" valueExpression="aql:newValue.target"/>
               </subModelOperations>
@@ -8369,7 +8369,7 @@
         </controls>
         <controls xsi:type="properties:SelectDescription" name="MenuOperationItem::PropertiesGroup::TransferObjectType" labelExpression="Transfer object which used to call operation from" helpExpression="Operation to on on access's instance" valueExpression="aql:self.targetTransferObjectType" candidatesExpression="aql:self.getSelectableMenuItemOperationTransferObjects()" candidateDisplayExpression="aql:if candidate &lt;> null then candidate.name else '' endif">
           <initialOperation>
-            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(structure::TransferObjectType)">
+            <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::MenuItemOperation)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="targetTransferObjectType" valueExpression="var:newValue"/>
             </firstModelOperations>
           </initialOperation>
@@ -8379,6 +8379,7 @@
           <initialOperation>
             <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:self.oclAsType(ui::MenuItemOperation)">
               <subModelOperations xsi:type="tool_1:SetValue" featureName="targetOperation" valueExpression="var:newValue"/>
+              <subModelOperations xsi:type="tool_1:Let" variableName="dummy" valueExpression="aql:self.updateOperartionMenuItemOperationName(newValue)"/>
             </firstModelOperations>
           </initialOperation>
         </controls>

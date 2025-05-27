@@ -2586,6 +2586,10 @@ public class Services {
 
       	List<Operation> ret = new UniqueEList<>();
       	
+      	if (menuItemOperation.getTargetTransferObjectType() == null) {
+      		return ret;
+      	}
+      	
       	if (menuItemOperation.getTargetAccess() != null) {
           	ret.addAll(menuItemOperation.getTargetTransferObjectType().getAllOperations().stream()
     			.filter(o -> o.getOperationType() == OperationType.INSTANCE).toList()); 
@@ -2596,6 +2600,11 @@ public class Services {
       	return ret;
     }
 
+    public boolean updateOperartionMenuItemOperationName(MenuItemOperation menuItemOperation, Operation operation) {
+    	menuItemOperation.getOperationForm().setName(operation.getName());
+    	menuItemOperation.getOperationForm().setOperation(operation.getName());
+    	return true;
+    }
     
     public static TableOperation operationToTableOperation(OperationReference opRef, boolean isBulk) {
     	checkLoaded(opRef);
