@@ -66,7 +66,7 @@ public class EsmValidationUITest {
 
     private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
         try {
-            log.debug("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
+            log.info("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
             Assertions.assertTrue(esmModel.isValid());
             try (BufferedSlf4jLogger bufferedLog = new BufferedSlf4jLogger(log)) {
                 EsmEpsilonValidator.validateEsm(bufferedLog, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
@@ -740,4 +740,122 @@ public class EsmValidationUITest {
         ),
         null);
     }
+
+    // OperationTable Validations
+
+    // TransferObjectTable contains non-static table operations
+    // TransferObjectTable contains static row action
+
+    @Test
+    void testTransferObjectTableContainsNotAcceptableTableOperations() throws Exception {
+        StringType str = newStringTypeBuilder().withName("String").withMaxLength(124).build();
+
+        DataMember attrNameB = newDataMemberBuilder().withName("attrName").withDataType(str).withMemberType(MemberType.STORED).build();
+        Operation operationB = newOperationBuilder().withName("operationB").withOperationType(OperationType.INSTANCE).withBody("// no body").withBinding("").build();
+        EntityType b = newEntityTypeBuilder()
+                .withName("B")
+                .withAttributes(attrNameB)
+                .withOperations(operationB)
+                .build();
+        useEntityType(b)
+                .withMapping(newMappingBuilder().withTarget(b).build()).build();
+
+
+        DataMember attrNameA = newDataMemberBuilder().withName("attrName").withDataType(str).withMemberType(MemberType.STORED).build();
+        Operation operationA = newOperationBuilder().withName("operationA").withOperationType(OperationType.INSTANCE).withBody("// no body").withBinding("").build();
+        OneWayRelationMember bs = newOneWayRelationMemberBuilder()
+                .withName("bs")
+                .withTarget(b)
+                .withMemberType(MemberType.STORED)
+                .withRelationKind(RelationKind.ASSOCIATION)
+                .withLower(0)
+                .withUpper(-1)
+                .build();
+
+        EntityType a = newEntityTypeBuilder()
+                .withName("A")
+                .withAttributes(attrNameA)
+                .withOperations(operationA)
+                .withRelations(bs)
+                .build();
+        useEntityType(a)
+                .withMapping(newMappingBuilder().withTarget(a).build()).withAttributes(attrNameA).withRelations(bs).withOperations(operationA).build();
+
+        DataMember attrNameTB = newDataMemberBuilder().withName("attrName").withDataType(str).withMemberType(MemberType.MAPPED).withBinding(attrNameB).build();
+        Operation mappedBOperationTB = newOperationBuilder().withName("mappedBOperation").withOperationType(OperationType.MAPPED).withBinding("operationB").build();
+        Operation instanceBOperationTB = newOperationBuilder().withName("instanceBOperation").withOperationType(OperationType.INSTANCE).withBinding("").withBody("// no body").build();
+        Operation staticBOperationTB = newOperationBuilder().withName("staticBOperation").withOperationType(OperationType.STATIC).withBinding("").withBody("// no body").build();
+        TransferObjectType tb = newTransferObjectTypeBuilder()
+                .withName("TB")
+                .withMapping(newMappingBuilder().withTarget(b).build()) // <<mapping>>
+                .withAttributes(
+                        attrNameTB
+                )
+                .withOperations(
+                        mappedBOperationTB,
+                        instanceBOperationTB,
+                        staticBOperationTB
+                )
+                .build();
+
+        DataMember attrNameTA = newDataMemberBuilder().withName("attrName").withDataType(str).withMemberType(MemberType.MAPPED).withBinding(attrNameA).build();
+        Operation mappedAOperationTA = newOperationBuilder().withName("mappedAOperation").withOperationType(OperationType.MAPPED).withBinding("operationA").build();
+        Operation instanceAOperationTA = newOperationBuilder().withName("instanceAOperation").withOperationType(OperationType.INSTANCE).withBinding("").withBody("// no body").build();
+        Operation staticAOperationTA = newOperationBuilder().withName("staticAOperation").withOperationType(OperationType.STATIC).withBinding("").withBody("// no body").build();
+
+        TransferObjectType ta = newTransferObjectTypeBuilder()
+                .withName("TA")
+                .withMapping(newMappingBuilder().withTarget(a).build())
+                .withAttributes(
+                        attrNameTA
+                )
+                .withOperations(
+                        mappedAOperationTA,
+                        instanceAOperationTA,
+                        staticAOperationTA
+                )
+                .withRelations(
+                        newOneWayRelationMemberBuilder()
+                                .withName("bs")
+                                .withTarget(tb)
+                                .withBinding(bs)
+                                .withMemberType(MemberType.MAPPED)
+                                .withRelationKind(RelationKind.AGGREGATION)
+                                .withLower(0)
+                                .withUpper(-1)
+                                .build()
+                )
+                .build();
+
+        ActorType actor = newActorTypeBuilder()
+                .withName("Actor")
+                .withKind(ActorKind.HUMAN)
+                .withAccesses(
+                        newAccessBuilder()
+                                .withName("as")
+                                .withTarget(ta)
+                                .withLower(0)
+                                .withUpper(-1)
+                                .build()
+                )
+                .build();
+
+
+
+
+        Model model = newModelBuilder()
+                .withName("DiagramModel")
+                .withElements(Arrays.asList(a, b, ta, tb, actor, str))
+                .build();
+
+
+
+
+
+        esmModel.addContent(model);
+        runEpsilon(List.of("gg"),
+                List.of("gg"));
+
+    }
+
 }
