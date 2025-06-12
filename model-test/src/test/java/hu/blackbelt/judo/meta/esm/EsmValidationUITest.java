@@ -750,6 +750,198 @@ public class EsmValidationUITest {
     void testTransferObjectTableContainsNotAcceptableTableOperations() throws Exception {
         StringType str = newStringTypeBuilder().withName("String").withMaxLength(124).build();
 
+        DataMember attrNameA = newDataMemberBuilder().withName("attrName").withDataType(str).withMemberType(MemberType.STORED).build();
+        Operation operationA = newOperationBuilder().withName("operationA").withOperationType(OperationType.INSTANCE).withBody("// no body").withBinding("").build();
+
+        EntityType a = newEntityTypeBuilder()
+                .withName("A")
+                .withAttributes(attrNameA)
+                .withOperations(operationA)
+                .build();
+        useEntityType(a)
+                .withMapping(newMappingBuilder().withTarget(a).build()).withAttributes(attrNameA).withOperations(operationA).build();
+
+        DataMember attrNameTA = newDataMemberBuilder().withName("attrName").withDataType(str).withMemberType(MemberType.MAPPED).withBinding(attrNameA).build();
+        Operation mappedAOperationTA = newOperationBuilder().withName("mappedAOperation").withOperationType(OperationType.MAPPED).withBinding("operationA").build();
+        Operation instanceAOperationTA = newOperationBuilder().withName("instanceAOperation").withOperationType(OperationType.INSTANCE).withBinding("").withBody("// no body").build();
+        Operation staticAOperationTA = newOperationBuilder().withName("staticAOperation").withOperationType(OperationType.STATIC).withBinding("").withBody("// no body").build();
+
+        TransferObjectType ta = newTransferObjectTypeBuilder()
+                .withName("TA")
+                .withMapping(newMappingBuilder().withTarget(a).build())
+                .withAttributes(
+                        attrNameTA
+                )
+                .withOperations(
+                        mappedAOperationTA,
+                        instanceAOperationTA,
+                        staticAOperationTA
+                )
+                .build();
+
+        ActorType actor = newActorTypeBuilder()
+                .withName("Actor")
+                .withKind(ActorKind.HUMAN)
+                .withAccesses(
+                        newAccessBuilder()
+                                .withName("as")
+                                .withTarget(ta)
+                                .withLower(0)
+                                .withUpper(-1)
+                                .build()
+                )
+                .build();
+
+
+        // UI
+        OperationForm mappedAOperationTAForm = newOperationFormBuilder().withName(mappedAOperationTA.getName()).withOperation(mappedAOperationTA.getName()).withLabel("mappedAOperationTA").build();
+        OperationForm instanceAOperationTAForm = newOperationFormBuilder().withName(instanceAOperationTA.getName()).withOperation(instanceAOperationTA.getName()).withLabel("instanceAOperationTA").build();
+        OperationForm staticAOperationTAForm = newOperationFormBuilder().withName(staticAOperationTA.getName()).withOperation(staticAOperationTA.getName()).withLabel("staticAOperationTB").build();
+
+        OperationForm mappedAOperationTAFormForRow = newOperationFormBuilder().withName(mappedAOperationTA.getName() + "ForRow").withOperation(mappedAOperationTA.getName()).withLabel("mappedAOperationTAForRow").build();
+        OperationForm instanceAOperationTAFormForRow = newOperationFormBuilder().withName(instanceAOperationTA.getName() + "ForRow").withOperation(instanceAOperationTA.getName()).withLabel("instanceAOperationTAForRow").build();
+        OperationForm staticAOperationTAFormForRow = newOperationFormBuilder().withName(staticAOperationTA.getName() + "ForRow").withOperation(staticAOperationTA.getName()).withLabel("staticAOperationTAForRow").build();
+
+        // B Form and Table
+        ta.setView(newTransferObjectViewBuilder()
+                .withName("TAView")
+                .withComponents(newDataFieldBuilder().withName("attrName").withDataFeature(attrNameTA).build())
+                .build()
+        );
+        ta.setTable(newTransferObjectTableBuilder().withName("TATable")
+                .withColumns(newDataColumnBuilder().withName("attrName").withDataFeature(attrNameTA).build())
+                .withTableOperations(
+                        newTableOperationBuilder().withName("mappedAOperationTATableOp").withOperation(mappedAOperationTA).withOperationForm(mappedAOperationTAForm).build(),
+                        newTableOperationBuilder().withName("instanceAOperationTATableOp").withOperation(instanceAOperationTA).withOperationForm(instanceAOperationTAForm).build(),
+                        newTableOperationBuilder().withName("staticAOperationTATableOp").withOperation(staticAOperationTA).withOperationForm(staticAOperationTAForm).build()
+                )
+                .withRowOperations(
+                        newTableOperationBuilder().withName("mappedAOperationTATableOpForRow").withOperation(mappedAOperationTA).withOperationForm(mappedAOperationTAFormForRow).build(),
+                        newTableOperationBuilder().withName("instanceAOperationTATableOpForRow").withOperation(instanceAOperationTA).withOperationForm(instanceAOperationTAFormForRow).build(),
+                        newTableOperationBuilder().withName("staticAOperationTATableOpForRow").withOperation(staticAOperationTA).withOperationForm(staticAOperationTAFormForRow).build()
+                )
+                .build()
+        );
+
+        Model model = newModelBuilder()
+                .withName("Model")
+                .withElements(Arrays.asList(a, ta, actor, str))
+                .build();
+
+        esmModel.addContent(model);
+        runEpsilon(ImmutableList.of(
+                        "TransferObjectTableHasStaticTableOperation|In table \"TATable\", the operation \"mappedAOperation\" must be STATIC.",
+                        "TransferObjectTableHasStaticTableOperation|In table \"TATable\", the operation \"instanceAOperation\" must be STATIC.",
+                        "TabularHasInstanceOrMappedRowOperation|For the tabular \"TATable\", the row operation \"staticAOperationForRow\" must be of type INSTANCE or MAPPED."
+                ),
+                null);
+
+    }
+
+    @Test
+    void testTransferObjectTableContainsNotAcceptableBULKTableOperations() throws Exception {
+        StringType str = newStringTypeBuilder().withName("String").withMaxLength(124).build();
+
+        DataMember attrInput = newDataMemberBuilder()
+                .withName("attr")
+                .withDataType(str)
+                .withMemberType(MemberType.TRANSIENT)
+                .build();
+        TransferObjectType input = newTransferObjectTypeBuilder()
+                .withName("Input")
+                .withAttributes(
+                        attrInput
+                )
+                .build();
+
+        DataMember attrNameA = newDataMemberBuilder().withName("attrName").withDataType(str).withMemberType(MemberType.STORED).build();
+        Operation operationA = newOperationBuilder().withName("operationA").withOperationType(OperationType.INSTANCE).withBody("// no body").withBinding("").build();
+
+        EntityType a = newEntityTypeBuilder()
+                .withName("A")
+                .withAttributes(attrNameA)
+                .withOperations(operationA)
+                .build();
+        useEntityType(a)
+                .withMapping(newMappingBuilder().withTarget(a).build()).withAttributes(attrNameA).withOperations(operationA).build();
+
+        DataMember attrNameTA = newDataMemberBuilder().withName("attrName").withDataType(str).withMemberType(MemberType.MAPPED).withBinding(attrNameA).build();
+        Operation mappedAOperationTA = newOperationBuilder().withName("mappedAOperation").withOperationType(OperationType.MAPPED).withBinding("operationA").build();
+        Operation instanceAOperationTA = newOperationBuilder().withName("instanceAOperation").withOperationType(OperationType.INSTANCE).withBinding("").withBody("// no body").build();
+        Operation staticAOperationTA = newOperationBuilder().withName("staticAOperation").withOperationType(OperationType.STATIC).withBinding("").withBody("// no body").build();
+        Operation instanceAOperationWithInputTA = newOperationBuilder().withName("instanceAOperationWithInput").withOperationType(OperationType.INSTANCE).withBinding("").withInput(newParameterBuilder().withInput(input).withTarget(input).withName("input").build()).withBody("// no body").build();
+
+        TransferObjectType ta = newTransferObjectTypeBuilder()
+                .withName("TA")
+                .withMapping(newMappingBuilder().withTarget(a).build())
+                .withAttributes(
+                        attrNameTA
+                )
+                .withOperations(
+                        mappedAOperationTA,
+                        instanceAOperationTA,
+                        staticAOperationTA
+                        , instanceAOperationWithInputTA
+                )
+                .build();
+
+        ActorType actor = newActorTypeBuilder()
+                .withName("Actor")
+                .withKind(ActorKind.HUMAN)
+                .withAccesses(
+                        newAccessBuilder()
+                                .withName("as")
+                                .withTarget(ta)
+                                .withLower(0)
+                                .withUpper(-1)
+                                .build()
+                )
+                .build();
+
+
+        // UI
+        OperationForm mappedAOperationTAForm = newOperationFormBuilder().withName(mappedAOperationTA.getName()).withOperation(mappedAOperationTA.getName()).withLabel("mappedAOperationTA").build();
+        OperationForm instanceAOperationTAForm = newOperationFormBuilder().withName(instanceAOperationTA.getName()).withOperation(instanceAOperationTA.getName()).withLabel("instanceAOperationTA").build();
+        OperationForm instanceAOperationWithInputTAForm = newOperationFormBuilder().withName(instanceAOperationWithInputTA.getName()).withOperation(instanceAOperationWithInputTA.getName()).withLabel("instanceAOperationWithInputTA").build();
+        OperationForm staticAOperationTAForm = newOperationFormBuilder().withName(staticAOperationTA.getName()).withOperation(staticAOperationTA.getName()).withLabel("staticAOperationTA").build();
+
+        input.setForm(newTransferObjectFormBuilder().withName("InputForm").build());
+        input.setTable(newTransferObjectTableBuilder().withName("InputTable").withColumns(newDataColumnBuilder().withName("attr").withDataFeature(attrInput).build()).build());
+
+        // B View and Table
+        ta.setView(newTransferObjectViewBuilder()
+                .withName("TAView")
+                .withComponents(newDataFieldBuilder().withName("attrName").withDataFeature(attrNameTA).build())
+                .build()
+        );
+        ta.setTable(newTransferObjectTableBuilder().withName("TATable")
+                .withColumns(newDataColumnBuilder().withName("attrName").withDataFeature(attrNameTA).build())
+                .withTableOperations(
+                        newTableOperationBuilder().withName("mappedAOperationTATableOp").withOperation(mappedAOperationTA).withOperationForm(mappedAOperationTAForm).withIsBulk(true).build(),
+                        newTableOperationBuilder().withName("instanceAOperationTATableOp").withOperation(instanceAOperationTA).withOperationForm(instanceAOperationTAForm).withIsBulk(true).build(),
+                        newTableOperationBuilder().withName("instanceAOperationWithInputTA").withOperation(instanceAOperationWithInputTA).withOperationForm(instanceAOperationWithInputTAForm).withIsBulk(true).build(),
+                        newTableOperationBuilder().withName("staticAOperationTATableOp").withOperation(staticAOperationTA).withOperationForm(staticAOperationTAForm).withIsBulk(true).build()
+                )
+                .build()
+        );
+
+        Model model = newModelBuilder()
+                .withName("Model")
+                .withElements(Arrays.asList(a, ta, input, actor, str))
+                .build();
+
+        esmModel.addContent(model);
+        runEpsilon(ImmutableList.of(
+                        "TabularBulkTableOperationDoesntHaveInputAndOutput|For the tabular \"TATable\", the BULK table operation \"instanceAOperationWithInput\" should not have input or output parameter.",
+                        "TabularHasInstanceOrMappedBulkTableOperation|For the tabular \"TATable\", the BULK table operation \"staticAOperation\" must be of type INSTANCE or MAPPED."),
+                null);
+
+    }
+
+    @Test
+    void testTabularReferenceFieldContainsNotAcceptableTableOperations() throws Exception {
+        StringType str = newStringTypeBuilder().withName("String").withMaxLength(124).build();
+
         DataMember attrNameB = newDataMemberBuilder().withName("attrName").withDataType(str).withMemberType(MemberType.STORED).build();
         Operation operationB = newOperationBuilder().withName("operationB").withOperationType(OperationType.INSTANCE).withBody("// no body").withBinding("").build();
         EntityType b = newEntityTypeBuilder()
@@ -803,6 +995,15 @@ public class EsmValidationUITest {
         Operation instanceAOperationTA = newOperationBuilder().withName("instanceAOperation").withOperationType(OperationType.INSTANCE).withBinding("").withBody("// no body").build();
         Operation staticAOperationTA = newOperationBuilder().withName("staticAOperation").withOperationType(OperationType.STATIC).withBinding("").withBody("// no body").build();
 
+        OneWayRelationMember tbs = newOneWayRelationMemberBuilder()
+                .withName("bs")
+                .withTarget(tb)
+                .withBinding(bs)
+                .withMemberType(MemberType.MAPPED)
+                .withRelationKind(RelationKind.AGGREGATION)
+                .withLower(0)
+                .withUpper(-1)
+                .build();
         TransferObjectType ta = newTransferObjectTypeBuilder()
                 .withName("TA")
                 .withMapping(newMappingBuilder().withTarget(a).build())
@@ -815,15 +1016,7 @@ public class EsmValidationUITest {
                         staticAOperationTA
                 )
                 .withRelations(
-                        newOneWayRelationMemberBuilder()
-                                .withName("bs")
-                                .withTarget(tb)
-                                .withBinding(bs)
-                                .withMemberType(MemberType.MAPPED)
-                                .withRelationKind(RelationKind.AGGREGATION)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .build()
+                        tbs
                 )
                 .build();
 
@@ -841,21 +1034,255 @@ public class EsmValidationUITest {
                 .build();
 
 
+        // UI
+        OperationForm mappedBOperationTBForm = newOperationFormBuilder().withName(mappedBOperationTB.getName()).withOperation(mappedBOperationTB.getName()).withLabel("mappedBOperationTB").build();
+        OperationForm instanceBOperationTBForm = newOperationFormBuilder().withName(instanceBOperationTB.getName()).withOperation(instanceBOperationTB.getName()).withLabel("instanceBOperationTB").build();
+        OperationForm staticBOperationTBForm = newOperationFormBuilder().withName(staticBOperationTB.getName()).withOperation(staticBOperationTB.getName()).withLabel("staticBOperationTB").build();
 
+        OperationForm mappedBOperationTBFormForRow = newOperationFormBuilder().withName(mappedBOperationTB.getName() + "ForRow").withOperation(mappedBOperationTB.getName()).withLabel("mappedBOperationTBForRow").build();
+        OperationForm instanceBOperationTBFormForRow = newOperationFormBuilder().withName(instanceBOperationTB.getName() + "ForRow").withOperation(instanceBOperationTB.getName()).withLabel("instanceBOperationTBForRow").build();
+        OperationForm staticBOperationTBFormForRow = newOperationFormBuilder().withName(staticBOperationTB.getName() + "ForRow").withOperation(staticBOperationTB.getName()).withLabel("staticBOperationTBForRow").build();
+
+        OperationForm mappedAOperationTAForm = newOperationFormBuilder().withName(mappedAOperationTA.getName()).withOperation(mappedAOperationTA.getName()).withLabel("mappedAOperationTA").build();
+        OperationForm instanceAOperationTAForm = newOperationFormBuilder().withName(instanceAOperationTA.getName()).withOperation(instanceAOperationTA.getName()).withLabel("instanceAOperationTA").build();
+        OperationForm staticAOperationTAForm = newOperationFormBuilder().withName(staticAOperationTA.getName()).withOperation(staticAOperationTA.getName()).withLabel("staticAOperationTB").build();
+
+        OperationForm mappedAOperationTAFormForRow = newOperationFormBuilder().withName(mappedAOperationTA.getName() + "ForRow").withOperation(mappedAOperationTA.getName()).withLabel("mappedAOperationTAForRow").build();
+        OperationForm instanceAOperationTAFormForRow = newOperationFormBuilder().withName(instanceAOperationTA.getName() + "ForRow").withOperation(instanceAOperationTA.getName()).withLabel("instanceAOperationTAForRow").build();
+        OperationForm staticAOperationTAFormForRow = newOperationFormBuilder().withName(staticAOperationTA.getName() + "ForRow").withOperation(staticAOperationTA.getName()).withLabel("staticAOperationTAForRow").build();
+
+        // B Form and Table
+
+        tb.setView(newTransferObjectViewBuilder()
+                .withName("TBView")
+                .withComponents(newDataFieldBuilder().withName("attrName").withDataFeature(attrNameTB).build())
+                .build()
+        );
+        tb.setTable(newTransferObjectTableBuilder().withName("TBTable")
+                .withColumns(newDataColumnBuilder().withName("attrName").withDataFeature(attrNameTB).build())
+                .build()
+        );
+        ta.setView(newTransferObjectViewBuilder()
+                .withName("TAView")
+                .withComponents(
+                        newDataFieldBuilder().withName("attrName").withDataFeature(attrNameTA).build(),
+                        newTabularReferenceFieldBuilder().withName("bs").
+                                withRelationFeature(tbs)
+                                .withColumns(newDataColumnBuilder().withName("attrName").withDataFeature(attrNameTB).build())
+                                // TableOperations
+                                .withTableOperations(
+                                        newTableOperationBuilder().withName("mappedAOperationTATableOp").withOperation(mappedAOperationTA).withOperationForm(mappedAOperationTAForm).build(),
+                                        newTableOperationBuilder().withName("instanceAOperationTATableOp").withOperation(instanceAOperationTA).withOperationForm(instanceAOperationTAForm).build(),
+                                        newTableOperationBuilder().withName("staticAOperationTATableOp").withOperation(staticAOperationTA).withOperationForm(staticAOperationTAForm).build(),
+                                        newTableOperationBuilder().withName("mappedBOperationTBTableOp").withOperation(mappedBOperationTB).withOperationForm(mappedBOperationTBForm).build(),
+                                        newTableOperationBuilder().withName("instanceBOperationTBTableOp").withOperation(instanceBOperationTB).withOperationForm(instanceBOperationTBForm).build(),
+                                        newTableOperationBuilder().withName("staticBOperationTBTableOp").withOperation(staticBOperationTB).withOperationForm(staticBOperationTBForm).build()
+                                )
+                                .withRowOperations(
+                                        newTableOperationBuilder().withName("mappedAOperationTATableOpForRow").withOperation(mappedAOperationTA).withOperationForm(mappedAOperationTAFormForRow).build(),
+                                        newTableOperationBuilder().withName("instanceAOperationTATableOpForRow").withOperation(instanceAOperationTA).withOperationForm(instanceAOperationTAFormForRow).build(),
+                                        newTableOperationBuilder().withName("staticAOperationTATableOpForRow").withOperation(staticAOperationTA).withOperationForm(staticAOperationTAFormForRow).build(),
+                                        newTableOperationBuilder().withName("mappedBOperationTBTableOpForRow").withOperation(mappedBOperationTB).withOperationForm(mappedBOperationTBFormForRow).build(),
+                                        newTableOperationBuilder().withName("instanceBOperationTBTableOpForRow").withOperation(instanceBOperationTB).withOperationForm(instanceBOperationTBFormForRow).build(),
+                                        newTableOperationBuilder().withName("staticBOperationTBTableOpForRow").withOperation(staticBOperationTB).withOperationForm(staticBOperationTBFormForRow).build()
+                                )
+                                .build()
+
+                )
+                .build()
+        );
+        ta.setTable(newTransferObjectTableBuilder().withName("TATable")
+                .withColumns(newDataColumnBuilder().withName("attrName").withDataFeature(attrNameTA).build())
+                .build()
+        );
 
         Model model = newModelBuilder()
-                .withName("DiagramModel")
+                .withName("Model")
                 .withElements(Arrays.asList(a, b, ta, tb, actor, str))
                 .build();
 
-
-
-
-
         esmModel.addContent(model);
-        runEpsilon(List.of("gg"),
-                List.of("gg"));
-
+        runEpsilon(ImmutableList.of(
+                        "TabularHasInstanceOrMappedRowOperation|For the tabular \"bs\", the row operation \"staticAOperationForRow\" must be of type INSTANCE or MAPPED.",
+                        "TabularHasInstanceOrMappedRowOperation|For the tabular \"bs\", the row operation \"staticBOperationForRow\" must be of type INSTANCE or MAPPED."
+                ),
+                null);
     }
 
+    @Test
+    void testTabularReferenceFieldContainsNotAcceptableBULKTableOperations() throws Exception {
+        StringType str = newStringTypeBuilder().withName("String").withMaxLength(124).build();
+
+        DataMember attrNameB = newDataMemberBuilder().withName("attrName").withDataType(str).withMemberType(MemberType.STORED).build();
+        Operation operationB = newOperationBuilder().withName("operationB").withOperationType(OperationType.INSTANCE).withBody("// no body").withBinding("").build();
+        EntityType b = newEntityTypeBuilder()
+                .withName("B")
+                .withAttributes(attrNameB)
+                .withOperations(operationB)
+                .build();
+        useEntityType(b)
+                .withMapping(newMappingBuilder().withTarget(b).build()).build();
+
+        DataMember attrInput = newDataMemberBuilder()
+                .withName("attr")
+                .withDataType(str)
+                .withMemberType(MemberType.TRANSIENT)
+                .build();
+        TransferObjectType input = newTransferObjectTypeBuilder()
+                .withName("Input")
+                .withAttributes(
+                        attrInput
+                )
+                .build();
+
+        DataMember attrNameA = newDataMemberBuilder().withName("attrName").withDataType(str).withMemberType(MemberType.STORED).build();
+        Operation operationA = newOperationBuilder().withName("operationA").withOperationType(OperationType.INSTANCE).withBody("// no body").withBinding("").build();
+        OneWayRelationMember bs = newOneWayRelationMemberBuilder()
+                .withName("bs")
+                .withTarget(b)
+                .withMemberType(MemberType.STORED)
+                .withRelationKind(RelationKind.ASSOCIATION)
+                .withLower(0)
+                .withUpper(-1)
+                .build();
+
+        EntityType a = newEntityTypeBuilder()
+                .withName("A")
+                .withAttributes(attrNameA)
+                .withOperations(operationA)
+                .withRelations(bs)
+                .build();
+        useEntityType(a)
+                .withMapping(newMappingBuilder().withTarget(a).build()).withAttributes(attrNameA).withRelations(bs).withOperations(operationA).build();
+
+        DataMember attrNameTB = newDataMemberBuilder().withName("attrName").withDataType(str).withMemberType(MemberType.MAPPED).withBinding(attrNameB).build();
+        Operation mappedBOperationTB = newOperationBuilder().withName("mappedBOperation").withOperationType(OperationType.MAPPED).withBinding("operationB").build();
+        Operation instanceBOperationTB = newOperationBuilder().withName("instanceBOperation").withOperationType(OperationType.INSTANCE).withBinding("").withBody("// no body").build();
+        Operation staticBOperationTB = newOperationBuilder().withName("staticBOperation").withOperationType(OperationType.STATIC).withBinding("").withBody("// no body").build();
+        Operation instanceBOperationWithInputTB = newOperationBuilder().withName("instanceBOperationWithInput").withOperationType(OperationType.INSTANCE).withBinding("").withInput(newParameterBuilder().withInput(input).withTarget(input).withName("input").build()).withBody("// no body").build();
+        TransferObjectType tb = newTransferObjectTypeBuilder()
+                .withName("TB")
+                .withMapping(newMappingBuilder().withTarget(b).build()) // <<mapping>>
+                .withAttributes(
+                        attrNameTB
+                )
+                .withOperations(
+                        mappedBOperationTB,
+                        instanceBOperationTB,
+                        staticBOperationTB,
+                        instanceBOperationWithInputTB
+                )
+                .build();
+
+        DataMember attrNameTA = newDataMemberBuilder().withName("attrName").withDataType(str).withMemberType(MemberType.MAPPED).withBinding(attrNameA).build();
+        Operation mappedAOperationTA = newOperationBuilder().withName("mappedAOperation").withOperationType(OperationType.MAPPED).withBinding("operationA").build();
+        Operation instanceAOperationTA = newOperationBuilder().withName("instanceAOperation").withOperationType(OperationType.INSTANCE).withBinding("").withBody("// no body").build();
+        Operation staticAOperationTA = newOperationBuilder().withName("staticAOperation").withOperationType(OperationType.STATIC).withBinding("").withBody("// no body").build();
+        Operation instanceAOperationWithInputTA = newOperationBuilder().withName("instanceAOperationWithInput").withOperationType(OperationType.INSTANCE).withBinding("").withInput(newParameterBuilder().withInput(input).withTarget(input).withName("input").build()).withBody("// no body").build();
+
+        OneWayRelationMember tbs = newOneWayRelationMemberBuilder()
+                .withName("bs")
+                .withTarget(tb)
+                .withBinding(bs)
+                .withMemberType(MemberType.MAPPED)
+                .withRelationKind(RelationKind.AGGREGATION)
+                .withLower(0)
+                .withUpper(-1)
+                .build();
+        TransferObjectType ta = newTransferObjectTypeBuilder()
+                .withName("TA")
+                .withMapping(newMappingBuilder().withTarget(a).build())
+                .withAttributes(
+                        attrNameTA
+                )
+                .withOperations(
+                        mappedAOperationTA,
+                        instanceAOperationTA,
+                        staticAOperationTA
+                        , instanceAOperationWithInputTA
+                )
+                .withRelations(
+                        tbs
+                )
+                .build();
+
+        ActorType actor = newActorTypeBuilder()
+                .withName("Actor")
+                .withKind(ActorKind.HUMAN)
+                .withAccesses(
+                        newAccessBuilder()
+                                .withName("as")
+                                .withTarget(ta)
+                                .withLower(0)
+                                .withUpper(-1)
+                                .build()
+                )
+                .build();
+
+        // UI
+        OperationForm mappedBOperationTBForm = newOperationFormBuilder().withName(mappedBOperationTB.getName()).withOperation(mappedBOperationTB.getName()).withLabel("mappedBOperationTB").build();
+        OperationForm instanceBOperationTBForm = newOperationFormBuilder().withName(instanceBOperationTB.getName()).withOperation(instanceBOperationTB.getName()).withLabel("instanceBOperationTB").build();
+        OperationForm instanceBOperationWithInputTBForm = newOperationFormBuilder().withName(instanceBOperationWithInputTB.getName()).withOperation(instanceBOperationWithInputTB.getName()).withLabel("instanceAOperationWithInputTB").build();
+        OperationForm staticBOperationTBForm = newOperationFormBuilder().withName(staticBOperationTB.getName()).withOperation(staticBOperationTB.getName()).withLabel("staticBOperationTB").build();
+
+        OperationForm mappedAOperationTAForm = newOperationFormBuilder().withName(mappedAOperationTA.getName()).withOperation(mappedAOperationTA.getName()).withLabel("mappedAOperationTA").build();
+        OperationForm instanceAOperationTAForm = newOperationFormBuilder().withName(instanceAOperationTA.getName()).withOperation(instanceAOperationTA.getName()).withLabel("instanceAOperationTA").build();
+        OperationForm instanceAOperationWithInputTAForm = newOperationFormBuilder().withName(instanceAOperationWithInputTA.getName()).withOperation(instanceAOperationWithInputTA.getName()).withLabel("instanceAOperationWithInputTA").build();
+        OperationForm staticAOperationTAForm = newOperationFormBuilder().withName(staticAOperationTA.getName()).withOperation(staticAOperationTA.getName()).withLabel("staticAOperationTA").build();
+
+        input.setForm(newTransferObjectFormBuilder().withName("InputForm").build());
+        input.setTable(newTransferObjectTableBuilder().withName("InputTable").withColumns(newDataColumnBuilder().withName("attr").withDataFeature(attrInput).build()).build());
+
+        // B View and Table
+        tb.setView(newTransferObjectViewBuilder()
+                .withName("TBView")
+                .withComponents(newDataFieldBuilder().withName("attrName").withDataFeature(attrNameTB).build())
+                .build()
+        );
+        tb.setTable(newTransferObjectTableBuilder().withName("TBTable")
+                .withColumns(newDataColumnBuilder().withName("attrName").withDataFeature(attrNameTB).build())
+                .build()
+        );
+        ta.setView(newTransferObjectViewBuilder()
+                .withName("TAView")
+                .withComponents(
+                        newDataFieldBuilder().withName("attrName").withDataFeature(attrNameTA).build(),
+                        newTabularReferenceFieldBuilder().withName("bs").
+                                withRelationFeature(tbs)
+                                .withColumns(newDataColumnBuilder().withName("attrName").withDataFeature(attrNameTB).build())
+                                // TableOperations
+                                .withTableOperations(
+                                        newTableOperationBuilder().withName("mappedAOperationTATable").withOperation(mappedAOperationTA).withOperationForm(mappedAOperationTAForm).withIsBulk(true).build(),
+                                        newTableOperationBuilder().withName("instanceAOperationTATable").withOperation(instanceAOperationTA).withOperationForm(instanceAOperationTAForm).withIsBulk(true).build(),
+                                        newTableOperationBuilder().withName("instanceAOperationWithInputTA").withOperation(instanceAOperationWithInputTA).withOperationForm(instanceAOperationWithInputTAForm).withIsBulk(true).build(),
+                                        newTableOperationBuilder().withName("staticAOperationTATable").withOperation(staticAOperationTA).withOperationForm(staticAOperationTAForm).withIsBulk(true).build(),
+                                        newTableOperationBuilder().withName("mappedBOperationTBTable").withOperation(mappedBOperationTB).withOperationForm(mappedBOperationTBForm).withIsBulk(true).build(),
+                                        newTableOperationBuilder().withName("instanceBOperationTBTable").withOperation(instanceBOperationTB).withOperationForm(instanceBOperationTBForm).withIsBulk(true).build(),
+                                        newTableOperationBuilder().withName("instanceAOperationWithInputTB").withOperation(instanceBOperationWithInputTB).withOperationForm(instanceBOperationWithInputTBForm).withIsBulk(true).build(),
+                                        newTableOperationBuilder().withName("staticBOperationTBTable").withOperation(staticBOperationTB).withOperationForm(staticBOperationTBForm).withIsBulk(true).build()
+                                )
+                                .build()
+
+                )
+                .build()
+        );
+        ta.setTable(newTransferObjectTableBuilder().withName("TATable")
+                .withColumns(newDataColumnBuilder().withName("attrName").withDataFeature(attrNameTA).build())
+                .build()
+        );
+
+        Model model = newModelBuilder()
+                .withName("Model")
+                .withElements(Arrays.asList(a, b, ta, tb, input, actor, str))
+                .build();
+
+        esmModel.addContent(model);
+        runEpsilon(ImmutableList.of(
+                        "TabularBulkTableOperationDoesntHaveInputAndOutput|For the tabular \"bs\", the BULK table operation \"instanceAOperationWithInput\" should not have input or output parameter.",
+                        "TabularBulkTableOperationDoesntHaveInputAndOutput|For the tabular \"bs\", the BULK table operation \"instanceBOperationWithInput\" should not have input or output parameter.",
+                        "TabularHasInstanceOrMappedBulkTableOperation|For the tabular \"bs\", the BULK table operation \"staticAOperation\" must be of type INSTANCE or MAPPED.",
+                        "TabularHasInstanceOrMappedBulkTableOperation|For the tabular \"bs\", the BULK table operation \"staticBOperation\" must be of type INSTANCE or MAPPED."),
+                null);
+
+    }
 }

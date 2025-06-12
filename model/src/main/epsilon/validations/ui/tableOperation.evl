@@ -1,5 +1,5 @@
 context ESM!TableOperation {
-    constraint TabularReferenceFieldHasStaticTableOperation {
+    constraint TabularReferenceFieldHasNonAbstractOrInitTableOperation {
         guard: self.eContainer.isKindOf(ESM!TabularReferenceField) and self.isTableOperation() and not self.isBulk
         check: self.`operation`.operationType <> ESM!OperationType#ABSTRACT and self.`operation`.operationType <> ESM!OperationType#INITIALIZER
         message: 'In field "' + self.eContainer.name + '", the table operation "' + self.operationForm.getName() + '" cannot be ABSTRACT or INITIALIZER.'
@@ -15,6 +15,12 @@ context ESM!TableOperation {
         guard: self.isTableOperation() and self.isBulk
         check: self.`operation`.operationType == ESM!OperationType#INSTANCE or self.`operation`.operationType == ESM!OperationType#MAPPED
         message: 'For the tabular "' + self.eContainer.name + '", the BULK table operation "' + self.operationForm.getName() + '" must be of type INSTANCE or MAPPED.'
+    }
+
+    constraint TabularBulkTableOperationDoesntHaveInputAndOutput {
+        guard: self.isTableOperation() and self.isBulk
+        check: self.`operation`.getInput() == null and self.`operation`.getOutput() == null
+        message: 'For the tabular "' + self.eContainer.name + '", the BULK table operation "' + self.operationForm.getName() + '" should not have input or output parameter.'
     }
 
     constraint TabularHasInstanceOrMappedRowOperation {
