@@ -66,7 +66,7 @@ public class EsmValidationUITest {
 
     private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
         try {
-            log.info("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
+            log.debug("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
             Assertions.assertTrue(esmModel.isValid());
             try (BufferedSlf4jLogger bufferedLog = new BufferedSlf4jLogger(log)) {
                 EsmEpsilonValidator.validateEsm(bufferedLog, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
