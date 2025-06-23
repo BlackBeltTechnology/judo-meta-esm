@@ -13,7 +13,7 @@ context ESM!NamedElement {
 	
 	constraint ElementNameNotEmpty {
         guard: self.satisfies("NamedElementHasContainer")
-        check: self.name.length() > 0
+        check: self.name.isDefined() and self.name.length() > 0
         message: "Named element name must contain at least one character. Zero length name found in " + self.eContainer().name
     }
     

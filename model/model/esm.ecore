@@ -982,6 +982,7 @@
       <eOperations name="getRelationName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eOperations name="moveUp" lowerBound="1" eType="#//ui/MenuItem"/>
       <eOperations name="moveDown" lowerBound="1" eType="#//ui/MenuItem"/>
+      <eOperations name="getRoot" eType="#//ui/VisualElement"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="hidden" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="false"/>
@@ -1133,6 +1134,18 @@
     <eClassifiers xsi:type="ecore:EEnum" name="MenuOrientation">
       <eLiterals name="VERTICAL"/>
       <eLiterals name="HORIZONTAL" value="1"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="MenuItemOperation" eSuperTypes="#//ui/MenuItem">
+      <eOperations name="getOperationName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eOperations name="getTargetName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eOperations name="getEffectiveLabel" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="operationForm" lowerBound="1"
+          eType="#//ui/OperationForm" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="targetOperation" lowerBound="1"
+          eType="#//operation/Operation"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="targetAccess" eType="#//accesspoint/Access"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="targetTransferObjectType"
+          lowerBound="1" eType="#//structure/TransferObjectType"/>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>
