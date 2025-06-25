@@ -41,6 +41,7 @@ context ESM!OperationForm {
     }
     
     critique OperationFormHasLabelOrIcon {
+ 		guard: not self.eContainer().isKindOf(ESM!MenuItem)
         check: (self.label.isDefined() and self.label.trim().length() > 0) or (self.iconName.isDefined() and self.iconName.trim().length() > 0)
         message: "Button should have a label or an icon defined. (operation: " + self.getRoot().eContainer.name + "." + self.`operation` + " of operation form: " + self.getFQName() + ")"
     }
