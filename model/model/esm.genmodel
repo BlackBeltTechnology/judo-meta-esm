@@ -960,6 +960,8 @@
             ecoreFeature="ecore:EReference esm.ecore#//ui/DataColumn/dataFeature"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/DataColumn/width"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/DataColumn/formatValue"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//ui/DataColumn/relationFeature"/>
         <genOperations ecoreOperation="esm.ecore#//ui/DataColumn/getDisplayLabel"
             body="return this.getEffectiveLabel() + &quot;   ▶   &quot; + this.getDataFeature().getMember().getDisplayLabel();"/>
         <genOperations ecoreOperation="esm.ecore#//ui/DataColumn/getName" body="return this.getDataFeature() == null ? &quot;&quot; : (this.getDataFeature().getMember().getName());"/>
