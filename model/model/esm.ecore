@@ -840,11 +840,11 @@
       <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
         <eParameters name="element" eType="#//namespace/Element"/>
       </eOperations>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="dataFeature" lowerBound="1"
-          eType="#//structure/DataFeatureReference"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="dataFeature" eType="#//structure/DataFeatureReference"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="width" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="formatValue" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="relationFeature" eType="#//structure/RelationFeatureReference"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Tabular" abstract="true" eSuperTypes="#//ui/VisualElement">
       <eOperations name="getColumnsOwner" eType="#//structure/TransferObjectType"/>
