@@ -1,13 +1,13 @@
 context ESM!DataColumn {
     
     constraint DataFeatureInTableIsValid {
-        guard: self.eContainer.isKindOf(ESM!TransferObjectTable)
+        guard: self.eContainer.isKindOf(ESM!TransferObjectTable) and self.dataFeature.isDefined()
         check: esmUtils.getAllDataMembers(self.eContainer.eContainer).includes(self.dataFeature.getMember())
         message: "Attribute: " + self.dataFeature.getMember().name  + " of data column " + self.getFQName() + " must belong to the root type: " + self.eContainer.eContainer.name
     }
 
     constraint DataFeatureInTableReferenceIsValid {
-        guard: self.eContainer.isKindOf(ESM!TabularReferenceField)
+        guard: self.eContainer.isKindOf(ESM!TabularReferenceField) and self.dataFeature.isDefined()
         check: esmUtils.getAllRelationFeatures(self.getRoot().eContainer)
             .collect(r | esmUtils.getAllDataMembers(r.target)).flatten().includes(self.dataFeature.getMember())
         message: "Attribute: " + self.dataFeature.getMember().name  + " of data column " + self.getFQName() + " must belong to a reference of the root type: " + self.getRoot().eContainer.name
