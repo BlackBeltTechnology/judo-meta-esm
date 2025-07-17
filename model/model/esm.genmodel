@@ -960,9 +960,13 @@
             ecoreFeature="ecore:EReference esm.ecore#//ui/DataColumn/dataFeature"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/DataColumn/width"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/DataColumn/formatValue"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//ui/DataColumn/relationFeature"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference esm.ecore#//ui/DataColumn/dataFeatureOfRelationFeature"/>
         <genOperations ecoreOperation="esm.ecore#//ui/DataColumn/getDisplayLabel"
             body="return this.getEffectiveLabel() + &quot;   ▶   &quot; + this.getDataFeature().getMember().getDisplayLabel();"/>
-        <genOperations ecoreOperation="esm.ecore#//ui/DataColumn/getName" body="return this.getDataFeature() == null ? &quot;&quot; : (this.getDataFeature().getMember().getName());"/>
+        <genOperations ecoreOperation="esm.ecore#//ui/DataColumn/getName" body="return this.getDataFeature() == null ? (this.getRelationFeature() == null ? &quot;&quot; : this.getRelationFeature().getMember().getName()) : (this.getDataFeature().getMember().getName());"/>
         <genOperations ecoreOperation="esm.ecore#//ui/DataColumn/includesFeature"
             body="if (!(element instanceof hu.blackbelt.judo.meta.esm.structure.DataFeatureReference)) return false;&#xA;return this.getDataFeature().getMember() == element;">
           <genParameters ecoreParameter="esm.ecore#//ui/DataColumn/includesFeature/element"/>
