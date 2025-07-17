@@ -845,6 +845,8 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="formatValue" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="true"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="relationFeature" eType="#//structure/RelationFeatureReference"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="dataFeatureOfRelationFeature"
+          eType="#//structure/DataFeatureReference"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Tabular" abstract="true" eSuperTypes="#//ui/VisualElement">
       <eOperations name="getColumnsOwner" eType="#//structure/TransferObjectType"/>
