@@ -100,6 +100,11 @@ public class EsmValidationUITest {
         EntityType parent = newEntityTypeBuilder().withName("parent").build();
         parent.setMapping(newMappingBuilder().withTarget(parent).build());
 
+        OneWayRelationMember relation0 = newOneWayRelationMemberBuilder().withName("relation0").withTarget(parent)
+                .build();
+        relation0.setBinding(relation0);
+        other.getRelations().add(relation0);
+
         EntityType entityType = newEntityTypeBuilder().withName("entityType")
                 .withGeneralizations(newGeneralizationBuilder().withTarget(parent)).build();
         entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
@@ -167,12 +172,59 @@ public class EsmValidationUITest {
         DataField dataField = newDataFieldBuilder().withName("dataField").withDataFeature(attribute3).withLabel("attribute").build();
         group1.getComponents().add(dataField);
 
-        TabularReferenceField refField = newTabularReferenceFieldBuilder().withName("refField").withLabel("refField")
-                .withRelationFeature(relation3).build();
-        group2.getComponents().add(refField);
-
         DataColumn col = newDataColumnBuilder().withName("dataCol").withDataFeature(attribute3).withLabel("attribute").build();
-        table.getColumns().add(col);
+        DataColumn col2 = newDataColumnBuilder().withName("dataCol2")
+                .withRelationFeature(relation3)
+                .withDataFeatureOfRelationFeature(attribute0)
+                .withLabel("relation 3")
+                .build();
+        DataColumn col3 = newDataColumnBuilder().withName("dataCol3")
+                .withRelationFeature(relation2)
+                .withDataFeatureOfRelationFeature(attribute2)
+                .withLabel("relation 2")
+                .build();
+        DataColumn col4 = newDataColumnBuilder().withName("dataCol4")
+                .withRelationFeature(relation2)
+                .withDataFeatureOfRelationFeature(attribute2)
+                .withDataFeature(attribute2)
+                .withLabel("relation 2")
+                .build();
+
+        DataColumn col5 = newDataColumnBuilder().withName("dataCol5")
+                .withRelationFeature(relation1)
+                .withLabel("relation 1")
+                .build();
+
+        table.getColumns().addAll(List.of(col, col2, col3, col4, col5));
+
+        DataColumn colOfParent = newDataColumnBuilder().withName("dataCol").withDataFeature(attribute0).withLabel("attribute").build();
+        DataColumn colOfParent2 = newDataColumnBuilder().withName("dataCol2")
+                .withRelationFeature(relation0)
+                .withDataFeatureOfRelationFeature(attribute1)
+                .withLabel("relation 0")
+                .build();
+
+        TabularReferenceField refField = newTabularReferenceFieldBuilder().withName("refField").withLabel("refField")
+                .withRelationFeature(relation3)
+                .withColumns(colOfParent, colOfParent2)
+                .build();
+
+        TabularReferenceField refField2 = newTabularReferenceFieldBuilder().withName("refField_2").withLabel("refField")
+                .withRelationFeature(relation2)
+                .withColumns(colOfParent, colOfParent2)
+                .build();
+
+        TabularReferenceField refField3 = newTabularReferenceFieldBuilder().withName("refField_3").withLabel("refField")
+                .withRelationFeature(relation3)
+                .withColumns(colOfParent, colOfParent2)
+                .build();
+
+        group2.getComponents().addAll(List.of(refField, refField2));
+
+        TransferObjectView viewOfOther = newTransferObjectViewBuilder().withName("viewOfOther").build();
+
+        viewOfOther.getComponents().add(refField3);
+        other.setView(viewOfOther);
 
         Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, parent, str, other))
                 .build();
@@ -188,7 +240,14 @@ public class EsmValidationUITest {
                 "OperationIsValid|Operation: operation3 of operation form M::entityType::form::opForm must belong to the root type: entityType",
                 "DataFeatureInTableIsValid|Attribute: attribute3 of data column M::entityType::table::attribute3 must belong to the root type: entityType",
                 "DataFeatureIsValid|Attribute: attribute3 of data field M::entityType::view::group1::dataField must belong to the root type: entityType",
-                "RelationFeatureIsValid|Reference: relation3 of reference field M::entityType::view::group1::group2::refField must belong to the root type: entityType"),
+                "RelationFeatureIsValid|Reference: relation3 of reference field M::entityType::view::group1::group2::refField must belong to the root type: entityType",
+                "RelationFeatureInTableIsValid|Reference: relation3 of data column M::entityType::table::relation3 must belong to the root type: entityType",
+                "DataFeatureInTableReferenceIsValid|Attribute: attribute0 of data column M::other::viewOfOther::refField_3::attribute0 must belong to a reference of the root type: other",
+                "RelationFeatureInTableReferenceIsValid|Reference: relation0 of data column M::other::viewOfOther::refField_3::relation0 must belong to a reference of the root type: other",
+                "DataFeatureOfRelationFeatureIsValid|'dataFeatureOfRelationFeature': M::other.attribute0 must belong to the type of the target of the 'relationFeature' M::parent",
+                "DataFeatureOfRelationFeatureIsValid|'dataFeatureOfRelationFeature': M::entityType.attribute2 must belong to the type of the target of the 'relationFeature' M::other",
+                "DataColumnOnlyHasDataFeatureOrRelationFeature|Exactly one of 'dataFeature' or 'relationFeature' must be provided for column M::entityType::table::attribute2",
+                "DataFeatureOfRelationFeatureIsProvidedForRelationFeature|'dataFeatureOfRelationFeature' is required when relationFeature is set for column M::entityType::table::relation1"),
                 ImmutableList.of(
                         "AtLeastOneActorIsDefined|At least one Actor should be defined."));
     }
