@@ -1169,6 +1169,38 @@ public class Services {
         return dataColumn;
     }
 
+    public static DataColumn addDataColumn(Tabular self, RelationFeatureReference relRef) {
+    	checkLoaded(self);
+    	checkLoaded(relRef);
+
+    	DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
+        self.getColumns().add(dataColumn);
+
+        // dataColumn.setColumnReference(UiFactory.eINSTANCE.createColumnReference());
+
+        dataColumn.setRelationFeature(relRef.getMember());
+
+        setDefaultIcon(dataColumn);
+        dataColumn.setLabel(dataColumn.getEffectiveLabel());
+        /*
+        // TransferObjectType trObj = (TransferObjectType)self.getColumnsOwner();
+        DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
+        dataColumn.setColumnReference(UiFactory.eINSTANCE.createColumnReference());
+
+        self.getColumns().add(dataColumn);
+        setDefaultIcon(dataColumn);
+
+        // if (trObj.getAttributes().contains(attrRef.getMember())) {
+        if (self instanceof TabularReferenceField) {
+            dataColumn.setDataFeature(attrRef.getMember().getInherited());
+        } else {
+            dataColumn.setDataFeature(attrRef.getMember());
+        }
+        */
+
+        return dataColumn;
+    }
+
     public static DataFilter addDataFilter(Tabular self, DataFeatureReference attrRef) {
     	checkLoaded(self);
     	checkLoaded(attrRef);
