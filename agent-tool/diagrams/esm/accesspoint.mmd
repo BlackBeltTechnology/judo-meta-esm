@@ -1,0 +1,130 @@
+---
+title: esm.accesspoint
+---
+classDiagram
+	class AccessType {
+		<<enumeration>>
+		ALL
+		DERIVED
+	}
+	class ActorKind {
+		<<enumeration>>
+		HUMAN
+		SYSTEM
+	}
+	class ClaimType {
+		<<enumeration>>
+		UNDEFINED
+		EMAIL
+		USERNAME
+	}
+	class MemberType {
+		<<enumeration>>
+		STORED
+		DERIVED
+		MAPPED
+		TRANSIENT
+	}
+	class MenuOrientation {
+		<<enumeration>>
+		VERTICAL
+		HORIZONTAL
+	}
+	class Access {
+		+ReferenceExpression getterExpression
+		+AccessType accessType
+		+getLineDisplayLabel() EString
+		+getSeparator() EString
+	}
+	class ActorType {
+		+EString realm
+		+EBoolean anonymous
+		+ActorKind kind
+		+EBoolean managed
+		+LogicalExpression isActiveExpression
+		+EString defaultLanguage
+		+EString applicationLogo
+		+EString textPrimaryColor
+		+EString textSecondaryColor
+		+EString primaryColor
+		+EString subtitleColor
+		+EString secondaryColor
+		+EString backgroundColor
+		+EString paperBackgroundColor
+		+EString applicationBackgroundImage
+		+EString applicationIcon
+		+EString applicationTitle
+		+EBoolean supportGuestAccess
+		+MenuOrientation menuOrientation
+		+getIdentifierClaim() Claim
+		+isEffectiveAnonymous() EBoolean
+		+isEffectiveManaged() EBoolean
+	}
+	class Claim {
+		+ClaimType claimType
+	}
+	class DataMember {
+		+DataExpression getterExpression
+		+EBoolean identifier
+		+MemberType memberType
+		+getDisplayLabel() EString
+		+isReadOnly() EBoolean
+		+getMember() DataMember
+		+isValidMapping() EBoolean
+		+getDescription() EString
+	}
+	class Element {
+		<<abstract>>
+		+isIdentical(Element other) EBoolean
+		+getDescription() EString
+	}
+	class MenuItem {
+		<<abstract>>
+		+EBoolean hidden
+		+getTargetName() EString
+		+getRelationName() EString
+		+moveUp() MenuItem
+		+moveDown() MenuItem
+		+getRoot() VisualElement
+	}
+	class NamespaceElement {
+		<<abstract>>
+	}
+	class ReferenceTypedElement {
+		<<abstract>>
+		+EBoolean createable
+		+EBoolean updateable
+		+EBoolean deleteable
+		+EBoolean exportable
+		+getCRUDLabel() EString
+		+isCreateAllowed() EBoolean
+		+isUpdateAllowed() EBoolean
+		+isDeleteAllowed() EBoolean
+		+getQueryDisplayLabel() EString
+		+isExportAllowed() EBoolean
+	}
+	class TransferObjectType {
+		+isMapped() EBoolean
+		+getOperationReferenceByName(EString name) OperationReference
+		+isAccesspoint() EBoolean
+		+isAbstract() EBoolean
+		+setMappedEntity(EntityType newMappedEntity) void
+		+getMappedEntity() EntityType
+		+getInheritedOperations() Operation[]
+		+getVisibleInheritedOperations() Operation[]
+		+getAllOperations() Operation[]
+		+getAllFeatures() NamedElement[]
+		+getVisibleInheritedOperationReferences() OperationReference[]
+		+getMappableAttributes() DataFeature[]
+		+getMappableRelations() RelationFeature[]
+		+getMappableOperations() Operation[]
+	}
+	NamespaceElement <|-- ActorType
+	ActorType *-- Claim : claims
+	ActorType --> TransferObjectType : principal
+	ActorType *-- Access : accesses
+	ActorType *-- MenuItem : menuItems
+	Element <|-- Claim
+	Claim --> DataMember : attribute
+	ReferenceTypedElement <|-- Access
+	Access --> TransferObjectType : getterParameterType

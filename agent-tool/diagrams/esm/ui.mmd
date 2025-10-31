@@ -1,0 +1,573 @@
+---
+title: esm.ui
+---
+classDiagram
+	class AccessType {
+		<<enumeration>>
+		ALL
+		DERIVED
+	}
+	class Action {
+		<<enumeration>>
+		SUBMIT
+		CANCEL
+	}
+	class Align {
+		<<enumeration>>
+		DEFAULT
+		STRETCH
+		START
+		END
+		CENTER
+	}
+	class BooleanWidget {
+		<<enumeration>>
+		CHECKBOX
+		COMBO
+	}
+	class CheckboxSelection {
+		<<enumeration>>
+		AUTO
+		ENABLED
+		DISABLED
+	}
+	class ColumnSort {
+		<<enumeration>>
+		NONE
+		ASC
+		DESC
+	}
+	class ConfirmationType {
+		<<enumeration>>
+		NONE
+		CONDITIONAL
+		MANDATORY
+	}
+	class DialogSize {
+		<<enumeration>>
+		UNDEFINED
+		XS
+		SM
+		MD
+		LG
+		XL
+	}
+	class EnumWidget {
+		<<enumeration>>
+		COMBO
+		RADIO
+		TOGGLE_BUTTONBAR
+	}
+	class FilterOperationType {
+		<<enumeration>>
+		EQUAL
+		NOT_EQUAL
+		IS_EMPTY
+		IS_NOT_EMPTY
+		LESS
+		LESS_OR_EQUAL
+		GREATER
+		GREATER_OR_EQUAL
+		LIKE
+	}
+	class Fit {
+		<<enumeration>>
+		LOOSE
+		TIGHT
+	}
+	class Horizontal {
+		<<enumeration>>
+		LEFT
+		RIGHT
+		CENTER
+		SPACE_BETWEEN
+		SPACE_AROUND
+	}
+	class Justify {
+		<<enumeration>>
+		DEFAULT
+		START
+		END
+		CENTER
+		SPACE_BETWEEN
+		SPACE_AROUND
+	}
+	class Layout {
+		<<enumeration>>
+		HORIZONTAL
+		VERTICAL
+		DEFAULT
+	}
+	class MenuOrientation {
+		<<enumeration>>
+		VERTICAL
+		HORIZONTAL
+	}
+	class OperationType {
+		<<enumeration>>
+		INSTANCE
+		ABSTRACT
+		MAPPED
+		STATIC
+		INITIALIZER
+	}
+	class Padding {
+		<<enumeration>>
+		YES
+		NO
+	}
+	class Placement {
+		<<enumeration>>
+		TOP
+		START
+		BOTTOM
+		END
+		DEFAULT
+	}
+	class Stretch {
+		<<enumeration>>
+		NONE
+		HORIZONTAL
+		VERTICAL
+		BOTH
+	}
+	class TabOrientation {
+		<<enumeration>>
+		HORIZONTAL
+		VERTICAL
+	}
+	class TextWidget {
+		<<enumeration>>
+		TEXT
+		INPUT
+	}
+	class TitleFrom {
+		<<enumeration>>
+		LABEL
+		ATTRIBUTE
+	}
+	class Vertical {
+		<<enumeration>>
+		TOP
+		BOTTOM
+		CENTER
+		SPACE_BETWEEN
+		SPACE_AROUND
+	}
+	class AbstractColumnReference {
+		<<abstract>>
+		+getColumn() Column
+	}
+	class AbstractFilterReference {
+		<<abstract>>
+		+getFilter() Filter
+	}
+	class Access {
+		+ReferenceExpression getterExpression
+		+AccessType accessType
+		+getLineDisplayLabel() EString
+		+getSeparator() EString
+	}
+	class ActionButton {
+		+Action action
+	}
+	class ActionGroup {
+		+EInt featuredActions
+		+includesFeature(Element element) EBoolean
+	}
+	class Column {
+		<<abstract>>
+		+EBoolean visible
+		+ColumnSort sort
+		+EIntegerObject sortPrecedence
+		+moveDown() Column
+		+moveUp() Column
+		+getDisplayLabel() EString
+		+getColumn() Column
+	}
+	class ColumnReference {
+		+getColumn() Column
+	}
+	class Component {
+		<<abstract>>
+		+EInt col
+		+Stretch stretch
+		+EInt row
+		+Fit fit
+		+moveUp() Component
+		+moveDown() Component
+		+getEffectiveBasis() EInt
+		+getEffectiveAlignSelf() Align
+		+getContainerLayout() Layout
+		+getContainerAlign() Align
+		+isVerticalGrow() EBoolean
+		+isHorizontalGrow() EBoolean
+	}
+	class Container {
+		<<abstract>>
+		+Layout layout
+		+Horizontal horizontal
+		+Vertical vertical
+		+EBoolean frame
+		+includesFeature(Element element) EBoolean
+		+getDisplayLabel() EString
+		+getEffectiveLayout() Layout
+		+getEffectiveJustify() Justify
+		+getEffectiveAlign() Align
+		+getEffectiveFrame() EBoolean
+	}
+	class DataColumn {
+		+EString width
+		+EBoolean formatValue
+		+getDisplayLabel() EString
+		+getName() EString
+		+includesFeature(Element element) EBoolean
+	}
+	class DataFeature {
+		<<abstract>>
+		+DataExpression defaultExpression
+		+getSeparator() EString
+		+isReadOnly() EBoolean
+		+moveDown() DataFeature
+		+moveUp() DataFeature
+		+isIdentifier() EBoolean
+		+getDataTypeName() EString
+	}
+	class DataFeatureReference {
+		<<abstract>>
+		+getMember() DataMember
+		+isEnabled() EBoolean
+	}
+	class DataField {
+		+EnumWidget enumWidget
+		+EBoolean textMultiLine
+		+EString textMask
+		+TextWidget textWidget
+		+BooleanWidget booleanWidget
+		+Placement valueLabelPlacement
+		+EBoolean formatValue
+		+EBoolean isTypeAheadField
+		+EString tooltipText
+		+EBoolean textCountCharacters
+		+getDisplayLabel() EString
+		+includesFeature(Element element) EBoolean
+		+getName() EString
+	}
+	class DataFilter {
+		+getDisplayLabel() EString
+		+getName() EString
+		+includesFeature(Element element) EBoolean
+	}
+	class Divider {
+	}
+	class Filter {
+		<<abstract>>
+		+Fit fit
+		+EBoolean multiValue
+		+Stretch stretch
+		+EInt col
+		+EBoolean range
+		+EBoolean alwaysShown
+		+EInt row
+		+FilterOperationType defaultOperation
+		+getDisplayLabel() EString
+		+moveDown() Filter
+		+getFilter() Filter
+		+moveUp() Filter
+	}
+	class FilterReference {
+		+getFilter() Filter
+	}
+	class FormElement {
+		<<abstract>>
+	}
+	class Group {
+		+getDisplayLabel() EString
+		+getContainerLayout() Layout
+		+getContainerAlign() Align
+	}
+	class Icon {
+	}
+	class MenuItem {
+		<<abstract>>
+		+EBoolean hidden
+		+getTargetName() EString
+		+getRelationName() EString
+		+moveUp() MenuItem
+		+moveDown() MenuItem
+		+getRoot() VisualElement
+	}
+	class MenuItemAccess {
+		+getRelationName() EString
+		+getTargetName() EString
+		+getEffectiveLabel() EString
+	}
+	class MenuItemGroup {
+	}
+	class MenuItemOperation {
+		+getOperationName() EString
+		+getTargetName() EString
+		+getEffectiveLabel() EString
+	}
+	class NamedElement {
+		<<abstract>>
+		+EString name
+		+EString documentation
+		+getDisplayLabel() EString
+		+getFQName() EString
+		+getSeparator() EString
+		+getElementByName(EString name) NamedElement
+		+getUniqueName(EString namePrefix) EString
+		+getAnnotationList() EString
+		+getDescription() EString
+	}
+	class Operation {
+		+EBoolean customImplementation
+		+Script body
+		+EBoolean stateful
+		+OperationType operationType
+		+EString binding
+		+EBoolean initializer
+		+getDisplayLabel() EString
+		+getParametersDisplayLabel() EString
+		+getSeparator() EString
+		+getLineDisplayLabel() EString
+		+getInputDisplayLabel() EString
+		+moveDown() Operation
+		+moveUp() Operation
+		+getMember() Operation
+		+isValidMapping() EBoolean
+		+areParametersIdentical(Operation operation) EBoolean
+		+isOperationCompatible(Operation operation) EBoolean
+		+isOperationIdentical(Operation operation) EBoolean
+		+getInputType() TransferObjectType
+		+setInputType(TransferObjectType newInputType) void
+		+getOutputType() TransferObjectType
+		+setOutputType(TransferObjectType newOutputType) void
+		+getDescription() EString
+	}
+	class OperationForm {
+		+EString operation
+		+EString confirmationMessage
+		+ConfirmationType confirmationType
+		+EBoolean generateActionsHook
+		+EBoolean generateVisualPropertiesHook
+		+EString tooltipText
+		+getDisplayLabel() EString
+		+includesFeature(Element element) EBoolean
+		+getOperationReference() OperationReference
+		+getName() EString
+	}
+	class PerformableAction {
+		<<abstract>>
+		+isPerformable() EBoolean
+	}
+	class Placeholder {
+	}
+	class ReferenceField {
+		<<abstract>>
+		+getDisplayLabel() EString
+		+includesFeature(Element element) EBoolean
+		+getName() EString
+	}
+	class RelationFeatureReference {
+		<<abstract>>
+		+getMember() RelationFeature
+		+isEnabled() EBoolean
+	}
+	class Stepper {
+	}
+	class SwitchView {
+		<<abstract>>
+		+TabOrientation orientation
+		+includesFeature(Element element) EBoolean
+		+getDisplayLabel() EString
+	}
+	class TabBar {
+	}
+	class TableOperation {
+		+EBoolean isBulk
+		+isTableOperation() EBoolean
+		+isRowOperation() EBoolean
+		+getRoot() VisualElement
+		+getFQName() EString
+	}
+	class Tabular {
+		<<abstract>>
+		+EBoolean countRows
+		+CheckboxSelection checkboxSelection
+		+EBoolean isInlineEditable
+		+getColumnsOwner() TransferObjectType
+		+unsortAll() void
+		+getFiltersOwner() TransferObjectType
+	}
+	class TabularReferenceField {
+		+EBoolean smallTable
+		+EString representationComponent
+		+EString buttonStyle
+		+EIntegerObject rowsPerPage
+		+EIntegerObject crudOperationsDisplayed
+		+EIntegerObject transferOperationsDisplayed
+		+EIntegerObject selectorRowsPerPage
+		+EIntegerObject autocompleteRows
+		+DialogSize selectorDialogSize
+		+EIntegerObject actionColumnWidth
+		+getColumnsOwner() TransferObjectType
+		+isNavigation() EBoolean
+		+isTable() EBoolean
+		+isButton() EBoolean
+		+isPerformable() EBoolean
+		+isTag() EBoolean
+		+isCard() EBoolean
+		+getFiltersOwner() TransferObjectType
+	}
+	class TextField {
+		+EString text
+	}
+	class TransferObjectForm {
+		+DialogSize dialogSize
+		+EBoolean autoOpenAfterCreate
+		+EBoolean generateVisualPropertiesHook
+		+EBoolean generateActionsHook
+		+getRoot() VisualElement
+		+getEffectiveLayout() Layout
+		+getDisplayLabel() EString
+	}
+	class TransferObjectTable {
+		+EBoolean masterDetail
+		+EIntegerObject rowsPerPage
+		+EIntegerObject crudOperationsDisplayed
+		+EIntegerObject transferOperationsDisplayed
+		+EIntegerObject selectorRowsPerPage
+		+DialogSize selectorDialogSize
+		+EString representationComponent
+		+EBoolean generateVisualPropertiesHook
+		+EBoolean generateActionsHook
+		+EIntegerObject actionColumnWidth
+		+getDisplayLabel() EString
+		+getColumnsOwner() TransferObjectType
+		+getRoot() VisualElement
+		+includesFeature(Element element) EBoolean
+		+isTable() EBoolean
+		+isTag() EBoolean
+		+isCard() EBoolean
+		+getFiltersOwner() TransferObjectType
+	}
+	class TransferObjectType {
+		+isMapped() EBoolean
+		+getOperationReferenceByName(EString name) OperationReference
+		+isAccesspoint() EBoolean
+		+isAbstract() EBoolean
+		+setMappedEntity(EntityType newMappedEntity) void
+		+getMappedEntity() EntityType
+		+getInheritedOperations() Operation[]
+		+getVisibleInheritedOperations() Operation[]
+		+getAllOperations() Operation[]
+		+getAllFeatures() NamedElement[]
+		+getVisibleInheritedOperationReferences() OperationReference[]
+		+getMappableAttributes() DataFeature[]
+		+getMappableRelations() RelationFeature[]
+		+getMappableOperations() Operation[]
+	}
+	class TransferObjectView {
+		+TitleFrom titleFrom
+		+EBoolean openInDialog
+		+DialogSize dialogSize
+		+EBoolean autoCloseOnSave
+		+EBoolean generateActionsHook
+		+EBoolean generateVisualPropertiesHook
+		+getRoot() VisualElement
+		+getEffectiveLayout() Layout
+		+getDisplayLabel() EString
+	}
+	class VisualElement {
+		<<abstract>>
+		+EString label
+		+EString iconName
+		+EBoolean customImplementation
+		+EString subTheme
+		+getRoot() VisualElement
+		+includesFeature(Element element) EBoolean
+		+getEffectiveLabel() EString
+	}
+	class Widget {
+		<<abstract>>
+		+EBoolean onBlur
+	}
+	Container <|-- Group
+	Component <|-- Group
+	FormElement <|-- Container
+	Container *-- Component : components
+	Container --> PerformableAction : performableActions
+	FormElement <|-- Component
+	Component --> DataFeature : hiddenBy
+	Component --> DataFeature : enabledBy
+	Component <|-- Widget
+	Widget --> DataFeature : requiredBy
+	Widget --> DataFeature : minValueBy
+	Widget --> DataFeature : maxValueBy
+	Widget <|-- DataField
+	DataField --> DataFeatureReference : dataFeature
+	Widget <|-- OperationForm
+	PerformableAction <|-- OperationForm
+	OperationForm --> DataFeature : confirmationCondition
+	OperationForm --> Access : postCallAccessNavigation
+	Tabular <|-- TransferObjectTable
+	VisualElement <|-- TransferObjectTable
+	VisualElement <|-- Column
+	AbstractColumnReference <|-- Column
+	Column *-- ColumnReference : columnReference
+	Widget <|-- ReferenceField
+	PerformableAction <|-- ReferenceField
+	ReferenceField --> RelationFeatureReference : relationFeature
+	Container <|-- TransferObjectView
+	TransferObjectView --> DataFeature : titleAttribute
+	TransferObjectView --> DataFeature : additionalMaskFeatures
+	Container <|-- TransferObjectForm
+	Column <|-- DataColumn
+	DataColumn --> DataFeatureReference : dataFeature
+	VisualElement <|-- Tabular
+	Tabular *-- Column : columns
+	Tabular --> DataFeature : additionalMaskFeatures
+	Tabular *-- TableOperation : rowOperations
+	Tabular *-- TableOperation : tableOperations
+	Tabular *-- Filter : filters
+	Component <|-- SwitchView
+	SwitchView *-- Group : tabs
+	Tabular <|-- TabularReferenceField
+	ReferenceField <|-- TabularReferenceField
+	NamedElement <|-- VisualElement
+	VisualElement <|-- FormElement
+	Widget <|-- TextField
+	Widget <|-- ActionButton
+	Widget <|-- Divider
+	Widget <|-- Placeholder
+	Widget <|-- Icon
+	SwitchView <|-- TabBar
+	SwitchView <|-- Stepper
+	VisualElement <|-- MenuItem
+	MenuItem --> MenuItemGroup : menuGroup
+	MenuItem --> DataFeature : enabledBy
+	MenuItem --> DataFeature : hiddenBy
+	MenuItem <|-- MenuItemAccess
+	MenuItemAccess --> Access : access
+	AbstractColumnReference <|-- ColumnReference
+	MenuItem <|-- MenuItemGroup
+	MenuItemGroup --> MenuItem : menuItems
+	Widget <|-- ActionGroup
+	ActionGroup *-- OperationForm : actions
+	PerformableAction --> Container : actionContainer
+	VisualElement <|-- TableOperation
+	TableOperation *-- OperationForm : operationForm
+	TableOperation --> Operation : operation
+	VisualElement <|-- Filter
+	AbstractFilterReference <|-- Filter
+	Filter *-- FilterReference : filterReference
+	AbstractFilterReference <|-- FilterReference
+	Filter <|-- DataFilter
+	DataFilter --> DataFeatureReference : dataFeature
+	MenuItem <|-- MenuItemOperation
+	MenuItemOperation *-- OperationForm : operationForm
+	MenuItemOperation --> Operation : targetOperation
+	MenuItemOperation --> Access : targetAccess
+	MenuItemOperation --> TransferObjectType : targetTransferObjectType

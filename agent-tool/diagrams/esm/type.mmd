@@ -1,0 +1,117 @@
+---
+title: esm.type
+---
+classDiagram
+	class DurationType {
+		<<enumeration>>
+		week
+		day
+		hour
+		minute
+		second
+		millisecond
+		microsecond
+		nanosecond
+	}
+	class BinaryType {
+		+ELong maxFileSize
+	}
+	class BooleanType {
+	}
+	class Cardinality {
+		<<abstract>>
+		+EInt lower
+		+EInt upper
+		+getCardinalityLabel() EString
+		+getUpperLabel() EString
+		+getLowerLabel() EString
+	}
+	class CustomType {
+	}
+	class DataType {
+		<<abstract>>
+	}
+	class DateType {
+	}
+	class Element {
+		<<abstract>>
+		+isIdentical(Element other) EBoolean
+		+getDescription() EString
+	}
+	class EnumerationMember {
+		+EInt ordinal
+		+getSeparator() EString
+		+getDisplayLabel() EString
+	}
+	class EnumerationType {
+	}
+	class FlatPrimitiveType {
+		<<abstract>>
+		+getClassDisplayLabel() EString
+	}
+	class MimeType {
+		+EString type
+		+EString subType
+	}
+	class NamedElement {
+		<<abstract>>
+		+EString name
+		+EString documentation
+		+getDisplayLabel() EString
+		+getFQName() EString
+		+getSeparator() EString
+		+getElementByName(EString name) NamedElement
+		+getUniqueName(EString namePrefix) EString
+		+getAnnotationList() EString
+		+getDescription() EString
+	}
+	class NamespaceElement {
+		<<abstract>>
+	}
+	class NumericType {
+		+EInt precision
+		+EInt scale
+	}
+	class PasswordType {
+	}
+	class Primitive {
+		<<abstract>>
+	}
+	class StringType {
+		+EInt maxLength
+		+RegExp regExp
+	}
+	class TimeType {
+		+DurationType baseUnit
+		+getClassDisplayLabel() EString
+	}
+	class TimestampType {
+		+DurationType baseUnit
+		+getClassDisplayLabel() EString
+	}
+	class Type {
+		<<abstract>>
+	}
+	class XMLType {
+		+XmlNamespace xmlNamespace
+		+XmlElement xmlElement
+	}
+	DataType <|-- Primitive
+	FlatPrimitiveType <|-- CustomType
+	FlatPrimitiveType <|-- StringType
+	FlatPrimitiveType <|-- NumericType
+	FlatPrimitiveType <|-- BooleanType
+	Primitive <|-- EnumerationType
+	EnumerationType *-- EnumerationMember : members
+	NamedElement <|-- EnumerationMember
+	NamespaceElement <|-- Type
+	Type <|-- DataType
+	FlatPrimitiveType <|-- XMLType
+	Element <|-- Cardinality
+	FlatPrimitiveType <|-- PasswordType
+	FlatPrimitiveType <|-- DateType
+	FlatPrimitiveType <|-- TimestampType
+	Primitive <|-- FlatPrimitiveType
+	FlatPrimitiveType <|-- BinaryType
+	BinaryType --> MimeType : mimeTypes
+	FlatPrimitiveType <|-- TimeType

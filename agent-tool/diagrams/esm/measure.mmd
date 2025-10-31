@@ -1,0 +1,61 @@
+---
+title: esm.measure
+---
+classDiagram
+	class DurationType {
+		<<enumeration>>
+		week
+		day
+		hour
+		minute
+		second
+		millisecond
+		microsecond
+		nanosecond
+	}
+	class DurationUnit {
+		+DurationType unitType
+	}
+	class Measure {
+		+EString symbol
+	}
+	class MeasureDefinitionTerm {
+		+EInt exponent
+	}
+	class MeasuredType {
+		+getLabel() EString
+		+getClassDisplayLabel() EString
+	}
+	class NamedElement {
+		<<abstract>>
+		+EString name
+		+EString documentation
+		+getDisplayLabel() EString
+		+getFQName() EString
+		+getSeparator() EString
+		+getElementByName(EString name) NamedElement
+		+getUniqueName(EString namePrefix) EString
+		+getAnnotationList() EString
+		+getDescription() EString
+	}
+	class NamespaceElement {
+		<<abstract>>
+	}
+	class NumericType {
+		+EInt precision
+		+EInt scale
+	}
+	class Unit {
+		+EDouble rateDividend
+		+EDouble rateDivisor
+		+EString symbol
+		+getSeparator() EString
+	}
+	NamespaceElement <|-- Measure
+	Measure *-- Unit : units
+	Measure *-- MeasureDefinitionTerm : terms
+	NumericType <|-- MeasuredType
+	MeasuredType --> Unit : storeUnit
+	NamedElement <|-- Unit
+	MeasureDefinitionTerm --> Unit : unit
+	Unit <|-- DurationUnit

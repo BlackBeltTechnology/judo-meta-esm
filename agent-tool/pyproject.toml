@@ -1,0 +1,15 @@
+[project]
+name = "esm-ecore-to-mermaid"
+version = "1.0.0"
+description = "Universal Ecore to Mermaid diagram converter for ESM metamodel"
+requires-python = ">=3.8"
+dependencies = [
+    "pyecore>=0.13.0",
+]
+
+[project.scripts]
+ecore-to-mermaid = "ecore_to_mermaid:main"
+
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
