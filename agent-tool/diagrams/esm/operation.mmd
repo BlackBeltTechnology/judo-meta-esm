@@ -1,0 +1,112 @@
+---
+title: esm.operation
+---
+classDiagram
+	class OperationType {
+		<<enumeration>>
+		INSTANCE
+		ABSTRACT
+		MAPPED
+		STATIC
+		INITIALIZER
+	}
+	class RangeType {
+		<<enumeration>>
+		ANY
+		DERIVED
+	}
+	class InheritedOperationReference {
+		+isEnabled() EBoolean
+		+getMember() Operation
+	}
+	class NamedElement {
+		<<abstract>>
+		+EString name
+		+EString documentation
+		+getDisplayLabel() EString
+		+getFQName() EString
+		+getSeparator() EString
+		+getElementByName(EString name) NamedElement
+		+getUniqueName(EString namePrefix) EString
+		+getAnnotationList() EString
+		+getDescription() EString
+	}
+	class Operation {
+		+EBoolean customImplementation
+		+Script body
+		+EBoolean stateful
+		+OperationType operationType
+		+EString binding
+		+EBoolean initializer
+		+getDisplayLabel() EString
+		+getParametersDisplayLabel() EString
+		+getSeparator() EString
+		+getLineDisplayLabel() EString
+		+getInputDisplayLabel() EString
+		+moveDown() Operation
+		+moveUp() Operation
+		+getMember() Operation
+		+isValidMapping() EBoolean
+		+areParametersIdentical(Operation operation) EBoolean
+		+isOperationCompatible(Operation operation) EBoolean
+		+isOperationIdentical(Operation operation) EBoolean
+		+getInputType() TransferObjectType
+		+setInputType(TransferObjectType newInputType) void
+		+getOutputType() TransferObjectType
+		+setOutputType(TransferObjectType newOutputType) void
+		+getDescription() EString
+	}
+	class OperationReference {
+		<<abstract>>
+		+getMember() Operation
+		+isEnabled() EBoolean
+	}
+	class Parameter {
+		+RangeType rangeType
+		+ReferenceExpression rangeExpression
+		+EBoolean wrapAsOptional
+		+getDisplayLabel() EString
+	}
+	class ParameterTypesInterface {
+		<<abstract>>
+	}
+	class ReferenceTypedElement {
+		<<abstract>>
+		+EBoolean createable
+		+EBoolean updateable
+		+EBoolean deleteable
+		+EBoolean exportable
+		+getCRUDLabel() EString
+		+isCreateAllowed() EBoolean
+		+isUpdateAllowed() EBoolean
+		+isDeleteAllowed() EBoolean
+		+getQueryDisplayLabel() EString
+		+isExportAllowed() EBoolean
+	}
+	class TransferObjectType {
+		+isMapped() EBoolean
+		+getOperationReferenceByName(EString name) OperationReference
+		+isAccesspoint() EBoolean
+		+isAbstract() EBoolean
+		+setMappedEntity(EntityType newMappedEntity) void
+		+getMappedEntity() EntityType
+		+getInheritedOperations() Operation[]
+		+getVisibleInheritedOperations() Operation[]
+		+getAllOperations() Operation[]
+		+getAllFeatures() NamedElement[]
+		+getVisibleInheritedOperationReferences() OperationReference[]
+		+getMappableAttributes() DataFeature[]
+		+getMappableRelations() RelationFeature[]
+		+getMappableOperations() Operation[]
+	}
+	ReferenceTypedElement <|-- Parameter
+	NamedElement <|-- Operation
+	OperationReference <|-- Operation
+	ParameterTypesInterface <|-- Operation
+	Operation *-- Parameter : faults
+	Operation *-- Parameter : input
+	Operation *-- Parameter : output
+	Operation *-- InheritedOperationReference : inherited
+	OperationReference <|-- InheritedOperationReference
+	ParameterTypesInterface --> TransferObjectType : inputType
+	ParameterTypesInterface --> TransferObjectType : outputType

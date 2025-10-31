@@ -1,0 +1,55 @@
+---
+title: esm.namespace
+---
+classDiagram
+	class Annotation {
+		+EString name
+		+EString className
+	}
+	class Element {
+		<<abstract>>
+		+isIdentical(Element other) EBoolean
+		+getDescription() EString
+	}
+	class MimeType {
+		+EString type
+		+EString subType
+	}
+	class Model {
+		+EString metaVersion
+		+EBoolean advanced
+		+EString version
+		+getDefaultPrimitive() Primitive
+	}
+	class NamedElement {
+		<<abstract>>
+		+EString name
+		+EString documentation
+		+getDisplayLabel() EString
+		+getFQName() EString
+		+getSeparator() EString
+		+getElementByName(EString name) NamedElement
+		+getUniqueName(EString namePrefix) EString
+		+getAnnotationList() EString
+		+getDescription() EString
+	}
+	class Namespace {
+		<<abstract>>
+	}
+	class NamespaceElement {
+		<<abstract>>
+	}
+	class Package {
+	}
+	Element <|-- NamedElement
+	NamedElement --> Annotation : appliedAnnotations
+	Element <|-- Namespace
+	Namespace *-- NamespaceElement : elements
+	Namespace <|-- Model
+	NamedElement <|-- Model
+	Model *-- Annotation : annotations
+	Model *-- MimeType : mimeTypes
+	Namespace <|-- Package
+	NamespaceElement <|-- Package
+	NamedElement <|-- NamespaceElement
+	Annotation --> NamedElement : elements
