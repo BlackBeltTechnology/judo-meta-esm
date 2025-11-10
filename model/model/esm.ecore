@@ -1025,7 +1025,7 @@
       <eLiterals name="ASC" value="1" literal="ASC"/>
       <eLiterals name="DESC" value="2" literal="DESC"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="ActionGroup" eSuperTypes="#//ui/Widget">
+    <eClassifiers xsi:type="ecore:EClass" name="ActionGroup" eSuperTypes="#//ui/Widget #//ui/PerformableAction">
       <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
         <eParameters name="element" eType="#//namespace/Element"/>
       </eOperations>
