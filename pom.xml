@@ -60,6 +60,7 @@
         <osgi-default-import>
 			org.osgi.framework;version="[1.8,2.0)",
 			!lombok,
+			!picocli,
 			javax.annotation;version="[1.0,2)",
 			org.slf4j;version="[1.6,3)",
 			org.eclipse.emf.common.notify;version="[2.30,3)",
@@ -89,7 +90,8 @@
 
 		<surefire-version>3.5.1</surefire-version>
 
-		<emf-genmodel-generator-version>1.1.1.20250605_190907_e367833f_develop</emf-genmodel-generator-version>
+		<!-- Use the local snapshot that contains the CLI generator -->
+		<emf-genmodel-generator-version>1.1.1-SNAPSHOT</emf-genmodel-generator-version>
 		<judo-genmodel-generator-version>1.1.2.20250606_070133_196de678_develop</judo-genmodel-generator-version>
 		<judo-epp-common-version>4.35.0.20250605_190936_39ca7ff3_develop</judo-epp-common-version>
 		<judo-generator-commons-version>1.0.0.20250605_191430_179b355a_develop</judo-generator-commons-version>
@@ -123,6 +125,7 @@
 		<sonar.java.source>${java.version}</sonar.java.source>
 		<jacoco.version>0.8.12</jacoco.version>
 
+		<picocli.version>4.7.7</picocli.version>
 	</properties>
 
 	<repositories>
@@ -686,6 +689,7 @@
 				<module>generator-maven-plugin</module>
 				<module>generator-maven-plugin-test</module>
                 <module>designer</module>
+				<module>cli</module>
                 <module>feature</module>
 				<module>designer-eclipse-runtime</module>
 				<module>designer-defaultmodelfactory</module>
