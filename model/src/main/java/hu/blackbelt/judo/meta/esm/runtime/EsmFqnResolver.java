@@ -13,12 +13,17 @@ import org.eclipse.emf.ecore.util.EcoreUtil;
 
 import hu.blackbelt.judo.meta.esm.cli.FqnResolver;
 import hu.blackbelt.judo.meta.esm.accesspoint.Access;
+import hu.blackbelt.judo.meta.esm.accesspoint.Claim;
+import hu.blackbelt.judo.meta.esm.measure.Measure;
+import hu.blackbelt.judo.meta.esm.measure.MeasureDefinitionTerm;
 import hu.blackbelt.judo.meta.esm.namespace.MimeType;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.structure.ClassReference;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
+import hu.blackbelt.judo.meta.esm.structure.InheritedDataFeatureReference;
+import hu.blackbelt.judo.meta.esm.structure.InheritedRelationFeatureReference;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
 
@@ -89,6 +94,37 @@ public class EsmFqnResolver implements FqnResolver {
 		}
 		if (eObject instanceof Access access) {
 			return Optional.ofNullable(EsmUtils.getAccessFQName(access));
+		}
+		if (eObject instanceof Claim claim) {
+			EObject container = claim.eContainer();
+			if (container instanceof NamespaceElement namespaceElement) {
+				String containerFqn = EsmUtils.getNamespaceElementFQName(namespaceElement);
+				DataMember attribute = claim.getAttribute();
+				if (containerFqn != null && attribute != null && attribute.getName() != null) {
+					return Optional.of(containerFqn + EsmUtils.NAMESPACE_SEPARATOR + 
+									   attribute.getName() + EsmUtils.NAMESPACE_SEPARATOR + 
+									   claim.getClaimType().getLiteral());
+				}
+			}
+			return Optional.empty();
+		}
+		if (eObject instanceof InheritedDataFeatureReference inheritedDataFeatureReference) {
+			if (inheritedDataFeatureReference.eContainer() instanceof DataMember dataMember) {
+				return Optional.ofNullable(EsmUtils.getDataMemberFQName(dataMember) + ".inherited");
+			}
+		}
+		if (eObject instanceof InheritedRelationFeatureReference inheritedRelationFeatureReference) {
+			if (inheritedRelationFeatureReference.eContainer() instanceof OneWayRelationMember oneWayRelationMember) {
+				return Optional.ofNullable(EsmUtils.getOneWayRelationFQName(oneWayRelationMember) + ".inherited");
+			}
+			if (inheritedRelationFeatureReference.eContainer() instanceof TwoWayRelationMember twoWayRelationMember) {
+				return Optional.ofNullable(EsmUtils.getTwoWayRelationFQName(twoWayRelationMember) + ".inherited");
+			}
+		}
+		if (eObject instanceof MeasureDefinitionTerm measureDefinitionTerm) {
+			if (measureDefinitionTerm.eContainer() instanceof Measure measure) {
+				return Optional.ofNullable(EsmUtils.getNamespaceElementFQName(measure) + ".term[" + measureDefinitionTerm.getUnit().getName() + "]");
+			}
 		}
 		if (eObject instanceof ClassReference classReference) {
 			EObject container = classReference.eContainer();
