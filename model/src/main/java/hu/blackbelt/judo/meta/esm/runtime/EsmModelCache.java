@@ -23,51 +23,65 @@ package hu.blackbelt.judo.meta.esm.runtime;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
-
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
+import hu.blackbelt.judo.meta.esm.operation.Operation;
+import hu.blackbelt.judo.meta.esm.structure.Class;
+import hu.blackbelt.judo.meta.esm.structure.MemberType;
+import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
+import hu.blackbelt.judo.meta.esm.structure.RelationKind;
+import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 import org.eclipse.emf.common.notify.Adapter;
 import org.eclipse.emf.common.notify.Notification;
+import org.eclipse.emf.common.notify.Notifier;
 import org.eclipse.emf.common.util.EList;
+import org.eclipse.emf.common.util.UniqueEList;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.util.EContentAdapter;
 
-import hu.blackbelt.judo.meta.esm.structure.Class;
-
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.TimeUnit;
-
 public class EsmModelCache {
+
     private static final class CacheContentAdapterForResourceSet extends EContentAdapter {
-    	final ResourceSet resourceSet;
-    	EsmModelCache cache;
 
-    	public CacheContentAdapterForResourceSet(EsmModelCache cache, ResourceSet resourceSet) {
-    		this.resourceSet = resourceSet;
-    		this.cache = cache;
-    	}
+        final ResourceSet resourceSet;
+        EsmModelCache cache;
 
-    	public static void registerCacheContentAdapterForResource(EsmModelCache cache, ResourceSet resourceSet) {
-    		Adapter adapterToRemove = null;
+        public CacheContentAdapterForResourceSet(EsmModelCache cache, ResourceSet resourceSet) {
+            this.resourceSet = resourceSet;
+            this.cache = cache;
+        }
+
+        public static void registerCacheContentAdapterForResource(EsmModelCache cache, ResourceSet resourceSet) {
+            Adapter adapterToRemove = null;
             for (Adapter adapter : resourceSet.eAdapters()) {
                 if (adapter instanceof CacheContentAdapterForResourceSet) {
                     adapterToRemove = adapter;
                 }
             }
             if (adapterToRemove != null) {
-            	resourceSet.eAdapters().remove(adapterToRemove);
+                resourceSet.eAdapters().remove(adapterToRemove);
             }
-        	resourceSet.eAdapters().add(new CacheContentAdapterForResourceSet(cache, resourceSet));
-    	}
-    	public void notifyChanged(Notification notification) {
-    		super.notifyChanged(notification);
-    		
+            resourceSet.eAdapters().add(new CacheContentAdapterForResourceSet(cache, resourceSet));
+        }
+
+        public void notifyChanged(Notification notification) {
+            super.notifyChanged(notification);
+
             final EObject notificationObject;
 
             // The notification instance
             if (notification.getNotifier() instanceof EObject) {
-                notificationObject = (EObject)notification.getNotifier();
+                notificationObject = (EObject) notification.getNotifier();
 
                 if (notificationObject.eResource() == null) {
                     return;
@@ -80,26 +94,22 @@ public class EsmModelCache {
                 return;
             }
             cache.clear();
-    	};
-    };            
+        }
+    }
 
-	
-    private final static CacheLoader<ResourceSet, EsmModelCache> cacheLoader = new CacheLoader<>() {
+    private static final CacheLoader<ResourceSet, EsmModelCache> cacheLoader = new CacheLoader<>() {
         @Override
         public EsmModelCache load(ResourceSet resourceSet) {
-        	EsmModelCache cache = new EsmModelCache();
-        	CacheContentAdapterForResourceSet.registerCacheContentAdapterForResource(cache, resourceSet);
+            EsmModelCache cache = new EsmModelCache(resourceSet);
+            CacheContentAdapterForResourceSet.registerCacheContentAdapterForResource(cache, resourceSet);
             return cache;
         }
     };
 
-    private final static LoadingCache<ResourceSet, EsmModelCache> cacheProvider = CacheBuilder
-            .newBuilder()
-            .expireAfterAccess(Long.parseLong(System.getProperty("EsmModelCacheExpiration", "5")), TimeUnit.SECONDS)
-            .build(cacheLoader);
+    private static final LoadingCache<ResourceSet, EsmModelCache> cacheProvider = CacheBuilder.newBuilder().expireAfterAccess(Long.parseLong(System.getProperty("EsmModelCacheExpiration", "5")), TimeUnit.SECONDS).build(cacheLoader);
 
     public static EsmModelCache getCache(ResourceSet resourceSet) {
-    	EsmModelCache cache = null;
+        EsmModelCache cache = null;
         try {
             cache = cacheProvider.get(resourceSet);
         } catch (ExecutionException e) {
@@ -108,18 +118,401 @@ public class EsmModelCache {
         return cache;
     }
 
-    private Map<String, Map<Class, EList>> classCaches = new ConcurrentHashMap<String, Map<Class, EList>>();
-
-    
-    public void clear() {
-    	classCaches.values().forEach(v -> v.clear());
+    /**
+     * Gets the cache for an EObject's ResourceSet.
+     *
+     * @param eObject any EObject in the model
+     * @return the cache for the EObject's ResourceSet, or null if not in a ResourceSet
+     */
+    public static EsmModelCache getCache(EObject eObject) {
+        if (eObject == null || eObject.eResource() == null || eObject.eResource().getResourceSet() == null) {
+            return null;
+        }
+        return getCache(eObject.eResource().getResourceSet());
     }
-    
+
+    private final ResourceSet resourceSet;
+    private Map<String, Map<Class, EList>> classCaches = new ConcurrentHashMap<String, Map<Class, EList>>();
+    private Map<String, EList> contentCaches = new ConcurrentHashMap<String, EList>();
+
+    // Reverse index: TransferObjectType -> Set of ActorTypes that expose it
+    private volatile Map<TransferObjectType, Set<ActorType>> transferObjectToActorsIndex;
+
+    // Per-element caches for expensive computations
+    private final Map<ActorType, Set<TransferObjectType>> actorToExposedTypesCache = new ConcurrentHashMap<>();
+    private final Map<TransferObjectType, Set<TransferObjectType>> accessPointToExposedTypesCache = new ConcurrentHashMap<>();
+    private final Map<TransferObjectType, Set<TransferObjectType>> transferObjectToExposedTypesCache = new ConcurrentHashMap<>();
+    private final Map<TransferObjectType, Set<RelationFeature>> accessPointToExposedRelationsCache = new ConcurrentHashMap<>();
+    private final Map<TransferObjectType, Set<Operation>> accessPointToExposedOperationsCache = new ConcurrentHashMap<>();
+
+    public EsmModelCache() {
+        this.resourceSet = null;
+    }
+
+    public EsmModelCache(ResourceSet resourceSet) {
+        this.resourceSet = resourceSet;
+    }
+
+    public void clear() {
+        classCaches.values().forEach(v -> v.clear());
+        contentCaches.clear();
+        transferObjectToActorsIndex = null;
+        actorToExposedTypesCache.clear();
+        accessPointToExposedTypesCache.clear();
+        transferObjectToExposedTypesCache.clear();
+        accessPointToExposedRelationsCache.clear();
+        accessPointToExposedOperationsCache.clear();
+    }
+
     public Map<Class, EList> getClassCache(String key) {
-    	if (!classCaches.containsKey(key)) {
-    		Map<Class, EList> elem = new ConcurrentHashMap<>();
-    		classCaches.put(key, elem);
-    	}
-    	return classCaches.get(key);
+        if (!classCaches.containsKey(key)) {
+            Map<Class, EList> elem = new ConcurrentHashMap<>();
+            classCaches.put(key, elem);
+        }
+        return classCaches.get(key);
+    }
+
+    /**
+     * Gets all contents of a given type from the ResourceSet, with caching.
+     *
+     * @param clazz the type to filter by
+     * @param <T> the type parameter
+     * @return list of all instances of the given type, or empty list if no ResourceSet
+     */
+    @SuppressWarnings("unchecked")
+    public <T> EList<T> getAllContentsForType(final java.lang.Class<T> clazz) {
+        if (resourceSet == null) {
+            return new UniqueEList<>();
+        }
+        String key = "AllContentsForType-" + clazz.getName();
+        if (!contentCaches.containsKey(key)) {
+            final Iterable<Notifier> esmContents = resourceSet::getAllContents;
+            EList<T> value = new UniqueEList<T>(
+                StreamSupport.stream(esmContents.spliterator(), true)
+                    .filter(e -> clazz.isAssignableFrom(e.getClass()))
+                    .map(e -> (T) e)
+                    .collect(Collectors.toList())
+            );
+            contentCaches.put(key, value);
+        }
+        return contentCaches.get(key);
+    }
+
+    /**
+     * Static convenience method to get all contents of a given type using an EObject's ResourceSet.
+     *
+     * @param eObject any EObject in the model (used to find the ResourceSet)
+     * @param clazz the type to filter by
+     * @param <T> the type parameter
+     * @return list of all instances of the given type
+     * @throws IllegalStateException if the EObject is not in a ResourceSet
+     */
+    @SuppressWarnings("unchecked")
+    public static <T> EList<T> getAllContentsForType(final EObject eObject, final java.lang.Class<T> clazz) {
+        EsmModelCache cache = getCache(eObject);
+        if (cache == null) {
+            throw new IllegalStateException("EObject is not in a ResourceSet");
+        }
+        return cache.getAllContentsForType(clazz);
+    }
+
+    // ========================================
+    // TransferObjectType -> ActorType reverse index
+    // ========================================
+
+    /**
+     * Gets all ActorTypes that expose a given TransferObjectType.
+     * Uses a cached reverse index for O(1) lookups after initial build.
+     *
+     * @param transferObjectType the transfer object type
+     * @return set of actor types that expose this transfer object type
+     */
+    public Set<ActorType> getActorTypesForTransferObject(TransferObjectType transferObjectType) {
+        Map<TransferObjectType, Set<ActorType>> index = getTransferObjectToActorsIndex();
+        Set<ActorType> actors = index.get(transferObjectType);
+        return actors != null ? Collections.unmodifiableSet(actors) : Collections.emptySet();
+    }
+
+    /**
+     * Static convenience method to get all ActorTypes for a TransferObjectType.
+     *
+     * @param transferObjectType the transfer object type
+     * @return set of actor types that expose this transfer object type
+     */
+    public static Set<ActorType> getActorTypesForTransferObject(EObject eObject, TransferObjectType transferObjectType) {
+        EsmModelCache cache = getCache(eObject);
+        if (cache == null) {
+            return Collections.emptySet();
+        }
+        return cache.getActorTypesForTransferObject(transferObjectType);
+    }
+
+    /**
+     * Gets or builds the TransferObjectType -> ActorTypes reverse index.
+     * Thread-safe lazy initialization.
+     */
+    private Map<TransferObjectType, Set<ActorType>> getTransferObjectToActorsIndex() {
+        Map<TransferObjectType, Set<ActorType>> index = transferObjectToActorsIndex;
+        if (index == null) {
+            synchronized (this) {
+                index = transferObjectToActorsIndex;
+                if (index == null) {
+                    index = buildTransferObjectToActorsIndex();
+                    transferObjectToActorsIndex = index;
+                }
+            }
+        }
+        return index;
+    }
+
+    /**
+     * Builds the reverse index mapping TransferObjectType -> Set of ActorTypes.
+     * Iterates all ActorTypes once and computes exposed types for each.
+     */
+    private Map<TransferObjectType, Set<ActorType>> buildTransferObjectToActorsIndex() {
+        Map<TransferObjectType, Set<ActorType>> result = new HashMap<>();
+
+        if (resourceSet == null) {
+            return result;
+        }
+
+        // Get all ActorTypes once
+        EList<ActorType> allActors = getAllContentsForType(ActorType.class);
+
+        for (ActorType actor : allActors) {
+            // Compute all TransferObjectTypes exposed by this actor
+            Set<TransferObjectType> exposedTypes = computeExposedTypesForActor(actor);
+
+            // Add reverse mapping for each exposed type
+            for (TransferObjectType tot : exposedTypes) {
+                result.computeIfAbsent(tot, k -> new HashSet<>()).add(actor);
+            }
+        }
+
+        return result;
+    }
+
+    /**
+     * Computes all TransferObjectTypes exposed by an ActorType.
+     * This includes types reachable through principal, accesses, relations, and operations.
+     */
+    private Set<TransferObjectType> computeExposedTypesForActor(ActorType actorType) {
+        Set<TransferObjectType> exposedTypes = new HashSet<>();
+
+        if (actorType.getPrincipal() != null) {
+            exposedTypes.add(actorType.getPrincipal());
+            addTransferObjectTypesExposedByTransferObjectType(actorType.getPrincipal(), exposedTypes);
+        }
+
+        actorType
+            .getAccesses()
+            .forEach(access -> {
+                if (access.getTarget() instanceof TransferObjectType) {
+                    TransferObjectType target = (TransferObjectType) access.getTarget();
+                    exposedTypes.add(target);
+                    addTransferObjectTypesExposedByTransferObjectType(target, exposedTypes);
+                }
+            });
+
+        return exposedTypes;
+    }
+
+    /**
+     * Recursively adds all TransferObjectTypes reachable from a given type through relations and operations.
+     */
+    private void addTransferObjectTypesExposedByTransferObjectType(TransferObjectType type, Set<TransferObjectType> foundTypes) {
+        // Add types from relations
+        Set<TransferObjectType> newTypes = type
+            .getAllRelations()
+            .stream()
+            .filter(r -> !(!type.isMapped() && r.getRelationKind().equals(RelationKind.ASSOCIATION) && r.getMemberType().equals(MemberType.DERIVED)))
+            .filter(r -> r.getTarget() instanceof TransferObjectType)
+            .map(r -> (TransferObjectType) r.getTarget())
+            .filter(t -> !foundTypes.contains(t))
+            .collect(Collectors.toSet());
+        foundTypes.addAll(newTypes);
+
+        // Add types from operation inputs
+        Set<TransferObjectType> inputTypes = type
+            .getAllOperations()
+            .stream()
+            .filter(o -> o.getInput() != null && o.getInput().getTarget() instanceof TransferObjectType)
+            .map(o -> (TransferObjectType) o.getInput().getTarget())
+            .filter(t -> !foundTypes.contains(t))
+            .collect(Collectors.toSet());
+        newTypes.addAll(inputTypes);
+        foundTypes.addAll(inputTypes);
+
+        // Add types from operation outputs
+        Set<TransferObjectType> outputTypes = type
+            .getAllOperations()
+            .stream()
+            .filter(o -> o.getOutput() != null && o.getOutput().getTarget() instanceof TransferObjectType)
+            .map(o -> (TransferObjectType) o.getOutput().getTarget())
+            .filter(t -> !foundTypes.contains(t))
+            .collect(Collectors.toSet());
+        newTypes.addAll(outputTypes);
+        foundTypes.addAll(outputTypes);
+
+        // Recurse for newly found types
+        newTypes.forEach(t -> addTransferObjectTypesExposedByTransferObjectType(t, foundTypes));
+    }
+
+    // ========================================
+    // ActorType -> Exposed TransferObjectTypes cache
+    // ========================================
+
+    /**
+     * Gets all TransferObjectTypes exposed by an ActorType, with caching.
+     *
+     * @param actorType the actor type
+     * @return set of transfer object types exposed by the actor
+     */
+    public Set<TransferObjectType> getExposedTypesForActor(ActorType actorType) {
+        return actorToExposedTypesCache.computeIfAbsent(actorType, this::computeExposedTypesForActor);
+    }
+
+    // ========================================
+    // AccessPoint -> Exposed TransferObjectTypes cache
+    // ========================================
+
+    /**
+     * Gets all TransferObjectTypes exposed from an access point (via relations only), with caching.
+     *
+     * @param accessPoint the access point (TransferObjectType with isAccesspoint=true)
+     * @return set of transfer object types exposed by the access point
+     */
+    public Set<TransferObjectType> getExposedTypesFromAccessPoint(TransferObjectType accessPoint) {
+        if (!accessPoint.isAccesspoint()) {
+            return Collections.emptySet();
+        }
+        return accessPointToExposedTypesCache.computeIfAbsent(accessPoint, this::computeExposedTypesFromAccessPoint);
+    }
+
+    private Set<TransferObjectType> computeExposedTypesFromAccessPoint(TransferObjectType accessPoint) {
+        Set<TransferObjectType> foundTypes = new HashSet<>();
+        addTransferObjectTypesExposedByAccessPoint(accessPoint, foundTypes);
+        return foundTypes;
+    }
+
+    /**
+     * Recursively adds TransferObjectTypes exposed by an access point through relations.
+     */
+    private void addTransferObjectTypesExposedByAccessPoint(TransferObjectType type, Set<TransferObjectType> foundTypes) {
+        Set<TransferObjectType> newTypes = type
+            .getAllRelations()
+            .stream()
+            .filter(r -> r.getTarget() instanceof TransferObjectType)
+            .map(r -> (TransferObjectType) r.getTarget())
+            .filter(t -> !foundTypes.contains(t))
+            .collect(Collectors.toSet());
+        foundTypes.addAll(newTypes);
+        newTypes.forEach(t -> addTransferObjectTypesExposedByAccessPoint(t, foundTypes));
+    }
+
+    // ========================================
+    // TransferObjectType -> Exposed TransferObjectTypes cache
+    // ========================================
+
+    /**
+     * Gets all TransferObjectTypes exposed by a TransferObjectType (via relations and operations), with caching.
+     *
+     * @param transferObjectType the transfer object type
+     * @return set of transfer object types exposed by this type
+     */
+    public Set<TransferObjectType> getExposedTypesForTransferObject(TransferObjectType transferObjectType) {
+        return transferObjectToExposedTypesCache.computeIfAbsent(transferObjectType, this::computeExposedTypesForTransferObject);
+    }
+
+    private Set<TransferObjectType> computeExposedTypesForTransferObject(TransferObjectType transferObjectType) {
+        Set<TransferObjectType> foundTypes = new HashSet<>();
+        addTransferObjectTypesExposedByTransferObjectType(transferObjectType, foundTypes);
+        return foundTypes;
+    }
+
+    // ========================================
+    // AccessPoint -> Exposed RelationFeatures cache
+    // ========================================
+
+    /**
+     * Gets all RelationFeatures exposed from an access point, with caching.
+     *
+     * @param accessPoint the access point
+     * @return set of relation features exposed by the access point
+     */
+    public Set<RelationFeature> getExposedRelationsFromAccessPoint(TransferObjectType accessPoint) {
+        return accessPointToExposedRelationsCache.computeIfAbsent(accessPoint, this::computeExposedRelationsFromAccessPoint);
+    }
+
+    private Set<RelationFeature> computeExposedRelationsFromAccessPoint(TransferObjectType accessPoint) {
+        Set<TransferObjectType> types = getExposedTypesFromAccessPoint(accessPoint);
+        return types
+            .stream()
+            .flatMap(t -> t.getAllRelations().stream())
+            .collect(Collectors.toSet());
+    }
+
+    // ========================================
+    // AccessPoint -> Exposed Operations cache
+    // ========================================
+
+    /**
+     * Gets all Operations exposed from an access point, with caching.
+     *
+     * @param accessPoint the access point
+     * @return set of operations exposed by the access point
+     */
+    public Set<Operation> getExposedOperationsFromAccessPoint(TransferObjectType accessPoint) {
+        return accessPointToExposedOperationsCache.computeIfAbsent(accessPoint, this::computeExposedOperationsFromAccessPoint);
+    }
+
+    private Set<Operation> computeExposedOperationsFromAccessPoint(TransferObjectType accessPoint) {
+        Set<TransferObjectType> types = getExposedTypesFromAccessPointIncludingOutputTypes(accessPoint);
+        return types
+            .stream()
+            .flatMap(t -> t.getAllOperations().stream())
+            .collect(Collectors.toSet());
+    }
+
+    /**
+     * Gets all TransferObjectTypes exposed from an access point including operation output types.
+     * This is used for computing exposed operations.
+     */
+    private Set<TransferObjectType> getExposedTypesFromAccessPointIncludingOutputTypes(TransferObjectType accessPoint) {
+        if (!accessPoint.isAccesspoint()) {
+            return Collections.emptySet();
+        }
+        Set<TransferObjectType> foundTypes = new HashSet<>();
+        addExposedTypesIncludingOutputTypes(accessPoint, foundTypes);
+        return foundTypes;
+    }
+
+    /**
+     * Recursively adds TransferObjectTypes exposed through relations and operation outputs.
+     */
+    private void addExposedTypesIncludingOutputTypes(TransferObjectType type, Set<TransferObjectType> foundTypes) {
+        // Add types from relations
+        Set<TransferObjectType> newTypes = type
+            .getAllRelations()
+            .stream()
+            .filter(r -> r.getTarget() instanceof TransferObjectType)
+            .map(r -> (TransferObjectType) r.getTarget())
+            .filter(t -> !foundTypes.contains(t))
+            .collect(Collectors.toSet());
+        foundTypes.addAll(newTypes);
+
+        // Add types from operation outputs
+        Set<TransferObjectType> outputTypes = type
+            .getAllOperations()
+            .stream()
+            .filter(o -> o.getOutput() != null && o.getOutput().getTarget() instanceof TransferObjectType)
+            .map(o -> (TransferObjectType) o.getOutput().getTarget())
+            .filter(t -> !foundTypes.contains(t))
+            .collect(Collectors.toSet());
+        newTypes.addAll(outputTypes);
+        foundTypes.addAll(outputTypes);
+
+        // Recurse
+        newTypes.forEach(t -> addExposedTypesIncludingOutputTypes(t, foundTypes));
     }
 }
