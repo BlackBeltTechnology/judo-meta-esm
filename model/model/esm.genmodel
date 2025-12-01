@@ -284,7 +284,7 @@
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/getSeparator"
             body="return &quot;.&quot;;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/isReadOnly"
-            body="if (this.getMemberType() == MemberType.DERIVED) return true;&#xA;if (this.getMemberType() == MemberType.MAPPED &amp;&amp; (this.getBinding() == null || this.getBinding().isReadOnly())) return true;&#xA;&#xA;return false;"/>
+            body="if (this.getMemberType() == MemberType.DERIVED) return true;&#xA;if (this.getMemberType() == MemberType.MAPPED &amp;&amp; (this.getBinding() == null || (this.getBinding() != this &amp;&amp; this.getBinding().isReadOnly()))) return true;&#xA;&#xA;return false;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/moveDown"
             body="hu.blackbelt.judo.meta.esm.structure.Class cls = (hu.blackbelt.judo.meta.esm.structure.Class)this.eContainer();&#xA;cls.getRelations().move(cls.getRelations().indexOf(this) + 1, this);&#xA;return this;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/RelationFeature/moveUp"
@@ -330,7 +330,7 @@
         <genOperations ecoreOperation="esm.ecore#//structure/DataMember/getDisplayLabel"
             body="String label = super.getDisplayLabel();&#xA;&#xA;if (this.getMemberType() == MemberType.DERIVED) label = &quot;/&quot; + super.getDisplayLabel();&#xA;// if (this.getMemberType() == MemberType.TRANSIENT) label = super.getDisplayLabel() + &quot; {transient}&quot;;&#xA;&#xA;if (!this.isReadOnly() &amp;&amp; this.getDefaultExpression() != null &amp;&amp; !this.getDefaultExpression().equals(&quot;&quot;)) label += &quot; = &quot; + this.getDefaultExpression();&#xA;&#xA;return label;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/DataMember/isReadOnly"
-            body="if (this.getMemberType() == MemberType.DERIVED) return true;&#xA;if (this.getMemberType() == MemberType.MAPPED &amp;&amp; (this.getBinding() == null || this.getBinding().isReadOnly())) return true;&#xA;&#xA;return false;"/>
+            body="if (this.getMemberType() == MemberType.DERIVED) return true;&#xA;if (this.getMemberType() == MemberType.MAPPED &amp;&amp; (this.getBinding() == null || (this.getBinding() != this &amp;&amp; this.getBinding().isReadOnly()))) return true;&#xA;&#xA;return false;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/DataMember/getMember"
             body="return this;"/>
         <genOperations ecoreOperation="esm.ecore#//structure/DataMember/isValidMapping"
@@ -349,7 +349,7 @@
         <genOperations ecoreOperation="esm.ecore#//structure/OneWayRelationMember/isCreateAllowed"
             body="if (this.isDerived()) return false;&#xA;return super.isCreateAllowed();"/>
         <genOperations ecoreOperation="esm.ecore#//structure/OneWayRelationMember/isComposition"
-            body="if (this.getRelationKind() == hu.blackbelt.judo.meta.esm.structure.RelationKind.COMPOSITION) return true;&#xA;if (this.isValidMapping() &amp;&amp; this.getBinding().isComposition()) return true;&#xA;return false;"/>
+            body="if (this.getRelationKind() == hu.blackbelt.judo.meta.esm.structure.RelationKind.COMPOSITION) return true;&#xA;if (this.isValidMapping() &amp;&amp; this.getBinding() != this &amp;&amp; this.getBinding().isComposition()) return true;&#xA;return false;"/>
       </genClasses>
       <genClasses ecoreClass="esm.ecore#//structure/Generalization"/>
       <genClasses ecoreClass="esm.ecore#//structure/ClassReference">
