@@ -211,3 +211,7 @@ mvn clean install
 - `README.adoc` - Detailed project documentation
 - `openspec/AGENTS.md` - OpenSpec workflow for spec-driven development
 - `openspec/project.md` - Project conventions for OpenSpec
+
+# CLI Documentation
+
+For instructions on using the Judo ESM Command-Line Interface (CLI), please refer to [cli/AGENTS.md](cli/AGENTS.md).
