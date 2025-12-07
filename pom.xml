@@ -126,6 +126,9 @@
 		<jacoco.version>0.8.12</jacoco.version>
 
 		<judo-cli-api-version>1.0.0.20260202_084947_12a6b76e_develop</judo-cli-api-version>
+
+		<picocli.version>4.7.7</picocli.version>
+		<graphql-java.version>25.0</graphql-java.version>
 	</properties>
 
 	<repositories>
@@ -695,6 +698,7 @@
 				<module>generator-maven-plugin</module>
 				<module>generator-maven-plugin-test</module>
                 <module>designer</module>
+				<module>cli</module>
                 <module>feature</module>
 				<module>designer-eclipse-runtime</module>
 				<module>designer-defaultmodelfactory</module>

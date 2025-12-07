@@ -99,7 +99,9 @@ The core metamodel (`model/model/esm.ecore`) defines these packages:
 | `expression` | Expression support |
 | `script` | Script support |
 
-**Validation Rules:** Located in `model/src/main/epsilon/validations/` using Epsilon Validation Language (EVL)
+**Validation Rules:** 
+- **EVL (Epsilon):** Located in `model/src/main/epsilon/validations/` using Epsilon Validation Language
+- **Java Validation Framework:** Located in `model/src/main/java/hu/blackbelt/judo/meta/esm/validation/` - Native Java alternative with better IDE support, debugging, and performance
 
 ## Technology Stack
 
@@ -228,7 +230,10 @@ When a proposal/change is connected to a JIRA ticket (e.g. `JNG-XXXX` referenced
 
 1. **Understand EMF/Ecore patterns** before modifying model code
 2. **Respect Tycho build constraints** when modifying Eclipse plugins
-3. **Validation rules are in Epsilon** - Located in `model/src/main/epsilon/validations/`
+3. **Validation rules** - Two implementations available:
+   - **EVL (Epsilon):** Located in `model/src/main/epsilon/validations/`
+   - **Java Validation Framework:** Located in `model/src/main/java/hu/blackbelt/judo/meta/esm/validation/`
+   - See `docs/validation/java-validation-framework.md` for Java framework documentation
 4. **Generator templates use Handlebars** - Located in generator-engine module
 5. **Use OpenSpec for significant changes** - See `openspec/AGENTS.md` for proposal workflow
 
@@ -237,6 +242,9 @@ When a proposal/change is connected to a JIRA ticket (e.g. `JNG-XXXX` referenced
 - `README.adoc` - Detailed project documentation
 - `openspec/AGENTS.md` - OpenSpec workflow for spec-driven development
 - `openspec/project.md` - Project conventions for OpenSpec
+- `docs/validation/java-validation-framework.md` - Java validation framework documentation
+- `docs/validation/README.md` - Validation rules overview
+
 
 # CLI Documentation
 
