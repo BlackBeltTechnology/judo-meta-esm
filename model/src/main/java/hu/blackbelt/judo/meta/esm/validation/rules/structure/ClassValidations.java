@@ -25,10 +25,7 @@ import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Constraint;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationResult;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationRule;
-import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
-import org.eclipse.emf.ecore.EObject;
 
 /**
  * Validation rules for Class (base class for EntityType and TransferObjectType).
@@ -39,12 +36,18 @@ import org.eclipse.emf.ecore.EObject;
 )
 public class ClassValidations {
 
+    // Constraint names
+    public static final String CONSTRAINT_INHERITING_NAMED_ELEMENTS_OF_THE_SAME_NAME_IS_NOT_ALLOWED =
+        "InheritingNamedElementsOfTheSameNameIsNotAllowed";
+    public static final String CONSTRAINT_INHERITANCE_IS_NOT_RECURSIVE =
+        "InheritanceIsNotRecursive";
+
     /**
      * Constraint: type is inheriting unique named element names (excluding operation names).
      * EVL: InheritingNamedElementsOfTheSameNameIsNotAllowed
      */
     @Constraint(
-        name = "InheritingNamedElementsOfTheSameNameIsNotAllowed",
+        name = CONSTRAINT_INHERITING_NAMED_ELEMENTS_OF_THE_SAME_NAME_IS_NOT_ALLOWED,
         message = "{name} is inheriting named elements of the same name"
     )
     public ValidationRule inheritingNamedElementsOfTheSameNameIsNotAllowed() {
@@ -89,7 +92,7 @@ public class ClassValidations {
      * EVL: InheritanceIsNotRecursive
      */
     @Constraint(
-        name = "InheritanceIsNotRecursive",
+        name = CONSTRAINT_INHERITANCE_IS_NOT_RECURSIVE,
         message = "{name} is recursive"
     )
     public ValidationRule inheritanceIsNotRecursive() {

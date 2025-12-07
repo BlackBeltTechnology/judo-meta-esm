@@ -2,7 +2,6 @@ package hu.blackbelt.judo.meta.esm.validation.rules.accesspoint;
 
 import hu.blackbelt.judo.meta.esm.accesspoint.Access;
 import hu.blackbelt.judo.meta.esm.accesspoint.AccessType;
-import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Constraint;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Guard;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationResult;
@@ -20,14 +19,24 @@ import org.eclipse.emf.ecore.EObject;
 )
 public class AccessValidations {
 
+    // Constraint names
+    public static final String CONSTRAINT_GETTER_MUST_BE_SET_IF_TYPE_IS_DERIVED =
+        "GetterMustBeSetIfTypeIsDerived";
+    public static final String CONSTRAINT_ACCESS_TARGET_MUST_BE_MAPPED =
+        "AccessTargetMustBeMapped";
+
+    // Guard method names
+    public static final String GUARD_GETTER_MUST_BE_SET_IF_TYPE_IS_DERIVED =
+        "guardGetterMustBeSetIfTypeIsDerived";
+
     /**
      * EVL: GetterMustBeSetIfTypeIsDerived (constraint)
      */
     @Constraint(
-        name = "GetterMustBeSetIfTypeIsDerived",
+        name = CONSTRAINT_GETTER_MUST_BE_SET_IF_TYPE_IS_DERIVED,
         message = "Getter expression must be set if access is derived"
     )
-    @Guard(method = "guardGetterMustBeSetIfTypeIsDerived")
+    @Guard(method = GUARD_GETTER_MUST_BE_SET_IF_TYPE_IS_DERIVED)
     public ValidationRule getterMustBeSetIfTypeIsDerived() {
         return (element, ctx) -> {
             Access self = (Access) element;
@@ -60,7 +69,7 @@ public class AccessValidations {
      * EVL: AccessTargetMustBeMapped (constraint)
      */
     @Constraint(
-        name = "AccessTargetMustBeMapped",
+        name = CONSTRAINT_ACCESS_TARGET_MUST_BE_MAPPED,
         message = "Access target must be mapped"
     )
     public ValidationRule accessTargetMustBeMapped() {

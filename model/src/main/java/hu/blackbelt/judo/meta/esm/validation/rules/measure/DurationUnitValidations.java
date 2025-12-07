@@ -42,16 +42,40 @@ import org.eclipse.emf.ecore.EObject;
 )
 public class DurationUnitValidations {
 
+    // Constraint names
+    public static final String CONSTRAINT_MICROSECOND_RATE_IS_VALID =
+        "MicrosecondRateIsValid";
+    public static final String CONSTRAINT_MILLISECOND_RATE_IS_VALID =
+        "MillisecondRateIsValid";
+    public static final String CONSTRAINT_SECOND_RATE_IS_VALID =
+        "SecondRateIsValid";
+    public static final String CONSTRAINT_MINUTE_RATE_IS_VALID =
+        "MinuteRateIsValid";
+    public static final String CONSTRAINT_HOUR_RATE_IS_VALID =
+        "HourRateIsValid";
+    public static final String CONSTRAINT_DAY_RATE_IS_VALID = "DayRateIsValid";
+    public static final String CONSTRAINT_WEEK_RATE_IS_VALID =
+        "WeekRateIsValid";
+
+    // Guard method names
+    public static final String GUARD_IS_MICROSECOND = "isMicrosecond";
+    public static final String GUARD_IS_MILLISECOND = "isMillisecond";
+    public static final String GUARD_IS_SECOND = "isSecond";
+    public static final String GUARD_IS_MINUTE = "isMinute";
+    public static final String GUARD_IS_HOUR = "isHour";
+    public static final String GUARD_IS_DAY = "isDay";
+    public static final String GUARD_IS_WEEK = "isWeek";
+
     /**
      * Rate of microsecond unit to smaller temporal unit(s) must be valid.
      *
      * EVL source: validations/measure/durationUnit.evl - MicrosecondRateIsValid
      */
     @Constraint(
-        name = "MicrosecondRateIsValid",
+        name = CONSTRAINT_MICROSECOND_RATE_IS_VALID,
         message = "Rate of microsecond ({element.name}) temporal measure unit is invalid"
     )
-    @Guard(method = "isMicrosecond")
+    @Guard(method = GUARD_IS_MICROSECOND)
     public ValidationRule microsecondRateIsValid() {
         return (element, ctx) -> {
             DurationUnit self = (DurationUnit) element;
@@ -85,10 +109,10 @@ public class DurationUnitValidations {
      * EVL source: validations/measure/durationUnit.evl - MillisecondRateIsValid
      */
     @Constraint(
-        name = "MillisecondRateIsValid",
+        name = CONSTRAINT_MILLISECOND_RATE_IS_VALID,
         message = "Rate of millisecond ({element.name}) temporal measure unit is invalid"
     )
-    @Guard(method = "isMillisecond")
+    @Guard(method = GUARD_IS_MILLISECOND)
     public ValidationRule millisecondRateIsValid() {
         return (element, ctx) -> {
             DurationUnit self = (DurationUnit) element;
@@ -125,10 +149,10 @@ public class DurationUnitValidations {
      * EVL source: validations/measure/durationUnit.evl - SecondRateIsValid
      */
     @Constraint(
-        name = "SecondRateIsValid",
+        name = CONSTRAINT_SECOND_RATE_IS_VALID,
         message = "Rate of second ({element.name}) temporal measure unit is invalid"
     )
-    @Guard(method = "isSecond")
+    @Guard(method = GUARD_IS_SECOND)
     public ValidationRule secondRateIsValid() {
         return (element, ctx) -> {
             DurationUnit self = (DurationUnit) element;
@@ -170,10 +194,10 @@ public class DurationUnitValidations {
      * EVL source: validations/measure/durationUnit.evl - MinuteRateIsValid
      */
     @Constraint(
-        name = "MinuteRateIsValid",
+        name = CONSTRAINT_MINUTE_RATE_IS_VALID,
         message = "Rate of minute ({element.name}) temporal measure unit is invalid"
     )
-    @Guard(method = "isMinute")
+    @Guard(method = GUARD_IS_MINUTE)
     public ValidationRule minuteRateIsValid() {
         return (element, ctx) -> {
             DurationUnit self = (DurationUnit) element;
@@ -220,10 +244,10 @@ public class DurationUnitValidations {
      * EVL source: validations/measure/durationUnit.evl - HourRateIsValid
      */
     @Constraint(
-        name = "HourRateIsValid",
+        name = CONSTRAINT_HOUR_RATE_IS_VALID,
         message = "Rate of hour ({element.name}) temporal measure unit is invalid"
     )
-    @Guard(method = "isHour")
+    @Guard(method = GUARD_IS_HOUR)
     public ValidationRule hourRateIsValid() {
         return (element, ctx) -> {
             DurationUnit self = (DurationUnit) element;
@@ -275,10 +299,10 @@ public class DurationUnitValidations {
      * EVL source: validations/measure/durationUnit.evl - DayRateIsValid
      */
     @Constraint(
-        name = "DayRateIsValid",
+        name = CONSTRAINT_DAY_RATE_IS_VALID,
         message = "Rate of day ({element.name}) temporal measure unit is invalid"
     )
-    @Guard(method = "isDay")
+    @Guard(method = GUARD_IS_DAY)
     public ValidationRule dayRateIsValid() {
         return (element, ctx) -> {
             DurationUnit self = (DurationUnit) element;
@@ -335,10 +359,10 @@ public class DurationUnitValidations {
      * EVL source: validations/measure/durationUnit.evl - WeekRateIsValid
      */
     @Constraint(
-        name = "WeekRateIsValid",
+        name = CONSTRAINT_WEEK_RATE_IS_VALID,
         message = "Rate of week ({element.name}) temporal measure unit is invalid"
     )
-    @Guard(method = "isWeek")
+    @Guard(method = GUARD_IS_WEEK)
     public ValidationRule weekRateIsValid() {
         return (element, ctx) -> {
             DurationUnit self = (DurationUnit) element;

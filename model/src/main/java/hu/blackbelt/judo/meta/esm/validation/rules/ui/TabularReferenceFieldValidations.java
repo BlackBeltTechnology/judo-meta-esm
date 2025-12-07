@@ -17,12 +17,32 @@ import org.eclipse.emf.ecore.EObject;
 )
 public class TabularReferenceFieldValidations {
 
+    // ==================== Constraint Name Constants ====================
+    public static final String CONSTRAINT_EXPOSED_TARGET_DEFINED_TABLE_HAS_COLUMNS =
+        "ExposedTargetDefinedTableHasColumns";
+    public static final String CONSTRAINT_EXPOSED_TABLE_HAS_COLUMNS =
+        "ExposedTableHasColumns";
+    public static final String CONSTRAINT_RELATION_FEATURE_IS_VALID =
+        "RelationFeatureIsValid";
+    public static final String CONSTRAINT_EXPOSED_TABLE_TARGET_HAS_ATTRIBUTES =
+        "ExposedTableTargetHasAttributes";
+
+    // ==================== Guard Method Name Constants ====================
+    public static final String GUARD_EXPOSED_TARGET_DEFINED_TABLE_HAS_COLUMNS =
+        "guardExposedTargetDefinedTableHasColumns";
+    public static final String GUARD_EXPOSED_TABLE_HAS_COLUMNS =
+        "guardExposedTableHasColumns";
+    public static final String GUARD_RELATION_FEATURE_IS_VALID =
+        "guardRelationFeatureIsValid";
+    public static final String GUARD_EXPOSED_TABLE_TARGET_HAS_ATTRIBUTES =
+        "guardExposedTableTargetHasAttributes";
+
     @Constraint(
-        name = "ExposedTargetDefinedTableHasColumns",
+        name = CONSTRAINT_EXPOSED_TARGET_DEFINED_TABLE_HAS_COLUMNS,
         message = "Columns are not defined for viewable (target defined) table"
     )
-    @Guard(method = "guardExposedTargetDefinedTableHasColumns")
-    @Satisfies(constraints = "ExposedTableTargetHasAttributes")
+    @Guard(method = GUARD_EXPOSED_TARGET_DEFINED_TABLE_HAS_COLUMNS)
+    @Satisfies(constraints = CONSTRAINT_EXPOSED_TABLE_TARGET_HAS_ATTRIBUTES)
     public ValidationRule exposedTargetDefinedTableHasColumns() {
         return (element, ctx) -> {
             TabularReferenceField self = (TabularReferenceField) element;
@@ -65,11 +85,11 @@ public class TabularReferenceFieldValidations {
     }
 
     @Constraint(
-        name = "ExposedTableHasColumns",
+        name = CONSTRAINT_EXPOSED_TABLE_HAS_COLUMNS,
         message = "Columns are not defined for viewable table"
     )
-    @Guard(method = "guardExposedTableHasColumns")
-    @Satisfies(constraints = "ExposedTableTargetHasAttributes")
+    @Guard(method = GUARD_EXPOSED_TABLE_HAS_COLUMNS)
+    @Satisfies(constraints = CONSTRAINT_EXPOSED_TABLE_TARGET_HAS_ATTRIBUTES)
     public ValidationRule exposedTableHasColumns() {
         return (element, ctx) -> {
             TabularReferenceField self = (TabularReferenceField) element;
@@ -103,10 +123,10 @@ public class TabularReferenceFieldValidations {
     }
 
     @Constraint(
-        name = "RelationFeatureIsValid",
+        name = CONSTRAINT_RELATION_FEATURE_IS_VALID,
         message = "Reference of tabular reference field must belong to the root type"
     )
-    @Guard(method = "guardRelationFeatureIsValid")
+    @Guard(method = GUARD_RELATION_FEATURE_IS_VALID)
     public ValidationRule relationFeatureIsValid() {
         return (element, ctx) -> {
             TabularReferenceField self = (TabularReferenceField) element;
@@ -151,10 +171,10 @@ public class TabularReferenceFieldValidations {
     }
 
     @Constraint(
-        name = "ExposedTableTargetHasAttributes",
+        name = CONSTRAINT_EXPOSED_TABLE_TARGET_HAS_ATTRIBUTES,
         message = "Columns are not defined for viewable table"
     )
-    @Guard(method = "guardExposedTableTargetHasAttributes")
+    @Guard(method = GUARD_EXPOSED_TABLE_TARGET_HAS_ATTRIBUTES)
     public ValidationRule exposedTableTargetHasAttributes() {
         return (element, ctx) -> {
             TabularReferenceField self = (TabularReferenceField) element;

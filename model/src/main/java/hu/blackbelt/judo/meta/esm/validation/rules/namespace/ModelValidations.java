@@ -26,7 +26,6 @@ import hu.blackbelt.judo.meta.esm.validation.annotation.Constraint;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Critique;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationResult;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationRule;
-
 import java.util.Collection;
 
 /**
@@ -36,6 +35,14 @@ import java.util.Collection;
  */
 @hu.blackbelt.judo.meta.esm.validation.annotation.ValidationContext(Model.class)
 public class ModelValidations {
+
+    // Constraint names
+    public static final String CONSTRAINT_STANDALONE_MODEL_LOADED_ONLY =
+        "StandaloneModelLoadedOnly";
+
+    // Critique names
+    public static final String CRITIQUE_AT_LEAST_ONE_ACTOR_IS_DEFINED =
+        "AtLeastOneActorIsDefined";
 
     /**
      * Constraint: Standalone models are supported only.
@@ -49,7 +56,7 @@ public class ModelValidations {
      * </pre>
      */
     @Constraint(
-        name = "StandaloneModelLoadedOnly",
+        name = CONSTRAINT_STANDALONE_MODEL_LOADED_ONLY,
         message = "Standalone models are supported only"
     )
     public ValidationRule standaloneModelLoadedOnly() {
@@ -74,16 +81,20 @@ public class ModelValidations {
      * </pre>
      */
     @Critique(
-        name = "AtLeastOneActorIsDefined",
+        name = CRITIQUE_AT_LEAST_ONE_ACTOR_IS_DEFINED,
         message = "At least one Actor should be defined."
     )
     public ValidationRule atLeastOneActorIsDefined() {
         return (element, ctx) -> {
-            Collection<ActorType> allActors = ctx.getAllInstances(ActorType.class);
+            Collection<ActorType> allActors = ctx.getAllInstances(
+                ActorType.class
+            );
 
             return allActors.size() > 0
                 ? ValidationResult.pass()
-                : ValidationResult.warn("At least one Actor should be defined.");
+                : ValidationResult.warn(
+                      "At least one Actor should be defined."
+                  );
         };
     }
 }

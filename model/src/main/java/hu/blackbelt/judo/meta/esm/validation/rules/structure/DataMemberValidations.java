@@ -32,6 +32,7 @@ import hu.blackbelt.judo.meta.esm.validation.annotation.Guard;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Satisfies;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationResult;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationRule;
+import hu.blackbelt.judo.meta.esm.validation.rules.namespace.NamedElementValidations;
 import java.util.stream.Stream;
 import org.eclipse.emf.ecore.EObject;
 
@@ -44,6 +45,67 @@ import org.eclipse.emf.ecore.EObject;
 )
 public class DataMemberValidations {
 
+    // Constraint names - DERIVED
+    public static final String CONSTRAINT_GETTER_IS_NOT_EMPTY_IF_TYPE_IS_DERIVED =
+        "GetterIsNotEmptyIfTypeIsDerived";
+    public static final String CONSTRAINT_DERIVED_DATA_MEMBER_CANNOT_BE_REQUIRED =
+        "DerivedDataMemberCannotBeRequired";
+
+    // Critique names - DERIVED
+    public static final String CRITIQUE_NOT_IDENTIFIER_IF_TYPE_IS_DERIVED =
+        "NotIdentifierIfTypeIsDerived";
+    public static final String CRITIQUE_BINDING_IS_SELF_IF_DERIVED_AND_OWNER_IS_ENTITY_TYPE =
+        "BindingIsSelfIfDerivedAndOwnerIsEntityType";
+
+    // Constraint names - MAPPED
+    public static final String CONSTRAINT_CONTAINER_IS_NOT_ENTITY_TYPE_IF_MAPPED =
+        "ContainerIsNotEntityTypeIfMapped";
+    public static final String CONSTRAINT_NOT_IDENTIFIER_IF_MAPPED =
+        "NotIdentifierIfMapped";
+    public static final String CONSTRAINT_BINDING_IS_DEFINED_IF_MAPPED =
+        "BindingIsDefinedIfMapped";
+    public static final String CONSTRAINT_CONTAINER_HAS_MAPPING_IF_MAPPED =
+        "ContainerHasMappingIfMapped";
+    public static final String CONSTRAINT_BINDING_IS_VALID = "BindingIsValid";
+    public static final String CONSTRAINT_BINDING_IS_NOT_MAPPED_BY_OTHER_MAPPED_ATTRIBUTE =
+        "BindingIsNotMappedByOtherMappedAttribute";
+    public static final String CONSTRAINT_BINDING_DATA_TYPE_IS_VALID =
+        "BindingDataTypeIsValid";
+    public static final String CONSTRAINT_MAPPED_ATTRIBUTE_REQUIRED_MATCHES_BINDING_REQUIRED =
+        "MappedAttributeRequiredMatchesBindingRequired";
+
+    // Constraint names - STORED
+    public static final String CONSTRAINT_CONTAINER_IS_ENTITY_TYPE_IF_STORED =
+        "ContainerIsEntityTypeIfStored";
+    public static final String CONSTRAINT_IDENTIFIER_CANNOT_BE_NUMBER_WITH_SCALE =
+        "IdentifierCannotBeNumberWithScale";
+
+    // Critique names - STORED
+    public static final String CRITIQUE_BINDING_IS_SELF_IF_STORED =
+        "BindingIsSelfIfStored";
+
+    // Constraint names - TRANSIENT
+    public static final String CONSTRAINT_CONTAINER_IS_NOT_ENTITY_TYPE_IF_TRANSIENT =
+        "ContainerIsNotEntityTypeIfTransient";
+    public static final String CONSTRAINT_NOT_IDENTIFIER_IF_TRANSIENT =
+        "NotIdentifierIfTransient";
+
+    // Guard method names
+    public static final String GUARD_DERIVED = "guardDerived";
+    public static final String GUARD_DERIVED_AND_OWNER_IS_ENTITY_TYPE =
+        "guardDerivedAndOwnerIsEntityType";
+    public static final String GUARD_MAPPED = "guardMapped";
+    public static final String GUARD_MAPPED_WITH_BINDING =
+        "guardMappedWithBinding";
+    public static final String GUARD_MAPPED_WITH_CONTAINER_MAPPING =
+        "guardMappedWithContainerMapping";
+    public static final String GUARD_STORED = "guardStored";
+    public static final String GUARD_STORED_IDENTIFIER =
+        "guardStoredIdentifier";
+    public static final String GUARD_STORED_IN_ENTITY_TYPE =
+        "guardStoredInEntityType";
+    public static final String GUARD_TRANSIENT = "guardTransient";
+
     // ==================== DERIVED Data Members ====================
 
     public boolean guardDerived(
@@ -53,15 +115,18 @@ public class DataMemberValidations {
         DataMember self = (DataMember) element;
         return (
             self.getMemberType() == MemberType.DERIVED &&
-            ctx.satisfies(element, "NamedElementHasContainer")
+            ctx.satisfies(
+                element,
+                NamedElementValidations.CONSTRAINT_NAMED_ELEMENT_HAS_CONTAINER
+            )
         );
     }
 
     @Constraint(
-        name = "GetterIsNotEmptyIfTypeIsDerived",
+        name = CONSTRAINT_GETTER_IS_NOT_EMPTY_IF_TYPE_IS_DERIVED,
         message = "Getter of derived data member cannot be empty"
     )
-    @Guard(method = "guardDerived")
+    @Guard(method = GUARD_DERIVED)
     public ValidationRule getterIsNotEmptyIfTypeIsDerived() {
         return (element, ctx) -> {
             DataMember self = (DataMember) element;
@@ -89,10 +154,10 @@ public class DataMemberValidations {
     }
 
     @Critique(
-        name = "NotIdentifierIfTypeIsDerived",
+        name = CRITIQUE_NOT_IDENTIFIER_IF_TYPE_IS_DERIVED,
         message = "Derived data member cannot be identifier"
     )
-    @Guard(method = "guardDerived")
+    @Guard(method = GUARD_DERIVED)
     public ValidationRule notIdentifierIfTypeIsDerived() {
         return (element, ctx) -> {
             DataMember self = (DataMember) element;
@@ -127,10 +192,10 @@ public class DataMemberValidations {
     }
 
     @Critique(
-        name = "BindingIsSelfIfDerivedAndOwnerIsEntityType",
+        name = CRITIQUE_BINDING_IS_SELF_IF_DERIVED_AND_OWNER_IS_ENTITY_TYPE,
         message = "Derived data member must bind itself"
     )
-    @Guard(method = "guardDerivedAndOwnerIsEntityType")
+    @Guard(method = GUARD_DERIVED_AND_OWNER_IS_ENTITY_TYPE)
     public ValidationRule bindingIsSelfIfDerivedAndOwnerIsEntityType() {
         return (element, ctx) -> {
             DataMember self = (DataMember) element;
@@ -151,10 +216,10 @@ public class DataMemberValidations {
     }
 
     @Constraint(
-        name = "DerivedDataMemberCannotBeRequired",
+        name = CONSTRAINT_DERIVED_DATA_MEMBER_CANNOT_BE_REQUIRED,
         message = "Derived data member cannot be required"
     )
-    @Guard(method = "guardDerived")
+    @Guard(method = GUARD_DERIVED)
     public ValidationRule derivedDataMemberCannotBeRequired() {
         return (element, ctx) -> {
             DataMember self = (DataMember) element;
@@ -186,15 +251,18 @@ public class DataMemberValidations {
         DataMember self = (DataMember) element;
         return (
             self.getMemberType() == MemberType.MAPPED &&
-            ctx.satisfies(element, "NamedElementHasContainer")
+            ctx.satisfies(
+                element,
+                NamedElementValidations.CONSTRAINT_NAMED_ELEMENT_HAS_CONTAINER
+            )
         );
     }
 
     @Constraint(
-        name = "ContainerIsNotEntityTypeIfMapped",
+        name = CONSTRAINT_CONTAINER_IS_NOT_ENTITY_TYPE_IF_MAPPED,
         message = "Entity type cannot contain mapped data member"
     )
-    @Guard(method = "guardMapped")
+    @Guard(method = GUARD_MAPPED)
     public ValidationRule containerIsNotEntityTypeIfMapped() {
         return (element, ctx) -> {
             DataMember self = (DataMember) element;
@@ -216,10 +284,10 @@ public class DataMemberValidations {
     }
 
     @Constraint(
-        name = "NotIdentifierIfMapped",
+        name = CONSTRAINT_NOT_IDENTIFIER_IF_MAPPED,
         message = "Mapped data member cannot be identifier"
     )
-    @Guard(method = "guardMapped")
+    @Guard(method = GUARD_MAPPED)
     public ValidationRule notIdentifierIfMapped() {
         return (element, ctx) -> {
             DataMember self = (DataMember) element;
@@ -243,10 +311,10 @@ public class DataMemberValidations {
     }
 
     @Constraint(
-        name = "BindingIsDefinedIfMapped",
+        name = CONSTRAINT_BINDING_IS_DEFINED_IF_MAPPED,
         message = "Mapped data member must have binding"
     )
-    @Guard(method = "guardMapped")
+    @Guard(method = GUARD_MAPPED)
     public ValidationRule bindingIsDefinedIfMapped() {
         return (element, ctx) -> {
             DataMember self = (DataMember) element;
@@ -275,15 +343,15 @@ public class DataMemberValidations {
     ) {
         return (
             guardMapped(element, ctx) &&
-            ctx.satisfies(element, "BindingIsDefinedIfMapped")
+            ctx.satisfies(element, CONSTRAINT_BINDING_IS_DEFINED_IF_MAPPED)
         );
     }
 
     @Constraint(
-        name = "ContainerHasMappingIfMapped",
+        name = CONSTRAINT_CONTAINER_HAS_MAPPING_IF_MAPPED,
         message = "Container of mapped data member must have mapping"
     )
-    @Guard(method = "guardMappedWithBinding")
+    @Guard(method = GUARD_MAPPED_WITH_BINDING)
     public ValidationRule containerHasMappingIfMapped() {
         return (element, ctx) -> {
             DataMember self = (DataMember) element;
@@ -310,15 +378,15 @@ public class DataMemberValidations {
     ) {
         return (
             guardMappedWithBinding(element, ctx) &&
-            ctx.satisfies(element, "ContainerHasMappingIfMapped")
+            ctx.satisfies(element, CONSTRAINT_CONTAINER_HAS_MAPPING_IF_MAPPED)
         );
     }
 
     @Constraint(
-        name = "BindingIsValid",
+        name = CONSTRAINT_BINDING_IS_VALID,
         message = "Binding of data member must match the container's mapping"
     )
-    @Guard(method = "guardMappedWithContainerMapping")
+    @Guard(method = GUARD_MAPPED_WITH_CONTAINER_MAPPING)
     public ValidationRule bindingIsValid() {
         return (element, ctx) -> {
             DataMember self = (DataMember) element;
@@ -350,11 +418,11 @@ public class DataMemberValidations {
     }
 
     @Constraint(
-        name = "BindingIsNotMappedByOtherMappedAttribute",
+        name = CONSTRAINT_BINDING_IS_NOT_MAPPED_BY_OTHER_MAPPED_ATTRIBUTE,
         message = "Binding is mapped by other mapped data members"
     )
-    @Guard(method = "guardMappedWithContainerMapping")
-    @Satisfies(constraints = "BindingIsValid")
+    @Guard(method = GUARD_MAPPED_WITH_CONTAINER_MAPPING)
+    @Satisfies(constraints = CONSTRAINT_BINDING_IS_VALID)
     public ValidationRule bindingIsNotMappedByOtherMappedAttribute() {
         return (element, ctx) -> {
             DataMember self = (DataMember) element;
@@ -398,11 +466,11 @@ public class DataMemberValidations {
     }
 
     @Constraint(
-        name = "BindingDataTypeIsValid",
+        name = CONSTRAINT_BINDING_DATA_TYPE_IS_VALID,
         message = "Data type of data member must match the data type of its binding"
     )
-    @Guard(method = "guardMappedWithContainerMapping")
-    @Satisfies(constraints = "BindingIsValid")
+    @Guard(method = GUARD_MAPPED_WITH_CONTAINER_MAPPING)
+    @Satisfies(constraints = CONSTRAINT_BINDING_IS_VALID)
     public ValidationRule bindingDataTypeIsValid() {
         return (element, ctx) -> {
             DataMember self = (DataMember) element;
@@ -423,11 +491,11 @@ public class DataMemberValidations {
     }
 
     @Constraint(
-        name = "MappedAttributeRequiredMatchesBindingRequired",
+        name = CONSTRAINT_MAPPED_ATTRIBUTE_REQUIRED_MATCHES_BINDING_REQUIRED,
         message = "Required flag of data member must match the required flag of its binding"
     )
-    @Guard(method = "guardMappedWithContainerMapping")
-    @Satisfies(constraints = "BindingIsValid")
+    @Guard(method = GUARD_MAPPED_WITH_CONTAINER_MAPPING)
+    @Satisfies(constraints = CONSTRAINT_BINDING_IS_VALID)
     public ValidationRule mappedAttributeRequiredMatchesBindingRequired() {
         return (element, ctx) -> {
             DataMember self = (DataMember) element;
@@ -455,15 +523,18 @@ public class DataMemberValidations {
         DataMember self = (DataMember) element;
         return (
             self.getMemberType() == MemberType.STORED &&
-            ctx.satisfies(element, "NamedElementHasContainer")
+            ctx.satisfies(
+                element,
+                NamedElementValidations.CONSTRAINT_NAMED_ELEMENT_HAS_CONTAINER
+            )
         );
     }
 
     @Constraint(
-        name = "ContainerIsEntityTypeIfStored",
+        name = CONSTRAINT_CONTAINER_IS_ENTITY_TYPE_IF_STORED,
         message = "Container of stored data member must be in entity type"
     )
-    @Guard(method = "guardStored")
+    @Guard(method = GUARD_STORED)
     public ValidationRule containerIsEntityTypeIfStored() {
         return (element, ctx) -> {
             DataMember self = (DataMember) element;
@@ -487,17 +558,20 @@ public class DataMemberValidations {
         DataMember self = (DataMember) element;
         return (
             guardStored(element, ctx) &&
-            ctx.satisfies(element, "ContainerIsEntityTypeIfStored") &&
+            ctx.satisfies(
+                element,
+                CONSTRAINT_CONTAINER_IS_ENTITY_TYPE_IF_STORED
+            ) &&
             self.isIdentifier() &&
             self.getDataType() instanceof NumericType
         );
     }
 
     @Constraint(
-        name = "IdentifierCannotBeNumberWithScale",
+        name = CONSTRAINT_IDENTIFIER_CANNOT_BE_NUMBER_WITH_SCALE,
         message = "Identifier stored data member cannot be numeric type with scale"
     )
-    @Guard(method = "guardStoredIdentifier")
+    @Guard(method = GUARD_STORED_IDENTIFIER)
     public ValidationRule identifierCannotBeNumberWithScale() {
         return (element, ctx) -> {
             DataMember self = (DataMember) element;
@@ -525,15 +599,18 @@ public class DataMemberValidations {
     ) {
         return (
             guardStored(element, ctx) &&
-            ctx.satisfies(element, "ContainerIsEntityTypeIfStored")
+            ctx.satisfies(
+                element,
+                CONSTRAINT_CONTAINER_IS_ENTITY_TYPE_IF_STORED
+            )
         );
     }
 
     @Critique(
-        name = "BindingIsSelfIfStored",
+        name = CRITIQUE_BINDING_IS_SELF_IF_STORED,
         message = "Stored data member should bind itself"
     )
-    @Guard(method = "guardStoredInEntityType")
+    @Guard(method = GUARD_STORED_IN_ENTITY_TYPE)
     public ValidationRule bindingIsSelfIfStored() {
         return (element, ctx) -> {
             DataMember self = (DataMember) element;
@@ -563,15 +640,18 @@ public class DataMemberValidations {
         DataMember self = (DataMember) element;
         return (
             self.getMemberType() == MemberType.TRANSIENT &&
-            ctx.satisfies(element, "NamedElementHasContainer")
+            ctx.satisfies(
+                element,
+                NamedElementValidations.CONSTRAINT_NAMED_ELEMENT_HAS_CONTAINER
+            )
         );
     }
 
     @Constraint(
-        name = "ContainerIsNotEntityTypeIfTransient",
+        name = CONSTRAINT_CONTAINER_IS_NOT_ENTITY_TYPE_IF_TRANSIENT,
         message = "Container of transient data member cannot be entity type"
     )
-    @Guard(method = "guardTransient")
+    @Guard(method = GUARD_TRANSIENT)
     public ValidationRule containerIsNotEntityTypeIfTransient() {
         return (element, ctx) -> {
             DataMember self = (DataMember) element;
@@ -592,10 +672,10 @@ public class DataMemberValidations {
     }
 
     @Constraint(
-        name = "NotIdentifierIfTransient",
+        name = CONSTRAINT_NOT_IDENTIFIER_IF_TRANSIENT,
         message = "Transient data member cannot be identifier"
     )
-    @Guard(method = "guardTransient")
+    @Guard(method = GUARD_TRANSIENT)
     public ValidationRule notIdentifierIfTransient() {
         return (element, ctx) -> {
             DataMember self = (DataMember) element;

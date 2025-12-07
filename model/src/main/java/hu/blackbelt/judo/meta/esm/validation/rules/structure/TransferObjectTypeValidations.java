@@ -8,9 +8,9 @@ import hu.blackbelt.judo.meta.esm.structure.*;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Constraint;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Critique;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Guard;
-import hu.blackbelt.judo.meta.esm.validation.annotation.Satisfies;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationResult;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationRule;
+import hu.blackbelt.judo.meta.esm.validation.rules.namespace.NamedElementValidations;
 import java.util.*;
 import java.util.stream.Collectors;
 import org.eclipse.emf.ecore.EObject;
@@ -23,6 +23,66 @@ import org.eclipse.emf.ecore.EObject;
     TransferObjectType.class
 )
 public class TransferObjectTypeValidations {
+
+    // Constraint names
+    public static final String CONSTRAINT_TARGET_OF_MAPPING_MUST_BE_ENTITY_TYPE =
+        "TargetOfMappingMustBeEntityType";
+    public static final String CONSTRAINT_INHERITED_STATIC_OPERATION_PARAMETERS_ARE_VALID =
+        "InheritedStaticOperationParametersAreValid";
+    public static final String CONSTRAINT_INHERITED_NON_STATIC_OPERATION_PARAMETERS_ARE_VALID =
+        "InheritedNonStaticOperationParametersAreValid";
+    public static final String CONSTRAINT_INHERITED_STATIC_AND_NON_STATIC_OPERATION_NAMES_ARE_UNIQUE =
+        "InheritedStaticAndNonStaticOperationNamesAreUnique";
+    public static final String CONSTRAINT_NEED_TO_OVERRIDE_MULTIPLE_NON_STATIC_OPERATION_IMPLEMENTATIONS =
+        "NeedToOverrideMultipleNonStaticOperationImplementations";
+    public static final String CONSTRAINT_NEED_TO_OVERRIDE_MULTIPLE_STATIC_OPERATION_IMPLEMENTATIONS =
+        "NeedToOverrideMultipleStaticOperationImplementations";
+    public static final String CONSTRAINT_ALL_REQUIRED_FEATURES_HAVE_BINDING_IF_CREATABLE =
+        "AllRequiredFeaturesHaveBindingIfCreatable";
+    public static final String CONSTRAINT_VIEW_IS_DEFINED_IF_OUTPUT_TYPE =
+        "ViewIsDefinedIfOutputType";
+    public static final String CONSTRAINT_TABLE_IS_DEFINED_IF_OUTPUT_TYPE =
+        "TableIsDefinedIfOutputType";
+    public static final String CONSTRAINT_TABLE_IS_DEFINED_IF_INPUT_TYPE =
+        "TableIsDefinedIfInputType";
+    public static final String CONSTRAINT_FORM_IS_DEFINED_IF_INPUT_TYPE =
+        "FormIsDefinedIfInputType";
+    public static final String CONSTRAINT_REQUIRED_ABSTRACT_TYPE_HAS_NON_ABSTRACT_SUB_TYPE =
+        "RequiredAbstractTypeHasNonAbstractSubType";
+
+    // Critique names
+    public static final String CRITIQUE_TRANSFER_OBJECT_TYPE_NAMES_ARE_UNIQUE =
+        "TransferObjectTypeNamesAreUnique";
+    public static final String CRITIQUE_ABSTRACT_TYPE_HAS_NON_ABSTRACT_SUB_TYPE =
+        "AbstractTypeHasNonAbstractSubType";
+    public static final String CRITIQUE_QUERY_PARAMETER_TYPE_SHOULD_BE_FLAT =
+        "QueryParameterTypeShouldBeFlat";
+
+    // Guard method names
+    public static final String GUARD_TRANSFER_OBJECT_TYPE_NAMES_ARE_UNIQUE =
+        "guardTransferObjectTypeNamesAreUnique";
+    public static final String GUARD_TARGET_OF_MAPPING_MUST_BE_ENTITY_TYPE =
+        "guardTargetOfMappingMustBeEntityType";
+    public static final String GUARD_NEED_TO_OVERRIDE_MULTIPLE_NON_STATIC_OPERATION_IMPLEMENTATIONS =
+        "guardNeedToOverrideMultipleNonStaticOperationImplementations";
+    public static final String GUARD_NEED_TO_OVERRIDE_MULTIPLE_STATIC_OPERATION_IMPLEMENTATIONS =
+        "guardNeedToOverrideMultipleStaticOperationImplementations";
+    public static final String GUARD_ALL_REQUIRED_FEATURES_HAVE_BINDING_IF_CREATABLE =
+        "guardAllRequiredFeaturesHaveBindingIfCreatable";
+    public static final String GUARD_VIEW_IS_DEFINED_IF_OUTPUT_TYPE =
+        "guardViewIsDefinedIfOutputType";
+    public static final String GUARD_TABLE_IS_DEFINED_IF_OUTPUT_TYPE =
+        "guardTableIsDefinedIfOutputType";
+    public static final String GUARD_TABLE_IS_DEFINED_IF_INPUT_TYPE =
+        "guardTableIsDefinedIfInputType";
+    public static final String GUARD_FORM_IS_DEFINED_IF_INPUT_TYPE =
+        "guardFormIsDefinedIfInputType";
+    public static final String GUARD_ABSTRACT_TYPE_HAS_NON_ABSTRACT_SUB_TYPE =
+        "guardAbstractTypeHasNonAbstractSubType";
+    public static final String GUARD_REQUIRED_ABSTRACT_TYPE_HAS_NON_ABSTRACT_SUB_TYPE =
+        "guardRequiredAbstractTypeHasNonAbstractSubType";
+    public static final String GUARD_QUERY_PARAMETER_TYPE_SHOULD_BE_FLAT =
+        "guardQueryParameterTypeShouldBeFlat";
 
     /**
      * Helper method to get all TransferObjectTypes from the resource set using cached retrieval.
@@ -96,15 +156,18 @@ public class TransferObjectTypeValidations {
         TransferObjectType self = (TransferObjectType) element;
         return (
             !(self instanceof EntityType) &&
-            ctx.satisfies(element, "NamedElementIsUniqueInItsContainer")
+            ctx.satisfies(
+                element,
+                NamedElementValidations.CONSTRAINT_NAMED_ELEMENT_IS_UNIQUE_IN_ITS_CONTAINER
+            )
         );
     }
 
     @Critique(
-        name = "TransferObjectTypeNamesAreUnique",
+        name = CRITIQUE_TRANSFER_OBJECT_TYPE_NAMES_ARE_UNIQUE,
         message = "There are two or more transfer object types of the same name"
     )
-    @Guard(method = "guardTransferObjectTypeNamesAreUnique")
+    @Guard(method = GUARD_TRANSFER_OBJECT_TYPE_NAMES_ARE_UNIQUE)
     public ValidationRule transferObjectTypeNamesAreUnique() {
         return (element, ctx) -> {
             TransferObjectType self = (TransferObjectType) element;
@@ -147,10 +210,10 @@ public class TransferObjectTypeValidations {
     }
 
     @Constraint(
-        name = "TargetOfMappingMustBeEntityType",
+        name = CONSTRAINT_TARGET_OF_MAPPING_MUST_BE_ENTITY_TYPE,
         message = "Target of transfer object type mapping must be entity type"
     )
-    @Guard(method = "guardTargetOfMappingMustBeEntityType")
+    @Guard(method = GUARD_TARGET_OF_MAPPING_MUST_BE_ENTITY_TYPE)
     public ValidationRule targetOfMappingMustBeEntityType() {
         return (element, ctx) -> {
             TransferObjectType self = (TransferObjectType) element;
@@ -170,7 +233,7 @@ public class TransferObjectTypeValidations {
     // ==================== Inherited Operation Parameter Validations ====================
 
     @Constraint(
-        name = "InheritedStaticOperationParametersAreValid",
+        name = CONSTRAINT_INHERITED_STATIC_OPERATION_PARAMETERS_ARE_VALID,
         message = "Inherited static operations must have the same parameters"
     )
     public ValidationRule inheritedStaticOperationParametersAreValid() {
@@ -216,7 +279,7 @@ public class TransferObjectTypeValidations {
     }
 
     @Constraint(
-        name = "InheritedNonStaticOperationParametersAreValid",
+        name = CONSTRAINT_INHERITED_NON_STATIC_OPERATION_PARAMETERS_ARE_VALID,
         message = "Inherited operations must have the same parameters"
     )
     public ValidationRule inheritedNonStaticOperationParametersAreValid() {
@@ -264,7 +327,7 @@ public class TransferObjectTypeValidations {
     }
 
     @Constraint(
-        name = "InheritedStaticAndNonStaticOperationNamesAreUnique",
+        name = CONSTRAINT_INHERITED_STATIC_AND_NON_STATIC_OPERATION_NAMES_ARE_UNIQUE,
         message = "Transfer object type is inheriting static and non static operations of the same name"
     )
     public ValidationRule inheritedStaticAndNonStaticOperationNamesAreUnique() {
@@ -303,7 +366,12 @@ public class TransferObjectTypeValidations {
     ) {
         TransferObjectType self = (TransferObjectType) element;
 
-        if (!ctx.satisfies(element, "InheritanceIsNotRecursive")) {
+        if (
+            !ctx.satisfies(
+                element,
+                ClassValidations.CONSTRAINT_INHERITANCE_IS_NOT_RECURSIVE
+            )
+        ) {
             return false;
         }
 
@@ -314,17 +382,17 @@ public class TransferObjectTypeValidations {
             .allMatch(s ->
                 ctx.satisfies(
                     s,
-                    "NeedToOverrideMultipleNonStaticOperationImplementations"
+                    CONSTRAINT_NEED_TO_OVERRIDE_MULTIPLE_NON_STATIC_OPERATION_IMPLEMENTATIONS
                 )
             );
     }
 
     @Constraint(
-        name = "NeedToOverrideMultipleNonStaticOperationImplementations",
+        name = CONSTRAINT_NEED_TO_OVERRIDE_MULTIPLE_NON_STATIC_OPERATION_IMPLEMENTATIONS,
         message = "Operations must be implemented, because more than one implementations of the same operations are inherited"
     )
     @Guard(
-        method = "guardNeedToOverrideMultipleNonStaticOperationImplementations"
+        method = GUARD_NEED_TO_OVERRIDE_MULTIPLE_NON_STATIC_OPERATION_IMPLEMENTATIONS
     )
     public ValidationRule needToOverrideMultipleNonStaticOperationImplementations() {
         return (element, ctx) -> {
@@ -354,7 +422,12 @@ public class TransferObjectTypeValidations {
     ) {
         TransferObjectType self = (TransferObjectType) element;
 
-        if (!ctx.satisfies(element, "InheritanceIsNotRecursive")) {
+        if (
+            !ctx.satisfies(
+                element,
+                ClassValidations.CONSTRAINT_INHERITANCE_IS_NOT_RECURSIVE
+            )
+        ) {
             return false;
         }
 
@@ -365,16 +438,18 @@ public class TransferObjectTypeValidations {
             .allMatch(s ->
                 ctx.satisfies(
                     s,
-                    "NeedToOverrideMultipleStaticOperationImplementations"
+                    CONSTRAINT_NEED_TO_OVERRIDE_MULTIPLE_STATIC_OPERATION_IMPLEMENTATIONS
                 )
             );
     }
 
     @Constraint(
-        name = "NeedToOverrideMultipleStaticOperationImplementations",
+        name = CONSTRAINT_NEED_TO_OVERRIDE_MULTIPLE_STATIC_OPERATION_IMPLEMENTATIONS,
         message = "Static operations must be implemented, because more than one implementations of the same operations are inherited"
     )
-    @Guard(method = "guardNeedToOverrideMultipleStaticOperationImplementations")
+    @Guard(
+        method = GUARD_NEED_TO_OVERRIDE_MULTIPLE_STATIC_OPERATION_IMPLEMENTATIONS
+    )
     public ValidationRule needToOverrideMultipleStaticOperationImplementations() {
         return (element, ctx) -> {
             TransferObjectType self = (TransferObjectType) element;
@@ -460,7 +535,12 @@ public class TransferObjectTypeValidations {
         )
             .stream()
             .filter(r -> r.getMemberType() == MemberType.MAPPED)
-            .allMatch(r -> ctx.satisfies(r, "BindingIsSetIfMapped"));
+            .allMatch(r ->
+                ctx.satisfies(
+                    r,
+                    OneWayRelationMemberValidations.CONSTRAINT_BINDING_IS_SET_IF_MAPPED
+                )
+            );
 
         // Check that all mapped data members have bindings
         boolean allMappedDataMembersHaveBinding = EsmUtils.getAllDataMembers(
@@ -468,16 +548,21 @@ public class TransferObjectTypeValidations {
         )
             .stream()
             .filter(d -> d.getMemberType() == MemberType.MAPPED)
-            .allMatch(d -> ctx.satisfies(d, "BindingIsDefinedIfMapped"));
+            .allMatch(d ->
+                ctx.satisfies(
+                    d,
+                    DataMemberValidations.CONSTRAINT_BINDING_IS_DEFINED_IF_MAPPED
+                )
+            );
 
         return allMappedRelationsHaveBinding && allMappedDataMembersHaveBinding;
     }
 
     @Constraint(
-        name = "AllRequiredFeaturesHaveBindingIfCreatable",
+        name = CONSTRAINT_ALL_REQUIRED_FEATURES_HAVE_BINDING_IF_CREATABLE,
         message = "Transfer object type is used by create operation and excludes required features"
     )
-    @Guard(method = "guardAllRequiredFeaturesHaveBindingIfCreatable")
+    @Guard(method = GUARD_ALL_REQUIRED_FEATURES_HAVE_BINDING_IF_CREATABLE)
     public ValidationRule allRequiredFeaturesHaveBindingIfCreatable() {
         return (element, ctx) -> {
             TransferObjectType self = (TransferObjectType) element;
@@ -508,10 +593,10 @@ public class TransferObjectTypeValidations {
     }
 
     @Constraint(
-        name = "ViewIsDefinedIfOutputType",
+        name = CONSTRAINT_VIEW_IS_DEFINED_IF_OUTPUT_TYPE,
         message = "View must be defined, because it's used as an output type"
     )
-    @Guard(method = "guardViewIsDefinedIfOutputType")
+    @Guard(method = GUARD_VIEW_IS_DEFINED_IF_OUTPUT_TYPE)
     public ValidationRule viewIsDefinedIfOutputType() {
         return (element, ctx) -> {
             TransferObjectType self = (TransferObjectType) element;
@@ -537,10 +622,10 @@ public class TransferObjectTypeValidations {
     }
 
     @Constraint(
-        name = "TableIsDefinedIfOutputType",
+        name = CONSTRAINT_TABLE_IS_DEFINED_IF_OUTPUT_TYPE,
         message = "Table must be defined, because it's used as an output type"
     )
-    @Guard(method = "guardTableIsDefinedIfOutputType")
+    @Guard(method = GUARD_TABLE_IS_DEFINED_IF_OUTPUT_TYPE)
     public ValidationRule tableIsDefinedIfOutputType() {
         return (element, ctx) -> {
             TransferObjectType self = (TransferObjectType) element;
@@ -566,10 +651,10 @@ public class TransferObjectTypeValidations {
     }
 
     @Constraint(
-        name = "TableIsDefinedIfInputType",
+        name = CONSTRAINT_TABLE_IS_DEFINED_IF_INPUT_TYPE,
         message = "Table must be defined, because it's used as an input type"
     )
-    @Guard(method = "guardTableIsDefinedIfInputType")
+    @Guard(method = GUARD_TABLE_IS_DEFINED_IF_INPUT_TYPE)
     public ValidationRule tableIsDefinedIfInputType() {
         return (element, ctx) -> {
             TransferObjectType self = (TransferObjectType) element;
@@ -595,10 +680,10 @@ public class TransferObjectTypeValidations {
     }
 
     @Constraint(
-        name = "FormIsDefinedIfInputType",
+        name = CONSTRAINT_FORM_IS_DEFINED_IF_INPUT_TYPE,
         message = "Form must be defined, because it's used as an input type"
     )
-    @Guard(method = "guardFormIsDefinedIfInputType")
+    @Guard(method = GUARD_FORM_IS_DEFINED_IF_INPUT_TYPE)
     public ValidationRule formIsDefinedIfInputType() {
         return (element, ctx) -> {
             TransferObjectType self = (TransferObjectType) element;
@@ -626,10 +711,10 @@ public class TransferObjectTypeValidations {
     }
 
     @Critique(
-        name = "AbstractTypeHasNonAbstractSubType",
+        name = CRITIQUE_ABSTRACT_TYPE_HAS_NON_ABSTRACT_SUB_TYPE,
         message = "Abstract type should have a non abstract sub type"
     )
-    @Guard(method = "guardAbstractTypeHasNonAbstractSubType")
+    @Guard(method = GUARD_ABSTRACT_TYPE_HAS_NON_ABSTRACT_SUB_TYPE)
     public ValidationRule abstractTypeHasNonAbstractSubType() {
         return (element, ctx) -> {
             TransferObjectType self = (TransferObjectType) element;
@@ -660,10 +745,10 @@ public class TransferObjectTypeValidations {
     }
 
     @Constraint(
-        name = "RequiredAbstractTypeHasNonAbstractSubType",
+        name = CONSTRAINT_REQUIRED_ABSTRACT_TYPE_HAS_NON_ABSTRACT_SUB_TYPE,
         message = "Required abstract type must have a non abstract sub type"
     )
-    @Guard(method = "guardRequiredAbstractTypeHasNonAbstractSubType")
+    @Guard(method = GUARD_REQUIRED_ABSTRACT_TYPE_HAS_NON_ABSTRACT_SUB_TYPE)
     public ValidationRule requiredAbstractTypeHasNonAbstractSubType() {
         return (element, ctx) -> {
             TransferObjectType self = (TransferObjectType) element;
@@ -724,10 +809,10 @@ public class TransferObjectTypeValidations {
     }
 
     @Critique(
-        name = "QueryParameterTypeShouldBeFlat",
+        name = CRITIQUE_QUERY_PARAMETER_TYPE_SHOULD_BE_FLAT,
         message = "Transfer object type should have no relations"
     )
-    @Guard(method = "guardQueryParameterTypeShouldBeFlat")
+    @Guard(method = GUARD_QUERY_PARAMETER_TYPE_SHOULD_BE_FLAT)
     public ValidationRule queryParameterTypeShouldBeFlat() {
         return (element, ctx) -> {
             TransferObjectType self = (TransferObjectType) element;

@@ -13,11 +13,19 @@ import org.eclipse.emf.ecore.EObject;
 )
 public class WidgetValidations {
 
+    // ==================== Constraint Name Constants ====================
+    public static final String CONSTRAINT_WIDGET_NAME_IS_UNIQUE_IN_CONTAINER =
+        "WidgetNameIsUniqueInContainer";
+
+    // ==================== Guard Method Name Constants ====================
+    public static final String GUARD_WIDGET_NAME_IS_UNIQUE_IN_CONTAINER =
+        "guardWidgetNameIsUniqueInContainer";
+
     @Constraint(
-        name = "WidgetNameIsUniqueInContainer",
+        name = CONSTRAINT_WIDGET_NAME_IS_UNIQUE_IN_CONTAINER,
         message = "Widget name is not unique in container"
     )
-    @Guard(method = "guardWidgetNameIsUniqueInContainer")
+    @Guard(method = GUARD_WIDGET_NAME_IS_UNIQUE_IN_CONTAINER)
     public ValidationRule widgetNameIsUniqueInContainer() {
         return (element, ctx) -> {
             Widget self = (Widget) element;

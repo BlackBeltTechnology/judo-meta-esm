@@ -8,6 +8,7 @@ import hu.blackbelt.judo.meta.esm.validation.annotation.Guard;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Satisfies;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationResult;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationRule;
+import hu.blackbelt.judo.meta.esm.validation.rules.namespace.NamedElementValidations;
 import org.eclipse.emf.ecore.EObject;
 
 /**
@@ -21,16 +22,29 @@ import org.eclipse.emf.ecore.EObject;
 )
 public class ParameterValidations {
 
+    // ==================== Constraint Name Constants ====================
+    public static final String CONSTRAINT_FAULT_CARDINALITY_IS_VALID =
+        "FaultCardinalityIsValid";
+    public static final String CONSTRAINT_DERIVED_RANGE_HAS_RANGE_EXPRESSION =
+        "DerivedRangeHasRangeExpression";
+
+    // ==================== Guard Method Name Constants ====================
+    public static final String GUARD_FAULT_PARAMETER = "guardFaultParameter";
+    public static final String GUARD_DERIVED_RANGE_INPUT =
+        "guardDerivedRangeInput";
+
     /**
      * EVL: FaultCardinalityIsValid (constraint)
      * Check: Fault parameters must have cardinality 1..1
      */
     @Constraint(
-        name = "FaultCardinalityIsValid",
+        name = CONSTRAINT_FAULT_CARDINALITY_IS_VALID,
         message = "Cardinality of fault parameter must be 1..1"
     )
-    @Guard(method = "guardFaultParameter")
-    @Satisfies(constraints = "NamedElementHasContainer")
+    @Guard(method = GUARD_FAULT_PARAMETER)
+    @Satisfies(
+        constraints = NamedElementValidations.CONSTRAINT_NAMED_ELEMENT_HAS_CONTAINER
+    )
     public ValidationRule faultCardinalityIsValid() {
         return (element, ctx) -> {
             Parameter self = (Parameter) element;
@@ -80,10 +94,10 @@ public class ParameterValidations {
      * Check: Derived range input parameters must have range expression
      */
     @Constraint(
-        name = "DerivedRangeHasRangeExpression",
+        name = CONSTRAINT_DERIVED_RANGE_HAS_RANGE_EXPRESSION,
         message = "Derived range expression must be defined"
     )
-    @Guard(method = "guardDerivedRangeInput")
+    @Guard(method = GUARD_DERIVED_RANGE_INPUT)
     public ValidationRule derivedRangeHasRangeExpression() {
         return (element, ctx) -> {
             Parameter self = (Parameter) element;

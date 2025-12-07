@@ -8,6 +8,7 @@ import hu.blackbelt.judo.meta.esm.validation.annotation.Guard;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Satisfies;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationResult;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationRule;
+import hu.blackbelt.judo.meta.esm.validation.rules.namespace.NamedElementValidations;
 import org.eclipse.emf.ecore.EObject;
 
 /**
@@ -22,6 +23,14 @@ import org.eclipse.emf.ecore.EObject;
 )
 public class EnumerationTypeValidations {
 
+    // ==================== Critique Name Constants ====================
+    public static final String CRITIQUE_ENUMERATION_CONTAINS_AT_LEAST_TWO_MEMBERS =
+        "EnumerationContainsAtLeastTwoMembers";
+
+    // ==================== Guard Method Name Constants ====================
+    public static final String GUARD_ENUMERATION_CONTAINS_AT_LEAST_TWO_MEMBERS =
+        "guardEnumerationContainsAtLeastTwoMembers";
+
     // ==================== EnumerationType Validations ====================
 
     /**
@@ -29,11 +38,13 @@ public class EnumerationTypeValidations {
      * Check: self.members.size() > 1
      */
     @Critique(
-        name = "EnumerationContainsAtLeastTwoMembers",
+        name = CRITIQUE_ENUMERATION_CONTAINS_AT_LEAST_TWO_MEMBERS,
         message = "Enum shall have more than one members"
     )
-    @Guard(method = "guardEnumerationContainsAtLeastTwoMembers")
-    @Satisfies(constraints = "NamedElementHasContainer")
+    @Guard(method = GUARD_ENUMERATION_CONTAINS_AT_LEAST_TWO_MEMBERS)
+    @Satisfies(
+        constraints = NamedElementValidations.CONSTRAINT_NAMED_ELEMENT_HAS_CONTAINER
+    )
     public ValidationRule enumerationContainsAtLeastTwoMembers() {
         return (element, ctx) -> {
             EnumerationType self = (EnumerationType) element;

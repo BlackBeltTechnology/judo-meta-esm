@@ -26,14 +26,54 @@ import org.eclipse.emf.ecore.EObject;
 )
 public class ActorTypeValidations {
 
+    // Constraint names
+    public static final String CONSTRAINT_AT_LEAST_ONE_CLAIM_ATTRIBUTE_IS_IDENTIFIER =
+        "AtLeastOneClaimAttributeIsIdentifier";
+    public static final String CONSTRAINT_CLAIM_ATTRIBUTES_ARE_MEMBERS_OF_PRINCIPAL =
+        "ClaimAttributesAreMembersOfPrincipal";
+    public static final String CONSTRAINT_REALM_IS_DEFINED_IF_NOT_ANONYMOUS =
+        "RealmIsDefinedIfNotAnonymous";
+    public static final String CONSTRAINT_MANAGED_ACTORS_USERNAME_OR_EMAIL_CLAIM_IS_SPECIFIED =
+        "ManagedActorsUsernameOrEmailClaimIsSpecified";
+    public static final String CONSTRAINT_ONLY_ONE_EMAIL_CLAIM_IS_DEFINED =
+        "OnlyOneEmailClaimIsDefined";
+    public static final String CONSTRAINT_ONLY_ONE_USERNAME_CLAIM_IS_DEFINED =
+        "OnlyOneUsernameClaimIsDefined";
+    public static final String CONSTRAINT_ALL_CLAIMS_ARE_REFERENCING_DIFFERENT_ATTRIBUTES =
+        "AllClaimsAreReferencingDifferentAttributes";
+    public static final String CONSTRAINT_CLAIM_OF_MAPPED_ACTOR_IS_NOT_TRANSIENT =
+        "ClaimOfMappedActorIsNotTransient";
+    public static final String CONSTRAINT_CLAIM_OF_MAPPED_ACTOR_IS_VALID_MAPPED =
+        "ClaimOfMappedActorIsValidMapped";
+    public static final String CONSTRAINT_CLAIM_OF_MAPPED_ACTOR_IS_VALID_STORED =
+        "ClaimOfMappedActorIsValidStored";
+
+    // Critique names
+    public static final String CRITIQUE_PRINCIPAL_HAS_NO_RELATIONS_AND_OPERATIONS =
+        "PrincipalHasNoRelationsAndOperations";
+
+    // Guard method names
+    public static final String GUARD_AT_LEAST_ONE_CLAIM_ATTRIBUTE_IS_IDENTIFIER =
+        "guardAtLeastOneClaimAttributeIsIdentifier";
+    public static final String GUARD_CLAIM_ATTRIBUTES_ARE_MEMBERS_OF_PRINCIPAL =
+        "guardClaimAttributesAreMembersOfPrincipal";
+    public static final String GUARD_REALM_IS_DEFINED_IF_NOT_ANONYMOUS =
+        "guardRealmIsDefinedIfNotAnonymous";
+    public static final String GUARD_MANAGED_ACTORS_USERNAME_OR_EMAIL_CLAIM_IS_SPECIFIED =
+        "guardManagedActorsUsernameOrEmailClaimIsSpecified";
+    public static final String GUARD_CLAIM_OF_MAPPED_ACTOR =
+        "guardClaimOfMappedActor";
+    public static final String GUARD_PRINCIPAL_HAS_NO_RELATIONS_AND_OPERATIONS =
+        "guardPrincipalHasNoRelationsAndOperations";
+
     /**
      * EVL: AtLeastOneClaimAttributeIsIdentifier (constraint)
      */
     @Constraint(
-        name = "AtLeastOneClaimAttributeIsIdentifier",
+        name = CONSTRAINT_AT_LEAST_ONE_CLAIM_ATTRIBUTE_IS_IDENTIFIER,
         message = "At least one claim must reference an identifier"
     )
-    @Guard(method = "guardAtLeastOneClaimAttributeIsIdentifier")
+    @Guard(method = GUARD_AT_LEAST_ONE_CLAIM_ATTRIBUTE_IS_IDENTIFIER)
     public ValidationRule atLeastOneClaimAttributeIsIdentifier() {
         return (element, ctx) -> {
             ActorType self = (ActorType) element;
@@ -65,10 +105,10 @@ public class ActorTypeValidations {
      * EVL: ClaimAttributesAreMembersOfPrincipal (constraint)
      */
     @Constraint(
-        name = "ClaimAttributesAreMembersOfPrincipal",
+        name = CONSTRAINT_CLAIM_ATTRIBUTES_ARE_MEMBERS_OF_PRINCIPAL,
         message = "Claim attributes must be members of the principal"
     )
-    @Guard(method = "guardClaimAttributesAreMembersOfPrincipal")
+    @Guard(method = GUARD_CLAIM_ATTRIBUTES_ARE_MEMBERS_OF_PRINCIPAL)
     public ValidationRule claimAttributesAreMembersOfPrincipal() {
         return (element, ctx) -> {
             ActorType self = (ActorType) element;
@@ -110,10 +150,10 @@ public class ActorTypeValidations {
      * EVL: RealmIsDefinedIfNotAnonymous (constraint)
      */
     @Constraint(
-        name = "RealmIsDefinedIfNotAnonymous",
+        name = CONSTRAINT_REALM_IS_DEFINED_IF_NOT_ANONYMOUS,
         message = "Realm must be defined for non anonymous actor type"
     )
-    @Guard(method = "guardRealmIsDefinedIfNotAnonymous")
+    @Guard(method = GUARD_REALM_IS_DEFINED_IF_NOT_ANONYMOUS)
     public ValidationRule realmIsDefinedIfNotAnonymous() {
         return (element, ctx) -> {
             ActorType self = (ActorType) element;
@@ -144,10 +184,10 @@ public class ActorTypeValidations {
      * EVL: ManagedActorsUsernameOrEmailClaimIsSpecified (constraint)
      */
     @Constraint(
-        name = "ManagedActorsUsernameOrEmailClaimIsSpecified",
+        name = CONSTRAINT_MANAGED_ACTORS_USERNAME_OR_EMAIL_CLAIM_IS_SPECIFIED,
         message = "Managed actor must have USERNAME or EMAIL claim"
     )
-    @Guard(method = "guardManagedActorsUsernameOrEmailClaimIsSpecified")
+    @Guard(method = GUARD_MANAGED_ACTORS_USERNAME_OR_EMAIL_CLAIM_IS_SPECIFIED)
     public ValidationRule managedActorsUsernameOrEmailClaimIsSpecified() {
         return (element, ctx) -> {
             ActorType self = (ActorType) element;
@@ -185,7 +225,7 @@ public class ActorTypeValidations {
      * EVL: OnlyOneEmailClaimIsDefined (constraint)
      */
     @Constraint(
-        name = "OnlyOneEmailClaimIsDefined",
+        name = CONSTRAINT_ONLY_ONE_EMAIL_CLAIM_IS_DEFINED,
         message = "Only one EMAIL claim can be defined"
     )
     public ValidationRule onlyOneEmailClaimIsDefined() {
@@ -230,7 +270,7 @@ public class ActorTypeValidations {
      * EVL: OnlyOneUsernameClaimIsDefined (constraint)
      */
     @Constraint(
-        name = "OnlyOneUsernameClaimIsDefined",
+        name = CONSTRAINT_ONLY_ONE_USERNAME_CLAIM_IS_DEFINED,
         message = "Only one USERNAME claim can be defined"
     )
     public ValidationRule onlyOneUsernameClaimIsDefined() {
@@ -275,7 +315,7 @@ public class ActorTypeValidations {
      * EVL: AllClaimsAreReferencingDifferentAttributes (constraint)
      */
     @Constraint(
-        name = "AllClaimsAreReferencingDifferentAttributes",
+        name = CONSTRAINT_ALL_CLAIMS_ARE_REFERENCING_DIFFERENT_ATTRIBUTES,
         message = "EMAIL and UNDEFINED claims must reference different attributes"
     )
     public ValidationRule allClaimsAreReferencingDifferentAttributes() {
@@ -349,11 +389,13 @@ public class ActorTypeValidations {
      * EVL: ClaimOfMappedActorIsNotTransient (constraint)
      */
     @Constraint(
-        name = "ClaimOfMappedActorIsNotTransient",
+        name = CONSTRAINT_CLAIM_OF_MAPPED_ACTOR_IS_NOT_TRANSIENT,
         message = "Claim attribute of mapped actor cannot be transient"
     )
-    @Guard(method = "guardClaimOfMappedActor")
-    @Satisfies(constraints = "AtLeastOneClaimAttributeIsIdentifier")
+    @Guard(method = GUARD_CLAIM_OF_MAPPED_ACTOR)
+    @Satisfies(
+        constraints = CONSTRAINT_AT_LEAST_ONE_CLAIM_ATTRIBUTE_IS_IDENTIFIER
+    )
     public ValidationRule claimOfMappedActorIsNotTransient() {
         return (element, ctx) -> {
             ActorType self = (ActorType) element;
@@ -396,11 +438,13 @@ public class ActorTypeValidations {
      * EVL: ClaimOfMappedActorIsValidMapped (constraint)
      */
     @Constraint(
-        name = "ClaimOfMappedActorIsValidMapped",
+        name = CONSTRAINT_CLAIM_OF_MAPPED_ACTOR_IS_VALID_MAPPED,
         message = "Claim attribute must be mapped to identifier or derived"
     )
-    @Guard(method = "guardClaimOfMappedActor")
-    @Satisfies(constraints = "AtLeastOneClaimAttributeIsIdentifier")
+    @Guard(method = GUARD_CLAIM_OF_MAPPED_ACTOR)
+    @Satisfies(
+        constraints = CONSTRAINT_AT_LEAST_ONE_CLAIM_ATTRIBUTE_IS_IDENTIFIER
+    )
     public ValidationRule claimOfMappedActorIsValidMapped() {
         return (element, ctx) -> {
             ActorType self = (ActorType) element;
@@ -448,11 +492,13 @@ public class ActorTypeValidations {
      * EVL: ClaimOfMappedActorIsValidStored (constraint)
      */
     @Constraint(
-        name = "ClaimOfMappedActorIsValidStored",
+        name = CONSTRAINT_CLAIM_OF_MAPPED_ACTOR_IS_VALID_STORED,
         message = "Claim attribute must be identifier or derived"
     )
-    @Guard(method = "guardClaimOfMappedActor")
-    @Satisfies(constraints = "AtLeastOneClaimAttributeIsIdentifier")
+    @Guard(method = GUARD_CLAIM_OF_MAPPED_ACTOR)
+    @Satisfies(
+        constraints = CONSTRAINT_AT_LEAST_ONE_CLAIM_ATTRIBUTE_IS_IDENTIFIER
+    )
     public ValidationRule claimOfMappedActorIsValidStored() {
         return (element, ctx) -> {
             ActorType self = (ActorType) element;
@@ -485,10 +531,10 @@ public class ActorTypeValidations {
      * EVL: PrincipalHasNoRelationsAndOperations (critique)
      */
     @Critique(
-        name = "PrincipalHasNoRelationsAndOperations",
+        name = CRITIQUE_PRINCIPAL_HAS_NO_RELATIONS_AND_OPERATIONS,
         message = "Principal should not have relations and operations"
     )
-    @Guard(method = "guardPrincipalHasNoRelationsAndOperations")
+    @Guard(method = GUARD_PRINCIPAL_HAS_NO_RELATIONS_AND_OPERATIONS)
     public ValidationRule principalHasNoRelationsAndOperations() {
         return (element, ctx) -> {
             ActorType self = (ActorType) element;

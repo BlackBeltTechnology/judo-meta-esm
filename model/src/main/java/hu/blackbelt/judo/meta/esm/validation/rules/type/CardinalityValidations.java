@@ -11,13 +11,23 @@ import org.eclipse.emf.ecore.EObject;
  * Validation rules for Cardinality from cardinality.evl
  * Total: 3 rules (3 constraints)
  */
-@hu.blackbelt.judo.meta.esm.validation.annotation.ValidationContext(Cardinality.class)
+@hu.blackbelt.judo.meta.esm.validation.annotation.ValidationContext(
+    Cardinality.class
+)
 public class CardinalityValidations {
+
+    // ==================== Constraint Name Constants ====================
+    public static final String CONSTRAINT_CARDINALITY_LOWER_IS_GREATER_THAN_OR_EQUAL_TO_ZERO =
+        "CardinalityLowerIsGreaterThanOrEqualToZero";
+    public static final String CONSTRAINT_LOWER_MUST_BE_LESS_OR_EQUAL_TO_UPPER =
+        "LowerMustBeLessOrEqualToUpper";
+    public static final String CONSTRAINT_CARDINALITY_UPPER_IS_AT_LEAST_ONE =
+        "CardinalityUpperIsAtLeastOne";
 
     // ==================== Lower Bound Validation ====================
 
     @Constraint(
-        name = "CardinalityLowerIsGreaterThanOrEqualToZero",
+        name = CONSTRAINT_CARDINALITY_LOWER_IS_GREATER_THAN_OR_EQUAL_TO_ZERO,
         message = "Lower attribute must be greater than or equal to zero"
     )
     public ValidationRule cardinalityLowerIsGreaterThanOrEqualToZero() {
@@ -27,7 +37,9 @@ public class CardinalityValidations {
             if (self.getLower() < 0) {
                 String name = getElementName(self);
                 return ValidationResult.fail(
-                    "Lower attribute of: " + name + " must be greater than or equal to zero"
+                    "Lower attribute of: " +
+                        name +
+                        " must be greater than or equal to zero"
                 );
             }
 
@@ -38,7 +50,7 @@ public class CardinalityValidations {
     // ==================== Lower vs Upper Validation ====================
 
     @Constraint(
-        name = "LowerMustBeLessOrEqualToUpper",
+        name = CONSTRAINT_LOWER_MUST_BE_LESS_OR_EQUAL_TO_UPPER,
         message = "Lower must be less or equal to upper"
     )
     public ValidationRule lowerMustBeLessOrEqualToUpper() {
@@ -48,8 +60,11 @@ public class CardinalityValidations {
             // upper == -1 means unbounded
             if (self.getUpper() != -1 && self.getLower() > self.getUpper()) {
                 return ValidationResult.fail(
-                    "Lower (" + self.getLower() + ") must be less or equal to upper (" +
-                    self.getUpper() + ")"
+                    "Lower (" +
+                        self.getLower() +
+                        ") must be less or equal to upper (" +
+                        self.getUpper() +
+                        ")"
                 );
             }
 
@@ -60,7 +75,7 @@ public class CardinalityValidations {
     // ==================== Upper Bound Validation ====================
 
     @Constraint(
-        name = "CardinalityUpperIsAtLeastOne",
+        name = CONSTRAINT_CARDINALITY_UPPER_IS_AT_LEAST_ONE,
         message = "Invalid upper attribute"
     )
     public ValidationRule cardinalityUpperIsAtLeastOne() {
@@ -69,7 +84,9 @@ public class CardinalityValidations {
 
             // Upper must be positive or -1 (unbounded)
             if (self.getUpper() <= 0 && self.getUpper() != -1) {
-                return ValidationResult.fail("Invalid upper attribute: " + self.getUpper());
+                return ValidationResult.fail(
+                    "Invalid upper attribute: " + self.getUpper()
+                );
             }
 
             return ValidationResult.pass();

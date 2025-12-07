@@ -23,6 +23,24 @@ import org.eclipse.emf.ecore.EObject;
 )
 public class MeasureValidations {
 
+    // Constraint names
+    public static final String CONSTRAINT_NO_CIRCULAR_REFERENCES_OF_MEASURE_WITH_TERMS =
+        "NoCircularReferencesOfMeasureWithTerms";
+    public static final String CONSTRAINT_MEASURE_SYMBOL_IS_UNIQUE =
+        "MeasureSymbolIsUnique";
+
+    // Critique names
+    public static final String CRITIQUE_BASE_UNIT_SHOULD_BE_DEFINED =
+        "BaseUnitShouldBeDefined";
+    public static final String CRITIQUE_MEASURE_NAME_IS_UNIQUE =
+        "MeasureNameIsUnique";
+
+    // Guard method names
+    public static final String GUARD_NO_CIRCULAR_REFERENCES_OF_MEASURE_WITH_TERMS =
+        "guardNoCircularReferencesOfMeasureWithTerms";
+    public static final String GUARD_MEASURE_SYMBOL_IS_UNIQUE =
+        "guardMeasureSymbolIsUnique";
+
     /**
      * Helper method to get all Measures from the resource set using cached retrieval.
      */
@@ -37,10 +55,10 @@ public class MeasureValidations {
      * Check: not esmUtils.getAllTermMeasures(self).contains(self)
      */
     @Constraint(
-        name = "NoCircularReferencesOfMeasureWithTerms",
+        name = CONSTRAINT_NO_CIRCULAR_REFERENCES_OF_MEASURE_WITH_TERMS,
         message = "Derived measure definition is recursive"
     )
-    @Guard(method = "guardNoCircularReferencesOfMeasureWithTerms")
+    @Guard(method = GUARD_NO_CIRCULAR_REFERENCES_OF_MEASURE_WITH_TERMS)
     public ValidationRule noCircularReferencesOfMeasureWithTerms() {
         return (element, ctx) -> {
             Measure self = (Measure) element;
@@ -70,7 +88,7 @@ public class MeasureValidations {
      * Check: self.units.exists(u | u.rateDividend == u.rateDivisor)
      */
     @Critique(
-        name = "BaseUnitShouldBeDefined",
+        name = CRITIQUE_BASE_UNIT_SHOULD_BE_DEFINED,
         message = "No base unit is defined for measure"
     )
     public ValidationRule baseUnitShouldBeDefined() {
@@ -97,7 +115,7 @@ public class MeasureValidations {
      * Check: not ESM!Measure.all.excluding(self).exists(m | m.name.toLowerCase() == self.name.toLowerCase())
      */
     @Critique(
-        name = "MeasureNameIsUnique",
+        name = CRITIQUE_MEASURE_NAME_IS_UNIQUE,
         message = "There are two or more measures of the same name"
     )
     public ValidationRule measureNameIsUnique() {
@@ -134,10 +152,10 @@ public class MeasureValidations {
      * Check: not ESM!Measure.all.excluding(self).exists(m | m.symbol == self.symbol)
      */
     @Constraint(
-        name = "MeasureSymbolIsUnique",
+        name = CONSTRAINT_MEASURE_SYMBOL_IS_UNIQUE,
         message = "Measure symbol is not unique"
     )
-    @Guard(method = "guardMeasureSymbolIsUnique")
+    @Guard(method = GUARD_MEASURE_SYMBOL_IS_UNIQUE)
     public ValidationRule measureSymbolIsUnique() {
         return (element, ctx) -> {
             Measure self = (Measure) element;

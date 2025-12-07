@@ -11,6 +11,7 @@ import hu.blackbelt.judo.meta.esm.validation.annotation.Guard;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Satisfies;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationResult;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationRule;
+import hu.blackbelt.judo.meta.esm.validation.rules.namespace.NamedElementValidations;
 import java.util.List;
 import java.util.Set;
 import org.eclipse.emf.ecore.EObject;
@@ -26,6 +27,78 @@ import org.eclipse.emf.ecore.EObject;
 )
 public class OperationValidations {
 
+    // ==================== Constraint Name Constants ====================
+    public static final String CONSTRAINT_ABSTRACT_OPERATION_BELONGS_TO_ENTITY_TYPE =
+        "AbstractOperationBelongsToEntityType";
+    public static final String CONSTRAINT_ABSTRACT_OPERATION_BELONGS_TO_ABSTRACT_ENTITY_TYPE =
+        "AbstractOperationBelongsToAbstractEntityType";
+    public static final String CONSTRAINT_ABSTRACT_OPERATION_IS_VALID =
+        "AbstractOperationIsValid";
+    public static final String CONSTRAINT_OVERRIDING_ABSTRACT_OPERATION_WITH_VALID_PARAMETERS =
+        "OverridingAbstractOperationWithValidParameters";
+    public static final String CONSTRAINT_INSTANCE_OPERATION_HAS_IMPLEMENTATION =
+        "InstanceOperationHasImplementation";
+    public static final String CONSTRAINT_OVERRIDING_OPERATION_WITH_VALID_PARAMETERS =
+        "OverridingOperationWithValidParameters";
+    public static final String CONSTRAINT_IMPLEMENTATION_OF_ABSTRACT_OPERATION_IS_STATEFUL =
+        "ImplementationOfAbstractOperationIsStateful";
+    public static final String CONSTRAINT_STATEFUL_FLAG_IS_VALID =
+        "StatefulFlagIsValid";
+    public static final String CONSTRAINT_MAPPED_OPERATION_CONTAINER_IS_MAPPED =
+        "MappedOperationContainerIsMapped";
+    public static final String CONSTRAINT_BINDING_OF_MAPPED_OPERATION_IS_VALID =
+        "BindingOfMappedOperationIsValid";
+    public static final String CONSTRAINT_BINDING_PARAMETERS_OF_MAPPED_OPERATION_ARE_VALID =
+        "BindingParametersOfMappedOperationAreValid";
+    public static final String CONSTRAINT_MAPPED_OPERATION_IS_VALID =
+        "MappedOperationIsValid";
+    public static final String CONSTRAINT_INHERITED_NAMES_AND_OWN_STATIC_OPERATION_NAME_ARE_UNIQUE =
+        "InheritedNamesAndOwnStaticOperationNameAreUnique";
+    public static final String CONSTRAINT_STATIC_OPERATION_HAS_IMPLEMENTATION =
+        "StaticOperationHasImplementation";
+    public static final String CONSTRAINT_OPERATION_NAME_IS_NOT_SETTER =
+        "OperationNameIsNotSetter";
+    public static final String CONSTRAINT_OPERATION_NAME_IS_NOT_GETTER =
+        "OperationNameIsNotGetter";
+    public static final String CONSTRAINT_INITIALIZER_OPERATION_IS_VALID =
+        "InitializerOperationIsValid";
+    public static final String CONSTRAINT_INHERITED_NAMES_AND_OWN_NON_STATIC_OPERATION_NAME_ARE_UNIQUE =
+        "InheritedNamesAndOwnNonStaticOperationNameAreUnique";
+    public static final String CONSTRAINT_UNMAPPED_TRANSFER_OBJECT_TYPE_HAS_STATIC_OPERATIONS =
+        "UnmappedTransferObjectTypeHasStaticOperations";
+    public static final String CONSTRAINT_STATIC_OPERATION_IS_NOT_OVERRIDEN_BY_NON_STATIC_OPERATION =
+        "StaticOperationIsNotOverridenByNonStaticOperation";
+
+    // ==================== Critique Name Constants ====================
+    public static final String CRITIQUE_ABSTRACT_OPERATION_CANNOT_HAVE_IMPLEMENTATION =
+        "AbstractOperationCannotHaveImplementation";
+    public static final String CRITIQUE_ABSTRACT_OPERATION_OVERRIDES_ABSTRACT_OPERATION =
+        "AbstractOperationOverridesAbstractOperation";
+    public static final String CRITIQUE_BINDING_IS_NOT_DEFINED_IF_ABSTRACT =
+        "BindingIsNotDefinedIfAbstract";
+    public static final String CRITIQUE_BINDING_IS_NOT_DEFINED_IF_INSTANCE =
+        "BindingIsNotDefinedIfInstance";
+    public static final String CRITIQUE_MAPPED_OPERATION_SHOULD_NOT_HAVE_IMPLEMENTATION =
+        "MappedOperationShouldNotHaveImplementation";
+    public static final String CRITIQUE_BINDING_IS_NOT_DEFINED_IF_STATIC =
+        "BindingIsNotDefinedIfStatic";
+
+    // ==================== Guard Method Name Constants ====================
+    public static final String GUARD_ABSTRACT_OPERATION =
+        "guardAbstractOperation";
+    public static final String GUARD_INSTANCE_OPERATION =
+        "guardInstanceOperation";
+    public static final String GUARD_INSTANCE_OPERATION_IMPLEMENTS_ABSTRACT =
+        "guardInstanceOperationImplementsAbstract";
+    public static final String GUARD_MAPPED_OPERATION = "guardMappedOperation";
+    public static final String GUARD_STATIC_OPERATION = "guardStaticOperation";
+    public static final String GUARD_GENERAL_OPERATION =
+        "guardGeneralOperation";
+    public static final String GUARD_NON_STATIC_OPERATION =
+        "guardNonStaticOperation";
+    public static final String GUARD_OPERATION_IN_UNMAPPED_TRANSFER_OBJECT =
+        "guardOperationInUnmappedTransferObject";
+
     // ==================== ABSTRACT Operation Validations ====================
 
     /**
@@ -33,11 +106,13 @@ public class OperationValidations {
      * Guard: operationType == ABSTRACT
      */
     @Constraint(
-        name = "AbstractOperationBelongsToEntityType",
+        name = CONSTRAINT_ABSTRACT_OPERATION_BELONGS_TO_ENTITY_TYPE,
         message = "Container of abstract operation must be an entity type"
     )
-    @Guard(method = "guardAbstractOperation")
-    @Satisfies(constraints = "NamedElementHasContainer")
+    @Guard(method = GUARD_ABSTRACT_OPERATION)
+    @Satisfies(
+        constraints = NamedElementValidations.CONSTRAINT_NAMED_ELEMENT_HAS_CONTAINER
+    )
     public ValidationRule abstractOperationBelongsToEntityType() {
         return (element, ctx) -> {
             Operation self = (Operation) element;
@@ -75,13 +150,14 @@ public class OperationValidations {
      * EVL: AbstractOperationBelongsToAbstractEntityType (constraint)
      */
     @Constraint(
-        name = "AbstractOperationBelongsToAbstractEntityType",
+        name = CONSTRAINT_ABSTRACT_OPERATION_BELONGS_TO_ABSTRACT_ENTITY_TYPE,
         message = "Container of abstract operation must be an abstract entity type"
     )
-    @Guard(method = "guardAbstractOperation")
+    @Guard(method = GUARD_ABSTRACT_OPERATION)
     @Satisfies(
         constraints = {
-            "NamedElementHasContainer", "AbstractOperationBelongsToEntityType",
+            NamedElementValidations.CONSTRAINT_NAMED_ELEMENT_HAS_CONTAINER,
+            CONSTRAINT_ABSTRACT_OPERATION_BELONGS_TO_ENTITY_TYPE,
         }
     )
     public ValidationRule abstractOperationBelongsToAbstractEntityType() {
@@ -107,10 +183,10 @@ public class OperationValidations {
      * EVL: AbstractOperationIsValid (constraint)
      */
     @Constraint(
-        name = "AbstractOperationIsValid",
+        name = CONSTRAINT_ABSTRACT_OPERATION_IS_VALID,
         message = "Operation cannot be abstract if it has non abstract bases"
     )
-    @Guard(method = "guardAbstractOperation")
+    @Guard(method = GUARD_ABSTRACT_OPERATION)
     public ValidationRule abstractOperationIsValid() {
         return (element, ctx) -> {
             Operation self = (Operation) element;
@@ -141,11 +217,11 @@ public class OperationValidations {
      * EVL: AbstractOperationCannotHaveImplementation (critique)
      */
     @Critique(
-        name = "AbstractOperationCannotHaveImplementation",
+        name = CRITIQUE_ABSTRACT_OPERATION_CANNOT_HAVE_IMPLEMENTATION,
         message = "Abstract operation should not have implementation"
     )
-    @Guard(method = "guardAbstractOperation")
-    @Satisfies(constraints = "AbstractOperationIsValid")
+    @Guard(method = GUARD_ABSTRACT_OPERATION)
+    @Satisfies(constraints = CONSTRAINT_ABSTRACT_OPERATION_IS_VALID)
     public ValidationRule abstractOperationCannotHaveImplementation() {
         return (element, ctx) -> {
             Operation self = (Operation) element;
@@ -173,15 +249,15 @@ public class OperationValidations {
      * EVL: OverridingAbstractOperationWithValidParameters (constraint)
      */
     @Constraint(
-        name = "OverridingAbstractOperationWithValidParameters",
+        name = CONSTRAINT_OVERRIDING_ABSTRACT_OPERATION_WITH_VALID_PARAMETERS,
         message = "Abstract operation cannot override operations"
     )
-    @Guard(method = "guardAbstractOperation")
+    @Guard(method = GUARD_ABSTRACT_OPERATION)
     @Satisfies(
         constraints = {
-            "AbstractOperationBelongsToAbstractEntityType",
-            "AbstractOperationIsValid",
-            "AbstractOperationCannotHaveImplementation",
+            CONSTRAINT_ABSTRACT_OPERATION_BELONGS_TO_ABSTRACT_ENTITY_TYPE,
+            CONSTRAINT_ABSTRACT_OPERATION_IS_VALID,
+            CRITIQUE_ABSTRACT_OPERATION_CANNOT_HAVE_IMPLEMENTATION,
         }
     )
     public ValidationRule overridingAbstractOperationWithValidParameters() {
@@ -222,16 +298,16 @@ public class OperationValidations {
      * Note: This is actually a different validation checking if abstract operation overrides another abstract
      */
     @Critique(
-        name = "AbstractOperationOverridesAbstractOperation",
+        name = CRITIQUE_ABSTRACT_OPERATION_OVERRIDES_ABSTRACT_OPERATION,
         message = "Abstract operation is overriding an abstract operation"
     )
-    @Guard(method = "guardAbstractOperation")
+    @Guard(method = GUARD_ABSTRACT_OPERATION)
     @Satisfies(
         constraints = {
-            "AbstractOperationBelongsToAbstractEntityType",
-            "AbstractOperationIsValid",
-            "AbstractOperationCannotHaveImplementation",
-            "OverridingAbstractOperationWithValidParameters",
+            CONSTRAINT_ABSTRACT_OPERATION_BELONGS_TO_ABSTRACT_ENTITY_TYPE,
+            CONSTRAINT_ABSTRACT_OPERATION_IS_VALID,
+            CRITIQUE_ABSTRACT_OPERATION_CANNOT_HAVE_IMPLEMENTATION,
+            CONSTRAINT_OVERRIDING_ABSTRACT_OPERATION_WITH_VALID_PARAMETERS,
         }
     )
     public ValidationRule abstractOperationOverridesAbstractOperation() {
@@ -264,10 +340,10 @@ public class OperationValidations {
      * EVL: BindingIsNotDefinedIfAbstract (critique)
      */
     @Critique(
-        name = "BindingIsNotDefinedIfAbstract",
+        name = CRITIQUE_BINDING_IS_NOT_DEFINED_IF_ABSTRACT,
         message = "Abstract operation should not have binding"
     )
-    @Guard(method = "guardAbstractOperation")
+    @Guard(method = GUARD_ABSTRACT_OPERATION)
     public ValidationRule bindingIsNotDefinedIfAbstract() {
         return (element, ctx) -> {
             Operation self = (Operation) element;
@@ -298,11 +374,13 @@ public class OperationValidations {
      * EVL: InstanceOperationHasImplementation (constraint)
      */
     @Constraint(
-        name = "InstanceOperationHasImplementation",
+        name = CONSTRAINT_INSTANCE_OPERATION_HAS_IMPLEMENTATION,
         message = "Instance operation must have implementation"
     )
-    @Guard(method = "guardInstanceOperation")
-    @Satisfies(constraints = "NamedElementHasContainer")
+    @Guard(method = GUARD_INSTANCE_OPERATION)
+    @Satisfies(
+        constraints = NamedElementValidations.CONSTRAINT_NAMED_ELEMENT_HAS_CONTAINER
+    )
     public ValidationRule instanceOperationHasImplementation() {
         return (element, ctx) -> {
             Operation self = (Operation) element;
@@ -342,10 +420,10 @@ public class OperationValidations {
      * EVL: BindingIsNotDefinedIfInstance (critique)
      */
     @Critique(
-        name = "BindingIsNotDefinedIfInstance",
+        name = CRITIQUE_BINDING_IS_NOT_DEFINED_IF_INSTANCE,
         message = "Instance operation should not have binding"
     )
-    @Guard(method = "guardInstanceOperation")
+    @Guard(method = GUARD_INSTANCE_OPERATION)
     public ValidationRule bindingIsNotDefinedIfInstance() {
         return (element, ctx) -> {
             Operation self = (Operation) element;
@@ -374,10 +452,10 @@ public class OperationValidations {
      * EVL: OverridingOperationWithValidParameters (constraint)
      */
     @Constraint(
-        name = "OverridingOperationWithValidParameters",
+        name = CONSTRAINT_OVERRIDING_OPERATION_WITH_VALID_PARAMETERS,
         message = "Operation cannot override operations"
     )
-    @Guard(method = "guardInstanceOperation")
+    @Guard(method = GUARD_INSTANCE_OPERATION)
     public ValidationRule overridingOperationWithValidParameters() {
         return (element, ctx) -> {
             Operation self = (Operation) element;
@@ -428,10 +506,10 @@ public class OperationValidations {
      * EVL: ImplementationOfAbstractOperationIsStateful (constraint)
      */
     @Constraint(
-        name = "ImplementationOfAbstractOperationIsStateful",
+        name = CONSTRAINT_IMPLEMENTATION_OF_ABSTRACT_OPERATION_IS_STATEFUL,
         message = "Implementation of abstract operation must be stateful"
     )
-    @Guard(method = "guardInstanceOperationImplementsAbstract")
+    @Guard(method = GUARD_INSTANCE_OPERATION_IMPLEMENTS_ABSTRACT)
     public ValidationRule implementationOfAbstractOperationIsStateful() {
         return (element, ctx) -> {
             Operation self = (Operation) element;
@@ -471,10 +549,10 @@ public class OperationValidations {
      * EVL: StatefulFlagIsValid (constraint)
      */
     @Constraint(
-        name = "StatefulFlagIsValid",
+        name = CONSTRAINT_STATEFUL_FLAG_IS_VALID,
         message = "Stateful flag must match overloaded operations"
     )
-    @Guard(method = "guardInstanceOperation")
+    @Guard(method = GUARD_INSTANCE_OPERATION)
     public ValidationRule statefulFlagIsValid() {
         return (element, ctx) -> {
             Operation self = (Operation) element;
@@ -516,11 +594,13 @@ public class OperationValidations {
      * EVL: MappedOperationContainerIsMapped (constraint)
      */
     @Constraint(
-        name = "MappedOperationContainerIsMapped",
+        name = CONSTRAINT_MAPPED_OPERATION_CONTAINER_IS_MAPPED,
         message = "Container of mapped operation must be mapped"
     )
-    @Guard(method = "guardMappedOperation")
-    @Satisfies(constraints = "NamedElementHasContainer")
+    @Guard(method = GUARD_MAPPED_OPERATION)
+    @Satisfies(
+        constraints = NamedElementValidations.CONSTRAINT_NAMED_ELEMENT_HAS_CONTAINER
+    )
     public ValidationRule mappedOperationContainerIsMapped() {
         return (element, ctx) -> {
             Operation self = (Operation) element;
@@ -561,11 +641,11 @@ public class OperationValidations {
      * EVL: BindingOfMappedOperationIsValid (constraint)
      */
     @Constraint(
-        name = "BindingOfMappedOperationIsValid",
+        name = CONSTRAINT_BINDING_OF_MAPPED_OPERATION_IS_VALID,
         message = "Binding of mapped operation must be valid"
     )
-    @Guard(method = "guardMappedOperation")
-    @Satisfies(constraints = "MappedOperationContainerIsMapped")
+    @Guard(method = GUARD_MAPPED_OPERATION)
+    @Satisfies(constraints = CONSTRAINT_MAPPED_OPERATION_CONTAINER_IS_MAPPED)
     public ValidationRule bindingOfMappedOperationIsValid() {
         return (element, ctx) -> {
             Operation self = (Operation) element;
@@ -598,14 +678,14 @@ public class OperationValidations {
      * EVL: BindingParametersOfMappedOperationAreValid (constraint)
      */
     @Constraint(
-        name = "BindingParametersOfMappedOperationAreValid",
+        name = CONSTRAINT_BINDING_PARAMETERS_OF_MAPPED_OPERATION_ARE_VALID,
         message = "Binding parameters must match"
     )
-    @Guard(method = "guardMappedOperation")
+    @Guard(method = GUARD_MAPPED_OPERATION)
     @Satisfies(
         constraints = {
-            "MappedOperationContainerIsMapped",
-            "BindingOfMappedOperationIsValid",
+            CONSTRAINT_MAPPED_OPERATION_CONTAINER_IS_MAPPED,
+            CONSTRAINT_BINDING_OF_MAPPED_OPERATION_IS_VALID,
         }
     )
     public ValidationRule bindingParametersOfMappedOperationAreValid() {
@@ -632,10 +712,10 @@ public class OperationValidations {
      * EVL: MappedOperationShouldNotHaveImplementation (critique)
      */
     @Critique(
-        name = "MappedOperationShouldNotHaveImplementation",
+        name = CRITIQUE_MAPPED_OPERATION_SHOULD_NOT_HAVE_IMPLEMENTATION,
         message = "Mapped operation should not have implementation"
     )
-    @Guard(method = "guardMappedOperation")
+    @Guard(method = GUARD_MAPPED_OPERATION)
     public ValidationRule mappedOperationShouldNotHaveImplementation() {
         return (element, ctx) -> {
             Operation self = (Operation) element;
@@ -664,10 +744,10 @@ public class OperationValidations {
      * EVL: MappedOperationIsValid (constraint)
      */
     @Constraint(
-        name = "MappedOperationIsValid",
+        name = CONSTRAINT_MAPPED_OPERATION_IS_VALID,
         message = "Mapped operation cannot override inherited operations"
     )
-    @Guard(method = "guardMappedOperation")
+    @Guard(method = GUARD_MAPPED_OPERATION)
     public ValidationRule mappedOperationIsValid() {
         return (element, ctx) -> {
             Operation self = (Operation) element;
@@ -702,11 +782,13 @@ public class OperationValidations {
      * EVL: BindingIsNotDefinedIfStatic (critique)
      */
     @Critique(
-        name = "BindingIsNotDefinedIfStatic",
+        name = CRITIQUE_BINDING_IS_NOT_DEFINED_IF_STATIC,
         message = "Static operation should not have binding"
     )
-    @Guard(method = "guardStaticOperation")
-    @Satisfies(constraints = "NamedElementHasContainer")
+    @Guard(method = GUARD_STATIC_OPERATION)
+    @Satisfies(
+        constraints = NamedElementValidations.CONSTRAINT_NAMED_ELEMENT_HAS_CONTAINER
+    )
     public ValidationRule bindingIsNotDefinedIfStatic() {
         return (element, ctx) -> {
             Operation self = (Operation) element;
@@ -746,10 +828,10 @@ public class OperationValidations {
      * EVL: InheritedNamesAndOwnStaticOperationNameAreUnique (constraint)
      */
     @Constraint(
-        name = "InheritedNamesAndOwnStaticOperationNameAreUnique",
+        name = CONSTRAINT_INHERITED_NAMES_AND_OWN_STATIC_OPERATION_NAME_ARE_UNIQUE,
         message = "Static operation has the same name as inherited content(s)"
     )
-    @Guard(method = "guardStaticOperation")
+    @Guard(method = GUARD_STATIC_OPERATION)
     public ValidationRule inheritedNamesAndOwnStaticOperationNameAreUnique() {
         return (element, ctx) -> {
             Operation self = (Operation) element;
@@ -791,10 +873,10 @@ public class OperationValidations {
      * EVL: StaticOperationHasImplementation (constraint)
      */
     @Constraint(
-        name = "StaticOperationHasImplementation",
+        name = CONSTRAINT_STATIC_OPERATION_HAS_IMPLEMENTATION,
         message = "Static operation must have implementation"
     )
-    @Guard(method = "guardStaticOperation")
+    @Guard(method = GUARD_STATIC_OPERATION)
     public ValidationRule staticOperationHasImplementation() {
         return (element, ctx) -> {
             Operation self = (Operation) element;
@@ -825,11 +907,13 @@ public class OperationValidations {
      * EVL: OperationNameIsNotSetter (constraint)
      */
     @Constraint(
-        name = "OperationNameIsNotSetter",
+        name = CONSTRAINT_OPERATION_NAME_IS_NOT_SETTER,
         message = "Operation name cannot be an attribute or relation setter"
     )
-    @Guard(method = "guardGeneralOperation")
-    @Satisfies(constraints = "NamedElementHasContainer")
+    @Guard(method = GUARD_GENERAL_OPERATION)
+    @Satisfies(
+        constraints = NamedElementValidations.CONSTRAINT_NAMED_ELEMENT_HAS_CONTAINER
+    )
     public ValidationRule operationNameIsNotSetter() {
         return (element, ctx) -> {
             Operation self = (Operation) element;
@@ -871,11 +955,13 @@ public class OperationValidations {
      * EVL: OperationNameIsNotGetter (constraint)
      */
     @Constraint(
-        name = "OperationNameIsNotGetter",
+        name = CONSTRAINT_OPERATION_NAME_IS_NOT_GETTER,
         message = "Operation name cannot be an attribute or relation getter"
     )
-    @Guard(method = "guardGeneralOperation")
-    @Satisfies(constraints = "NamedElementHasContainer")
+    @Guard(method = GUARD_GENERAL_OPERATION)
+    @Satisfies(
+        constraints = NamedElementValidations.CONSTRAINT_NAMED_ELEMENT_HAS_CONTAINER
+    )
     public ValidationRule operationNameIsNotGetter() {
         return (element, ctx) -> {
             Operation self = (Operation) element;
@@ -909,10 +995,10 @@ public class OperationValidations {
      * EVL: InitializerOperationIsValid (constraint)
      */
     @Constraint(
-        name = "InitializerOperationIsValid",
+        name = CONSTRAINT_INITIALIZER_OPERATION_IS_VALID,
         message = "Initializer operation must be static without input"
     )
-    @Guard(method = "guardGeneralOperation")
+    @Guard(method = GUARD_GENERAL_OPERATION)
     public ValidationRule initializerOperationIsValid() {
         return (element, ctx) -> {
             Operation self = (Operation) element;
@@ -943,10 +1029,10 @@ public class OperationValidations {
      * EVL: InheritedNamesAndOwnNonStaticOperationNameAreUnique (constraint)
      */
     @Constraint(
-        name = "InheritedNamesAndOwnNonStaticOperationNameAreUnique",
+        name = CONSTRAINT_INHERITED_NAMES_AND_OWN_NON_STATIC_OPERATION_NAME_ARE_UNIQUE,
         message = "Operation has the same name as inherited content(s)"
     )
-    @Guard(method = "guardNonStaticOperation")
+    @Guard(method = GUARD_NON_STATIC_OPERATION)
     public ValidationRule inheritedNamesAndOwnNonStaticOperationNameAreUnique() {
         return (element, ctx) -> {
             Operation self = (Operation) element;
@@ -993,10 +1079,10 @@ public class OperationValidations {
      * EVL: UnmappedTransferObjectTypeHasStaticOperations (constraint)
      */
     @Constraint(
-        name = "UnmappedTransferObjectTypeHasStaticOperations",
+        name = CONSTRAINT_UNMAPPED_TRANSFER_OBJECT_TYPE_HAS_STATIC_OPERATIONS,
         message = "Operation must be static in unmapped transfer object type"
     )
-    @Guard(method = "guardOperationInUnmappedTransferObject")
+    @Guard(method = GUARD_OPERATION_IN_UNMAPPED_TRANSFER_OBJECT)
     public ValidationRule unmappedTransferObjectTypeHasStaticOperations() {
         return (element, ctx) -> {
             Operation self = (Operation) element;
@@ -1032,10 +1118,10 @@ public class OperationValidations {
      * EVL: StaticOperationIsNotOverridenByNonStaticOperation (constraint)
      */
     @Constraint(
-        name = "StaticOperationIsNotOverridenByNonStaticOperation",
+        name = CONSTRAINT_STATIC_OPERATION_IS_NOT_OVERRIDEN_BY_NON_STATIC_OPERATION,
         message = "Non-static operation cannot override static operation"
     )
-    @Guard(method = "guardNonStaticOperation")
+    @Guard(method = GUARD_NON_STATIC_OPERATION)
     public ValidationRule staticOperationIsNotOverridenByNonStaticOperation() {
         return (element, ctx) -> {
             Operation self = (Operation) element;

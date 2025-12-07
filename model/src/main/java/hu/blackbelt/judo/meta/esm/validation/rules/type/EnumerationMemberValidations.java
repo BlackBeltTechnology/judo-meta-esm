@@ -7,6 +7,7 @@ import hu.blackbelt.judo.meta.esm.validation.annotation.Guard;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Satisfies;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationResult;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationRule;
+import hu.blackbelt.judo.meta.esm.validation.rules.namespace.NamedElementValidations;
 import org.eclipse.emf.ecore.EObject;
 
 /**
@@ -20,16 +21,26 @@ import org.eclipse.emf.ecore.EObject;
 )
 public class EnumerationMemberValidations {
 
+    // ==================== Constraint Name Constants ====================
+    public static final String CONSTRAINT_ENUMERATION_MEMBER_VALUE_IS_UNIQUE =
+        "EnumerationMemberValueIsUnique";
+
+    // ==================== Guard Method Name Constants ====================
+    public static final String GUARD_ENUMERATION_MEMBER_VALUE_IS_UNIQUE =
+        "guardEnumerationMemberValueIsUnique";
+
     /**
      * EVL: EnumerationMemberValueIsUnique (constraint)
      * Check: not self.eContainer.members.excluding(self).exists(m | m.ordinal == self.ordinal)
      */
     @Constraint(
-        name = "EnumerationMemberValueIsUnique",
+        name = CONSTRAINT_ENUMERATION_MEMBER_VALUE_IS_UNIQUE,
         message = "Enum member numbers are not unique"
     )
-    @Guard(method = "guardEnumerationMemberValueIsUnique")
-    @Satisfies(constraints = "NamedElementHasContainer")
+    @Guard(method = GUARD_ENUMERATION_MEMBER_VALUE_IS_UNIQUE)
+    @Satisfies(
+        constraints = NamedElementValidations.CONSTRAINT_NAMED_ELEMENT_HAS_CONTAINER
+    )
     public ValidationRule enumerationMemberValueIsUnique() {
         return (element, ctx) -> {
             EnumerationMember self = (EnumerationMember) element;
