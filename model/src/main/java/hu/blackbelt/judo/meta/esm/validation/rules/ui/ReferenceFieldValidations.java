@@ -14,11 +14,19 @@ import org.eclipse.emf.ecore.EObject;
 )
 public class ReferenceFieldValidations {
 
+    // ==================== Constraint Name Constants ====================
+    public static final String CONSTRAINT_RELATION_FEATURE_IS_VALID =
+        "RelationFeatureIsValid";
+
+    // ==================== Guard Method Name Constants ====================
+    public static final String GUARD_RELATION_FEATURE_IS_VALID =
+        "guardRelationFeatureIsValid";
+
     @Constraint(
-        name = "RelationFeatureIsValid",
+        name = CONSTRAINT_RELATION_FEATURE_IS_VALID,
         message = "Reference of reference field must belong to the root type"
     )
-    @Guard(method = "guardRelationFeatureIsValid")
+    @Guard(method = GUARD_RELATION_FEATURE_IS_VALID)
     public ValidationRule relationFeatureIsValid() {
         return (element, ctx) -> {
             ReferenceField self = (ReferenceField) element;

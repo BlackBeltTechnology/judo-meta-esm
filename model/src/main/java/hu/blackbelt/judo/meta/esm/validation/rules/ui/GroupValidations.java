@@ -11,11 +11,19 @@ import org.eclipse.emf.ecore.EObject;
 @hu.blackbelt.judo.meta.esm.validation.annotation.ValidationContext(Group.class)
 public class GroupValidations {
 
+    // ==================== Critique Name Constants ====================
+    public static final String CRITIQUE_GROUP_HAS_LABEL_OR_ICON =
+        "GroupHasLabelOrIcon";
+
+    // ==================== Guard Method Name Constants ====================
+    public static final String GUARD_GROUP_HAS_LABEL_OR_ICON =
+        "guardGroupHasLabelOrIcon";
+
     @Critique(
-        name = "GroupHasLabelOrIcon",
+        name = CRITIQUE_GROUP_HAS_LABEL_OR_ICON,
         message = "Group should have a label or an icon defined"
     )
-    @Guard(method = "guardGroupHasLabelOrIcon")
+    @Guard(method = GUARD_GROUP_HAS_LABEL_OR_ICON)
     public ValidationRule groupHasLabelOrIcon() {
         return (element, ctx) -> {
             Group self = (Group) element;

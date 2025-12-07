@@ -16,11 +16,25 @@ import org.eclipse.emf.ecore.EObject;
 )
 public class DataFieldValidations {
 
+    // ==================== Constraint Name Constants ====================
+    public static final String CONSTRAINT_DATA_FEATURE_IS_VALID =
+        "DataFeatureIsValid";
+
+    // ==================== Critique Name Constants ====================
+    public static final String CRITIQUE_BINARY_DATA_FIELD_HAS_LABEL_OR_ICON =
+        "BinaryDataFieldHasLabelOrIcon";
+
+    // ==================== Guard Method Name Constants ====================
+    public static final String GUARD_DATA_FEATURE_IS_VALID =
+        "guardDataFeatureIsValid";
+    public static final String GUARD_BINARY_DATA_FIELD_HAS_LABEL_OR_ICON =
+        "guardBinaryDataFieldHasLabelOrIcon";
+
     @Constraint(
-        name = "DataFeatureIsValid",
+        name = CONSTRAINT_DATA_FEATURE_IS_VALID,
         message = "Attribute of data field must belong to the root type"
     )
-    @Guard(method = "guardDataFeatureIsValid")
+    @Guard(method = GUARD_DATA_FEATURE_IS_VALID)
     public ValidationRule dataFeatureIsValid() {
         return (element, ctx) -> {
             DataField self = (DataField) element;
@@ -61,10 +75,10 @@ public class DataFieldValidations {
     }
 
     @Critique(
-        name = "BinaryDataFieldHasLabelOrIcon",
+        name = CRITIQUE_BINARY_DATA_FIELD_HAS_LABEL_OR_ICON,
         message = "Data Field of binary data should have a label or an icon defined"
     )
-    @Guard(method = "guardBinaryDataFieldHasLabelOrIcon")
+    @Guard(method = GUARD_BINARY_DATA_FIELD_HAS_LABEL_OR_ICON)
     public ValidationRule binaryDataFieldHasLabelOrIcon() {
         return (element, ctx) -> {
             DataField self = (DataField) element;

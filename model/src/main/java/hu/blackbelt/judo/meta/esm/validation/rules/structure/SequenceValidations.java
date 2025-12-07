@@ -27,6 +27,7 @@ import hu.blackbelt.judo.meta.esm.validation.annotation.Constraint;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Guard;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationResult;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationRule;
+import hu.blackbelt.judo.meta.esm.validation.rules.namespace.NamedElementValidations;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.eclipse.emf.ecore.EObject;
@@ -43,6 +44,17 @@ import org.eclipse.emf.ecore.EObject;
 )
 public class SequenceValidations {
 
+    // Constraint names
+    public static final String CONSTRAINT_VALID_INITIAL_VALUE =
+        "ValidInitialValue";
+    public static final String CONSTRAINT_VALID_INCREMENT = "ValidIncrement";
+    public static final String CONSTRAINT_VALID_MAXIMUM_VALUE =
+        "ValidMaximumValue";
+
+    // Guard method names
+    public static final String GUARD_HAS_NON_ZERO_MAXIMUM_VALUE =
+        "hasNonZeroMaximumValue";
+
     // ========================================================================
     // Sequence (Base Class) Validations
     // ========================================================================
@@ -53,7 +65,7 @@ public class SequenceValidations {
      * EVL source: validations/structure/sequence.evl - ValidInitialValue
      */
     @Constraint(
-        name = "ValidInitialValue",
+        name = CONSTRAINT_VALID_INITIAL_VALUE,
         message = "Initial value of sequence: {element.name} must be greater than or equal to zero"
     )
     public ValidationRule validInitialValue() {
@@ -79,7 +91,7 @@ public class SequenceValidations {
      * EVL source: validations/structure/sequence.evl - ValidIncrement
      */
     @Constraint(
-        name = "ValidIncrement",
+        name = CONSTRAINT_VALID_INCREMENT,
         message = "Increment of sequence: {element.name} must be greater than zero"
     )
     public ValidationRule validIncrement() {
@@ -106,10 +118,10 @@ public class SequenceValidations {
      * EVL source: validations/structure/sequence.evl - ValidMaximumValue
      */
     @Constraint(
-        name = "ValidMaximumValue",
+        name = CONSTRAINT_VALID_MAXIMUM_VALUE,
         message = "Maximum value of sequence: {element.name} must be greater than or equal to the sum of initial value and increment"
     )
-    @Guard(method = "hasNonZeroMaximumValue")
+    @Guard(method = GUARD_HAS_NON_ZERO_MAXIMUM_VALUE)
     public ValidationRule validMaximumValue() {
         return (element, ctx) -> {
             hu.blackbelt.judo.meta.esm.structure.Sequence self =
@@ -148,16 +160,24 @@ public class SequenceValidations {
 )
 class EntitySequenceValidations {
 
+    // Constraint names
+    public static final String CONSTRAINT_INHERITED_AND_OWN_SEQUENCE_NAME_IS_UNIQUE_IN_ENTITY_TYPE =
+        "InheritedAndOwnSequenceNameIsUniqueInEntityType";
+
+    // Guard method names
+    public static final String GUARD_HAS_CONTAINER_WITH_GENERALIZATIONS =
+        "hasContainerWithGeneralizations";
+
     /**
      * Entity sequence name must not clash with inherited content (sequences, operations).
      *
      * EVL source: validations/structure/entitySequence.evl - InheritedAndOwnSequenceNameIsUniqueInEntityType
      */
     @Constraint(
-        name = "InheritedAndOwnSequenceNameIsUniqueInEntityType",
+        name = CONSTRAINT_INHERITED_AND_OWN_SEQUENCE_NAME_IS_UNIQUE_IN_ENTITY_TYPE,
         message = "Entity sequence: {container.name}.{element.name} has the same name as inherited content(s)"
     )
-    @Guard(method = "hasContainerWithGeneralizations")
+    @Guard(method = GUARD_HAS_CONTAINER_WITH_GENERALIZATIONS)
     public ValidationRule inheritedAndOwnSequenceNameIsUniqueInEntityType() {
         return (element, ctx) -> {
             EntitySequence self = (EntitySequence) element;
@@ -195,7 +215,12 @@ class EntitySequenceValidations {
         EntitySequence self = (EntitySequence) element;
 
         // Check NamedElementHasContainer via satisfies
-        if (!ctx.satisfies(element, "NamedElementHasContainer")) {
+        if (
+            !ctx.satisfies(
+                element,
+                NamedElementValidations.CONSTRAINT_NAMED_ELEMENT_HAS_CONTAINER
+            )
+        ) {
             return false;
         }
 

@@ -15,11 +15,23 @@ import org.eclipse.emf.ecore.EObject;
 )
 public class ComponentValidations {
 
+    // ==================== Constraint Name Constants ====================
+    public static final String CONSTRAINT_ENABLED_BY_IS_VALID =
+        "EnabledByIsValid";
+    public static final String CONSTRAINT_ENABLED_BY_IS_BOOLEAN_TYPE =
+        "EnabledByIsBooleanType";
+
+    // ==================== Guard Method Name Constants ====================
+    public static final String GUARD_ENABLED_BY_IS_VALID =
+        "guardEnabledByIsValid";
+    public static final String GUARD_ENABLED_BY_IS_BOOLEAN_TYPE =
+        "guardEnabledByIsBooleanType";
+
     @Constraint(
-        name = "EnabledByIsValid",
+        name = CONSTRAINT_ENABLED_BY_IS_VALID,
         message = "Enabled By condition must be an attribute of the root type"
     )
-    @Guard(method = "guardEnabledByIsValid")
+    @Guard(method = GUARD_ENABLED_BY_IS_VALID)
     public ValidationRule enabledByIsValid() {
         return (element, ctx) -> {
             Component self = (Component) element;
@@ -64,10 +76,10 @@ public class ComponentValidations {
     }
 
     @Constraint(
-        name = "EnabledByIsBooleanType",
+        name = CONSTRAINT_ENABLED_BY_IS_BOOLEAN_TYPE,
         message = "Enabled By condition must be a boolean attribute"
     )
-    @Guard(method = "guardEnabledByIsBooleanType")
+    @Guard(method = GUARD_ENABLED_BY_IS_BOOLEAN_TYPE)
     public ValidationRule enabledByIsBooleanType() {
         return (element, ctx) -> {
             Component self = (Component) element;

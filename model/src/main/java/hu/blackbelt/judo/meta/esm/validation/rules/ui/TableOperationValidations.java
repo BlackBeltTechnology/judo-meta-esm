@@ -16,12 +16,36 @@ import org.eclipse.emf.ecore.EObject;
 )
 public class TableOperationValidations {
 
+    // ==================== Constraint Name Constants ====================
+    public static final String CONSTRAINT_TABULAR_REFERENCE_FIELD_HAS_NON_ABSTRACT_OR_INIT_TABLE_OPERATION =
+        "TabularReferenceFieldHasNonAbstractOrInitTableOperation";
+    public static final String CONSTRAINT_TRANSFER_OBJECT_TABLE_HAS_STATIC_TABLE_OPERATION =
+        "TransferObjectTableHasStaticTableOperation";
+    public static final String CONSTRAINT_TABULAR_HAS_INSTANCE_OR_MAPPED_BULK_TABLE_OPERATION =
+        "TabularHasInstanceOrMappedBulkTableOperation";
+    public static final String CONSTRAINT_TABULAR_BULK_TABLE_OPERATION_DOESNT_HAVE_INPUT_AND_OUTPUT =
+        "TabularBulkTableOperationDoesntHaveInputAndOutput";
+    public static final String CONSTRAINT_TABULAR_HAS_INSTANCE_OR_MAPPED_ROW_OPERATION =
+        "TabularHasInstanceOrMappedRowOperation";
+
+    // ==================== Guard Method Name Constants ====================
+    public static final String GUARD_TABULAR_REFERENCE_FIELD_HAS_NON_ABSTRACT_OR_INIT_TABLE_OPERATION =
+        "guardTabularReferenceFieldHasNonAbstractOrInitTableOperation";
+    public static final String GUARD_TRANSFER_OBJECT_TABLE_HAS_STATIC_TABLE_OPERATION =
+        "guardTransferObjectTableHasStaticTableOperation";
+    public static final String GUARD_TABULAR_HAS_INSTANCE_OR_MAPPED_BULK_TABLE_OPERATION =
+        "guardTabularHasInstanceOrMappedBulkTableOperation";
+    public static final String GUARD_TABULAR_BULK_TABLE_OPERATION_DOESNT_HAVE_INPUT_AND_OUTPUT =
+        "guardTabularBulkTableOperationDoesntHaveInputAndOutput";
+    public static final String GUARD_TABULAR_HAS_INSTANCE_OR_MAPPED_ROW_OPERATION =
+        "guardTabularHasInstanceOrMappedRowOperation";
+
     @Constraint(
-        name = "TabularReferenceFieldHasNonAbstractOrInitTableOperation",
+        name = CONSTRAINT_TABULAR_REFERENCE_FIELD_HAS_NON_ABSTRACT_OR_INIT_TABLE_OPERATION,
         message = "Table operation cannot be ABSTRACT or INITIALIZER"
     )
     @Guard(
-        method = "guardTabularReferenceFieldHasNonAbstractOrInitTableOperation"
+        method = GUARD_TABULAR_REFERENCE_FIELD_HAS_NON_ABSTRACT_OR_INIT_TABLE_OPERATION
     )
     public ValidationRule tabularReferenceFieldHasNonAbstractOrInitTableOperation() {
         return (element, ctx) -> {
@@ -59,10 +83,10 @@ public class TableOperationValidations {
     }
 
     @Constraint(
-        name = "TransferObjectTableHasStaticTableOperation",
+        name = CONSTRAINT_TRANSFER_OBJECT_TABLE_HAS_STATIC_TABLE_OPERATION,
         message = "Operation must be STATIC"
     )
-    @Guard(method = "guardTransferObjectTableHasStaticTableOperation")
+    @Guard(method = GUARD_TRANSFER_OBJECT_TABLE_HAS_STATIC_TABLE_OPERATION)
     public ValidationRule transferObjectTableHasStaticTableOperation() {
         return (element, ctx) -> {
             TableOperation self = (TableOperation) element;
@@ -96,10 +120,10 @@ public class TableOperationValidations {
     }
 
     @Constraint(
-        name = "TabularHasInstanceOrMappedBulkTableOperation",
+        name = CONSTRAINT_TABULAR_HAS_INSTANCE_OR_MAPPED_BULK_TABLE_OPERATION,
         message = "BULK table operation must be of type INSTANCE or MAPPED"
     )
-    @Guard(method = "guardTabularHasInstanceOrMappedBulkTableOperation")
+    @Guard(method = GUARD_TABULAR_HAS_INSTANCE_OR_MAPPED_BULK_TABLE_OPERATION)
     public ValidationRule tabularHasInstanceOrMappedBulkTableOperation() {
         return (element, ctx) -> {
             TableOperation self = (TableOperation) element;
@@ -134,10 +158,12 @@ public class TableOperationValidations {
     }
 
     @Constraint(
-        name = "TabularBulkTableOperationDoesntHaveInputAndOutput",
+        name = CONSTRAINT_TABULAR_BULK_TABLE_OPERATION_DOESNT_HAVE_INPUT_AND_OUTPUT,
         message = "BULK table operation should not have input or output parameter"
     )
-    @Guard(method = "guardTabularBulkTableOperationDoesntHaveInputAndOutput")
+    @Guard(
+        method = GUARD_TABULAR_BULK_TABLE_OPERATION_DOESNT_HAVE_INPUT_AND_OUTPUT
+    )
     public ValidationRule tabularBulkTableOperationDoesntHaveInputAndOutput() {
         return (element, ctx) -> {
             TableOperation self = (TableOperation) element;
@@ -171,10 +197,10 @@ public class TableOperationValidations {
     }
 
     @Constraint(
-        name = "TabularHasInstanceOrMappedRowOperation",
+        name = CONSTRAINT_TABULAR_HAS_INSTANCE_OR_MAPPED_ROW_OPERATION,
         message = "Row operation must be of type INSTANCE or MAPPED"
     )
-    @Guard(method = "guardTabularHasInstanceOrMappedRowOperation")
+    @Guard(method = GUARD_TABULAR_HAS_INSTANCE_OR_MAPPED_ROW_OPERATION)
     public ValidationRule tabularHasInstanceOrMappedRowOperation() {
         return (element, ctx) -> {
             TableOperation self = (TableOperation) element;

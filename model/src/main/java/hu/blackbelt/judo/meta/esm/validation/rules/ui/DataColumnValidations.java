@@ -17,11 +17,29 @@ import org.eclipse.emf.ecore.EObject;
 )
 public class DataColumnValidations {
 
+    // ==================== Constraint Name Constants ====================
+    public static final String CONSTRAINT_DATA_FEATURE_IN_TABLE_IS_VALID =
+        "DataFeatureInTableIsValid";
+    public static final String CONSTRAINT_DATA_FEATURE_IN_TABLE_REFERENCE_IS_VALID =
+        "DataFeatureInTableReferenceIsValid";
+
+    // ==================== Critique Name Constants ====================
+    public static final String CRITIQUE_DATA_COLUMN_HAS_LABEL =
+        "DataColumnHasLabel";
+
+    // ==================== Guard Method Name Constants ====================
+    public static final String GUARD_DATA_FEATURE_IN_TABLE_IS_VALID =
+        "guardDataFeatureInTableIsValid";
+    public static final String GUARD_DATA_FEATURE_IN_TABLE_REFERENCE_IS_VALID =
+        "guardDataFeatureInTableReferenceIsValid";
+    public static final String GUARD_DATA_COLUMN_HAS_LABEL =
+        "guardDataColumnHasLabel";
+
     @Constraint(
-        name = "DataFeatureInTableIsValid",
+        name = CONSTRAINT_DATA_FEATURE_IN_TABLE_IS_VALID,
         message = "Attribute of data column must belong to the root type"
     )
-    @Guard(method = "guardDataFeatureInTableIsValid")
+    @Guard(method = GUARD_DATA_FEATURE_IN_TABLE_IS_VALID)
     public ValidationRule dataFeatureInTableIsValid() {
         return (element, ctx) -> {
             DataColumn self = (DataColumn) element;
@@ -60,10 +78,10 @@ public class DataColumnValidations {
     }
 
     @Constraint(
-        name = "DataFeatureInTableReferenceIsValid",
+        name = CONSTRAINT_DATA_FEATURE_IN_TABLE_REFERENCE_IS_VALID,
         message = "Attribute of data column must belong to a reference of the root type"
     )
-    @Guard(method = "guardDataFeatureInTableReferenceIsValid")
+    @Guard(method = GUARD_DATA_FEATURE_IN_TABLE_REFERENCE_IS_VALID)
     public ValidationRule dataFeatureInTableReferenceIsValid() {
         return (element, ctx) -> {
             DataColumn self = (DataColumn) element;
@@ -110,10 +128,10 @@ public class DataColumnValidations {
     }
 
     @Critique(
-        name = "DataColumnHasLabel",
+        name = CRITIQUE_DATA_COLUMN_HAS_LABEL,
         message = "Data column should have a label defined"
     )
-    @Guard(method = "guardDataColumnHasLabel")
+    @Guard(method = GUARD_DATA_COLUMN_HAS_LABEL)
     public ValidationRule dataColumnHasLabel() {
         return (element, ctx) -> {
             DataColumn self = (DataColumn) element;

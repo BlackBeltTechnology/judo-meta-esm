@@ -38,6 +38,25 @@ import org.eclipse.emf.ecore.EObject;
 )
 public class NamedElementValidations {
 
+    // Constraint names
+    public static final String CONSTRAINT_NAMED_ELEMENT_HAS_CONTAINER =
+        "NamedElementHasContainer";
+    public static final String CONSTRAINT_NAMED_ELEMENT_IS_UNIQUE_IN_ITS_CONTAINER =
+        "NamedElementIsUniqueInItsContainer";
+    public static final String CONSTRAINT_ELEMENT_NAME_NOT_EMPTY =
+        "ElementNameNotEmpty";
+    public static final String CONSTRAINT_NAMED_ELEMENT_NAME_CONTAINS_VALID_CHARACTERS =
+        "NamedElementNameContainsValidCharacters";
+    public static final String CONSTRAINT_NAMED_ELEMENT_NAME_CANNOT_CONTAIN_SUBSEQUENT_UNDERSCORES =
+        "NamedElementNameCannotContainSubsequentUnderscores";
+    public static final String CONSTRAINT_NAMED_ELEMENT_NAME_FIRST_CHARACTER_MUST_BE_A_LETTER =
+        "NamedElementNameFirstCharacterMustBeALetter";
+    public static final String CONSTRAINT_NAMED_ELEMENT_NAME_LAST_CHARACTER_CANNOT_BE_UNDERSCORE =
+        "NamedElementNameLastCharacterCannotBeUnderscore";
+
+    // Guard method names
+    public static final String GUARD_HAS_CONTAINER = "hasContainer";
+
     /**
      * Guard: element has a container (not the root Model).
      *
@@ -63,10 +82,10 @@ public class NamedElementValidations {
      * </pre>
      */
     @Constraint(
-        name = "NamedElementHasContainer",
+        name = CONSTRAINT_NAMED_ELEMENT_HAS_CONTAINER,
         message = "Named element {element.name} has no container"
     )
-    @Guard(method = "hasContainer")
+    @Guard(method = GUARD_HAS_CONTAINER)
     public ValidationRule namedElementHasContainer() {
         return (element, ctx) -> {
             NamedElement self = (NamedElement) element;
@@ -92,7 +111,7 @@ public class NamedElementValidations {
      * </pre>
      */
     @Constraint(
-        name = "NamedElementIsUniqueInItsContainer",
+        name = CONSTRAINT_NAMED_ELEMENT_IS_UNIQUE_IN_ITS_CONTAINER,
         message = "Named element {element.name} is not unique in its container"
     )
     public ValidationRule namedElementIsUniqueInItsContainer() {
@@ -100,7 +119,7 @@ public class NamedElementValidations {
             NamedElement self = (NamedElement) element;
 
             // Guard: satisfies NamedElementHasContainer
-            if (!ctx.satisfies("NamedElementHasContainer")) {
+            if (!ctx.satisfies(CONSTRAINT_NAMED_ELEMENT_HAS_CONTAINER)) {
                 return ValidationResult.pass();
             }
 
@@ -147,7 +166,7 @@ public class NamedElementValidations {
      * </pre>
      */
     @Constraint(
-        name = "ElementNameNotEmpty",
+        name = CONSTRAINT_ELEMENT_NAME_NOT_EMPTY,
         message = "Named element name must contain at least one character"
     )
     public ValidationRule elementNameNotEmpty() {
@@ -155,7 +174,7 @@ public class NamedElementValidations {
             NamedElement self = (NamedElement) element;
 
             // Guard: satisfies NamedElementHasContainer
-            if (!ctx.satisfies("NamedElementHasContainer")) {
+            if (!ctx.satisfies(CONSTRAINT_NAMED_ELEMENT_HAS_CONTAINER)) {
                 return ValidationResult.pass();
             }
 
@@ -192,7 +211,7 @@ public class NamedElementValidations {
      * </pre>
      */
     @Constraint(
-        name = "NamedElementNameContainsValidCharacters",
+        name = CONSTRAINT_NAMED_ELEMENT_NAME_CONTAINS_VALID_CHARACTERS,
         message = "Named element's name can only contain English letters (A-Z, a-z), digits (0-9) and underscore characters (_): {element.name}"
     )
     public ValidationRule namedElementNameContainsValidCharacters() {
@@ -200,7 +219,7 @@ public class NamedElementValidations {
             NamedElement self = (NamedElement) element;
 
             // Guard: satisfies ElementNameNotEmpty
-            if (!ctx.satisfies("ElementNameNotEmpty")) {
+            if (!ctx.satisfies(CONSTRAINT_ELEMENT_NAME_NOT_EMPTY)) {
                 return ValidationResult.pass();
             }
 
@@ -228,7 +247,7 @@ public class NamedElementValidations {
      * </pre>
      */
     @Constraint(
-        name = "NamedElementNameCannotContainSubsequentUnderscores",
+        name = CONSTRAINT_NAMED_ELEMENT_NAME_CANNOT_CONTAIN_SUBSEQUENT_UNDERSCORES,
         message = "Named element's name cannot contain two subsequent underscore characters: {element.name}"
     )
     public ValidationRule namedElementNameCannotContainSubsequentUnderscores() {
@@ -236,7 +255,7 @@ public class NamedElementValidations {
             NamedElement self = (NamedElement) element;
 
             // Guard: satisfies ElementNameNotEmpty
-            if (!ctx.satisfies("ElementNameNotEmpty")) {
+            if (!ctx.satisfies(CONSTRAINT_ELEMENT_NAME_NOT_EMPTY)) {
                 return ValidationResult.pass();
             }
 
@@ -264,7 +283,7 @@ public class NamedElementValidations {
      * </pre>
      */
     @Constraint(
-        name = "NamedElementNameFirstCharacterMustBeALetter",
+        name = CONSTRAINT_NAMED_ELEMENT_NAME_FIRST_CHARACTER_MUST_BE_A_LETTER,
         message = "Named element's name must start with an English letter: {element.name}"
     )
     public ValidationRule namedElementNameFirstCharacterMustBeALetter() {
@@ -272,7 +291,7 @@ public class NamedElementValidations {
             NamedElement self = (NamedElement) element;
 
             // Guard: satisfies ElementNameNotEmpty
-            if (!ctx.satisfies("ElementNameNotEmpty")) {
+            if (!ctx.satisfies(CONSTRAINT_ELEMENT_NAME_NOT_EMPTY)) {
                 return ValidationResult.pass();
             }
 
@@ -301,7 +320,7 @@ public class NamedElementValidations {
      * </pre>
      */
     @Constraint(
-        name = "NamedElementNameLastCharacterCannotBeUnderscore",
+        name = CONSTRAINT_NAMED_ELEMENT_NAME_LAST_CHARACTER_CANNOT_BE_UNDERSCORE,
         message = "Named element's name must end with an English letter or a digit: {element.name}"
     )
     public ValidationRule namedElementNameLastCharacterCannotBeUnderscore() {
@@ -309,7 +328,7 @@ public class NamedElementValidations {
             NamedElement self = (NamedElement) element;
 
             // Guard: satisfies ElementNameNotEmpty
-            if (!ctx.satisfies("ElementNameNotEmpty")) {
+            if (!ctx.satisfies(CONSTRAINT_ELEMENT_NAME_NOT_EMPTY)) {
                 return ValidationResult.pass();
             }
 

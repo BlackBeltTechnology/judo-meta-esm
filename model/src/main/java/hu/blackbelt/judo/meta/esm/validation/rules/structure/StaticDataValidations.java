@@ -19,6 +19,14 @@ import java.util.stream.Collectors;
 )
 public class StaticDataValidations {
 
+    // Constraint names
+    public static final String CONSTRAINT_STATIC_DATA_GETTER_CANNOT_BE_EMPTY =
+        "StaticDataGetterCannotBeEmpty";
+
+    // Critique names
+    public static final String CRITIQUE_STATIC_DATA_NAMES_ARE_UNIQUE =
+        "StaticDataNamesAreUnique";
+
     /**
      * Helper method to get all StaticData from the resource set using cached retrieval.
      */
@@ -31,7 +39,7 @@ public class StaticDataValidations {
     // ==================== Name Uniqueness ====================
 
     @Critique(
-        name = "StaticDataNamesAreUnique",
+        name = CRITIQUE_STATIC_DATA_NAMES_ARE_UNIQUE,
         message = "There are two or more static data of the same name"
     )
     public ValidationRule staticDataNamesAreUnique() {
@@ -66,7 +74,7 @@ public class StaticDataValidations {
     // ==================== Getter Expression ====================
 
     @Constraint(
-        name = "StaticDataGetterCannotBeEmpty",
+        name = CONSTRAINT_STATIC_DATA_GETTER_CANNOT_BE_EMPTY,
         message = "Getter expression of static data cannot be empty"
     )
     public ValidationRule staticDataGetterCannotBeEmpty() {

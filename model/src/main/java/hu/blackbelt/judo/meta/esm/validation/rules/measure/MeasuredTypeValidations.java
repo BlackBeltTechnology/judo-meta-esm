@@ -6,6 +6,7 @@ import hu.blackbelt.judo.meta.esm.validation.annotation.Guard;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Satisfies;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationResult;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationRule;
+import hu.blackbelt.judo.meta.esm.validation.rules.namespace.NamedElementValidations;
 import org.eclipse.emf.ecore.EObject;
 
 /**
@@ -19,16 +20,24 @@ import org.eclipse.emf.ecore.EObject;
 )
 public class MeasuredTypeValidations {
 
+    // Constraint names
+    public static final String CONSTRAINT_VALID_SCALE = "ValidScale";
+
+    // Guard method names
+    public static final String GUARD_VALID_SCALE = "guardValidScale";
+
     /**
      * EVL: ValidScale (constraint)
      * Check: self.scale > 0
      */
     @Constraint(
-        name = "ValidScale",
+        name = CONSTRAINT_VALID_SCALE,
         message = "Scale of measured type must be greater than 0"
     )
-    @Guard(method = "guardValidScale")
-    @Satisfies(constraints = "NamedElementHasContainer")
+    @Guard(method = GUARD_VALID_SCALE)
+    @Satisfies(
+        constraints = NamedElementValidations.CONSTRAINT_NAMED_ELEMENT_HAS_CONTAINER
+    )
     public ValidationRule validScale() {
         return (element, ctx) -> {
             MeasuredType self = (MeasuredType) element;

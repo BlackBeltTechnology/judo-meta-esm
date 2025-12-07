@@ -27,6 +27,7 @@ import hu.blackbelt.judo.meta.esm.validation.annotation.Constraint;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Guard;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationResult;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationRule;
+import hu.blackbelt.judo.meta.esm.validation.rules.namespace.NamedElementValidations;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.eclipse.emf.ecore.EObject;
@@ -41,16 +42,24 @@ import org.eclipse.emf.ecore.EObject;
 )
 public class ConstraintValidations {
 
+    // Constraint names
+    public static final String CONSTRAINT_INHERITED_AND_OWN_CONSTRAINT_NAME_IS_UNIQUE_IN_ENTITY_TYPE =
+        "InheritedAndOwnConstraintNameIsUniqueInEntityType";
+
+    // Guard method names
+    public static final String GUARD_HAS_CONTAINER_WITH_GENERALIZATIONS =
+        "hasContainerWithGeneralizations";
+
     /**
      * Constraint name must not clash with inherited content (constraints, sequences, operations).
      *
      * EVL source: validations/structure/constraint.evl - InheritedAndOwnConstraintNameIsUniqueInEntityType
      */
     @Constraint(
-        name = "InheritedAndOwnConstraintNameIsUniqueInEntityType",
+        name = CONSTRAINT_INHERITED_AND_OWN_CONSTRAINT_NAME_IS_UNIQUE_IN_ENTITY_TYPE,
         message = "Constraint: {container.name}.{element.name} has the same name as inherited content(s)"
     )
-    @Guard(method = "hasContainerWithGeneralizations")
+    @Guard(method = GUARD_HAS_CONTAINER_WITH_GENERALIZATIONS)
     public ValidationRule inheritedAndOwnConstraintNameIsUniqueInEntityType() {
         return (element, ctx) -> {
             InvariantConstraint self = (InvariantConstraint) element;
@@ -88,7 +97,12 @@ public class ConstraintValidations {
         InvariantConstraint self = (InvariantConstraint) element;
 
         // Check NamedElementHasContainer via satisfies
-        if (!ctx.satisfies(element, "NamedElementHasContainer")) {
+        if (
+            !ctx.satisfies(
+                element,
+                NamedElementValidations.CONSTRAINT_NAMED_ELEMENT_HAS_CONTAINER
+            )
+        ) {
             return false;
         }
 

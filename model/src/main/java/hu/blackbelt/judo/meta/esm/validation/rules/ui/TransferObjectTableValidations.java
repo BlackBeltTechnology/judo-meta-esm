@@ -18,12 +18,24 @@ import org.eclipse.emf.ecore.EObject;
 )
 public class TransferObjectTableValidations {
 
+    // ==================== Constraint Name Constants ====================
+    public static final String CONSTRAINT_EXPOSED_TRANSFER_OBJECT_TABLE_HAS_COLUMNS =
+        "ExposedTransferObjectTableHasColumns";
+    public static final String CONSTRAINT_EXPOSED_TABLE_TARGET_HAS_ATTRIBUTES =
+        "ExposedTableTargetHasAttributes";
+
+    // ==================== Guard Method Name Constants ====================
+    public static final String GUARD_EXPOSED_TRANSFER_OBJECT_TABLE_HAS_COLUMNS =
+        "guardExposedTransferObjectTableHasColumns";
+    public static final String GUARD_EXPOSED_TABLE_TARGET_HAS_ATTRIBUTES =
+        "guardExposedTableTargetHasAttributes";
+
     @Constraint(
-        name = "ExposedTransferObjectTableHasColumns",
+        name = CONSTRAINT_EXPOSED_TRANSFER_OBJECT_TABLE_HAS_COLUMNS,
         message = "Columns are not defined for the viewable table"
     )
     // Note: No @Guard - the @Satisfies serves as the guard (like EVL's "guard: self.satisfies(...)")
-    @Satisfies(constraints = "ExposedTableTargetHasAttributes")
+    @Satisfies(constraints = CONSTRAINT_EXPOSED_TABLE_TARGET_HAS_ATTRIBUTES)
     public ValidationRule exposedTransferObjectTableHasColumns() {
         return (element, ctx) -> {
             TransferObjectTable self = (TransferObjectTable) element;
@@ -70,10 +82,10 @@ public class TransferObjectTableValidations {
     }
 
     @Constraint(
-        name = "ExposedTableTargetHasAttributes",
+        name = CONSTRAINT_EXPOSED_TABLE_TARGET_HAS_ATTRIBUTES,
         message = "Columns are not defined for the viewable table"
     )
-    @Guard(method = "guardExposedTableTargetHasAttributes")
+    @Guard(method = GUARD_EXPOSED_TABLE_TARGET_HAS_ATTRIBUTES)
     public ValidationRule exposedTableTargetHasAttributes() {
         return (element, ctx) -> {
             TransferObjectTable self = (TransferObjectTable) element;

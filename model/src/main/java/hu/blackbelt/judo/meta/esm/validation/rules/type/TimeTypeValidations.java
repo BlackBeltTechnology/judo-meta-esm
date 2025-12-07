@@ -7,10 +7,10 @@ import hu.blackbelt.judo.meta.esm.validation.annotation.Guard;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Satisfies;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationResult;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationRule;
-import org.eclipse.emf.ecore.EObject;
-
+import hu.blackbelt.judo.meta.esm.validation.rules.namespace.NamedElementValidations;
 import java.util.Arrays;
 import java.util.List;
+import org.eclipse.emf.ecore.EObject;
 
 /**
  * Validation rules for TimeType.
@@ -18,26 +18,39 @@ import java.util.List;
  * Source EVL file:
  * - validations/type/time.evl
  */
-@hu.blackbelt.judo.meta.esm.validation.annotation.ValidationContext(TimeType.class)
+@hu.blackbelt.judo.meta.esm.validation.annotation.ValidationContext(
+    TimeType.class
+)
 public class TimeTypeValidations {
 
-    private static final List<DurationType> VALID_TIME_BASE_UNITS = Arrays.asList(
-        DurationType.MICROSECOND,
-        DurationType.NANOSECOND,
-        DurationType.MILLISECOND,
-        DurationType.SECOND
-    );
+    // ==================== Constraint Name Constants ====================
+    public static final String CONSTRAINT_TIME_BASE_UNIT_IS_VALID =
+        "TimeBaseUnitIsValid";
+
+    // ==================== Guard Method Name Constants ====================
+    public static final String GUARD_TIME_BASE_UNIT_IS_VALID =
+        "guardTimeBaseUnitIsValid";
+
+    private static final List<DurationType> VALID_TIME_BASE_UNITS =
+        Arrays.asList(
+            DurationType.MICROSECOND,
+            DurationType.NANOSECOND,
+            DurationType.MILLISECOND,
+            DurationType.SECOND
+        );
 
     /**
      * EVL: TimeBaseUnitIsValid (constraint)
      * Check: baseUnit is one of: microsecond, nanosecond, millisecond, second
      */
     @Constraint(
-        name = "TimeBaseUnitIsValid",
+        name = CONSTRAINT_TIME_BASE_UNIT_IS_VALID,
         message = "Base unit of time type is invalid"
     )
-    @Guard(method = "guardTimeBaseUnitIsValid")
-    @Satisfies(constraints = "NamedElementHasContainer")
+    @Guard(method = GUARD_TIME_BASE_UNIT_IS_VALID)
+    @Satisfies(
+        constraints = NamedElementValidations.CONSTRAINT_NAMED_ELEMENT_HAS_CONTAINER
+    )
     public ValidationRule timeBaseUnitIsValid() {
         return (element, ctx) -> {
             TimeType self = (TimeType) element;

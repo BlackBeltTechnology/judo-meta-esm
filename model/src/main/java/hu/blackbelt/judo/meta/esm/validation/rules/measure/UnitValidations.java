@@ -9,6 +9,7 @@ import hu.blackbelt.judo.meta.esm.validation.annotation.Guard;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Satisfies;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationResult;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationRule;
+import hu.blackbelt.judo.meta.esm.validation.rules.namespace.NamedElementValidations;
 import java.util.Collection;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -22,6 +23,22 @@ import org.eclipse.emf.ecore.EObject;
  */
 @hu.blackbelt.judo.meta.esm.validation.annotation.ValidationContext(Unit.class)
 public class UnitValidations {
+
+    // Constraint names
+    public static final String CONSTRAINT_UNIT_SYMBOL_IS_UNIQUE_IN_MEASURE =
+        "UnitSymbolIsUniqueInMeasure";
+
+    // Critique names
+    public static final String CRITIQUE_UNIT_NAME_IS_UNIQUE =
+        "UnitNameIsUnique";
+    public static final String CRITIQUE_UNIT_SYMBOL_IS_UNIQUE =
+        "UnitSymbolIsUnique";
+
+    // Guard method names
+    public static final String GUARD_UNIT_SYMBOL_IS_UNIQUE =
+        "guardUnitSymbolIsUnique";
+    public static final String GUARD_UNIT_SYMBOL_IS_UNIQUE_IN_MEASURE =
+        "guardUnitSymbolIsUniqueInMeasure";
 
     /**
      * Helper method to get all Units from the resource set using cached retrieval.
@@ -39,7 +56,7 @@ public class UnitValidations {
      *          (u.symbol.isDefined() and u.symbol.toLowerCase() == self.name.toLowerCase()))
      */
     @Critique(
-        name = "UnitNameIsUnique",
+        name = CRITIQUE_UNIT_NAME_IS_UNIQUE,
         message = "There are two or more units of the same name"
     )
     public ValidationRule unitNameIsUnique() {
@@ -89,11 +106,11 @@ public class UnitValidations {
      *          (u.symbol.isDefined() and u.symbol == self.symbol))
      */
     @Critique(
-        name = "UnitSymbolIsUnique",
+        name = CRITIQUE_UNIT_SYMBOL_IS_UNIQUE,
         message = "There are two or more units that have the same symbol"
     )
-    @Guard(method = "guardUnitSymbolIsUnique")
-    @Satisfies(constraints = "UnitSymbolIsUniqueInMeasure")
+    @Guard(method = GUARD_UNIT_SYMBOL_IS_UNIQUE)
+    @Satisfies(constraints = CONSTRAINT_UNIT_SYMBOL_IS_UNIQUE_IN_MEASURE)
     public ValidationRule unitSymbolIsUnique() {
         return (element, ctx) -> {
             Unit self = (Unit) element;
@@ -152,11 +169,13 @@ public class UnitValidations {
      *          u.symbol.isDefined() and u.symbol == self.symbol)
      */
     @Constraint(
-        name = "UnitSymbolIsUniqueInMeasure",
+        name = CONSTRAINT_UNIT_SYMBOL_IS_UNIQUE_IN_MEASURE,
         message = "Unit symbol is not unique in its measure"
     )
-    @Guard(method = "guardUnitSymbolIsUniqueInMeasure")
-    @Satisfies(constraints = "NamedElementHasContainer")
+    @Guard(method = GUARD_UNIT_SYMBOL_IS_UNIQUE_IN_MEASURE)
+    @Satisfies(
+        constraints = NamedElementValidations.CONSTRAINT_NAMED_ELEMENT_HAS_CONTAINER
+    )
     public ValidationRule unitSymbolIsUniqueInMeasure() {
         return (element, ctx) -> {
             Unit self = (Unit) element;

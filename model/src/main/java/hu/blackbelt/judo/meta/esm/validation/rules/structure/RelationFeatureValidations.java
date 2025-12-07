@@ -7,6 +7,7 @@ import hu.blackbelt.judo.meta.esm.validation.annotation.Critique;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Guard;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationResult;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationRule;
+import hu.blackbelt.judo.meta.esm.validation.rules.namespace.NamedElementValidations;
 import org.eclipse.emf.ecore.EObject;
 
 /**
@@ -18,6 +19,52 @@ import org.eclipse.emf.ecore.EObject;
 )
 public class RelationFeatureValidations {
 
+    // Constraint names
+    public static final String CONSTRAINT_INHERITED_NAMES_AND_OWN_RELATION_NAME_ARE_UNIQUE =
+        "InheritedNamesAndOwnRelationNameAreUnique";
+    public static final String CONSTRAINT_RELATION_OF_ENTITY_TYPE_TARGETS_ENTITY_TYPE =
+        "RelationOfEntityTypeTargetsEntityType";
+    public static final String CONSTRAINT_RELATION_OF_TRANSFER_OBJECT_TYPE_TARGETS_TRANSFER_OBJECT_TYPE =
+        "RelationOfTransferObjectTypeTargetsTransferObjectType";
+    public static final String CONSTRAINT_REVERSE_CASCADE_DELETE_CARDINALITY_IS_VALID =
+        "ReverseCascadeDeleteCardinalityIsValid";
+    public static final String CONSTRAINT_REVERSE_CASCADE_DELETE_CONTAINER_IS_VALID =
+        "ReverseCascadeDeleteContainerIsValid";
+    public static final String CONSTRAINT_TARGET_IS_NOT_ABSTRACT =
+        "TargetIsNotAbstract";
+    public static final String CONSTRAINT_AGGREGATION_IF_CONTAINER_IS_UNMAPPED =
+        "AggregationIfContainerIsUnmapped";
+    public static final String CONSTRAINT_DERIVED_RANGE_HAS_RANGE_EXPRESSION =
+        "DerivedRangeHasRangeExpression";
+    public static final String CONSTRAINT_QUERY_MUST_BE_ASSOCIATION =
+        "QueryMustBeAssociation";
+
+    // Critique names
+    public static final String CRITIQUE_ANY_RANGE_IS_EXPOSED_BY_HUMAN_ACTOR =
+        "AnyRangeIsExposedByHumanActor";
+
+    // Guard method names
+    public static final String GUARD_INHERITED_NAMES_AND_OWN_RELATION_NAME_ARE_UNIQUE =
+        "guardInheritedNamesAndOwnRelationNameAreUnique";
+    public static final String GUARD_RELATION_OF_ENTITY_TYPE_TARGETS_ENTITY_TYPE =
+        "guardRelationOfEntityTypeTargetsEntityType";
+    public static final String GUARD_RELATION_OF_TRANSFER_OBJECT_TYPE_TARGETS_TRANSFER_OBJECT_TYPE =
+        "guardRelationOfTransferObjectTypeTargetsTransferObjectType";
+    public static final String GUARD_REVERSE_CASCADE_DELETE_CARDINALITY_IS_VALID =
+        "guardReverseCascadeDeleteCardinalityIsValid";
+    public static final String GUARD_REVERSE_CASCADE_DELETE_CONTAINER_IS_VALID =
+        "guardReverseCascadeDeleteContainerIsValid";
+    public static final String GUARD_TARGET_IS_NOT_ABSTRACT =
+        "guardTargetIsNotAbstract";
+    public static final String GUARD_AGGREGATION_IF_CONTAINER_IS_UNMAPPED =
+        "guardAggregationIfContainerIsUnmapped";
+    public static final String GUARD_DERIVED_RANGE_HAS_RANGE_EXPRESSION =
+        "guardDerivedRangeHasRangeExpression";
+    public static final String GUARD_QUERY_MUST_BE_ASSOCIATION =
+        "guardQueryMustBeAssociation";
+    public static final String GUARD_ANY_RANGE_IS_EXPOSED_BY_HUMAN_ACTOR =
+        "guardAnyRangeIsExposedByHumanActor";
+
     // ==================== Inherited Names ====================
 
     public boolean guardInheritedNamesAndOwnRelationNameAreUnique(
@@ -26,7 +73,10 @@ public class RelationFeatureValidations {
     ) {
         RelationFeature self = (RelationFeature) element;
         return (
-            ctx.satisfies(element, "NamedElementHasContainer") &&
+            ctx.satisfies(
+                element,
+                NamedElementValidations.CONSTRAINT_NAMED_ELEMENT_HAS_CONTAINER
+            ) &&
             self.eContainer() instanceof
                 hu.blackbelt.judo.meta.esm.structure.Class &&
             !((hu.blackbelt.judo.meta.esm.structure.Class) self.eContainer()).getGeneralizations().isEmpty()
@@ -34,10 +84,10 @@ public class RelationFeatureValidations {
     }
 
     @Constraint(
-        name = "InheritedNamesAndOwnRelationNameAreUnique",
+        name = CONSTRAINT_INHERITED_NAMES_AND_OWN_RELATION_NAME_ARE_UNIQUE,
         message = "Relation has the same name as inherited content(s)"
     )
-    @Guard(method = "guardInheritedNamesAndOwnRelationNameAreUnique")
+    @Guard(method = GUARD_INHERITED_NAMES_AND_OWN_RELATION_NAME_ARE_UNIQUE)
     public ValidationRule inheritedNamesAndOwnRelationNameAreUnique() {
         return (element, ctx) -> {
             RelationFeature self = (RelationFeature) element;
@@ -74,10 +124,10 @@ public class RelationFeatureValidations {
     }
 
     @Constraint(
-        name = "RelationOfEntityTypeTargetsEntityType",
+        name = CONSTRAINT_RELATION_OF_ENTITY_TYPE_TARGETS_ENTITY_TYPE,
         message = "Target of relation must be entity type, because its container is entity type"
     )
-    @Guard(method = "guardRelationOfEntityTypeTargetsEntityType")
+    @Guard(method = GUARD_RELATION_OF_ENTITY_TYPE_TARGETS_ENTITY_TYPE)
     public ValidationRule relationOfEntityTypeTargetsEntityType() {
         return (element, ctx) -> {
             RelationFeature self = (RelationFeature) element;
@@ -106,11 +156,11 @@ public class RelationFeatureValidations {
     }
 
     @Constraint(
-        name = "RelationOfTransferObjectTypeTargetsTransferObjectType",
+        name = CONSTRAINT_RELATION_OF_TRANSFER_OBJECT_TYPE_TARGETS_TRANSFER_OBJECT_TYPE,
         message = "Target of relation must be transfer object type, because its container is transfer object type"
     )
     @Guard(
-        method = "guardRelationOfTransferObjectTypeTargetsTransferObjectType"
+        method = GUARD_RELATION_OF_TRANSFER_OBJECT_TYPE_TARGETS_TRANSFER_OBJECT_TYPE
     )
     public ValidationRule relationOfTransferObjectTypeTargetsTransferObjectType() {
         return (element, ctx) -> {
@@ -139,10 +189,10 @@ public class RelationFeatureValidations {
     }
 
     @Constraint(
-        name = "ReverseCascadeDeleteCardinalityIsValid",
+        name = CONSTRAINT_REVERSE_CASCADE_DELETE_CARDINALITY_IS_VALID,
         message = "Cascade delete behavior only allowed on endpoints if their upper cardinality is 1"
     )
-    @Guard(method = "guardReverseCascadeDeleteCardinalityIsValid")
+    @Guard(method = GUARD_REVERSE_CASCADE_DELETE_CARDINALITY_IS_VALID)
     public ValidationRule reverseCascadeDeleteCardinalityIsValid() {
         return (element, ctx) -> {
             RelationFeature self = (RelationFeature) element;
@@ -170,10 +220,10 @@ public class RelationFeatureValidations {
     }
 
     @Constraint(
-        name = "ReverseCascadeDeleteContainerIsValid",
+        name = CONSTRAINT_REVERSE_CASCADE_DELETE_CONTAINER_IS_VALID,
         message = "Relation feature cannot be reverse cascade delete, because container is transfer object type and not entity type"
     )
-    @Guard(method = "guardReverseCascadeDeleteContainerIsValid")
+    @Guard(method = GUARD_REVERSE_CASCADE_DELETE_CONTAINER_IS_VALID)
     public ValidationRule reverseCascadeDeleteContainerIsValid() {
         return (element, ctx) -> {
             RelationFeature self = (RelationFeature) element;
@@ -209,10 +259,10 @@ public class RelationFeatureValidations {
     }
 
     @Constraint(
-        name = "TargetIsNotAbstract",
+        name = CONSTRAINT_TARGET_IS_NOT_ABSTRACT,
         message = "Relation's target must be mapped to non abstract entity type"
     )
-    @Guard(method = "guardTargetIsNotAbstract")
+    @Guard(method = GUARD_TARGET_IS_NOT_ABSTRACT)
     public ValidationRule targetIsNotAbstract() {
         return (element, ctx) -> {
             RelationFeature self = (RelationFeature) element;
@@ -258,10 +308,10 @@ public class RelationFeatureValidations {
     }
 
     @Constraint(
-        name = "AggregationIfContainerIsUnmapped",
+        name = CONSTRAINT_AGGREGATION_IF_CONTAINER_IS_UNMAPPED,
         message = "Unmapped transfer object type can only have aggregation kind relations"
     )
-    @Guard(method = "guardAggregationIfContainerIsUnmapped")
+    @Guard(method = GUARD_AGGREGATION_IF_CONTAINER_IS_UNMAPPED)
     public ValidationRule aggregationIfContainerIsUnmapped() {
         return (element, ctx) -> {
             RelationFeature self = (RelationFeature) element;
@@ -317,10 +367,10 @@ public class RelationFeatureValidations {
     }
 
     @Constraint(
-        name = "DerivedRangeHasRangeExpression",
+        name = CONSTRAINT_DERIVED_RANGE_HAS_RANGE_EXPRESSION,
         message = "Derived range expression must be defined"
     )
-    @Guard(method = "guardDerivedRangeHasRangeExpression")
+    @Guard(method = GUARD_DERIVED_RANGE_HAS_RANGE_EXPRESSION)
     public ValidationRule derivedRangeHasRangeExpression() {
         return (element, ctx) -> {
             RelationFeature self = (RelationFeature) element;
@@ -358,10 +408,10 @@ public class RelationFeatureValidations {
     }
 
     @Constraint(
-        name = "QueryMustBeAssociation",
+        name = CONSTRAINT_QUERY_MUST_BE_ASSOCIATION,
         message = "Query relation must be derived association"
     )
-    @Guard(method = "guardQueryMustBeAssociation")
+    @Guard(method = GUARD_QUERY_MUST_BE_ASSOCIATION)
     public ValidationRule queryMustBeAssociation() {
         return (element, ctx) -> {
             RelationFeature self = (RelationFeature) element;
@@ -422,10 +472,10 @@ public class RelationFeatureValidations {
     }
 
     @Critique(
-        name = "AnyRangeIsExposedByHumanActor",
+        name = CRITIQUE_ANY_RANGE_IS_EXPOSED_BY_HUMAN_ACTOR,
         message = "Reference with 'any' range type is exposed by both HUMAN and SYSTEM actors"
     )
-    @Guard(method = "guardAnyRangeIsExposedByHumanActor")
+    @Guard(method = GUARD_ANY_RANGE_IS_EXPOSED_BY_HUMAN_ACTOR)
     public ValidationRule anyRangeIsExposedByHumanActor() {
         return (element, ctx) -> {
             RelationFeature self = (RelationFeature) element;
