@@ -176,6 +176,30 @@ public class EsmValidator {
                 hu.blackbelt.judo.meta.esm.validation.rules.structure
                     .StaticDataValidations.class
             );
+            registry.register(
+                hu.blackbelt.judo.meta.esm.validation.rules.structure
+                    .DataFeatureValidations.class
+            );
+            registry.register(
+                hu.blackbelt.judo.meta.esm.validation.rules.structure
+                    .QueryFeatureValidations.class
+            );
+            registry.register(
+                hu.blackbelt.judo.meta.esm.validation.rules.structure
+                    .StaticNavigationValidations.class
+            );
+            registry.register(
+                hu.blackbelt.judo.meta.esm.validation.rules.structure
+                    .ReferenceTypedElementValidations.class
+            );
+            registry.register(
+                hu.blackbelt.judo.meta.esm.validation.rules.structure
+                    .SequenceValidations.class
+            );
+            registry.register(
+                hu.blackbelt.judo.meta.esm.validation.rules.structure
+                    .ConstraintValidations.class
+            );
             log.debug("Registered structure validation rules");
         } catch (Exception e) {
             log.error("Failed to register structure validations", e);
