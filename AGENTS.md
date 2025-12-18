@@ -83,6 +83,26 @@ judo-meta-esm/
 | `designer-feature/` | eclipse-feature | Designer UI feature |
 | `site/` | eclipse-repository | P2 update site for Eclipse distribution |
 
+## CLI Integration Layer
+
+This metamodel integrates with the **JUDO Model CLI** (`judo-model-cli`) to provide GraphQL querying and mutation capabilities:
+
+| Component | Location | Purpose |
+|-----------|----------|---------|
+| `EsmModelSchema` | `model/src-gen/java/.../cli/` | ModelSchema implementation providing GraphQL operations and ESM mutation support |
+| `EsmFqnResolverImpl` | `model/src-gen/java/.../cli/` | Resolves ESM Fully Qualified Names (format: `demo::entities::Customer.name`) |
+| `EsmValidatorImpl` | `model/src-gen/java/.../cli/` | Integrates EVL/Java validation with CLI |
+
+**CLI Capabilities:**
+- **GraphQL Queries**: `{ esm { count(type: "EntityType") } }`, `{ entities { fqn name } }`
+- **ESM Mutations**: `create`, `update`, `delete` operations on ESM model elements
+- **Validation**: `validate` command using EVL or Java validation framework
+- **Transformation Tracing**: Track ESM elements through PSM/ASM/RDBMS/UI transformations
+
+**Generated Files**: CLI integration classes are generated via `model/src/workflow/generateModel.mwe2` using the template in `emf-genmodel-generator/cli/ModelSchemaGenerator.xtend`.
+
+**See Also**: [judo-model-cli/AGENTS.md](../../judo-model-cli/AGENTS.md) for complete CLI documentation.
+
 ## ESM Metamodel Structure
 
 The core metamodel (`model/model/esm.ecore`) defines these packages:
@@ -218,8 +238,4 @@ mvn clean install
 - `openspec/project.md` - Project conventions for OpenSpec
 - `docs/validation/java-validation-framework.md` - Java validation framework documentation
 - `docs/validation/README.md` - Validation rules overview
-
-
-# CLI Documentation
-
-For instructions on using the Judo ESM Command-Line Interface (CLI), please refer to [cli/AGENTS.md](cli/AGENTS.md).
+- [judo-model-cli/AGENTS.md](../../judo-model-cli/AGENTS.md) - JUDO Model CLI documentation

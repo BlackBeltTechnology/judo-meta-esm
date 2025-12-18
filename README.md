@@ -1,8 +1,43 @@
-# esm
+# judo-meta-esm
 
-It contains esm meta model.
+[![Build](https://github.com/BlackBeltTechnology/judo-meta-esm/actions/workflows/build.yml/badge.svg?branch=develop)](https://github.com/BlackBeltTechnology/judo-meta-esm/actions/workflows/build.yml)
+
+## Introduction
+
+> ESM is an acronym for "Entity Structure Model"
+
+This repository contains the ESM meta model - the domain model defining entities, relationships, and business logic for JUDO applications.
 
 It acts as an eclipse plugin with features and sites, can be used standalone and in standard OSGi (without eclipse).
+
+From a transformation point of view, ESM is the source model that gets transformed into [PSM](https://github.com/BlackBeltTechnology/judo-meta-psm) and ultimately to runtime models.
+
+## CLI Integration
+
+This metamodel provides CLI support classes for use with [judo-model-cli](https://github.com/BlackBeltTechnology/judo-model-cli):
+
+**CLI Classes**:
+- `EsmFqnResolverImpl` - Resolves fully qualified names for ESM elements (hand-written)
+- `EsmValidatorImpl` - Validates ESM models via CLI (hand-written)
+- `EsmModelSchema` - GraphQL schema for querying ESM models (generated in `model/src-gen/`)
+
+**FQN Format**: `namespace.EntityName` (e.g., `myapp.entities.Customer`)
+
+**Example CLI Queries**:
+```bash
+# Count entities in ESM model
+judo-model-cli -m model.esm graphql '{ esm { count(type: "EntityType") } }'
+
+# List first 5 entities
+judo-model-cli -m model.esm graphql '{ esm { list(type: "EntityType", limit: 5) { __fqn __type } } }'
+
+# Get specific entity by FQN
+judo-model-cli -m model.esm graphql '{ esm { get(fqn: "myapp.entities.Customer") { __fqn ... on EntityType { abstract } } } }'
+```
+
+## Context
+
+This project is a building block of the [judo-community](https://github.com/BlackBeltTechnology/judo-community) aggregator project. In order to better understand how this module fits into our ecosystem, please check the corresponding documentation!
 
 ## Modules
 

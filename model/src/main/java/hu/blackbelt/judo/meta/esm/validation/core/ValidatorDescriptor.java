@@ -164,9 +164,13 @@ public class ValidatorDescriptor {
 
         // Enrich result with metadata if it failed
         if (result.isFailed() && result.getConstraintName() == null) {
+            // Preserve custom message from rule if present, otherwise use annotation message
+            String effectiveMessage = result.getMessage() != null
+                ? result.getMessage()
+                : interpolateMessage(element);
             return ValidationResult.fail(
                 name,
-                interpolateMessage(element),
+                effectiveMessage,
                 severity,
                 element
             );

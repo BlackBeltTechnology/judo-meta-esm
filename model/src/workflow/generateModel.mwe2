@@ -4,7 +4,6 @@ import org.eclipse.emf.mwe.utils.*
 import org.eclipse.emf.mwe2.ecore.*
 import hu.blackbelt.emfbuildergenerator.*
 import hu.blackbelt.eclipse.emf.genmodel.generator.helper.*
-import hu.blackbelt.judo.meta.esm.runtime.EsmFqnResolver
 
 var rootPath = "."
 
@@ -55,6 +54,7 @@ Workflow {
 	component = hu.blackbelt.eclipse.emf.genmodel.generator.cli.CliGeneratorWorkflow {
 		modelDir = "${rootPath}/${modelDir}"
 		javaGenPath = "${rootPath}/${javaGenPath}"
-		resolverClass = "hu.blackbelt.judo.meta.esm.runtime.EsmFqnResolver"
+		resolverClass = "hu.blackbelt.judo.meta.esm.cli.EsmFqnResolverImpl"
+		validatorClass = "hu.blackbelt.judo.meta.esm.cli.EsmValidatorImpl"
 	}
 }

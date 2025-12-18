@@ -100,6 +100,7 @@ Current validation uses **Epsilon Validation Language (EVL)**:
 - Tycho build requires Eclipse plugin structure
 - OSGi bundle manifests must be maintained
 - P2 update site structure for Eclipse distribution
+- Always stop any running server instance after a new build so an older server is not left running; start the fresh server only after confirming the previous one is down.
 
 ### Validation Constraints
 - EVL rules must remain functional during Java framework migration
