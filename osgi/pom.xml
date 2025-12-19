@@ -36,7 +36,8 @@
 							*
 						</Import-Package>
 						<Export-Package>
-                            hu.blackbelt.judo.meta.esm*;version=${project.version},
+                            hu.blackbelt.judo.meta.esm*;version=${project.version};-split-package:=merge-first,
+                            !hu.blackbelt.judo.meta.esm.cli,
                         </Export-Package>
 						<Include-Resource>
                             {maven-resources},
