@@ -24,6 +24,8 @@ public class AccessValidations {
         "GetterMustBeSetIfTypeIsDerived";
     public static final String CONSTRAINT_ACCESS_TARGET_MUST_BE_MAPPED =
         "AccessTargetMustBeMapped";
+    public static final String CONSTRAINT_DERIVED_ACCESS_MUST_HAVE_ZERO_LOWER_BOUND =
+        "DerivedAccessMustHaveZeroLowerBound";
 
     // Guard method names
     public static final String GUARD_GETTER_MUST_BE_SET_IF_TYPE_IS_DERIVED =
@@ -79,6 +81,30 @@ public class AccessValidations {
             if (!self.getTarget().isMapped()) {
                 return ValidationResult.fail(
                     "Access target have to be mapped : " + self.getName() + "."
+                );
+            }
+
+            return ValidationResult.pass();
+        };
+    }
+
+    /**
+     * EVL: DerivedAccessMustHaveZeroLowerBound (constraint)
+     */
+    @Constraint(
+        name = CONSTRAINT_DERIVED_ACCESS_MUST_HAVE_ZERO_LOWER_BOUND,
+        message = "Derived access must have lower bound of 0"
+    )
+    @Guard(method = GUARD_GETTER_MUST_BE_SET_IF_TYPE_IS_DERIVED)
+    public ValidationRule derivedAccessMustHaveZeroLowerBound() {
+        return (element, ctx) -> {
+            Access self = (Access) element;
+
+            if (self.getLower() != 0) {
+                return ValidationResult.fail(
+                    "Derived access " +
+                        self.getName() +
+                        " must have lower bound of 0."
                 );
             }
 

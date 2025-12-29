@@ -34,6 +34,8 @@ public class OneWayRelationMemberValidations {
         "TargetHasMappingIfDerived";
     public static final String CONSTRAINT_DERIVED_RELATION_IS_SINGLE_OR_COLLECTION =
         "DerivedRelationIsSingleOrCollection";
+    public static final String CONSTRAINT_ENTITY_TYPE_DERIVED_RELATION_CANNOT_BE_AGGREGATION =
+        "EntityTypeDerivedRelationCannotBeAggregation";
 
     // Critique names - DERIVED
     public static final String CRITIQUE_BINDING_IS_SELF_IF_DERIVED_AND_OWNER_IS_ENTITY_TYPE =
@@ -52,6 +54,8 @@ public class OneWayRelationMemberValidations {
         "ContainerIsEntityType";
     public static final String CONSTRAINT_NOT_CONTAINMENT_AND_NOT_REVERSE_CASCADE_DELETE =
         "NotContainmentAndNotReverseCascadeDelete";
+    public static final String CONSTRAINT_ENTITY_TYPE_STORED_RELATION_CANNOT_BE_AGGREGATION =
+        "EntityTypeStoredRelationCannotBeAggregation";
 
     // Critique names - STORED
     public static final String CRITIQUE_BINDING_IS_SELF_IF_STORED =
@@ -84,6 +88,8 @@ public class OneWayRelationMemberValidations {
     public static final String GUARD_DERIVED = "guardDerived";
     public static final String GUARD_BINDING_IS_SELF_IF_DERIVED_AND_OWNER_IS_ENTITY_TYPE =
         "guardBindingIsSelfIfDerivedAndOwnerIsEntityType";
+    public static final String GUARD_ENTITY_TYPE_DERIVED_RELATION_CANNOT_BE_AGGREGATION =
+        "guardEntityTypeDerivedRelationCannotBeAggregation";
     public static final String GUARD_TRANSIENT = "guardTransient";
     public static final String GUARD_STORED = "guardStored";
     public static final String GUARD_NOT_CONTAINMENT_AND_NOT_REVERSE_CASCADE_DELETE =
@@ -290,6 +296,46 @@ public class OneWayRelationMemberValidations {
                         " in " +
                         containerName +
                         " can not be required."
+                );
+            }
+
+            return ValidationResult.pass();
+        };
+    }
+
+    public boolean guardEntityTypeDerivedRelationCannotBeAggregation(
+        EObject element,
+        hu.blackbelt.judo.meta.esm.validation.core.ValidationContext ctx
+    ) {
+        OneWayRelationMember self = (OneWayRelationMember) element;
+        return (
+            self.getMemberType() == MemberType.DERIVED &&
+            ctx.satisfies(
+                element,
+                NamedElementValidations.CONSTRAINT_NAMED_ELEMENT_HAS_CONTAINER
+            ) &&
+            self.eContainer() instanceof EntityType
+        );
+    }
+
+    @Constraint(
+        name = CONSTRAINT_ENTITY_TYPE_DERIVED_RELATION_CANNOT_BE_AGGREGATION,
+        message = "Derived relation in EntityType cannot use AGGREGATION"
+    )
+    @Guard(method = GUARD_ENTITY_TYPE_DERIVED_RELATION_CANNOT_BE_AGGREGATION)
+    public ValidationRule entityTypeDerivedRelationCannotBeAggregation() {
+        return (element, ctx) -> {
+            OneWayRelationMember self = (OneWayRelationMember) element;
+
+            if (self.getRelationKind() == RelationKind.AGGREGATION) {
+                String containerName =
+                    ((EntityType) self.eContainer()).getName();
+                return ValidationResult.fail(
+                    "Derived relation " +
+                        self.getName() +
+                        " in EntityType " +
+                        containerName +
+                        " cannot use AGGREGATION. Use ASSOCIATION only."
                 );
             }
 
@@ -507,6 +553,31 @@ public class OneWayRelationMemberValidations {
                         " (in entity type: " +
                         containerName +
                         ") must bind itself."
+                );
+            }
+
+            return ValidationResult.pass();
+        };
+    }
+
+    @Constraint(
+        name = CONSTRAINT_ENTITY_TYPE_STORED_RELATION_CANNOT_BE_AGGREGATION,
+        message = "Stored relation in EntityType cannot use AGGREGATION"
+    )
+    @Guard(method = GUARD_STORED)
+    public ValidationRule entityTypeStoredRelationCannotBeAggregation() {
+        return (element, ctx) -> {
+            OneWayRelationMember self = (OneWayRelationMember) element;
+
+            if (self.getRelationKind() == RelationKind.AGGREGATION) {
+                String containerName =
+                    ((EntityType) self.eContainer()).getName();
+                return ValidationResult.fail(
+                    "Stored relation " +
+                        self.getName() +
+                        " in EntityType " +
+                        containerName +
+                        " cannot use AGGREGATION. Use ASSOCIATION or COMPOSITION."
                 );
             }
 
