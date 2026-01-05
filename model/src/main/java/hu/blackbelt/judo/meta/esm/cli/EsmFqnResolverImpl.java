@@ -19,6 +19,7 @@ import hu.blackbelt.judo.meta.esm.measure.MeasureDefinitionTerm;
 import hu.blackbelt.judo.meta.esm.namespace.MimeType;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
+import hu.blackbelt.judo.meta.esm.operation.InheritedOperationReference;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.structure.ClassReference;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
@@ -185,6 +186,11 @@ public class EsmFqnResolverImpl implements FqnResolver {
             }
             if (inheritedRelationFeatureReference.eContainer() instanceof TwoWayRelationMember twoWayRelationMember) {
                 return Optional.ofNullable(EsmUtils.getTwoWayRelationFQName(twoWayRelationMember) + ".inherited");
+            }
+        }
+        if (eObject instanceof InheritedOperationReference inheritedOperationReference) {
+            if (inheritedOperationReference.eContainer() instanceof Operation operation) {
+                return Optional.ofNullable(EsmUtils.getTransferOperationFQName(operation) + ".inherited");
             }
         }
         if (eObject instanceof MeasureDefinitionTerm measureDefinitionTerm) {

@@ -80,8 +80,8 @@ public class OneWayRelationMemberValidations {
     public static final String CONSTRAINT_AGGREGATION_ON_BOTH_SIDES_ARE_NOT_ALLOWED =
         "AggregationOnBothSidesAreNotAllowed";
 
-    // Critique names - MAPPED
-    public static final String CRITIQUE_NOT_CONTAINMENT_IF_MAPPED =
+    // Constraint names - MAPPED (changed from critique to constraint to match EVL)
+    public static final String CONSTRAINT_NOT_CONTAINMENT_IF_MAPPED =
         "NotContainmentIfMapped";
 
     // Guard method names
@@ -682,8 +682,8 @@ public class OneWayRelationMemberValidations {
         };
     }
 
-    @Critique(
-        name = CRITIQUE_NOT_CONTAINMENT_IF_MAPPED,
+    @Constraint(
+        name = CONSTRAINT_NOT_CONTAINMENT_IF_MAPPED,
         message = "Mapped one way relation cannot be composition"
     )
     @Guard(method = GUARD_MAPPED)
