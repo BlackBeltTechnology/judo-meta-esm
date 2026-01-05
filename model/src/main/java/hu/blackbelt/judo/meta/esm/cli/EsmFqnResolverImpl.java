@@ -21,6 +21,7 @@ import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.operation.InheritedOperationReference;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
+import hu.blackbelt.judo.meta.esm.operation.Parameter;
 import hu.blackbelt.judo.meta.esm.structure.ClassReference;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.InheritedDataFeatureReference;
@@ -149,6 +150,32 @@ public class EsmFqnResolverImpl implements FqnResolver {
         }
         if (eObject instanceof Operation operation) {
             return Optional.ofNullable(EsmUtils.getTransferOperationFQName(operation));
+        }
+        // Parameter (on Operation - input/output/faults)
+        // FQN format: operationFqn/containmentName or operationFqn/faults[name] for multi-valued
+        if (eObject instanceof Parameter parameter) {
+            EObject container = parameter.eContainer();
+            if (container instanceof Operation operation) {
+                String operationFqn = EsmUtils.getTransferOperationFQName(operation);
+                if (operationFqn != null) {
+                    String containmentName = parameter.eContainmentFeature().getName();
+
+                    if ("faults".equals(containmentName)) {
+                        // For faults (multi-valued), include name for uniqueness
+                        String paramName = parameter.getName();
+                        if (paramName != null && !paramName.isBlank()) {
+                            return Optional.of(operationFqn + "/faults[" + paramName + "]");
+                        } else {
+                            int index = operation.getFaults().indexOf(parameter);
+                            return Optional.of(operationFqn + "/faults[" + index + "]");
+                        }
+                    } else {
+                        // For input/output (single-valued), containment name is sufficient
+                        return Optional.of(operationFqn + "/" + containmentName);
+                    }
+                }
+            }
+            return Optional.empty();
         }
         if (eObject instanceof TwoWayRelationMember twoWayRelationMember) {
             return Optional.ofNullable(EsmUtils.getTwoWayRelationFQName(twoWayRelationMember));
