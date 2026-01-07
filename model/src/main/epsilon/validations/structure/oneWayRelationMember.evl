@@ -37,6 +37,13 @@ context ESM!OneWayRelationMember {
     	check: self.lower == 0 and (self.upper == -1 or self.upper == 1)
     	message: "Derived relation " + self.name + " in " + self.eContainer.name + " can not be required."
     }
+
+    constraint EntityTypeDerivedRelationCannotBeAggregation {
+        guard: self.eContainer.isKindOf(ESM!EntityType)
+        check: not self.isAggregation()
+        message: "Derived relation " + self.name + " in EntityType " + self.eContainer.name +
+                " cannot use AGGREGATION. Use ASSOCIATION only."
+    }
 }
 
 context ESM!OneWayRelationMember {
@@ -82,6 +89,12 @@ context ESM!OneWayRelationMember {
         check: self.binding.isDefined() and self.binding == self
         message: "Stored one way relation: " + self.name + " (in entity type: " + self.eContainer.name + ") must bind itself."
     }
+
+    constraint EntityTypeStoredRelationCannotBeAggregation {
+        check: not self.isAggregation()
+        message: "Stored relation " + self.name + " in EntityType " + self.eContainer.name +
+                " cannot use AGGREGATION. Use ASSOCIATION or COMPOSITION."
+    }
 }
 
 context ESM!OneWayRelationMember {
@@ -107,7 +120,7 @@ context ESM!OneWayRelationMember {
     }
     
     //containment must be false
-    critique NotContainmentIfMapped {
+    constraint NotContainmentIfMapped {
         check: self.relationKind <> ESM!RelationKind#COMPOSITION
         message: "Mapped one way relation: " + self.name + " (in: " + self.eContainer.name + ") cannot be composition."
     }

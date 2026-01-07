@@ -1,5 +1,8 @@
 package hu.blackbelt.judo.meta.esm;
 
+import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
+import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.*;
+
 /*-
  * #%L
  * Judo :: Esm :: Model :: Test
@@ -21,286 +24,406 @@ package hu.blackbelt.judo.meta.esm;
  */
 
 import com.google.common.collect.ImmutableList;
-import org.slf4j.Logger;
-import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
-import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
 import hu.blackbelt.judo.meta.esm.measure.DurationType;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
-import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
-import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.type.*;
-import hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders;
+import java.util.Arrays;
+import java.util.Collections;
 import lombok.extern.slf4j.Slf4j;
-import org.eclipse.emf.common.util.URI;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
-import java.util.*;
-
-import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
-import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.*;
-
+/**
+ * Integration tests for ESM validation (type rules).
+ *
+ * <p>This test class validates type validation rules using both EVL and Java validators
+ * via parameterized tests. Each test runs twice - once with EVL and once with Java validation.</p>
+ *
+ * @see AbstractEsmValidationTest
+ * @see ValidatorType
+ */
 @Slf4j
-public class EsmValidationTypeTest {
+public class EsmValidationTypeTest extends AbstractEsmValidationTest {
 
-    private final String createdSourceModelName = "urn:esm.judo-meta-esm";
-    private EsmModel esmModel;
+    // stringType.evl - StringType validations
 
-    @BeforeEach
-    void setUp() {
-        esmModel = EsmModel.buildEsmModel().uri(URI.createURI(createdSourceModelName)).build();
-    }
+    @ParameterizedTest(name = "testValidMaxLength [{0}]")
+    @EnumSource(ValidatorType.class)
+    void testValidMaxLength(ValidatorType type) throws Exception {
+        this.validatorType = type;
+        initModel();
 
-    private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
-        try {
-            log.debug("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
-            Assertions.assertTrue(esmModel.isValid());
-            try (BufferedSlf4jLogger bufferedLog = new BufferedSlf4jLogger(log)) {
-                EsmEpsilonValidator.validateEsm(bufferedLog, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
-                                                expectedErrors, expectedWarnings);
-            }
-        } catch (EvlScriptExecutionException ex) {
-            log.error("EVL failed", ex);
-            log.error("\u001B[31m - expected errors: {}\u001B[0m", expectedErrors);
-            log.error("\u001B[31m - unexpected errors: {}\u001B[0m", ex.getUnexpectedErrors());
-            log.error("\u001B[31m - errors not found: {}\u001B[0m", ex.getErrorsNotFound());
-            log.error("\u001B[33m - expected warnings: {}\u001B[0m", expectedWarnings);
-            log.error("\u001B[33m - unexpected warnings: {}\u001B[0m", ex.getUnexpectedWarnings());
-            log.error("\u001B[33m - warnings not found: {}\u001B[0m", ex.getWarningsNotFound());
-            throw ex;
-        }
-    }
+        log.info("Testing constraint: ValidMaxLength [{}]", type);
 
-    @Test
-    public void testValidMaxLength() throws Exception
-    {
-        //setting maxLength -1
-        final StringType str = TypeBuilders.newStringTypeBuilder()
-                .withName("string")
-                .withMaxLength(-1)
-                .build();
+        StringType str = newStringTypeBuilder()
+            .withName("string")
+            .withMaxLength(-1)
+            .build();
 
-        final Model model = newModelBuilder()
-                .withName("Model")
-                .withElements(ImmutableList.of(str))
-                .build();
+        Model model = newModelBuilder()
+            .withName("Model")
+            .withElements(ImmutableList.of(str))
+            .build();
 
         esmModel.addContent(model);
-
-        runEpsilon(ImmutableList.of("ValidMaxLength|MaxLength must be greater than 0: " + str.getName()), null);
+        runValidation(
+            ImmutableList.of("ValidMaxLength"),
+            ImmutableList.of("AtLeastOneActorIsDefined")
+        );
     }
 
-    @Test
-    public void testMaxLengthIsNotTooLarge() throws Exception
-    {
-        //setting maxLength 4001
-        final StringType str = TypeBuilders.newStringTypeBuilder()
-                .withName("string")
-                .withMaxLength(4001)
-                .build();
+    @ParameterizedTest(name = "testMaxLengthIsNotTooLarge [{0}]")
+    @EnumSource(ValidatorType.class)
+    void testMaxLengthIsNotTooLarge(ValidatorType type) throws Exception {
+        this.validatorType = type;
+        initModel();
 
-        final Model model = newModelBuilder()
-                .withName("Model")
-                .withElements(ImmutableList.of(str))
-                .build();
+        log.info("Testing critique: MaxLengthIsNotTooLarge [{}]", type);
+
+        StringType str = newStringTypeBuilder()
+            .withName("string")
+            .withMaxLength(4001)
+            .build();
+
+        Model model = newModelBuilder()
+            .withName("Model")
+            .withElements(ImmutableList.of(str))
+            .build();
 
         esmModel.addContent(model);
-
-        runEpsilon(ImmutableList.of(),
-                ImmutableList.of("MaxLengthIsNotTooLarge|MaxLength is recommended to be less than/equals to 4000: " + str.getName(),
-                        "AtLeastOneActorIsDefined|At least one Actor should be defined."));
+        runValidation(
+            Collections.emptyList(),
+            ImmutableList.of(
+                "MaxLengthIsNotTooLarge",
+                "AtLeastOneActorIsDefined"
+            )
+        );
     }
 
-    @Test
-    public void testValidRegex() throws Exception
-    {
-        final StringType invalidStringType = TypeBuilders.newStringTypeBuilder()
-                .withName("invalidRegexpString")
-                .withRegExp("[árvíztűrőtükörfúrógép")
-                .withMaxLength(100)
-                .build();
+    @ParameterizedTest(name = "testValidRegex [{0}]")
+    @EnumSource(ValidatorType.class)
+    void testValidRegex(ValidatorType type) throws Exception {
+        this.validatorType = type;
+        initModel();
 
-        final StringType stringType = TypeBuilders.newStringTypeBuilder()
-                .withName("regexpString")
-                .withMaxLength(100)
-                .withRegExp("árvíztűrőtükörfúrógép")
-                .build();
+        log.info("Testing constraint: ValidRegex [{}]", type);
 
-        final Model model = newModelBuilder()
-                .withName("Model")
-                .withElements(ImmutableList.of(invalidStringType,stringType))
-                .build();
+        StringType invalidStringType = newStringTypeBuilder()
+            .withName("invalidRegexpString")
+            .withRegExp("[árvíztűrőtükörfúrógép")
+            .withMaxLength(100)
+            .build();
+
+        StringType validStringType = newStringTypeBuilder()
+            .withName("regexpString")
+            .withMaxLength(100)
+            .withRegExp("árvíztűrőtükörfúrógép")
+            .build();
+
+        Model model = newModelBuilder()
+            .withName("Model")
+            .withElements(ImmutableList.of(invalidStringType, validStringType))
+            .build();
 
         esmModel.addContent(model);
-
-        runEpsilon(ImmutableList.of("ValidRegex|Invalid regular expression of " + invalidStringType.getName()), null);
+        runValidation(
+            ImmutableList.of("ValidRegex"),
+            ImmutableList.of("AtLeastOneActorIsDefined")
+        );
     }
 
-    @Test
-    public void testScaleIsLowerThanPrecision() throws Exception
-    {
-        //setting precision 2 and scale 3 (in this case : precision < scale)
-        final NumericType n = TypeBuilders.newNumericTypeBuilder()
-                .withName("number")
-                .withPrecision(2)
-                .withScale(3)
-                .build();
+    // numericType.evl - NumericType validations
 
-        final Model model = newModelBuilder()
-                .withName("Model")
-                .withElements(ImmutableList.of(n))
-                .build();
+    @ParameterizedTest(name = "testScaleIsLowerThanPrecision [{0}]")
+    @EnumSource(ValidatorType.class)
+    void testScaleIsLowerThanPrecision(ValidatorType type) throws Exception {
+        this.validatorType = type;
+        initModel();
+
+        log.info("Testing constraint: ScaleIsLowerThanPrecision [{}]", type);
+
+        NumericType n = newNumericTypeBuilder()
+            .withName("number")
+            .withPrecision(2)
+            .withScale(3)
+            .build();
+
+        Model model = newModelBuilder()
+            .withName("Model")
+            .withElements(ImmutableList.of(n))
+            .build();
 
         esmModel.addContent(model);
-
-        runEpsilon(ImmutableList.of("ScaleIsLowerThanPrecision|Scale (" + n.getScale() + ") of type '" + n.getName() + "' must be less than precision (" + n.getPrecision() + ")"
-                ), null);
+        runValidation(
+            ImmutableList.of("ScaleIsLowerThanPrecision"),
+            ImmutableList.of("AtLeastOneActorIsDefined")
+        );
     }
 
-    @Test
-    public void testValidScale() throws Exception
-    {
-        //setting invalid negative Scale
-        final NumericType n = TypeBuilders.newNumericTypeBuilder()
-                .withName("number")
-                .withScale(-1)
-                .withPrecision(2)
-                .build();
+    @ParameterizedTest(name = "testValidScale [{0}]")
+    @EnumSource(ValidatorType.class)
+    void testValidScale(ValidatorType type) throws Exception {
+        this.validatorType = type;
+        initModel();
 
-        final Model model = newModelBuilder()
-                .withName("Model")
-                .withElements(ImmutableList.of(n))
-                .build();
+        log.info("Testing constraint: ValidScale [{}]", type);
+
+        NumericType n = newNumericTypeBuilder()
+            .withName("number")
+            .withScale(-1)
+            .withPrecision(2)
+            .build();
+
+        Model model = newModelBuilder()
+            .withName("Model")
+            .withElements(ImmutableList.of(n))
+            .build();
 
         esmModel.addContent(model);
-
-        runEpsilon(ImmutableList.of("ValidScale|Scale (" + n.getScale() + ") of type '" + n.getName() + "' must be at least 0"), null);
+        runValidation(
+            ImmutableList.of("ValidScale"),
+            ImmutableList.of("AtLeastOneActorIsDefined")
+        );
     }
 
-    @Test
-    public void testEnumerationMemberNameIsUnique() throws Exception
-    {
-        //constructing enumeration members with equal names
-        final EnumerationMember enumMember1 = TypeBuilders.newEnumerationMemberBuilder()
-                .withName("enumMember")
-                .withOrdinal(5)
-                .build();
+    // enumerationType.evl and enumerationMember.evl - Enumeration validations
 
-        final EnumerationMember enumMember2 = TypeBuilders.newEnumerationMemberBuilder()
-                .withName("enumMember")
-                .withOrdinal(13)
-                .build();
+    @ParameterizedTest(name = "testEnumerationMemberNameIsUnique [{0}]")
+    @EnumSource(ValidatorType.class)
+    void testEnumerationMemberNameIsUnique(ValidatorType type)
+        throws Exception {
+        this.validatorType = type;
+        initModel();
 
-        final EnumerationType enumeration = TypeBuilders.newEnumerationTypeBuilder()
-                .withName("enumeration")
-                .withMembers(Arrays.asList(enumMember1, enumMember2))
-                .build();
+        log.info(
+            "Testing constraint: NamedElementIsUniqueInItsContainer (EnumerationMember) [{}]",
+            type
+        );
 
-        final Model model = newModelBuilder()
-                .withName("Model")
-                .withElements(ImmutableList.of(enumeration))
-                .build();
+        EnumerationMember enumMember1 = newEnumerationMemberBuilder()
+            .withName("enumMember")
+            .withOrdinal(5)
+            .build();
+
+        EnumerationMember enumMember2 = newEnumerationMemberBuilder()
+            .withName("enumMember")
+            .withOrdinal(13)
+            .build();
+
+        EnumerationType enumeration = newEnumerationTypeBuilder()
+            .withName("enumeration")
+            .withMembers(Arrays.asList(enumMember1, enumMember2))
+            .build();
+
+        Model model = newModelBuilder()
+            .withName("Model")
+            .withElements(ImmutableList.of(enumeration))
+            .build();
 
         esmModel.addContent(model);
-
-        runEpsilon(ImmutableList.of("NamedElementIsUniqueInItsContainer|Named element " + enumMember1.getName() + " is not unique in its container",
-                "NamedElementIsUniqueInItsContainer|Named element " + enumMember2.getName() + " is not unique in its container"), null);
+        runValidation(
+            ImmutableList.of(
+                "NamedElementIsUniqueInItsContainer",
+                "NamedElementIsUniqueInItsContainer"
+            ),
+            ImmutableList.of("AtLeastOneActorIsDefined")
+        );
     }
 
-    @Test
-    public void testEnumerationMemberValueIsUnique() throws Exception
-    {
-        //constructing enumeration members with equal ordinal values
-        final EnumerationMember enumMember1 = TypeBuilders.newEnumerationMemberBuilder()
-                .withName("enumMember1")
-                .withOrdinal(5)
-                .build();
+    @ParameterizedTest(name = "testEnumerationMemberValueIsUnique [{0}]")
+    @EnumSource(ValidatorType.class)
+    void testEnumerationMemberValueIsUnique(ValidatorType type)
+        throws Exception {
+        this.validatorType = type;
+        initModel();
 
-        final EnumerationMember enumMember2 = TypeBuilders.newEnumerationMemberBuilder()
-                .withName("enumMember2")
-                .withOrdinal(5)
-                .build();
+        log.info(
+            "Testing constraint: EnumerationMemberValueIsUnique [{}]",
+            type
+        );
 
-        final EnumerationType enumeration = TypeBuilders.newEnumerationTypeBuilder()
-                .withName("enumeration")
-                .withMembers(Arrays.asList(enumMember1, enumMember2))
-                .build();
+        EnumerationMember enumMember1 = newEnumerationMemberBuilder()
+            .withName("enumMember1")
+            .withOrdinal(5)
+            .build();
 
-        final Model model = newModelBuilder()
-                .withName("Model")
-                .withElements(ImmutableList.of(enumeration))
-                .build();
+        EnumerationMember enumMember2 = newEnumerationMemberBuilder()
+            .withName("enumMember2")
+            .withOrdinal(5)
+            .build();
+
+        EnumerationType enumeration = newEnumerationTypeBuilder()
+            .withName("enumeration")
+            .withMembers(Arrays.asList(enumMember1, enumMember2))
+            .build();
+
+        Model model = newModelBuilder()
+            .withName("Model")
+            .withElements(ImmutableList.of(enumeration))
+            .build();
 
         esmModel.addContent(model);
-
-        runEpsilon(ImmutableList.of("EnumerationMemberValueIsUnique|Enum member numbers of enum type '" + enumeration.getName() + "' are not unique, conflicting ordinal number: " + enumMember1.getOrdinal(),
-                "EnumerationMemberValueIsUnique|Enum member numbers of enum type '" + enumeration.getName() + "' are not unique, conflicting ordinal number: " + enumMember2.getOrdinal()), null);
+        runValidation(
+            ImmutableList.of(
+                "EnumerationMemberValueIsUnique",
+                "EnumerationMemberValueIsUnique"
+            ),
+            ImmutableList.of("AtLeastOneActorIsDefined")
+        );
     }
 
-    @Test
-    public void testEnumerationContainsAtLeastTwoMembers() throws Exception
-    {
-        //creating enumeration with one member
-        final EnumerationType enumeration = TypeBuilders.newEnumerationTypeBuilder()
-                .withName("enumeration")
-                .withMembers(
-                        newEnumerationMemberBuilder().withName("m").build()
-                )
-                .build();
+    @ParameterizedTest(name = "testEnumerationContainsAtLeastTwoMembers [{0}]")
+    @EnumSource(ValidatorType.class)
+    void testEnumerationContainsAtLeastTwoMembers(ValidatorType type)
+        throws Exception {
+        this.validatorType = type;
+        initModel();
 
-        final Model model = newModelBuilder()
-                .withName("Model")
-                .withElements(ImmutableList.of(enumeration))
-                .build();
+        log.info(
+            "Testing critique: EnumerationContainsAtLeastTwoMembers [{}]",
+            type
+        );
+
+        EnumerationType enumeration = newEnumerationTypeBuilder()
+            .withName("enumeration")
+            .withMembers(newEnumerationMemberBuilder().withName("m").build())
+            .build();
+
+        Model model = newModelBuilder()
+            .withName("Model")
+            .withElements(ImmutableList.of(enumeration))
+            .build();
 
         esmModel.addContent(model);
-
-        runEpsilon(Collections.emptyList(),
-                ImmutableList.of("EnumerationContainsAtLeastTwoMembers|Enum enumeration shall have more than one members",
-                        "AtLeastOneActorIsDefined|At least one Actor should be defined."));
+        runValidation(
+            Collections.emptyList(),
+            ImmutableList.of(
+                "EnumerationContainsAtLeastTwoMembers",
+                "AtLeastOneActorIsDefined"
+            )
+        );
     }
 
-    @Test
-    public void testEnumerationMemberHasEnumerationType() throws Exception
-    {
-        //creating enumeration member without model or enumeration
-        final EnumerationMember enumMemberBad = TypeBuilders.newEnumerationMemberBuilder()
-                .withName("enumMemberBad")
-                .withOrdinal(6)
-                .build();
+    @ParameterizedTest(name = "testEnumerationMemberHasEnumerationType [{0}]")
+    @EnumSource(ValidatorType.class)
+    void testEnumerationMemberHasEnumerationType(ValidatorType type)
+        throws Exception {
+        this.validatorType = type;
+        initModel();
+
+        log.info(
+            "Testing constraint: NamedElementHasContainer (EnumerationMember) [{}]",
+            type
+        );
+
+        EnumerationMember enumMemberBad = newEnumerationMemberBuilder()
+            .withName("enumMemberBad")
+            .withOrdinal(6)
+            .build();
 
         esmModel.addContent(enumMemberBad);
-
-        runEpsilon(ImmutableList.of("NamedElementHasContainer|Named element enumMemberBad has no container"),
-                null);
-
+        runValidation(
+            ImmutableList.of("NamedElementHasContainer"),
+            null // EVL test doesn't check warnings
+        );
     }
 
-    @Test
-    public void testTimeStampBaseUnitIsValid() throws Exception
-    {
-        TimestampType weekTimestamp = newTimestampTypeBuilder().withName("weekTimestamp").withBaseUnit(DurationType.WEEK).build();
+    // timestampType.evl - TimestampType validations
 
-        Model model = newModelBuilder().withName("M").withElements(ImmutableList.of(weekTimestamp)).build();
+    @ParameterizedTest(name = "testTimeStampBaseUnitIsValid [{0}]")
+    @EnumSource(ValidatorType.class)
+    void testTimeStampBaseUnitIsValid(ValidatorType type) throws Exception {
+        this.validatorType = type;
+        initModel();
+
+        log.info("Testing constraint: TimeStampBaseUnitIsValid [{}]", type);
+
+        TimestampType weekTimestamp = newTimestampTypeBuilder()
+            .withName("weekTimestamp")
+            .withBaseUnit(DurationType.WEEK)
+            .build();
+
+        Model model = newModelBuilder()
+            .withName("M")
+            .withElements(ImmutableList.of(weekTimestamp))
+            .build();
+
+        esmModel.addContent(model);
+        runValidation(
+            ImmutableList.of("TimeStampBaseUnitIsValid"),
+            ImmutableList.of("AtLeastOneActorIsDefined")
+        );
+    }
+
+    // timeType.evl - TimeType validations
+
+    @ParameterizedTest(name = "testTimeBaseUnitIsValid [{0}]")
+    @EnumSource(ValidatorType.class)
+    void testTimeBaseUnitIsValid(ValidatorType type) throws Exception {
+        this.validatorType = type;
+        initModel();
+
+        log.info("Testing constraint: TimeBaseUnitIsValid [{}]", type);
+
+        TimeType weekTime = newTimeTypeBuilder()
+            .withName("weekTime")
+            .withBaseUnit(DurationType.WEEK)
+            .build();
+
+        Model model = newModelBuilder()
+            .withName("M")
+            .withElements(ImmutableList.of(weekTime))
+            .build();
+
+        esmModel.addContent(model);
+        runValidation(
+            ImmutableList.of("TimeBaseUnitIsValid"),
+            ImmutableList.of("AtLeastOneActorIsDefined")
+        );
+    }
+
+    @ParameterizedTest(name = "testValidTypeModelPassesValidation [{0}]")
+    @EnumSource(ValidatorType.class)
+    void testValidTypeModelPassesValidation(ValidatorType type)
+        throws Exception {
+        this.validatorType = type;
+        initModel();
+
+        log.info("Testing that valid type model passes validation [{}]", type);
+
+        StringType stringType = newStringTypeBuilder()
+            .withName("ValidString")
+            .withMaxLength(255)
+            .build();
+
+        NumericType numericType = newNumericTypeBuilder()
+            .withName("ValidNumber")
+            .withPrecision(10)
+            .withScale(2)
+            .build();
+
+        EnumerationType enumType = newEnumerationTypeBuilder()
+            .withName("ValidEnum")
+            .withMembers(
+                newEnumerationMemberBuilder()
+                    .withName("FIRST")
+                    .withOrdinal(1)
+                    .build(),
+                newEnumerationMemberBuilder()
+                    .withName("SECOND")
+                    .withOrdinal(2)
+                    .build()
+            )
+            .build();
+
+        Model model = newModelBuilder()
+            .withName("ValidModel")
+            .withElements(ImmutableList.of(stringType, numericType, enumType))
+            .build();
 
         esmModel.addContent(model);
 
-        runEpsilon(ImmutableList.of(
-                "TimeStampBaseUnitIsValid|Base unit of timestamp type: weekTimestamp is invalid."),
-                null);
+        // Expect only warning about missing actors
+        runValidation(null, ImmutableList.of("AtLeastOneActorIsDefined"));
     }
-
-    @Test
-    public void testTimeBaseUnitIsValid() throws Exception
-    {
-        TimeType weekTime = newTimeTypeBuilder().withName("weekTime").withBaseUnit(DurationType.WEEK).build();
-
-        Model model = newModelBuilder().withName("M").withElements(ImmutableList.of(weekTime)).build();
-
-        esmModel.addContent(model);
-
-        runEpsilon(ImmutableList.of(
-                        "TimeBaseUnitIsValid|Base unit of time type: weekTime is invalid."),
-                null);
-    }
-
 }

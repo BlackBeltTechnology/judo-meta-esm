@@ -10,4 +10,10 @@ context ESM!Access {
         check: self.target.isMapped()
         message: "Access target have to be mapped : " + self.name + "."
     }
+
+    constraint DerivedAccessIsSingleOrCollection {
+	    guard: self.accessType == ESM!AccessType#DERIVED
+		check : self.lower == 0 and (self.upper == 1 or self.upper == -1)
+		message : "Derived access " + self.name + " must have cardinality of 0..1 or 0..* (lower bound 0, upper bound 1 or unbounded)."
+	}
 }

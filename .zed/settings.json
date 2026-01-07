@@ -14,11 +14,31 @@
             "updateArgs": ["validate"]
           },
           "autobuild": {
-            "enabled": false,
-            "exclude": ["**"]
+            "enabled": false
+          },
+          "compile": {
+            "nullAnalysis": {
+              "mode": "disabled"
+            }
+          },
+          "project": {
+            "referencedLibraries": []
+          },
+          "configuration": {
+            "updateBuildConfiguration": "disabled"
           }
         }
       }
+    }
+  },
+  "languages": {
+    "XML": {
+      "format_on_save": "off",
+      "formatter": null
+    },
+    "Java": {
+      "format_on_save": "off",
+      "formatter": null
     }
   }
 }
