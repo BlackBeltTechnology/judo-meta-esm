@@ -613,6 +613,184 @@ public class EsmValidationAccesspointTest extends AbstractEsmValidationTest {
         );
     }
 
+    @ParameterizedTest(name = "testDerivedAccessIsSingleOrCollection_InvalidLower [{0}]")
+    @EnumSource(ValidatorType.class)
+    void testDerivedAccessIsSingleOrCollection_InvalidLower(ValidatorType type)
+        throws Exception {
+        this.validatorType = type;
+        initModel();
+
+        log.info(
+            "Testing constraint: DerivedAccessIsSingleOrCollection (invalid lower) [{}]",
+            type
+        );
+
+        final EntityType entity = newEntityTypeBuilder()
+            .withName("entity")
+            .build();
+        useEntityType(entity)
+            .withMapping(newMappingBuilder().withTarget(entity).build())
+            .build();
+
+        NumericType numeric = newNumericTypeBuilder()
+            .withName("numeric")
+            .withPrecision(2)
+            .withScale(0)
+            .build();
+
+        DataMember id = newDataMemberBuilder()
+            .withName("id")
+            .withDataType(numeric)
+            .withMemberType(MemberType.STORED)
+            .withRequired(true)
+            .withIdentifier(true)
+            .build();
+        useDataMember(id).withBinding(id).build();
+        useEntityType(entity).withAttributes(id).build();
+
+        DataMember idAttribute = newDataMemberBuilder()
+            .withName("id")
+            .withDataType(numeric)
+            .withIdentifier(true)
+            .build();
+        idAttribute.setBinding(idAttribute);
+        EntityType mappedEntity = newEntityTypeBuilder()
+            .withName("mappedE")
+            .withAttributes(idAttribute)
+            .build();
+        mappedEntity.setMappedEntity(mappedEntity);
+
+        final TransferObjectType ap = newTransferObjectTypeBuilder()
+            .withName("AP")
+            .withMapping(newMappingBuilder().withTarget(mappedEntity).build())
+            .build();
+
+        ActorType actor = newActorTypeBuilder()
+            .withName("actor")
+            .withPrincipal(ap)
+            .withAnonymous(true)
+            .build();
+        useTransferObjectType(ap).withActorType(actor).build();
+
+        // Create derived access with lower = 1 (violation - should be 0)
+        Access access = newAccessBuilder()
+            .withName("derivedAccess")
+            .withLower(1)  // Violation: derived access must have lower = 0
+            .withUpper(-1)
+            .withTarget(entity)
+            .withAccessType(AccessType.DERIVED)
+            .withGetterExpression("self")
+            .build();
+
+        useActorType(actor).withAccesses(access).build();
+
+        final Model model = newModelBuilder()
+            .withName("model")
+            .withElements(
+                Arrays.asList(entity, ap, actor, numeric, mappedEntity)
+            )
+            .build();
+
+        esmModel.addContent(model);
+        runValidation(
+            ImmutableList.of(
+                "DerivedAccessIsSingleOrCollection",
+                "ManagedActorsUsernameOrEmailClaimIsSpecified",
+                "AtLeastOneClaimAttributeIsIdentifier"
+            ),
+            null
+        );
+    }
+
+    @ParameterizedTest(name = "testDerivedAccessIsSingleOrCollection_InvalidUpper [{0}]")
+    @EnumSource(ValidatorType.class)
+    void testDerivedAccessIsSingleOrCollection_InvalidUpper(ValidatorType type)
+        throws Exception {
+        this.validatorType = type;
+        initModel();
+
+        log.info(
+            "Testing constraint: DerivedAccessIsSingleOrCollection (invalid upper) [{}]",
+            type
+        );
+
+        final EntityType entity = newEntityTypeBuilder()
+            .withName("entity")
+            .build();
+        useEntityType(entity)
+            .withMapping(newMappingBuilder().withTarget(entity).build())
+            .build();
+
+        NumericType numeric = newNumericTypeBuilder()
+            .withName("numeric")
+            .withPrecision(2)
+            .withScale(0)
+            .build();
+
+        DataMember id = newDataMemberBuilder()
+            .withName("id")
+            .withDataType(numeric)
+            .withMemberType(MemberType.STORED)
+            .withRequired(true)
+            .withIdentifier(true)
+            .build();
+        useDataMember(id).withBinding(id).build();
+        useEntityType(entity).withAttributes(id).build();
+
+        DataMember idAttribute = newDataMemberBuilder()
+            .withName("id")
+            .withDataType(numeric)
+            .withIdentifier(true)
+            .build();
+        idAttribute.setBinding(idAttribute);
+        EntityType mappedEntity = newEntityTypeBuilder()
+            .withName("mappedE")
+            .withAttributes(idAttribute)
+            .build();
+        mappedEntity.setMappedEntity(mappedEntity);
+
+        final TransferObjectType ap = newTransferObjectTypeBuilder()
+            .withName("AP")
+            .withMapping(newMappingBuilder().withTarget(mappedEntity).build())
+            .build();
+
+        ActorType actor = newActorTypeBuilder()
+            .withName("actor")
+            .withPrincipal(ap)
+            .withAnonymous(true)
+            .build();
+        useTransferObjectType(ap).withActorType(actor).build();
+
+        // Create derived access with upper = 5 (violation - should be 1 or -1)
+        Access access = newAccessBuilder()
+            .withName("derivedAccess")
+            .withLower(0)
+            .withUpper(5)  // Violation: derived access must have upper = 1 or -1
+            .withTarget(entity)
+            .withAccessType(AccessType.DERIVED)
+            .withGetterExpression("self")
+            .build();
+
+        useActorType(actor).withAccesses(access).build();
+
+        final Model model = newModelBuilder()
+            .withName("model")
+            .withElements(
+                Arrays.asList(entity, ap, actor, numeric, mappedEntity)
+            )
+            .build();
+
+        esmModel.addContent(model);
+        runValidation(
+            ImmutableList.of(
+                "DerivedAccessIsSingleOrCollection",
+                "ManagedActorsUsernameOrEmailClaimIsSpecified",
+                "AtLeastOneClaimAttributeIsIdentifier"
+            ),
+            null
+        );
+    }
+
     @ParameterizedTest(name = "testAccessTargetMustBeMapped [{0}]")
     @EnumSource(ValidatorType.class)
     void testAccessTargetMustBeMapped(ValidatorType type) throws Exception {

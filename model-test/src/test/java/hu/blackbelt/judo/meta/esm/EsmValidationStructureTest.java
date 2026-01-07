@@ -579,6 +579,119 @@ public class EsmValidationStructureTest extends AbstractEsmValidationTest {
         );
     }
 
+    @ParameterizedTest(name = "testEntityTypeDerivedRelationCannotBeAggregation [{0}]")
+    @EnumSource(ValidatorType.class)
+    void testEntityTypeDerivedRelationCannotBeAggregation(ValidatorType type)
+        throws Exception {
+        this.validatorType = type;
+        initModel();
+
+        log.info(
+            "Testing constraint: EntityTypeDerivedRelationCannotBeAggregation [{}]",
+            type
+        );
+
+        // Create entity type
+        EntityType entity = newEntityTypeBuilder()
+            .withName("entity")
+            .build();
+        entity.setMapping(newMappingBuilder().withTarget(entity).build());
+
+        NumericType numeric = newNumericTypeBuilder()
+            .withName("numeric")
+            .withPrecision(2)
+            .withScale(0)
+            .build();
+        decorateWithIdAttribute(entity, numeric);
+
+        // Create target entity for the relation
+        EntityType targetEntity = newEntityTypeBuilder()
+            .withName("targetEntity")
+            .build();
+        targetEntity.setMapping(newMappingBuilder().withTarget(targetEntity).build());
+        decorateWithIdAttribute(targetEntity, numeric);
+
+        // Create derived relation in EntityType with AGGREGATION (violation)
+        OneWayRelationMember derivedRelation = newOneWayRelationMemberBuilder()
+            .withName("derivedAggregation")
+            .withTarget(targetEntity)
+            .withMemberType(MemberType.DERIVED)
+            .withRelationKind(RelationKind.AGGREGATION)  // Violation: cannot use AGGREGATION
+            .withGetterExpression("self")
+            .withLower(0)
+            .withUpper(-1)
+            .build();
+        derivedRelation.setBinding(derivedRelation);
+        useEntityType(entity).withRelations(derivedRelation).build();
+
+        Model m = newModelBuilder()
+            .withName("M")
+            .withElements(ImmutableList.of(entity, targetEntity, numeric))
+            .build();
+
+        esmModel.addContent(m);
+        runValidation(
+            ImmutableList.of("EntityTypeDerivedRelationCannotBeAggregation"),
+            ImmutableList.of("AtLeastOneActorIsDefined")
+        );
+    }
+
+    @ParameterizedTest(name = "testEntityTypeStoredRelationCannotBeAggregation [{0}]")
+    @EnumSource(ValidatorType.class)
+    void testEntityTypeStoredRelationCannotBeAggregation(ValidatorType type)
+        throws Exception {
+        this.validatorType = type;
+        initModel();
+
+        log.info(
+            "Testing constraint: EntityTypeStoredRelationCannotBeAggregation [{}]",
+            type
+        );
+
+        // Create entity type
+        EntityType entity = newEntityTypeBuilder()
+            .withName("entity")
+            .build();
+        entity.setMapping(newMappingBuilder().withTarget(entity).build());
+
+        NumericType numeric = newNumericTypeBuilder()
+            .withName("numeric")
+            .withPrecision(2)
+            .withScale(0)
+            .build();
+        decorateWithIdAttribute(entity, numeric);
+
+        // Create target entity for the relation
+        EntityType targetEntity = newEntityTypeBuilder()
+            .withName("targetEntity")
+            .build();
+        targetEntity.setMapping(newMappingBuilder().withTarget(targetEntity).build());
+        decorateWithIdAttribute(targetEntity, numeric);
+
+        // Create stored relation in EntityType with AGGREGATION (violation)
+        OneWayRelationMember storedRelation = newOneWayRelationMemberBuilder()
+            .withName("storedAggregation")
+            .withTarget(targetEntity)
+            .withMemberType(MemberType.STORED)
+            .withRelationKind(RelationKind.AGGREGATION)  // Violation: cannot use AGGREGATION
+            .withLower(0)
+            .withUpper(-1)
+            .build();
+        storedRelation.setBinding(storedRelation);
+        useEntityType(entity).withRelations(storedRelation).build();
+
+        Model m = newModelBuilder()
+            .withName("M")
+            .withElements(ImmutableList.of(entity, targetEntity, numeric))
+            .build();
+
+        esmModel.addContent(m);
+        runValidation(
+            ImmutableList.of("EntityTypeStoredRelationCannotBeAggregation"),
+            ImmutableList.of("AtLeastOneActorIsDefined")
+        );
+    }
+
     @ParameterizedTest(name = "testNoTransientAttributeInCreatableAndUpdateableType [{0}]")
     @EnumSource(ValidatorType.class)
     void testNoTransientAttributeInCreatableAndUpdateableType(ValidatorType type)

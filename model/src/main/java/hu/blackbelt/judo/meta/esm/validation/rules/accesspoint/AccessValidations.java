@@ -24,8 +24,8 @@ public class AccessValidations {
         "GetterMustBeSetIfTypeIsDerived";
     public static final String CONSTRAINT_ACCESS_TARGET_MUST_BE_MAPPED =
         "AccessTargetMustBeMapped";
-    public static final String CONSTRAINT_DERIVED_ACCESS_MUST_HAVE_ZERO_LOWER_BOUND =
-        "DerivedAccessMustHaveZeroLowerBound";
+    public static final String CONSTRAINT_DERIVED_ACCESS_IS_SINGLE_OR_COLLECTION =
+        "DerivedAccessIsSingleOrCollection";
 
     // Guard method names
     public static final String GUARD_GETTER_MUST_BE_SET_IF_TYPE_IS_DERIVED =
@@ -89,22 +89,27 @@ public class AccessValidations {
     }
 
     /**
-     * EVL: DerivedAccessMustHaveZeroLowerBound (constraint)
+     * EVL: DerivedAccessIsSingleOrCollection (constraint)
+     * 
+     * Designer only allows 0..1 or 0..* for derived access.
      */
     @Constraint(
-        name = CONSTRAINT_DERIVED_ACCESS_MUST_HAVE_ZERO_LOWER_BOUND,
-        message = "Derived access must have lower bound of 0"
+        name = CONSTRAINT_DERIVED_ACCESS_IS_SINGLE_OR_COLLECTION,
+        message = "Derived access must have cardinality of 0..1 or 0..*"
     )
     @Guard(method = GUARD_GETTER_MUST_BE_SET_IF_TYPE_IS_DERIVED)
-    public ValidationRule derivedAccessMustHaveZeroLowerBound() {
+    public ValidationRule derivedAccessIsSingleOrCollection() {
         return (element, ctx) -> {
             Access self = (Access) element;
 
-            if (self.getLower() != 0) {
+            boolean isValid = self.getLower() == 0 && 
+                (self.getUpper() == 1 || self.getUpper() == -1);
+
+            if (!isValid) {
                 return ValidationResult.fail(
                     "Derived access " +
                         self.getName() +
-                        " must have lower bound of 0."
+                        " must have cardinality of 0..1 or 0..* (lower bound 0, upper bound 1 or unbounded)."
                 );
             }
 
