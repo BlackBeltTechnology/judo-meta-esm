@@ -83,6 +83,26 @@ judo-meta-esm/
 | `designer-feature/` | eclipse-feature | Designer UI feature |
 | `site/` | eclipse-repository | P2 update site for Eclipse distribution |
 
+## CLI Integration Layer
+
+This metamodel integrates with the **JUDO Model CLI** (`judo-model-cli`) to provide GraphQL querying and mutation capabilities:
+
+| Component | Location | Purpose |
+|-----------|----------|---------|
+| `EsmModelSchema` | `model/src-gen/java/.../cli/` | ModelSchema implementation providing GraphQL operations and ESM mutation support |
+| `EsmFqnResolverImpl` | `model/src-gen/java/.../cli/` | Resolves ESM Fully Qualified Names (format: `demo::entities::Customer.name`) |
+| `EsmValidatorImpl` | `model/src-gen/java/.../cli/` | Integrates EVL/Java validation with CLI |
+
+**CLI Capabilities:**
+- **GraphQL Queries**: `{ esm { count(type: "EntityType") } }`, `{ entities { fqn name } }`
+- **ESM Mutations**: `create`, `update`, `delete` operations on ESM model elements
+- **Validation**: `validate` command using EVL or Java validation framework
+- **Transformation Tracing**: Track ESM elements through PSM/ASM/RDBMS/UI transformations
+
+**Generated Files**: CLI integration classes are generated via `model/src/workflow/generateModel.mwe2` using the template in `emf-genmodel-generator/cli/ModelSchemaGenerator.xtend`.
+
+**See Also**: [judo-model-cli/AGENTS.md](../../judo-model-cli/AGENTS.md) for complete CLI documentation.
+
 ## ESM Metamodel Structure
 
 The core metamodel (`model/model/esm.ecore`) defines these packages:
@@ -99,7 +119,9 @@ The core metamodel (`model/model/esm.ecore`) defines these packages:
 | `expression` | Expression support |
 | `script` | Script support |
 
-**Validation Rules:** Located in `model/src/main/epsilon/validations/` using Epsilon Validation Language (EVL)
+**Validation Rules:** 
+- **EVL (Epsilon):** Located in `model/src/main/epsilon/validations/` using Epsilon Validation Language
+- **Java Validation Framework:** Located in `model/src/main/java/hu/blackbelt/judo/meta/esm/validation/` - Native Java alternative with better IDE support, debugging, and performance
 
 ## Technology Stack
 
@@ -202,7 +224,10 @@ mvn clean install
 
 1. **Understand EMF/Ecore patterns** before modifying model code
 2. **Respect Tycho build constraints** when modifying Eclipse plugins
-3. **Validation rules are in Epsilon** - Located in `model/src/main/epsilon/validations/`
+3. **Validation rules** - Two implementations available:
+   - **EVL (Epsilon):** Located in `model/src/main/epsilon/validations/`
+   - **Java Validation Framework:** Located in `model/src/main/java/hu/blackbelt/judo/meta/esm/validation/`
+   - See `docs/validation/java-validation-framework.md` for Java framework documentation
 4. **Generator templates use Handlebars** - Located in generator-engine module
 5. **Use OpenSpec for significant changes** - See `openspec/AGENTS.md` for proposal workflow
 
@@ -211,7 +236,6 @@ mvn clean install
 - `README.adoc` - Detailed project documentation
 - `openspec/AGENTS.md` - OpenSpec workflow for spec-driven development
 - `openspec/project.md` - Project conventions for OpenSpec
-
-# CLI Documentation
-
-For instructions on using the Judo ESM Command-Line Interface (CLI), please refer to [cli/AGENTS.md](cli/AGENTS.md).
+- `docs/validation/java-validation-framework.md` - Java validation framework documentation
+- `docs/validation/README.md` - Validation rules overview
+- [judo-model-cli/AGENTS.md](../../judo-model-cli/AGENTS.md) - JUDO Model CLI documentation
