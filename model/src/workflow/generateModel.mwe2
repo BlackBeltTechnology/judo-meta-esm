@@ -4,7 +4,6 @@ import org.eclipse.emf.mwe.utils.*
 import org.eclipse.emf.mwe2.ecore.*
 import hu.blackbelt.emfbuildergenerator.*
 import hu.blackbelt.eclipse.emf.genmodel.generator.helper.*
-import hu.blackbelt.judo.meta.esm.runtime.EsmFqnResolver
 
 var rootPath = "."
 
@@ -49,12 +48,5 @@ Workflow {
 		javaGenPath = "${rootPath}/${javaGenPath}"
 		resolveModelName = "esmModelResourceSupport.getStreamOfEsmNamespaceModel().findFirst().orElseThrow(() -> new IllegalStateException(\"Could not get ESM model\")).getName()"
 		resolveModelVersion = "esmModelResourceSupport.getStreamOfEsmNamespaceModel().findFirst().orElseThrow(() -> new IllegalStateException(\"Could not get ESM model\")).getVersion()"
-	}
-	
-	// Judo CLI for model
-	component = hu.blackbelt.eclipse.emf.genmodel.generator.cli.CliGeneratorWorkflow {
-		modelDir = "${rootPath}/${modelDir}"
-		javaGenPath = "${rootPath}/${javaGenPath}"
-		resolverClass = "hu.blackbelt.judo.meta.esm.runtime.EsmFqnResolver"
 	}
 }

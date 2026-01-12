@@ -127,6 +127,11 @@
 
 		<picocli.version>4.7.7</picocli.version>
 		<graphql-java.version>25.0</graphql-java.version>
+
+		<!-- Zeta Validation Framework -->
+		<judo-zeta-version>1.0.0.20260107_002619_f839417a_feature_JNG_6349_AddZetaValidatiob</judo-zeta-version>
+
+		<judo-cli-api-version>1.0.0.20260108_122217_1b5b40eb_develop</judo-cli-api-version>
 	</properties>
 
 	<repositories>
@@ -610,6 +615,23 @@
 				-->
 			</dependency>
 
+			<!-- Zeta Validation Framework -->
+			<dependency>
+				<groupId>hu.blackbelt.judo.zeta</groupId>
+				<artifactId>hu.blackbelt.judo.zeta.validation-core</artifactId>
+				<version>${judo-zeta-version}</version>
+			</dependency>
+			<dependency>
+				<groupId>hu.blackbelt.judo.zeta</groupId>
+				<artifactId>hu.blackbelt.judo.zeta.annotations</artifactId>
+				<version>${judo-zeta-version}</version>
+			</dependency>
+			<dependency>
+				<groupId>hu.blackbelt.judo.zeta</groupId>
+				<artifactId>hu.blackbelt.judo.zeta.common</artifactId>
+				<version>${judo-zeta-version}</version>
+			</dependency>
+
 		</dependencies>
 	</dependencyManagement>
 
@@ -690,7 +712,6 @@
 				<module>generator-maven-plugin</module>
 				<module>generator-maven-plugin-test</module>
                 <module>designer</module>
-				<module>cli</module>
                 <module>feature</module>
 				<module>designer-eclipse-runtime</module>
 				<module>designer-defaultmodelfactory</module>
