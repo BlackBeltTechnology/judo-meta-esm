@@ -91,7 +91,7 @@
 
 		<surefire-version>3.5.1</surefire-version>
 
-		<emf-genmodel-generator-version>1.1.1.20251205_144303_04125fa3_develop</emf-genmodel-generator-version>
+		<emf-genmodel-generator-version>1.1.1.20251223_001657_34823bb0_feature_JNG_6354_CliUpdates</emf-genmodel-generator-version>
 		<judo-genmodel-generator-version>1.1.2.20251205_154407_83ad88a7_develop</judo-genmodel-generator-version>
 		<judo-epp-common-version>4.35.0.20250605_190936_39ca7ff3_develop</judo-epp-common-version>
 		<judo-generator-commons-version>1.0.0.20251205_002803_8f2ad582_develop</judo-generator-commons-version>
@@ -125,8 +125,7 @@
 		<sonar.java.source>${java.version}</sonar.java.source>
 		<jacoco.version>0.8.12</jacoco.version>
 
-		<picocli.version>4.7.7</picocli.version>
-		<graphql-java.version>25.0</graphql-java.version>
+		<judo-cli-api-version>1.0.0.20260113_114916_434f9e7d_develop</judo-cli-api-version>
 	</properties>
 
 	<repositories>
@@ -610,6 +609,12 @@
 				-->
 			</dependency>
 
+			<dependency>
+				<groupId>hu.blackbelt.judo.cli</groupId>
+				<artifactId>judo-cli-api</artifactId>
+				<version>${judo-cli-api-version}</version>
+            </dependency>
+
 		</dependencies>
 	</dependencyManagement>
 
@@ -690,7 +695,6 @@
 				<module>generator-maven-plugin</module>
 				<module>generator-maven-plugin-test</module>
                 <module>designer</module>
-				<module>cli</module>
                 <module>feature</module>
 				<module>designer-eclipse-runtime</module>
 				<module>designer-defaultmodelfactory</module>

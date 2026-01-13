@@ -28,7 +28,7 @@ Workflow {
 	component = EcoreGenerator {
 		generateCustomClasses = false
 		genModel = "${platformUri}/${modelDir}/esm.genmodel"
-		srcPath = "${platformUri}/src/main/java"   
+		srcPath = "${platformUri}/src/main/java"
 	}
 
 	// Helper for model
@@ -41,7 +41,7 @@ Workflow {
 	component = hu.blackbelt.eclipse.emf.genmodel.generator.builder.BuilderGeneratorWorkflow {
 		modelDir = "${rootPath}/${modelDir}"
 		javaGenPath = "${rootPath}/${javaGenPath}"
-	}	
+	}
 
 	// Judo RuntimeModel for model
 	component = hu.blackbelt.judo.eclipse.emf.genmodel.generator.runtimemodel.RuntimeModelGeneratorWorkflow {
@@ -49,12 +49,5 @@ Workflow {
 		javaGenPath = "${rootPath}/${javaGenPath}"
 		resolveModelName = "esmModelResourceSupport.getStreamOfEsmNamespaceModel().findFirst().orElseThrow(() -> new IllegalStateException(\"Could not get ESM model\")).getName()"
 		resolveModelVersion = "esmModelResourceSupport.getStreamOfEsmNamespaceModel().findFirst().orElseThrow(() -> new IllegalStateException(\"Could not get ESM model\")).getVersion()"
-	}
-	
-	// Judo CLI for model
-	component = hu.blackbelt.eclipse.emf.genmodel.generator.cli.CliGeneratorWorkflow {
-		modelDir = "${rootPath}/${modelDir}"
-		javaGenPath = "${rootPath}/${javaGenPath}"
-		resolverClass = "hu.blackbelt.judo.meta.esm.runtime.EsmFqnResolver"
 	}
 }
