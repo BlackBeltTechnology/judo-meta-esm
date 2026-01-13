@@ -80,7 +80,6 @@
 
 		<epsilon-runtime-version>2.8.0.20251022_112123_14c440b1_develop</epsilon-runtime-version>
 		<epsilon-runtime-eclipse-version>2.8.0.20251022_112418_29e91090_develop</epsilon-runtime-eclipse-version>
-		<judo-cli-api-version>1.0.0.20260108_122217_1b5b40eb_develop</judo-cli-api-version>
 
 		<maven.compiler.source>21</maven.compiler.source>
 		<maven.compiler.target>21</maven.compiler.target>
@@ -126,8 +125,7 @@
 		<sonar.java.source>${java.version}</sonar.java.source>
 		<jacoco.version>0.8.12</jacoco.version>
 
-		<picocli.version>4.7.7</picocli.version>
-		<graphql-java.version>25.0</graphql-java.version>
+		<judo-cli-api-version>1.0.0-SNAPSHOT</judo-cli-api-version>
 	</properties>
 
 	<repositories>
@@ -611,6 +609,12 @@
 				-->
 			</dependency>
 
+			<dependency>
+				<groupId>hu.blackbelt.judo.cli</groupId>
+				<artifactId>judo-cli-api</artifactId>
+				<version>${judo-cli-api-version}</version>
+            </dependency>
+
 		</dependencies>
 	</dependencyManagement>
 
@@ -691,7 +695,6 @@
 				<module>generator-maven-plugin</module>
 				<module>generator-maven-plugin-test</module>
                 <module>designer</module>
-				<module>cli</module>
                 <module>feature</module>
 				<module>designer-eclipse-runtime</module>
 				<module>designer-defaultmodelfactory</module>
