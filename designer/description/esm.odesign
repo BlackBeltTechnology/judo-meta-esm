@@ -4240,6 +4240,16 @@
                 </firstModelOperations>
               </initialOperation>
             </menuItemDescriptions>
+            <menuItemDescriptions xsi:type="tool_1:OperationAction" name="addRelationFromTransferObject" label="Relation from transfer object" precondition="aql:self.oclIsKindOf(ui::Tabular)">
+              <view name="views">
+                <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedRelations" candidatesExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).getColumnsOwner().getAllRelations()->select(e | views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).columns.oclAsType(ui::DataColumn).relationFeature.getMember()->excludes(e))" multiple="true"/>
+              </view>
+              <initialOperation>
+                <firstModelOperations xsi:type="tool_1:For" expression="selectedRelations" iteratorName="relation">
+                  <subModelOperations xsi:type="tool_1:Let" variableName="dataColumn" valueExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).addDataColumn(relation.oclAsType(structure::RelationFeature))"/>
+                </firstModelOperations>
+              </initialOperation>
+            </menuItemDescriptions>
           </popupMenus>
         </subItemMappings>
         <subItemMappings name="TransferObjectTableTree::TableActions" domainClass="ui::TransferObjectTable" semanticCandidatesExpression="aql:self">
