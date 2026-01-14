@@ -1,16 +1,47 @@
 context ESM!DataColumn {
     
     constraint DataFeatureInTableIsValid {
-        guard: self.eContainer.isKindOf(ESM!TransferObjectTable)
+        guard: self.eContainer.isKindOf(ESM!TransferObjectTable) and self.dataFeature.isDefined() and not self.relationFeature.isDefined()
         check: esmUtils.getAllDataMembers(self.eContainer.eContainer).includes(self.dataFeature.getMember())
         message: "Attribute: " + self.dataFeature.getMember().name  + " of data column " + self.getFQName() + " must belong to the root type: " + self.eContainer.eContainer.name
     }
 
     constraint DataFeatureInTableReferenceIsValid {
-        guard: self.eContainer.isKindOf(ESM!TabularReferenceField)
+        guard: self.eContainer.isKindOf(ESM!TabularReferenceField) and self.dataFeature.isDefined() and not self.relationFeature.isDefined()
         check: esmUtils.getAllRelationFeatures(self.getRoot().eContainer)
             .collect(r | esmUtils.getAllDataMembers(r.target)).flatten().includes(self.dataFeature.getMember())
         message: "Attribute: " + self.dataFeature.getMember().name  + " of data column " + self.getFQName() + " must belong to a reference of the root type: " + self.getRoot().eContainer.name
+    }
+
+    constraint RelationFeatureInTableIsValid {
+        guard: self.eContainer.isKindOf(ESM!TransferObjectTable) and self.relationFeature.isDefined() and not self.dataFeature.isDefined()
+        check: esmUtils.getAllRelationFeatures(self.eContainer.eContainer).includes(self.relationFeature.getMember())
+        message: "Reference: " + self.relationFeature.getMember().name  + " of data column " + self.getFQName() + " must belong to the root type: " + self.eContainer.eContainer.name
+    }
+
+    constraint RelationFeatureInTableReferenceIsValid {
+        guard: self.eContainer.isKindOf(ESM!TabularReferenceField) and self.relationFeature.isDefined() and not self.dataFeature.isDefined()
+        check: esmUtils.getAllRelationFeatures(self.getRoot().eContainer)
+            .collect(r | esmUtils.getAllRelationFeatures(r.target)).flatten().includes(self.relationFeature.getMember())
+        message: "Reference: " + self.relationFeature.getMember().name  + " of data column " + self.getFQName() + " must belong to a reference of the root type: " + self.getRoot().eContainer.name
+    }
+
+    constraint DataColumnOnlyHasDataFeatureOrRelationFeature {
+        check: (self.dataFeature.isDefined() and not self.relationFeature.isDefined()) or
+               (self.relationFeature.isDefined() and not self.dataFeature.isDefined())
+        message: "Exactly one of 'dataFeature' or 'relationFeature' must be provided for column " + self.getFQName()
+    }
+
+    constraint DataFeatureOfRelationFeatureIsProvidedForRelationFeature {
+        guard: self.relationFeature.isDefined()
+        check: self.dataFeatureOfRelationFeature.isDefined()
+        message: "'dataFeatureOfRelationFeature' is required when relationFeature is set for column " + self.getFQName()
+    }
+
+    constraint DataFeatureOfRelationFeatureIsValid {
+        guard: self.relationFeature.isDefined() and  self.dataFeatureOfRelationFeature.isDefined()
+        check: esmUtils.getAllDataMembers(self.relationFeature.target).includes(self.dataFeatureOfRelationFeature)
+        message: "'dataFeatureOfRelationFeature': " + self.dataFeatureOfRelationFeature.getFQName() + " must belong to the type of the target of the 'relationFeature' " + self.relationFeature.target.getFQName()
     }
     
     critique DataColumnHasLabel {
