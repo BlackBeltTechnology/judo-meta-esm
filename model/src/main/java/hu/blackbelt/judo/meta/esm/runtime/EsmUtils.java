@@ -6540,6 +6540,14 @@ public class EsmUtils {
     }
 
     /**
+     * Checks if member is a query.
+     */
+    public static boolean isMemberQuery(RelationFeatureReference self) {
+        RelationFeature member = self.getMember();
+        return member != null && member.isIsQuery();
+    }
+
+    /**
      * Checks if member is not a query.
      */
     public static boolean isMemberNotQuery(DataFeatureReference self) {
@@ -6553,6 +6561,84 @@ public class EsmUtils {
     public static boolean isMemberNotQuery(RelationFeatureReference self) {
         RelationFeature member = self.getMember();
         return member != null && !member.isIsQuery();
+    }
+
+    /**
+     * Checks if relation member has a specific MemberType.
+     */
+    public static boolean hasMemberType(
+        RelationFeatureReference self,
+        MemberType memberType
+    ) {
+        RelationFeature member = self.getMember();
+        return member != null && member.getMemberType() == memberType;
+    }
+
+    /**
+     * Checks if operation has a specific OperationType.
+     */
+    public static boolean hasOperationType(
+        OperationReference self,
+        OperationType operationType
+    ) {
+        Operation member = self.getMember();
+        return member != null && member.getOperationType() == operationType;
+    }
+
+    /**
+     * Checks if operation is either STATIC or INSTANCE type.
+     */
+    public static boolean isOperationTypeStaticOrInstance(
+        OperationReference self
+    ) {
+        Operation member = self.getMember();
+        return (
+            member != null &&
+            (member.getOperationType() == OperationType.STATIC ||
+                member.getOperationType() == OperationType.INSTANCE)
+        );
+    }
+
+    /**
+     * Checks if operation is an initializer.
+     */
+    public static boolean isMemberInitializer(OperationReference self) {
+        Operation member = self.getMember();
+        return member != null && member.isInitializer();
+    }
+
+    /**
+     * Checks if data member is required.
+     */
+    public static boolean isMemberRequired(DataFeatureReference self) {
+        DataMember member = self.getMember();
+        return member != null && member.isRequired();
+    }
+
+    /**
+     * Checks if data member is an identifier.
+     */
+    public static boolean isMemberIdentifier(DataFeatureReference self) {
+        DataMember member = self.getMember();
+        return member != null && member.isIdentifier();
+    }
+
+    /**
+     * Checks if relation member has lower bound > 0.
+     */
+    public static boolean isMemberLowerPositive(RelationFeatureReference self) {
+        RelationFeature member = self.getMember();
+        return member != null && member.getLower() > 0;
+    }
+
+    /**
+     * Checks if relation member has reverse cascade delete enabled.
+     */
+    public static boolean isMemberReverseCascadeDelete(
+        RelationFeatureReference self
+    ) {
+        RelationFeature member = self.getMember();
+        return member != null && member.isReverseCascadeDelete();
     }
 
     // ========================================
