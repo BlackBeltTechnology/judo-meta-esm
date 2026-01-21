@@ -1,12 +1,8 @@
-## Implementation Pattern
+# designer Specification
 
-All service methods that use only ESM types (not Sirius-specific types) SHALL be implemented in **EsmUtils.java** with delegate wrapper methods in **Services.java** following this pattern:
-
-- **EsmUtils.java**: Core implementation logic
-- **Services.java**: Thin wrapper that calls `checkLoaded(self)` then delegates to EsmUtils
-
-## ADDED Requirements
-
+## Purpose
+TBD - created by archiving change refactor-odesign-aql-to-services. Update Purpose after archive.
+## Requirements
 ### Requirement: RelationFeatureReference MemberType Check
 The system SHALL provide a service method `hasMemberType(RelationFeatureReference, MemberType)` that checks if a relation feature reference's member has the specified member type.
 
@@ -116,8 +112,6 @@ The system SHALL provide a service method `isMemberInitializer(OperationReferenc
 - **AND** the operation's initializer flag is false
 - **THEN** the method returns false
 
-## MODIFIED Requirements
-
 ### Requirement: odesign AQL Expression Standardization
 The esm.odesign file SHALL use service method calls instead of inline AQL expressions for common patterns to ensure consistency and maintainability.
 
@@ -136,3 +130,4 @@ The esm.odesign file SHALL use service method calls instead of inline AQL expres
 #### Scenario: Operation type check uses service method
 - **WHEN** a precondition needs to check an operation's type
 - **THEN** the expression uses `aql:self.hasOperationType(operation::OperationType::STATIC)` instead of `aql:self.getMember().operationType == operation::OperationType::STATIC`
+
