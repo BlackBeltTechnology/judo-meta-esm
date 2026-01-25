@@ -100,6 +100,11 @@ public class EsmValidationUITest {
         EntityType parent = newEntityTypeBuilder().withName("parent").build();
         parent.setMapping(newMappingBuilder().withTarget(parent).build());
 
+        OneWayRelationMember relation0 = newOneWayRelationMemberBuilder().withName("relation0").withTarget(parent)
+                .build();
+        relation0.setBinding(relation0);
+        other.getRelations().add(relation0);
+
         EntityType entityType = newEntityTypeBuilder().withName("entityType")
                 .withGeneralizations(newGeneralizationBuilder().withTarget(parent)).build();
         entityType.setMapping(newMappingBuilder().withTarget(entityType).build());
@@ -167,12 +172,59 @@ public class EsmValidationUITest {
         DataField dataField = newDataFieldBuilder().withName("dataField").withDataFeature(attribute3).withLabel("attribute").build();
         group1.getComponents().add(dataField);
 
-        TabularReferenceField refField = newTabularReferenceFieldBuilder().withName("refField").withLabel("refField")
-                .withRelationFeature(relation3).build();
-        group2.getComponents().add(refField);
-
         DataColumn col = newDataColumnBuilder().withName("dataCol").withDataFeature(attribute3).withLabel("attribute").build();
-        table.getColumns().add(col);
+        DataColumn col2 = newDataColumnBuilder().withName("dataCol2")
+                .withRelationFeature(relation3)
+                .withDataFeatureOfRelationFeature(attribute0)
+                .withLabel("relation 3")
+                .build();
+        DataColumn col3 = newDataColumnBuilder().withName("dataCol3")
+                .withRelationFeature(relation2)
+                .withDataFeatureOfRelationFeature(attribute2)
+                .withLabel("relation 2")
+                .build();
+        DataColumn col4 = newDataColumnBuilder().withName("dataCol4")
+                .withRelationFeature(relation2)
+                .withDataFeatureOfRelationFeature(attribute2)
+                .withDataFeature(attribute2)
+                .withLabel("relation 2")
+                .build();
+
+        DataColumn col5 = newDataColumnBuilder().withName("dataCol5")
+                .withRelationFeature(relation1)
+                .withLabel("relation 1")
+                .build();
+
+        table.getColumns().addAll(List.of(col, col2, col3, col4, col5));
+
+        DataColumn colOfParent = newDataColumnBuilder().withName("dataCol").withDataFeature(attribute0).withLabel("attribute").build();
+        DataColumn colOfParent2 = newDataColumnBuilder().withName("dataCol2")
+                .withRelationFeature(relation0)
+                .withDataFeatureOfRelationFeature(attribute1)
+                .withLabel("relation 0")
+                .build();
+
+        TabularReferenceField refField = newTabularReferenceFieldBuilder().withName("refField").withLabel("refField")
+                .withRelationFeature(relation3)
+                .withColumns(colOfParent, colOfParent2)
+                .build();
+
+        TabularReferenceField refField2 = newTabularReferenceFieldBuilder().withName("refField_2").withLabel("refField")
+                .withRelationFeature(relation2)
+                .withColumns(colOfParent, colOfParent2)
+                .build();
+
+        TabularReferenceField refField3 = newTabularReferenceFieldBuilder().withName("refField_3").withLabel("refField")
+                .withRelationFeature(relation3)
+                .withColumns(colOfParent, colOfParent2)
+                .build();
+
+        group2.getComponents().addAll(List.of(refField, refField2));
+
+        TransferObjectView viewOfOther = newTransferObjectViewBuilder().withName("viewOfOther").build();
+
+        viewOfOther.getComponents().add(refField3);
+        other.setView(viewOfOther);
 
         Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entityType, parent, str, other))
                 .build();
@@ -188,9 +240,119 @@ public class EsmValidationUITest {
                 "OperationIsValid|Operation: operation3 of operation form M::entityType::form::opForm must belong to the root type: entityType",
                 "DataFeatureInTableIsValid|Attribute: attribute3 of data column M::entityType::table::attribute3 must belong to the root type: entityType",
                 "DataFeatureIsValid|Attribute: attribute3 of data field M::entityType::view::group1::dataField must belong to the root type: entityType",
-                "RelationFeatureIsValid|Reference: relation3 of reference field M::entityType::view::group1::group2::refField must belong to the root type: entityType"),
+                "RelationFeatureIsValid|Reference: relation3 of reference field M::entityType::view::group1::group2::refField must belong to the root type: entityType",
+                "RelationFeatureInTableIsValid|Reference: relation3 of data column M::entityType::table::relation3 must belong to the root type: entityType",
+                "DataFeatureInTableReferenceIsValid|Attribute: attribute0 of data column M::other::viewOfOther::refField_3::attribute0 must belong to a reference of the root type: other",
+                "RelationFeatureInTableReferenceIsValid|Reference: relation0 of data column M::other::viewOfOther::refField_3::relation0 must belong to a reference of the root type: other",
+                "DataFeatureOfRelationFeatureIsValid|'dataFeatureOfRelationFeature': M::other.attribute0 must belong to the type of the target of the 'relationFeature' M::parent",
+                "DataFeatureOfRelationFeatureIsValid|'dataFeatureOfRelationFeature': M::entityType.attribute2 must belong to the type of the target of the 'relationFeature' M::other",
+                "DataColumnOnlyHasDataFeatureOrRelationFeature|Exactly one of 'dataFeature' or 'relationFeature' must be provided for column M::entityType::table::attribute2",
+                "DataFeatureOfRelationFeatureIsProvidedForRelationFeature|'dataFeatureOfRelationFeature' is required when relationFeature is set for column M::entityType::table::relation1",
+                "RelationFeatureIsAggregated|Relation: relation3 must be an aggregated or composition relation in column M::entityType::table::relation3",
+                "RelationFeatureIsAggregated|Relation: relation1 must be an aggregated or composition relation in column M::entityType::table::relation1",
+                "RelationFeatureIsAggregated|Relation: relation0 must be an aggregated or composition relation in column M::other::viewOfOther::refField_3::relation0",
+                "RelationFeatureIsAggregated|Relation: relation2 must be an aggregated or composition relation in column M::entityType::table::relation2",
+                "RelationFeatureIsAggregated|Relation: relation2 must be an aggregated or composition relation in column M::entityType::table::attribute2",
+                "DataFeatureOfRelationFeatureNotSetForDataFeature|'dataFeatureOfRelationFeature' should not be set when 'dataFeature' is used for column M::entityType::table::attribute2"),
                 ImmutableList.of(
                         "AtLeastOneActorIsDefined|At least one Actor should be defined."));
+    }
+
+    @Test
+    void testDataColumnRelationFeatureValidations() throws Exception {
+        log.info("Testing constraints: RelationFeatureIsCollection, RelationFeatureIsAggregated, DataFeatureOfRelationFeatureNotSetForDataFeature, DataColumnHasLabel");
+
+        StringType str = newStringTypeBuilder().withName("str").withMaxLength(256).build();
+
+        EntityType target = newEntityTypeBuilder().withName("target").build();
+        target.setMapping(newMappingBuilder().withTarget(target).build());
+
+        DataMember targetAttr = newDataMemberBuilder().withName("targetAttr").withDataType(str).withIdentifier(true).build();
+        targetAttr.setBinding(targetAttr);
+        target.getAttributes().add(targetAttr);
+
+        EntityType entity = newEntityTypeBuilder().withName("entity").build();
+        entity.setMapping(newMappingBuilder().withTarget(entity).build());
+
+        DataMember entityAttr = newDataMemberBuilder().withName("entityAttr").withDataType(str).withIdentifier(true).build();
+        entityAttr.setBinding(entityAttr);
+        entity.getAttributes().add(entityAttr);
+
+        DataMember entityAttr2 = newDataMemberBuilder().withName("entityAttr2").withDataType(str).build();
+        entityAttr2.setBinding(entityAttr2);
+        entity.getAttributes().add(entityAttr2);
+
+        // Single-valued relation (upper=1) with AGGREGATION - triggers RelationFeatureIsCollection
+        OneWayRelationMember singleValuedRelation = newOneWayRelationMemberBuilder()
+                .withName("singleValued")
+                .withTarget(target)
+                .withUpper(1)
+                .withRelationKind(RelationKind.AGGREGATION)
+                .build();
+        singleValuedRelation.setBinding(singleValuedRelation);
+        entity.getRelations().add(singleValuedRelation);
+
+        // Multi-valued relation (upper=-1) with ASSOCIATION - triggers RelationFeatureIsAggregated
+        OneWayRelationMember associationRelation = newOneWayRelationMemberBuilder()
+                .withName("association")
+                .withTarget(target)
+                .withUpper(-1)
+                .withRelationKind(RelationKind.ASSOCIATION)
+                .build();
+        associationRelation.setBinding(associationRelation);
+        entity.getRelations().add(associationRelation);
+
+        TransferObjectTable table = newTransferObjectTableBuilder().withName("table").build();
+        entity.setTable(table);
+
+        // Column with single-valued relation - triggers RelationFeatureIsCollection
+        DataColumn colSingleValued = newDataColumnBuilder()
+                .withName("singleValued")
+                .withRelationFeature(singleValuedRelation)
+                .withDataFeatureOfRelationFeature(targetAttr)
+                .withLabel("single valued")
+                .build();
+
+        // Column with association relation - triggers RelationFeatureIsAggregated
+        DataColumn colAssociation = newDataColumnBuilder()
+                .withName("association")
+                .withRelationFeature(associationRelation)
+                .withDataFeatureOfRelationFeature(targetAttr)
+                .withLabel("association")
+                .build();
+
+        // Column with dataFeature + dataFeatureOfRelationFeature (no relationFeature) - triggers DataFeatureOfRelationFeatureNotSetForDataFeature
+        DataColumn colBothDataFeatures = newDataColumnBuilder()
+                .withName("entityAttr")
+                .withDataFeature(entityAttr)
+                .withDataFeatureOfRelationFeature(targetAttr)
+                .withLabel("both data features")
+                .build();
+
+        // Column without label - triggers DataColumnHasLabel critique
+        DataColumn colNoLabel = newDataColumnBuilder()
+                .withName("entityAttr2")
+                .withDataFeature(entityAttr2)
+                .build();
+
+        table.getColumns().addAll(List.of(colSingleValued, colAssociation, colBothDataFeatures, colNoLabel));
+
+        Model m = newModelBuilder().withName("M").withElements(ImmutableList.of(entity, target, str)).build();
+
+        esmModel.addContent(m);
+
+        EsmUtils.getAllContents(m, RelationFeature.class).forEach(r -> {
+            r.setRangeType(RangeType.DERIVED);
+            r.setRangeExpression(EsmUtils.getNamespaceElementFQName(r.getTarget()));
+        });
+
+        runEpsilon(ImmutableList.of(
+                "RelationFeatureIsCollection|Relation: singleValued must be a collection (upper > 1) to display as tags in column M::entity::table::singleValued",
+                "RelationFeatureIsAggregated|Relation: association must be an aggregated or composition relation in column M::entity::table::association",
+                "DataFeatureOfRelationFeatureNotSetForDataFeature|'dataFeatureOfRelationFeature' should not be set when 'dataFeature' is used for column M::entity::table::entityAttr"),
+                ImmutableList.of(
+                        "AtLeastOneActorIsDefined|At least one Actor should be defined.",
+                        "DataColumnHasLabel|Data column should have a label defined (M::entity::table::entityAttr2)"));
     }
 
     @Test
