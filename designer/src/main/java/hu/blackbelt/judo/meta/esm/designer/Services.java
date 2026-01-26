@@ -2112,6 +2112,18 @@ public class Services {
     }
 
     /**
+     * Gets Containers, SwitchViews, Namespaces and TransferObjectTypes for selection in the copy containers dialog.
+     */
+    public static List<
+        EObject
+    > getContainersSwitchViewsNamespacesAndTransferObjectTypes(EObject self) {
+        checkLoaded(self);
+        return EsmUtils.getContainersSwitchViewsNamespacesAndTransferObjectTypes(
+            self
+        );
+    }
+
+    /**
      * Gets EntityTypes, TransferObjectTypes and Namespaces for selection.
      */
     public static List<EObject> getEntityTypesTransferObjectTypesAndNamespaces(
@@ -2336,6 +2348,14 @@ public class Services {
     public static List<EObject> getNamespaceElements(EObject self) {
         checkLoaded(self);
         return EsmUtils.getNamespaceElements(self);
+    }
+
+    /**
+     * Gets children elements for the copy containers tree selection dialog.
+     */
+    public static List<EObject> getCopyContainersTreeChildren(EObject self) {
+        checkLoaded(self);
+        return EsmUtils.getCopyContainersTreeChildren(self);
     }
 
     /**

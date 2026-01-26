@@ -3825,7 +3825,7 @@
         <popupMenus name="Copy elements from View/Form..." precondition="aql:self.isContainerType()">
           <menuItemDescriptions xsi:type="tool_1:OperationAction" name="copyContainers" label="Copy containers" precondition="aql:self.isContainerType()">
             <view name="containerPerformedOn">
-              <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedContainers" candidatesExpression="aql:self.getContainersNamespacesAndTransferObjectTypes()" multiple="true" tree="true" rootExpression="aql:self.target.getModel()" childrenExpression="aql:if self.oclIsKindOf(namespace::Namespace) then self.oclAsType(namespace::Namespace).elements else if self.oclIsKindOf(ui::Container) then self.oclAsType(ui::Container).components else if self.oclIsKindOf(structure::TransferObjectType) then Sequence{self.oclAsType(structure::TransferObjectType).view, self.oclAsType(structure::TransferObjectType).form} else null endif endif endif" message="Please select container to copy"/>
+              <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedContainers" candidatesExpression="aql:containerPerformedOn.target.getContainersSwitchViewsNamespacesAndTransferObjectTypes()" multiple="true" tree="true" rootExpression="aql:containerPerformedOn.target.getModel()" childrenExpression="aql:self.getCopyContainersTreeChildren()" message="Please select container to copy"/>
             </view>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:For" expression="aql:selectedContainers" iteratorName="container">
@@ -4137,7 +4137,7 @@
         <popupMenus name="Copy elements from View/Form..." precondition="aql:self.isContainerType()">
           <menuItemDescriptions xsi:type="tool_1:OperationAction" name="copyContainers" label="Copy containers" precondition="aql:self.isContainerType()">
             <view name="containerPerformedOn">
-              <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedContainers" candidatesExpression="aql:self.getContainersNamespacesAndTransferObjectTypes()" multiple="true" tree="true" rootExpression="aql:self.target.getModel()" childrenExpression="aql:if self.oclIsKindOf(namespace::Namespace) then self.oclAsType(namespace::Namespace).elements else if self.oclIsKindOf(ui::Container) then self.oclAsType(ui::Container).components else if self.oclIsKindOf(structure::TransferObjectType) then Sequence{self.oclAsType(structure::TransferObjectType).view, self.oclAsType(structure::TransferObjectType).form} else null endif endif endif" message="Please select container to copy"/>
+              <subVariables xsi:type="tool_1:SelectModelElementVariable" name="selectedContainers" candidatesExpression="aql:containerPerformedOn.target.getContainersSwitchViewsNamespacesAndTransferObjectTypes()" multiple="true" tree="true" rootExpression="aql:containerPerformedOn.target.getModel()" childrenExpression="aql:self.getCopyContainersTreeChildren()" message="Please select container to copy"/>
             </view>
             <initialOperation>
               <firstModelOperations xsi:type="tool_1:For" expression="aql:selectedContainers" iteratorName="container">

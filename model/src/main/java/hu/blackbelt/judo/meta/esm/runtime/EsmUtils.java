@@ -7583,4 +7583,57 @@ public class EsmUtils {
         ret.add("card");
         return ret;
     }
+
+    /**
+     * Gets children elements for the copy containers tree selection dialog.
+     * Returns namespace elements for Namespaces, components for Containers,
+     * tabs for SwitchViews, and view/form for TransferObjectTypes.
+     */
+    public static List<EObject> getCopyContainersTreeChildren(EObject self) {
+        List<EObject> result = new ArrayList<>();
+        if (self instanceof Namespace) {
+            result.addAll(((Namespace) self).getElements());
+        } else if (self instanceof TransferObjectType) {
+            TransferObjectType tot = (TransferObjectType) self;
+            if (tot.getView() != null) {
+                result.add(tot.getView());
+            }
+            if (tot.getForm() != null) {
+                result.add(tot.getForm());
+            }
+        } else if (self instanceof SwitchView) {
+            result.addAll(((SwitchView) self).getTabs());
+        } else if (self instanceof Container) {
+            result.addAll(((Container) self).getComponents());
+        }
+        return result;
+    }
+
+    /**
+     * Gets Containers, SwitchViews, Namespaces and TransferObjectTypes for selection in the copy containers dialog.
+     */
+    public static List<
+        EObject
+    > getContainersSwitchViewsNamespacesAndTransferObjectTypes(EObject self) {
+        List<EObject> result = new ArrayList<>();
+        result.addAll(
+            getAllInstancesOf(self, UiPackage.eINSTANCE.getContainer())
+        );
+        result.addAll(
+            getAllInstancesOf(self, UiPackage.eINSTANCE.getSwitchView())
+        );
+        result.addAll(
+            getAllInstancesOf(
+                self,
+                hu.blackbelt.judo.meta.esm.namespace.NamespacePackage.eINSTANCE.getNamespace()
+            )
+        );
+        result.addAll(
+            getAllInstancesOf(
+                self,
+                StructurePackage.eINSTANCE.getTransferObjectType()
+            )
+        );
+        return result;
+    }
 }
