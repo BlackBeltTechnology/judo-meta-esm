@@ -4,16 +4,22 @@ context ESM!ActionGroup {
         check: self.featuredActions >= 0
         message: "Number of action group's featured actions should be greater than or equal to zero. (" + self.getFQName() + ")"
     }
-    
+
     critique FeaturedActionsValueIsValid {
         check: self.featuredActions <= self.actions.size()
         message: "Action group should not have more featured actions than actions. (" + self.getFQName() + ")"
     }
-    
+
     critique ActionGroupHasLabelOrIcon {
         guard: self.featuredActions < self.actions.size()
         check: (self.label.isDefined() and self.label.trim().length() > 0) or (self.iconName.isDefined() and self.iconName.trim().length() > 0)
         message: "Action group with hidden actions should have a label or an icon defined. (" + self.getFQName() + ")"
+    }
+
+    constraint OnlyOneFloatingActionButtonPerPageOrForm {
+        guard: self.isFloatingActionButton
+        check: esmUtils.getAllActionGroupsOfContainer(self.getRoot()).excluding(self).forAll(ag | not ag.isFloatingActionButton)
+        message: "Only one ActionGroup can have isFloatingActionButton set per page/form. (" + self.getFQName() + ")"
     }
 
 }

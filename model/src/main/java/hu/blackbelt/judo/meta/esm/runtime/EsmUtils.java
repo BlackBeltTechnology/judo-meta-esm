@@ -2542,7 +2542,11 @@ public class EsmUtils {
                 if (c instanceof Container) {
                     addOperationFormsOfContainer((Container) c, operationForms);
                 } else if (c instanceof ActionGroup) {
-                    operationForms.addAll(((ActionGroup) c).getActions());
+                    ((ActionGroup) c).getActions()
+                        .stream()
+                        .filter(a -> a instanceof OperationForm)
+                        .map(a -> (OperationForm) a)
+                        .forEach(operationForms::add);
                 } else if (c instanceof OperationForm) {
                     operationForms.add((OperationForm) c);
                 }
@@ -2572,9 +2576,39 @@ public class EsmUtils {
                 if (c instanceof Container) {
                     addWidgetsOfContainer((Container) c, widgets);
                 } else if (c instanceof ActionGroup) {
-                    widgets.addAll(((ActionGroup) c).getActions());
+                    ((ActionGroup) c).getActions()
+                        .stream()
+                        .filter(a -> a instanceof Widget)
+                        .map(a -> (Widget) a)
+                        .forEach(widgets::add);
                 } else if (c instanceof Widget) {
                     widgets.add((Widget) c);
+                }
+            });
+    }
+
+    public static Set<ActionGroup> getAllActionGroupsOfContainer(
+        final VisualElement container
+    ) {
+        final Set<ActionGroup> actionGroups = new HashSet<>();
+        if (container instanceof Container) {
+            addActionGroupsOfContainer((Container) container, actionGroups);
+        }
+        return actionGroups;
+    }
+
+    private static void addActionGroupsOfContainer(
+        Container container,
+        Set<ActionGroup> actionGroups
+    ) {
+        container
+            .getComponents()
+            .stream()
+            .forEach(c -> {
+                if (c instanceof Container) {
+                    addActionGroupsOfContainer((Container) c, actionGroups);
+                } else if (c instanceof ActionGroup) {
+                    actionGroups.add((ActionGroup) c);
                 }
             });
     }
@@ -4651,8 +4685,10 @@ public class EsmUtils {
         }
         if (component instanceof ActionGroup) {
             ActionGroup actionGroup = (ActionGroup) component;
-            for (OperationForm comp : actionGroup.getActions()) {
-                fixReferences(comp, type);
+            for (PerformableAction action : actionGroup.getActions()) {
+                if (action instanceof Component) {
+                    fixReferences((Component) action, type);
+                }
             }
         }
         if (component instanceof Container) {

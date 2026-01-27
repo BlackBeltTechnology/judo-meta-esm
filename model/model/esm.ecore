@@ -966,13 +966,14 @@
     <eClassifiers xsi:type="ecore:EClass" name="TextField" eSuperTypes="#//ui/Widget">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="text" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="ActionButton" eSuperTypes="#//ui/Widget">
+    <eClassifiers xsi:type="ecore:EClass" name="ActionButton" eSuperTypes="#//ui/Widget #//ui/PerformableAction">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="action" lowerBound="1"
-          eType="#//ui/Action" defaultValueLiteral="SUBMIT"/>
+          eType="#//ui/Action" defaultValueLiteral="VIRTUAL"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="Action">
       <eLiterals name="SUBMIT"/>
       <eLiterals name="CANCEL" value="1"/>
+      <eLiterals name="VIRTUAL" value="2"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Divider" eSuperTypes="#//ui/Widget"/>
     <eClassifiers xsi:type="ecore:EClass" name="Placeholder" eSuperTypes="#//ui/Widget"/>
@@ -1032,9 +1033,12 @@
         <eParameters name="element" eType="#//namespace/Element"/>
       </eOperations>
       <eStructuralFeatures xsi:type="ecore:EReference" name="actions" upperBound="-1"
-          eType="#//ui/OperationForm" containment="true"/>
+          eType="#//ui/PerformableAction" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="featuredActions" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" defaultValueLiteral="0"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isFloatingActionButton"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="false"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="TitleFrom">
       <eLiterals name="LABEL"/>

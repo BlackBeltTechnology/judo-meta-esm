@@ -10117,7 +10117,7 @@
                 >
           <firstModelOperation
                         xsi:type="tool_1:If"
-                        conditionExpression="aql:newContainer.oclIsKindOf(ui::ActionGroup) and element.oclIsKindOf(ui::OperationForm)"
+                        conditionExpression="aql:newContainer.oclIsKindOf(ui::ActionGroup) and element.oclIsKindOf(ui::PerformableAction)"
                     >
             <subModelOperations
                             xsi:type="tool_1:ChangeContext"
@@ -20530,7 +20530,7 @@
                     name="VisualElement::PerformableAction::ActionContainer"
                     labelExpression="Action container:"
                     helpExpression="Select a container for the action. The action will move to either the heading of a Card, or the Page action section."
-                    isEnabledExpression="aql:self.isPerformable()"
+                    isEnabledExpression="aql:self.isPerformable() and (not self.oclIsKindOf(ui::ActionGroup) or not self.oclAsType(ui::ActionGroup).isFloatingActionButton)"
                     valueExpression="aql:self.actionContainer"
                     candidatesExpression="aql:self.getAvaliableActionContainers()->prepend(null)"
                     candidateDisplayExpression="aql:self.toOptionalName(candidate)"
