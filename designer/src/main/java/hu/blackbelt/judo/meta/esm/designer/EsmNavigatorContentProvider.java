@@ -1,0 +1,396 @@
+package hu.blackbelt.judo.meta.esm.designer;
+
+import hu.blackbelt.judo.meta.esm.operation.Operation;
+import hu.blackbelt.judo.meta.esm.structure.DataMember;
+import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.Mapping;
+import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
+import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
+import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
+/*-
+ * #%L
+ * Judo :: Esm :: Model :: Sirius Designer eclipse plugin
+ * %%
+ * Copyright (C) 2018 - 2022 BlackBelt Technology
+ * %%
+ * This program and the accompanying materials are made available under the
+ * terms of the Eclipse Public License 2.0 which is available at
+ * http://www.eclipse.org/legal/epl-2.0.
+ *
+ * This Source Code may also be made available under the following Secondary
+ * Licenses when the conditions for such availability set forth in the Eclipse
+ * Public License, v. 2.0 are satisfied: GNU General Public License, version 2
+ * with the GNU Classpath Exception which is
+ * available at https://www.gnu.org/software/classpath/license.html.
+ *
+ * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
+ * #L%
+ */
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
+import org.eclipse.emf.ecore.EObject;
+import org.eclipse.jface.viewers.Viewer;
+import org.eclipse.ui.navigator.ICommonContentExtensionSite;
+import org.eclipse.ui.navigator.IPipelinedTreeContentProvider2;
+import org.eclipse.ui.navigator.PipelinedShapeModification;
+import org.eclipse.ui.navigator.PipelinedViewerUpdate;
+
+/**
+ * Pipelined content provider for ESM model elements in the Model Explorer.
+ * Implements IPipelinedTreeContentProvider2 to intercept and modify the children
+ * returned by Sirius's default content provider, replacing direct attribute/relation/operation
+ * children with virtual folder groupings.
+ */
+@SuppressWarnings({ "rawtypes", "unchecked" })
+public class EsmNavigatorContentProvider
+    implements IPipelinedTreeContentProvider2
+{
+
+    private static final boolean DEBUG = true;
+
+    private static void debug(String message) {
+        if (DEBUG) {
+            System.out.println("[ESM-NAV-CONTENT] " + message);
+        }
+    }
+
+    // ========== IPipelinedTreeContentProvider2 methods ==========
+
+    @Override
+    public void getPipelinedChildren(Object parent, Set currentChildren) {
+        debug(
+            "getPipelinedChildren called: " +
+                parent.getClass().getSimpleName() +
+                ", currentChildren count=" +
+                currentChildren.size()
+        );
+
+        // For TransferObjectType or EntityType, replace attributes/relations/operations with virtual folders
+        if (
+            parent instanceof TransferObjectType || parent instanceof EntityType
+        ) {
+            // Remove direct attribute, relation, and operation children - they will be in folders
+            Iterator iter = currentChildren.iterator();
+            while (iter.hasNext()) {
+                Object child = iter.next();
+                if (
+                    child instanceof DataMember ||
+                    child instanceof OneWayRelationMember ||
+                    child instanceof TwoWayRelationMember ||
+                    child instanceof Operation
+                ) {
+                    debug(
+                        "  -> Removing direct child: " +
+                            child.getClass().getSimpleName()
+                    );
+                    iter.remove();
+                }
+            }
+
+            // Add virtual folders
+            List<VirtualFolderNode> folders =
+                VirtualFolderNode.createFoldersFor(parent);
+            for (VirtualFolderNode folder : folders) {
+                debug("  -> Adding virtual folder: " + folder.getFolderType());
+                currentChildren.add(folder);
+            }
+        }
+
+        debug(
+            "  -> After modification: " + currentChildren.size() + " children"
+        );
+    }
+
+    @Override
+    public void getPipelinedElements(Object input, Set currentElements) {
+        debug(
+            "getPipelinedElements called: " +
+                input +
+                ", count=" +
+                currentElements.size()
+        );
+        // No modification needed for root elements
+    }
+
+    @Override
+    public Object getPipelinedParent(Object object, Object suggestedParent) {
+        debug(
+            "getPipelinedParent called: " + object.getClass().getSimpleName()
+        );
+
+        // For elements inside virtual folders, return the folder as parent
+        if (
+            object instanceof DataMember ||
+            object instanceof OneWayRelationMember ||
+            object instanceof TwoWayRelationMember ||
+            object instanceof Operation
+        ) {
+            if (object instanceof EObject) {
+                EObject container = ((EObject) object).eContainer();
+                if (
+                    container instanceof TransferObjectType ||
+                    container instanceof EntityType
+                ) {
+                    VirtualFolderNode.FolderType folderType = null;
+                    if (object instanceof DataMember) {
+                        folderType = VirtualFolderNode.FolderType.ATTRIBUTES;
+                    } else if (
+                        object instanceof OneWayRelationMember ||
+                        object instanceof TwoWayRelationMember
+                    ) {
+                        folderType = VirtualFolderNode.FolderType.RELATIONS;
+                    } else if (object instanceof Operation) {
+                        folderType = VirtualFolderNode.FolderType.OPERATIONS;
+                    }
+                    if (folderType != null) {
+                        debug(
+                            "  -> Returning virtual folder as parent: " +
+                                folderType
+                        );
+                        return new VirtualFolderNode(container, folderType);
+                    }
+                }
+            }
+        }
+
+        // For virtual folders, return the parent object
+        if (object instanceof VirtualFolderNode) {
+            Object parentObj = ((VirtualFolderNode) object).getParentObject();
+            debug(
+                "  -> Returning parent of virtual folder: " +
+                    parentObj.getClass().getSimpleName()
+            );
+            return parentObj;
+        }
+
+        return suggestedParent;
+    }
+
+    @Override
+    public PipelinedShapeModification interceptAdd(
+        PipelinedShapeModification addModification
+    ) {
+        debug("interceptAdd called");
+        return addModification;
+    }
+
+    @Override
+    public PipelinedShapeModification interceptRemove(
+        PipelinedShapeModification removeModification
+    ) {
+        debug("interceptRemove called");
+        return removeModification;
+    }
+
+    @Override
+    public boolean interceptRefresh(
+        PipelinedViewerUpdate refreshSynchronization
+    ) {
+        debug("interceptRefresh called");
+        return false;
+    }
+
+    @Override
+    public boolean interceptUpdate(
+        PipelinedViewerUpdate updateSynchronization
+    ) {
+        debug("interceptUpdate called");
+        return false;
+    }
+
+    @Override
+    public boolean hasPipelinedChildren(
+        Object element,
+        boolean currentHasChildren
+    ) {
+        debug(
+            "hasPipelinedChildren called: " +
+                element.getClass().getSimpleName() +
+                ", currentHasChildren=" +
+                currentHasChildren
+        );
+
+        // Virtual folders have children if they have child objects
+        if (element instanceof VirtualFolderNode) {
+            boolean result = ((VirtualFolderNode) element).hasChildObjects();
+            debug("  -> VirtualFolderNode hasPipelinedChildren = " + result);
+            return result;
+        }
+
+        return currentHasChildren;
+    }
+
+    // ========== ITreeContentProvider methods (fallback for direct queries) ==========
+
+    @Override
+    public Object[] getElements(Object inputElement) {
+        debug("getElements called: " + inputElement);
+        return getChildren(inputElement);
+    }
+
+    @Override
+    public Object[] getChildren(Object parentElement) {
+        debug(
+            "getChildren called: " + parentElement.getClass().getSimpleName()
+        );
+
+        // Handle virtual folder nodes - return their children directly
+        if (parentElement instanceof VirtualFolderNode) {
+            Collection<?> children = (
+                (VirtualFolderNode) parentElement
+            ).getChildObjects();
+            debug(
+                "  -> VirtualFolderNode returning " +
+                    children.size() +
+                    " children"
+            );
+            return children.toArray();
+        }
+
+        // Handle TransferObjectType - show virtual folders + other elements
+        if (parentElement instanceof TransferObjectType) {
+            TransferObjectType tot = (TransferObjectType) parentElement;
+            List<Object> children = new ArrayList<>();
+
+            // Add mapping if present
+            if (tot.getMapping() != null) {
+                children.add(tot.getMapping());
+            }
+
+            // Add generalizations
+            children.addAll(tot.getGeneralizations());
+
+            // Add virtual folders for features
+            children.addAll(VirtualFolderNode.createFoldersFor(tot));
+
+            // Add UI elements
+            if (tot.getView() != null) {
+                children.add(tot.getView());
+            }
+            if (tot.getForm() != null) {
+                children.add(tot.getForm());
+            }
+            if (tot.getTable() != null) {
+                children.add(tot.getTable());
+            }
+
+            debug(
+                "  -> TransferObjectType returning " +
+                    children.size() +
+                    " children"
+            );
+            return children.toArray();
+        }
+
+        // Handle EntityType - show virtual folders
+        if (parentElement instanceof EntityType) {
+            EntityType et = (EntityType) parentElement;
+            List<Object> children = new ArrayList<>();
+
+            // Add generalizations
+            children.addAll(et.getGeneralizations());
+
+            // Add virtual folders for features
+            children.addAll(VirtualFolderNode.createFoldersFor(et));
+
+            debug("  -> EntityType returning " + children.size() + " children");
+            return children.toArray();
+        }
+
+        // Default: return EMF containment children
+        if (parentElement instanceof EObject) {
+            return ((EObject) parentElement).eContents().toArray();
+        }
+
+        return new Object[0];
+    }
+
+    @Override
+    public Object getParent(Object element) {
+        // Handle virtual folder - return the parent object
+        if (element instanceof VirtualFolderNode) {
+            return ((VirtualFolderNode) element).getParentObject();
+        }
+
+        // Handle feature elements - return their virtual folder
+        if (element instanceof EObject) {
+            EObject eObject = (EObject) element;
+            EObject container = eObject.eContainer();
+
+            if (
+                container instanceof TransferObjectType ||
+                container instanceof EntityType
+            ) {
+                // Determine which folder this element belongs to
+                if (element instanceof DataMember) {
+                    return new VirtualFolderNode(
+                        container,
+                        VirtualFolderNode.FolderType.ATTRIBUTES
+                    );
+                } else if (
+                    element instanceof OneWayRelationMember ||
+                    element instanceof TwoWayRelationMember
+                ) {
+                    return new VirtualFolderNode(
+                        container,
+                        VirtualFolderNode.FolderType.RELATIONS
+                    );
+                } else if (element instanceof Operation) {
+                    return new VirtualFolderNode(
+                        container,
+                        VirtualFolderNode.FolderType.OPERATIONS
+                    );
+                } else if (element instanceof Mapping) {
+                    // Mapping is not in a folder
+                    return container;
+                }
+            }
+
+            return container;
+        }
+
+        return null;
+    }
+
+    @Override
+    public boolean hasChildren(Object element) {
+        debug("hasChildren called: " + element.getClass().getSimpleName());
+        if (element instanceof VirtualFolderNode) {
+            boolean result = ((VirtualFolderNode) element).hasChildObjects();
+            debug("  -> VirtualFolderNode hasChildren = " + result);
+            return result;
+        }
+        return getChildren(element).length > 0;
+    }
+
+    @Override
+    public void dispose() {
+        debug("dispose called");
+    }
+
+    @Override
+    public void inputChanged(Viewer viewer, Object oldInput, Object newInput) {
+        debug("inputChanged called");
+    }
+
+    // ========== ICommonContentProvider method ==========
+
+    @Override
+    public void init(ICommonContentExtensionSite config) {
+        debug("init called with config: " + config.getExtension().getId());
+    }
+
+    @Override
+    public void restoreState(org.eclipse.ui.IMemento memento) {
+        debug("restoreState called");
+    }
+
+    @Override
+    public void saveState(org.eclipse.ui.IMemento memento) {
+        debug("saveState called");
+    }
+}
