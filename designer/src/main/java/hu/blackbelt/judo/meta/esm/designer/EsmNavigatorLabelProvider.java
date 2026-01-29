@@ -15,7 +15,9 @@ import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.Generalization;
 import hu.blackbelt.judo.meta.esm.structure.Mapping;
+import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
+import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
 import hu.blackbelt.judo.meta.esm.structure.RelationFeatureReference;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
@@ -172,6 +174,34 @@ public class EsmNavigatorLabelProvider
             return typeName;
         }
 
+        // Handle DataMember (direct, not through reference)
+        if (element instanceof DataMember) {
+            DataMember dm = (DataMember) element;
+            String name = dm.getName();
+            String prefix = "";
+            if (dm.getMemberType() == MemberType.DERIVED) {
+                prefix = "/";
+            }
+            if (name != null && !name.isEmpty()) {
+                return prefix + name + " : " + typeName;
+            }
+            return typeName;
+        }
+
+        // Handle RelationFeature (direct, not through reference)
+        if (element instanceof RelationFeature) {
+            RelationFeature rf = (RelationFeature) element;
+            String name = rf.getName();
+            String prefix = "";
+            if (rf.getMemberType() == MemberType.DERIVED) {
+                prefix = "/";
+            }
+            if (name != null && !name.isEmpty()) {
+                return prefix + name + " : " + typeName;
+            }
+            return typeName;
+        }
+
         // Handle NamedElement
         if (element instanceof NamedElement) {
             NamedElement named = (NamedElement) element;
@@ -186,7 +216,14 @@ public class EsmNavigatorLabelProvider
         if (element instanceof DataFeatureReference) {
             DataFeatureReference ref = (DataFeatureReference) element;
             if (ref.getMember() != null && ref.getMember().getName() != null) {
-                return ref.getMember().getName() + " : " + typeName;
+                String prefix = "";
+                if (ref.getMember() instanceof DataMember) {
+                    DataMember dm = (DataMember) ref.getMember();
+                    if (dm.getMemberType() == MemberType.DERIVED) {
+                        prefix = "/";
+                    }
+                }
+                return prefix + ref.getMember().getName() + " : " + typeName;
             }
             return typeName;
         }
@@ -195,7 +232,11 @@ public class EsmNavigatorLabelProvider
         if (element instanceof RelationFeatureReference) {
             RelationFeatureReference ref = (RelationFeatureReference) element;
             if (ref.getMember() != null && ref.getMember().getName() != null) {
-                return ref.getMember().getName() + " : " + typeName;
+                String prefix = "";
+                if (ref.getMember().getMemberType() == MemberType.DERIVED) {
+                    prefix = "/";
+                }
+                return prefix + ref.getMember().getName() + " : " + typeName;
             }
             return typeName;
         }
@@ -405,15 +446,29 @@ public class EsmNavigatorLabelProvider
         }
         if (element instanceof DataMember) {
             DataMember dm = (DataMember) element;
-            if (dm.isIsQuery()) {
-                return "icons/derivedattribute.gif";
+            if (dm.getMemberType() == MemberType.DERIVED || dm.isIsQuery()) {
+                return "icons/attribute_ro.png";
             }
             return "icons/attribute.png";
         }
         if (element instanceof OneWayRelationMember) {
+            OneWayRelationMember rel = (OneWayRelationMember) element;
+            if (rel.getMemberType() == MemberType.DERIVED) {
+                if (rel.isAggregation()) {
+                    return "icons/derived-aggregation.png";
+                }
+                return "icons/derived-association.png";
+            }
             return "icons/one-to-one-1-dir.png";
         }
         if (element instanceof TwoWayRelationMember) {
+            TwoWayRelationMember rel = (TwoWayRelationMember) element;
+            if (rel.getMemberType() == MemberType.DERIVED) {
+                if (rel.isAggregation()) {
+                    return "icons/derived-aggregation.png";
+                }
+                return "icons/derived-association.png";
+            }
             return "icons/one-to-one-2-dir.png";
         }
         if (element instanceof EnumerationType) {
@@ -497,9 +552,32 @@ public class EsmNavigatorLabelProvider
 
         // Reference elements
         if (element instanceof DataFeatureReference) {
+            DataFeatureReference ref = (DataFeatureReference) element;
+            if (ref.getMember() instanceof DataMember) {
+                DataMember dm = (DataMember) ref.getMember();
+                if (
+                    dm.getMemberType() == MemberType.DERIVED || dm.isIsQuery()
+                ) {
+                    return "icons/attribute_ro.png";
+                }
+            }
             return "icons/attribute.png";
         }
         if (element instanceof RelationFeatureReference) {
+            RelationFeatureReference ref = (RelationFeatureReference) element;
+            RelationFeature member = ref.getMember();
+            if (
+                member != null && member.getMemberType() == MemberType.DERIVED
+            ) {
+                // Use derived icons based on aggregation/association
+                if (member.isAggregation()) {
+                    return "icons/derived-aggregation.png";
+                }
+                return "icons/derived-association.png";
+            }
+            if (member instanceof TwoWayRelationMember) {
+                return "icons/one-to-one-2-dir.png";
+            }
             return "icons/one-to-one-1-dir.png";
         }
         if (element instanceof OperationReference) {

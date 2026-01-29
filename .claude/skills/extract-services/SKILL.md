@@ -1,5 +1,5 @@
 ---
-name: Extract Services Methods
+name: extract-services
 description: Extract Java service methods from Services.java and map them to AQL usage in odesign files
 ---
 

@@ -6390,10 +6390,13 @@ public class EsmUtils {
     }
 
     /**
-     * Checks if an EObject's container is a TransferObjectType.
+     * Checks if an EObject's container is a TransferObjectType (but not EntityType).
      */
     public static boolean isInTransferObjectType(EObject self) {
-        return self.eContainer() instanceof TransferObjectType;
+        return (
+            self.eContainer() instanceof TransferObjectType &&
+            !(self.eContainer() instanceof EntityType)
+        );
     }
 
     /**

@@ -1,6 +1,6 @@
 ---
-name: Extract AQL Expressions
-description: Extract AQL (Acceleo Query Language) expressions from Sirius odesign files
+name: extract-aql
+description: Extract AQL (Acceleo Query Language) expressions from Sirius odesign files for analysis
 ---
 
 # Extract AQL Expressions from Odesign Files

@@ -140,6 +140,9 @@
             <actionExtension
                     pattern="hu.blackbelt.judo.meta.esm.designer.openClosedProjectAction"
                 />
+            <actionExtension
+                    pattern="hu.blackbelt.judo.meta.esm.designer.contextMenuAction"
+                />
          </includes>
       </viewerActionBinding>
    </extension>
@@ -154,6 +157,53 @@
             <or>
                <instanceof value="org.eclipse.core.resources.IProject" />
                <adapt type="org.eclipse.core.resources.IProject" />
+            </or>
+         </enablement>
+      </actionProvider>
+      <!-- Context menu action provider for ESM model elements -->
+      <actionProvider
+            id="hu.blackbelt.judo.meta.esm.designer.contextMenuAction"
+            class="hu.blackbelt.judo.meta.esm.designer.EsmContextMenuActionProvider"
+        >
+         <enablement>
+            <or>
+               <instanceof value="hu.blackbelt.judo.meta.esm.namespace.Model" />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.namespace.Package"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.accesspoint.ActorType"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.TransferObjectType"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.EntityType"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.type.EnumerationType"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.namespace.Annotation"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.designer.VirtualFolderNode"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.DataMember"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.operation.Operation"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.type.EnumerationMember"
+                    />
             </or>
          </enablement>
       </actionProvider>

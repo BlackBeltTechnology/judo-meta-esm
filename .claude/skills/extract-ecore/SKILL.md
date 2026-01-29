@@ -1,5 +1,5 @@
 ---
-name: Extract Ecore Model Elements
+name: extract-ecore
 description: Extract model elements (classes, attributes, references, operations) from EMF Ecore metamodel files
 ---
 
