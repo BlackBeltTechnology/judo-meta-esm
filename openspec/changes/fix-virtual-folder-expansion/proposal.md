@@ -144,6 +144,13 @@ Multiple attempts to integrate VirtualFolderNode into EMF's adapter system (Noti
 10. ✅ Mapped TransferObject should use the correct icon (different from unmapped)
 11. ✅ Mapped TransferObject label should show the mapped entity's fully qualified name
 12. ✅ Virtual folder labels (Attributes, Relations, Operations) should be displayed in **bold**
+13. ✅ Enum and Package names should be displayed in **bold**
+14. ✅ FQN in labels should exclude model name (only package hierarchy)
+15. ✅ Entity labels should show generalized class FQN (e.g., "EntityName extends Package::ParentEntity")
+16. ✅ Children order: Structure (Generalizations), Pages (View, Form, Table), then virtual folders
+17. ✅ Mapping element should be hidden from tree (not displayed)
+18. ✅ View, Form, Table (Pages) names should be displayed in **bold**
+19. ✅ Self-referencing inherited relations should be hidden from tree
 
 ## Files Modified
 

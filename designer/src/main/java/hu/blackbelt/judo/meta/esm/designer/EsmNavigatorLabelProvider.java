@@ -13,6 +13,7 @@ import hu.blackbelt.judo.meta.esm.operation.OperationReference;
 import hu.blackbelt.judo.meta.esm.structure.DataFeatureReference;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.Generalization;
 import hu.blackbelt.judo.meta.esm.structure.Mapping;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.RelationFeatureReference;
@@ -76,6 +77,14 @@ public class EsmNavigatorLabelProvider
     implements ILabelProvider, IStyledLabelProvider
 {
 
+    private static final boolean DEBUG = true;
+
+    private static void debug(String message) {
+        if (DEBUG) {
+            System.out.println("[ESM-NAV-LABEL] " + message);
+        }
+    }
+
     private static final Styler BOLD_STYLER = new Styler() {
         @Override
         public void applyStyles(TextStyle textStyle) {
@@ -118,6 +127,29 @@ public class EsmNavigatorLabelProvider
             typeName = typeName.substring(0, typeName.length() - 4);
         }
         typeName = typeName.replaceAll("([a-z])([A-Z])", "$1 $2");
+
+        // Handle EntityType with generalizations - show generalized class FQN
+        if (element instanceof EntityType) {
+            EntityType et = (EntityType) element;
+            String name = et.getName();
+            if (!et.getGeneralizations().isEmpty()) {
+                // Get first generalization target's FQN
+                Generalization gen = et.getGeneralizations().get(0);
+                if (gen.getTarget() != null) {
+                    String superFqn = getFullyQualifiedName(
+                        (NamedElement) gen.getTarget()
+                    );
+                    if (name != null && !name.isEmpty()) {
+                        return name + " extends " + superFqn;
+                    }
+                    return typeName + " extends " + superFqn;
+                }
+            }
+            if (name != null && !name.isEmpty()) {
+                return name + " : " + typeName;
+            }
+            return typeName;
+        }
 
         // Handle TransferObjectType with mapping - show mapped entity FQN
         if (element instanceof TransferObjectType) {
@@ -204,11 +236,18 @@ public class EsmNavigatorLabelProvider
 
     @Override
     public StyledString getStyledText(Object element) {
+        debug("getStyledText called for: " + element.getClass().getName());
+        Object unwrapped = unwrap(element);
+        debug(
+            "  unwrapped to: " +
+                (unwrapped != null ? unwrapped.getClass().getName() : "null")
+        );
+
         String text = getText(element);
         StyledString styledString = new StyledString();
 
         // Apply bold styling for specific element types
-        if (shouldBeBold(element)) {
+        if (shouldBeBold(unwrapped)) {
             // For elements with " : " or " -> ", only make the name part bold
             int separatorIndex = text.indexOf(" : ");
             if (separatorIndex == -1) {
@@ -235,16 +274,79 @@ public class EsmNavigatorLabelProvider
      * Determines if an element's label should be displayed in bold.
      */
     private boolean shouldBeBold(Object element) {
+        if (element == null) {
+            return false;
+        }
         return (
             element instanceof EntityType ||
             element instanceof TransferObjectType ||
             element instanceof ActorType ||
+            element instanceof EnumerationType ||
+            element instanceof Package ||
+            element instanceof TransferObjectView ||
+            element instanceof TransferObjectForm ||
+            element instanceof TransferObjectTable ||
             element instanceof VirtualFolderNode
         );
     }
 
     /**
+     * Unwraps an element if it's wrapped by an adapter or wrapper class.
+     * This handles cases where Sirius wraps model elements.
+     */
+    private Object unwrap(Object element) {
+        if (element == null) {
+            return null;
+        }
+
+        // If already an ESM type, return as-is
+        if (
+            element instanceof EntityType ||
+            element instanceof TransferObjectType ||
+            element instanceof ActorType ||
+            element instanceof EnumerationType ||
+            element instanceof Package ||
+            element instanceof TransferObjectView ||
+            element instanceof TransferObjectForm ||
+            element instanceof TransferObjectTable ||
+            element instanceof VirtualFolderNode
+        ) {
+            return element;
+        }
+
+        // Try to get the underlying EObject via IAdaptable
+        if (element instanceof org.eclipse.core.runtime.IAdaptable) {
+            Object adapted = (
+                (org.eclipse.core.runtime.IAdaptable) element
+            ).getAdapter(org.eclipse.emf.ecore.EObject.class);
+            if (adapted != null) {
+                debug(
+                    "  -> Adapted via IAdaptable to: " +
+                        adapted.getClass().getName()
+                );
+                return adapted;
+            }
+        }
+
+        // Try Platform adapter manager
+        Object adapted =
+            org.eclipse.core.runtime.Platform.getAdapterManager().getAdapter(
+                element,
+                org.eclipse.emf.ecore.EObject.class
+            );
+        if (adapted != null) {
+            debug(
+                "  -> Adapted via Platform to: " + adapted.getClass().getName()
+            );
+            return adapted;
+        }
+
+        return element;
+    }
+
+    /**
      * Gets the fully qualified name of a NamedElement by traversing its package hierarchy.
+     * Excludes the model name - only includes package hierarchy.
      */
     private String getFullyQualifiedName(NamedElement element) {
         if (element == null) {
@@ -254,7 +356,7 @@ public class EsmNavigatorLabelProvider
         StringBuilder fqn = new StringBuilder();
         fqn.append(element.getName() != null ? element.getName() : "");
 
-        // Traverse up the containment hierarchy to build FQN
+        // Traverse up the containment hierarchy to build FQN (excluding Model)
         org.eclipse.emf.ecore.EObject container = element.eContainer();
         while (container != null) {
             if (container instanceof Package) {
@@ -262,11 +364,10 @@ public class EsmNavigatorLabelProvider
                 if (pkg.getName() != null && !pkg.getName().isEmpty()) {
                     fqn.insert(0, pkg.getName() + "::");
                 }
-            } else if (container instanceof Model) {
-                Model model = (Model) container;
-                if (model.getName() != null && !model.getName().isEmpty()) {
-                    fqn.insert(0, model.getName() + "::");
-                }
+            }
+            // Stop at Model - don't include model name in FQN
+            if (container instanceof Model) {
+                break;
             }
             container = container.eContainer();
         }

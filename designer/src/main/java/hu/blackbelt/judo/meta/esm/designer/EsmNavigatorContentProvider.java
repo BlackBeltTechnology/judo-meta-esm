@@ -72,29 +72,105 @@ public class EsmNavigatorContentProvider
                 currentChildren.size()
         );
 
-        // For TransferObjectType or EntityType, replace attributes/relations/operations with virtual folders
-        if (
-            parent instanceof TransferObjectType || parent instanceof EntityType
-        ) {
-            // Remove direct attribute, relation, and operation children - they will be in folders
-            Iterator iter = currentChildren.iterator();
-            while (iter.hasNext()) {
-                Object child = iter.next();
+        // For TransferObjectType, reorder children: Structure, Pages, then virtual folders
+        if (parent instanceof TransferObjectType) {
+            TransferObjectType tot = (TransferObjectType) parent;
+
+            // Collect non-feature children (Structure and Pages)
+            List<Object> structureAndPages = new ArrayList<>();
+            List<Object> toRemove = new ArrayList<>();
+
+            for (Object child : currentChildren) {
                 if (
                     child instanceof DataMember ||
                     child instanceof OneWayRelationMember ||
                     child instanceof TwoWayRelationMember ||
                     child instanceof Operation
                 ) {
-                    debug(
-                        "  -> Removing direct child: " +
-                            child.getClass().getSimpleName()
-                    );
-                    iter.remove();
+                    // Remove feature children - they go in virtual folders
+                    toRemove.add(child);
+                }
+            }
+            currentChildren.removeAll(toRemove);
+
+            // Save remaining children (Mapping, Generalizations, View, Form, Table)
+            List<Object> remaining = new ArrayList<>(currentChildren);
+            currentChildren.clear();
+
+            // Re-add in correct order: Structure first (Generalizations only, Mapping is hidden)
+            for (Object child : remaining) {
+                if (
+                    child instanceof
+                        hu.blackbelt.judo.meta.esm.structure.Generalization
+                ) {
+                    currentChildren.add(child);
                 }
             }
 
-            // Add virtual folders
+            // Then Pages (View, Form, Table)
+            for (Object child : remaining) {
+                if (
+                    child instanceof
+                        hu.blackbelt.judo.meta.esm.ui.TransferObjectView ||
+                    child instanceof
+                        hu.blackbelt.judo.meta.esm.ui.TransferObjectForm ||
+                    child instanceof
+                        hu.blackbelt.judo.meta.esm.ui.TransferObjectTable
+                ) {
+                    currentChildren.add(child);
+                }
+            }
+
+            // Finally virtual folders (Attributes, Relations, Operations)
+            List<VirtualFolderNode> folders =
+                VirtualFolderNode.createFoldersFor(parent);
+            for (VirtualFolderNode folder : folders) {
+                debug("  -> Adding virtual folder: " + folder.getFolderType());
+                currentChildren.add(folder);
+            }
+        }
+        // For EntityType, reorder children: Structure first, then virtual folders
+        else if (parent instanceof EntityType) {
+            // Collect non-feature children
+            List<Object> toRemove = new ArrayList<>();
+
+            for (Object child : currentChildren) {
+                if (
+                    child instanceof DataMember ||
+                    child instanceof OneWayRelationMember ||
+                    child instanceof TwoWayRelationMember ||
+                    child instanceof Operation
+                ) {
+                    toRemove.add(child);
+                }
+            }
+            currentChildren.removeAll(toRemove);
+
+            // Save remaining children (Generalizations)
+            List<Object> remaining = new ArrayList<>(currentChildren);
+            currentChildren.clear();
+
+            // Re-add in correct order: Structure first (Generalizations)
+            for (Object child : remaining) {
+                if (
+                    child instanceof
+                        hu.blackbelt.judo.meta.esm.structure.Generalization
+                ) {
+                    currentChildren.add(child);
+                }
+            }
+
+            // Add any other remaining children
+            for (Object child : remaining) {
+                if (
+                    !(child instanceof
+                            hu.blackbelt.judo.meta.esm.structure.Generalization)
+                ) {
+                    currentChildren.add(child);
+                }
+            }
+
+            // Finally virtual folders (Attributes, Relations, Operations)
             List<VirtualFolderNode> folders =
                 VirtualFolderNode.createFoldersFor(parent);
             for (VirtualFolderNode folder : folders) {
@@ -261,18 +337,10 @@ public class EsmNavigatorContentProvider
             TransferObjectType tot = (TransferObjectType) parentElement;
             List<Object> children = new ArrayList<>();
 
-            // Add mapping if present
-            if (tot.getMapping() != null) {
-                children.add(tot.getMapping());
-            }
-
-            // Add generalizations
+            // Structure: generalizations first (Mapping is hidden from tree)
             children.addAll(tot.getGeneralizations());
 
-            // Add virtual folders for features
-            children.addAll(VirtualFolderNode.createFoldersFor(tot));
-
-            // Add UI elements
+            // Pages: UI elements (View, Form, Table)
             if (tot.getView() != null) {
                 children.add(tot.getView());
             }
@@ -282,6 +350,9 @@ public class EsmNavigatorContentProvider
             if (tot.getTable() != null) {
                 children.add(tot.getTable());
             }
+
+            // Virtual folders for features (Attributes, Relations, Operations)
+            children.addAll(VirtualFolderNode.createFoldersFor(tot));
 
             debug(
                 "  -> TransferObjectType returning " +

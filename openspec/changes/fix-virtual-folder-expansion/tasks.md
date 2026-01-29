@@ -120,18 +120,49 @@ The investigation revealed that Sirius uses `IPipelinedTreeContentProvider2` for
 - [x] Make "Relations" folder label display in **bold**
 - [x] Make "Operations" folder label display in **bold**
 
+### Task 4.4: Additional Bold Labels
+- [x] Make Enum names display in **bold**
+- [x] Make Package names display in **bold**
+- [x] Make View, Form, Table (Pages) names display in **bold**
+
+### Task 4.5: FQN and Label Improvements
+- [x] FQN excludes model name (only package hierarchy)
+- [x] Entity labels show generalized class FQN (e.g., "EntityName extends Package::ParentEntity")
+
+## Phase 5: Tree Structure Improvements
+
+### Task 5.1: Children Ordering
+- [x] Structure elements (Generalizations) appear first
+- [x] Pages (View, Form, Table) appear after Structure
+- [x] Virtual folders (Attributes, Relations, Operations) appear last
+
+### Task 5.2: Hidden Elements
+- [x] Mapping element hidden from tree (not displayed as child)
+- [x] Self-referencing inherited relations hidden from tree
+
 ### Implementation Details
 
 **Bold Labels** - Implemented `IStyledLabelProvider` interface in `EsmNavigatorLabelProvider`:
 - Added `getStyledText()` method that returns `StyledString` with bold styling
 - Created `BOLD_STYLER` that applies bold font via `getBoldFont()` helper
-- Elements with bold names: EntityType, TransferObjectType, ActorType, VirtualFolderNode
-- Only the name portion is bold (before " : " or " -> " separator)
+- Elements with bold names: EntityType, TransferObjectType, ActorType, EnumerationType, Package, TransferObjectView, TransferObjectForm, TransferObjectTable, VirtualFolderNode
+- Only the name portion is bold (before " : ", " -> ", or " extends " separator)
 
 **Mapped TransferObject Label** - Shows entity FQN using " -> " notation:
-- Format: `TransferObjectName -> Model::Package::EntityName`
-- `getFullyQualifiedName()` traverses containment hierarchy to build FQN
+- Format: `TransferObjectName -> Package::EntityName` (model name excluded)
+- `getFullyQualifiedName()` traverses containment hierarchy to build FQN (stops at Model)
+
+**Entity Label** - Shows generalized class FQN using " extends " notation:
+- Format: `EntityName extends Package::ParentEntity`
 
 **Icons** - Already correctly configured:
 - Mapped: `icons/mappedtransferobject.png`
 - Unmapped: `icons/unmappedtransferobject.png`
+
+**Children Ordering** - Updated `getPipelinedChildren()` in `EsmNavigatorContentProvider`:
+- Clears and rebuilds children set in correct order
+- Structure (Generalizations) → Pages (View, Form, Table) → Virtual folders
+
+**Hidden Elements**:
+- Mapping: Filtered out in `getPipelinedChildren()` 
+- Self-referencing inherited relations: Filtered in `VirtualFolderNode.getRelations()` via `isSelfReferencingInherited()`

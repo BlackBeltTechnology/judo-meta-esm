@@ -1,7 +1,9 @@
 package hu.blackbelt.judo.meta.esm.designer;
 
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
+import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
 /*-
  * #%L
  * Judo :: Esm :: Model :: Sirius Designer eclipse plugin
@@ -136,11 +138,56 @@ public class VirtualFolderNode extends ItemProvider implements IAdaptable {
 
     private Collection<?> getRelations() {
         if (parentObject instanceof TransferObjectType) {
-            return ((TransferObjectType) parentObject).getRelations();
+            TransferObjectType tot = (TransferObjectType) parentObject;
+            // Filter out self-referencing inherited relations
+            return tot
+                .getRelations()
+                .stream()
+                .filter(r -> !isSelfReferencingInherited(r, tot))
+                .collect(java.util.stream.Collectors.toList());
         } else if (parentObject instanceof EntityType) {
-            return ((EntityType) parentObject).getRelations();
+            EntityType et = (EntityType) parentObject;
+            // Filter out self-referencing inherited relations
+            return et
+                .getRelations()
+                .stream()
+                .filter(r -> !isSelfReferencingInherited(r, et))
+                .collect(java.util.stream.Collectors.toList());
         }
         return Collections.emptyList();
+    }
+
+    /**
+     * Checks if a relation is an inherited self-reference (target points back to the container type).
+     */
+    private boolean isSelfReferencingInherited(
+        Object relation,
+        Object container
+    ) {
+        Object target = null;
+        Object relationContainer = null;
+
+        if (relation instanceof OneWayRelationMember) {
+            OneWayRelationMember r = (OneWayRelationMember) relation;
+            target = r.getTarget();
+            relationContainer = r.eContainer();
+        } else if (relation instanceof TwoWayRelationMember) {
+            TwoWayRelationMember r = (TwoWayRelationMember) relation;
+            target = r.getTarget();
+            relationContainer = r.eContainer();
+        }
+
+        // If the relation's container is not the same as our parent, it's inherited
+        // AND if the target is the same as our container, it's a self-reference
+        if (
+            relationContainer != null &&
+            relationContainer != container &&
+            target == container
+        ) {
+            return true;
+        }
+
+        return false;
     }
 
     private Collection<?> getOperations() {
