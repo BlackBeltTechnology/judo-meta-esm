@@ -2,7 +2,7 @@
 
 ## Architecture Overview
 
-### Current Tree Structure
+### Current Tree Structure (Before)
 ```
 TransferObjectType
 ├── Mapping
@@ -16,7 +16,7 @@ TransferObjectType
 └── TransferObjectTable
 ```
 
-### Desired Tree Structure
+### Implemented Tree Structure (After)
 ```
 TransferObjectType
 ├── Mapping
@@ -33,173 +33,178 @@ TransferObjectType
 └── TransferObjectTable
 ```
 
-## Component Analysis
+## Implemented Solution: Pipelined Content Provider
 
-### Sirius Model Explorer Stack
+### Component Stack
 
 ```
-┌─────────────────────────────────────────┐
-│         ModelExplorerView               │  (extends CommonNavigator)
-├─────────────────────────────────────────┤
-│         CommonViewer                    │  (tree viewer)
-├─────────────────────────────────────────┤
-│    AdapterFactoryContentProvider        │  (content/label provider)
-├─────────────────────────────────────────┤
-│       ComposedAdapterFactory            │  (adapter routing)
-├─────────────────────────────────────────┤
-│    EsmItemProviderAdapterFactory        │  (our factory - registered)
-│    ReflectiveItemProviderAdapterFactory │  (fallback)
-│    Other registered factories...        │
-└─────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────┐
+│            ModelExplorerView                         │  (Sirius Common Navigator)
+├─────────────────────────────────────────────────────┤
+│            CommonViewer                              │  (tree viewer)
+├─────────────────────────────────────────────────────┤
+│   EsmNavigatorContentProvider (ours)                 │  IPipelinedTreeContentProvider2
+│   ↓ intercepts and injects virtual folders           │
+├─────────────────────────────────────────────────────┤
+│   SiriusCommonContentProvider (upstream)             │  (Sirius content provider)
+├─────────────────────────────────────────────────────┤
+│   AdapterFactoryContentProvider                      │  (EMF content provider)
+├─────────────────────────────────────────────────────┤
+│   ComposedAdapterFactory                             │  (adapter routing)
+└─────────────────────────────────────────────────────┘
 ```
 
-### Adapter Factory Routing Logic
+### Key Components
+
+#### 1. EsmNavigatorContentProvider
+
+Implements `IPipelinedTreeContentProvider2` to intercept content requests from the Common Navigator Framework:
+
+- **`getPipelinedChildren(parent, currentChildren)`**: Intercepts children requests
+  - For TransferObjectType/EntityType: Removes DataMember, Relation, Operation elements and adds virtual folders
+  - For VirtualFolderNode: Returns the folder's children from the model
+  - For other elements: Passes through unchanged
+
+- **`getPipelinedParent(object, suggestedParent)`**: Returns correct parent
+  - For children of virtual folders: Returns the virtual folder
+  - For virtual folders: Returns the parent type
+  - Otherwise: Returns suggested parent
+
+- **`hasChildren(element)`**: Returns true for virtual folders with children
+
+- **`interceptRefresh/interceptUpdate`**: Pass-through (sorting refresh handled separately)
+
+#### 2. VirtualFolderNode
+
+Extends EMF's `ItemProvider` class for EMF integration:
+
+- **Fields**: `parentType` (EObject), `folderType` (enum), child supplier function
+- **`getChildren()`**: Returns children dynamically from the model (not cached)
+- **`hasChildren()`**: Returns true if non-empty
+- **`equals()/hashCode()`**: Based on parent and folder type for tree operations
+- **`getAdapter()`**: Returns PropertySource adapter to prevent Properties view errors
+
+#### 3. EsmNavigatorLabelProvider
+
+Provides labels and icons for virtual folders:
+
+- **`getText(element)`**: Returns "Attributes", "Relations", "Operations"
+- **`getImage(element)`**: Returns folder icons from plugin resources
+
+#### 4. SortModelActionDelegate (Refresh Integration)
+
+After sorting model elements, refreshes the Model Explorer:
 
 ```java
-// ComposedAdapterFactory.adapt(Object object, Object type)
-1. if (object instanceof EObject) {
-     String nsURI = ((EObject)object).eClass().getEPackage().getNsURI();
-     AdapterFactory factory = getFactoryForPackage(nsURI);
-     return factory.adapt(object, type);
-   }
+@Override
+void process(IAction action, EsmModelResolver modelResolver) {
+    // Execute sort in transaction
+    domain.getCommandStack().execute(new RecordingCommand(domain) {
+        @Override
+        protected void doExecute() {
+            EsmUtils.sortModelElements(model);
+        }
+    });
 
-2. if (object instanceof Notifier) {
-     // Check eAdapters() for existing adapter
-     Adapter existing = EcoreUtil.getExistingAdapter((Notifier)object, type);
-     if (existing != null) return existing;
-     
-     // Route by package (but Notifier without EObject has no package!)
-     // Falls through to...
-   }
+    // Refresh Model Explorer after transaction commits
+    PlatformUI.getWorkbench().getDisplay().asyncExec(() -> {
+        refreshModelExplorer();
+    });
+}
 
-3. // Iterate all registered factories
-   for (AdapterFactory factory : factories) {
-     Object adapter = factory.adapt(object, type);
-     if (adapter != null) return adapter;
-   }
+private void refreshModelExplorer() {
+    IViewPart viewPart = PlatformUI.getWorkbench()
+        .getActiveWorkbenchWindow()
+        .getActivePage()
+        .showView(MODEL_EXPLORER_VIEW_ID);
 
-4. return null;  // No adapter found
-```
-
-**Problem Point**: Step 3 should find our factory, but either:
-- Sirius uses a different `ComposedAdapterFactory` instance
-- Our factory's `adapt(Object, Object)` method isn't returning the right thing
-- Something else in the chain is short-circuiting
-
-## Technical Investigation Needed
-
-### Question 1: Which ComposedAdapterFactory?
-
-Sirius Model Explorer may use:
-- A global `ComposedAdapterFactory` from registry
-- A session-specific factory
-- A view-specific factory
-- Something created internally by `CommonNavigator`
-
-**Investigation**: Add logging to trace factory creation and usage.
-
-### Question 2: ContentProvider Chain
-
-`CommonNavigator` uses the Common Navigator Framework which can have multiple content providers. Need to understand:
-- Which content providers are active for the Model Explorer view?
-- In what order are they consulted?
-- Does Sirius's content provider handle all objects?
-
-**Investigation**: Check Sirius plugin.xml for navigator content extensions.
-
-### Question 3: Adapter Lookup Path
-
-When `hasChildren(virtualFolder)` is called:
-1. What content provider receives the call?
-2. Does it call `adapterFactory.adapt()`?
-3. If yes, which factory is queried?
-4. What does `adapt()` return?
-
-**Investigation**: Step through debugger or add trace logging.
-
-## Potential Solutions
-
-### Solution A: Synthetic EPackage for Virtual Folders
-
-Create a dynamic EPackage/EClass at runtime for VirtualFolderNode:
-
-```java
-// During plugin activation
-EPackage virtualPkg = EcoreFactory.eINSTANCE.createEPackage();
-virtualPkg.setNsURI("http://blackbelt.hu/judo/meta/esm/virtualfolder");
-virtualPkg.setNsPrefix("vf");
-
-EClass virtualFolderClass = EcoreFactory.eINSTANCE.createEClass();
-virtualFolderClass.setName("VirtualFolder");
-virtualPkg.getEClassifiers().add(virtualFolderClass);
-
-// Register with global registry
-EPackage.Registry.INSTANCE.put(virtualPkg.getNsURI(), virtualPkg);
-
-// Register our adapter factory for this package
-// ... via extension point or programmatically
-```
-
-**Pros**: Works with EMF routing
-**Cons**: Complex, requires VirtualFolderNode to be an EObject
-
-### Solution B: Custom Sirius Session Listener
-
-Hook into Sirius session to get the actual `ComposedAdapterFactory` and add our factory:
-
-```java
-public class EsmSessionListener implements SessionManagerListener {
-    @Override
-    public void notifyAddSession(Session session) {
-        // Find the ACTUAL adapter factory Sirius uses
-        // This might require reflection or internal API access
-        ComposedAdapterFactory factory = findSiriusAdapterFactory(session);
-        factory.addAdapterFactory(new EsmItemProviderAdapterFactory());
-    }
+    IHandlerService handlerService = viewPart.getSite().getService(IHandlerService.class);
+    handlerService.executeCommand("org.eclipse.ui.file.refresh", null);
 }
 ```
 
-**Pros**: Direct injection
-**Cons**: Depends on finding the right factory instance
-
-### Solution C: Replace Content Provider
-
-Provide our own content provider that completely handles ESM model elements:
+### Plugin.xml Configuration
 
 ```xml
 <extension point="org.eclipse.ui.navigator.navigatorContent">
-   <navigatorContent
-         id="hu.blackbelt.esm.content"
-         contentProvider="EsmContentProvider"
-         priority="highest"
-         activeByDefault="true">
-      <triggerPoints>
-         <instanceof value="org.eclipse.sirius.ui.tools.internal.views.common.navigator.SiriusCommonContentProvider"/>
-      </triggerPoints>
-   </navigatorContent>
+    <navigatorContent
+        id="hu.blackbelt.judo.meta.esm.designer.navigatorContent"
+        name="ESM Model Content"
+        contentProvider="hu.blackbelt.judo.meta.esm.designer.EsmNavigatorContentProvider"
+        labelProvider="hu.blackbelt.judo.meta.esm.designer.EsmNavigatorLabelProvider"
+        priority="highest"
+        activeByDefault="true">
+        <triggerPoints>
+            <instanceof value="hu.blackbelt.judo.meta.esm.structure.TransferObjectType"/>
+            <instanceof value="hu.blackbelt.judo.meta.esm.structure.EntityType"/>
+            <instanceof value="hu.blackbelt.judo.meta.esm.designer.VirtualFolderNode"/>
+        </triggerPoints>
+        <possibleChildren>
+            <instanceof value="hu.blackbelt.judo.meta.esm.designer.VirtualFolderNode"/>
+            <instanceof value="hu.blackbelt.judo.meta.esm.structure.DataMember"/>
+            <instanceof value="hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember"/>
+            <instanceof value="hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember"/>
+            <instanceof value="hu.blackbelt.judo.meta.esm.operation.Operation"/>
+        </possibleChildren>
+    </navigatorContent>
+    
+    <viewerContentBinding viewerId="org.eclipse.sirius.ui.tools.views.model.explorer">
+        <includes>
+            <contentExtension pattern="hu.blackbelt.judo.meta.esm.designer.navigatorContent"/>
+        </includes>
+    </viewerContentBinding>
 </extension>
 ```
 
-**Pros**: Full control
-**Cons**: Need to handle ALL content, not just virtual folders
+## Design Decisions
 
-### Solution D: Sirius Extension Point
+### Why Pipelined Content Provider?
 
-Check if Sirius has specific extension points for customizing Model Explorer content.
+After investigation, we found:
+1. Sirius uses its own `ComposedAdapterFactory` that we cannot easily inject into
+2. `IPipelinedTreeContentProvider2` is the official Eclipse Common Navigator extension point
+3. It allows intercepting and modifying content from upstream providers without replacing them
+4. Priority "highest" ensures our provider runs first
 
-**Investigation needed**: Review Sirius documentation and plugin.xml schema.
+### Why Dynamic Children in VirtualFolderNode?
 
-## Recommended Next Steps
+Initial attempts cached children, but this caused issues after sorting:
+- Model order changed but cached children remained in old order
+- Tree didn't update to show new sort order
 
-1. **Debug First**: Add trace logging to understand the exact flow when clicking on a virtual folder
-2. **Find the Factory**: Identify which `ComposedAdapterFactory` instance Sirius Model Explorer uses
-3. **Test Direct Injection**: If we can find the factory, test adding our factory directly
-4. **Consider Sirius Grouping**: Evaluate if Sirius's built-in grouping feature can solve this
+Solution: `getChildren()` returns a fresh collection from the model each time, ensuring current order is always displayed.
 
-## Risk Assessment
+### Why Execute Refresh Command?
 
-| Risk | Impact | Mitigation |
-|------|--------|------------|
-| Sirius internal API changes | High | Pin Sirius version, add tests |
-| Performance with large models | Medium | Lazy loading, caching |
-| Conflict with other extensions | Low | Careful priority configuration |
+Tried several approaches:
+1. **`viewer.refresh()`**: Didn't work - tree viewer not accessible
+2. **`interceptRefresh`/`interceptUpdate`**: Performance issues with full refresh
+3. **Eclipse refresh command**: Works perfectly - same as manual F5 or right-click Refresh
+
+The `org.eclipse.ui.file.refresh` command is the standard Eclipse way to refresh views.
+
+## Investigation History
+
+### Failed Approaches
+
+1. **EMF Adapter Factory Injection**: Sirius uses its own factory chain
+2. **Synthetic EPackage**: Too complex, requires VirtualFolderNode to be an EObject
+3. **Custom Notifier Implementation**: ComposedAdapterFactory routing doesn't work for non-EObjects
+4. **Session Listener Injection**: Couldn't find the right factory instance
+5. **Debounced/Targeted Refresh**: Performance issues or refresh targets didn't contain expected elements
+
+### Key Finding
+
+The critical insight was that `IPipelinedTreeContentProvider2` is designed exactly for this use case - intercepting and modifying tree content in the Common Navigator Framework. Once we implemented it correctly with proper `triggerPoints` and `possibleChildren` configuration, virtual folders worked as expected.
+
+## Files Modified
+
+| File | Purpose |
+|------|---------|
+| `EsmNavigatorContentProvider.java` | Pipelined content provider |
+| `EsmNavigatorLabelProvider.java` | Labels and icons |
+| `VirtualFolderNode.java` | Virtual folder node |
+| `SortModelActionDelegate.java` | Refresh after sort |
+| `OpenClosedProjectActionProvider.java` | Double-click handler |
+| `plugin.xml` | Extension point registration |
+| `MANIFEST.MF` | Dependencies |

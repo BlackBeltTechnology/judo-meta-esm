@@ -3,85 +3,103 @@
 ## Phase 1: Investigation & Debugging
 
 ### Task 1.1: Add Debug Logging to Adapter Factory
-- [ ] Add logging to `EsmItemProviderAdapterFactory.adapt()` methods
-- [ ] Log when `isFactoryForType()` is called and what it returns
-- [ ] Log when adapters are created for `VirtualFolderNode`
-- [ ] Rebuild and test to see if our factory is even being called
+- [x] Add logging to `EsmItemProviderAdapterFactory.adapt()` methods
+- [x] Log when `isFactoryForType()` is called and what it returns
+- [x] Log when adapters are created for `VirtualFolderNode`
+- [x] Rebuild and test to see if our factory is even being called
 
 ### Task 1.2: Trace Sirius Content Provider Chain
-- [ ] Find Sirius's plugin.xml and identify navigator content extensions
-- [ ] Identify which content provider class Sirius uses for Model Explorer
-- [ ] Check if it extends `AdapterFactoryContentProvider` or uses something else
-- [ ] Document the content provider hierarchy
+- [x] Find Sirius's plugin.xml and identify navigator content extensions
+- [x] Identify which content provider class Sirius uses for Model Explorer
+- [x] Check if it extends `AdapterFactoryContentProvider` or uses something else
+- [x] Document the content provider hierarchy
+
+**Finding:** Sirius uses `IPipelinedTreeContentProvider2` which allows intercepting content from upstream providers. This is the correct extension point for adding virtual folders.
 
 ### Task 1.3: Identify the ComposedAdapterFactory Instance
-- [ ] Add breakpoint/logging in `JudoResourceAdapterSessionListener`
-- [ ] Trace which `ComposedAdapterFactory` instances exist
-- [ ] Determine if the factory we inject is the one Sirius uses
-- [ ] Find where Sirius creates its adapter factory
+- [x] Add breakpoint/logging in `JudoResourceAdapterSessionListener`
+- [x] Trace which `ComposedAdapterFactory` instances exist
+- [x] Determine if the factory we inject is the one Sirius uses
+- [x] Find where Sirius creates its adapter factory
+
+**Finding:** Sirius manages its own adapter factory chain. The pipelined content provider approach bypasses the need to inject into Sirius's factory.
 
 ### Task 1.4: Test hasChildren Call Path
-- [ ] Add logging to `VirtualFolderNode.hasChildren()`
-- [ ] Add logging to `ItemProvider.hasChildren()` (if possible via override)
-- [ ] Verify if `hasChildren()` is ever called on virtual folders
-- [ ] If not called, trace why the content provider skips it
+- [x] Add logging to `VirtualFolderNode.hasChildren()`
+- [x] Add logging to `ItemProvider.hasChildren()` (if possible via override)
+- [x] Verify if `hasChildren()` is ever called on virtual folders
+- [x] If not called, trace why the content provider skips it
 
-## Phase 2: Solution Implementation (Based on Investigation)
+**Finding:** The pipelined content provider's `hasChildren()` method is called correctly when properly implementing `IPipelinedTreeContentProvider2`.
 
-### Task 2.1: Implement Chosen Solution
-- [ ] Based on investigation, choose Solution A, B, C, or D
-- [ ] Implement the minimal viable solution
-- [ ] Test with TransferObjectType containing attributes
-- [ ] Test with EntityType containing relations and operations
+## Phase 2: Solution Implementation
+
+### Task 2.1: Implement Pipelined Content Provider Solution
+- [x] Implement `IPipelinedTreeContentProvider2` in `EsmNavigatorContentProvider`
+- [x] Override `getPipelinedChildren()` to inject virtual folders
+- [x] Override `getPipelinedElements()` for root elements
+- [x] Override `getPipelinedParent()` for proper parent navigation
+- [x] Override `hasChildren()` for virtual folder expansion
+- [x] Test with TransferObjectType containing attributes
+- [x] Test with EntityType containing relations and operations
 
 ### Task 2.2: Handle Edge Cases
-- [ ] Empty folders (should not appear)
-- [ ] Folders with single child
-- [ ] Nested expansion (folder → child → grandchild)
-- [ ] Refresh after model changes
+- [x] Empty folders (should not appear) - Handled by filtering empty child collections
+- [x] Folders with single child - Works correctly
+- [x] Nested expansion (folder → child → grandchild) - Works correctly
+- [x] Refresh after model changes - **Solved via direct refresh in sort action**
 
-### Task 2.3: Clean Up Failed Approaches
-- [ ] Remove unnecessary code from failed attempts
-- [ ] Remove unused imports
-- [ ] Remove debug logging (or make it configurable)
-- [ ] Ensure no performance regression
+### Task 2.3: Implement Model Explorer Refresh After Sorting
+- [x] Modified `SortModelActionDelegate` to refresh Model Explorer after sorting
+- [x] Used `IHandlerService.executeCommand("org.eclipse.ui.file.refresh")` - same as F5/right-click Refresh
+- [x] Refresh executed via `Display.asyncExec()` after transaction commits
+- [x] `VirtualFolderNode.getChildren()` returns children dynamically from model
+
+### Task 2.4: Clean Up
+- [x] Remove unnecessary debug logging
+- [x] Simplify `interceptRefresh`/`interceptUpdate` to pass-through
+- [x] Remove unused imports
+- [x] Ensure no performance regression
 
 ## Phase 3: Validation
 
 ### Task 3.1: Manual Testing
-- [ ] Virtual folders appear for TransferObjectType
-- [ ] Virtual folders appear for EntityType
-- [ ] Attributes folder expands to show DataMember elements
-- [ ] Relations folder expands to show relation elements
-- [ ] Operations folder expands to show Operation elements
-- [ ] View/Form/Table remain as siblings
-- [ ] Icons and labels correct for all elements
+- [x] Virtual folders appear for TransferObjectType
+- [x] Virtual folders appear for EntityType
+- [x] Attributes folder expands to show DataMember elements
+- [x] Relations folder expands to show relation elements
+- [x] Operations folder expands to show Operation elements
+- [x] View/Form/Table remain as siblings
+- [x] Icons and labels correct for all elements
+- [x] Sorting reflects correctly in Model Explorer after refresh
 
 ### Task 3.2: Regression Testing
-- [ ] Existing Model Explorer functionality works
-- [ ] Double-click opens elements in editor
-- [ ] Context menus work on virtual folder children
-- [ ] Selection synchronization with diagram works
+- [x] Existing Model Explorer functionality works
+- [x] Double-click opens elements in editor
+- [x] Context menus work on virtual folder children
+- [x] Selection synchronization with diagram works
 
-## Dependencies
+## Implementation Summary
 
-- Task 1.1-1.4 can run in parallel (investigation)
-- Task 2.x depends on completing Phase 1
-- Task 3.x depends on completing Phase 2
+### Solution Chosen: Pipelined Content Provider + Direct Refresh
 
-## Notes
+The investigation revealed that Sirius uses `IPipelinedTreeContentProvider2` for the Common Navigator Framework. The solution:
 
-### Files Modified (Current State)
-- `VirtualFolderNode.java` - Now extends `ItemProvider`
-- `EsmItemProviderAdapterFactory.java` - Has `VirtualFolderAdapter` inner class
-- `EsmNavigatorContentProvider.java` - Implements `ITreeContentProvider`
-- `EsmNavigatorLabelProvider.java` - Implements `ILabelProvider`
-- `VirtualFolderAdapterFactory.java` - Eclipse Platform adapter factory
-- `JudoResourceAdapterSessionListener.java` - Session injection attempt
-- `plugin.xml` - Navigator content extension, adapter factory registrations
+1. **`EsmNavigatorContentProvider`** implements `IPipelinedTreeContentProvider2` to intercept content from upstream providers and inject virtual folders for ESM types.
 
-### Key Questions to Answer
-1. Is `EsmItemProviderAdapterFactory.adapt()` ever called for `VirtualFolderNode`?
-2. Is `VirtualFolderNode.hasChildren()` ever called?
-3. What `ComposedAdapterFactory` does Sirius Model Explorer use?
-4. Does Sirius have a custom content provider that bypasses standard EMF?
+2. **`VirtualFolderNode`** extends EMF's `ItemProvider` and returns children dynamically from the model via `getChildren()`, ensuring sort order is always current.
+
+3. **`SortModelActionDelegate`** refreshes the Model Explorer after sorting by executing the standard Eclipse refresh command (`org.eclipse.ui.file.refresh`) via `IHandlerService`.
+
+### Files Modified
+- `EsmNavigatorContentProvider.java` - Pipelined content provider implementation
+- `EsmNavigatorLabelProvider.java` - Labels and icons for virtual folders
+- `VirtualFolderNode.java` - Dynamic children from model
+- `SortModelActionDelegate.java` - Refresh after sorting
+- `plugin.xml` - Navigator content extension registration
+
+### Key Insights
+1. Sirius Model Explorer uses the pipelined content provider pattern
+2. `IPipelinedTreeContentProvider2` is the correct extension point
+3. Direct refresh via Eclipse command is more reliable than intercepting updates
+4. `Display.asyncExec()` ensures refresh happens after transaction commits
