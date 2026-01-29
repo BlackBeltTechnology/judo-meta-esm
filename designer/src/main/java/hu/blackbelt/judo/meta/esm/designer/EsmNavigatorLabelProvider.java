@@ -1,29 +1,5 @@
 package hu.blackbelt.judo.meta.esm.designer;
 
-/*-
- * #%L
- * Judo :: Esm :: Model :: Sirius Designer eclipse plugin
- * %%
- * Copyright (C) 2018 - 2022 BlackBelt Technology
- * %%
- * This program and the accompanying materials are made available under the
- * terms of the Eclipse Public License 2.0 which is available at
- * http://www.eclipse.org/legal/epl-2.0.
- *
- * This Source Code may also be made available under the following Secondary
- * Licenses when the conditions for such availability set forth in the Eclipse
- * Public License, v. 2.0 are satisfied: GNU General Public License, version 2
- * with the GNU Classpath Exception which is
- * available at https://www.gnu.org/software/classpath/license.html.
- *
- * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
- * #L%
- */
-
-import org.eclipse.jface.viewers.ILabelProvider;
-import org.eclipse.jface.viewers.ILabelProviderListener;
-import org.eclipse.swt.graphics.Image;
-
 import hu.blackbelt.judo.meta.esm.accesspoint.Access;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.measure.Measure;
@@ -58,6 +34,29 @@ import hu.blackbelt.judo.meta.esm.ui.TextField;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectForm;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectTable;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectView;
+/*-
+ * #%L
+ * Judo :: Esm :: Model :: Sirius Designer eclipse plugin
+ * %%
+ * Copyright (C) 2018 - 2022 BlackBelt Technology
+ * %%
+ * This program and the accompanying materials are made available under the
+ * terms of the Eclipse Public License 2.0 which is available at
+ * http://www.eclipse.org/legal/epl-2.0.
+ *
+ * This Source Code may also be made available under the following Secondary
+ * Licenses when the conditions for such availability set forth in the Eclipse
+ * Public License, v. 2.0 are satisfied: GNU General Public License, version 2
+ * with the GNU Classpath Exception which is
+ * available at https://www.gnu.org/software/classpath/license.html.
+ *
+ * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
+ * #L%
+ */
+
+import org.eclipse.jface.viewers.ILabelProvider;
+import org.eclipse.jface.viewers.ILabelProviderListener;
+import org.eclipse.swt.graphics.Image;
 
 /**
  * Label provider for ESM model elements in the Model Explorer.
@@ -138,7 +137,10 @@ public class EsmNavigatorLabelProvider implements ILabelProvider {
         // Handle Mapping
         if (element instanceof Mapping) {
             Mapping mapping = (Mapping) element;
-            if (mapping.getTarget() != null && mapping.getTarget().getName() != null) {
+            if (
+                mapping.getTarget() != null &&
+                mapping.getTarget().getName() != null
+            ) {
                 return mapping.getTarget().getName() + " : " + typeName;
             }
             return typeName;
@@ -166,6 +168,10 @@ public class EsmNavigatorLabelProvider implements ILabelProvider {
             return "icons/entity.png";
         }
         if (element instanceof TransferObjectType) {
+            TransferObjectType tot = (TransferObjectType) element;
+            if (tot.getMapping() != null) {
+                return "icons/mappedtransferobject.png";
+            }
             return "icons/unmappedtransferobject.png";
         }
         if (element instanceof Mapping) {
@@ -272,7 +278,9 @@ public class EsmNavigatorLabelProvider implements ILabelProvider {
         }
         if (element instanceof OperationReference) {
             OperationReference ref = (OperationReference) element;
-            if (ref.getMember() != null && ref.getMember().getOutput() != null) {
+            if (
+                ref.getMember() != null && ref.getMember().getOutput() != null
+            ) {
                 return "icons/function.png";
             }
             return "icons/action.png";

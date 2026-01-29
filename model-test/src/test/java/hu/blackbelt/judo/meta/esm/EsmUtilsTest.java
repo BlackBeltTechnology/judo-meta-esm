@@ -2427,4 +2427,123 @@ public class EsmUtilsTest {
             "tabBar children should contain tab2"
         );
     }
+
+    @Test
+    void testOperationFormGetDisplayLabelInsideActionGroup() throws Exception {
+        // This test verifies that getDisplayLabel() works correctly for OperationForm
+        // when it's contained inside an ActionGroup
+
+        StringType str = newStringTypeBuilder()
+            .withName("String")
+            .withMaxLength(124)
+            .build();
+
+        DataMember attrName = newDataMemberBuilder()
+            .withName("attrName")
+            .withDataType(str)
+            .withMemberType(MemberType.STORED)
+            .build();
+
+        Operation operation1 = newOperationBuilder()
+            .withName("operation1")
+            .withOperationType(OperationType.INSTANCE)
+            .withBody("// no body")
+            .withBinding("")
+            .build();
+
+        EntityType entity = newEntityTypeBuilder()
+            .withName("Entity")
+            .withAttributes(attrName)
+            .withOperations(operation1)
+            .build();
+        useEntityType(entity)
+            .withMapping(newMappingBuilder().withTarget(entity).build())
+            .build();
+
+        OperationForm opForm1 = newOperationFormBuilder()
+            .withName(operation1.getName())
+            .withOperation(operation1.getName())
+            .withLabel("Op1")
+            .build();
+
+        ActionGroup actionGroup1 = newActionGroupBuilder()
+            .withName("actionGroup1")
+            .withLabel("Actions 1")
+            .withActions(opForm1)
+            .build();
+
+        entity.setView(
+            newTransferObjectViewBuilder()
+                .withName("EntityView")
+                .withComponents(
+                    newDataFieldBuilder()
+                        .withName("attrName")
+                        .withDataFeature(attrName)
+                        .build(),
+                    actionGroup1
+                )
+                .build()
+        );
+
+        Model model = newModelBuilder()
+            .withName("Model")
+            .withElements(Arrays.asList(entity, str))
+            .build();
+
+        esmModel.addContent(model);
+
+        // Verify the model is valid
+        assertTrue(esmModel.isValid(), "Model should be valid");
+
+        // Test getRoot() traversal through ActionGroup
+        VisualElement root = opForm1.getRoot();
+        assertNotNull(root, "getRoot() should not return null");
+        assertEquals(
+            entity.getView(),
+            root,
+            "getRoot() should return the TransferObjectView"
+        );
+
+        // Test getOperationReference()
+        var opRef = opForm1.getOperationReference();
+        assertNotNull(
+            opRef,
+            "getOperationReference() should not return null for OperationForm inside ActionGroup"
+        );
+        assertEquals(
+            operation1.getName(),
+            opRef.getMember().getName(),
+            "getOperationReference() should return the correct operation"
+        );
+
+        // Test getDisplayLabel() - this is the main issue being debugged
+        String displayLabel = opForm1.getDisplayLabel();
+        logger.info("OperationForm.getDisplayLabel() = '{}'", displayLabel);
+        logger.info("operation1.getName() = '{}'", operation1.getName());
+        logger.info(
+            "operation1.getDisplayLabel() = '{}'",
+            operation1.getDisplayLabel()
+        );
+        assertNotNull(displayLabel, "getDisplayLabel() should not return null");
+        assertTrue(
+            displayLabel.contains(operation1.getName()) ||
+                displayLabel.contains(operation1.getDisplayLabel()),
+            "getDisplayLabel() should include the operation name. Actual label: " +
+                displayLabel
+        );
+
+        // Also test getVisualElementDisplayLabel from EsmUtils
+        String visualDisplayLabel = EsmUtils.getVisualElementDisplayLabel(
+            opForm1
+        );
+        logger.info(
+            "EsmUtils.getVisualElementDisplayLabel() = '{}'",
+            visualDisplayLabel
+        );
+        assertEquals(
+            displayLabel,
+            visualDisplayLabel,
+            "getVisualElementDisplayLabel should return the same as getDisplayLabel"
+        );
+    }
 }

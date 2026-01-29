@@ -110,6 +110,30 @@
                 />
          </includes>
       </viewerContentBinding>
+      <viewerActionBinding
+            viewerId="org.eclipse.sirius.ui.tools.views.model.explorer"
+        >
+         <includes>
+            <actionExtension
+                    pattern="hu.blackbelt.judo.meta.esm.designer.openClosedProjectAction"
+                />
+         </includes>
+      </viewerActionBinding>
+   </extension>
+
+   <!-- Action provider to open closed projects on double-click -->
+   <extension point="org.eclipse.ui.navigator.navigatorContent">
+      <actionProvider
+            id="hu.blackbelt.judo.meta.esm.designer.openClosedProjectAction"
+            class="hu.blackbelt.judo.meta.esm.designer.OpenClosedProjectActionProvider"
+        >
+         <enablement>
+            <or>
+               <instanceof value="org.eclipse.core.resources.IProject" />
+               <adapt type="org.eclipse.core.resources.IProject" />
+            </or>
+         </enablement>
+      </actionProvider>
    </extension>
 
    <!-- Register Eclipse Platform adapter factory for VirtualFolderNode -->

@@ -555,7 +555,7 @@ public class EsmValidationUITest {
         Operation op1 = newOperationBuilder()
             .withName("operation1")
             .withBinding("")
-            .withOperationType(OperationType.INSTANCE)
+            .withOperationType(OperationType.STATIC)
             .withCustomImplementation(false)
             .withBody("//todo")
             .build();
@@ -2541,6 +2541,114 @@ public class EsmValidationUITest {
             ImmutableList.of(
                 "OnlyOneFloatingActionButtonPerPageOrForm|Only one ActionGroup can have isFloatingActionButton set per page/form. (Model::Entity::EntityView::actionGroup1)",
                 "OnlyOneFloatingActionButtonPerPageOrForm|Only one ActionGroup can have isFloatingActionButton set per page/form. (Model::Entity::EntityView::group::actionGroup2)"
+            ),
+            null
+        );
+    }
+
+    @Test
+    void testOperationMustBeStaticInForm() throws Exception {
+        log.info("Testing constraint: OperationMustBeStaticInForm");
+
+        StringType str = newStringTypeBuilder()
+            .withName("String")
+            .withMaxLength(124)
+            .build();
+
+        DataMember attrName = newDataMemberBuilder()
+            .withName("attrName")
+            .withDataType(str)
+            .withMemberType(MemberType.STORED)
+            .build();
+
+        // Instance operation - should NOT be allowed in TransferObjectForm
+        Operation instanceOperation = newOperationBuilder()
+            .withName("instanceOperation")
+            .withOperationType(OperationType.INSTANCE)
+            .withBody("// no body")
+            .withBinding("")
+            .build();
+
+        // Static operation - should be allowed in TransferObjectForm
+        Operation staticOperation = newOperationBuilder()
+            .withName("staticOperation")
+            .withOperationType(OperationType.STATIC)
+            .withBody("// no body")
+            .withBinding("")
+            .build();
+
+        EntityType entity = newEntityTypeBuilder()
+            .withName("Entity")
+            .withAttributes(attrName)
+            .withOperations(instanceOperation, staticOperation)
+            .build();
+        useEntityType(entity)
+            .withMapping(newMappingBuilder().withTarget(entity).build())
+            .build();
+
+        // OperationForm with instance operation in TransferObjectForm - should fail validation
+        OperationForm opFormInstance = newOperationFormBuilder()
+            .withName("opFormInstance")
+            .withOperation(instanceOperation.getName())
+            .withLabel("Instance Op")
+            .build();
+
+        // OperationForm with static operation in TransferObjectForm - should pass validation
+        OperationForm opFormStatic = newOperationFormBuilder()
+            .withName("opFormStatic")
+            .withOperation(staticOperation.getName())
+            .withLabel("Static Op")
+            .build();
+
+        // OperationForm with instance operation in TransferObjectView - should pass validation
+        OperationForm opFormInstanceInView = newOperationFormBuilder()
+            .withName("opFormInstanceInView")
+            .withOperation(instanceOperation.getName())
+            .withLabel("Instance Op In View")
+            .build();
+
+        entity.setForm(
+            newTransferObjectFormBuilder()
+                .withName("EntityForm")
+                .withComponents(
+                    newDataFieldBuilder()
+                        .withName("attrName")
+                        .withDataFeature(attrName)
+                        .build(),
+                    opFormInstance,
+                    opFormStatic
+                )
+                .build()
+        );
+
+        entity.setView(
+            newTransferObjectViewBuilder()
+                .withName("EntityView")
+                .withComponents(
+                    newDataFieldBuilder()
+                        .withName("attrNameView")
+                        .withDataFeature(attrName)
+                        .build(),
+                    opFormInstanceInView
+                )
+                .build()
+        );
+
+        ActorType actor = newActorTypeBuilder()
+            .withName("Actor")
+            .withKind(ActorKind.HUMAN)
+            .build();
+
+        Model model = newModelBuilder()
+            .withName("Model")
+            .withElements(Arrays.asList(entity, actor, str))
+            .build();
+
+        esmModel.addContent(model);
+
+        runEpsilon(
+            ImmutableList.of(
+                "OperationMustBeStaticInForm|Operation: instanceOperation of operation form Model::Entity::EntityForm::opFormInstance must be a static operation when used in a TransferObjectForm"
             ),
             null
         );

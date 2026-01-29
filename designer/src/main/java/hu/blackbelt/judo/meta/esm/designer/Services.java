@@ -1548,6 +1548,22 @@ public class Services {
     }
 
     /**
+     * Checks if an operation's container is an EntityType.
+     */
+    public static boolean isMemberInEntityType(Operation self) {
+        checkLoaded(self);
+        return EsmUtils.isMemberInEntityType(self);
+    }
+
+    /**
+     * Checks if an operation's container is exactly a TransferObjectType (not EntityType).
+     */
+    public static boolean isMemberInTransferObjectType(Operation self) {
+        checkLoaded(self);
+        return EsmUtils.isMemberInTransferObjectType(self);
+    }
+
+    /**
      * Checks if member is not a query and is in TransferObjectType.
      */
     public static boolean isNotQueryInTransferObjectType(

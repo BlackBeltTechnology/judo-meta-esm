@@ -1081,6 +1081,7 @@
                         xsi:type="tool:NodeCreationDescription"
                         name="createPrimitiveQuery"
                         label="Primitive query"
+                        iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/derivedattribute.gif"
                         nodeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='QueryCompartment']/@subNodeMappings[name='Query'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferQueryCompartment']/@subNodeMappings[name='TransferQuery']"
                         extraMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferOperationCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='OperationCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationCompartment']"
                     >
@@ -1191,6 +1192,7 @@
                         xsi:type="tool:NodeCreationDescription"
                         name="createComplexQuery"
                         label="Complex query"
+                        iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/derived-association.png"
                         nodeMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='QueryCompartment']/@subNodeMappings[name='Query'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferQueryCompartment']/@subNodeMappings[name='TransferQuery']"
                         extraMappings="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferOperationCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='AttributeCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='OperationCompartment'] //@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationCompartment']"
                     >
@@ -10234,7 +10236,7 @@
                 </subModelOperations>
                 <subModelOperations
                                     xsi:type="tool_1:If"
-                                    conditionExpression="aql:feature.oclIsKindOf(operation::Operation)"
+                                    conditionExpression="aql:feature.oclIsKindOf(operation::Operation) and (not views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Container).getRoot().oclIsTypeOf(ui::TransferObjectForm) or feature.oclAsType(operation::Operation).operationType = operation::OperationType::STATIC)"
                                 >
                   <subModelOperations
                                         xsi:type="tool_1:Let"
@@ -11489,7 +11491,7 @@
               <subVariables
                                 xsi:type="tool_1:SelectModelElementVariable"
                                 name="selectedFeatures"
-                                candidatesExpression="aql:views.oclAsType(tree::DTreeItem).target.eContainerOrSelf(structure::TransferObjectType).getMissingElementsFromForm()->sortedBy(e | e.name)"
+                                candidatesExpression="aql:views.oclAsType(tree::DTreeItem).target.eContainerOrSelf(structure::TransferObjectType).getMissingElementsFromForm()->select(e | not e.oclIsKindOf(operation::Operation) or e.oclAsType(operation::Operation).operationType = operation::OperationType::STATIC)->sortedBy(e | e.name)"
                                 multiple="true"
                             />
             </view>
@@ -11521,7 +11523,7 @@
                 </subModelOperations>
                 <subModelOperations
                                     xsi:type="tool_1:If"
-                                    conditionExpression="aql:feature.oclIsKindOf(operation::Operation)"
+                                    conditionExpression="aql:feature.oclIsKindOf(operation::Operation) and (not views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Container).getRoot().oclIsTypeOf(ui::TransferObjectForm) or feature.oclAsType(operation::Operation).operationType = operation::OperationType::STATIC)"
                                 >
                   <subModelOperations
                                         xsi:type="tool_1:Let"

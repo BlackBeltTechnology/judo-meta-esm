@@ -6480,6 +6480,25 @@ public class EsmUtils {
     }
 
     /**
+     * Checks if an operation's container is an EntityType.
+     */
+    public static boolean isMemberInEntityType(Operation self) {
+        return self != null && self.eContainer() instanceof EntityType;
+    }
+
+    /**
+     * Checks if an operation's container is exactly a TransferObjectType (not EntityType).
+     */
+    public static boolean isMemberInTransferObjectType(Operation self) {
+        return (
+            self != null &&
+            self.eContainer() != null &&
+            self.eContainer().eClass() ==
+            StructurePackage.Literals.TRANSFER_OBJECT_TYPE
+        );
+    }
+
+    /**
      * Checks if member is not a query and is in exactly a TransferObjectType (not EntityType).
      */
     public static boolean isNotQueryInTransferObjectType(

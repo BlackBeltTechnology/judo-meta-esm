@@ -73,7 +73,7 @@ public class EsmItemProviderAdapterFactory
     extends ReflectiveItemProviderAdapterFactory
 {
 
-    private static final boolean DEBUG = true;
+    private static final boolean DEBUG = false;
 
     private static void debug(String message) {
         if (DEBUG) {
