@@ -140,6 +140,10 @@ Multiple attempts to integrate VirtualFolderNode into EMF's adapter system (Noti
 6. ✅ Sort action updates the Model Explorer to reflect new element order
 7. ✅ Double-click on closed project opens it
 8. ✅ Properties view doesn't show errors for virtual folder nodes
+9. ✅ Entity, TransferObject, and Actor names should be displayed in **bold**
+10. ✅ Mapped TransferObject should use the correct icon (different from unmapped)
+11. ✅ Mapped TransferObject label should show the mapped entity's fully qualified name
+12. ✅ Virtual folder labels (Attributes, Relations, Operations) should be displayed in **bold**
 
 ## Files Modified
 

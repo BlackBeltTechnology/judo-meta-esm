@@ -7,6 +7,7 @@ import hu.blackbelt.judo.meta.esm.measure.Unit;
 import hu.blackbelt.judo.meta.esm.namespace.Annotation;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.NamedElement;
+import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationReference;
 import hu.blackbelt.judo.meta.esm.structure.DataFeatureReference;
@@ -54,15 +55,46 @@ import hu.blackbelt.judo.meta.esm.ui.TransferObjectView;
  * #L%
  */
 
+import org.eclipse.jface.viewers.DelegatingStyledCellLabelProvider.IStyledLabelProvider;
 import org.eclipse.jface.viewers.ILabelProvider;
 import org.eclipse.jface.viewers.ILabelProviderListener;
+import org.eclipse.jface.viewers.StyledString;
+import org.eclipse.jface.viewers.StyledString.Styler;
+import org.eclipse.swt.SWT;
+import org.eclipse.swt.graphics.Font;
+import org.eclipse.swt.graphics.FontData;
 import org.eclipse.swt.graphics.Image;
+import org.eclipse.swt.graphics.TextStyle;
+import org.eclipse.swt.widgets.Display;
 
 /**
  * Label provider for ESM model elements in the Model Explorer.
  * Provides labels and icons for virtual folder nodes and ESM elements.
+ * Implements IStyledLabelProvider for bold text support.
  */
-public class EsmNavigatorLabelProvider implements ILabelProvider {
+public class EsmNavigatorLabelProvider
+    implements ILabelProvider, IStyledLabelProvider
+{
+
+    private static final Styler BOLD_STYLER = new Styler() {
+        @Override
+        public void applyStyles(TextStyle textStyle) {
+            textStyle.font = getBoldFont();
+        }
+    };
+
+    private static Font getBoldFont() {
+        Display display = Display.getCurrent();
+        if (display == null) {
+            display = Display.getDefault();
+        }
+        Font systemFont = display.getSystemFont();
+        FontData[] fontData = systemFont.getFontData();
+        for (FontData fd : fontData) {
+            fd.setStyle(fd.getStyle() | SWT.BOLD);
+        }
+        return new Font(display, fontData);
+    }
 
     @Override
     public Image getImage(Object element) {
@@ -86,6 +118,27 @@ public class EsmNavigatorLabelProvider implements ILabelProvider {
             typeName = typeName.substring(0, typeName.length() - 4);
         }
         typeName = typeName.replaceAll("([a-z])([A-Z])", "$1 $2");
+
+        // Handle TransferObjectType with mapping - show mapped entity FQN
+        if (element instanceof TransferObjectType) {
+            TransferObjectType tot = (TransferObjectType) element;
+            String name = tot.getName();
+            if (
+                tot.getMapping() != null && tot.getMapping().getTarget() != null
+            ) {
+                String entityFqn = getFullyQualifiedName(
+                    tot.getMapping().getTarget()
+                );
+                if (name != null && !name.isEmpty()) {
+                    return name + " -> " + entityFqn;
+                }
+                return typeName + " -> " + entityFqn;
+            }
+            if (name != null && !name.isEmpty()) {
+                return name + " : " + typeName;
+            }
+            return typeName;
+        }
 
         // Handle NamedElement
         if (element instanceof NamedElement) {
@@ -147,6 +200,78 @@ public class EsmNavigatorLabelProvider implements ILabelProvider {
         }
 
         return typeName;
+    }
+
+    @Override
+    public StyledString getStyledText(Object element) {
+        String text = getText(element);
+        StyledString styledString = new StyledString();
+
+        // Apply bold styling for specific element types
+        if (shouldBeBold(element)) {
+            // For elements with " : " or " -> ", only make the name part bold
+            int separatorIndex = text.indexOf(" : ");
+            if (separatorIndex == -1) {
+                separatorIndex = text.indexOf(" -> ");
+            }
+
+            if (separatorIndex > 0) {
+                styledString.append(
+                    text.substring(0, separatorIndex),
+                    BOLD_STYLER
+                );
+                styledString.append(text.substring(separatorIndex));
+            } else {
+                styledString.append(text, BOLD_STYLER);
+            }
+        } else {
+            styledString.append(text);
+        }
+
+        return styledString;
+    }
+
+    /**
+     * Determines if an element's label should be displayed in bold.
+     */
+    private boolean shouldBeBold(Object element) {
+        return (
+            element instanceof EntityType ||
+            element instanceof TransferObjectType ||
+            element instanceof ActorType ||
+            element instanceof VirtualFolderNode
+        );
+    }
+
+    /**
+     * Gets the fully qualified name of a NamedElement by traversing its package hierarchy.
+     */
+    private String getFullyQualifiedName(NamedElement element) {
+        if (element == null) {
+            return "";
+        }
+
+        StringBuilder fqn = new StringBuilder();
+        fqn.append(element.getName() != null ? element.getName() : "");
+
+        // Traverse up the containment hierarchy to build FQN
+        org.eclipse.emf.ecore.EObject container = element.eContainer();
+        while (container != null) {
+            if (container instanceof Package) {
+                Package pkg = (Package) container;
+                if (pkg.getName() != null && !pkg.getName().isEmpty()) {
+                    fqn.insert(0, pkg.getName() + "::");
+                }
+            } else if (container instanceof Model) {
+                Model model = (Model) container;
+                if (model.getName() != null && !model.getName().isEmpty()) {
+                    fqn.insert(0, model.getName() + "::");
+                }
+            }
+            container = container.eContainer();
+        }
+
+        return fqn.toString();
     }
 
     private String getIconPath(Object element) {

@@ -103,3 +103,35 @@ The investigation revealed that Sirius uses `IPipelinedTreeContentProvider2` for
 2. `IPipelinedTreeContentProvider2` is the correct extension point
 3. Direct refresh via Eclipse command is more reliable than intercepting updates
 4. `Display.asyncExec()` ensures refresh happens after transaction commits
+
+## Phase 4: Label/Icon Enhancements
+
+### Task 4.1: Bold Labels for Type Names
+- [x] Make Entity names display in **bold** in the Model Explorer
+- [x] Make TransferObject names display in **bold** in the Model Explorer
+- [x] Make Actor names display in **bold** in the Model Explorer
+
+### Task 4.2: Mapped TransferObject Enhancements
+- [x] Use correct icon for mapped TransferObject (different from unmapped)
+- [x] Show mapped entity's fully qualified name in the label
+
+### Task 4.3: Bold Virtual Folder Labels
+- [x] Make "Attributes" folder label display in **bold**
+- [x] Make "Relations" folder label display in **bold**
+- [x] Make "Operations" folder label display in **bold**
+
+### Implementation Details
+
+**Bold Labels** - Implemented `IStyledLabelProvider` interface in `EsmNavigatorLabelProvider`:
+- Added `getStyledText()` method that returns `StyledString` with bold styling
+- Created `BOLD_STYLER` that applies bold font via `getBoldFont()` helper
+- Elements with bold names: EntityType, TransferObjectType, ActorType, VirtualFolderNode
+- Only the name portion is bold (before " : " or " -> " separator)
+
+**Mapped TransferObject Label** - Shows entity FQN using " -> " notation:
+- Format: `TransferObjectName -> Model::Package::EntityName`
+- `getFullyQualifiedName()` traverses containment hierarchy to build FQN
+
+**Icons** - Already correctly configured:
+- Mapped: `icons/mappedtransferobject.png`
+- Unmapped: `icons/unmappedtransferobject.png`
