@@ -118,9 +118,15 @@ public class EsmNavigatorLabelProvider
 
     @Override
     public String getText(Object element) {
+        // Handle null elements
+        if (element == null) {
+            return "<null>";
+        }
+
         // Handle virtual folder nodes
         if (element instanceof VirtualFolderNode) {
-            return ((VirtualFolderNode) element).getLabel();
+            String label = ((VirtualFolderNode) element).getLabel();
+            return (label != null && !label.isEmpty()) ? label : "Folder";
         }
 
         // Get type name
@@ -129,6 +135,11 @@ public class EsmNavigatorLabelProvider
             typeName = typeName.substring(0, typeName.length() - 4);
         }
         typeName = typeName.replaceAll("([a-z])([A-Z])", "$1 $2");
+
+        // Ensure typeName is never empty
+        if (typeName == null || typeName.isEmpty()) {
+            typeName = element.getClass().getName();
+        }
 
         // Handle EntityType with generalizations - show generalized class FQN
         if (element instanceof EntityType) {
