@@ -33,6 +33,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 import org.eclipse.emf.ecore.EObject;
+import org.eclipse.jface.viewers.StructuredViewer;
 import org.eclipse.jface.viewers.Viewer;
 import org.eclipse.ui.navigator.ICommonContentExtensionSite;
 import org.eclipse.ui.navigator.IPipelinedTreeContentProvider2;
@@ -50,13 +51,15 @@ public class EsmNavigatorContentProvider
     implements IPipelinedTreeContentProvider2
 {
 
-    private static final boolean DEBUG = true;
+    private static final boolean DEBUG = false;
 
     private static void debug(String message) {
         if (DEBUG) {
             System.out.println("[ESM-NAV-CONTENT] " + message);
         }
     }
+
+    private StructuredViewer viewer;
 
     // ========== IPipelinedTreeContentProvider2 methods ==========
 
@@ -191,6 +194,7 @@ public class EsmNavigatorContentProvider
         PipelinedViewerUpdate refreshSynchronization
     ) {
         debug("interceptRefresh called");
+        // Let the default refresh proceed - sorting refresh is handled by SortModelActionDelegate
         return false;
     }
 
@@ -199,6 +203,7 @@ public class EsmNavigatorContentProvider
         PipelinedViewerUpdate updateSynchronization
     ) {
         debug("interceptUpdate called");
+        // Let the default update proceed - sorting refresh is handled by SortModelActionDelegate
         return false;
     }
 
@@ -374,7 +379,16 @@ public class EsmNavigatorContentProvider
 
     @Override
     public void inputChanged(Viewer viewer, Object oldInput, Object newInput) {
-        debug("inputChanged called");
+        debug(
+            "inputChanged called: oldInput=" +
+                oldInput +
+                ", newInput=" +
+                newInput
+        );
+
+        if (viewer instanceof StructuredViewer) {
+            this.viewer = (StructuredViewer) viewer;
+        }
     }
 
     // ========== ICommonContentProvider method ==========
@@ -382,6 +396,7 @@ public class EsmNavigatorContentProvider
     @Override
     public void init(ICommonContentExtensionSite config) {
         debug("init called with config: " + config.getExtension().getId());
+        // Note: viewer will be set in inputChanged() when called by the framework
     }
 
     @Override

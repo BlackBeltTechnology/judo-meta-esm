@@ -28,6 +28,8 @@ import java.util.Collections;
 import java.util.List;
 import org.eclipse.core.runtime.IAdaptable;
 import org.eclipse.emf.common.notify.AdapterFactory;
+import org.eclipse.emf.common.util.BasicEList;
+import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.edit.provider.ItemProvider;
 
 /**
@@ -41,21 +43,6 @@ import org.eclipse.emf.edit.provider.ItemProvider;
  * implement Notifier, VirtualFolderNode should be returned as-is from adapt().
  */
 public class VirtualFolderNode extends ItemProvider implements IAdaptable {
-
-    static {
-        // Log when the class is loaded to verify it's being used
-        System.out.println("[VIRTUAL-FOLDER] VirtualFolderNode class loaded");
-        System.out.println(
-            "[VIRTUAL-FOLDER] Checking ITreeItemContentProvider implementation..."
-        );
-        System.out.println(
-            "[VIRTUAL-FOLDER] VirtualFolderNode implements ITreeItemContentProvider: " +
-                org.eclipse.emf.edit.provider
-                    .ITreeItemContentProvider.class.isAssignableFrom(
-                    VirtualFolderNode.class
-                )
-        );
-    }
 
     /**
      * Types of virtual folders.
@@ -101,15 +88,8 @@ public class VirtualFolderNode extends ItemProvider implements IAdaptable {
         this.text = folderType.getLabel();
         this.image = Activator.getDefault().getImage(folderType.getIconPath());
         this.parent = parent;
-        // Populate children using the proper method
-        getChildren().addAll(getChildObjects());
-        System.out.println(
-            "[VIRTUAL-FOLDER] Created " +
-                folderType +
-                " with " +
-                getChildren().size() +
-                " children"
-        );
+        // Note: Don't cache children here - let getChildren() fetch them dynamically
+        // so the tree reflects the current model order after sorting
     }
 
     public Object getParentObject() {
@@ -222,70 +202,29 @@ public class VirtualFolderNode extends ItemProvider implements IAdaptable {
         return folders;
     }
 
-    // Override hasChildren to ensure it returns true when we have children
+    @SuppressWarnings("rawtypes")
     @Override
-    public boolean hasChildren(Object object) {
-        boolean result = !getChildren().isEmpty();
-        System.out.println(
-            "[VIRTUAL-FOLDER] ITreeItemContentProvider.hasChildren(" +
-                folderType +
-                ") called with object=" +
-                (object != null ? object.getClass().getSimpleName() : "null") +
-                ", children=" +
-                getChildren().size() +
-                ", returning " +
-                result
-        );
-        // Print stack trace to see who's calling
-        new Exception("Stack trace").printStackTrace(System.out);
+    public EList getChildren() {
+        // Return children dynamically from the model to reflect current order after sorting
+        Collection<?> childObjects = getChildObjects();
+        EList result = new BasicEList<>(childObjects.size());
+        result.addAll(childObjects);
         return result;
     }
 
-    // Also override the no-arg version that ItemProvider provides
+    @Override
+    public boolean hasChildren(Object object) {
+        return hasChildObjects();
+    }
+
     @Override
     public boolean hasChildren() {
-        boolean result = !getChildren().isEmpty();
-        System.out.println(
-            "[VIRTUAL-FOLDER] ItemProvider.hasChildren() (no-arg) called for " +
-                folderType +
-                ", children=" +
-                getChildren().size() +
-                ", returning " +
-                result
-        );
-        new Exception("Stack trace for hasChildren()").printStackTrace(
-            System.out
-        );
-        return result;
+        return hasChildObjects();
     }
 
     @Override
     public Collection<Object> getChildren(Object object) {
-        Collection<Object> result = getChildren();
-        System.out.println(
-            "[VIRTUAL-FOLDER] ITreeItemContentProvider.getChildren(Object) for " +
-                folderType +
-                " called with object=" +
-                (object != null ? object.getClass().getSimpleName() : "null") +
-                ", returning " +
-                result.size() +
-                " children"
-        );
-        return result;
-    }
-
-    // Override getChildren() no-arg to trace calls
-    @Override
-    public org.eclipse.emf.common.util.EList<Object> getChildren() {
-        org.eclipse.emf.common.util.EList<Object> result = super.getChildren();
-        System.out.println(
-            "[VIRTUAL-FOLDER] ItemProvider.getChildren() (no-arg) for " +
-                folderType +
-                ", returning " +
-                result.size() +
-                " children"
-        );
-        return result;
+        return getChildren();
     }
 
     // IAdaptable implementation
@@ -294,6 +233,14 @@ public class VirtualFolderNode extends ItemProvider implements IAdaptable {
     public <T> T getAdapter(Class<T> adapter) {
         if (adapter.isInstance(this)) {
             return (T) this;
+        }
+        // When asked for EObject, return the parent object
+        // This allows the Properties view to show the parent's properties
+        if (
+            adapter == org.eclipse.emf.ecore.EObject.class &&
+            parentObject instanceof org.eclipse.emf.ecore.EObject
+        ) {
+            return (T) parentObject;
         }
         return null;
     }
