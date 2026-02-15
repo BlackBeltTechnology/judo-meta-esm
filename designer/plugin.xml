@@ -59,12 +59,12 @@
             />
          <triggerPoints>
             <or>
-               <!-- Parent containers - needed so our label provider is used for their children -->
+               <!-- Parent containers -->
                <instanceof value="hu.blackbelt.judo.meta.esm.namespace.Model" />
                <instanceof
                         value="hu.blackbelt.judo.meta.esm.namespace.Package"
                     />
-               <!-- Types that have virtual folder children -->
+               <!-- Types with virtual folder children -->
                <instanceof
                         value="hu.blackbelt.judo.meta.esm.structure.TransferObjectType"
                     />
@@ -77,27 +77,25 @@
                <instanceof
                         value="hu.blackbelt.judo.meta.esm.designer.VirtualFolderNode"
                     />
-            </or>
-         </triggerPoints>
-         <possibleChildren>
-            <or>
-               <!-- Types that should have bold labels -->
+               <!-- Tabular types with column/filter/action virtual folders -->
                <instanceof
-                        value="hu.blackbelt.judo.meta.esm.structure.TransferObjectType"
+                        value="hu.blackbelt.judo.meta.esm.ui.TabularReferenceField"
                     />
                <instanceof
-                        value="hu.blackbelt.judo.meta.esm.structure.EntityType"
+                        value="hu.blackbelt.judo.meta.esm.ui.TransferObjectTable"
+                    />
+               <!-- UI containers -->
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.ui.TransferObjectView"
                     />
                <instanceof
-                        value="hu.blackbelt.judo.meta.esm.accesspoint.ActorType"
+                        value="hu.blackbelt.judo.meta.esm.ui.TransferObjectForm"
                     />
-               <instanceof
-                        value="hu.blackbelt.judo.meta.esm.type.EnumerationType"
-                    />
-               <!-- Children of types -->
-               <instanceof
-                        value="hu.blackbelt.judo.meta.esm.structure.DataMember"
-                    />
+               <instanceof value="hu.blackbelt.judo.meta.esm.ui.Group" />
+               <instanceof value="hu.blackbelt.judo.meta.esm.ui.TabBar" />
+               <instanceof value="hu.blackbelt.judo.meta.esm.ui.Stepper" />
+               <instanceof value="hu.blackbelt.judo.meta.esm.ui.ActionGroup" />
+               <!-- Structural parents with inherited refs to filter -->
                <instanceof
                         value="hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember"
                     />
@@ -105,26 +103,57 @@
                         value="hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember"
                     />
                <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.DataMember"
+                    />
+               <instanceof
                         value="hu.blackbelt.judo.meta.esm.operation.Operation"
                     />
+            </or>
+         </triggerPoints>
+         <possibleChildren>
+            <or>
+               <!-- All ESM element types that appear in the tree -->
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.namespace.NamedElement"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.designer.VirtualFolderNode"
+                    />
+               <!-- Inherited references -->
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.InheritedRelationFeatureReference"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.InheritedDataFeatureReference"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.operation.InheritedOperationReference"
+                    />
+               <!-- References -->
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.DataFeatureReference"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.RelationFeatureReference"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.operation.OperationReference"
+                    />
+               <!-- UI elements -->
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.ui.VisualElement"
+                    />
+               <instanceof value="hu.blackbelt.judo.meta.esm.ui.Column" />
+               <instanceof value="hu.blackbelt.judo.meta.esm.ui.Filter" />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.ui.TableOperation"
+                    />
+               <!-- Structural -->
                <instanceof
                         value="hu.blackbelt.judo.meta.esm.structure.Mapping"
                     />
                <instanceof
                         value="hu.blackbelt.judo.meta.esm.structure.Generalization"
-                    />
-               <instanceof
-                        value="hu.blackbelt.judo.meta.esm.ui.TransferObjectView"
-                    />
-               <instanceof
-                        value="hu.blackbelt.judo.meta.esm.ui.TransferObjectForm"
-                    />
-               <instanceof
-                        value="hu.blackbelt.judo.meta.esm.ui.TransferObjectTable"
-                    />
-               <instanceof value="hu.blackbelt.judo.meta.esm.ui.DataColumn" />
-               <instanceof
-                        value="hu.blackbelt.judo.meta.esm.designer.VirtualFolderNode"
                     />
             </or>
          </possibleChildren>

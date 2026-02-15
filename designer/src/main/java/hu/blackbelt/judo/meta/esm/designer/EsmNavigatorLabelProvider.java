@@ -519,6 +519,8 @@ public class EsmNavigatorLabelProvider
             element instanceof TransferObjectView ||
             element instanceof TransferObjectForm ||
             element instanceof TransferObjectTable ||
+            element instanceof Access ||
+            element instanceof MenuItemAccess ||
             element instanceof VirtualFolderNode
         );
     }

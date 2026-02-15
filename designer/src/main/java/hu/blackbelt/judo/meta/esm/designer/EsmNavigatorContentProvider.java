@@ -100,10 +100,7 @@ public class EsmNavigatorContentProvider
             child ->
                 child instanceof Claim ||
                 child instanceof MimeType ||
-                child instanceof Mapping ||
-                "DRepresentationDescriptorImpl".equals(
-                    child.getClass().getSimpleName()
-                )
+                child instanceof Mapping
         );
 
         // For TransferObjectType, reorder children: Structure, Pages, then virtual folders
@@ -232,35 +229,13 @@ public class EsmNavigatorContentProvider
             }
         }
 
-        // For RelationFeature (OneWayRelationMember, TwoWayRelationMember),
-        // hide InheritedRelationFeatureReference children that point back to the parent
-        if (parent instanceof RelationFeature) {
-            currentChildren.removeIf(
-                child ->
-                    child instanceof InheritedRelationFeatureReference &&
-                    ((InheritedRelationFeatureReference) child).getMember() ==
-                    parent
-            );
-        }
-
-        // For DataMember, hide InheritedDataFeatureReference children that point back to the parent
-        if (parent instanceof DataMember) {
-            currentChildren.removeIf(
-                child ->
-                    child instanceof InheritedDataFeatureReference &&
-                    ((InheritedDataFeatureReference) child).getMember() ==
-                    parent
-            );
-        }
-
-        // For Operation, hide InheritedOperationReference children that point back to the parent
-        if (parent instanceof Operation) {
-            currentChildren.removeIf(
-                child ->
-                    child instanceof InheritedOperationReference &&
-                    ((InheritedOperationReference) child).getMember() == parent
-            );
-        }
+        // Hide all inherited references - they are always redundant in the tree
+        currentChildren.removeIf(
+            child ->
+                child instanceof InheritedRelationFeatureReference ||
+                child instanceof InheritedDataFeatureReference ||
+                child instanceof InheritedOperationReference
+        );
 
         debug(
             "  -> After modification: " + currentChildren.size() + " children"
