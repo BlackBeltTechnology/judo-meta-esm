@@ -21624,7 +21624,7 @@
                     name="VisualElement::PropertiesGroup::Name"
                     labelExpression="Name:"
                     helpExpression="The name is used for identification of the element within its container."
-                    isEnabledExpression="aql:input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer())"
+                    isEnabledExpression="aql:input.getOriginalSelection().eContainer().target &lt;&gt; null and input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer())"
                     valueExpression="aql:self.name"
                 >
           <initialOperation>
@@ -21646,7 +21646,7 @@
                     name="VisualElement::PropertiesGroup::Label"
                     labelExpression="Label:"
                     helpExpression="A label is text that is used to indicate the purpose of a form element."
-                    isEnabledExpression="aql:input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer())"
+                    isEnabledExpression="aql:input.getOriginalSelection().eContainer().target &lt;&gt; null and input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer())"
                     valueExpression="aql:self.label"
                 >
           <initialOperation>
@@ -21666,7 +21666,7 @@
                     name="VisualElement::PropertiesGroup::IconPicker"
                     labelExpression="Icon name:"
                     helpExpression="Select a Material Design Icon"
-                    isEnabledExpression="aql:input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer())"
+                    isEnabledExpression="aql:input.getOriginalSelection().eContainer().target &lt;&gt; null and input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer())"
                 >
           <customExpressions
                         name="editExpression"
@@ -21870,7 +21870,7 @@
                     name="Filter::PropertiesGroup::Name"
                     labelExpression="Name:"
                     helpExpression="The name is used for identification of the element within its container."
-                    isEnabledExpression="aql:input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer())"
+                    isEnabledExpression="aql:input.getOriginalSelection().eContainer().target &lt;&gt; null and input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer())"
                     valueExpression="aql:self.name"
                 >
           <initialOperation>
@@ -21892,7 +21892,7 @@
                     name="Filter::PropertiesGroup::Label"
                     labelExpression="Label:"
                     helpExpression="A label is text that is used to indicate the purpose of a form element."
-                    isEnabledExpression="aql:input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer())"
+                    isEnabledExpression="aql:input.getOriginalSelection().eContainer().target &lt;&gt; null and input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer())"
                     valueExpression="aql:self.label"
                 >
           <initialOperation>
@@ -21912,7 +21912,7 @@
                     name="Filter::PropertiesGroup::IconPicker"
                     labelExpression="Icon name:"
                     helpExpression="Select a Material Design Icon"
-                    isEnabledExpression="aql:input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer())"
+                    isEnabledExpression="aql:input.getOriginalSelection().eContainer().target &lt;&gt; null and input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer())"
                 >
           <customExpressions
                         name="editExpression"
