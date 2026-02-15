@@ -669,6 +669,9 @@ public class EsmNavigatorLabelProvider
         if (element instanceof EnumerationType) {
             return "icons/enum.gif";
         }
+        if (element instanceof Primitive) {
+            return "icons/datatype.gif";
+        }
         if (element instanceof EnumerationMember) {
             return "icons/literal.gif";
         }
