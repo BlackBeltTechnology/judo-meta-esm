@@ -30,6 +30,7 @@ import hu.blackbelt.judo.meta.esm.namespace.NamespaceFactory;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.structure.Class;
+import hu.blackbelt.judo.meta.esm.structure.DataFeature;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.Generalization;
@@ -41,6 +42,10 @@ import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
 import hu.blackbelt.judo.meta.esm.type.EnumerationMember;
 import hu.blackbelt.judo.meta.esm.type.EnumerationType;
 import hu.blackbelt.judo.meta.esm.type.TypeFactory;
+import hu.blackbelt.judo.meta.esm.ui.DataColumn;
+import hu.blackbelt.judo.meta.esm.ui.DataFilter;
+import hu.blackbelt.judo.meta.esm.ui.TableOperation;
+import hu.blackbelt.judo.meta.esm.ui.Tabular;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectForm;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectTable;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectView;
@@ -173,6 +178,12 @@ public class EsmContextMenuActionProvider extends CommonActionProvider {
             addPageActions(menu, (TransferObjectForm) element);
         } else if (element instanceof TransferObjectTable) {
             addPageActions(menu, (TransferObjectTable) element);
+        } else if (element instanceof DataColumn) {
+            addTabularChildActions(menu, (DataColumn) element);
+        } else if (element instanceof DataFilter) {
+            addTabularChildActions(menu, (DataFilter) element);
+        } else if (element instanceof TableOperation) {
+            addTabularChildActions(menu, (TableOperation) element);
         }
     }
 
@@ -358,23 +369,83 @@ public class EsmContextMenuActionProvider extends CommonActionProvider {
         VirtualFolderNode folder
     ) {
         Object parent = folder.getParentObject();
-        if (!(parent instanceof Class)) {
-            return;
-        }
-        Class parentType = (Class) parent;
 
         switch (folder.getFolderType()) {
             case ATTRIBUTES:
-                menu.add(createAddAttributeAction(parentType));
+                if (parent instanceof Class) {
+                    menu.add(createAddAttributeAction((Class) parent));
+                }
                 break;
             case RELATIONS:
-                menu.add(createAddOneWayRelationAction(parentType));
-                menu.add(createAddBidirectionalRelationAction(parentType));
+                if (parent instanceof Class) {
+                    menu.add(createAddOneWayRelationAction((Class) parent));
+                    menu.add(
+                        createAddBidirectionalRelationAction((Class) parent)
+                    );
+                }
                 break;
             case OPERATIONS:
-                menu.add(createAddOperationAction(parentType));
+                if (parent instanceof Class) {
+                    menu.add(createAddOperationAction((Class) parent));
+                }
+                break;
+            case COLUMNS:
+                if (parent instanceof Tabular) {
+                    menu.add(createAddColumnAction((Tabular) parent));
+                }
+                break;
+            case FILTERS:
+                if (parent instanceof Tabular) {
+                    menu.add(createAddFilterAction((Tabular) parent));
+                }
+                break;
+            case TABLE_ACTIONS:
+                if (parent instanceof Tabular) {
+                    menu.add(createAddTableActionAction((Tabular) parent));
+                    menu.add(createAddTableBulkActionAction((Tabular) parent));
+                }
+                break;
+            case ROW_ACTIONS:
+                if (parent instanceof Tabular) {
+                    menu.add(createAddRowActionAction((Tabular) parent));
+                }
                 break;
         }
+    }
+
+    /**
+     * Add delete action for tabular child elements (columns, filters, operations).
+     */
+    private void addTabularChildActions(IMenuManager menu, EObject element) {
+        String label;
+        if (element instanceof DataColumn) {
+            label = "Column";
+        } else if (element instanceof DataFilter) {
+            label = "Filter";
+        } else if (element instanceof TableOperation) {
+            label = "Action";
+        } else {
+            label = "Element";
+        }
+        Action action = new Action("Delete " + label) {
+            @Override
+            public void run() {
+                String name =
+                    element instanceof
+                        hu.blackbelt.judo.meta.esm.namespace.NamedElement
+                        ? (
+                              (hu.blackbelt.judo.meta.esm.namespace.NamedElement) element
+                          ).getName()
+                        : label;
+                if (confirmDelete(name, label)) {
+                    executeInTransaction(element, () -> {
+                        EcoreUtil.delete(element, true);
+                    });
+                }
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_DELETE));
+        menu.add(action);
     }
 
     /**
@@ -949,6 +1020,287 @@ public class EsmContextMenuActionProvider extends CommonActionProvider {
         };
         action.setImageDescriptor(getImageDescriptor(ICON_OPERATION));
         return action;
+    }
+
+    // ========== Add Column ==========
+
+    private Action createAddColumnAction(Tabular tabular) {
+        Action action = new Action("Column...") {
+            @Override
+            public void run() {
+                List<DataFeature> attributes = selectAttributes(
+                    tabular,
+                    "Add Column",
+                    "Select attributes to add as columns:"
+                );
+                if (attributes != null && !attributes.isEmpty()) {
+                    executeInTransaction((EObject) tabular, () -> {
+                        try {
+                            DataColumn lastColumn = null;
+                            for (DataFeature attr : attributes) {
+                                lastColumn = EsmUtils.addDataColumn(
+                                    tabular,
+                                    attr
+                                );
+                            }
+                            if (lastColumn != null) {
+                                selectAndReveal(lastColumn);
+                            }
+                        } catch (Exception e) {
+                            showError(
+                                "Failed to create column: " + e.getMessage()
+                            );
+                        }
+                    });
+                }
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_ATTRIBUTE));
+        return action;
+    }
+
+    // ========== Add Filter ==========
+
+    private Action createAddFilterAction(Tabular tabular) {
+        Action action = new Action("Filter...") {
+            @Override
+            public void run() {
+                List<DataFeature> attributes = selectAttributes(
+                    tabular,
+                    "Add Filter",
+                    "Select attributes to add as filters:"
+                );
+                if (attributes != null && !attributes.isEmpty()) {
+                    executeInTransaction((EObject) tabular, () -> {
+                        try {
+                            DataFilter lastFilter = null;
+                            for (DataFeature attr : attributes) {
+                                lastFilter = EsmUtils.addDataFilter(
+                                    tabular,
+                                    attr
+                                );
+                            }
+                            if (lastFilter != null) {
+                                selectAndReveal(lastFilter);
+                            }
+                        } catch (Exception e) {
+                            showError(
+                                "Failed to create filter: " + e.getMessage()
+                            );
+                        }
+                    });
+                }
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_ATTRIBUTE));
+        return action;
+    }
+
+    // ========== Add Table Action ==========
+
+    private Action createAddTableActionAction(Tabular tabular) {
+        Action action = new Action("Action...") {
+            @Override
+            public void run() {
+                List<Operation> operations = selectOperations(
+                    tabular,
+                    EsmUtils.availableOperationsForTable(tabular),
+                    "Add Table Action",
+                    "Select operations to add as table actions:"
+                );
+                if (operations != null && !operations.isEmpty()) {
+                    executeInTransaction((EObject) tabular, () -> {
+                        try {
+                            TableOperation lastOp = null;
+                            for (Operation op : operations) {
+                                lastOp =
+                                    EsmUtils.addOperationFormToTableActions(
+                                        tabular,
+                                        op,
+                                        false
+                                    );
+                            }
+                            if (lastOp != null) {
+                                selectAndReveal(lastOp);
+                            }
+                        } catch (Exception e) {
+                            showError(
+                                "Failed to create table action: " +
+                                    e.getMessage()
+                            );
+                        }
+                    });
+                }
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_OPERATION));
+        return action;
+    }
+
+    private Action createAddTableBulkActionAction(Tabular tabular) {
+        Action action = new Action("Bulk Action...") {
+            @Override
+            public void run() {
+                List<Operation> operations = selectOperations(
+                    tabular,
+                    EsmUtils.availableBulkOperationsForTable(tabular),
+                    "Add Bulk Table Action",
+                    "Select operations to add as bulk table actions:"
+                );
+                if (operations != null && !operations.isEmpty()) {
+                    executeInTransaction((EObject) tabular, () -> {
+                        try {
+                            TableOperation lastOp = null;
+                            for (Operation op : operations) {
+                                lastOp =
+                                    EsmUtils.addOperationFormToTableActions(
+                                        tabular,
+                                        op,
+                                        true
+                                    );
+                            }
+                            if (lastOp != null) {
+                                selectAndReveal(lastOp);
+                            }
+                        } catch (Exception e) {
+                            showError(
+                                "Failed to create bulk table action: " +
+                                    e.getMessage()
+                            );
+                        }
+                    });
+                }
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_OPERATION));
+        return action;
+    }
+
+    // ========== Add Row Action ==========
+
+    private Action createAddRowActionAction(Tabular tabular) {
+        Action action = new Action("Row Action...") {
+            @Override
+            public void run() {
+                List<Operation> operations = selectOperations(
+                    tabular,
+                    EsmUtils.availableOperationsForTableRow(tabular),
+                    "Add Row Action",
+                    "Select operations to add as row actions:"
+                );
+                if (operations != null && !operations.isEmpty()) {
+                    executeInTransaction((EObject) tabular, () -> {
+                        try {
+                            TableOperation lastOp = null;
+                            for (Operation op : operations) {
+                                lastOp =
+                                    EsmUtils.addOperationFormToTableRowActions(
+                                        tabular,
+                                        op
+                                    );
+                            }
+                            if (lastOp != null) {
+                                selectAndReveal(lastOp);
+                            }
+                        } catch (Exception e) {
+                            showError(
+                                "Failed to create row action: " + e.getMessage()
+                            );
+                        }
+                    });
+                }
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_OPERATION));
+        return action;
+    }
+
+    /**
+     * Shows a dialog to select attributes for columns/filters.
+     */
+    private List<DataFeature> selectAttributes(
+        Tabular tabular,
+        String title,
+        String message
+    ) {
+        List<DataFeature> candidates = EsmUtils.getTabularSelectableAttributes(
+            tabular
+        );
+
+        if (candidates.isEmpty()) {
+            showMessage("No available attributes found.");
+            return null;
+        }
+
+        Shell shell = Display.getDefault().getActiveShell();
+        ElementListSelectionDialog dialog = new ElementListSelectionDialog(
+            shell,
+            new LabelProvider() {
+                @Override
+                public String getText(Object element) {
+                    if (element instanceof NamedElement) {
+                        return ((NamedElement) element).getName();
+                    }
+                    return super.getText(element);
+                }
+            }
+        );
+        dialog.setTitle(title);
+        dialog.setMessage(message);
+        dialog.setMultipleSelection(true);
+        dialog.setElements(candidates.toArray());
+
+        if (dialog.open() == Window.OK) {
+            List<DataFeature> result = new ArrayList<>();
+            for (Object obj : dialog.getResult()) {
+                result.add((DataFeature) obj);
+            }
+            return result;
+        }
+        return null;
+    }
+
+    /**
+     * Shows a dialog to select operations for table/row actions.
+     */
+    private List<Operation> selectOperations(
+        Tabular tabular,
+        List<Operation> candidates,
+        String title,
+        String message
+    ) {
+        if (candidates.isEmpty()) {
+            showMessage("No available operations found.");
+            return null;
+        }
+
+        Shell shell = Display.getDefault().getActiveShell();
+        ElementListSelectionDialog dialog = new ElementListSelectionDialog(
+            shell,
+            new LabelProvider() {
+                @Override
+                public String getText(Object element) {
+                    if (element instanceof Operation) {
+                        Operation op = (Operation) element;
+                        return op.getName() + "()";
+                    }
+                    return super.getText(element);
+                }
+            }
+        );
+        dialog.setTitle(title);
+        dialog.setMessage(message);
+        dialog.setMultipleSelection(true);
+        dialog.setElements(candidates.toArray());
+
+        if (dialog.open() == Window.OK) {
+            List<Operation> result = new ArrayList<>();
+            for (Object obj : dialog.getResult()) {
+                result.add((Operation) obj);
+            }
+            return result;
+        }
+        return null;
     }
 
     // ========== Add Enum Member ==========
