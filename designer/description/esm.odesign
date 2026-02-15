@@ -17685,7 +17685,7 @@
                     name="OneWayRelation::CRUDGroup::Createable"
                     labelExpression="Create is allowed:"
                     helpExpression="If create is allowed external clients are allowed to create instances in the association."
-                    isEnabledExpression="aql:self.isEnabled() and not self.getMember().target.isAbstract() and not self.getMember().oclAsType(structure::OneWayRelationMember).isDerived()"
+                    isEnabledExpression="aql:self.isEnabled() and not self.getMember().target.isAbstract() and (not self.getMember().oclIsKindOf(structure::OneWayRelationMember) or not self.getMember().oclAsType(structure::OneWayRelationMember).isDerived())"
                     valueExpression="aql:self.getMember().isCreateAllowed()"
                     candidatesExpression="aql:Sequence{true, false}"
                     candidateDisplayExpression="aql:self.toBooleanLabel(candidate) "
