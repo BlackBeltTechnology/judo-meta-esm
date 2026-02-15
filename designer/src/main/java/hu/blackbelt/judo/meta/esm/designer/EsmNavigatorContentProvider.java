@@ -13,6 +13,10 @@ import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
+import hu.blackbelt.judo.meta.esm.ui.Column;
+import hu.blackbelt.judo.meta.esm.ui.Filter;
+import hu.blackbelt.judo.meta.esm.ui.TableOperation;
+import hu.blackbelt.judo.meta.esm.ui.Tabular;
 /*-
  * #%L
  * Judo :: Esm :: Model :: Sirius Designer eclipse plugin
@@ -209,6 +213,25 @@ public class EsmNavigatorContentProvider
             }
         }
 
+        // For Tabular (TabularReferenceField, TransferObjectTable),
+        // replace columns, filters, and operations with virtual folders
+        if (parent instanceof Tabular) {
+            // Remove all column, filter, and table operation children
+            currentChildren.removeIf(
+                child ->
+                    child instanceof Column ||
+                    child instanceof Filter ||
+                    child instanceof TableOperation
+            );
+
+            // Add virtual folders (Columns, Table actions, Row actions, Filters)
+            List<VirtualFolderNode> folders =
+                VirtualFolderNode.createFoldersFor(parent);
+            for (VirtualFolderNode folder : folders) {
+                currentChildren.add(folder);
+            }
+        }
+
         // For RelationFeature (OneWayRelationMember, TwoWayRelationMember),
         // hide InheritedRelationFeatureReference children that point back to the parent
         if (parent instanceof RelationFeature) {
@@ -292,6 +315,30 @@ public class EsmNavigatorContentProvider
                         );
                         return new VirtualFolderNode(container, folderType);
                     }
+                }
+            }
+        }
+
+        // For Tabular children (columns, filters, operations), return virtual folder as parent
+        if (object instanceof EObject) {
+            EObject container = ((EObject) object).eContainer();
+            if (container instanceof Tabular) {
+                VirtualFolderNode.FolderType folderType = null;
+                if (object instanceof Column) {
+                    folderType = VirtualFolderNode.FolderType.COLUMNS;
+                } else if (object instanceof Filter) {
+                    folderType = VirtualFolderNode.FolderType.FILTERS;
+                } else if (object instanceof TableOperation) {
+                    // Determine if it's a table or row operation
+                    Tabular tabular = (Tabular) container;
+                    if (tabular.getTableOperations().contains(object)) {
+                        folderType = VirtualFolderNode.FolderType.TABLE_ACTIONS;
+                    } else {
+                        folderType = VirtualFolderNode.FolderType.ROW_ACTIONS;
+                    }
+                }
+                if (folderType != null) {
+                    return new VirtualFolderNode(container, folderType);
                 }
             }
         }
@@ -483,6 +530,34 @@ public class EsmNavigatorContentProvider
                 } else if (element instanceof Mapping) {
                     // Mapping is not in a folder
                     return container;
+                }
+            }
+
+            // Handle Tabular children
+            if (container instanceof Tabular) {
+                if (element instanceof Column) {
+                    return new VirtualFolderNode(
+                        container,
+                        VirtualFolderNode.FolderType.COLUMNS
+                    );
+                } else if (element instanceof Filter) {
+                    return new VirtualFolderNode(
+                        container,
+                        VirtualFolderNode.FolderType.FILTERS
+                    );
+                } else if (element instanceof TableOperation) {
+                    Tabular tabular = (Tabular) container;
+                    if (tabular.getTableOperations().contains(element)) {
+                        return new VirtualFolderNode(
+                            container,
+                            VirtualFolderNode.FolderType.TABLE_ACTIONS
+                        );
+                    } else {
+                        return new VirtualFolderNode(
+                            container,
+                            VirtualFolderNode.FolderType.ROW_ACTIONS
+                        );
+                    }
                 }
             }
 

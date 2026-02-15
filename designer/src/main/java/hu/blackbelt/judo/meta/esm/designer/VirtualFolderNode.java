@@ -4,6 +4,7 @@ import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
+import hu.blackbelt.judo.meta.esm.ui.Tabular;
 /*-
  * #%L
  * Judo :: Esm :: Model :: Sirius Designer eclipse plugin
@@ -52,7 +53,11 @@ public class VirtualFolderNode extends ItemProvider implements IAdaptable {
     public enum FolderType {
         ATTRIBUTES("Attributes", "icons/attribute.png"),
         RELATIONS("Relations", "icons/one-to-one-1-dir.png"),
-        OPERATIONS("Operations", "icons/action.png");
+        OPERATIONS("Operations", "icons/action.png"),
+        COLUMNS("Columns", "icons/column.gif"),
+        FILTERS("Filters", "icons/datafield.gif"),
+        TABLE_ACTIONS("Table actions", "icons/action.png"),
+        ROW_ACTIONS("Row actions", "icons/action.png");
 
         private final String label;
         private final String iconPath;
@@ -118,6 +123,14 @@ public class VirtualFolderNode extends ItemProvider implements IAdaptable {
                 return getRelations();
             case OPERATIONS:
                 return getOperations();
+            case COLUMNS:
+                return getColumns();
+            case FILTERS:
+                return getFilters();
+            case TABLE_ACTIONS:
+                return getTableActions();
+            case ROW_ACTIONS:
+                return getRowActions();
             default:
                 return Collections.emptyList();
         }
@@ -199,6 +212,34 @@ public class VirtualFolderNode extends ItemProvider implements IAdaptable {
         return Collections.emptyList();
     }
 
+    private Collection<?> getColumns() {
+        if (parentObject instanceof Tabular) {
+            return ((Tabular) parentObject).getColumns();
+        }
+        return Collections.emptyList();
+    }
+
+    private Collection<?> getFilters() {
+        if (parentObject instanceof Tabular) {
+            return ((Tabular) parentObject).getFilters();
+        }
+        return Collections.emptyList();
+    }
+
+    private Collection<?> getTableActions() {
+        if (parentObject instanceof Tabular) {
+            return ((Tabular) parentObject).getTableOperations();
+        }
+        return Collections.emptyList();
+    }
+
+    private Collection<?> getRowActions() {
+        if (parentObject instanceof Tabular) {
+            return ((Tabular) parentObject).getRowOperations();
+        }
+        return Collections.emptyList();
+    }
+
     /**
      * Creates virtual folder nodes for the given parent object.
      */
@@ -244,6 +285,37 @@ public class VirtualFolderNode extends ItemProvider implements IAdaptable {
             if (operationsFolder.hasChildObjects()) {
                 folders.add(operationsFolder);
             }
+        }
+
+        if (parent instanceof Tabular) {
+            folders.add(
+                new VirtualFolderNode(
+                    adapterFactory,
+                    parent,
+                    FolderType.COLUMNS
+                )
+            );
+            folders.add(
+                new VirtualFolderNode(
+                    adapterFactory,
+                    parent,
+                    FolderType.TABLE_ACTIONS
+                )
+            );
+            folders.add(
+                new VirtualFolderNode(
+                    adapterFactory,
+                    parent,
+                    FolderType.ROW_ACTIONS
+                )
+            );
+            folders.add(
+                new VirtualFolderNode(
+                    adapterFactory,
+                    parent,
+                    FolderType.FILTERS
+                )
+            );
         }
 
         return folders;
