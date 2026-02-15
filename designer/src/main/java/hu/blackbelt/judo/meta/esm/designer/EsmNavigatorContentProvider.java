@@ -80,6 +80,8 @@ public class EsmNavigatorContentProvider
 
     @Override
     public void getPipelinedChildren(Object parent, Set currentChildren) {
+        ensureModelChangeListenerInstalled();
+
         debug(
             "getPipelinedChildren called: " +
                 parent.getClass().getSimpleName() +
@@ -508,7 +510,6 @@ public class EsmNavigatorContentProvider
         }
 
         removeModelChangeListener();
-        installModelChangeListener(newInput);
     }
 
     // ========== ICommonContentProvider method ==========
@@ -531,38 +532,22 @@ public class EsmNavigatorContentProvider
 
     // ========== Model change listener for tree refresh ==========
 
-    private void installModelChangeListener(Object input) {
-        if (input == null || viewer == null) return;
+    private void ensureModelChangeListenerInstalled() {
+        if (modelChangeListener != null || viewer == null) return;
 
-        // Find the Sirius session's transactional editing domain
-        TransactionalEditingDomain domain = null;
-        if (input instanceof Session) {
-            domain = ((Session) input).getTransactionalEditingDomain();
-        } else if (input instanceof Resource) {
-            for (Session session : SessionManager.INSTANCE.getSessions()) {
-                if (
-                    session.getTransactionalEditingDomain() != null &&
-                    session.getTransactionalEditingDomain().getResourceSet() ==
-                    ((Resource) input).getResourceSet()
-                ) {
-                    domain = session.getTransactionalEditingDomain();
-                    break;
-                }
-            }
-        } else if (input instanceof EObject) {
-            Session session = SessionManager.INSTANCE.getSession(
-                (EObject) input
-            );
-            if (session != null) {
-                domain = session.getTransactionalEditingDomain();
+        // Find any active Sirius session's editing domain
+        for (Session session : SessionManager.INSTANCE.getSessions()) {
+            if (
+                session.isOpen() &&
+                session.getTransactionalEditingDomain() != null
+            ) {
+                installListenerOn(session.getTransactionalEditingDomain());
+                return;
             }
         }
+    }
 
-        if (domain == null) {
-            debug("installModelChangeListener: no editing domain found");
-            return;
-        }
-
+    private void installListenerOn(TransactionalEditingDomain domain) {
         currentEditingDomain = domain;
         modelChangeListener = new ResourceSetListenerImpl() {
             @Override
@@ -601,7 +586,7 @@ public class EsmNavigatorContentProvider
         };
 
         domain.addResourceSetListener(modelChangeListener);
-        debug("installModelChangeListener: listener registered");
+        debug("installModelChangeListener: listener registered on domain");
     }
 
     private void removeModelChangeListener() {
