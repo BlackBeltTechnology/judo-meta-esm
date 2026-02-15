@@ -11,6 +11,8 @@ import hu.blackbelt.judo.meta.esm.namespace.NamedElement;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationReference;
+import hu.blackbelt.judo.meta.esm.operation.OperationType;
+import hu.blackbelt.judo.meta.esm.operation.Parameter;
 import hu.blackbelt.judo.meta.esm.structure.DataFeatureReference;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
@@ -29,6 +31,7 @@ import hu.blackbelt.judo.meta.esm.ui.ActionButton;
 import hu.blackbelt.judo.meta.esm.ui.ActionGroup;
 import hu.blackbelt.judo.meta.esm.ui.DataColumn;
 import hu.blackbelt.judo.meta.esm.ui.DataField;
+import hu.blackbelt.judo.meta.esm.ui.DataFilter;
 import hu.blackbelt.judo.meta.esm.ui.Divider;
 import hu.blackbelt.judo.meta.esm.ui.Group;
 import hu.blackbelt.judo.meta.esm.ui.Icon;
@@ -283,6 +286,16 @@ public class EsmNavigatorLabelProvider
             return typeName;
         }
 
+        // Handle EnumerationMember - show ordinal after name
+        if (element instanceof EnumerationMember) {
+            EnumerationMember em = (EnumerationMember) element;
+            String name = em.getName();
+            if (name != null && !name.isEmpty()) {
+                return name + " = " + em.getOrdinal();
+            }
+            return typeName;
+        }
+
         // Handle TableOperation - show operation name with ()
         if (element instanceof TableOperation) {
             TableOperation top = (TableOperation) element;
@@ -297,6 +310,49 @@ public class EsmNavigatorLabelProvider
                 return top.getOperation().getName() + "()";
             }
             return "Table Operation";
+        }
+
+        // Handle Operation - show name() : operationType
+        if (element instanceof Operation) {
+            Operation op = (Operation) element;
+            String name = op.getName();
+            if (name == null || name.isEmpty()) {
+                name = "Operation";
+            }
+            String opType = "";
+            if (op.isInitializer()) {
+                opType = "initializer";
+            } else if (op.getOperationType() != null) {
+                opType = op.getOperationType().getName().toLowerCase();
+            }
+            return name + "() : " + opType;
+        }
+
+        // Handle Parameter - show target TransferObjectType name
+        if (element instanceof Parameter) {
+            Parameter param = (Parameter) element;
+            String targetName = "";
+            if (
+                param.getTarget() != null && param.getTarget().getName() != null
+            ) {
+                targetName = param.getTarget().getName();
+            }
+            // Determine parameter role from its containment
+            String role = "Parameter";
+            if (param.eContainmentFeature() != null) {
+                String featureName = param.eContainmentFeature().getName();
+                if ("input".equals(featureName)) {
+                    role = "Input";
+                } else if ("output".equals(featureName)) {
+                    role = "Output";
+                } else if ("faults".equals(featureName)) {
+                    role = "Fault";
+                }
+            }
+            if (!targetName.isEmpty()) {
+                return role + " : " + targetName;
+            }
+            return role;
         }
 
         // Handle Access - show target TransferObjectType FQN
@@ -448,19 +504,66 @@ public class EsmNavigatorLabelProvider
             }
         }
 
-        // Build label for DataColumn: dataFeatureName "label"
+        // Build label for DataColumn: Label ► featureName : TypeName
         if (unwrapped instanceof DataColumn) {
             DataColumn dc = (DataColumn) unwrapped;
             StyledString s = new StyledString();
+            String label = dc.getLabel();
             String featureName = dc.getName();
+            if (label != null && !label.isEmpty()) {
+                s.append(label, BOLD_STYLER);
+                s.append(" \u25B6 ");
+            }
             if (featureName != null && !featureName.isEmpty()) {
-                s.append(featureName, BOLD_STYLER);
-            } else {
+                s.append(featureName);
+            }
+            // Show data type from the referenced data feature
+            if (
+                dc.getDataFeature() != null &&
+                dc.getDataFeature().getMember() != null
+            ) {
+                DataMember dm = dc.getDataFeature().getMember();
+                if (
+                    dm.getDataType() != null &&
+                    dm.getDataType().getName() != null
+                ) {
+                    s.append(" : " + dm.getDataType().getName());
+                }
+            }
+            if (s.length() == 0) {
                 s.append("DataColumn", BOLD_STYLER);
             }
-            String label = dc.getLabel();
+            return s;
+        }
+
+        // Build label for DataFilter: Label ► featureName : TypeName
+        if (unwrapped instanceof DataFilter) {
+            DataFilter df = (DataFilter) unwrapped;
+            StyledString s = new StyledString();
+            String label = df.getLabel();
+            String featureName = df.getName();
             if (label != null && !label.isEmpty()) {
-                s.append(" \"" + label + "\"");
+                s.append(label, BOLD_STYLER);
+                s.append(" \u25B6 ");
+            }
+            if (featureName != null && !featureName.isEmpty()) {
+                s.append(featureName);
+            }
+            // Show data type from the referenced data feature
+            if (
+                df.getDataFeature() != null &&
+                df.getDataFeature().getMember() != null
+            ) {
+                DataMember dm = df.getDataFeature().getMember();
+                if (
+                    dm.getDataType() != null &&
+                    dm.getDataType().getName() != null
+                ) {
+                    s.append(" : " + dm.getDataType().getName());
+                }
+            }
+            if (s.length() == 0) {
+                s.append("DataFilter", BOLD_STYLER);
             }
             return s;
         }
@@ -693,9 +796,28 @@ public class EsmNavigatorLabelProvider
             return "icons/literal.gif";
         }
 
+        // Parameter elements (must be before Operation since Parameter is a containment child)
+        if (element instanceof Parameter) {
+            Parameter param = (Parameter) element;
+            if (param.eContainmentFeature() != null) {
+                String featureName = param.eContainmentFeature().getName();
+                if ("input".equals(featureName)) {
+                    return "icons/form.png";
+                } else if ("output".equals(featureName)) {
+                    return "icons/function.png";
+                } else if ("faults".equals(featureName)) {
+                    return "icons/delete.gif";
+                }
+            }
+            return "icons/data.gif";
+        }
+
         // Operation elements
         if (element instanceof Operation) {
             Operation op = (Operation) element;
+            if (op.isInitializer()) {
+                return "icons/initializer.gif";
+            }
             if (op.getOutput() != null) {
                 return "icons/function.png";
             }

@@ -21577,7 +21577,7 @@
                 labelExpression="Column"
                 domainClass="ui::Column"
                 semanticCandidateExpression="var:self"
-                preconditionExpression="aql:input.getOriginalSelection().eContainer().target &lt;> null and input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer())"
+                preconditionExpression="aql:input.getOriginalSelection().eContainer().oclIsKindOf(tree::DTreeItem) and input.getOriginalSelection().eContainer().target &lt;> null and input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer())"
                 groups="//@extensions.7/@categories.3/@groups.0 //@extensions.7/@categories.3/@groups.1"
             >
         <actions
@@ -21610,7 +21610,7 @@
                 labelExpression="Column"
                 domainClass="ui::Column"
                 semanticCandidateExpression="var:self"
-                preconditionExpression="aql:self.eContainer() &lt;> null and (input.getOriginalSelection().eContainer().target = null or not input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer()))"
+                preconditionExpression="aql:self.eContainer() &lt;> null and (not input.getOriginalSelection().eContainer().oclIsKindOf(tree::DTreeItem) or input.getOriginalSelection().eContainer().target = null or not input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer()))"
                 groups="//@extensions.7/@categories.3/@groups.0 //@extensions.7/@categories.3/@groups.1"
             />
       <groups
@@ -21823,7 +21823,7 @@
                 labelExpression="Filter"
                 domainClass="ui::Filter"
                 semanticCandidateExpression="var:self"
-                preconditionExpression="aql:input.getOriginalSelection().eContainer().target &lt;> null and input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer())"
+                preconditionExpression="aql:input.getOriginalSelection().eContainer().oclIsKindOf(tree::DTreeItem) and input.getOriginalSelection().eContainer().target &lt;> null and input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer())"
                 groups="//@extensions.7/@categories.4/@groups.0 //@extensions.7/@categories.4/@groups.1 //@extensions.7/@categories.4/@groups.2"
             >
         <actions
@@ -21856,7 +21856,7 @@
                 labelExpression="Filter"
                 domainClass="ui::Filter"
                 semanticCandidateExpression="var:self"
-                preconditionExpression="aql:self.eContainer() &lt;> null and (input.getOriginalSelection().eContainer().target = null or not input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer()))"
+                preconditionExpression="aql:self.eContainer() &lt;> null and (not input.getOriginalSelection().eContainer().oclIsKindOf(tree::DTreeItem) or input.getOriginalSelection().eContainer().target = null or not input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer()))"
                 groups="//@extensions.7/@categories.4/@groups.0 //@extensions.7/@categories.4/@groups.1"
             />
       <groups

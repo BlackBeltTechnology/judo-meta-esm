@@ -4,6 +4,8 @@ import hu.blackbelt.judo.meta.esm.accesspoint.Claim;
 import hu.blackbelt.judo.meta.esm.namespace.MimeType;
 import hu.blackbelt.judo.meta.esm.operation.InheritedOperationReference;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
+import hu.blackbelt.judo.meta.esm.operation.OperationType;
+import hu.blackbelt.judo.meta.esm.operation.Parameter;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.InheritedDataFeatureReference;
@@ -84,6 +86,51 @@ public class EsmNavigatorContentProvider
 
     // ========== IPipelinedTreeContentProvider2 methods ==========
 
+    /**
+     * Unwraps a tree element if it's wrapped by Sirius or other adapters.
+     */
+    private Object unwrap(Object element) {
+        if (element == null) {
+            return null;
+        }
+        // If already a known ESM EObject, return as-is
+        if (element instanceof EObject) {
+            String pkg = element.getClass().getPackage().getName();
+            if (pkg.startsWith("hu.blackbelt.judo.meta.esm.")) {
+                return element;
+            }
+        }
+        if (element instanceof VirtualFolderNode) {
+            return element;
+        }
+        // Try IAdaptable
+        if (element instanceof org.eclipse.core.runtime.IAdaptable) {
+            Object adapted = (
+                (org.eclipse.core.runtime.IAdaptable) element
+            ).getAdapter(EObject.class);
+            if (adapted != null) {
+                debug(
+                    "  -> Unwrapped via IAdaptable: " +
+                        adapted.getClass().getName()
+                );
+                return adapted;
+            }
+        }
+        // Try Platform adapter manager
+        Object adapted =
+            org.eclipse.core.runtime.Platform.getAdapterManager().getAdapter(
+                element,
+                EObject.class
+            );
+        if (adapted != null) {
+            debug(
+                "  -> Unwrapped via Platform: " + adapted.getClass().getName()
+            );
+            return adapted;
+        }
+        return element;
+    }
+
     @Override
     public void getPipelinedChildren(Object parent, Set currentChildren) {
         ensureModelChangeListenerInstalled();
@@ -91,9 +138,34 @@ public class EsmNavigatorContentProvider
         debug(
             "getPipelinedChildren called: " +
                 parent.getClass().getSimpleName() +
+                " (" +
+                parent.getClass().getName() +
+                ")" +
                 ", currentChildren count=" +
                 currentChildren.size()
         );
+
+        // Unwrap parent in case it's wrapped by Sirius
+        Object unwrappedParent = unwrap(parent);
+        if (unwrappedParent != parent) {
+            debug(
+                "  -> Parent unwrapped to: " +
+                    unwrappedParent.getClass().getName()
+            );
+        }
+
+        // Log all children types for debugging
+        if (DEBUG) {
+            for (Object child : currentChildren) {
+                debug(
+                    "  child: " +
+                        child.getClass().getSimpleName() +
+                        " (" +
+                        child.getClass().getName() +
+                        ")"
+                );
+            }
+        }
 
         // Filter out element types that should not appear in the tree
         currentChildren.removeIf(
@@ -106,7 +178,7 @@ public class EsmNavigatorContentProvider
         );
 
         // For TransferObjectType, reorder children: Pages, then virtual folders
-        if (parent instanceof TransferObjectType) {
+        if (unwrappedParent instanceof TransferObjectType) {
             // Remove feature children - they go in virtual folders
             currentChildren.removeIf(
                 child ->
@@ -136,13 +208,13 @@ public class EsmNavigatorContentProvider
 
             // Then virtual folders (Attributes, Relations, Operations)
             List<VirtualFolderNode> folders =
-                VirtualFolderNode.createFoldersFor(parent);
+                VirtualFolderNode.createFoldersFor(unwrappedParent);
             for (VirtualFolderNode folder : folders) {
                 currentChildren.add(folder);
             }
         }
         // For EntityType, replace features with virtual folders
-        else if (parent instanceof EntityType) {
+        else if (unwrappedParent instanceof EntityType) {
             // Remove feature children - they go in virtual folders
             currentChildren.removeIf(
                 child ->
@@ -154,7 +226,7 @@ public class EsmNavigatorContentProvider
 
             // Add virtual folders (Attributes, Relations, Operations)
             List<VirtualFolderNode> folders =
-                VirtualFolderNode.createFoldersFor(parent);
+                VirtualFolderNode.createFoldersFor(unwrappedParent);
             for (VirtualFolderNode folder : folders) {
                 currentChildren.add(folder);
             }
@@ -162,18 +234,30 @@ public class EsmNavigatorContentProvider
 
         // For Tabular (TabularReferenceField, TransferObjectTable),
         // replace columns, filters, and operations with virtual folders
-        if (parent instanceof Tabular) {
-            // Remove all column, filter, and table operation children
-            currentChildren.removeIf(
-                child ->
-                    child instanceof Column ||
-                    child instanceof Filter ||
-                    child instanceof TableOperation
+        debug(
+            "  -> Tabular check: " +
+                (unwrappedParent instanceof Tabular) +
+                " class=" +
+                unwrappedParent.getClass().getName()
+        );
+        if (unwrappedParent instanceof Tabular) {
+            debug(
+                "  -> Processing Tabular parent, removing Column/Filter/TableOperation children"
             );
+            // Remove all column, filter, and table operation children
+            currentChildren.removeIf(child -> {
+                Object unwrappedChild = unwrap(child);
+                return (
+                    unwrappedChild instanceof Column ||
+                    unwrappedChild instanceof Filter ||
+                    unwrappedChild instanceof TableOperation
+                );
+            });
 
             // Add virtual folders (Columns, Table actions, Row actions, Filters)
             List<VirtualFolderNode> folders =
-                VirtualFolderNode.createFoldersFor(parent);
+                VirtualFolderNode.createFoldersFor(unwrappedParent);
+            debug("  -> Adding " + folders.size() + " Tabular virtual folders");
             for (VirtualFolderNode folder : folders) {
                 currentChildren.add(folder);
             }
@@ -344,6 +428,16 @@ public class EsmNavigatorContentProvider
             return result;
         }
 
+        // Types that get virtual folders always have children
+        Object unwrapped = unwrap(element);
+        if (
+            unwrapped instanceof TransferObjectType ||
+            unwrapped instanceof EntityType ||
+            unwrapped instanceof Tabular
+        ) {
+            return true;
+        }
+
         return currentHasChildren;
     }
 
@@ -403,6 +497,29 @@ public class EsmNavigatorContentProvider
 
             // Add virtual folders for features
             children.addAll(VirtualFolderNode.createFoldersFor(et));
+
+            return children.toArray();
+        }
+
+        // Handle Tabular (TabularReferenceField, TransferObjectTable) - show virtual folders
+        if (parentElement instanceof Tabular) {
+            List<Object> children = new ArrayList<>();
+
+            // Keep non-column/filter/operation children (other visual elements)
+            if (parentElement instanceof EObject) {
+                for (EObject child : ((EObject) parentElement).eContents()) {
+                    if (
+                        !(child instanceof Column) &&
+                        !(child instanceof Filter) &&
+                        !(child instanceof TableOperation)
+                    ) {
+                        children.add(child);
+                    }
+                }
+            }
+
+            // Add virtual folders for columns, filters, actions
+            children.addAll(VirtualFolderNode.createFoldersFor(parentElement));
 
             return children.toArray();
         }
