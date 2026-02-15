@@ -328,14 +328,14 @@ public class EsmNavigatorLabelProvider
             return name + "() : " + opType;
         }
 
-        // Handle Parameter - show target TransferObjectType name
+        // Handle Parameter - show target TransferObjectType FQN
         if (element instanceof Parameter) {
             Parameter param = (Parameter) element;
-            String targetName = "";
-            if (
-                param.getTarget() != null && param.getTarget().getName() != null
-            ) {
-                targetName = param.getTarget().getName();
+            String targetFqn = "";
+            if (param.getTarget() instanceof NamedElement) {
+                targetFqn = getFullyQualifiedName(
+                    (NamedElement) param.getTarget()
+                );
             }
             // Determine parameter role from its containment
             String role = "Parameter";
@@ -349,8 +349,8 @@ public class EsmNavigatorLabelProvider
                     role = "Fault";
                 }
             }
-            if (!targetName.isEmpty()) {
-                return role + " : " + targetName;
+            if (!targetFqn.isEmpty()) {
+                return role + " : " + targetFqn;
             }
             return role;
         }
@@ -812,11 +812,17 @@ public class EsmNavigatorLabelProvider
             return "icons/data.gif";
         }
 
-        // Operation elements
+        // Operation elements - icon based on operationType
         if (element instanceof Operation) {
             Operation op = (Operation) element;
-            if (op.isInitializer()) {
+            if (
+                op.isInitializer() ||
+                op.getOperationType() == OperationType.INITIALIZER
+            ) {
                 return "icons/initializer.gif";
+            }
+            if (op.getOperationType() == OperationType.STATIC) {
+                return "icons/action.png";
             }
             if (op.getOutput() != null) {
                 return "icons/function.png";
