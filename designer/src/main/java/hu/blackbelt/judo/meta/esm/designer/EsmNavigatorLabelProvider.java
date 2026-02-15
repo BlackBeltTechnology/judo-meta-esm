@@ -32,6 +32,7 @@ import hu.blackbelt.judo.meta.esm.ui.DataField;
 import hu.blackbelt.judo.meta.esm.ui.Divider;
 import hu.blackbelt.judo.meta.esm.ui.Group;
 import hu.blackbelt.judo.meta.esm.ui.Icon;
+import hu.blackbelt.judo.meta.esm.ui.MenuItemAccess;
 import hu.blackbelt.judo.meta.esm.ui.OperationForm;
 import hu.blackbelt.judo.meta.esm.ui.Placeholder;
 import hu.blackbelt.judo.meta.esm.ui.Stepper;
@@ -217,7 +218,7 @@ public class EsmNavigatorLabelProvider
                 return typeName + " -> " + entityFqn;
             }
             if (name != null && !name.isEmpty()) {
-                return name + " : " + typeName;
+                return name + " : Transient";
             }
             return typeName;
         }
@@ -279,6 +280,39 @@ public class EsmNavigatorLabelProvider
                 return prefix + name + " : " + typeName;
             }
             return typeName;
+        }
+
+        // Handle Access - show target TransferObjectType FQN
+        if (element instanceof Access) {
+            Access acc = (Access) element;
+            String name = acc.getName();
+            if (name != null && !name.isEmpty()) {
+                if (acc.getTarget() != null) {
+                    String targetFqn = getFullyQualifiedName(
+                        (NamedElement) acc.getTarget()
+                    );
+                    return name + " -> " + targetFqn;
+                }
+                return name + " : Access";
+            }
+            return "Access";
+        }
+
+        // Handle MenuItemAccess - show target via access reference
+        if (element instanceof MenuItemAccess) {
+            MenuItemAccess mia = (MenuItemAccess) element;
+            String name = mia.getName();
+            if (name != null && !name.isEmpty()) {
+                Access acc = mia.getAccess();
+                if (acc != null && acc.getTarget() != null) {
+                    String targetFqn = getFullyQualifiedName(
+                        (NamedElement) acc.getTarget()
+                    );
+                    return name + " -> " + targetFqn;
+                }
+                return name + " : Menu Item Access";
+            }
+            return "Menu Item Access";
         }
 
         // Handle NamedElement
@@ -702,6 +736,9 @@ public class EsmNavigatorLabelProvider
         }
         if (element instanceof Access) {
             return "icons/accesspoint.png";
+        }
+        if (element instanceof MenuItemAccess) {
+            return "icons/menu_item.gif";
         }
 
         // Measure elements
