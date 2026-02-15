@@ -1,10 +1,14 @@
 package hu.blackbelt.judo.meta.esm.designer;
 
+import hu.blackbelt.judo.meta.esm.operation.InheritedOperationReference;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.InheritedDataFeatureReference;
+import hu.blackbelt.judo.meta.esm.structure.InheritedRelationFeatureReference;
 import hu.blackbelt.judo.meta.esm.structure.Mapping;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
+import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
 /*-
@@ -177,6 +181,36 @@ public class EsmNavigatorContentProvider
                 debug("  -> Adding virtual folder: " + folder.getFolderType());
                 currentChildren.add(folder);
             }
+        }
+
+        // For RelationFeature (OneWayRelationMember, TwoWayRelationMember),
+        // hide InheritedRelationFeatureReference children that point back to the parent
+        if (parent instanceof RelationFeature) {
+            currentChildren.removeIf(
+                child ->
+                    child instanceof InheritedRelationFeatureReference &&
+                    ((InheritedRelationFeatureReference) child).getMember() ==
+                    parent
+            );
+        }
+
+        // For DataMember, hide InheritedDataFeatureReference children that point back to the parent
+        if (parent instanceof DataMember) {
+            currentChildren.removeIf(
+                child ->
+                    child instanceof InheritedDataFeatureReference &&
+                    ((InheritedDataFeatureReference) child).getMember() ==
+                    parent
+            );
+        }
+
+        // For Operation, hide InheritedOperationReference children that point back to the parent
+        if (parent instanceof Operation) {
+            currentChildren.removeIf(
+                child ->
+                    child instanceof InheritedOperationReference &&
+                    ((InheritedOperationReference) child).getMember() == parent
+            );
         }
 
         debug(

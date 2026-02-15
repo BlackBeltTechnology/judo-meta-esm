@@ -2,6 +2,7 @@ package hu.blackbelt.judo.meta.esm.designer;
 
 import hu.blackbelt.judo.meta.esm.accesspoint.Access;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
+import hu.blackbelt.judo.meta.esm.designer.iconpicker.MdiIconRegistry;
 import hu.blackbelt.judo.meta.esm.measure.Measure;
 import hu.blackbelt.judo.meta.esm.measure.Unit;
 import hu.blackbelt.judo.meta.esm.namespace.Annotation;
@@ -23,8 +24,10 @@ import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
 import hu.blackbelt.judo.meta.esm.type.EnumerationMember;
 import hu.blackbelt.judo.meta.esm.type.EnumerationType;
+import hu.blackbelt.judo.meta.esm.type.Primitive;
 import hu.blackbelt.judo.meta.esm.ui.ActionButton;
 import hu.blackbelt.judo.meta.esm.ui.ActionGroup;
+import hu.blackbelt.judo.meta.esm.ui.DataColumn;
 import hu.blackbelt.judo.meta.esm.ui.DataField;
 import hu.blackbelt.judo.meta.esm.ui.Divider;
 import hu.blackbelt.judo.meta.esm.ui.Group;
@@ -38,6 +41,7 @@ import hu.blackbelt.judo.meta.esm.ui.TextField;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectForm;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectTable;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectView;
+import hu.blackbelt.judo.meta.esm.ui.VisualElement;
 /*-
  * #%L
  * Judo :: Esm :: Model :: Sirius Designer eclipse plugin
@@ -79,7 +83,7 @@ public class EsmNavigatorLabelProvider
     implements ILabelProvider, IStyledLabelProvider
 {
 
-    private static final boolean DEBUG = true;
+    private static final boolean DEBUG = false;
 
     private static void debug(String message) {
         if (DEBUG) {
@@ -109,6 +113,36 @@ public class EsmNavigatorLabelProvider
 
     @Override
     public Image getImage(Object element) {
+        Object unwrapped = unwrap(element);
+
+        // Check for MDI icon on VisualElement (covers DataColumn, DataField, etc.)
+        if (unwrapped instanceof VisualElement) {
+            String iconName = ((VisualElement) unwrapped).getIconName();
+            if (iconName != null && !iconName.isEmpty()) {
+                Image mdiIcon = MdiIconRegistry.getInstance().getIcon(
+                    iconName,
+                    16
+                );
+                if (mdiIcon != null) {
+                    return mdiIcon;
+                }
+            }
+        }
+
+        // Check for MDI icon on ActorType.applicationIcon
+        if (unwrapped instanceof ActorType) {
+            String appIcon = ((ActorType) unwrapped).getApplicationIcon();
+            if (appIcon != null && !appIcon.isEmpty()) {
+                Image mdiIcon = MdiIconRegistry.getInstance().getIcon(
+                    appIcon,
+                    16
+                );
+                if (mdiIcon != null) {
+                    return mdiIcon;
+                }
+            }
+        }
+
         String iconPath = getIconPath(element);
         if (iconPath != null) {
             return Activator.getDefault().getImage(iconPath);
@@ -128,6 +162,9 @@ public class EsmNavigatorLabelProvider
             String label = ((VirtualFolderNode) element).getLabel();
             return (label != null && !label.isEmpty()) ? label : "Folder";
         }
+
+        // Unwrap element if it's wrapped by an adapter
+        element = unwrap(element);
 
         // Get type name
         String typeName = element.getClass().getSimpleName();
@@ -194,6 +231,37 @@ public class EsmNavigatorLabelProvider
                 prefix = "/";
             }
             if (name != null && !name.isEmpty()) {
+                return prefix + name + " : " + typeName;
+            }
+            return typeName;
+        }
+
+        // Handle TwoWayRelationMember - show opposite partner FQN
+        if (element instanceof TwoWayRelationMember) {
+            TwoWayRelationMember twm = (TwoWayRelationMember) element;
+            String name = twm.getName();
+            String prefix = "";
+            if (twm.getMemberType() == MemberType.DERIVED) {
+                prefix = "/";
+            }
+            if (name != null && !name.isEmpty()) {
+                TwoWayRelationMember partner = twm.getPartner();
+                if (partner != null && partner.getName() != null) {
+                    String partnerFqn =
+                        getFullyQualifiedName(
+                            (NamedElement) partner.eContainer()
+                        ) +
+                        "." +
+                        partner.getName();
+                    return prefix + name + " <-> " + partnerFqn;
+                }
+                // Fallback: show target class FQN if partner is not set
+                if (twm.getTarget() != null) {
+                    String targetFqn = getFullyQualifiedName(
+                        (NamedElement) twm.getTarget()
+                    );
+                    return prefix + name + " <-> " + targetFqn;
+                }
                 return prefix + name + " : " + typeName;
             }
             return typeName;
@@ -295,15 +363,90 @@ public class EsmNavigatorLabelProvider
                 (unwrapped != null ? unwrapped.getClass().getName() : "null")
         );
 
+        // Build label for TwoWayRelationMember with partner FQN
+        if (unwrapped instanceof TwoWayRelationMember) {
+            TwoWayRelationMember twm = (TwoWayRelationMember) unwrapped;
+            String name = twm.getName();
+            if (name != null && !name.isEmpty()) {
+                String prefix = "";
+                if (twm.getMemberType() == MemberType.DERIVED) {
+                    prefix = "/";
+                }
+                TwoWayRelationMember partner = twm.getPartner();
+                if (partner != null && partner.getName() != null) {
+                    String partnerFqn =
+                        getFullyQualifiedName(
+                            (NamedElement) partner.eContainer()
+                        ) +
+                        "." +
+                        partner.getName();
+                    StyledString s = new StyledString();
+                    s.append(prefix + name, BOLD_STYLER);
+                    s.append(" <-> " + partnerFqn);
+                    return s;
+                }
+                if (twm.getTarget() != null) {
+                    String targetFqn = getFullyQualifiedName(
+                        (NamedElement) twm.getTarget()
+                    );
+                    StyledString s = new StyledString();
+                    s.append(prefix + name, BOLD_STYLER);
+                    s.append(" <-> " + targetFqn);
+                    return s;
+                }
+            }
+        }
+
+        // Build label for DataColumn: dataFeatureName "label"
+        if (unwrapped instanceof DataColumn) {
+            DataColumn dc = (DataColumn) unwrapped;
+            StyledString s = new StyledString();
+            String featureName = dc.getName();
+            if (featureName != null && !featureName.isEmpty()) {
+                s.append(featureName, BOLD_STYLER);
+            } else {
+                s.append("DataColumn", BOLD_STYLER);
+            }
+            String label = dc.getLabel();
+            if (label != null && !label.isEmpty()) {
+                s.append(" \"" + label + "\"");
+            }
+            return s;
+        }
+
+        // Build label for OneWayRelationMember with target FQN
+        if (unwrapped instanceof OneWayRelationMember) {
+            OneWayRelationMember owm = (OneWayRelationMember) unwrapped;
+            String name = owm.getName();
+            if (name != null && !name.isEmpty()) {
+                String prefix = "";
+                if (owm.getMemberType() == MemberType.DERIVED) {
+                    prefix = "/";
+                }
+                if (owm.getTarget() != null) {
+                    String targetFqn = getFullyQualifiedName(
+                        (NamedElement) owm.getTarget()
+                    );
+                    StyledString s = new StyledString();
+                    s.append(prefix + name);
+                    s.append(" -> " + targetFqn);
+                    return s;
+                }
+            }
+        }
+
         String text = getText(element);
         StyledString styledString = new StyledString();
 
         // Apply bold styling for specific element types
         if (shouldBeBold(unwrapped)) {
-            // For elements with " : " or " -> ", only make the name part bold
+            // For elements with " : ", " -> ", or " <-> ", only make the name part bold
             int separatorIndex = text.indexOf(" : ");
             if (separatorIndex == -1) {
                 separatorIndex = text.indexOf(" -> ");
+            }
+            if (separatorIndex == -1) {
+                separatorIndex = text.indexOf(" <-> ");
             }
 
             if (separatorIndex > 0) {
@@ -334,6 +477,7 @@ public class EsmNavigatorLabelProvider
             element instanceof TransferObjectType ||
             element instanceof ActorType ||
             element instanceof EnumerationType ||
+            element instanceof Primitive ||
             element instanceof Package ||
             element instanceof TransferObjectView ||
             element instanceof TransferObjectForm ||
@@ -357,6 +501,7 @@ public class EsmNavigatorLabelProvider
             element instanceof TransferObjectType ||
             element instanceof ActorType ||
             element instanceof EnumerationType ||
+            element instanceof Primitive ||
             element instanceof Package ||
             element instanceof TransferObjectView ||
             element instanceof TransferObjectForm ||
@@ -507,6 +652,9 @@ public class EsmNavigatorLabelProvider
         }
         if (element instanceof TransferObjectTable) {
             return "icons/table.gif";
+        }
+        if (element instanceof DataColumn) {
+            return "icons/column.gif";
         }
         if (element instanceof DataField) {
             return "icons/datafield.gif";

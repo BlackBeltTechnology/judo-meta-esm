@@ -19466,25 +19466,20 @@
                     />
         </controls>
         <controls
-                    xsi:type="properties:TextDescription"
-                    name="ActorType::PropertiesGroup::ApplicationIcon"
+                    xsi:type="properties:CustomDescription"
+                    name="ActorType::PropertiesGroup::ApplicationIconPicker"
                     labelExpression="Application Icon:"
-                    helpExpression="aql:'Icon file name. Will only work once the file has been placed under the architecture specific client asset folder.'"
+                    helpExpression="aql:'Select a Material Design Icon for the application'"
                     isEnabledExpression="aql: self.kind == accesspoint::ActorKind::HUMAN"
-                    valueExpression="aql:self.applicationIcon"
                 >
-          <initialOperation>
-            <firstModelOperations
-                            xsi:type="tool_1:ChangeContext"
-                            browseExpression="aql:self.oclAsType(accesspoint::ActorType)"
-                        >
-              <subModelOperations
-                                xsi:type="tool_1:SetValue"
-                                featureName="applicationIcon"
-                                valueExpression="var:newValue"
-                            />
-            </firstModelOperations>
-          </initialOperation>
+          <customExpressions
+                        name="editExpression"
+                        customExpression="aql:self.oclAsType(accesspoint::ActorType).updateApplicationIcon(newValue)"
+                    />
+          <customExpressions
+                        name="valueExpression"
+                        customExpression="aql:self.applicationIcon"
+                    />
         </controls>
         <controls
                     xsi:type="properties:TextDescription"
@@ -20047,22 +20042,18 @@
                     />
         </controls>
         <controls
-                    xsi:type="properties:TextDescription"
-                    name="VisualElement::PropertiesGroup::Icon"
+                    xsi:type="properties:CustomDescription"
+                    name="VisualElement::PropertiesGroup::IconPicker"
                     labelExpression="Icon name:"
-                    helpExpression="Use icon names from http://material.io/resources/icons"
-                    valueExpression="aql:self.iconName"
+                    helpExpression="Select a Material Design Icon"
                 >
-          <initialOperation>
-            <firstModelOperations
-                            xsi:type="tool_1:SetValue"
-                            featureName="iconName"
-                            valueExpression="var:newValue"
-                        />
-          </initialOperation>
-          <style
-                        labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']"
-                        labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"
+          <customExpressions
+                        name="editExpression"
+                        customExpression="aql:self.updateIconName(newValue)"
+                    />
+          <customExpressions
+                        name="valueExpression"
+                        customExpression="aql:self.iconName"
                     />
         </controls>
         <controls
@@ -21671,23 +21662,19 @@
                     />
         </controls>
         <controls
-                    xsi:type="properties:TextDescription"
-                    name="VisualElement::PropertiesGroup::Icon"
+                    xsi:type="properties:CustomDescription"
+                    name="VisualElement::PropertiesGroup::IconPicker"
                     labelExpression="Icon name:"
-                    helpExpression="Use icon names from http://material.io/resources/icons"
+                    helpExpression="Select a Material Design Icon"
                     isEnabledExpression="aql:input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer())"
-                    valueExpression="aql:self.iconName"
                 >
-          <initialOperation>
-            <firstModelOperations
-                            xsi:type="tool_1:SetValue"
-                            featureName="iconName"
-                            valueExpression="var:newValue"
-                        />
-          </initialOperation>
-          <style
-                        labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']"
-                        labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"
+          <customExpressions
+                        name="editExpression"
+                        customExpression="aql:self.updateIconName(newValue)"
+                    />
+          <customExpressions
+                        name="valueExpression"
+                        customExpression="aql:self.iconName"
                     />
         </controls>
         <controls
@@ -21921,23 +21908,19 @@
                     />
         </controls>
         <controls
-                    xsi:type="properties:TextDescription"
-                    name="Filter::PropertiesGroup::Icon"
+                    xsi:type="properties:CustomDescription"
+                    name="Filter::PropertiesGroup::IconPicker"
                     labelExpression="Icon name:"
-                    helpExpression="Use icon names from http://material.io/resources/icons"
+                    helpExpression="Select a Material Design Icon"
                     isEnabledExpression="aql:input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer())"
-                    valueExpression="aql:self.iconName"
                 >
-          <initialOperation>
-            <firstModelOperations
-                            xsi:type="tool_1:SetValue"
-                            featureName="iconName"
-                            valueExpression="var:newValue"
-                        />
-          </initialOperation>
-          <style
-                        labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']"
-                        labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"
+          <customExpressions
+                        name="editExpression"
+                        customExpression="aql:self.updateIconName(newValue)"
+                    />
+          <customExpressions
+                        name="valueExpression"
+                        customExpression="aql:self.iconName"
                     />
         </controls>
         <controls

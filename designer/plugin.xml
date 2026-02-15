@@ -33,6 +33,13 @@
             label="%colorPicker.Label"
         >
       </descriptor>
+      <descriptor
+            class="hu.blackbelt.judo.meta.esm.designer.iconpicker.IconPickerProvider"
+            description="Icon picker for selecting Material Design Icons"
+            id="hu.blackbelt.judo.meta.esm.designer.iconpicker.widget.iconpicker"
+            label="Icon Picker"
+        >
+      </descriptor>
    </extension>
 
    <!-- Register navigator content provider for ESM virtual folders in Model Explorer -->
@@ -115,6 +122,7 @@
                <instanceof
                         value="hu.blackbelt.judo.meta.esm.ui.TransferObjectTable"
                     />
+               <instanceof value="hu.blackbelt.judo.meta.esm.ui.DataColumn" />
                <instanceof
                         value="hu.blackbelt.judo.meta.esm.designer.VirtualFolderNode"
                     />

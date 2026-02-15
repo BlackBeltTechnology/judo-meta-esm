@@ -210,6 +210,16 @@ public class Services {
         EsmUtils.updatePaperBackgroundColor(self, value);
     }
 
+    public static void updateIconName(VisualElement self, String value) {
+        checkLoaded(self);
+        self.setIconName(value != null ? value : "");
+    }
+
+    public static void updateApplicationIcon(ActorType self, String value) {
+        checkLoaded(self);
+        self.setApplicationIcon(value != null ? value : "");
+    }
+
     /**
      * Helper to build page name with optional type prefix.
      */
