@@ -37,6 +37,7 @@ import hu.blackbelt.judo.meta.esm.ui.OperationForm;
 import hu.blackbelt.judo.meta.esm.ui.Placeholder;
 import hu.blackbelt.judo.meta.esm.ui.Stepper;
 import hu.blackbelt.judo.meta.esm.ui.TabBar;
+import hu.blackbelt.judo.meta.esm.ui.TableOperation;
 import hu.blackbelt.judo.meta.esm.ui.TabularReferenceField;
 import hu.blackbelt.judo.meta.esm.ui.TextField;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectForm;
@@ -280,6 +281,22 @@ public class EsmNavigatorLabelProvider
                 return prefix + name + " : " + typeName;
             }
             return typeName;
+        }
+
+        // Handle TableOperation - show operation name with ()
+        if (element instanceof TableOperation) {
+            TableOperation top = (TableOperation) element;
+            String name = top.getName();
+            if (name != null && !name.isEmpty()) {
+                return name + "()";
+            }
+            if (
+                top.getOperation() != null &&
+                top.getOperation().getName() != null
+            ) {
+                return top.getOperation().getName() + "()";
+            }
+            return "Table Operation";
         }
 
         // Handle Access - show target TransferObjectType FQN
