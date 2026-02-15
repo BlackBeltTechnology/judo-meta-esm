@@ -1,5 +1,7 @@
 package hu.blackbelt.judo.meta.esm.designer;
 
+import hu.blackbelt.judo.meta.esm.accesspoint.Claim;
+import hu.blackbelt.judo.meta.esm.namespace.MimeType;
 import hu.blackbelt.judo.meta.esm.operation.InheritedOperationReference;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
@@ -87,6 +89,17 @@ public class EsmNavigatorContentProvider
                 parent.getClass().getSimpleName() +
                 ", currentChildren count=" +
                 currentChildren.size()
+        );
+
+        // Filter out element types that should not appear in the tree
+        currentChildren.removeIf(
+            child ->
+                child instanceof Claim ||
+                child instanceof MimeType ||
+                child instanceof Mapping ||
+                "DRepresentationDescriptorImpl".equals(
+                    child.getClass().getSimpleName()
+                )
         );
 
         // For TransferObjectType, reorder children: Structure, Pages, then virtual folders

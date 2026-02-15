@@ -436,6 +436,9 @@ public class EsmNavigatorLabelProvider
         }
 
         String text = getText(element);
+        if (text == null || text.isEmpty()) {
+            text = element.getClass().getSimpleName();
+        }
         StyledString styledString = new StyledString();
 
         // Apply bold styling for specific element types
