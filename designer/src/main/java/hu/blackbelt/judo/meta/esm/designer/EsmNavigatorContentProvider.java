@@ -74,6 +74,7 @@ public class EsmNavigatorContentProvider
     private StructuredViewer viewer;
     private ResourceSetListenerImpl modelChangeListener;
     private TransactionalEditingDomain currentEditingDomain;
+    private boolean refreshPending = false;
 
     // ========== IPipelinedTreeContentProvider2 methods ==========
 
@@ -574,24 +575,25 @@ public class EsmNavigatorContentProvider
                     return;
                 }
 
-                Set<Object> toUpdate = new java.util.LinkedHashSet<>();
+                // Check if any ESM model object was changed
+                boolean hasModelChange = false;
                 for (Notification notification : event.getNotifications()) {
-                    Object notifier = notification.getNotifier();
-                    if (notifier instanceof EObject) {
-                        toUpdate.add(notifier);
+                    if (notification.getNotifier() instanceof EObject) {
+                        hasModelChange = true;
+                        break;
                     }
                 }
 
-                if (!toUpdate.isEmpty()) {
+                if (hasModelChange && !refreshPending) {
+                    refreshPending = true;
                     Display display = viewer.getControl().getDisplay();
                     display.asyncExec(() -> {
+                        refreshPending = false;
                         if (
                             viewer.getControl() != null &&
                             !viewer.getControl().isDisposed()
                         ) {
-                            for (Object element : toUpdate) {
-                                viewer.update(element, null);
-                            }
+                            viewer.refresh();
                         }
                     });
                 }
