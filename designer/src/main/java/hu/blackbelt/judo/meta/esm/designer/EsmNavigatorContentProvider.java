@@ -36,9 +36,17 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
+import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.ecore.EObject;
+import org.eclipse.emf.ecore.resource.Resource;
+import org.eclipse.emf.transaction.ResourceSetChangeEvent;
+import org.eclipse.emf.transaction.ResourceSetListenerImpl;
+import org.eclipse.emf.transaction.TransactionalEditingDomain;
 import org.eclipse.jface.viewers.StructuredViewer;
 import org.eclipse.jface.viewers.Viewer;
+import org.eclipse.sirius.business.api.session.Session;
+import org.eclipse.sirius.business.api.session.SessionManager;
+import org.eclipse.swt.widgets.Display;
 import org.eclipse.ui.navigator.ICommonContentExtensionSite;
 import org.eclipse.ui.navigator.IPipelinedTreeContentProvider2;
 import org.eclipse.ui.navigator.PipelinedShapeModification;
@@ -64,6 +72,8 @@ public class EsmNavigatorContentProvider
     }
 
     private StructuredViewer viewer;
+    private ResourceSetListenerImpl modelChangeListener;
+    private TransactionalEditingDomain currentEditingDomain;
 
     // ========== IPipelinedTreeContentProvider2 methods ==========
 
@@ -480,6 +490,7 @@ public class EsmNavigatorContentProvider
     @Override
     public void dispose() {
         debug("dispose called");
+        removeModelChangeListener();
     }
 
     @Override
@@ -494,6 +505,9 @@ public class EsmNavigatorContentProvider
         if (viewer instanceof StructuredViewer) {
             this.viewer = (StructuredViewer) viewer;
         }
+
+        removeModelChangeListener();
+        installModelChangeListener(newInput);
     }
 
     // ========== ICommonContentProvider method ==========
@@ -512,5 +526,88 @@ public class EsmNavigatorContentProvider
     @Override
     public void saveState(org.eclipse.ui.IMemento memento) {
         debug("saveState called");
+    }
+
+    // ========== Model change listener for tree refresh ==========
+
+    private void installModelChangeListener(Object input) {
+        if (input == null || viewer == null) return;
+
+        // Find the Sirius session's transactional editing domain
+        TransactionalEditingDomain domain = null;
+        if (input instanceof Session) {
+            domain = ((Session) input).getTransactionalEditingDomain();
+        } else if (input instanceof Resource) {
+            for (Session session : SessionManager.INSTANCE.getSessions()) {
+                if (
+                    session.getTransactionalEditingDomain() != null &&
+                    session.getTransactionalEditingDomain().getResourceSet() ==
+                    ((Resource) input).getResourceSet()
+                ) {
+                    domain = session.getTransactionalEditingDomain();
+                    break;
+                }
+            }
+        } else if (input instanceof EObject) {
+            Session session = SessionManager.INSTANCE.getSession(
+                (EObject) input
+            );
+            if (session != null) {
+                domain = session.getTransactionalEditingDomain();
+            }
+        }
+
+        if (domain == null) {
+            debug("installModelChangeListener: no editing domain found");
+            return;
+        }
+
+        currentEditingDomain = domain;
+        modelChangeListener = new ResourceSetListenerImpl() {
+            @Override
+            public void resourceSetChanged(ResourceSetChangeEvent event) {
+                if (
+                    viewer == null ||
+                    viewer.getControl() == null ||
+                    viewer.getControl().isDisposed()
+                ) {
+                    return;
+                }
+
+                Set<Object> toUpdate = new java.util.LinkedHashSet<>();
+                for (Notification notification : event.getNotifications()) {
+                    Object notifier = notification.getNotifier();
+                    if (notifier instanceof EObject) {
+                        toUpdate.add(notifier);
+                    }
+                }
+
+                if (!toUpdate.isEmpty()) {
+                    Display display = viewer.getControl().getDisplay();
+                    display.asyncExec(() -> {
+                        if (
+                            viewer.getControl() != null &&
+                            !viewer.getControl().isDisposed()
+                        ) {
+                            for (Object element : toUpdate) {
+                                viewer.update(element, null);
+                            }
+                        }
+                    });
+                }
+            }
+        };
+
+        domain.addResourceSetListener(modelChangeListener);
+        debug("installModelChangeListener: listener registered");
+    }
+
+    private void removeModelChangeListener() {
+        if (currentEditingDomain != null && modelChangeListener != null) {
+            currentEditingDomain.removeResourceSetListener(modelChangeListener);
+            debug("removeModelChangeListener: listener removed");
+        }
+        modelChangeListener = null;
+        currentEditingDomain = null;
     }
 }
