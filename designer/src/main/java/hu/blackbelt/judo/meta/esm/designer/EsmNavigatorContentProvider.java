@@ -524,9 +524,35 @@ public class EsmNavigatorContentProvider
             return children.toArray();
         }
 
-        // Default: return EMF containment children
+        // Default: return EMF containment children, filtered
         if (parentElement instanceof EObject) {
-            return ((EObject) parentElement).eContents().toArray();
+            List<Object> children = new ArrayList<>();
+            for (EObject child : ((EObject) parentElement).eContents()) {
+                // Filter out inherited references, Claim, MimeType, Mapping, Generalization
+                if (
+                    child instanceof InheritedRelationFeatureReference ||
+                    child instanceof InheritedDataFeatureReference ||
+                    child instanceof InheritedOperationReference ||
+                    child instanceof Claim ||
+                    child instanceof MimeType ||
+                    child instanceof Mapping ||
+                    child instanceof
+                        hu.blackbelt.judo.meta.esm.structure.Generalization
+                ) {
+                    continue;
+                }
+                // Class name fallback for wrapped inherited refs
+                String className = child.getClass().getSimpleName();
+                if (
+                    className.contains("InheritedRelationFeatureReference") ||
+                    className.contains("InheritedDataFeatureReference") ||
+                    className.contains("InheritedOperationReference")
+                ) {
+                    continue;
+                }
+                children.add(child);
+            }
+            return children.toArray();
         }
 
         return new Object[0];
