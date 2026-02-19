@@ -840,11 +840,13 @@
       <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
         <eParameters name="element" eType="#//namespace/Element"/>
       </eOperations>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="dataFeature" lowerBound="1"
-          eType="#//structure/DataFeatureReference"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="dataFeature" eType="#//structure/DataFeatureReference"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="width" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="formatValue" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="relationFeature" eType="#//structure/RelationFeatureReference"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="dataFeatureOfRelationFeature"
+          eType="#//structure/DataFeatureReference"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Tabular" abstract="true" eSuperTypes="#//ui/VisualElement">
       <eOperations name="getColumnsOwner" eType="#//structure/TransferObjectType"/>
@@ -964,13 +966,14 @@
     <eClassifiers xsi:type="ecore:EClass" name="TextField" eSuperTypes="#//ui/Widget">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="text" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="ActionButton" eSuperTypes="#//ui/Widget">
+    <eClassifiers xsi:type="ecore:EClass" name="ActionButton" eSuperTypes="#//ui/Widget #//ui/PerformableAction">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="action" lowerBound="1"
-          eType="#//ui/Action" defaultValueLiteral="SUBMIT"/>
+          eType="#//ui/Action" defaultValueLiteral="VIRTUAL"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="Action">
       <eLiterals name="SUBMIT"/>
       <eLiterals name="CANCEL" value="1"/>
+      <eLiterals name="VIRTUAL" value="2"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Divider" eSuperTypes="#//ui/Widget"/>
     <eClassifiers xsi:type="ecore:EClass" name="Placeholder" eSuperTypes="#//ui/Widget"/>
@@ -1030,9 +1033,12 @@
         <eParameters name="element" eType="#//namespace/Element"/>
       </eOperations>
       <eStructuralFeatures xsi:type="ecore:EReference" name="actions" upperBound="-1"
-          eType="#//ui/OperationForm" containment="true"/>
+          eType="#//ui/PerformableAction" containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="featuredActions" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" defaultValueLiteral="0"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="isFloatingActionButton"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="false"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="TitleFrom">
       <eLiterals name="LABEL"/>
@@ -1041,6 +1047,7 @@
     <eClassifiers xsi:type="ecore:EEnum" name="BooleanWidget">
       <eLiterals name="CHECKBOX"/>
       <eLiterals name="COMBO" value="1"/>
+      <eLiterals name="SWITCH" value="2"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="TabOrientation">
       <eLiterals name="HORIZONTAL"/>
