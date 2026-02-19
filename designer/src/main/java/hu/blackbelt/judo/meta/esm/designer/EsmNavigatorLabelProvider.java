@@ -388,6 +388,32 @@ public class EsmNavigatorLabelProvider
             return "Menu Item Access";
         }
 
+        // Handle OperationForm - show operation name and parent context
+        if (element instanceof OperationForm) {
+            OperationForm opForm = (OperationForm) element;
+            String opName = opForm.getOperation();
+            if (opName == null || opName.isEmpty()) {
+                opName = opForm.getName();
+            }
+            if (opName == null || opName.isEmpty()) {
+                opName = "Operation Form";
+            }
+            // Show parent container in label
+            org.eclipse.emf.ecore.EObject parent = opForm.eContainer();
+            if (parent instanceof ActionGroup) {
+                String agName = ((ActionGroup) parent).getName();
+                if (agName != null && !agName.isEmpty()) {
+                    return opName + "() in " + agName;
+                }
+            } else if (parent instanceof NamedElement) {
+                String parentName = ((NamedElement) parent).getName();
+                if (parentName != null && !parentName.isEmpty()) {
+                    return opName + "() in " + parentName;
+                }
+            }
+            return opName + "() : " + typeName;
+        }
+
         // Handle NamedElement
         if (element instanceof NamedElement) {
             NamedElement named = (NamedElement) element;

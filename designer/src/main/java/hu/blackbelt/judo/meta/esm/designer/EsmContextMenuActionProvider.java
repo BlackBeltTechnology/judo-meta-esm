@@ -28,34 +28,54 @@ import hu.blackbelt.judo.meta.esm.namespace.Namespace;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceFactory;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
+import hu.blackbelt.judo.meta.esm.operation.OperationReference;
 import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.structure.Class;
 import hu.blackbelt.judo.meta.esm.structure.DataFeature;
+import hu.blackbelt.judo.meta.esm.structure.DataFeatureReference;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.Generalization;
 import hu.blackbelt.judo.meta.esm.structure.Mapping;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
+import hu.blackbelt.judo.meta.esm.structure.RelationFeatureReference;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
 import hu.blackbelt.judo.meta.esm.type.EnumerationMember;
 import hu.blackbelt.judo.meta.esm.type.EnumerationType;
 import hu.blackbelt.judo.meta.esm.type.TypeFactory;
+import hu.blackbelt.judo.meta.esm.ui.ActionButton;
+import hu.blackbelt.judo.meta.esm.ui.ActionGroup;
+import hu.blackbelt.judo.meta.esm.ui.Component;
+import hu.blackbelt.judo.meta.esm.ui.Container;
 import hu.blackbelt.judo.meta.esm.ui.DataColumn;
 import hu.blackbelt.judo.meta.esm.ui.DataFilter;
+import hu.blackbelt.judo.meta.esm.ui.Group;
+import hu.blackbelt.judo.meta.esm.ui.Layout;
+import hu.blackbelt.judo.meta.esm.ui.OperationForm;
+import hu.blackbelt.judo.meta.esm.ui.PerformableAction;
+import hu.blackbelt.judo.meta.esm.ui.Stretch;
+import hu.blackbelt.judo.meta.esm.ui.SwitchView;
+import hu.blackbelt.judo.meta.esm.ui.TabBar;
 import hu.blackbelt.judo.meta.esm.ui.TableOperation;
 import hu.blackbelt.judo.meta.esm.ui.Tabular;
+import hu.blackbelt.judo.meta.esm.ui.TabularReferenceField;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectForm;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectTable;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectView;
+import hu.blackbelt.judo.meta.esm.ui.UiFactory;
+import hu.blackbelt.judo.meta.esm.ui.VisualElement;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import org.eclipse.core.runtime.IStatus;
 import org.eclipse.core.runtime.NullProgressMonitor;
+import org.eclipse.core.runtime.Status;
+import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.eclipse.emf.transaction.RecordingCommand;
@@ -68,9 +88,12 @@ import org.eclipse.jface.dialogs.MessageDialog;
 import org.eclipse.jface.resource.ImageDescriptor;
 import org.eclipse.jface.viewers.ISelection;
 import org.eclipse.jface.viewers.IStructuredSelection;
+import org.eclipse.jface.viewers.ITreeContentProvider;
 import org.eclipse.jface.viewers.LabelProvider;
 import org.eclipse.jface.viewers.StructuredSelection;
 import org.eclipse.jface.viewers.StructuredViewer;
+import org.eclipse.jface.viewers.Viewer;
+import org.eclipse.jface.viewers.ViewerFilter;
 import org.eclipse.jface.window.Window;
 import org.eclipse.sirius.business.api.dialect.DialectManager;
 import org.eclipse.sirius.business.api.session.Session;
@@ -84,6 +107,7 @@ import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.Shell;
 import org.eclipse.ui.IActionBars;
 import org.eclipse.ui.dialogs.ElementListSelectionDialog;
+import org.eclipse.ui.dialogs.ElementTreeSelectionDialog;
 import org.eclipse.ui.navigator.CommonActionProvider;
 import org.eclipse.ui.navigator.ICommonActionExtensionSite;
 import org.eclipse.ui.navigator.ICommonViewerSite;
@@ -114,6 +138,21 @@ public class EsmContextMenuActionProvider extends CommonActionProvider {
     private static final String ICON_SORT = "icons/ascending.gif";
     private static final String ICON_SHOW = "icons/editor.gif";
     private static final String ICON_ADD_TO_VIEW = "icons/view.gif";
+    private static final String ICON_FORM = "icons/form.png";
+    private static final String ICON_TABLE = "icons/table.gif";
+    private static final String ICON_TEXT = "icons/text.gif";
+    private static final String ICON_DIVIDER = "icons/divider.png";
+    private static final String ICON_ICON = "icons/icon.gif";
+    private static final String ICON_PLACEHOLDER = "icons/placeholder.gif";
+    private static final String ICON_ACTION_GROUP = "icons/action_group.gif";
+    private static final String ICON_GROUP = "icons/group.gif";
+    private static final String ICON_TABBAR = "icons/tabbar.gif";
+    private static final String ICON_SPLIT_H = "icons/split_horizontal.gif";
+    private static final String ICON_SPLIT_V = "icons/split_vertical.gif";
+    private static final String ICON_BUTTON = "icons/button.gif";
+    private static final String ICON_COLUMN = "icons/column.gif";
+    private static final String ICON_UP = "icons/up.gif";
+    private static final String ICON_DOWN = "icons/down.gif";
 
     private StructuredViewer viewer;
 
@@ -178,12 +217,25 @@ public class EsmContextMenuActionProvider extends CommonActionProvider {
             addPageActions(menu, (TransferObjectForm) element);
         } else if (element instanceof TransferObjectTable) {
             addPageActions(menu, (TransferObjectTable) element);
+        } else if (element instanceof ActionGroup) {
+            addActionGroupActions(menu, (ActionGroup) element);
+        } else if (element instanceof TabularReferenceField) {
+            addTabularReferenceFieldActions(
+                menu,
+                (TabularReferenceField) element
+            );
+        } else if (element instanceof SwitchView) {
+            addSwitchViewActions(menu, (SwitchView) element);
+        } else if (element instanceof Container) {
+            addContainerActions(menu, (Container) element);
         } else if (element instanceof DataColumn) {
             addTabularChildActions(menu, (DataColumn) element);
         } else if (element instanceof DataFilter) {
             addTabularChildActions(menu, (DataFilter) element);
         } else if (element instanceof TableOperation) {
             addTabularChildActions(menu, (TableOperation) element);
+        } else if (element instanceof VisualElement) {
+            addVisualElementActions(menu, (VisualElement) element);
         }
     }
 
@@ -345,6 +397,16 @@ public class EsmContextMenuActionProvider extends CommonActionProvider {
      */
     private void addPageActions(IMenuManager menu, TransferObjectView view) {
         menu.add(createOpenViewPageAction(view));
+
+        // Sibling page navigation
+        TransferObjectType trObj = getOwningTransferObjectType(view);
+        if (trObj != null) {
+            menu.add(createOpenSiblingFormPageAction(trObj));
+            menu.add(createOpenSiblingTablePageAction(trObj));
+        }
+
+        menu.add(new Separator());
+        addContainerSubmenus(menu, view);
     }
 
     /**
@@ -352,6 +414,16 @@ public class EsmContextMenuActionProvider extends CommonActionProvider {
      */
     private void addPageActions(IMenuManager menu, TransferObjectForm form) {
         menu.add(createOpenFormPageAction(form));
+
+        // Sibling page navigation
+        TransferObjectType trObj = getOwningTransferObjectType(form);
+        if (trObj != null) {
+            menu.add(createOpenSiblingViewPageAction(trObj));
+            menu.add(createOpenSiblingTablePageAction(trObj));
+        }
+
+        menu.add(new Separator());
+        addContainerSubmenus(menu, form);
     }
 
     /**
@@ -359,6 +431,13 @@ public class EsmContextMenuActionProvider extends CommonActionProvider {
      */
     private void addPageActions(IMenuManager menu, TransferObjectTable table) {
         menu.add(createOpenTablePageAction(table));
+
+        // Sibling page navigation
+        TransferObjectType trObj = getOwningTransferObjectType(table);
+        if (trObj != null) {
+            menu.add(createOpenSiblingViewPageAction(trObj));
+            menu.add(createOpenSiblingFormPageAction(trObj));
+        }
     }
 
     /**
@@ -944,55 +1023,88 @@ public class EsmContextMenuActionProvider extends CommonActionProvider {
         String title,
         String message
     ) {
-        Session session = SessionManager.INSTANCE.getSession(sourceType);
-        if (session == null) {
+        Model model = EsmUtils.getModel(sourceType);
+        if (model == null) {
+            showMessage("No model found.");
             return null;
         }
 
-        // Get all valid target types (EntityTypes or TransferObjectTypes based on source)
-        List<Class> candidates = new ArrayList<>();
-        for (org.eclipse.emf.ecore.resource.Resource resource : session.getSemanticResources()) {
-            resource
-                .getAllContents()
-                .forEachRemaining(obj -> {
-                    if (
-                        sourceType instanceof EntityType &&
-                        obj instanceof EntityType
-                    ) {
-                        candidates.add((Class) obj);
-                    } else if (
-                        sourceType instanceof TransferObjectType &&
-                        obj instanceof TransferObjectType
-                    ) {
-                        candidates.add((Class) obj);
-                    }
-                });
-        }
-
-        if (candidates.isEmpty()) {
-            showMessage("No valid target types found.");
-            return null;
-        }
+        // Determine target type class based on source
+        boolean selectEntity = sourceType instanceof EntityType;
 
         Shell shell = Display.getDefault().getActiveShell();
-        ElementListSelectionDialog dialog = new ElementListSelectionDialog(
+        ElementTreeSelectionDialog dialog = new ElementTreeSelectionDialog(
             shell,
             new LabelProvider() {
                 @Override
-                public String getText(Object element) {
-                    if (element instanceof NamedElement) {
-                        return ((NamedElement) element).getFQName();
+                public String getText(Object obj) {
+                    if (obj instanceof NamedElement) {
+                        return ((NamedElement) obj).getName();
                     }
-                    return super.getText(element);
+                    return super.getText(obj);
+                }
+            },
+            new ITreeContentProvider() {
+                @Override
+                public Object[] getElements(Object inputElement) {
+                    if (inputElement instanceof Model) {
+                        return EsmUtils.getNamespaceElements(
+                            (Model) inputElement
+                        ).toArray();
+                    }
+                    return new Object[0];
+                }
+
+                @Override
+                public Object[] getChildren(Object parentElement) {
+                    return EsmUtils.getNamespaceElements(
+                        (EObject) parentElement
+                    ).toArray();
+                }
+
+                @Override
+                public Object getParent(Object obj) {
+                    if (obj instanceof EObject) {
+                        return ((EObject) obj).eContainer();
+                    }
+                    return null;
+                }
+
+                @Override
+                public boolean hasChildren(Object obj) {
+                    return getChildren(obj).length > 0;
                 }
             }
         );
         dialog.setTitle(title);
         dialog.setMessage(message);
-        dialog.setElements(candidates.toArray());
+        dialog.setInput(model);
+        dialog.addFilter(
+            new ViewerFilter() {
+                @Override
+                public boolean select(
+                    Viewer viewer,
+                    Object parentElement,
+                    Object el
+                ) {
+                    if (el instanceof Namespace) {
+                        return true; // Show namespaces for navigation
+                    }
+                    // Only show EntityTypes or TransferObjectTypes based on source
+                    if (selectEntity) {
+                        return el instanceof EntityType;
+                    } else {
+                        return el instanceof TransferObjectType;
+                    }
+                }
+            }
+        );
 
         if (dialog.open() == Window.OK) {
-            return (Class) dialog.getFirstResult();
+            Object result = dialog.getFirstResult();
+            if (result instanceof Class) {
+                return (Class) result;
+            }
         }
         return null;
     }
@@ -1516,53 +1628,84 @@ public class EsmContextMenuActionProvider extends CommonActionProvider {
         String title,
         String message
     ) {
-        Session session = SessionManager.INSTANCE.getSession(element);
-        if (session == null) {
-            return null;
-        }
-
-        // Get all namespaces
-        List<Namespace> candidates = new ArrayList<>();
-        for (org.eclipse.emf.ecore.resource.Resource resource : session.getSemanticResources()) {
-            resource
-                .getAllContents()
-                .forEachRemaining(obj -> {
-                    if (obj instanceof Namespace) {
-                        // Exclude the element itself and its children
-                        if (
-                            !EcoreUtil.isAncestor(element, obj) &&
-                            obj != element
-                        ) {
-                            candidates.add((Namespace) obj);
-                        }
-                    }
-                });
-        }
-
-        if (candidates.isEmpty()) {
-            showMessage("No valid target namespaces found.");
+        Model model = EsmUtils.getModel(element);
+        if (model == null) {
+            showMessage("No model found.");
             return null;
         }
 
         Shell shell = Display.getDefault().getActiveShell();
-        ElementListSelectionDialog dialog = new ElementListSelectionDialog(
+        ElementTreeSelectionDialog dialog = new ElementTreeSelectionDialog(
             shell,
             new LabelProvider() {
                 @Override
-                public String getText(Object element) {
-                    if (element instanceof NamedElement) {
-                        return ((NamedElement) element).getFQName();
+                public String getText(Object obj) {
+                    if (obj instanceof NamedElement) {
+                        return ((NamedElement) obj).getName();
                     }
-                    return super.getText(element);
+                    return super.getText(obj);
+                }
+            },
+            new ITreeContentProvider() {
+                @Override
+                public Object[] getElements(Object inputElement) {
+                    if (inputElement instanceof Model) {
+                        return EsmUtils.getNamespaceElements(
+                            (Model) inputElement
+                        ).toArray();
+                    }
+                    return new Object[0];
+                }
+
+                @Override
+                public Object[] getChildren(Object parentElement) {
+                    return EsmUtils.getNamespaceElements(
+                        (EObject) parentElement
+                    ).toArray();
+                }
+
+                @Override
+                public Object getParent(Object obj) {
+                    if (obj instanceof EObject) {
+                        return ((EObject) obj).eContainer();
+                    }
+                    return null;
+                }
+
+                @Override
+                public boolean hasChildren(Object obj) {
+                    return getChildren(obj).length > 0;
                 }
             }
         );
         dialog.setTitle(title);
         dialog.setMessage(message);
-        dialog.setElements(candidates.toArray());
+        dialog.setInput(model);
+        dialog.addFilter(
+            new ViewerFilter() {
+                @Override
+                public boolean select(
+                    Viewer viewer,
+                    Object parentElement,
+                    Object el
+                ) {
+                    // Only allow selecting Namespaces, exclude self and ancestors
+                    if (el instanceof Namespace) {
+                        return (
+                            !EcoreUtil.isAncestor(element, (EObject) el) &&
+                            el != element
+                        );
+                    }
+                    return true; // Show non-namespace nodes for tree navigation
+                }
+            }
+        );
 
         if (dialog.open() == Window.OK) {
-            return (Namespace) dialog.getFirstResult();
+            Object result = dialog.getFirstResult();
+            if (result instanceof Namespace) {
+                return (Namespace) result;
+            }
         }
         return null;
     }
@@ -2030,6 +2173,1150 @@ public class EsmContextMenuActionProvider extends CommonActionProvider {
         );
     }
 
+    // ========== Container Actions (for Container elements in Model Explorer) ==========
+
+    /**
+     * Add actions for generic Container elements (Group, TabBar, etc.).
+     */
+    private void addContainerActions(IMenuManager menu, Container container) {
+        addContainerSubmenus(menu, container);
+        menu.add(new Separator());
+        addMoveActions(menu, container);
+        menu.add(new Separator());
+        addDeleteVisualElementAction(menu, container);
+    }
+
+    /**
+     * Add actions for SwitchView elements (TabBar).
+     * SwitchView can only contain Group (as tabs), not other widgets.
+     */
+    private void addSwitchViewActions(
+        IMenuManager menu,
+        SwitchView switchView
+    ) {
+        MenuManager containerMenu = new MenuManager(
+            "Create container...",
+            getImageDescriptor(ICON_NEW),
+            null
+        );
+        containerMenu.add(createAddGroupToSwitchViewAction(switchView));
+        menu.add(containerMenu);
+        menu.add(new Separator());
+        addMoveActions(menu, switchView);
+        menu.add(new Separator());
+        addDeleteVisualElementAction(menu, switchView);
+    }
+
+    /**
+     * Add actions for ActionGroup elements.
+     */
+    private void addActionGroupActions(
+        IMenuManager menu,
+        ActionGroup actionGroup
+    ) {
+        MenuManager widgetMenu = new MenuManager(
+            "Create widget...",
+            getImageDescriptor(ICON_NEW),
+            null
+        );
+        TransferObjectType trObj = getOwningTransferObjectType(actionGroup);
+        if (trObj != null) {
+            widgetMenu.add(createAddActionFromTOAction(actionGroup, trObj));
+        }
+        widgetMenu.add(createAddActionButtonToActionGroupAction(actionGroup));
+        menu.add(widgetMenu);
+        menu.add(new Separator());
+        addMoveActions(menu, actionGroup);
+        menu.add(new Separator());
+        addDeleteVisualElementAction(menu, actionGroup);
+    }
+
+    /**
+     * Add actions for TabularReferenceField elements.
+     */
+    private void addTabularReferenceFieldActions(
+        IMenuManager menu,
+        TabularReferenceField tabRef
+    ) {
+        if (tabRef.isTable()) {
+            MenuManager widgetMenu = new MenuManager(
+                "Create widget...",
+                getImageDescriptor(ICON_NEW),
+                null
+            );
+            widgetMenu.add(createAddColumnFromTOAction(tabRef));
+            menu.add(widgetMenu);
+        }
+        menu.add(new Separator());
+        addMoveActions(menu, tabRef);
+        menu.add(new Separator());
+        addDeleteVisualElementAction(menu, tabRef);
+    }
+
+    /**
+     * Add actions for leaf VisualElement elements (DataField, TextField, etc.).
+     */
+    private void addVisualElementActions(
+        IMenuManager menu,
+        VisualElement element
+    ) {
+        addMoveActions(menu, element);
+        menu.add(new Separator());
+        addDeleteVisualElementAction(menu, element);
+    }
+
+    /**
+     * Adds the common container submenus (Create widget, Create container, Split, Copy).
+     */
+    private void addContainerSubmenus(IMenuManager menu, Container container) {
+        TransferObjectType trObj = getOwningTransferObjectType(container);
+
+        // Create widget... submenu
+        MenuManager widgetMenu = new MenuManager(
+            "Create widget...",
+            getImageDescriptor(ICON_NEW),
+            null
+        );
+        if (trObj != null) {
+            widgetMenu.add(createAddFeatureFromTOAction(container, trObj));
+        }
+        widgetMenu.add(createAddTextAction(container));
+        widgetMenu.add(createAddDividerAction(container));
+        widgetMenu.add(createAddIconAction(container));
+        widgetMenu.add(createAddPlaceholderAction(container));
+        widgetMenu.add(createAddActionGroupAction(container));
+        widgetMenu.add(createAddActionButtonAction(container));
+        menu.add(widgetMenu);
+
+        // Create container... submenu
+        MenuManager containerMenu = new MenuManager(
+            "Create container...",
+            getImageDescriptor(ICON_NEW),
+            null
+        );
+        containerMenu.add(createAddGroupAction(container));
+        containerMenu.add(createAddTabsAction(container));
+        menu.add(containerMenu);
+
+        // Split container... submenu
+        MenuManager splitMenu = new MenuManager(
+            "Split container...",
+            getImageDescriptor(ICON_NEW),
+            null
+        );
+        splitMenu.add(createSplitHorizontallyAction(container));
+        splitMenu.add(createSplitVerticallyAction(container));
+        menu.add(splitMenu);
+
+        // Copy elements from View/Form...
+        menu.add(createCopyElementsAction(container));
+    }
+
+    /**
+     * Adds a delete action for any VisualElement.
+     */
+    private void addDeleteVisualElementAction(
+        IMenuManager menu,
+        EObject element
+    ) {
+        String typeName = element.getClass().getSimpleName();
+        if (typeName.endsWith("Impl")) {
+            typeName = typeName.substring(0, typeName.length() - 4);
+        }
+        final String label = typeName;
+        Action action = new Action("Delete " + label) {
+            @Override
+            public void run() {
+                String name =
+                    element instanceof NamedElement
+                        ? ((NamedElement) element).getName()
+                        : label;
+                if (confirmDelete(name, label)) {
+                    executeInTransaction(element, () -> {
+                        EcoreUtil.delete(element, true);
+                    });
+                }
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_DELETE));
+        menu.add(action);
+    }
+
+    // ========== Sibling Page Navigation ==========
+
+    private Action createOpenSiblingViewPageAction(TransferObjectType trObj) {
+        Action action = new Action("Open View/Edit Page") {
+            @Override
+            public void run() {
+                executeInTransaction(trObj, () -> {
+                    if (trObj.getView() == null) {
+                        EsmUtils.fixTransferUi(trObj);
+                    }
+                    if (trObj.getView() != null) {
+                        Services.navigateToViewTree(trObj.getView());
+                    }
+                });
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_ADD_TO_VIEW));
+        return action;
+    }
+
+    private Action createOpenSiblingFormPageAction(TransferObjectType trObj) {
+        Action action = new Action("Open Form Page") {
+            @Override
+            public void run() {
+                executeInTransaction(trObj, () -> {
+                    if (trObj.getForm() == null) {
+                        EsmUtils.fixTransferUi(trObj);
+                    }
+                    if (trObj.getForm() != null) {
+                        Services.navigateToFormTree(trObj.getForm());
+                    }
+                });
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_FORM));
+        return action;
+    }
+
+    private Action createOpenSiblingTablePageAction(TransferObjectType trObj) {
+        Action action = new Action("Open Table Page") {
+            @Override
+            public void run() {
+                executeInTransaction(trObj, () -> {
+                    if (trObj.getTable() == null) {
+                        EsmUtils.fixTransferUi(trObj);
+                    }
+                    if (trObj.getTable() != null) {
+                        Services.navigateToTableTree(trObj.getTable());
+                    }
+                });
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_TABLE));
+        return action;
+    }
+
+    // ========== Create Widget Actions ==========
+
+    private Action createAddFeatureFromTOAction(
+        Container container,
+        TransferObjectType trObj
+    ) {
+        Action action = new Action("Feature from transfer object") {
+            @Override
+            public void run() {
+                List<NamedElement> missing =
+                    EsmUtils.getMissingElementsFromView(trObj);
+                if (missing.isEmpty()) {
+                    showMessage("All features are already in the page.");
+                    return;
+                }
+
+                Shell shell = Display.getDefault().getActiveShell();
+                ElementListSelectionDialog dialog =
+                    new ElementListSelectionDialog(
+                        shell,
+                        new LabelProvider() {
+                            @Override
+                            public String getText(Object element) {
+                                if (element instanceof NamedElement) {
+                                    return ((NamedElement) element).getName();
+                                }
+                                return super.getText(element);
+                            }
+                        }
+                    );
+                dialog.setTitle("Add Feature");
+                dialog.setMessage("Select features to add as widgets:");
+                dialog.setMultipleSelection(true);
+                dialog.setElements(missing.toArray());
+
+                if (dialog.open() == Window.OK) {
+                    executeInTransaction(container, () -> {
+                        for (Object obj : dialog.getResult()) {
+                            if (obj instanceof DataFeature) {
+                                EsmUtils.addDataField(
+                                    container,
+                                    (DataFeatureReference) obj
+                                );
+                            } else if (obj instanceof RelationFeature) {
+                                EsmUtils.addTabularReferenceField(
+                                    container,
+                                    (RelationFeatureReference) obj
+                                );
+                            } else if (obj instanceof Operation) {
+                                EsmUtils.addOperationForm(
+                                    container,
+                                    (OperationReference) obj
+                                );
+                            }
+                        }
+                    });
+                }
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_ATTRIBUTE));
+        return action;
+    }
+
+    private Action createAddTextAction(Container container) {
+        Action action = new Action("Text") {
+            @Override
+            public void run() {
+                executeInTransaction(container, () -> {
+                    hu.blackbelt.judo.meta.esm.ui.TextField textField =
+                        UiFactory.eINSTANCE.createTextField();
+                    textField.setName(
+                        getUniqueComponentName(container, "text")
+                    );
+                    textField.setLabel(textField.getName());
+                    container.getComponents().add(textField);
+                    selectAndReveal(textField);
+                });
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_TEXT));
+        return action;
+    }
+
+    private Action createAddDividerAction(Container container) {
+        Action action = new Action("Divider") {
+            @Override
+            public void run() {
+                executeInTransaction(container, () -> {
+                    hu.blackbelt.judo.meta.esm.ui.Divider divider =
+                        UiFactory.eINSTANCE.createDivider();
+                    divider.setName(
+                        getUniqueComponentName(container, "divider")
+                    );
+                    container.getComponents().add(divider);
+                    selectAndReveal(divider);
+                });
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_DIVIDER));
+        return action;
+    }
+
+    private Action createAddIconAction(Container container) {
+        Action action = new Action("Icon") {
+            @Override
+            public void run() {
+                executeInTransaction(container, () -> {
+                    hu.blackbelt.judo.meta.esm.ui.Icon icon =
+                        UiFactory.eINSTANCE.createIcon();
+                    icon.setName(getUniqueComponentName(container, "icon"));
+                    icon.setIconName("texture");
+                    container.getComponents().add(icon);
+                    selectAndReveal(icon);
+                });
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_ICON));
+        return action;
+    }
+
+    private Action createAddPlaceholderAction(Container container) {
+        Action action = new Action("Placeholder") {
+            @Override
+            public void run() {
+                executeInTransaction(container, () -> {
+                    hu.blackbelt.judo.meta.esm.ui.Placeholder placeholder =
+                        UiFactory.eINSTANCE.createPlaceholder();
+                    placeholder.setName(
+                        getUniqueComponentName(container, "placeholder")
+                    );
+                    container.getComponents().add(placeholder);
+                    selectAndReveal(placeholder);
+                });
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_PLACEHOLDER));
+        return action;
+    }
+
+    private Action createAddActionGroupAction(Container container) {
+        Action action = new Action("ActionGroup") {
+            @Override
+            public void run() {
+                executeInTransaction(container, () -> {
+                    ActionGroup actionGroup =
+                        UiFactory.eINSTANCE.createActionGroup();
+                    actionGroup.setName(
+                        getUniqueComponentName(container, "actionGroup")
+                    );
+                    actionGroup.setLabel(actionGroup.getName());
+                    actionGroup.setIconName("chevron-down");
+                    container.getComponents().add(actionGroup);
+                    selectAndReveal(actionGroup);
+                });
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_ACTION_GROUP));
+        return action;
+    }
+
+    private Action createAddActionButtonAction(Container container) {
+        Action action = new Action("Action button") {
+            @Override
+            public void run() {
+                executeInTransaction(container, () -> {
+                    ActionButton button =
+                        UiFactory.eINSTANCE.createActionButton();
+                    button.setName(
+                        getUniqueComponentName(container, "actionButton")
+                    );
+                    button.setLabel(button.getName());
+                    container.getComponents().add(button);
+                    selectAndReveal(button);
+                });
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_BUTTON));
+        return action;
+    }
+
+    private Action createAddActionButtonToActionGroupAction(
+        ActionGroup actionGroup
+    ) {
+        Action action = new Action("Action button") {
+            @Override
+            public void run() {
+                executeInTransaction(actionGroup, () -> {
+                    ActionButton button =
+                        UiFactory.eINSTANCE.createActionButton();
+                    java.util.Set<String> existingNames =
+                        new java.util.HashSet<>();
+                    for (hu.blackbelt.judo.meta.esm.ui.PerformableAction a : actionGroup.getActions()) {
+                        if (a instanceof NamedElement) {
+                            existingNames.add(((NamedElement) a).getName());
+                        }
+                    }
+                    String name = "actionButton";
+                    int counter = 1;
+                    while (existingNames.contains(name)) {
+                        name = "actionButton" + counter++;
+                    }
+                    button.setName(name);
+                    button.setLabel(button.getName());
+                    actionGroup.getActions().add(button);
+                    selectAndReveal(button);
+                });
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_BUTTON));
+        return action;
+    }
+
+    private Action createAddColumnFromTOAction(TabularReferenceField tabRef) {
+        Action action = new Action("Column from transfer object") {
+            @Override
+            public void run() {
+                TransferObjectType columnsOwner = tabRef.getColumnsOwner();
+                if (columnsOwner == null) {
+                    showMessage("Cannot determine column source type.");
+                    return;
+                }
+
+                List<DataFeature> candidates = columnsOwner
+                    .getAllAttributes()
+                    .stream()
+                    .filter(a -> !a.isIsQuery())
+                    .filter(a ->
+                        tabRef
+                            .getColumns()
+                            .stream()
+                            .noneMatch(
+                                c ->
+                                    c instanceof DataColumn &&
+                                    ((DataColumn) c).getDataFeature() != null &&
+                                    ((DataColumn) c).getDataFeature()
+                                        .getMember()
+                                        .getName()
+                                        .equals(a.getName())
+                            )
+                    )
+                    .collect(Collectors.toList());
+
+                if (candidates.isEmpty()) {
+                    showMessage("All attributes are already columns.");
+                    return;
+                }
+
+                Shell shell = Display.getDefault().getActiveShell();
+                ElementListSelectionDialog dialog =
+                    new ElementListSelectionDialog(
+                        shell,
+                        new LabelProvider() {
+                            @Override
+                            public String getText(Object element) {
+                                if (element instanceof NamedElement) {
+                                    return ((NamedElement) element).getName();
+                                }
+                                return super.getText(element);
+                            }
+                        }
+                    );
+                dialog.setTitle("Add Column");
+                dialog.setMessage("Select attributes to add as columns:");
+                dialog.setMultipleSelection(true);
+                dialog.setElements(candidates.toArray());
+
+                if (dialog.open() == Window.OK) {
+                    executeInTransaction(tabRef, () -> {
+                        for (Object obj : dialog.getResult()) {
+                            if (obj instanceof DataFeature) {
+                                EsmUtils.addDataColumn(
+                                    tabRef,
+                                    (DataFeature) obj
+                                );
+                            }
+                        }
+                    });
+                }
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_COLUMN));
+        return action;
+    }
+
+    private Action createAddActionFromTOAction(
+        ActionGroup actionGroup,
+        TransferObjectType trObj
+    ) {
+        Action action = new Action("Action from transfer object") {
+            @Override
+            public void run() {
+                List<Operation> candidates = trObj
+                    .getAllOperations()
+                    .stream()
+                    .filter(op ->
+                        actionGroup
+                            .getActions()
+                            .stream()
+                            .noneMatch(
+                                a ->
+                                    a instanceof OperationForm &&
+                                    op
+                                        .getName()
+                                        .equals(
+                                            ((OperationForm) a).getOperation()
+                                        )
+                            )
+                    )
+                    .collect(Collectors.toList());
+
+                if (candidates.isEmpty()) {
+                    showMessage(
+                        "All operations are already in the action group."
+                    );
+                    return;
+                }
+
+                Shell shell = Display.getDefault().getActiveShell();
+                ElementListSelectionDialog dialog =
+                    new ElementListSelectionDialog(
+                        shell,
+                        new LabelProvider() {
+                            @Override
+                            public String getText(Object element) {
+                                if (element instanceof Operation) {
+                                    return (
+                                        ((Operation) element).getName() + "()"
+                                    );
+                                }
+                                return super.getText(element);
+                            }
+                        }
+                    );
+                dialog.setTitle("Add Action");
+                dialog.setMessage("Select operations to add as actions:");
+                dialog.setMultipleSelection(true);
+                dialog.setElements(candidates.toArray());
+
+                if (dialog.open() == Window.OK) {
+                    executeInTransaction(actionGroup, () -> {
+                        OperationForm lastForm = null;
+                        for (Object obj : dialog.getResult()) {
+                            if (obj instanceof Operation) {
+                                Operation op = (Operation) obj;
+                                OperationForm opForm =
+                                    UiFactory.eINSTANCE.createOperationForm();
+                                opForm.setOperation(op.getName());
+                                opForm.setIconName("chevron_right");
+                                opForm.setLabel(opForm.getEffectiveLabel());
+                                actionGroup.getActions().add(opForm);
+                                lastForm = opForm;
+                            }
+                        }
+                        if (lastForm != null) {
+                            selectAndReveal(lastForm);
+                        }
+                    });
+                }
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_BUTTON));
+        return action;
+    }
+
+    // ========== Create Container Actions ==========
+
+    private Action createAddGroupAction(Container container) {
+        Action action = new Action("Group") {
+            @Override
+            public void run() {
+                executeInTransaction(container, () -> {
+                    Group group = UiFactory.eINSTANCE.createGroup();
+                    group.setName(getUniqueComponentName(container, "group"));
+                    container.getComponents().add(group);
+                    selectAndReveal(group);
+                });
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_GROUP));
+        return action;
+    }
+
+    private Action createAddGroupToSwitchViewAction(SwitchView switchView) {
+        Action action = new Action("Group") {
+            @Override
+            public void run() {
+                executeInTransaction(switchView, () -> {
+                    Group group = UiFactory.eINSTANCE.createGroup();
+                    java.util.Set<String> existingNames =
+                        new java.util.HashSet<>();
+                    for (Group tab : switchView.getTabs()) {
+                        existingNames.add(tab.getName());
+                    }
+                    String name = "group";
+                    int counter = 1;
+                    while (existingNames.contains(name)) {
+                        name = "group" + counter++;
+                    }
+                    group.setName(name);
+                    switchView.getTabs().add(group);
+                    selectAndReveal(group);
+                });
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_GROUP));
+        return action;
+    }
+
+    private Action createAddTabsAction(Container container) {
+        Action action = new Action("Tabs") {
+            @Override
+            public void run() {
+                executeInTransaction(container, () -> {
+                    TabBar tabBar = UiFactory.eINSTANCE.createTabBar();
+                    tabBar.setName(getUniqueComponentName(container, "tabs"));
+                    container.getComponents().add(tabBar);
+                    selectAndReveal(tabBar);
+                });
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_TABBAR));
+        return action;
+    }
+
+    // ========== Split Container Actions ==========
+
+    private Action createSplitHorizontallyAction(Container container) {
+        Action action = new Action("Split horizontally") {
+            @Override
+            public void run() {
+                executeInTransaction(container, () -> {
+                    List<EObject> existing = EsmUtils.getAllComponents(
+                        container
+                    );
+                    container.getComponents().clear();
+                    container.setLayout(Layout.VERTICAL);
+
+                    Group top = UiFactory.eINSTANCE.createGroup();
+                    top.setName(getUniqueComponentName(container, "Top"));
+                    top.setStretch(Stretch.BOTH);
+                    for (EObject comp : existing) {
+                        top
+                            .getComponents()
+                            .add(
+                                (hu.blackbelt.judo.meta.esm.ui.Component) comp
+                            );
+                    }
+                    container.getComponents().add(top);
+
+                    Group bottom = UiFactory.eINSTANCE.createGroup();
+                    bottom.setName(getUniqueComponentName(container, "Bottom"));
+                    bottom.setStretch(Stretch.BOTH);
+                    container.getComponents().add(bottom);
+                });
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_SPLIT_H));
+        return action;
+    }
+
+    private Action createSplitVerticallyAction(Container container) {
+        Action action = new Action("Split vertically") {
+            @Override
+            public void run() {
+                executeInTransaction(container, () -> {
+                    List<EObject> existing = EsmUtils.getAllComponents(
+                        container
+                    );
+                    container.getComponents().clear();
+                    container.setLayout(Layout.HORIZONTAL);
+
+                    Group left = UiFactory.eINSTANCE.createGroup();
+                    left.setName(getUniqueComponentName(container, "Left"));
+                    left.setStretch(Stretch.BOTH);
+                    for (EObject comp : existing) {
+                        left
+                            .getComponents()
+                            .add(
+                                (hu.blackbelt.judo.meta.esm.ui.Component) comp
+                            );
+                    }
+                    container.getComponents().add(left);
+
+                    Group right = UiFactory.eINSTANCE.createGroup();
+                    right.setName(getUniqueComponentName(container, "Right"));
+                    right.setStretch(Stretch.BOTH);
+                    container.getComponents().add(right);
+                });
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_SPLIT_V));
+        return action;
+    }
+
+    // ========== Copy Elements Action ==========
+
+    private Action createCopyElementsAction(Container container) {
+        Action action = new Action("Copy elements from View/Form...") {
+            @Override
+            public void run() {
+                Model model = EsmUtils.getModel(container);
+                if (model == null) {
+                    showError("No model found.");
+                    return;
+                }
+
+                Shell shell = Display.getDefault().getActiveShell();
+                ElementTreeSelectionDialog dialog =
+                    new ElementTreeSelectionDialog(
+                        shell,
+                        new LabelProvider() {
+                            @Override
+                            public String getText(Object obj) {
+                                if (obj instanceof NamedElement) {
+                                    NamedElement named = (NamedElement) obj;
+                                    String typeName = obj
+                                        .getClass()
+                                        .getSimpleName();
+                                    if (typeName.endsWith("Impl")) {
+                                        typeName = typeName.substring(
+                                            0,
+                                            typeName.length() - 4
+                                        );
+                                    }
+                                    return named.getName() + " : " + typeName;
+                                }
+                                return super.getText(obj);
+                            }
+                        },
+                        new ITreeContentProvider() {
+                            @Override
+                            public Object[] getElements(Object inputElement) {
+                                if (inputElement instanceof Model) {
+                                    return EsmUtils.getCopyContainersTreeChildren(
+                                        (Model) inputElement
+                                    ).toArray();
+                                }
+                                return new Object[0];
+                            }
+
+                            @Override
+                            public Object[] getChildren(Object parentElement) {
+                                return EsmUtils.getCopyContainersTreeChildren(
+                                    (EObject) parentElement
+                                ).toArray();
+                            }
+
+                            @Override
+                            public Object getParent(Object obj) {
+                                if (obj instanceof EObject) {
+                                    return ((EObject) obj).eContainer();
+                                }
+                                return null;
+                            }
+
+                            @Override
+                            public boolean hasChildren(Object obj) {
+                                return getChildren(obj).length > 0;
+                            }
+                        }
+                    );
+                dialog.setTitle("Copy Elements");
+                dialog.setMessage("Please select container to copy");
+                dialog.setInput(model);
+                dialog.setAllowMultiple(true);
+                dialog.addFilter(
+                    new ViewerFilter() {
+                        @Override
+                        public boolean select(
+                            Viewer viewer,
+                            Object parentElement,
+                            Object el
+                        ) {
+                            // Exclude self and ancestors of self
+                            if (
+                                el == container ||
+                                EcoreUtil.isAncestor(container, (EObject) el)
+                            ) {
+                                return false;
+                            }
+                            return true;
+                        }
+                    }
+                );
+
+                if (dialog.open() == Window.OK) {
+                    Object[] results = dialog.getResult();
+                    if (results != null && results.length > 0) {
+                        executeInTransaction(container, () -> {
+                            for (Object result : results) {
+                                if (result instanceof Container) {
+                                    EsmUtils.copyContainer(
+                                        container,
+                                        (Container) result
+                                    );
+                                }
+                            }
+                        });
+                    }
+                }
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_NEW));
+        return action;
+    }
+
+    // ========== Helper: getOwningTransferObjectType ==========
+
+    /**
+     * Traverses eContainer() to find the owning TransferObjectType.
+     */
+    private TransferObjectType getOwningTransferObjectType(EObject element) {
+        EObject current = element;
+        while (current != null) {
+            if (current instanceof TransferObjectType) {
+                return (TransferObjectType) current;
+            }
+            current = current.eContainer();
+        }
+        return null;
+    }
+
+    /**
+     * Generates a unique component name within a container.
+     */
+    private String getUniqueComponentName(
+        Container container,
+        String baseName
+    ) {
+        java.util.Set<String> existingNames = new java.util.HashSet<>();
+        for (Object comp : container.getComponents()) {
+            if (comp instanceof NamedElement) {
+                existingNames.add(((NamedElement) comp).getName());
+            }
+        }
+        String name = baseName;
+        int counter = 1;
+        while (existingNames.contains(name)) {
+            name = baseName + counter++;
+        }
+        return name;
+    }
+
+    // ========== Move Actions ==========
+
+    /**
+     * Returns the parent's ordered containment EList that contains the given element,
+     * or null if the element is not in a recognized ordered list.
+     */
+    @SuppressWarnings("unchecked")
+    private EList<EObject> getContainingList(EObject element) {
+        EObject parent = element.eContainer();
+        if (parent instanceof Container && element instanceof Component) {
+            return (EList<EObject>) (EList<?>) (
+                (Container) parent
+            ).getComponents();
+        } else if (parent instanceof SwitchView && element instanceof Group) {
+            return (EList<EObject>) (EList<?>) ((SwitchView) parent).getTabs();
+        } else if (
+            parent instanceof ActionGroup &&
+            element instanceof PerformableAction
+        ) {
+            return (EList<EObject>) (EList<?>) (
+                (ActionGroup) parent
+            ).getActions();
+        }
+        return null;
+    }
+
+    /**
+     * Adds Move Up, Move Down, and Move To... actions to the menu for any element
+     * that lives in an ordered containment list.
+     */
+    private void addMoveActions(IMenuManager menu, EObject element) {
+        EList<EObject> list = getContainingList(element);
+        if (list == null) {
+            return;
+        }
+
+        int index = list.indexOf(element);
+
+        EObject parent = element.eContainer();
+
+        // Move Up
+        Action moveUp = new Action("Move Up") {
+            @Override
+            public void run() {
+                executeInTransaction(element, () -> {
+                    int idx = list.indexOf(element);
+                    if (idx > 0) {
+                        list.move(idx - 1, idx);
+                    }
+                });
+                refreshParentAndSelect(parent, element);
+            }
+        };
+        moveUp.setImageDescriptor(getImageDescriptor(ICON_UP));
+        moveUp.setEnabled(index > 0);
+        menu.add(moveUp);
+
+        // Move Down
+        Action moveDown = new Action("Move Down") {
+            @Override
+            public void run() {
+                executeInTransaction(element, () -> {
+                    int idx = list.indexOf(element);
+                    if (idx >= 0 && idx < list.size() - 1) {
+                        list.move(idx + 1, idx);
+                    }
+                });
+                refreshParentAndSelect(parent, element);
+            }
+        };
+        moveDown.setImageDescriptor(getImageDescriptor(ICON_DOWN));
+        moveDown.setEnabled(index >= 0 && index < list.size() - 1);
+        menu.add(moveDown);
+
+        // Move To...
+        Action moveTo = new Action("Move to...") {
+            @Override
+            public void run() {
+                Model model = EsmUtils.getModel(element);
+                if (model == null) {
+                    showError("No model found.");
+                    return;
+                }
+
+                EObject currentParent = element.eContainer();
+
+                Shell shell = Display.getDefault().getActiveShell();
+                ElementTreeSelectionDialog dialog =
+                    new ElementTreeSelectionDialog(
+                        shell,
+                        new LabelProvider() {
+                            @Override
+                            public String getText(Object obj) {
+                                if (obj instanceof NamedElement) {
+                                    NamedElement named = (NamedElement) obj;
+                                    String typeName = obj
+                                        .getClass()
+                                        .getSimpleName();
+                                    if (typeName.endsWith("Impl")) {
+                                        typeName = typeName.substring(
+                                            0,
+                                            typeName.length() - 4
+                                        );
+                                    }
+                                    return named.getName() + " : " + typeName;
+                                }
+                                return super.getText(obj);
+                            }
+                        },
+                        new ITreeContentProvider() {
+                            @Override
+                            public Object[] getElements(Object inputElement) {
+                                if (inputElement instanceof Model) {
+                                    return EsmUtils.getCopyContainersTreeChildren(
+                                        (Model) inputElement
+                                    ).toArray();
+                                }
+                                return new Object[0];
+                            }
+
+                            @Override
+                            public Object[] getChildren(Object parentElement) {
+                                return EsmUtils.getCopyContainersTreeChildren(
+                                    (EObject) parentElement
+                                ).toArray();
+                            }
+
+                            @Override
+                            public Object getParent(Object obj) {
+                                if (obj instanceof EObject) {
+                                    return ((EObject) obj).eContainer();
+                                }
+                                return null;
+                            }
+
+                            @Override
+                            public boolean hasChildren(Object obj) {
+                                return getChildren(obj).length > 0;
+                            }
+                        }
+                    );
+                dialog.setTitle("Move To");
+                dialog.setMessage("Select target container:");
+                dialog.setInput(model);
+                dialog.setInitialSelection(currentParent);
+                dialog.addFilter(
+                    new ViewerFilter() {
+                        @Override
+                        public boolean select(
+                            Viewer viewer,
+                            Object parentElement,
+                            Object el
+                        ) {
+                            // Exclude self and descendants of self
+                            if (el == element) {
+                                return false;
+                            }
+                            if (
+                                el instanceof EObject &&
+                                EcoreUtil.isAncestor(element, (EObject) el)
+                            ) {
+                                return false;
+                            }
+                            // Filter to valid target types based on element type
+                            if (element instanceof Group) {
+                                // Groups can go into Container or SwitchView
+                                return (
+                                    el instanceof Container ||
+                                    el instanceof SwitchView ||
+                                    el instanceof Namespace ||
+                                    el instanceof TransferObjectType
+                                );
+                            } else if (
+                                element instanceof PerformableAction &&
+                                !(element instanceof Component)
+                            ) {
+                                // PerformableActions that are not Components (e.g. inside ActionGroup) can go into ActionGroup
+                                return (
+                                    el instanceof ActionGroup ||
+                                    el instanceof Container ||
+                                    el instanceof Namespace ||
+                                    el instanceof TransferObjectType
+                                );
+                            } else if (element instanceof Component) {
+                                // Components go into Container
+                                return (
+                                    el instanceof Container ||
+                                    el instanceof Namespace ||
+                                    el instanceof TransferObjectType
+                                );
+                            }
+                            return (
+                                el instanceof Namespace ||
+                                el instanceof TransferObjectType ||
+                                el instanceof Container ||
+                                el instanceof SwitchView ||
+                                el instanceof ActionGroup
+                            );
+                        }
+                    }
+                );
+                dialog.setValidator(selection -> {
+                    if (selection == null || selection.length == 0) {
+                        return new Status(
+                            IStatus.ERROR,
+                            "esm",
+                            "Select a target container."
+                        );
+                    }
+                    Object sel = selection[0];
+                    if (sel == currentParent) {
+                        return new Status(
+                            IStatus.ERROR,
+                            "esm",
+                            "Element is already in this container."
+                        );
+                    }
+                    // Must be a valid container type for this element
+                    if (
+                        element instanceof Group &&
+                        (sel instanceof Container || sel instanceof SwitchView)
+                    ) {
+                        return Status.OK_STATUS;
+                    } else if (
+                        element instanceof PerformableAction &&
+                        !(element instanceof Component) &&
+                        sel instanceof ActionGroup
+                    ) {
+                        return Status.OK_STATUS;
+                    } else if (
+                        element instanceof Component && sel instanceof Container
+                    ) {
+                        return Status.OK_STATUS;
+                    }
+                    return new Status(
+                        IStatus.ERROR,
+                        "esm",
+                        "Select a valid target container."
+                    );
+                });
+
+                if (dialog.open() == Window.OK) {
+                    Object result = dialog.getFirstResult();
+                    if (result != null) {
+                        executeInTransaction(element, () -> {
+                            if (
+                                element instanceof Group &&
+                                result instanceof SwitchView
+                            ) {
+                                SwitchView target = (SwitchView) result;
+                                target.getTabs().add((Group) element);
+                            } else if (
+                                element instanceof Component &&
+                                result instanceof Container
+                            ) {
+                                Container target = (Container) result;
+                                target.getComponents().add((Component) element);
+                            } else if (
+                                element instanceof PerformableAction &&
+                                result instanceof ActionGroup
+                            ) {
+                                ActionGroup target = (ActionGroup) result;
+                                target
+                                    .getActions()
+                                    .add((PerformableAction) element);
+                            }
+                        });
+                        refreshParentAndSelect((EObject) result, element);
+                    }
+                }
+            }
+        };
+        moveTo.setImageDescriptor(getImageDescriptor(ICON_MOVE));
+        menu.add(moveTo);
+    }
+
     // ========== Utility Methods ==========
 
     private ImageDescriptor getImageDescriptor(String path) {
@@ -2078,6 +3365,15 @@ public class EsmContextMenuActionProvider extends CommonActionProvider {
         if (viewer != null && element != null) {
             Display.getDefault().asyncExec(() -> {
                 viewer.refresh();
+                viewer.setSelection(new StructuredSelection(element), true);
+            });
+        }
+    }
+
+    private void refreshParentAndSelect(EObject parent, EObject element) {
+        if (viewer != null) {
+            Display.getDefault().asyncExec(() -> {
+                viewer.refresh(parent);
                 viewer.setSelection(new StructuredSelection(element), true);
             });
         }

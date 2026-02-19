@@ -263,6 +263,19 @@ public class EsmNavigatorContentProvider
             }
         }
 
+        // For ActionGroup, ensure actions children are present
+        if (
+            unwrappedParent instanceof hu.blackbelt.judo.meta.esm.ui.ActionGroup
+        ) {
+            hu.blackbelt.judo.meta.esm.ui.ActionGroup ag =
+                (hu.blackbelt.judo.meta.esm.ui.ActionGroup) unwrappedParent;
+            for (hu.blackbelt.judo.meta.esm.ui.PerformableAction action : ag.getActions()) {
+                if (!currentChildren.contains(action)) {
+                    currentChildren.add(action);
+                }
+            }
+        }
+
         // Hide all inherited references - they are always redundant in the tree
         currentChildren.removeIf(child -> {
             if (
@@ -436,6 +449,16 @@ public class EsmNavigatorContentProvider
             unwrapped instanceof Tabular
         ) {
             return true;
+        }
+
+        // ActionGroup has children if it has actions
+        if (unwrapped instanceof hu.blackbelt.judo.meta.esm.ui.ActionGroup) {
+            return (
+                !(
+                    (hu.blackbelt.judo.meta.esm.ui.ActionGroup) unwrapped
+                ).getActions().isEmpty() ||
+                currentHasChildren
+            );
         }
 
         return currentHasChildren;
