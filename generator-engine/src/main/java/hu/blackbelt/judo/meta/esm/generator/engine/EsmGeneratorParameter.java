@@ -22,6 +22,7 @@ package hu.blackbelt.judo.meta.esm.generator.engine;
 
 import com.google.common.collect.ImmutableMap;
 import org.slf4j.Logger;
+import hu.blackbelt.judo.generator.commons.FileNormalizerRegistry;
 import hu.blackbelt.judo.generator.commons.ModelGeneratorContext;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
@@ -58,4 +59,7 @@ public final class EsmGeneratorParameter {
 
     @Builder.Default
     boolean validateChecksum = true;
+
+    @Builder.Default
+    FileNormalizerRegistry normalizerRegistry = null;
 }
