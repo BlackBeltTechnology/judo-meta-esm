@@ -6,6 +6,8 @@ Bundle-Version: 1.2.0.qualifier
 Bundle-Activator: hu.blackbelt.judo.meta.esm.designer.Activator
 Bundle-Localization: plugin
 Require-Bundle: org.eclipse.ui,
+ org.eclipse.ui.navigator,
+ org.eclipse.core.resources,
  org.eclipse.acceleo.engine,
  hu.blackbelt.judo.meta.esm.model,
  org.eclipse.sirius.common.ui,
@@ -22,4 +24,5 @@ Bundle-ActivationPolicy: lazy
 Bundle-RequiredExecutionEnvironment: JavaSE-21
 Bundle-Vendor: BlackBelt Technology
 Automatic-Module-Name: hu.blackbelt.judo.meta.esm.designer
-Export-Package: hu.blackbelt.judo.meta.esm.designer
+Export-Package: hu.blackbelt.judo.meta.esm.designer,
+ hu.blackbelt.judo.meta.esm.designer.iconpicker
