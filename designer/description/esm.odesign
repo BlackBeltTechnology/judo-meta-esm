@@ -5232,6 +5232,116 @@
             </itemDescriptions>
           </ownedTools>
           <ownedTools
+                        xsi:type="tool_1:GroupMenu"
+                        name="groupMenuTransferObjectTypePages"
+                        locationURI="menu:root"
+                    >
+            <itemDescriptions
+                            xsi:type="tool_1:PopupMenu"
+                            name="addPages"
+                            label="Add Pages"
+                        >
+              <menuItemDescription
+                                xsi:type="tool_1:OperationAction"
+                                name="addView"
+                                label="Add View"
+                                precondition="aql:views->size() == 1 and self.getDiagramElementName(views->first()) == 'TransferObjectType' and self.oclAsType(structure::TransferObjectType).hasNoView()"
+                            >
+                <view name="views" />
+                <initialOperation>
+                  <firstModelOperations
+                                        xsi:type="tool_1:ChangeContext"
+                                        browseExpression="aql:self.addView()"
+                                    />
+                </initialOperation>
+              </menuItemDescription>
+              <menuItemDescription
+                                xsi:type="tool_1:OperationAction"
+                                name="addForm"
+                                label="Add Form"
+                                precondition="aql:views->size() == 1 and self.getDiagramElementName(views->first()) == 'TransferObjectType' and self.oclAsType(structure::TransferObjectType).hasNoForm()"
+                            >
+                <view name="views" />
+                <initialOperation>
+                  <firstModelOperations
+                                        xsi:type="tool_1:ChangeContext"
+                                        browseExpression="aql:self.addForm()"
+                                    />
+                </initialOperation>
+              </menuItemDescription>
+              <menuItemDescription
+                                xsi:type="tool_1:OperationAction"
+                                name="addTable"
+                                label="Add Table"
+                                precondition="aql:views->size() == 1 and self.getDiagramElementName(views->first()) == 'TransferObjectType' and self.oclAsType(structure::TransferObjectType).hasNoTable()"
+                            >
+                <view name="views" />
+                <initialOperation>
+                  <firstModelOperations
+                                        xsi:type="tool_1:ChangeContext"
+                                        browseExpression="aql:self.addTable()"
+                                    />
+                </initialOperation>
+              </menuItemDescription>
+              <menuItemDescription
+                                xsi:type="tool_1:OperationAction"
+                                name="addAllPages"
+                                label="Add All Pages"
+                                precondition="aql:views->size() == 1 and self.getDiagramElementName(views->first()) == 'TransferObjectType' and self.oclAsType(structure::TransferObjectType).hasAnyMissingPage()"
+                            >
+                <view name="views" />
+                <initialOperation>
+                  <firstModelOperations
+                                        xsi:type="tool_1:ChangeContext"
+                                        browseExpression="aql:self.addAllPages()"
+                                    />
+                </initialOperation>
+              </menuItemDescription>
+            </itemDescriptions>
+            <itemDescriptions
+                            xsi:type="tool_1:OperationAction"
+                            name="removeEmptyPagesFromTransferObject"
+                            label="Remove empty pages"
+                            precondition="aql:views->size() == 1 and self.getDiagramElementName(views->first()) == 'TransferObjectType'"
+                        >
+              <view name="views" />
+              <initialOperation>
+                <firstModelOperations
+                                    xsi:type="tool_1:ChangeContext"
+                                    browseExpression="aql:self.removeEmptyPages()"
+                                />
+              </initialOperation>
+            </itemDescriptions>
+            <itemDescriptions
+                            xsi:type="tool_1:OperationAction"
+                            name="removeEmptyPagesFromPackage"
+                            label="Remove empty pages"
+                            precondition="aql:views->size() == 1 and self.getDiagramElementName(views->first()) == 'Package'"
+                        >
+              <view name="views" />
+              <initialOperation>
+                <firstModelOperations
+                                    xsi:type="tool_1:ChangeContext"
+                                    browseExpression="aql:self.removeEmptyPages()"
+                                />
+              </initialOperation>
+            </itemDescriptions>
+            <itemDescriptions
+                            xsi:type="tool_1:OperationAction"
+                            name="removeEmptyPagesFromModel"
+                            label="Remove empty pages"
+                            precondition="aql:views->size() == 1 and self.getDiagramElementName(views->first()) == 'Model'"
+                        >
+              <view name="views" />
+              <initialOperation>
+                <firstModelOperations
+                                    xsi:type="tool_1:ChangeContext"
+                                    browseExpression="aql:self.removeEmptyPages()"
+                                />
+              </initialOperation>
+            </itemDescriptions>
+          </ownedTools>
+          <ownedTools
                         xsi:type="tool:ContainerDropDescription"
                         name="dropTransferObjectTypeToPackage"
                         precondition="aql:self.oclIsTypeOf(structure::TransferObjectType)"

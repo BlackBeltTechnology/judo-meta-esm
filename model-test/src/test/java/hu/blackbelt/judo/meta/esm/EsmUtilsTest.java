@@ -2546,4 +2546,394 @@ public class EsmUtilsTest {
             "getVisualElementDisplayLabel should return the same as getDisplayLabel"
         );
     }
+
+    // ========== Add Page Tests ==========
+
+    @Test
+    public void testAddViewCreatesWhenNull() {
+        TransferObjectType trObj = newTransferObjectTypeBuilder()
+            .withName("MyType")
+            .build();
+
+        assertNull(trObj.getView());
+
+        TransferObjectView view = EsmUtils.addView(trObj);
+
+        assertNotNull(view);
+        assertSame(view, trObj.getView());
+        assertEquals("MyType_View_Edit", view.getName());
+        assertEquals("MyType View / Edit", view.getLabel());
+        assertEquals(Layout.VERTICAL, view.getLayout());
+    }
+
+    @Test
+    public void testAddViewReturnsExistingWhenNotNull() {
+        TransferObjectView existingView = newTransferObjectViewBuilder()
+            .withName("existingView")
+            .withLabel("Existing View")
+            .build();
+        TransferObjectType trObj = newTransferObjectTypeBuilder()
+            .withName("MyType")
+            .withView(existingView)
+            .build();
+
+        TransferObjectView result = EsmUtils.addView(trObj);
+
+        assertSame(existingView, result);
+        assertEquals("existingView", result.getName());
+    }
+
+    @Test
+    public void testAddViewWithNullTypeName() {
+        TransferObjectType trObj = newTransferObjectTypeBuilder()
+            .build();
+
+        TransferObjectView view = EsmUtils.addView(trObj);
+
+        assertNotNull(view);
+        assertEquals("View_Edit", view.getName());
+        assertEquals("View / Edit", view.getLabel());
+    }
+
+    @Test
+    public void testAddFormCreatesWhenNull() {
+        TransferObjectType trObj = newTransferObjectTypeBuilder()
+            .withName("MyType")
+            .build();
+
+        assertNull(trObj.getForm());
+
+        TransferObjectForm form = EsmUtils.addForm(trObj);
+
+        assertNotNull(form);
+        assertSame(form, trObj.getForm());
+        assertEquals("MyType_Form", form.getName());
+        assertEquals("MyType Form", form.getLabel());
+        assertEquals(Layout.VERTICAL, form.getLayout());
+    }
+
+    @Test
+    public void testAddFormReturnsExistingWhenNotNull() {
+        TransferObjectForm existingForm = newTransferObjectFormBuilder()
+            .withName("existingForm")
+            .build();
+        TransferObjectType trObj = newTransferObjectTypeBuilder()
+            .withName("MyType")
+            .withForm(existingForm)
+            .build();
+
+        TransferObjectForm result = EsmUtils.addForm(trObj);
+
+        assertSame(existingForm, result);
+        assertEquals("existingForm", result.getName());
+    }
+
+    @Test
+    public void testAddFormWithNullTypeName() {
+        TransferObjectType trObj = newTransferObjectTypeBuilder()
+            .build();
+
+        TransferObjectForm form = EsmUtils.addForm(trObj);
+
+        assertNotNull(form);
+        assertEquals("Form", form.getName());
+        assertEquals("Form", form.getLabel());
+    }
+
+    @Test
+    public void testAddTableCreatesWhenNull() {
+        TransferObjectType trObj = newTransferObjectTypeBuilder()
+            .withName("MyType")
+            .build();
+
+        assertNull(trObj.getTable());
+
+        TransferObjectTable table = EsmUtils.addTable(trObj);
+
+        assertNotNull(table);
+        assertSame(table, trObj.getTable());
+        assertEquals("MyType_Table", table.getName());
+        assertEquals("MyType Table", table.getLabel());
+    }
+
+    @Test
+    public void testAddTableReturnsExistingWhenNotNull() {
+        TransferObjectTable existingTable = newTransferObjectTableBuilder()
+            .withName("existingTable")
+            .build();
+        TransferObjectType trObj = newTransferObjectTypeBuilder()
+            .withName("MyType")
+            .withTable(existingTable)
+            .build();
+
+        TransferObjectTable result = EsmUtils.addTable(trObj);
+
+        assertSame(existingTable, result);
+        assertEquals("existingTable", result.getName());
+    }
+
+    @Test
+    public void testAddTableWithNullTypeName() {
+        TransferObjectType trObj = newTransferObjectTypeBuilder()
+            .build();
+
+        TransferObjectTable table = EsmUtils.addTable(trObj);
+
+        assertNotNull(table);
+        assertEquals("Table", table.getName());
+        assertEquals("Table", table.getLabel());
+    }
+
+    @Test
+    public void testAddAllPagesCreatesAllWhenMissing() {
+        TransferObjectType trObj = newTransferObjectTypeBuilder()
+            .withName("MyType")
+            .build();
+
+        EsmUtils.addAllPages(trObj);
+
+        assertNotNull(trObj.getView());
+        assertNotNull(trObj.getForm());
+        assertNotNull(trObj.getTable());
+    }
+
+    @Test
+    public void testAddAllPagesPreservesExisting() {
+        TransferObjectView existingView = newTransferObjectViewBuilder()
+            .withName("existingView")
+            .build();
+        TransferObjectType trObj = newTransferObjectTypeBuilder()
+            .withName("MyType")
+            .withView(existingView)
+            .build();
+
+        EsmUtils.addAllPages(trObj);
+
+        assertSame(existingView, trObj.getView());
+        assertNotNull(trObj.getForm());
+        assertNotNull(trObj.getTable());
+    }
+
+    // ========== Empty Page Detection Tests ==========
+
+    @Test
+    public void testIsEmptyPageViewWithNoComponents() {
+        TransferObjectView view = newTransferObjectViewBuilder()
+            .withName("emptyView")
+            .build();
+
+        assertTrue(EsmUtils.isEmptyPage(view));
+    }
+
+    @Test
+    public void testIsEmptyPageViewWithComponents() {
+        DataField field = newDataFieldBuilder()
+            .withName("field1")
+            .build();
+        TransferObjectView view = newTransferObjectViewBuilder()
+            .withName("nonEmptyView")
+            .withComponents(field)
+            .build();
+
+        assertFalse(EsmUtils.isEmptyPage(view));
+    }
+
+    @Test
+    public void testIsEmptyPageFormWithNoComponents() {
+        TransferObjectForm form = newTransferObjectFormBuilder()
+            .withName("emptyForm")
+            .build();
+
+        assertTrue(EsmUtils.isEmptyPage(form));
+    }
+
+    @Test
+    public void testIsEmptyPageFormWithComponents() {
+        DataField field = newDataFieldBuilder()
+            .withName("field1")
+            .build();
+        TransferObjectForm form = newTransferObjectFormBuilder()
+            .withName("nonEmptyForm")
+            .withComponents(field)
+            .build();
+
+        assertFalse(EsmUtils.isEmptyPage(form));
+    }
+
+    @Test
+    public void testIsEmptyPageTableWithNoColumns() {
+        TransferObjectTable table = newTransferObjectTableBuilder()
+            .withName("emptyTable")
+            .build();
+
+        assertTrue(EsmUtils.isEmptyPage(table));
+    }
+
+    @Test
+    public void testIsEmptyPageTableWithColumns() {
+        DataColumn column = newDataColumnBuilder()
+            .withName("col1")
+            .build();
+        TransferObjectTable table = newTransferObjectTableBuilder()
+            .withName("nonEmptyTable")
+            .withColumns(column)
+            .build();
+
+        assertFalse(EsmUtils.isEmptyPage(table));
+    }
+
+    // ========== Remove Empty Pages Tests ==========
+
+    @Test
+    public void testRemoveEmptyPagesFromTransferObjectType() {
+        TransferObjectView emptyView = newTransferObjectViewBuilder()
+            .withName("emptyView")
+            .build();
+        DataField field = newDataFieldBuilder()
+            .withName("field1")
+            .build();
+        TransferObjectForm nonEmptyForm = newTransferObjectFormBuilder()
+            .withName("nonEmptyForm")
+            .withComponents(field)
+            .build();
+        TransferObjectTable emptyTable = newTransferObjectTableBuilder()
+            .withName("emptyTable")
+            .build();
+
+        TransferObjectType trObj = newTransferObjectTypeBuilder()
+            .withName("MyType")
+            .withView(emptyView)
+            .withForm(nonEmptyForm)
+            .withTable(emptyTable)
+            .build();
+
+        EsmUtils.removeEmptyPages(trObj);
+
+        assertNull(trObj.getView());
+        assertNotNull(trObj.getForm());
+        assertNull(trObj.getTable());
+    }
+
+    @Test
+    public void testRemoveEmptyPagesNullPagesUnchanged() {
+        TransferObjectType trObj = newTransferObjectTypeBuilder()
+            .withName("MyType")
+            .build();
+
+        EsmUtils.removeEmptyPages(trObj);
+
+        assertNull(trObj.getView());
+        assertNull(trObj.getForm());
+        assertNull(trObj.getTable());
+    }
+
+    @Test
+    public void testRemoveEmptyPagesFromPackage() {
+        TransferObjectView emptyView = newTransferObjectViewBuilder()
+            .withName("emptyView")
+            .build();
+        DataColumn column = newDataColumnBuilder()
+            .withName("col1")
+            .build();
+        TransferObjectTable nonEmptyTable = newTransferObjectTableBuilder()
+            .withName("nonEmptyTable")
+            .withColumns(column)
+            .build();
+
+        TransferObjectType trObjA = newTransferObjectTypeBuilder()
+            .withName("TypeA")
+            .withView(emptyView)
+            .build();
+        TransferObjectType trObjB = newTransferObjectTypeBuilder()
+            .withName("TypeB")
+            .withTable(nonEmptyTable)
+            .build();
+
+        Model model = newModelBuilder()
+            .withName("testModel")
+            .withElements(trObjA, trObjB)
+            .build();
+
+        esmModel.addContent(model);
+
+        EsmUtils.removeEmptyPages(model);
+
+        assertNull(trObjA.getView());
+        assertNotNull(trObjB.getTable());
+    }
+
+    @Test
+    public void testRemoveEmptyPagesFromModelRecursive() {
+        TransferObjectView emptyView1 = newTransferObjectViewBuilder()
+            .withName("emptyView1")
+            .build();
+        TransferObjectForm emptyForm2 = newTransferObjectFormBuilder()
+            .withName("emptyForm2")
+            .build();
+
+        TransferObjectType trObj1 = newTransferObjectTypeBuilder()
+            .withName("Type1")
+            .withView(emptyView1)
+            .build();
+        TransferObjectType trObj2 = newTransferObjectTypeBuilder()
+            .withName("Type2")
+            .withForm(emptyForm2)
+            .build();
+
+        hu.blackbelt.judo.meta.esm.namespace.Package subPkg =
+            hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newPackageBuilder()
+                .withName("subPkg")
+                .withElements(trObj2)
+                .build();
+
+        Model model = newModelBuilder()
+            .withName("testModel")
+            .withElements(trObj1, subPkg)
+            .build();
+
+        esmModel.addContent(model);
+
+        EsmUtils.removeEmptyPages(model);
+
+        assertNull(trObj1.getView());
+        assertNull(trObj2.getForm());
+    }
+
+    @Test
+    public void testFixTransferUiStillWorksAfterRefactoring() {
+        TransferObjectType trObj = newTransferObjectTypeBuilder()
+            .withName("MyType")
+            .build();
+
+        EsmUtils.fixTransferUi(trObj);
+
+        assertNotNull(trObj.getView());
+        assertNotNull(trObj.getForm());
+        assertNotNull(trObj.getTable());
+        assertEquals("MyType_View_Edit", trObj.getView().getName());
+        assertEquals("MyType View / Edit", trObj.getView().getLabel());
+        assertEquals("MyType_Form", trObj.getForm().getName());
+        assertEquals("MyType Form", trObj.getForm().getLabel());
+        assertEquals("MyType_Table", trObj.getTable().getName());
+        assertEquals("MyType Table", trObj.getTable().getLabel());
+    }
+
+    @Test
+    public void testFixTransferUiSyncsExistingNames() {
+        TransferObjectView existingView = newTransferObjectViewBuilder()
+            .withName("oldName_View_Edit")
+            .withLabel("oldName View / Edit")
+            .build();
+        TransferObjectType trObj = newTransferObjectTypeBuilder()
+            .withName("NewName")
+            .withView(existingView)
+            .build();
+
+        EsmUtils.fixTransferUi(trObj);
+
+        assertEquals("NewName_View_Edit", trObj.getView().getName());
+        assertEquals("NewName View / Edit", trObj.getView().getLabel());
+        assertNotNull(trObj.getForm());
+        assertNotNull(trObj.getTable());
+    }
 }

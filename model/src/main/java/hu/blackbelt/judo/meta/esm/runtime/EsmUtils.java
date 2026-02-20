@@ -2680,69 +2680,131 @@ public class EsmUtils {
             .forEach(e -> sortModelElements(e));
     }
 
-    public static void fixTransferUi(TransferObjectType self) {
+    public static TransferObjectView addView(TransferObjectType self) {
         TransferObjectView objectView = self.getView();
-        if (objectView == null) {
-            objectView = UiFactory.eINSTANCE.createTransferObjectView();
-            objectView.setLayout(Layout.VERTICAL);
-            self.setView(objectView);
-            objectView.setName(
-                (self.getName() == null ? "" : self.getName() + "_") +
-                    "View_Edit"
-            );
-            objectView.setLabel(
-                (self.getName() == null ? "" : self.getName() + " ") +
-                    "View / Edit"
-            );
-        } else {
-            objectView.setName(
-                (self.getName() == null ? "" : self.getName() + "_") +
-                    "View_Edit"
-            );
-            objectView.setLabel(
-                (self.getName() == null ? "" : self.getName() + " ") +
-                    "View / Edit"
-            );
+        if (objectView != null) {
+            return objectView;
         }
+        objectView = UiFactory.eINSTANCE.createTransferObjectView();
+        objectView.setLayout(Layout.VERTICAL);
+        self.setView(objectView);
+        objectView.setName(
+            (self.getName() == null ? "" : self.getName() + "_") +
+                "View_Edit"
+        );
+        objectView.setLabel(
+            (self.getName() == null ? "" : self.getName() + " ") +
+                "View / Edit"
+        );
+        return objectView;
+    }
 
+    public static TransferObjectForm addForm(TransferObjectType self) {
         TransferObjectForm objectForm = self.getForm();
-        if (objectForm == null) {
-            objectForm = UiFactory.eINSTANCE.createTransferObjectForm();
-            objectForm.setLayout(Layout.VERTICAL);
-            self.setForm(objectForm);
-            objectForm.setName(
-                (self.getName() == null ? "" : self.getName() + "_") + "Form"
-            );
-            objectForm.setLabel(
-                (self.getName() == null ? "" : self.getName() + " ") + "Form"
-            );
-        } else {
-            objectForm.setName(
-                (self.getName() == null ? "" : self.getName() + "_") + "Form"
-            );
-            objectForm.setLabel(
-                (self.getName() == null ? "" : self.getName() + " ") + "Form"
-            );
+        if (objectForm != null) {
+            return objectForm;
         }
+        objectForm = UiFactory.eINSTANCE.createTransferObjectForm();
+        objectForm.setLayout(Layout.VERTICAL);
+        self.setForm(objectForm);
+        objectForm.setName(
+            (self.getName() == null ? "" : self.getName() + "_") + "Form"
+        );
+        objectForm.setLabel(
+            (self.getName() == null ? "" : self.getName() + " ") + "Form"
+        );
+        return objectForm;
+    }
 
+    public static TransferObjectTable addTable(TransferObjectType self) {
         TransferObjectTable objectTable = self.getTable();
-        if (objectTable == null) {
-            objectTable = UiFactory.eINSTANCE.createTransferObjectTable();
-            self.setTable(objectTable);
-            objectTable.setName(
-                (self.getName() == null ? "" : self.getName() + "_") + "Table"
-            );
-            objectTable.setLabel(
-                (self.getName() == null ? "" : self.getName() + " ") + "Table"
-            );
-        } else {
-            objectTable.setName(
-                (self.getName() == null ? "" : self.getName() + "_") + "Table"
-            );
-            objectTable.setLabel(
-                (self.getName() == null ? "" : self.getName() + " ") + "Table"
-            );
+        if (objectTable != null) {
+            return objectTable;
         }
+        objectTable = UiFactory.eINSTANCE.createTransferObjectTable();
+        self.setTable(objectTable);
+        objectTable.setName(
+            (self.getName() == null ? "" : self.getName() + "_") + "Table"
+        );
+        objectTable.setLabel(
+            (self.getName() == null ? "" : self.getName() + " ") + "Table"
+        );
+        return objectTable;
+    }
+
+    public static void addAllPages(TransferObjectType self) {
+        addView(self);
+        addForm(self);
+        addTable(self);
+    }
+
+    public static void fixTransferUi(TransferObjectType self) {
+        TransferObjectView objectView = addView(self);
+        objectView.setName(
+            (self.getName() == null ? "" : self.getName() + "_") +
+                "View_Edit"
+        );
+        objectView.setLabel(
+            (self.getName() == null ? "" : self.getName() + " ") +
+                "View / Edit"
+        );
+
+        TransferObjectForm objectForm = addForm(self);
+        objectForm.setName(
+            (self.getName() == null ? "" : self.getName() + "_") + "Form"
+        );
+        objectForm.setLabel(
+            (self.getName() == null ? "" : self.getName() + " ") + "Form"
+        );
+
+        TransferObjectTable objectTable = addTable(self);
+        objectTable.setName(
+            (self.getName() == null ? "" : self.getName() + "_") + "Table"
+        );
+        objectTable.setLabel(
+            (self.getName() == null ? "" : self.getName() + " ") + "Table"
+        );
+    }
+
+    public static boolean isEmptyPage(TransferObjectView view) {
+        return view.getComponents().isEmpty();
+    }
+
+    public static boolean isEmptyPage(TransferObjectForm form) {
+        return form.getComponents().isEmpty();
+    }
+
+    public static boolean isEmptyPage(TransferObjectTable table) {
+        return table.getColumns().isEmpty();
+    }
+
+    public static void removeEmptyPages(TransferObjectType self) {
+        if (self.getView() != null && isEmptyPage(self.getView())) {
+            self.setView(null);
+        }
+        if (self.getForm() != null && isEmptyPage(self.getForm())) {
+            self.setForm(null);
+        }
+        if (self.getTable() != null && isEmptyPage(self.getTable())) {
+            self.setTable(null);
+        }
+    }
+
+    public static void removeEmptyPages(Package pkg) {
+        pkg.getElements().stream()
+            .filter(e -> e instanceof TransferObjectType)
+            .map(e -> (TransferObjectType) e)
+            .forEach(EsmUtils::removeEmptyPages);
+    }
+
+    public static void removeEmptyPages(Model model) {
+        model.eResource()
+            .getAllContents()
+            .forEachRemaining(e -> {
+                if (e instanceof TransferObjectType) {
+                    removeEmptyPages((TransferObjectType) e);
+                }
+            });
     }
 
     public static void fixModel(Model model) {

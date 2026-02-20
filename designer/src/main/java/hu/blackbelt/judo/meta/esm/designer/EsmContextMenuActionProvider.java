@@ -253,6 +253,8 @@ public class EsmContextMenuActionProvider extends CommonActionProvider {
         addMenu.add(createAddTransferObjectTypeAction(model));
         addMenu.add(createAddEnumerationAction(model));
         menu.add(addMenu);
+
+        menu.add(createRemoveEmptyPagesAction(model));
     }
 
     /**
@@ -272,6 +274,8 @@ public class EsmContextMenuActionProvider extends CommonActionProvider {
         addMenu.add(createAddTransferObjectTypeAction(pkg));
         addMenu.add(createAddEnumerationAction(pkg));
         menu.add(addMenu);
+
+        menu.add(createRemoveEmptyPagesAction(pkg));
 
         menu.add(new Separator());
         menu.add(createDeletePackageAction(pkg));
@@ -354,6 +358,30 @@ public class EsmContextMenuActionProvider extends CommonActionProvider {
             showTransferMenu.add(createShowAllTransferSupertypesAction(trObj));
             showTransferMenu.add(createShowAllTransferSubtypesAction(trObj));
             menu.add(showTransferMenu);
+
+            // Add pages submenu
+            MenuManager addPagesMenu = new MenuManager(
+                "Add Pages",
+                getImageDescriptor(ICON_ADD_TO_VIEW),
+                null
+            );
+            if (trObj.getView() == null) {
+                addPagesMenu.add(createAddViewAction(trObj));
+            }
+            if (trObj.getForm() == null) {
+                addPagesMenu.add(createAddFormAction(trObj));
+            }
+            if (trObj.getTable() == null) {
+                addPagesMenu.add(createAddTableAction(trObj));
+            }
+            if (trObj.getView() == null || trObj.getForm() == null || trObj.getTable() == null) {
+                addPagesMenu.add(createAddAllPagesAction(trObj));
+            }
+            if (addPagesMenu.getSize() > 0) {
+                menu.add(addPagesMenu);
+            }
+
+            menu.add(createRemoveEmptyPagesAction(trObj));
 
             // Show mapped entity (only for mapped transfer objects)
             if (trObj.getMapping() != null) {
@@ -3377,6 +3405,101 @@ public class EsmContextMenuActionProvider extends CommonActionProvider {
                 viewer.setSelection(new StructuredSelection(element), true);
             });
         }
+    }
+
+    // ========== Add/Remove Page Actions ==========
+
+    private Action createAddViewAction(TransferObjectType trObj) {
+        Action action = new Action("Add View") {
+            @Override
+            public void run() {
+                executeInTransaction(trObj, () -> {
+                    EsmUtils.addView(trObj);
+                });
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_ADD_TO_VIEW));
+        return action;
+    }
+
+    private Action createAddFormAction(TransferObjectType trObj) {
+        Action action = new Action("Add Form") {
+            @Override
+            public void run() {
+                executeInTransaction(trObj, () -> {
+                    EsmUtils.addForm(trObj);
+                });
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_FORM));
+        return action;
+    }
+
+    private Action createAddTableAction(TransferObjectType trObj) {
+        Action action = new Action("Add Table") {
+            @Override
+            public void run() {
+                executeInTransaction(trObj, () -> {
+                    EsmUtils.addTable(trObj);
+                });
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_TABLE));
+        return action;
+    }
+
+    private Action createAddAllPagesAction(TransferObjectType trObj) {
+        Action action = new Action("Add All Pages") {
+            @Override
+            public void run() {
+                executeInTransaction(trObj, () -> {
+                    EsmUtils.addAllPages(trObj);
+                });
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_ADD_TO_VIEW));
+        return action;
+    }
+
+    private Action createRemoveEmptyPagesAction(TransferObjectType trObj) {
+        Action action = new Action("Remove empty pages") {
+            @Override
+            public void run() {
+                executeInTransaction(trObj, () -> {
+                    EsmUtils.removeEmptyPages(trObj);
+                });
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_DELETE));
+        return action;
+    }
+
+    private Action createRemoveEmptyPagesAction(
+        hu.blackbelt.judo.meta.esm.namespace.Package pkg
+    ) {
+        Action action = new Action("Remove empty pages") {
+            @Override
+            public void run() {
+                executeInTransaction(pkg, () -> {
+                    EsmUtils.removeEmptyPages(pkg);
+                });
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_DELETE));
+        return action;
+    }
+
+    private Action createRemoveEmptyPagesAction(Model model) {
+        Action action = new Action("Remove empty pages") {
+            @Override
+            public void run() {
+                executeInTransaction(model, () -> {
+                    EsmUtils.removeEmptyPages(model);
+                });
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_DELETE));
+        return action;
     }
 
     private void showMessage(String message) {

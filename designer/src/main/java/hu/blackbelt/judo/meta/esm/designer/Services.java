@@ -2500,4 +2500,57 @@ public class Services {
         checkLoaded(self);
         return EsmUtils.isTabularReferenceFieldWithTargetTable(self);
     }
+
+    // ========== Add/Remove Page Methods ==========
+
+    public static boolean hasNoView(TransferObjectType self) {
+        checkLoaded(self);
+        return self.getView() == null;
+    }
+
+    public static boolean hasNoForm(TransferObjectType self) {
+        checkLoaded(self);
+        return self.getForm() == null;
+    }
+
+    public static boolean hasNoTable(TransferObjectType self) {
+        checkLoaded(self);
+        return self.getTable() == null;
+    }
+
+    public static boolean hasAnyMissingPage(TransferObjectType self) {
+        checkLoaded(self);
+        return self.getView() == null || self.getForm() == null || self.getTable() == null;
+    }
+
+    public static TransferObjectView addView(TransferObjectType self) {
+        checkLoaded(self);
+        return EsmUtils.addView(self);
+    }
+
+    public static TransferObjectForm addForm(TransferObjectType self) {
+        checkLoaded(self);
+        return EsmUtils.addForm(self);
+    }
+
+    public static TransferObjectTable addTable(TransferObjectType self) {
+        checkLoaded(self);
+        return EsmUtils.addTable(self);
+    }
+
+    public static void addAllPages(TransferObjectType self) {
+        checkLoaded(self);
+        EsmUtils.addAllPages(self);
+    }
+
+    public static void removeEmptyPages(EObject self) {
+        checkLoaded(self);
+        if (self instanceof TransferObjectType) {
+            EsmUtils.removeEmptyPages((TransferObjectType) self);
+        } else if (self instanceof hu.blackbelt.judo.meta.esm.namespace.Package) {
+            EsmUtils.removeEmptyPages((hu.blackbelt.judo.meta.esm.namespace.Package) self);
+        } else if (self instanceof Model) {
+            EsmUtils.removeEmptyPages((Model) self);
+        }
+    }
 }
