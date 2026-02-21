@@ -40,6 +40,7 @@ import hu.blackbelt.judo.meta.esm.structure.Mapping;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
 import hu.blackbelt.judo.meta.esm.structure.RelationFeatureReference;
+import hu.blackbelt.judo.meta.esm.structure.RelationKind;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
 import hu.blackbelt.judo.meta.esm.type.EnumerationMember;
@@ -49,8 +50,10 @@ import hu.blackbelt.judo.meta.esm.ui.ActionButton;
 import hu.blackbelt.judo.meta.esm.ui.ActionGroup;
 import hu.blackbelt.judo.meta.esm.ui.Component;
 import hu.blackbelt.judo.meta.esm.ui.Container;
+import hu.blackbelt.judo.meta.esm.ui.Column;
 import hu.blackbelt.judo.meta.esm.ui.DataColumn;
 import hu.blackbelt.judo.meta.esm.ui.DataFilter;
+import hu.blackbelt.judo.meta.esm.ui.RelationColumn;
 import hu.blackbelt.judo.meta.esm.ui.Group;
 import hu.blackbelt.judo.meta.esm.ui.Layout;
 import hu.blackbelt.judo.meta.esm.ui.OperationForm;
@@ -228,6 +231,8 @@ public class EsmContextMenuActionProvider extends CommonActionProvider {
             addSwitchViewActions(menu, (SwitchView) element);
         } else if (element instanceof Container) {
             addContainerActions(menu, (Container) element);
+        } else if (element instanceof RelationColumn) {
+            addTabularChildActions(menu, (RelationColumn) element);
         } else if (element instanceof DataColumn) {
             addTabularChildActions(menu, (DataColumn) element);
         } else if (element instanceof DataFilter) {
@@ -499,6 +504,7 @@ public class EsmContextMenuActionProvider extends CommonActionProvider {
             case COLUMNS:
                 if (parent instanceof Tabular) {
                     menu.add(createAddColumnAction((Tabular) parent));
+                    menu.add(createAddRelationColumnAction((Tabular) parent));
                 }
                 break;
             case FILTERS:
@@ -525,7 +531,7 @@ public class EsmContextMenuActionProvider extends CommonActionProvider {
      */
     private void addTabularChildActions(IMenuManager menu, EObject element) {
         String label;
-        if (element instanceof DataColumn) {
+        if (element instanceof Column) {
             label = "Column";
         } else if (element instanceof DataFilter) {
             label = "Filter";
@@ -1197,6 +1203,114 @@ public class EsmContextMenuActionProvider extends CommonActionProvider {
         };
         action.setImageDescriptor(getImageDescriptor(ICON_ATTRIBUTE));
         return action;
+    }
+
+    // ========== Add Relation Column ==========
+
+    private Action createAddRelationColumnAction(Tabular tabular) {
+        Action action = new Action("Relation column...") {
+            @Override
+            public void run() {
+                List<RelationFeature> candidates = selectRelations(
+                    tabular,
+                    "Add Relation Column",
+                    "Select aggregated/composition relations to add as columns:"
+                );
+                if (candidates != null && !candidates.isEmpty()) {
+                    executeInTransaction((EObject) tabular, () -> {
+                        try {
+                            RelationColumn lastColumn = null;
+                            for (RelationFeature rel : candidates) {
+                                lastColumn = EsmUtils.addRelationColumn(
+                                    tabular,
+                                    rel
+                                );
+                            }
+                            if (lastColumn != null) {
+                                selectAndReveal(lastColumn);
+                            }
+                        } catch (Exception e) {
+                            showError(
+                                "Failed to create relation column: " +
+                                    e.getMessage()
+                            );
+                        }
+                    });
+                }
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_COLUMN));
+        return action;
+    }
+
+    /**
+     * Shows a dialog to select aggregated/composition collection relations for relation columns.
+     */
+    private List<RelationFeature> selectRelations(
+        Tabular tabular,
+        String title,
+        String message
+    ) {
+        TransferObjectType columnsOwner = tabular.getColumnsOwner();
+        if (columnsOwner == null) {
+            showMessage("Cannot determine column source type.");
+            return null;
+        }
+
+        List<RelationFeature> candidates = EsmUtils
+            .getAllRelationFeatures(columnsOwner)
+            .stream()
+            .filter(r -> r instanceof OneWayRelationMember)
+            .filter(r -> {
+                OneWayRelationMember owrm = (OneWayRelationMember) r;
+                return owrm.isComposition() ||
+                    owrm.getRelationKind() == RelationKind.AGGREGATION;
+            })
+            .filter(r -> r.getUpper() != 1)
+            .filter(r ->
+                tabular
+                    .getColumns()
+                    .stream()
+                    .filter(c -> c instanceof RelationColumn)
+                    .map(c -> ((RelationColumn) c).getRelationFeature())
+                    .filter(ref -> ref != null)
+                    .noneMatch(ref -> ref.getMember() == r)
+            )
+            .collect(Collectors.toList());
+
+        if (candidates.isEmpty()) {
+            showMessage(
+                "No available aggregated/composition collection relations found."
+            );
+            return null;
+        }
+
+        Shell shell = Display.getDefault().getActiveShell();
+        ElementListSelectionDialog dialog = new ElementListSelectionDialog(
+            shell,
+            new LabelProvider() {
+                @Override
+                public String getText(Object element) {
+                    if (element instanceof NamedElement) {
+                        return ((NamedElement) element).getName();
+                    }
+                    return super.getText(element);
+                }
+            }
+        );
+        dialog.setTitle(title);
+        dialog.setMessage(message);
+        dialog.setMultipleSelection(true);
+        dialog.setElements(candidates.toArray());
+
+        if (dialog.open() == Window.OK) {
+            List<RelationFeature> result = new ArrayList<>();
+            for (Object obj : dialog.getResult()) {
+                result.add((RelationFeature) obj);
+            }
+            return result;
+        }
+        return null;
     }
 
     // ========== Add Filter ==========
@@ -2273,6 +2387,7 @@ public class EsmContextMenuActionProvider extends CommonActionProvider {
                 null
             );
             widgetMenu.add(createAddColumnFromTOAction(tabRef));
+            widgetMenu.add(createAddRelationColumnFromTOAction(tabRef));
             menu.add(widgetMenu);
         }
         menu.add(new Separator());
@@ -2701,6 +2816,30 @@ public class EsmContextMenuActionProvider extends CommonActionProvider {
                                     (DataFeature) obj
                                 );
                             }
+                        }
+                    });
+                }
+            }
+        };
+        action.setImageDescriptor(getImageDescriptor(ICON_COLUMN));
+        return action;
+    }
+
+    private Action createAddRelationColumnFromTOAction(
+        TabularReferenceField tabRef
+    ) {
+        Action action = new Action("Relation column from transfer object") {
+            @Override
+            public void run() {
+                List<RelationFeature> candidates = selectRelations(
+                    tabRef,
+                    "Add Relation Column",
+                    "Select aggregated/composition relations to add as columns:"
+                );
+                if (candidates != null && !candidates.isEmpty()) {
+                    executeInTransaction(tabRef, () -> {
+                        for (RelationFeature rel : candidates) {
+                            EsmUtils.addRelationColumn(tabRef, rel);
                         }
                     });
                 }

@@ -9448,7 +9448,7 @@
               </style>
             </conditionalStyles>
             <conditionalStyles
-                            predicateExpression="aql:self.oclIsTypeOf(ui::DataColumn) and self.sort == ui::ColumnSort::ASC"
+                            predicateExpression="aql:(self.oclIsTypeOf(ui::DataColumn) or self.oclIsTypeOf(ui::RelationColumn)) and self.sort == ui::ColumnSort::ASC"
                         >
               <style
                                 labelSize="10"
@@ -9466,7 +9466,7 @@
               </style>
             </conditionalStyles>
             <conditionalStyles
-                            predicateExpression="aql:self.oclIsTypeOf(ui::DataColumn) and self.sort == ui::ColumnSort::DESC"
+                            predicateExpression="aql:(self.oclIsTypeOf(ui::DataColumn) or self.oclIsTypeOf(ui::RelationColumn)) and self.sort == ui::ColumnSort::DESC"
                         >
               <style
                                 labelSize="10"
@@ -9597,6 +9597,34 @@
                                         xsi:type="tool_1:Let"
                                         variableName="dataColumn"
                                         valueExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).addDataColumn(attr.oclAsType(structure::DataFeature))"
+                                    />
+                </firstModelOperations>
+              </initialOperation>
+            </menuItemDescriptions>
+            <menuItemDescriptions
+                            xsi:type="tool_1:OperationAction"
+                            name="addRelationColumnFromTransferObject"
+                            label="Relation column from transfer object"
+                            precondition="aql:self.isTabularType()"
+                        >
+              <view name="views">
+                <subVariables
+                                    xsi:type="tool_1:SelectModelElementVariable"
+                                    name="selectedRelations"
+                                    candidatesExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).getColumnsOwner().getAllRelations()->select(r | r.oclIsKindOf(structure::OneWayRelationMember) and (r.oclAsType(structure::OneWayRelationMember).isComposition() or r.oclAsType(structure::OneWayRelationMember).relationKind = structure::RelationKind::AGGREGATION) and r.upper &lt;> 1)->select(r | views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).columns->select(c | c.oclIsTypeOf(ui::RelationColumn)).oclAsType(ui::RelationColumn).relationFeature.getMember()->excludes(r))"
+                                    multiple="true"
+                                />
+              </view>
+              <initialOperation>
+                <firstModelOperations
+                                    xsi:type="tool_1:For"
+                                    expression="aql:selectedRelations"
+                                    iteratorName="rel"
+                                >
+                  <subModelOperations
+                                        xsi:type="tool_1:Let"
+                                        variableName="relationColumn"
+                                        valueExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).addRelationColumn(rel.oclAsType(structure::RelationFeature))"
                                     />
                 </firstModelOperations>
               </initialOperation>
@@ -10388,6 +10416,35 @@
           </menuItemDescriptions>
           <menuItemDescriptions
                         xsi:type="tool_1:OperationAction"
+                        name="addRelationColumnFromTransferObject"
+                        label="Relation column from transfer object"
+                        precondition="aql:self.oclIsKindOf(ui::TabularReferenceField) and self.isTable()"
+                        icon="/hu.blackbelt.judo.meta.esm.designer/icons/column.gif"
+                    >
+            <view name="views">
+              <subVariables
+                                xsi:type="tool_1:SelectModelElementVariable"
+                                name="selectedRelations"
+                                candidatesExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).getColumnsOwner().getAllRelations()->select(r | r.oclIsKindOf(structure::OneWayRelationMember) and (r.oclAsType(structure::OneWayRelationMember).isComposition() or r.oclAsType(structure::OneWayRelationMember).relationKind = structure::RelationKind::AGGREGATION) and r.upper &lt;> 1)->select(r | views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).columns->select(c | c.oclIsTypeOf(ui::RelationColumn)).oclAsType(ui::RelationColumn).relationFeature.getMember()->excludes(r))"
+                                multiple="true"
+                            />
+            </view>
+            <initialOperation>
+              <firstModelOperations
+                                xsi:type="tool_1:For"
+                                expression="aql:selectedRelations"
+                                iteratorName="rel"
+                            >
+                <subModelOperations
+                                    xsi:type="tool_1:Let"
+                                    variableName="relationColumn"
+                                    valueExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).addRelationColumn(rel.oclAsType(structure::RelationFeature))"
+                                />
+              </firstModelOperations>
+            </initialOperation>
+          </menuItemDescriptions>
+          <menuItemDescriptions
+                        xsi:type="tool_1:OperationAction"
                         name="addActionFromTransferObject"
                         label="Action from transfer object"
                         precondition="aql:self.oclIsKindOf(ui::ActionGroup)"
@@ -10570,6 +10627,38 @@
                                         xsi:type="tool_1:SetValue"
                                         featureName="iconName"
                                         valueExpression="aql:&quot;chevron-down&quot;"
+                                    />
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </menuItemDescriptions>
+          <menuItemDescriptions
+                        xsi:type="tool_1:OperationAction"
+                        name="createActionButton"
+                        label="Action button"
+                        precondition="aql:self.isContainerType()"
+                        icon="/hu.blackbelt.judo.meta.esm.designer/icons/button.gif"
+                    >
+            <view name="views" />
+            <initialOperation>
+              <firstModelOperations
+                                xsi:type="tool_1:ChangeContext"
+                                browseExpression="aql:self.oclAsType(ui::Container)"
+                            >
+                <subModelOperations
+                                    xsi:type="tool_1:CreateInstance"
+                                    typeName="ui::ActionButton"
+                                    referenceName="components"
+                                >
+                  <subModelOperations
+                                        xsi:type="tool_1:SetValue"
+                                        featureName="name"
+                                        valueExpression="aql:self.getUniqueName()"
+                                    />
+                  <subModelOperations
+                                        xsi:type="tool_1:SetValue"
+                                        featureName="label"
+                                        valueExpression="aql:self.name"
                                     />
                 </subModelOperations>
               </firstModelOperations>
@@ -11214,7 +11303,7 @@
               </style>
             </conditionalStyles>
             <conditionalStyles
-                            predicateExpression="aql:self.oclIsTypeOf(ui::DataColumn) and self.sort == ui::ColumnSort::ASC"
+                            predicateExpression="aql:(self.oclIsTypeOf(ui::DataColumn) or self.oclIsTypeOf(ui::RelationColumn)) and self.sort == ui::ColumnSort::ASC"
                         >
               <style
                                 labelSize="10"
@@ -11232,7 +11321,7 @@
               </style>
             </conditionalStyles>
             <conditionalStyles
-                            predicateExpression="aql:self.oclIsTypeOf(ui::DataColumn) and self.sort == ui::ColumnSort::DESC"
+                            predicateExpression="aql:(self.oclIsTypeOf(ui::DataColumn) or self.oclIsTypeOf(ui::RelationColumn)) and self.sort == ui::ColumnSort::DESC"
                         >
               <style
                                 labelSize="10"
@@ -11363,6 +11452,34 @@
                                         xsi:type="tool_1:Let"
                                         variableName="dataColumn"
                                         valueExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).addDataColumn(attr.oclAsType(structure::DataFeature))"
+                                    />
+                </firstModelOperations>
+              </initialOperation>
+            </menuItemDescriptions>
+            <menuItemDescriptions
+                            xsi:type="tool_1:OperationAction"
+                            name="addRelationColumnFromTransferObject"
+                            label="Relation column from transfer object"
+                            precondition="aql:self.isTabularType()"
+                        >
+              <view name="views">
+                <subVariables
+                                    xsi:type="tool_1:SelectModelElementVariable"
+                                    name="selectedRelations"
+                                    candidatesExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).getColumnsOwner().getAllRelations()->select(r | r.oclIsKindOf(structure::OneWayRelationMember) and (r.oclAsType(structure::OneWayRelationMember).isComposition() or r.oclAsType(structure::OneWayRelationMember).relationKind = structure::RelationKind::AGGREGATION) and r.upper &lt;> 1)->select(r | views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).columns->select(c | c.oclIsTypeOf(ui::RelationColumn)).oclAsType(ui::RelationColumn).relationFeature.getMember()->excludes(r))"
+                                    multiple="true"
+                                />
+              </view>
+              <initialOperation>
+                <firstModelOperations
+                                    xsi:type="tool_1:For"
+                                    expression="aql:selectedRelations"
+                                    iteratorName="rel"
+                                >
+                  <subModelOperations
+                                        xsi:type="tool_1:Let"
+                                        variableName="relationColumn"
+                                        valueExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).addRelationColumn(rel.oclAsType(structure::RelationFeature))"
                                     />
                 </firstModelOperations>
               </initialOperation>
@@ -11649,40 +11766,8 @@
                         item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@popupMenus.0/@menuItemDescriptions.1"
                     />
           <menuItemDescriptions
-                        xsi:type="tool_1:OperationAction"
-                        name="createActionButton"
-                        label="Action button"
-                        precondition="aql:self.isContainerType()"
-                        icon="/hu.blackbelt.judo.meta.esm.designer/icons/button.gif"
-                    >
-            <view name="views" />
-            <initialOperation>
-              <firstModelOperations
-                                xsi:type="tool_1:ChangeContext"
-                                browseExpression="aql:self.oclAsType(ui::Container)"
-                            >
-                <subModelOperations
-                                    xsi:type="tool_1:CreateInstance"
-                                    typeName="ui::ActionButton"
-                                    referenceName="components"
-                                >
-                  <subModelOperations
-                                        xsi:type="tool_1:SetValue"
-                                        featureName="name"
-                                        valueExpression="aql:self.getUniqueName()"
-                                    />
-                  <subModelOperations
-                                        xsi:type="tool_1:SetValue"
-                                        featureName="label"
-                                        valueExpression="aql:self.name"
-                                    />
-                </subModelOperations>
-              </firstModelOperations>
-            </initialOperation>
-          </menuItemDescriptions>
-          <menuItemDescriptions
                         xsi:type="tool_1:MenuItemDescriptionReference"
-                        item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@popupMenus.0/@menuItemDescriptions.3"
+                        item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@popupMenus.0/@menuItemDescriptions.9"
                     />
           <menuItemDescriptions
                         xsi:type="tool_1:MenuItemDescriptionReference"
@@ -11695,6 +11780,10 @@
           <menuItemDescriptions
                         xsi:type="tool_1:MenuItemDescriptionReference"
                         item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@popupMenus.0/@menuItemDescriptions.6"
+                    />
+          <menuItemDescriptions
+                        xsi:type="tool_1:MenuItemDescriptionReference"
+                        item="//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@popupMenus.0/@menuItemDescriptions.7"
                     />
           <menuItemDescriptions
                         xsi:type="tool_1:OperationAction"
@@ -11878,7 +11967,7 @@
               </style>
             </conditionalStyles>
             <conditionalStyles
-                            predicateExpression="aql:self.oclIsTypeOf(ui::DataColumn) and self.sort == ui::ColumnSort::ASC"
+                            predicateExpression="aql:(self.oclIsTypeOf(ui::DataColumn) or self.oclIsTypeOf(ui::RelationColumn)) and self.sort == ui::ColumnSort::ASC"
                         >
               <style
                                 labelSize="10"
@@ -11896,7 +11985,7 @@
               </style>
             </conditionalStyles>
             <conditionalStyles
-                            predicateExpression="aql:self.oclIsTypeOf(ui::DataColumn) and self.sort == ui::ColumnSort::DESC"
+                            predicateExpression="aql:(self.oclIsTypeOf(ui::DataColumn) or self.oclIsTypeOf(ui::RelationColumn)) and self.sort == ui::ColumnSort::DESC"
                         >
               <style
                                 labelSize="10"
@@ -12033,28 +12122,28 @@
             </menuItemDescriptions>
             <menuItemDescriptions
                             xsi:type="tool_1:OperationAction"
-                            name="addRelationFromTransferObject"
-                            label="Relation from transfer object"
-                            precondition="aql:self.oclIsKindOf(ui::Tabular)"
+                            name="addRelationColumnFromTransferObject"
+                            label="Relation column from transfer object"
+                            precondition="aql:self.isTabularType()"
                         >
               <view name="views">
                 <subVariables
                                     xsi:type="tool_1:SelectModelElementVariable"
                                     name="selectedRelations"
-                                    candidatesExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).getColumnsOwner().getAllRelations()->select(e | views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).columns.oclAsType(ui::DataColumn).relationFeature.getMember()->excludes(e))"
+                                    candidatesExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).getColumnsOwner().getAllRelations()->select(r | r.oclIsKindOf(structure::OneWayRelationMember) and (r.oclAsType(structure::OneWayRelationMember).isComposition() or r.oclAsType(structure::OneWayRelationMember).relationKind = structure::RelationKind::AGGREGATION) and r.upper &lt;> 1)->select(r | views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).columns->select(c | c.oclIsTypeOf(ui::RelationColumn)).oclAsType(ui::RelationColumn).relationFeature.getMember()->excludes(r))"
                                     multiple="true"
                                 />
               </view>
               <initialOperation>
                 <firstModelOperations
                                     xsi:type="tool_1:For"
-                                    expression="selectedRelations"
-                                    iteratorName="relation"
+                                    expression="aql:selectedRelations"
+                                    iteratorName="rel"
                                 >
                   <subModelOperations
                                         xsi:type="tool_1:Let"
-                                        variableName="dataColumn"
-                                        valueExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).addDataColumn(relation.oclAsType(structure::RelationFeature))"
+                                        variableName="relationColumn"
+                                        valueExpression="aql:views.oclAsType(tree::DTreeItem).target.oclAsType(ui::Tabular).addRelationColumn(rel.oclAsType(structure::RelationFeature))"
                                     />
                 </firstModelOperations>
               </initialOperation>
@@ -20620,6 +20709,52 @@
             <labelFontFormat>bold</labelFontFormat>
           </style>
         </controls>
+        <controls
+                    xsi:type="properties:CheckboxDescription"
+                    name="VisualElement::ActionGroup::IsFloatingActionButton"
+                    labelExpression="Floating Action Button:"
+                    helpExpression="If checked, the action group is rendered as a Floating Action Button (FAB). Only one FAB is allowed per page."
+                    valueExpression="aql:self.isFloatingActionButton"
+                >
+          <initialOperation>
+            <firstModelOperations
+                            xsi:type="tool_1:SetValue"
+                            featureName="isFloatingActionButton"
+                            valueExpression="var:newValue"
+                        />
+          </initialOperation>
+          <style
+                        labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']"
+                        labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"
+                    >
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls
+                    xsi:type="properties:RadioDescription"
+                    name="VisualElement::ActionGroup::Alignment"
+                    labelExpression="Alignment:"
+                    helpExpression="The alignment of the floating action button on the page."
+                    isEnabledExpression="aql:self.isFloatingActionButton"
+                    valueExpression="aql:self.alignment"
+                    candidatesExpression="aql:Sequence{ui::ActionGroupAlignment::TOP_LEFT, ui::ActionGroupAlignment::TOP_RIGHT, ui::ActionGroupAlignment::BOTTOM_LEFT, ui::ActionGroupAlignment::BOTTOM_RIGHT}"
+                    candidateDisplayExpression="aql:self.toDisplayCase(candidate)"
+                    numberOfColumns="0"
+                >
+          <initialOperation>
+            <firstModelOperations
+                            xsi:type="tool_1:SetValue"
+                            featureName="alignment"
+                            valueExpression="var:newValue"
+                        />
+          </initialOperation>
+          <style
+                        labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']"
+                        labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"
+                    >
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
       </groups>
       <groups
                 name="VisualElement::PerformableAction"
@@ -21136,9 +21271,9 @@
                     xsi:type="properties:RadioDescription"
                     name="VisualElement::ActionButton::Action"
                     labelExpression="Action:"
-                    helpExpression="aql:'SUBMIT - Invokes the operation with the parameters specified on the form.\nCANCEL - Exits the form without invoking any action.'"
+                    helpExpression="aql:'SUBMIT - Invokes the operation with the parameters specified on the form.\nCANCEL - Exits the form without invoking any action.\nVIRTUAL - Custom action (requires custom implementation).'"
                     valueExpression="aql:self.action"
-                    candidatesExpression="aql:Sequence{ui::Action::SUBMIT, ui::Action::CANCEL}"
+                    candidatesExpression="aql:Sequence{ui::Action::SUBMIT, ui::Action::CANCEL, ui::Action::VIRTUAL}"
                     candidateDisplayExpression="aql:candidate.toString()"
                     numberOfColumns="0"
                 >
@@ -21688,7 +21823,7 @@
                 domainClass="ui::Column"
                 semanticCandidateExpression="var:self"
                 preconditionExpression="aql:input.getOriginalSelection().eContainer().oclIsKindOf(tree::DTreeItem) and input.getOriginalSelection().eContainer().target &lt;> null and input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer())"
-                groups="//@extensions.7/@categories.3/@groups.0 //@extensions.7/@categories.3/@groups.1"
+                groups="//@extensions.7/@categories.3/@groups.0 //@extensions.7/@categories.3/@groups.1 //@extensions.7/@categories.3/@groups.2"
             >
         <actions
                     tooltipExpression="Move up"
@@ -21721,7 +21856,7 @@
                 domainClass="ui::Column"
                 semanticCandidateExpression="var:self"
                 preconditionExpression="aql:self.eContainer() &lt;> null and (not input.getOriginalSelection().eContainer().oclIsKindOf(tree::DTreeItem) or input.getOriginalSelection().eContainer().target = null or not input.getOriginalSelection().eContainer().target.isIdentical(self.eContainer()))"
-                groups="//@extensions.7/@categories.3/@groups.0 //@extensions.7/@categories.3/@groups.1"
+                groups="//@extensions.7/@categories.3/@groups.0 //@extensions.7/@categories.3/@groups.1 //@extensions.7/@categories.3/@groups.2"
             />
       <groups
                 name="Column::PropertiesGroup"
@@ -21905,6 +22040,161 @@
         <controls
                     xsi:type="properties:RadioDescription"
                     name="VisualElement::DataColumn::FormatValue"
+                    labelExpression="Format value:"
+                    helpExpression="If checked, the numeric values will be formatted. Otherwise values will be used as plain numeric values."
+                    valueExpression="aql:self.formatValue"
+                    candidatesExpression="aql:Sequence{true, false}"
+                    candidateDisplayExpression="aql:self.toBooleanLabel(candidate)"
+                >
+          <initialOperation>
+            <firstModelOperations
+                            xsi:type="tool_1:SetValue"
+                            featureName="formatValue"
+                            valueExpression="var:newValue"
+                        />
+          </initialOperation>
+          <style
+                        labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']"
+                        labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"
+                    >
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+      </groups>
+      <groups
+                name="Column::RelationColumn"
+                labelExpression="Relation column properties"
+                domainClass="ui::RelationColumn"
+                semanticCandidateExpression="aql:self.getColumn()"
+            >
+        <controls
+                    xsi:type="properties:SelectDescription"
+                    name="VisualElement::RelationColumn::Relation"
+                    labelExpression="Relation:"
+                    helpExpression="The aggregated or composition relation of the transfer object whose values are displayed as tags."
+                    valueExpression="aql:if self.getColumn().relationFeature &lt;> null then self.getColumn().relationFeature.getMember() else null endif"
+                    candidatesExpression="aql:self.getAvailableRelationColumnMembers()"
+                    candidateDisplayExpression="aql:self.toOptionalName(candidate)"
+                >
+          <initialOperation>
+            <firstModelOperations
+                            xsi:type="tool_1:ChangeContext"
+                            browseExpression="aql:self"
+                        >
+              <subModelOperations
+                                xsi:type="tool_1:SetValue"
+                                featureName="relationFeature"
+                                valueExpression="var:newValue"
+                            />
+              <subModelOperations
+                                xsi:type="tool_1:Unset"
+                                featureName="dataFeatureOfRelationFeature"
+                            />
+            </firstModelOperations>
+          </initialOperation>
+          <style
+                        labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']"
+                        labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"
+                    >
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls
+                    xsi:type="properties:SelectDescription"
+                    name="VisualElement::RelationColumn::DataFeatureOfRelationFeature"
+                    labelExpression="Display attribute:"
+                    helpExpression="The attribute of the relation target type to display in the column."
+                    isEnabledExpression="aql:self.getColumn().relationFeature &lt;> null"
+                    valueExpression="aql:if self.getColumn().dataFeatureOfRelationFeature &lt;> null then self.getColumn().dataFeatureOfRelationFeature.getMember() else null endif"
+                    candidatesExpression="aql:self.getAvailableRelationColumnDataFeatures()"
+                    candidateDisplayExpression="aql:self.toOptionalName(candidate)"
+                >
+          <initialOperation>
+            <firstModelOperations
+                            xsi:type="tool_1:SetValue"
+                            featureName="dataFeatureOfRelationFeature"
+                            valueExpression="var:newValue"
+                        />
+          </initialOperation>
+          <style
+                        labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']"
+                        labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"
+                    >
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls
+                    xsi:type="properties:RadioDescription"
+                    name="VisualElement::RelationColumn::Sort"
+                    labelExpression="Sorting:"
+                    helpExpression="If the table is sorted by the column."
+                    valueExpression="aql:self.sort"
+                    candidatesExpression="aql:Sequence{ui::ColumnSort::NONE, ui::ColumnSort::ASC, ui::ColumnSort::DESC}"
+                    candidateDisplayExpression="aql:self.toDisplayCase(candidate)"
+                    numberOfColumns="0"
+                >
+          <initialOperation>
+            <firstModelOperations
+                            xsi:type="tool_1:ChangeContext"
+                            browseExpression="aql:self"
+                        >
+              <subModelOperations
+                                xsi:type="tool_1:SetValue"
+                                featureName="sort"
+                                valueExpression="var:newValue"
+                            />
+            </firstModelOperations>
+          </initialOperation>
+          <style
+                        labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']"
+                        labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"
+                    >
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls
+                    xsi:type="properties:TextDescription"
+                    name="VisualElement::RelationColumn::SortPrecedence"
+                    labelExpression="Sort precedence:"
+                    helpExpression="Set the sort precedence for multiple sort. Please use unique value for it."
+                    valueExpression="aql:self.sortPrecedence"
+                >
+          <initialOperation>
+            <firstModelOperations
+                            xsi:type="tool_1:ChangeContext"
+                            browseExpression="var:self"
+                        >
+              <subModelOperations
+                                xsi:type="tool_1:SetValue"
+                                featureName="sortPrecedence"
+                                valueExpression="var:newValue"
+                            />
+            </firstModelOperations>
+          </initialOperation>
+        </controls>
+        <controls
+                    xsi:type="properties:TextDescription"
+                    name="VisualElement::RelationColumn::Width"
+                    labelExpression="Width:"
+                    helpExpression="Width of the column. It is frontend dependent how to be processed. For example in material use: 100px"
+                    valueExpression="aql:self.width"
+                >
+          <initialOperation>
+            <firstModelOperations
+                            xsi:type="tool_1:ChangeContext"
+                            browseExpression="var:self"
+                        >
+              <subModelOperations
+                                xsi:type="tool_1:SetValue"
+                                featureName="width"
+                                valueExpression="var:newValue"
+                            />
+            </firstModelOperations>
+          </initialOperation>
+        </controls>
+        <controls
+                    xsi:type="properties:RadioDescription"
+                    name="VisualElement::RelationColumn::FormatValue"
                     labelExpression="Format value:"
                     helpExpression="If checked, the numeric values will be formatted. Otherwise values will be used as plain numeric values."
                     valueExpression="aql:self.formatValue"

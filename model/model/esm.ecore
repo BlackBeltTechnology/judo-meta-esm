@@ -791,6 +791,9 @@
           eType="#//ui/ColumnSort" defaultValueLiteral="NONE"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="sortPrecedence" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EIntegerObject"
           defaultValueLiteral="0"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="width" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="formatValue" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="ReferenceField" abstract="true" eSuperTypes="#//ui/Widget #//ui/PerformableAction">
       <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
@@ -840,13 +843,19 @@
       <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
         <eParameters name="element" eType="#//namespace/Element"/>
       </eOperations>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="dataFeature" eType="#//structure/DataFeatureReference"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="width" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="formatValue" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
-          defaultValueLiteral="true"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="relationFeature" eType="#//structure/RelationFeatureReference"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="dataFeatureOfRelationFeature"
+      <eStructuralFeatures xsi:type="ecore:EReference" name="dataFeature" lowerBound="1"
           eType="#//structure/DataFeatureReference"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="RelationColumn" eSuperTypes="#//ui/Column">
+      <eOperations name="getDisplayLabel" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eOperations name="getName" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+        <eParameters name="element" eType="#//namespace/Element"/>
+      </eOperations>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="relationFeature" lowerBound="1"
+          eType="#//structure/RelationFeatureReference"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="dataFeatureOfRelationFeature"
+          lowerBound="1" eType="#//structure/DataFeatureReference"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Tabular" abstract="true" eSuperTypes="#//ui/VisualElement">
       <eOperations name="getColumnsOwner" eType="#//structure/TransferObjectType"/>
@@ -1039,6 +1048,8 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="isFloatingActionButton"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="false"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="alignment" eType="#//ui/ActionGroupAlignment"
+          defaultValueLiteral="BOTTOM_RIGHT"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EEnum" name="TitleFrom">
       <eLiterals name="LABEL"/>
@@ -1153,6 +1164,12 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="targetAccess" eType="#//accesspoint/Access"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="targetTransferObjectType"
           lowerBound="1" eType="#//structure/TransferObjectType"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="ActionGroupAlignment">
+      <eLiterals name="TOP_LEFT"/>
+      <eLiterals name="TOP_RIGHT" value="1"/>
+      <eLiterals name="BOTTOM_LEFT" value="2"/>
+      <eLiterals name="BOTTOM_RIGHT" value="3"/>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>

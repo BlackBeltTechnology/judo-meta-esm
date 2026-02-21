@@ -74,8 +74,10 @@ import hu.blackbelt.judo.meta.esm.ui.ActionGroup;
 import hu.blackbelt.judo.meta.esm.ui.Column;
 import hu.blackbelt.judo.meta.esm.ui.Component;
 import hu.blackbelt.judo.meta.esm.ui.Container;
+import hu.blackbelt.judo.meta.esm.structure.RelationKind;
 import hu.blackbelt.judo.meta.esm.ui.DataColumn;
 import hu.blackbelt.judo.meta.esm.ui.DataField;
+import hu.blackbelt.judo.meta.esm.ui.RelationColumn;
 import hu.blackbelt.judo.meta.esm.ui.DataFilter;
 import hu.blackbelt.judo.meta.esm.ui.Filter;
 import hu.blackbelt.judo.meta.esm.ui.FilterOperationType;
@@ -4247,6 +4249,27 @@ public class EsmUtils {
     }
 
     /**
+     * Adds a RelationColumn to a Tabular for a given relation feature.
+     *
+     * @param tabular the tabular to add to
+     * @param relRef the relation feature reference
+     * @return the created RelationColumn
+     */
+    public static RelationColumn addRelationColumn(
+        Tabular tabular,
+        RelationFeatureReference relRef
+    ) {
+        RelationColumn relationColumn = UiFactory.eINSTANCE.createRelationColumn();
+        tabular.getColumns().add(relationColumn);
+
+        relationColumn.setRelationFeature(relRef.getMember());
+
+        relationColumn.setLabel(relationColumn.getEffectiveLabel());
+
+        return relationColumn;
+    }
+
+    /**
      * Adds a DataFilter to a Tabular for a given data feature.
      *
      * @param tabular the tabular to add to
@@ -5514,6 +5537,53 @@ public class EsmUtils {
             );
         }
 
+        return elist;
+    }
+
+    /**
+     * Gets available aggregated/composition collection relations for a RelationColumn.
+     * Only returns OneWayRelationMember relations that are aggregation or composition
+     * and are collections (upper != 1), to avoid N+1 select problems from associations.
+     */
+    public static List<RelationFeature> getAvailableRelationColumnMembers(
+        RelationColumn relationColumn
+    ) {
+        UniqueEList<RelationFeature> elist = new UniqueEList<RelationFeature>();
+        if (relationColumn.eContainer() instanceof Tabular) {
+            Tabular tabular = (Tabular) relationColumn.eContainer();
+            TransferObjectType transfer = (TransferObjectType) tabular.getColumnsOwner();
+            if (transfer != null) {
+                elist.addAll(
+                    getAllRelationFeatures(transfer)
+                        .stream()
+                        .filter(r -> r instanceof OneWayRelationMember)
+                        .filter(r -> {
+                            OneWayRelationMember owrm = (OneWayRelationMember) r;
+                            return owrm.isComposition() ||
+                                   owrm.getRelationKind() == RelationKind.AGGREGATION;
+                        })
+                        .filter(r -> r.getUpper() != 1)
+                        .collect(Collectors.toList())
+                );
+            }
+        }
+        return elist;
+    }
+
+    /**
+     * Gets available data features for a RelationColumn's display attribute.
+     * Returns the data members of the relation target type.
+     */
+    public static List<DataMember> getAvailableRelationColumnDataFeatures(
+        RelationColumn relationColumn
+    ) {
+        UniqueEList<DataMember> elist = new UniqueEList<DataMember>();
+        if (relationColumn.getRelationFeature() != null) {
+            RelationFeature relFeature = relationColumn.getRelationFeature().getMember();
+            if (relFeature != null && relFeature.getTarget() != null) {
+                elist.addAll(getAllDataMembers(relFeature.getTarget()));
+            }
+        }
         return elist;
     }
 

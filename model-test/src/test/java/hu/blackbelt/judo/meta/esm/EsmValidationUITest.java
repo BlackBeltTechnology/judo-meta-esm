@@ -277,29 +277,29 @@ public class EsmValidationUITest {
             .withDataFeature(attribute3)
             .withLabel("attribute")
             .build();
-        DataColumn col2 = newDataColumnBuilder()
+        RelationColumn col2 = newRelationColumnBuilder()
             .withName("dataCol2")
             .withRelationFeature(relation3)
             .withDataFeatureOfRelationFeature(attribute0)
             .withLabel("relation 3")
             .build();
-        DataColumn col3 = newDataColumnBuilder()
+        RelationColumn col3 = newRelationColumnBuilder()
             .withName("dataCol3")
             .withRelationFeature(relation2)
             .withDataFeatureOfRelationFeature(attribute2)
             .withLabel("relation 2")
             .build();
-        DataColumn col4 = newDataColumnBuilder()
+        RelationColumn col4 = newRelationColumnBuilder()
             .withName("dataCol4")
             .withRelationFeature(relation2)
             .withDataFeatureOfRelationFeature(attribute2)
-            .withDataFeature(attribute2)
             .withLabel("relation 2")
             .build();
 
-        DataColumn col5 = newDataColumnBuilder()
+        RelationColumn col5 = newRelationColumnBuilder()
             .withName("dataCol5")
             .withRelationFeature(relation1)
+            .withDataFeatureOfRelationFeature(attribute0)
             .withLabel("relation 1")
             .build();
 
@@ -310,7 +310,7 @@ public class EsmValidationUITest {
             .withDataFeature(attribute0)
             .withLabel("attribute")
             .build();
-        DataColumn colOfParent2 = newDataColumnBuilder()
+        RelationColumn colOfParent2 = newRelationColumnBuilder()
             .withName("dataCol2")
             .withRelationFeature(relation0)
             .withDataFeatureOfRelationFeature(attribute1)
@@ -367,19 +367,19 @@ public class EsmValidationUITest {
                 "DataFeatureInTableIsValid|Attribute: attribute3 of data column M::entityType::table::attribute3 must belong to the root type: entityType",
                 "DataFeatureIsValid|Attribute: attribute3 of data field M::entityType::view::group1::dataField must belong to the root type: entityType",
                 "RelationFeatureIsValid|Reference: relation3 of reference field M::entityType::view::group1::group2::refField must belong to the root type: entityType",
-                "RelationFeatureInTableIsValid|Reference: relation3 of data column M::entityType::table::relation3 must belong to the root type: entityType",
+                "RelationFeatureInTableIsValid|Reference: relation3 of relation column M::entityType::table::relation3 must belong to the root type: entityType",
                 "DataFeatureInTableReferenceIsValid|Attribute: attribute0 of data column M::other::viewOfOther::refField_3::attribute0 must belong to a reference of the root type: other",
-                "RelationFeatureInTableReferenceIsValid|Reference: relation0 of data column M::other::viewOfOther::refField_3::relation0 must belong to a reference of the root type: other",
+                "RelationFeatureInTableReferenceIsValid|Reference: relation0 of relation column M::other::viewOfOther::refField_3::relation0 must belong to a reference of the root type: other",
                 "DataFeatureOfRelationFeatureIsValid|'dataFeatureOfRelationFeature': M::other.attribute0 must belong to the type of the target of the 'relationFeature' M::parent",
                 "DataFeatureOfRelationFeatureIsValid|'dataFeatureOfRelationFeature': M::entityType.attribute2 must belong to the type of the target of the 'relationFeature' M::other",
-                "DataColumnOnlyHasDataFeatureOrRelationFeature|Exactly one of 'dataFeature' or 'relationFeature' must be provided for column M::entityType::table::attribute2",
-                "DataFeatureOfRelationFeatureIsProvidedForRelationFeature|'dataFeatureOfRelationFeature' is required when relationFeature is set for column M::entityType::table::relation1",
-                "RelationFeatureIsAggregated|Relation: relation3 must be an aggregated or composition relation in column M::entityType::table::relation3",
-                "RelationFeatureIsAggregated|Relation: relation1 must be an aggregated or composition relation in column M::entityType::table::relation1",
-                "RelationFeatureIsAggregated|Relation: relation0 must be an aggregated or composition relation in column M::other::viewOfOther::refField_3::relation0",
-                "RelationFeatureIsAggregated|Relation: relation2 must be an aggregated or composition relation in column M::entityType::table::relation2",
-                "RelationFeatureIsAggregated|Relation: relation2 must be an aggregated or composition relation in column M::entityType::table::attribute2",
-                "DataFeatureOfRelationFeatureNotSetForDataFeature|'dataFeatureOfRelationFeature' should not be set when 'dataFeature' is used for column M::entityType::table::attribute2"
+                "DataFeatureOfRelationFeatureIsValid|'dataFeatureOfRelationFeature': M::entityType.attribute2 must belong to the type of the target of the 'relationFeature' M::other",
+                "NamedElementIsUniqueInItsContainer|Named element relation2 is not unique in its container",
+                "NamedElementIsUniqueInItsContainer|Named element relation2 is not unique in its container",
+                "RelationFeatureIsAggregatedOrComposition|Relation: relation3 must be an aggregation or composition relation in column M::entityType::table::relation3. Association relations are not allowed because they cause N+1 select problems on the frontend.",
+                "RelationFeatureIsAggregatedOrComposition|Relation: relation1 must be an aggregation or composition relation in column M::entityType::table::relation1. Association relations are not allowed because they cause N+1 select problems on the frontend.",
+                "RelationFeatureIsAggregatedOrComposition|Relation: relation0 must be an aggregation or composition relation in column M::other::viewOfOther::refField_3::relation0. Association relations are not allowed because they cause N+1 select problems on the frontend.",
+                "RelationFeatureIsAggregatedOrComposition|Relation: relation2 must be an aggregation or composition relation in column M::entityType::table::relation2. Association relations are not allowed because they cause N+1 select problems on the frontend.",
+                "RelationFeatureIsAggregatedOrComposition|Relation: relation2 must be an aggregation or composition relation in column M::entityType::table::relation2. Association relations are not allowed because they cause N+1 select problems on the frontend."
             ),
             ImmutableList.of(
                 "AtLeastOneActorIsDefined|At least one Actor should be defined."
@@ -388,9 +388,9 @@ public class EsmValidationUITest {
     }
 
     @Test
-    void testDataColumnRelationFeatureValidations() throws Exception {
+    void testRelationColumnValidations() throws Exception {
         log.info(
-            "Testing constraints: RelationFeatureIsCollection, RelationFeatureIsAggregated, DataFeatureOfRelationFeatureNotSetForDataFeature, DataColumnHasLabel"
+            "Testing constraints: RelationFeatureIsCollection, RelationFeatureIsAggregatedOrComposition, RelationColumnHasLabel"
         );
 
         StringType str = newStringTypeBuilder()
@@ -449,39 +449,49 @@ public class EsmValidationUITest {
         associationRelation.setBinding(associationRelation);
         entity.getRelations().add(associationRelation);
 
+        // Multi-valued relation (upper=-1) with AGGREGATION - valid relation for RelationColumn (no errors)
+        OneWayRelationMember validRelation =
+            newOneWayRelationMemberBuilder()
+                .withName("validRelation")
+                .withTarget(target)
+                .withUpper(-1)
+                .withRelationKind(RelationKind.AGGREGATION)
+                .build();
+        validRelation.setBinding(validRelation);
+        entity.getRelations().add(validRelation);
+
         TransferObjectTable table = newTransferObjectTableBuilder()
             .withName("table")
             .build();
         entity.setTable(table);
 
-        // Column with single-valued relation - triggers RelationFeatureIsCollection
-        DataColumn colSingleValued = newDataColumnBuilder()
+        // RelationColumn with single-valued relation - triggers RelationFeatureIsCollection
+        RelationColumn colSingleValued = newRelationColumnBuilder()
             .withName("singleValued")
             .withRelationFeature(singleValuedRelation)
             .withDataFeatureOfRelationFeature(targetAttr)
             .withLabel("single valued")
             .build();
 
-        // Column with association relation - triggers RelationFeatureIsAggregated
-        DataColumn colAssociation = newDataColumnBuilder()
+        // RelationColumn with association relation - triggers RelationFeatureIsAggregatedOrComposition
+        RelationColumn colAssociation = newRelationColumnBuilder()
             .withName("association")
             .withRelationFeature(associationRelation)
             .withDataFeatureOfRelationFeature(targetAttr)
             .withLabel("association")
             .build();
 
-        // Column with dataFeature + dataFeatureOfRelationFeature (no relationFeature) - triggers DataFeatureOfRelationFeatureNotSetForDataFeature
-        DataColumn colBothDataFeatures = newDataColumnBuilder()
-            .withName("entityAttr")
-            .withDataFeature(entityAttr)
-            .withDataFeatureOfRelationFeature(targetAttr)
-            .withLabel("both data features")
-            .build();
-
-        // Column without label - triggers DataColumnHasLabel critique
+        // DataColumn without label - triggers DataColumnHasLabel critique
         DataColumn colNoLabel = newDataColumnBuilder()
             .withName("entityAttr2")
             .withDataFeature(entityAttr2)
+            .build();
+
+        // RelationColumn without label - triggers RelationColumnHasLabel critique
+        RelationColumn colRelNoLabel = newRelationColumnBuilder()
+            .withName("validRelation")
+            .withRelationFeature(validRelation)
+            .withDataFeatureOfRelationFeature(targetAttr)
             .build();
 
         table
@@ -490,8 +500,8 @@ public class EsmValidationUITest {
                 List.of(
                     colSingleValued,
                     colAssociation,
-                    colBothDataFeatures,
-                    colNoLabel
+                    colNoLabel,
+                    colRelNoLabel
                 )
             );
 
@@ -512,12 +522,12 @@ public class EsmValidationUITest {
         runEpsilon(
             ImmutableList.of(
                 "RelationFeatureIsCollection|Relation: singleValued must be a collection (upper > 1) to display as tags in column M::entity::table::singleValued",
-                "RelationFeatureIsAggregated|Relation: association must be an aggregated or composition relation in column M::entity::table::association",
-                "DataFeatureOfRelationFeatureNotSetForDataFeature|'dataFeatureOfRelationFeature' should not be set when 'dataFeature' is used for column M::entity::table::entityAttr"
+                "RelationFeatureIsAggregatedOrComposition|Relation: association must be an aggregation or composition relation in column M::entity::table::association. Association relations are not allowed because they cause N+1 select problems on the frontend."
             ),
             ImmutableList.of(
                 "AtLeastOneActorIsDefined|At least one Actor should be defined.",
-                "DataColumnHasLabel|Data column should have a label defined (M::entity::table::entityAttr2)"
+                "DataColumnHasLabel|Data column should have a label defined (M::entity::table::entityAttr2)",
+                "RelationColumnHasLabel|Relation column should have a label defined (M::entity::table::validRelation)"
             )
         );
     }
@@ -2649,6 +2659,74 @@ public class EsmValidationUITest {
         runEpsilon(
             ImmutableList.of(
                 "OperationMustBeStaticInForm|Operation: instanceOperation of operation form Model::Entity::EntityForm::opFormInstance must be a static operation when used in a TransferObjectForm"
+            ),
+            null
+        );
+    }
+
+    @Test
+    void testActionButtonOnViewMustBeVirtual() throws Exception {
+        log.info("Testing constraint: ActionButtonOnViewMustBeVirtual");
+
+        StringType str = newStringTypeBuilder()
+            .withName("String")
+            .withMaxLength(124)
+            .build();
+
+        DataMember attrName = newDataMemberBuilder()
+            .withName("attrName")
+            .withDataType(str)
+            .withMemberType(MemberType.STORED)
+            .build();
+
+        EntityType entity = newEntityTypeBuilder()
+            .withName("Entity")
+            .withAttributes(attrName)
+            .build();
+        useEntityType(entity)
+            .withMapping(newMappingBuilder().withTarget(entity).build())
+            .build();
+
+        ActionButton virtualButton = newActionButtonBuilder()
+            .withName("virtualBtn")
+            .withLabel("Virtual")
+            .withAction(Action.VIRTUAL)
+            .build();
+
+        ActionButton submitButton = newActionButtonBuilder()
+            .withName("submitBtn")
+            .withLabel("Submit")
+            .withAction(Action.SUBMIT)
+            .build();
+
+        entity.setView(
+            newTransferObjectViewBuilder()
+                .withName("EntityView")
+                .withComponents(
+                    newDataFieldBuilder()
+                        .withName("attrName")
+                        .withDataFeature(attrName)
+                        .build(),
+                    virtualButton,
+                    submitButton
+                )
+                .build()
+        );
+
+        ActorType actor = newActorTypeBuilder()
+            .withName("Actor")
+            .withKind(ActorKind.HUMAN)
+            .build();
+
+        Model model = newModelBuilder()
+            .withName("Model")
+            .withElements(Arrays.asList(entity, actor, str))
+            .build();
+
+        esmModel.addContent(model);
+        runEpsilon(
+            ImmutableList.of(
+                "ActionButtonOnViewMustBeVirtual|Action button on a view page must have action type VIRTUAL. (Model::Entity::EntityView::submitBtn)"
             ),
             null
         );

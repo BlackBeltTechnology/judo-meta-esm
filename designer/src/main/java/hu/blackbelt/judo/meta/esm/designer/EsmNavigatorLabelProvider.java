@@ -38,6 +38,7 @@ import hu.blackbelt.judo.meta.esm.ui.Icon;
 import hu.blackbelt.judo.meta.esm.ui.MenuItemAccess;
 import hu.blackbelt.judo.meta.esm.ui.OperationForm;
 import hu.blackbelt.judo.meta.esm.ui.Placeholder;
+import hu.blackbelt.judo.meta.esm.ui.RelationColumn;
 import hu.blackbelt.judo.meta.esm.ui.Stepper;
 import hu.blackbelt.judo.meta.esm.ui.TabBar;
 import hu.blackbelt.judo.meta.esm.ui.TableOperation;
@@ -530,6 +531,39 @@ public class EsmNavigatorLabelProvider
             }
         }
 
+        // Build label for RelationColumn: Label ► relationName : Relation Column
+        if (unwrapped instanceof RelationColumn) {
+            RelationColumn rc = (RelationColumn) unwrapped;
+            StyledString s = new StyledString();
+            String label = rc.getLabel();
+            String featureName = rc.getName();
+            if (label != null && !label.isEmpty()) {
+                s.append(label, BOLD_STYLER);
+                s.append(" \u25B6 ");
+            }
+            if (featureName != null && !featureName.isEmpty()) {
+                s.append(featureName);
+            }
+            // Show the target type from the relation feature
+            if (
+                rc.getRelationFeature() != null &&
+                rc.getRelationFeature().getMember() != null &&
+                rc.getRelationFeature().getMember().getTarget() != null
+            ) {
+                s.append(
+                    " : " +
+                        rc.getRelationFeature()
+                            .getMember()
+                            .getTarget()
+                            .getName()
+                );
+            }
+            if (s.length() == 0) {
+                s.append("RelationColumn", BOLD_STYLER);
+            }
+            return s;
+        }
+
         // Build label for DataColumn: Label ► featureName : TypeName
         if (unwrapped instanceof DataColumn) {
             DataColumn dc = (DataColumn) unwrapped;
@@ -865,6 +899,9 @@ public class EsmNavigatorLabelProvider
         }
         if (element instanceof TransferObjectTable) {
             return "icons/table.gif";
+        }
+        if (element instanceof RelationColumn) {
+            return "icons/one-to-one-1-dir.png";
         }
         if (element instanceof DataColumn) {
             return "icons/column.gif";

@@ -776,39 +776,27 @@ public class Services {
         return EsmUtils.addDataColumn(self, attrRef);
     }
 
-    public static DataColumn addDataColumn(
+    public static RelationColumn addRelationColumn(
         Tabular self,
         RelationFeatureReference relRef
     ) {
         checkLoaded(self);
         checkLoaded(relRef);
+        return EsmUtils.addRelationColumn(self, relRef);
+    }
 
-        DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
-        self.getColumns().add(dataColumn);
+    public List<RelationFeature> getAvailableRelationColumnMembers(
+        RelationColumn self
+    ) {
+        checkLoaded(self);
+        return EsmUtils.getAvailableRelationColumnMembers(self);
+    }
 
-        // dataColumn.setColumnReference(UiFactory.eINSTANCE.createColumnReference());
-
-        dataColumn.setRelationFeature(relRef.getMember());
-
-        setDefaultIcon(dataColumn);
-        dataColumn.setLabel(dataColumn.getEffectiveLabel());
-        /*
-        // TransferObjectType trObj = (TransferObjectType)self.getColumnsOwner();
-        DataColumn dataColumn = UiFactory.eINSTANCE.createDataColumn();
-        dataColumn.setColumnReference(UiFactory.eINSTANCE.createColumnReference());
-
-        self.getColumns().add(dataColumn);
-        setDefaultIcon(dataColumn);
-
-        // if (trObj.getAttributes().contains(attrRef.getMember())) {
-        if (self instanceof TabularReferenceField) {
-            dataColumn.setDataFeature(attrRef.getMember().getInherited());
-        } else {
-            dataColumn.setDataFeature(attrRef.getMember());
-        }
-        */
-
-        return dataColumn;
+    public List<DataMember> getAvailableRelationColumnDataFeatures(
+        RelationColumn self
+    ) {
+        checkLoaded(self);
+        return EsmUtils.getAvailableRelationColumnDataFeatures(self);
     }
 
     public static DataFilter addDataFilter(
