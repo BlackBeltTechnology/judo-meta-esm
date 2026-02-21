@@ -1,10 +1,12 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <?eclipse version="3.0"?>
 <plugin>
   <extension point="org.eclipse.sirius.componentization">
-    <component class="hu.blackbelt.judo.meta.esm.designer.Activator"
-               id="hu.blackbelt.judo.meta.esm.designer"
-	       name="esm">
+    <component
+            class="hu.blackbelt.judo.meta.esm.designer.Activator"
+            id="hu.blackbelt.judo.meta.esm.designer"
+            name="esm"
+        >
     </component>
   </extension>
 <!--
@@ -23,14 +25,308 @@
   </extension>
 -->
 
-   <extension
-         point="org.eclipse.eef.ide.ui.eefLifecycleManagerProvider">
+   <extension point="org.eclipse.eef.ide.ui.eefLifecycleManagerProvider">
       <descriptor
             class="hu.blackbelt.judo.meta.esm.designer.colorpicker.ColorPickerProvider"
             description="%colorPicker.Description"
             id="hu.blackbelt.judo.meta.esm.designer.colorpicker.widget.colorpicker"
-            label="%colorPicker.Label">
+            label="%colorPicker.Label"
+        >
       </descriptor>
+      <descriptor
+            class="hu.blackbelt.judo.meta.esm.designer.iconpicker.IconPickerProvider"
+            description="Icon picker for selecting Material Design Icons"
+            id="hu.blackbelt.judo.meta.esm.designer.iconpicker.widget.iconpicker"
+            label="Icon Picker"
+        >
+      </descriptor>
+   </extension>
+
+   <!-- Register navigator content provider for ESM virtual folders in Model Explorer -->
+   <extension point="org.eclipse.ui.navigator.navigatorContent">
+      <navigatorContent
+            id="hu.blackbelt.judo.meta.esm.designer.navigatorContent"
+            name="ESM Model Content"
+            contentProvider="hu.blackbelt.judo.meta.esm.designer.EsmNavigatorContentProvider"
+            labelProvider="hu.blackbelt.judo.meta.esm.designer.EsmNavigatorLabelProvider"
+            activeByDefault="true"
+            priority="highest"
+        >
+         <!-- Override Sirius content provider to intercept and modify children -->
+         <override
+                suppressedExtensionId="org.eclipse.sirius.ui.resource.content.session"
+                policy="InvokeAlwaysRegardlessOfSuppressedExt"
+            />
+         <triggerPoints>
+            <or>
+               <!-- Parent containers -->
+               <instanceof value="hu.blackbelt.judo.meta.esm.namespace.Model" />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.namespace.Package"
+                    />
+               <!-- Types with virtual folder children -->
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.TransferObjectType"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.EntityType"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.accesspoint.ActorType"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.designer.VirtualFolderNode"
+                    />
+               <!-- Tabular types with column/filter/action virtual folders -->
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.ui.TabularReferenceField"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.ui.TransferObjectTable"
+                    />
+               <!-- UI containers -->
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.ui.TransferObjectView"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.ui.TransferObjectForm"
+                    />
+               <instanceof value="hu.blackbelt.judo.meta.esm.ui.Group" />
+               <instanceof value="hu.blackbelt.judo.meta.esm.ui.TabBar" />
+               <instanceof value="hu.blackbelt.judo.meta.esm.ui.Stepper" />
+               <instanceof value="hu.blackbelt.judo.meta.esm.ui.ActionGroup" />
+               <!-- Structural parents with inherited refs to filter -->
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.DataMember"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.operation.Operation"
+                    />
+            </or>
+         </triggerPoints>
+         <possibleChildren>
+            <or>
+               <!-- All ESM element types that appear in the tree -->
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.namespace.NamedElement"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.designer.VirtualFolderNode"
+                    />
+               <!-- Inherited references -->
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.InheritedRelationFeatureReference"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.InheritedDataFeatureReference"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.operation.InheritedOperationReference"
+                    />
+               <!-- Operation parameters -->
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.operation.Parameter"
+                    />
+               <!-- References -->
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.DataFeatureReference"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.RelationFeatureReference"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.operation.OperationReference"
+                    />
+               <!-- UI elements -->
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.ui.VisualElement"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.ui.PerformableAction"
+                    />
+               <instanceof value="hu.blackbelt.judo.meta.esm.ui.Column" />
+               <instanceof value="hu.blackbelt.judo.meta.esm.ui.Filter" />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.ui.TableOperation"
+                    />
+               <!-- Structural -->
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.Mapping"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.Generalization"
+                    />
+            </or>
+         </possibleChildren>
+      </navigatorContent>
+   </extension>
+
+   <extension point="org.eclipse.ui.navigator.viewer">
+      <viewerContentBinding
+            viewerId="org.eclipse.sirius.ui.tools.views.model.explorer"
+        >
+         <includes>
+            <contentExtension
+                    pattern="hu.blackbelt.judo.meta.esm.designer.navigatorContent"
+                />
+         </includes>
+      </viewerContentBinding>
+      <viewerActionBinding
+            viewerId="org.eclipse.sirius.ui.tools.views.model.explorer"
+        >
+         <includes>
+            <actionExtension
+                    pattern="hu.blackbelt.judo.meta.esm.designer.openClosedProjectAction"
+                />
+            <actionExtension
+                    pattern="hu.blackbelt.judo.meta.esm.designer.contextMenuAction"
+                />
+         </includes>
+      </viewerActionBinding>
+   </extension>
+
+   <!-- Action provider to open closed projects on double-click -->
+   <extension point="org.eclipse.ui.navigator.navigatorContent">
+      <actionProvider
+            id="hu.blackbelt.judo.meta.esm.designer.openClosedProjectAction"
+            class="hu.blackbelt.judo.meta.esm.designer.OpenClosedProjectActionProvider"
+        >
+         <enablement>
+            <or>
+               <instanceof value="org.eclipse.core.resources.IProject" />
+               <adapt type="org.eclipse.core.resources.IProject" />
+            </or>
+         </enablement>
+      </actionProvider>
+      <!-- Context menu action provider for ESM model elements -->
+      <actionProvider
+            id="hu.blackbelt.judo.meta.esm.designer.contextMenuAction"
+            class="hu.blackbelt.judo.meta.esm.designer.EsmContextMenuActionProvider"
+        >
+         <enablement>
+            <or>
+               <instanceof value="hu.blackbelt.judo.meta.esm.namespace.Model" />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.namespace.Package"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.accesspoint.ActorType"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.TransferObjectType"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.EntityType"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.type.EnumerationType"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.namespace.Annotation"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.designer.VirtualFolderNode"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.DataMember"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.operation.Operation"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.type.EnumerationMember"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.ui.TransferObjectView"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.ui.TransferObjectForm"
+                    />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.ui.TransferObjectTable"
+                    />
+               <instanceof value="hu.blackbelt.judo.meta.esm.ui.DataColumn" />
+               <instanceof value="hu.blackbelt.judo.meta.esm.ui.RelationColumn" />
+               <instanceof value="hu.blackbelt.judo.meta.esm.ui.DataFilter" />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.ui.TableOperation"
+                    />
+               <instanceof value="hu.blackbelt.judo.meta.esm.ui.ActionGroup" />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.ui.TabularReferenceField"
+                    />
+               <instanceof value="hu.blackbelt.judo.meta.esm.ui.Container" />
+               <instanceof value="hu.blackbelt.judo.meta.esm.ui.SwitchView" />
+               <instanceof
+                        value="hu.blackbelt.judo.meta.esm.ui.VisualElement"
+                    />
+            </or>
+         </enablement>
+      </actionProvider>
+   </extension>
+
+   <!-- Register Eclipse Platform adapter factory for VirtualFolderNode -->
+   <extension point="org.eclipse.core.runtime.adapters">
+      <factory
+            adaptableType="hu.blackbelt.judo.meta.esm.designer.VirtualFolderNode"
+            class="hu.blackbelt.judo.meta.esm.designer.VirtualFolderAdapterFactory"
+        >
+         <adapter
+                type="org.eclipse.emf.edit.provider.ITreeItemContentProvider"
+            />
+         <adapter type="org.eclipse.emf.edit.provider.IItemLabelProvider" />
+      </factory>
+   </extension>
+
+   <!-- Register item provider adapter factories for ESM packages to provide icons, labels and tree structure in Model Explorer -->
+   <extension point="org.eclipse.emf.edit.itemProviderAdapterFactories">
+      <factory
+            uri="http://blackbelt.hu/judo/meta/esm/namespace"
+            class="hu.blackbelt.judo.meta.esm.designer.EsmItemProviderAdapterFactory"
+            supportedTypes="org.eclipse.emf.edit.provider.IItemLabelProvider org.eclipse.emf.edit.provider.ITreeItemContentProvider"
+        />
+      <factory
+            uri="http://blackbelt.hu/judo/meta/esm/structure"
+            class="hu.blackbelt.judo.meta.esm.designer.EsmItemProviderAdapterFactory"
+            supportedTypes="org.eclipse.emf.edit.provider.IItemLabelProvider org.eclipse.emf.edit.provider.ITreeItemContentProvider"
+        />
+      <factory
+            uri="http://blackbelt.hu/judo/meta/esm/operation"
+            class="hu.blackbelt.judo.meta.esm.designer.EsmItemProviderAdapterFactory"
+            supportedTypes="org.eclipse.emf.edit.provider.IItemLabelProvider org.eclipse.emf.edit.provider.ITreeItemContentProvider"
+        />
+      <factory
+            uri="http://blackbelt.hu/judo/meta/esm/ui"
+            class="hu.blackbelt.judo.meta.esm.designer.EsmItemProviderAdapterFactory"
+            supportedTypes="org.eclipse.emf.edit.provider.IItemLabelProvider org.eclipse.emf.edit.provider.ITreeItemContentProvider"
+        />
+      <factory
+            uri="http://blackbelt.hu/judo/meta/esm/accesspoint"
+            class="hu.blackbelt.judo.meta.esm.designer.EsmItemProviderAdapterFactory"
+            supportedTypes="org.eclipse.emf.edit.provider.IItemLabelProvider org.eclipse.emf.edit.provider.ITreeItemContentProvider"
+        />
+      <factory
+            uri="http://blackbelt.hu/judo/meta/esm/type"
+            class="hu.blackbelt.judo.meta.esm.designer.EsmItemProviderAdapterFactory"
+            supportedTypes="org.eclipse.emf.edit.provider.IItemLabelProvider org.eclipse.emf.edit.provider.ITreeItemContentProvider"
+        />
+      <factory
+            uri="http://blackbelt.hu/judo/meta/esm/measure"
+            class="hu.blackbelt.judo.meta.esm.designer.EsmItemProviderAdapterFactory"
+            supportedTypes="org.eclipse.emf.edit.provider.IItemLabelProvider org.eclipse.emf.edit.provider.ITreeItemContentProvider"
+        />
    </extension>
 
 </plugin>
