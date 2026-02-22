@@ -20,13 +20,17 @@ package hu.blackbelt.judo.meta.esm.designer;
  * #L%
  */
 
+import java.net.URL;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
-
+import org.eclipse.jface.resource.ImageDescriptor;
 import org.eclipse.sirius.business.api.componentization.ViewpointRegistry;
 import org.eclipse.sirius.business.api.session.Session;
 import org.eclipse.sirius.business.api.session.SessionManager;
 import org.eclipse.sirius.viewpoint.description.Viewpoint;
+import org.eclipse.swt.graphics.Image;
 import org.eclipse.ui.plugin.AbstractUIPlugin;
 import org.osgi.framework.BundleContext;
 
@@ -34,8 +38,10 @@ import org.osgi.framework.BundleContext;
  * The activator class controls the plug-in life cycle
  */
 public class Activator extends AbstractUIPlugin {
+
     // The plug-in ID
-    public static final String PLUGIN_ID = "hu.blackbelt.judo.meta.esm.designer";
+    public static final String PLUGIN_ID =
+        "hu.blackbelt.judo.meta.esm.designer";
 
     // The shared instance
     private static Activator plugin;
@@ -44,11 +50,12 @@ public class Activator extends AbstractUIPlugin {
 
     private JudoResourceAdapterSessionListener judoResourceAdapterSessionListener;
 
+    private final Map<String, Image> imageCache = new HashMap<>();
+
     /**
      * The constructor
      */
-    public Activator() {
-    }
+    public Activator() {}
 
     /*
      * (non-Javadoc)
@@ -61,15 +68,21 @@ public class Activator extends AbstractUIPlugin {
         plugin = this;
 
         viewpoints = new HashSet<Viewpoint>();
-        viewpoints.addAll(ViewpointRegistry.getInstance().registerFromPlugin(PLUGIN_ID + "/description/esm.odesign"));
+        viewpoints.addAll(
+            ViewpointRegistry.getInstance().registerFromPlugin(
+                PLUGIN_ID + "/description/esm.odesign"
+            )
+        );
 
-        JudoResourceAdapterSessionListener judoResourceAdapterSessionListener = new JudoResourceAdapterSessionListener();
+        JudoResourceAdapterSessionListener judoResourceAdapterSessionListener =
+            new JudoResourceAdapterSessionListener();
 
         for (Session session : SessionManager.INSTANCE.getSessions()) {
             judoResourceAdapterSessionListener.notifyAddSession(session);
         }
-        SessionManager.INSTANCE.addSessionsListener(judoResourceAdapterSessionListener);
-
+        SessionManager.INSTANCE.addSessionsListener(
+            judoResourceAdapterSessionListener
+        );
     }
 
     /*
@@ -81,7 +94,9 @@ public class Activator extends AbstractUIPlugin {
     public void stop(BundleContext context) throws Exception {
         plugin = null;
         if (judoResourceAdapterSessionListener != null) {
-            SessionManager.INSTANCE.removeSessionsListener(judoResourceAdapterSessionListener);
+            SessionManager.INSTANCE.removeSessionsListener(
+                judoResourceAdapterSessionListener
+            );
         }
         if (viewpoints != null) {
             for (final Viewpoint viewpoint : viewpoints) {
@@ -90,6 +105,7 @@ public class Activator extends AbstractUIPlugin {
             viewpoints.clear();
             viewpoints = null;
         }
+        disposeImages();
         super.stop(context);
     }
 
@@ -100,5 +116,38 @@ public class Activator extends AbstractUIPlugin {
      */
     public static Activator getDefault() {
         return plugin;
+    }
+
+    /**
+     * Returns an image for the given path, caching it for reuse.
+     *
+     * @param path the path to the image relative to the plugin
+     * @return the image, or null if not found
+     */
+    public Image getImage(String path) {
+        Image image = imageCache.get(path);
+        if (image == null) {
+            URL url = getBundle().getEntry(path);
+            if (url != null) {
+                ImageDescriptor descriptor = ImageDescriptor.createFromURL(url);
+                image = descriptor.createImage(false);
+                if (image != null) {
+                    imageCache.put(path, image);
+                }
+            }
+        }
+        return image;
+    }
+
+    /**
+     * Disposes all cached images.
+     */
+    private void disposeImages() {
+        for (Image image : imageCache.values()) {
+            if (image != null && !image.isDisposed()) {
+                image.dispose();
+            }
+        }
+        imageCache.clear();
     }
 }

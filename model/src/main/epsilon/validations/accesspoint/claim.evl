@@ -1,0 +1,7 @@
+context ESM!Claim {
+
+    constraint ClaimAttributeMustBeDefined {
+        check: self.attribute.isDefined()
+        message: "Claim of actor type: " + self.eContainer.name + " must have an attribute reference defined."
+    }
+}

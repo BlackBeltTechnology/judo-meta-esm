@@ -198,6 +198,32 @@ mvn clean install
 - **Version Placeholder:** `$VERSION_PLACEHOLDER$` in model metadata
 - **Release Process:** CI/CD via Wercker with Maven Central and P2 deployment
 
+## Issue Tracking (JIRA)
+
+- **Platform:** JIRA at https://blackbelt.atlassian.net/
+- **Project:** JNG
+
+### JIRA Components Relevant to This Project
+
+The JNG project has the following components. When creating or updating tickets for this repository, use the appropriate component(s):
+
+| Component | Relevance to judo-meta-esm |
+|-----------|---------------------------|
+| `ESM` | Core metamodel (`model/`, `model-test/`, `northwind-model/`) |
+| `Designer` | Sirius visual editor (`designer/`, `designer-*` modules) |
+| `Model Validation` | Epsilon EVL validation rules (`model/src/main/epsilon/validations/`) |
+| `Model Tests` | Metamodel unit tests (`model-test/`) |
+
+Other JNG components not directly related: Editor, Framework, Frontend, Infrastructure, JSL, Karaf, OSGi packages, PSM, React, Runtime, SDK, Tatami, UI Model, ui.
+
+### JIRA Integration with OpenSpec Workflow
+
+When a proposal/change is connected to a JIRA ticket (e.g. `JNG-XXXX` referenced in the change name or proposal), use the `/jira-cli` skill for all JIRA operations:
+
+1. **New Change / Fast-Forward (`/opsx:new`, `/opsx:ff`):** When creating the proposal, retrieve the JIRA ticket data (summary, description, acceptance criteria, priority, linked issues) and incorporate it into the `proposal.md` "Why" section as context.
+2. **Apply (`/opsx:apply`):** When starting the first implementation task, transition the JIRA ticket to **IN PROGRESS**.
+3. **Archive (`/opsx:archive`):** Before archiving, add a summary comment to the JIRA ticket describing what was implemented, then transition the ticket to **DONE**.
+
 ## Important Notes
 
 1. **Understand EMF/Ecore patterns** before modifying model code

@@ -1,18 +1,24 @@
 context ESM!DataColumn {
-    
+
+    constraint DataColumnMemberIsResolvable {
+        guard: self.dataFeature.isDefined()
+        check: self.dataFeature.getMember().isDefined()
+        message: "DataColumn: " + self.getFQName() + " dataFeature cannot be resolved to a member."
+    }
+
     constraint DataFeatureInTableIsValid {
-        guard: self.eContainer.isKindOf(ESM!TransferObjectTable)
+        guard: self.eContainer.isKindOf(ESM!TransferObjectTable) and self.dataFeature.isDefined() and self.satisfies("DataColumnMemberIsResolvable")
         check: esmUtils.getAllDataMembers(self.eContainer.eContainer).includes(self.dataFeature.getMember())
         message: "Attribute: " + self.dataFeature.getMember().name  + " of data column " + self.getFQName() + " must belong to the root type: " + self.eContainer.eContainer.name
     }
 
     constraint DataFeatureInTableReferenceIsValid {
-        guard: self.eContainer.isKindOf(ESM!TabularReferenceField)
+        guard: self.eContainer.isKindOf(ESM!TabularReferenceField) and self.dataFeature.isDefined() and self.satisfies("DataColumnMemberIsResolvable")
         check: esmUtils.getAllRelationFeatures(self.getRoot().eContainer)
             .collect(r | esmUtils.getAllDataMembers(r.target)).flatten().includes(self.dataFeature.getMember())
         message: "Attribute: " + self.dataFeature.getMember().name  + " of data column " + self.getFQName() + " must belong to a reference of the root type: " + self.getRoot().eContainer.name
     }
-    
+
     critique DataColumnHasLabel {
         check: self.label.isDefined() and self.label.trim().length() > 0
         message: "Data column should have a label defined (" + self.getFQName() + ")"
