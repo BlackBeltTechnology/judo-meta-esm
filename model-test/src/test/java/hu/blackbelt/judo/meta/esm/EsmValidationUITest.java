@@ -35,6 +35,7 @@ import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
 import hu.blackbelt.judo.meta.esm.accesspoint.Access;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorKind;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
+import hu.blackbelt.judo.meta.esm.accesspoint.ClaimType;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
@@ -2731,4 +2732,197 @@ public class EsmValidationUITest {
             null
         );
     }
+
+    @Test
+    void testHiddenByAndRequiredByValidation() throws Exception {
+        log.info(
+            "Testing constraints: HiddenByIsValid, HiddenByIsBooleanType, RequiredByIsValid, RequiredByIsBooleanType"
+        );
+
+        StringType str = newStringTypeBuilder()
+            .withName("string")
+            .withMaxLength(8)
+            .build();
+        BooleanType booleanType = newBooleanTypeBuilder()
+            .withName("bool")
+            .build();
+
+        final EntityType e1 = newEntityTypeBuilder()
+            .withName("E1")
+            .build();
+        useEntityType(e1).withMappedEntity(e1).build();
+
+        final EntityType e2 = newEntityTypeBuilder()
+            .withName("E2")
+            .build();
+        useEntityType(e2).withMappedEntity(e2).build();
+
+        DataMember boolAttr = newDataMemberBuilder()
+            .withName("flag")
+            .withMemberType(MemberType.STORED)
+            .withDataType(booleanType)
+            .build();
+        boolAttr.setBinding(boolAttr);
+        DataMember strAttr = newDataMemberBuilder()
+            .withName("name")
+            .withMemberType(MemberType.STORED)
+            .withDataType(str)
+            .withIdentifier(true)
+            .build();
+        strAttr.setBinding(strAttr);
+        useEntityType(e1).withAttributes(strAttr, boolAttr).build();
+
+        DataMember e2Attr = newDataMemberBuilder()
+            .withName("otherAttr")
+            .withMemberType(MemberType.STORED)
+            .withDataType(booleanType)
+            .build();
+        e2Attr.setBinding(e2Attr);
+        DataMember e2Id = newDataMemberBuilder()
+            .withName("id")
+            .withMemberType(MemberType.STORED)
+            .withDataType(str)
+            .withIdentifier(true)
+            .build();
+        e2Id.setBinding(e2Id);
+        useEntityType(e2).withAttributes(e2Id, e2Attr).build();
+
+        // DataField with hiddenBy pointing to wrong type (string, not boolean)
+        DataField fieldHiddenByWrongType = newDataFieldBuilder()
+            .withName("nameField")
+            .withDataFeature(strAttr)
+            .withHiddenBy(strAttr)
+            .build();
+
+        // DataField with hiddenBy pointing to attribute from wrong entity
+        DataField fieldHiddenByWrongPlace = newDataFieldBuilder()
+            .withName("flagField")
+            .withDataFeature(boolAttr)
+            .withHiddenBy(e2Attr)
+            .build();
+
+        // DataField with requiredBy pointing to wrong type (string, not boolean)
+        DataField fieldRequiredByWrongType = newDataFieldBuilder()
+            .withName("nameField2")
+            .withDataFeature(strAttr)
+            .withRequiredBy(strAttr)
+            .build();
+
+        // DataField with requiredBy pointing to attribute from wrong entity
+        DataField fieldRequiredByWrongPlace = newDataFieldBuilder()
+            .withName("flagField2")
+            .withDataFeature(boolAttr)
+            .withRequiredBy(e2Attr)
+            .build();
+
+        TransferObjectView view = newTransferObjectViewBuilder()
+            .withName("E1View")
+            .withFrame(false)
+            .withComponents(
+                fieldHiddenByWrongType,
+                fieldHiddenByWrongPlace,
+                fieldRequiredByWrongType,
+                fieldRequiredByWrongPlace
+            )
+            .build();
+        useEntityType(e1).withView(view).build();
+
+        final Model model = newModelBuilder()
+            .withName("Model")
+            .withElements(e1, e2, str, booleanType)
+            .build();
+
+        esmModel.addContent(model);
+
+        runEpsilon(
+            ImmutableList.of(
+                "HiddenByIsBooleanType|Hidden By condition must be a boolean attribute of the root type: E1 (component: Model::E1::E1View::nameField)",
+                "HiddenByIsValid|Hidden By condition must be an attribute of the root type: E1 (component: Model::E1::E1View::flagField)",
+                "RequiredByIsBooleanType|Required By condition must be a boolean attribute of the root type: E1 (component: Model::E1::E1View::nameField2)",
+                "RequiredByIsValid|Required By condition must be an attribute of the root type: E1 (component: Model::E1::E1View::flagField2)"
+            ),
+            null
+        );
+    }
+
+    @Test
+    void testMenuItemAccessValidation() throws Exception {
+        log.info(
+            "Testing constraints: MenuItemAccessHasAccess, MenuItemAccessAccessHasTarget"
+        );
+
+        StringType str = newStringTypeBuilder()
+            .withName("str")
+            .withMaxLength(256)
+            .build();
+
+        final EntityType entity = newEntityTypeBuilder()
+            .withName("entity")
+            .build();
+        useEntityType(entity)
+            .withMapping(newMappingBuilder().withTarget(entity).build())
+            .build();
+
+        DataMember email = newDataMemberBuilder()
+            .withName("email")
+            .withDataType(str)
+            .withMemberType(MemberType.STORED)
+            .withRequired(true)
+            .withIdentifier(true)
+            .build();
+        useDataMember(email)
+            .withBinding(email)
+            .build();
+        useEntityType(entity)
+            .withAttributes(email)
+            .build();
+
+        DataMember emailMapping = newDataMemberBuilder()
+            .withName("email")
+            .withDataType(str)
+            .withMemberType(MemberType.MAPPED)
+            .withRequired(true)
+            .build();
+        useDataMember(emailMapping)
+            .withBinding(email)
+            .build();
+
+        final TransferObjectType ap = newTransferObjectTypeBuilder()
+            .withName("AP")
+            .withMapping(newMappingBuilder().withTarget(entity).build())
+            .withAttributes(emailMapping)
+            .build();
+
+        // MenuItemAccess without access reference (not hidden, so triggers MenuItemAccessHasAccess)
+        hu.blackbelt.judo.meta.esm.ui.MenuItemAccess menuItemNoAccess = newMenuItemAccessBuilder()
+            .withName("menuNoAccess")
+            .withHidden(false)
+            .withLabel("No Access")
+            .build();
+
+        ActorType actor = newActorTypeBuilder()
+            .withName("actor")
+            .withPrincipal(ap)
+            .withAnonymous(true)
+            .withClaims(newClaimBuilder().withClaimType(ClaimType.EMAIL).withAttribute(emailMapping).build())
+            .withMenuItems(menuItemNoAccess)
+            .build();
+        useTransferObjectType(ap)
+            .withActorType(actor)
+            .build();
+
+        final Model model = newModelBuilder()
+            .withName("model")
+            .withElements(Arrays.asList(entity, ap, actor, str))
+            .build();
+
+        esmModel.addContent(model);
+        runEpsilon(
+            ImmutableList.of(
+                "MenuItemAccessHasAccess|MenuItemAccess: menuNoAccess must have an access reference defined."
+            ),
+            null
+        );
+    }
+
 }

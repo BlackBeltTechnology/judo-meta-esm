@@ -5,8 +5,14 @@ context ESM!OperationForm {
         message: "Operation: " + self.`operation`  + " of operation form " + self.getFQName() + " must belong to the root type: " + self.getRoot().eContainer.name
     }
 
+    constraint OperationMemberIsResolvable {
+        guard: self.satisfies("OperationIsValid")
+        check: self.getOperationReference().getMember().isDefined()
+        message: "OperationForm: " + self.getFQName() + " operation reference cannot be resolved to a member."
+    }
+
     constraint OperationMustBeStaticInForm {
-        guard: self.satisfies("OperationIsValid") and self.getRoot().isTypeOf(ESM!TransferObjectForm)
+        guard: self.satisfies("OperationMemberIsResolvable") and self.getRoot().isTypeOf(ESM!TransferObjectForm)
         check: self.getOperationReference().getMember().operationType == ESM!OperationType#STATIC
         message: "Operation: " + self.`operation` + " of operation form " + self.getFQName() + " must be a static operation when used in a TransferObjectForm"
     }
@@ -53,7 +59,7 @@ context ESM!OperationForm {
     }
 
     constraint MappedInputTargetTableIsDefined {
-        guard: self.satisfies("OperationIsValid") and self.getOperationReference().getMember().input.isDefined() and self.getOperationReference().getMember().input.target.isMapped()
+        guard: self.satisfies("OperationMemberIsResolvable") and self.getOperationReference().getMember().input.isDefined() and self.getOperationReference().getMember().input.target.isMapped()
         check: self.getOperationReference().getMember().input.target.table.isDefined()
         message: "Mapped input of operation: " + self.getRoot().eContainer.name + "." + self.`operation` + " should have a table defined."
     }

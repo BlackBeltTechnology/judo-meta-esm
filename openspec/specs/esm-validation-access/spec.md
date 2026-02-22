@@ -29,7 +29,20 @@ Rules are in `model/src/main/epsilon/validations/accesspoint/`.
 | Constraint | Context | Severity | Check | Message |
 |-----------|---------|----------|-------|---------|
 | `GetterMustBeSetIfTypeIsDerived` | Access (DERIVED) | error | Getter expression is set | Derived access must have getter |
-| `AccessTargetMustBeMapped` | Access | error | Target TO has a mapping | Access target must be mapped |
+| `AccessTargetMustBeMapped` | Access | error | Target TO has a mapping (guarded by `self.target.isDefined()`) | Access target must be mapped |
+
+### File: `claim.evl`
+
+| Constraint | Context | Severity | Check | Message |
+|-----------|---------|----------|-------|---------|
+| `ClaimAttributeMustBeDefined` | Claim | error | `self.attribute` is defined | Claim attribute must be defined |
+
+### File: `menuItem.evl` (access-related constraints)
+
+| Constraint | Context | Severity | Check | Message |
+|-----------|---------|----------|-------|---------|
+| `MenuItemAccessHasAccess` | MenuItemAccess | error | `self.access` is defined (when not hidden) | MenuItemAccess must have access reference |
+| `MenuItemAccessAccessHasTarget` | MenuItemAccess | error | `self.access.target` is defined (guarded by `MenuItemAccessHasAccess`) | MenuItemAccess access must have target |
 
 ## Summary
 
@@ -37,4 +50,6 @@ Rules are in `model/src/main/epsilon/validations/accesspoint/`.
 |------|--------|----------|-------|
 | ActorType | 10 | 1 | 11 |
 | Access | 2 | 0 | 2 |
-| **Total** | **12** | **1** | **13** |
+| Claim | 1 | 0 | 1 |
+| MenuItemAccess | 2 | 0 | 2 |
+| **Total** | **15** | **1** | **16** |

@@ -1,21 +1,26 @@
 context ESM!RelationFeature {
 
+    constraint RelationFeatureTargetMustBeDefined {
+        check: self.target.isDefined()
+        message: "RelationFeature: " + self.eContainer.name + "." + self.name + " must have a target defined."
+    }
+
     constraint InheritedNamesAndOwnRelationNameAreUnique {
         guard: self.satisfies("NamedElementHasContainer") and not self.eContainer.generalizations.isEmpty()
         check: not esmUtils.getInheritedNamedElementNamesWithOperations(self.eContainer)
                     .exists(n | n.toLowerCase() == self.name.toLowerCase())
-        message: "Relation: " + self.eContainer.name + "." + self.name + " has the same name as inherited content(s)" 
+        message: "Relation: " + self.eContainer.name + "." + self.name + " has the same name as inherited content(s)"
     }
-    
+
 //target of relation feature must be entity type if owner is entity type
     constraint RelationOfEntityTypeTargetsEntityType {
-        guard: self.eContainer.isKindOf(ESM!EntityType)
+        guard: self.satisfies("RelationFeatureTargetMustBeDefined") and self.eContainer.isKindOf(ESM!EntityType)
         check: self.target.isKindOf(ESM!EntityType)
         message: "Target of relation: " + self.name + " must be entity type, because its container is entity type."
     }
-    
+
     constraint RelationOfTransferObjectTypeTargetsTransferObjectType {
-        guard: self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
+        guard: self.satisfies("RelationFeatureTargetMustBeDefined") and self.eContainer.isKindOf(ESM!TransferObjectType) and not self.eContainer.isKindOf(ESM!EntityType)
         check: self.target.isKindOf(ESM!TransferObjectType)
         message: "Target of relation: " + self.name + " must be transfer object type, because its container is transfer object type."
     }
@@ -36,7 +41,7 @@ context ESM!RelationFeature {
 	
 //in the designer creatable flag cannot be set if target is abstract; this rule is for models created with builders   
     constraint TargetIsNotAbstract {
-		guard: self.relationKind == RelationKind#COMPOSITION and self.target.isMapped()
+		guard: self.satisfies("RelationFeatureTargetMustBeDefined") and self.relationKind == RelationKind#COMPOSITION and self.target.isMapped()
 		check: not self.target.mapping.target.isAbstract()
 		message: "Relation's (" + self.eContainer.name + "." + self.name + ") target must be mapped to non abstract entity type: " + self.target.mapping.target.name
 	}

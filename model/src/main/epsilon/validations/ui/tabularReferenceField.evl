@@ -1,25 +1,30 @@
 context ESM!TabularReferenceField {
 
+    constraint TabularReferenceFieldMemberIsResolvable {
+        check: self.relationFeature.getMember().isDefined()
+        message: "TabularReferenceField: " + self.getFQName() + " relationFeature cannot be resolved to a member."
+    }
+
     constraint ExposedTargetDefinedTableHasColumns {
-        guard: self.satisfies("ExposedTableTargetHasAttributes")
+        guard: self.satisfies("TabularReferenceFieldMemberIsResolvable") and self.satisfies("ExposedTableTargetHasAttributes")
         check: self.relationFeature.getMember().target.table.isDefined() and self.relationFeature.getMember().target.table.columns.notEmpty()
         message: "Columns are not defined for viewable (target defined) table: " + self.getRoot().eContainer.name + "." + self.relationFeature.getMember().name
     }
-    
+
     constraint ExposedTableHasColumns {
-        guard: self.satisfies("ExposedTableTargetHasAttributes")
+        guard: self.satisfies("TabularReferenceFieldMemberIsResolvable") and self.satisfies("ExposedTableTargetHasAttributes")
         check: self.columns.notEmpty()
         message: "Columns are not defined for viewable table: " + self.getRoot().eContainer.name + "." + self.relationFeature.getMember().name
     }
-    
+
     constraint ExposedTableTargetHasAttributes {
-        guard: esmUtils.isExposedByHumanActorKind(self.getRoot().eContainer())
+        guard: self.satisfies("TabularReferenceFieldMemberIsResolvable") and esmUtils.isExposedByHumanActorKind(self.getRoot().eContainer())
         check: self.relationFeature.getMember().target.getAllAttributes().size() > 0
         message: "Columns are not defined for viewable table: " + self.getRoot().eContainer.name + "." + self.relationFeature.getMember().name
     }
-    
+
     critique TabularReferenceHasLabelOrIcon {
-        guard: self.relationFeature.getMember().relationKind == ESM!RelationKind#ASSOCIATION
+        guard: self.satisfies("TabularReferenceFieldMemberIsResolvable") and self.relationFeature.getMember().relationKind == ESM!RelationKind#ASSOCIATION
         check: (self.label.isDefined() and self.label.trim().length() > 0) or (self.iconName.isDefined() and self.iconName.trim().length() > 0)
         message: "Reference Field " + self.getFQName() + " should have a label or an icon defined."
     }

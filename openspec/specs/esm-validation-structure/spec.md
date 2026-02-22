@@ -92,12 +92,13 @@ Rules are in `model/src/main/epsilon/validations/structure/`.
 
 | Constraint | Context | Severity | Check | Message |
 |-----------|---------|----------|-------|---------|
+| `RelationFeatureTargetMustBeDefined` | RelationFeature | error | `self.target` is defined | Relation target must be defined |
 | `InheritedNamesAndOwnRelationNameAreUnique` | RelationFeature | error | Name unique among own + inherited relations | Relation name must not conflict |
-| `RelationOfEntityTypeTargetsEntityType` | RelationFeature | error | Entity relations target entities | Entity relations must target entities |
-| `RelationOfTransferObjectTypeTargetsTransferObjectType` | RelationFeature | error | TO relations target TOs | TO relations must target TOs |
+| `RelationOfEntityTypeTargetsEntityType` | RelationFeature | error | Entity relations target entities (guarded by `RelationFeatureTargetMustBeDefined`) | Entity relations must target entities |
+| `RelationOfTransferObjectTypeTargetsTransferObjectType` | RelationFeature | error | TO relations target TOs (guarded by `RelationFeatureTargetMustBeDefined`) | TO relations must target TOs |
 | `ReverseCascadeDeleteCardinalityIsValid` | RelationFeature | error | If reverseCascadeDelete, upper == 1 | Reverse cascade delete requires single cardinality |
 | `ReverseCascadeDeleteContainerIsValid` | RelationFeature | error | No reverse cascade delete in TOs | Reverse cascade delete not in transfer objects |
-| `TargetIsNotAbstract` | RelationFeature | error | Composition targets non-abstract entity | Composition target must be concrete |
+| `TargetIsNotAbstract` | RelationFeature | error | Composition targets non-abstract entity (guarded by `RelationFeatureTargetMustBeDefined`) | Composition target must be concrete |
 | `AggregationIfContainerIsUnmapped` | RelationFeature | error | Unmapped container → aggregation only | Unmapped types can only have aggregation |
 | `DerivedRangeHasRangeExpression` | RelationFeature | error | DERIVED range has expression | Derived range must have expression |
 | `QueryMustBeAssociation` | RelationFeature | error | Query relations are derived associations | Query relations must be derived associations |
@@ -224,7 +225,7 @@ Rules are in `model/src/main/epsilon/validations/structure/`.
 | EntityType | 2 | 1 | 3 |
 | TransferObjectType | 12 | 3 | 15 |
 | DataFeature/DataMember | 14 | 4 | 18 |
-| RelationFeature (base) | 9 | 1 | 10 |
+| RelationFeature (base) | 10 | 1 | 11 |
 | OneWayRelationMember | 18 | 4 | 22 |
 | TwoWayRelationMember | 7 | 1 | 8 |
 | Generalization | 4 | 0 | 4 |
@@ -235,4 +236,4 @@ Rules are in `model/src/main/epsilon/validations/structure/`.
 | StaticData | 1 | 1 | 2 |
 | StaticNavigation | 2 | 0 | 2 |
 | QueryFeature | 1 | 0 | 1 |
-| **Total** | **77** | **17** | **94** |
+| **Total** | **78** | **17** | **95** |

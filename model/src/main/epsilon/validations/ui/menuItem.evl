@@ -1,8 +1,41 @@
 context ESM!MenuItem {
-    
+
     critique MenuItemHasLabelOrIcon {
         check: (self.label.isDefined() and self.label.trim().length() > 0) or (self.iconName.isDefined() and self.iconName.trim().length() > 0)
         message: "Menu Item should have a label or an icon defined. (" + self.getFQName() + ")"
     }
 
+}
+
+context ESM!MenuItemAccess {
+
+    constraint MenuItemAccessHasAccess {
+        guard: not self.hidden
+        check: self.access.isDefined()
+        message: "MenuItemAccess: " + self.name + " must have an access reference defined."
+    }
+
+    constraint MenuItemAccessAccessHasTarget {
+        guard: self.satisfies("MenuItemAccessHasAccess")
+        check: self.access.target.isDefined()
+        message: "MenuItemAccess: " + self.name + " access must have a target defined."
+    }
+}
+
+context ESM!MenuItemOperation {
+
+    constraint MenuItemOperationHasOperationForm {
+        check: self.operationForm.isDefined()
+        message: "MenuItemOperation: " + self.name + " must have an operationForm defined."
+    }
+
+    constraint MenuItemOperationHasTargetTransferObjectType {
+        check: self.targetTransferObjectType.isDefined()
+        message: "MenuItemOperation: " + self.name + " must have a targetTransferObjectType defined."
+    }
+
+    constraint MenuItemOperationHasTargetOperation {
+        check: self.targetOperation.isDefined()
+        message: "MenuItemOperation: " + self.name + " must have a targetOperation defined."
+    }
 }

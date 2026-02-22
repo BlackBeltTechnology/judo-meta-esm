@@ -1,26 +1,38 @@
 context ESM!RelationColumn {
 
+    constraint RelationColumnMemberIsResolvable {
+        guard: self.relationFeature.isDefined()
+        check: self.relationFeature.getMember().isDefined()
+        message: "RelationColumn: " + self.getFQName() + " relationFeature cannot be resolved to a member."
+    }
+
+    constraint RelationColumnDataFeatureMemberIsResolvable {
+        guard: self.dataFeatureOfRelationFeature.isDefined()
+        check: self.dataFeatureOfRelationFeature.getMember().isDefined()
+        message: "RelationColumn: " + self.getFQName() + " dataFeatureOfRelationFeature cannot be resolved to a member."
+    }
+
     constraint RelationFeatureInTableIsValid {
-        guard: self.eContainer.isKindOf(ESM!TransferObjectTable) and self.relationFeature.isDefined()
+        guard: self.eContainer.isKindOf(ESM!TransferObjectTable) and self.relationFeature.isDefined() and self.satisfies("RelationColumnMemberIsResolvable")
         check: esmUtils.getAllRelationFeatures(self.eContainer.eContainer).includes(self.relationFeature.getMember())
         message: "Reference: " + self.relationFeature.getMember().name  + " of relation column " + self.getFQName() + " must belong to the root type: " + self.eContainer.eContainer.name
     }
 
     constraint RelationFeatureInTableReferenceIsValid {
-        guard: self.eContainer.isKindOf(ESM!TabularReferenceField) and self.relationFeature.isDefined()
+        guard: self.eContainer.isKindOf(ESM!TabularReferenceField) and self.relationFeature.isDefined() and self.satisfies("RelationColumnMemberIsResolvable")
         check: esmUtils.getAllRelationFeatures(self.getRoot().eContainer)
             .collect(r | esmUtils.getAllRelationFeatures(r.target)).flatten().includes(self.relationFeature.getMember())
         message: "Reference: " + self.relationFeature.getMember().name  + " of relation column " + self.getFQName() + " must belong to a reference of the root type: " + self.getRoot().eContainer.name
     }
 
     constraint RelationFeatureIsCollection {
-        guard: self.relationFeature.isDefined()
+        guard: self.relationFeature.isDefined() and self.satisfies("RelationColumnMemberIsResolvable")
         check: self.relationFeature.getMember().upper <> 1
         message: "Relation: " + self.relationFeature.getMember().name + " must be a collection (upper > 1) to display as tags in column " + self.getFQName()
     }
 
     constraint RelationFeatureIsAggregatedOrComposition {
-        guard: self.relationFeature.isDefined()
+        guard: self.relationFeature.isDefined() and self.satisfies("RelationColumnMemberIsResolvable")
         check: self.relationFeature.getMember().isKindOf(ESM!OneWayRelationMember) and
                (self.relationFeature.getMember().isComposition() or
                 self.relationFeature.getMember().relationKind = ESM!RelationKind#AGGREGATION)
@@ -28,7 +40,7 @@ context ESM!RelationColumn {
     }
 
     constraint DataFeatureOfRelationFeatureIsValid {
-        guard: self.relationFeature.isDefined() and self.dataFeatureOfRelationFeature.isDefined()
+        guard: self.relationFeature.isDefined() and self.satisfies("RelationColumnMemberIsResolvable") and self.dataFeatureOfRelationFeature.isDefined() and self.satisfies("RelationColumnDataFeatureMemberIsResolvable")
         check: esmUtils.getAllDataMembers(self.relationFeature.getMember().target).includes(self.dataFeatureOfRelationFeature.getMember())
         message: "'dataFeatureOfRelationFeature': " + self.dataFeatureOfRelationFeature.getMember().getFQName() + " must belong to the type of the target of the 'relationFeature' " + self.relationFeature.getMember().target.getFQName()
     }

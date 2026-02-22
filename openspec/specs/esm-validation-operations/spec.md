@@ -18,6 +18,9 @@ Rules are in `model/src/main/epsilon/validations/operation/`.
 | `OperationNameIsNotGetter` | Operation | error | Name does not match attribute/relation getter pattern | Name cannot be a getter |
 | `InitializerOperationIsValid` | Operation | error | If initializer, must be STATIC with no input | Initializer must be static without input |
 | `UnmappedTransferObjectTypeHasStaticOperations` | Operation | error | In unmapped TO, operation must be STATIC | Unmapped types can only have static operations |
+| `OperationInputTargetIsDefined` | Operation | error | If input exists, `self.input.target` is defined | Input parameter must have target |
+| `OperationOutputTargetIsDefined` | Operation | error | If output exists, `self.output.target` is defined | Output parameter must have target |
+| `OperationFaultTargetsAreDefined` | Operation | error | All fault targets are defined | Fault parameters must have targets |
 
 #### ABSTRACT Operation Rules
 
@@ -71,10 +74,10 @@ Rules are in `model/src/main/epsilon/validations/operation/`.
 
 | Area | Errors | Warnings | Total |
 |------|--------|----------|-------|
-| General | 4 | 0 | 4 |
+| General | 7 | 0 | 7 |
 | ABSTRACT | 3 | 3 | 6 |
 | INSTANCE | 5 | 1 | 6 |
 | MAPPED | 4 | 1 | 5 |
 | STATIC | 2 | 1 | 3 |
 | Parameter | 2 | 0 | 2 |
-| **Total** | **20** | **6** | **26** |
+| **Total** | **23** | **6** | **29** |
