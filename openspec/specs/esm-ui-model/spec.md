@@ -67,9 +67,10 @@ VisualElement (abstract, NamedElement)
 │   └── TabularReferenceField (also extends ReferenceField/Widget)
 │
 ├── Column (abstract)
-│   └── DataColumn
-│       ├── dataFeature → DataFeatureReference
-│       ├── relationFeature → RelationFeatureReference  (for aggregated cols)
+│   ├── DataColumn
+│   │   └── dataFeature → DataFeatureReference
+│   └── RelationColumn
+│       ├── relationFeature → RelationFeatureReference
 │       └── dataFeatureOfRelationFeature → DataFeatureReference
 │
 ├── Filter (abstract)
@@ -171,37 +172,21 @@ The `DataField` class SHALL bind a UI widget to a data attribute via `DataFeatur
 - **THEN** its `dataFeature` SHALL reference an attribute belonging to the owning TransferObjectType's hierarchy (EVL: `DataFeatureIsValid`)
 
 ### Requirement: DataColumn (table column)
-The `DataColumn` class SHALL define a column in a Tabular element, bound to a data feature or a relation feature with a display attribute.
+The `DataColumn` class SHALL define a column in a Tabular element, bound to a direct data attribute.
 
 #### Attributes
 | Attribute | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `visible` | EBoolean | true | Whether column is visible |
-| `sort` | ColumnSort | NONE | Default sort direction (NONE/ASC/DESC) |
-| `sortPrecedence` | EIntegerObject | 0 | Sort priority |
-| `width` | EString | - | Column width |
-| `formatValue` | EBoolean | true | Whether to format the displayed value |
+| `visible` | EBoolean | true | Whether column is visible (inherited from Column) |
+| `sort` | ColumnSort | NONE | Default sort direction (inherited from Column) |
+| `sortPrecedence` | EIntegerObject | 0 | Sort priority (inherited from Column) |
+| `width` | EString | - | Column width (inherited from Column) |
+| `formatValue` | EBoolean | true | Whether to format the displayed value (inherited from Column) |
 
 #### References
-| Reference | Target | Description |
-|-----------|--------|-------------|
-| `dataFeature` | DataFeatureReference | Direct attribute column |
-| `relationFeature` | RelationFeatureReference | Aggregated relation column |
-| `dataFeatureOfRelationFeature` | DataFeatureReference | Display attribute of the relation target |
-
-#### Scenario: Must have exactly one data source
-- **GIVEN** a DataColumn
-- **THEN** it SHALL have either `dataFeature` or `relationFeature` set, but not both (EVL: `DataColumnOnlyHasDataFeatureOrRelationFeature`)
-
-#### Scenario: Relation feature column must have display attribute
-- **GIVEN** a DataColumn with `relationFeature` set
-- **THEN** `dataFeatureOfRelationFeature` SHALL be set (EVL: `DataFeatureOfRelationFeatureIsProvidedForRelationFeature`)
-- **AND** it SHALL reference an attribute of the relation target type (EVL: `DataFeatureOfRelationFeatureIsValid`)
-
-#### Scenario: Relation must be aggregated collection
-- **GIVEN** a DataColumn with `relationFeature` set
-- **THEN** the relation SHALL have upper > 1 (EVL: `RelationFeatureIsCollection`)
-- **AND** the relation SHALL be aggregation or composition (EVL: `RelationFeatureIsAggregated`)
+| Reference | Target | Multiplicity | Description |
+|-----------|--------|--------------|-------------|
+| `dataFeature` | DataFeatureReference | [1..1] | Direct attribute column |
 
 #### Scenario: Data feature must belong to owner type
 - **GIVEN** a DataColumn with `dataFeature` set

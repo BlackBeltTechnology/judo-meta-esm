@@ -2936,4 +2936,244 @@ public class EsmUtilsTest {
         assertNotNull(trObj.getForm());
         assertNotNull(trObj.getTable());
     }
+
+    @Test
+    public void testAddRelationColumnCreatesAndWires() {
+        StringType str = newStringTypeBuilder()
+            .withName("String")
+            .withMaxLength(255)
+            .build();
+
+        TransferObjectType target = newTransferObjectTypeBuilder()
+            .withName("Target")
+            .build();
+
+        OneWayRelationMember relation = newOneWayRelationMemberBuilder()
+            .withName("items")
+            .withTarget(target)
+            .withRelationKind(RelationKind.AGGREGATION)
+            .build();
+        relation.setBinding(relation);
+
+        TransferObjectType owner = newTransferObjectTypeBuilder()
+            .withName("Owner")
+            .withRelations(relation)
+            .build();
+
+        TransferObjectTable table = newTransferObjectTableBuilder()
+            .withName("table")
+            .build();
+        owner.setTable(table);
+
+        RelationColumn result = EsmUtils.addRelationColumn(table, relation);
+
+        assertNotNull(result);
+        assertTrue(table.getColumns().contains(result));
+        assertSame(relation, result.getRelationFeature().getMember());
+        assertEquals("Items", result.getLabel());
+    }
+
+    @Test
+    public void testAddRelationColumnMultipleCalls() {
+        TransferObjectType target1 = newTransferObjectTypeBuilder()
+            .withName("Target1")
+            .build();
+        TransferObjectType target2 = newTransferObjectTypeBuilder()
+            .withName("Target2")
+            .build();
+
+        OneWayRelationMember rel1 = newOneWayRelationMemberBuilder()
+            .withName("items")
+            .withTarget(target1)
+            .withRelationKind(RelationKind.AGGREGATION)
+            .build();
+        rel1.setBinding(rel1);
+
+        OneWayRelationMember rel2 = newOneWayRelationMemberBuilder()
+            .withName("details")
+            .withTarget(target2)
+            .withRelationKind(RelationKind.COMPOSITION)
+            .build();
+        rel2.setBinding(rel2);
+
+        TransferObjectType owner = newTransferObjectTypeBuilder()
+            .withName("Owner")
+            .withRelations(rel1, rel2)
+            .build();
+
+        TransferObjectTable table = newTransferObjectTableBuilder()
+            .withName("table")
+            .build();
+        owner.setTable(table);
+
+        RelationColumn col1 = EsmUtils.addRelationColumn(table, rel1);
+        RelationColumn col2 = EsmUtils.addRelationColumn(table, rel2);
+
+        assertEquals(2, table.getColumns().size());
+        assertTrue(table.getColumns().contains(col1));
+        assertTrue(table.getColumns().contains(col2));
+    }
+
+    @Test
+    public void testGetAvailableRelationColumnMembersFiltersCorrectly() {
+        TransferObjectType target = newTransferObjectTypeBuilder()
+            .withName("Target")
+            .build();
+
+        // AGGREGATION collection (upper=-1) — should be included
+        OneWayRelationMember aggCollection = newOneWayRelationMemberBuilder()
+            .withName("aggCollection")
+            .withTarget(target)
+            .withRelationKind(RelationKind.AGGREGATION)
+            .withUpper(-1)
+            .build();
+        aggCollection.setBinding(aggCollection);
+
+        // COMPOSITION collection (upper=-1) — should be included
+        OneWayRelationMember compCollection = newOneWayRelationMemberBuilder()
+            .withName("compCollection")
+            .withTarget(target)
+            .withRelationKind(RelationKind.COMPOSITION)
+            .withUpper(-1)
+            .build();
+        compCollection.setBinding(compCollection);
+
+        // ASSOCIATION collection (upper=-1) — should be excluded
+        OneWayRelationMember assocCollection = newOneWayRelationMemberBuilder()
+            .withName("assocCollection")
+            .withTarget(target)
+            .withRelationKind(RelationKind.ASSOCIATION)
+            .withUpper(-1)
+            .build();
+        assocCollection.setBinding(assocCollection);
+
+        // AGGREGATION single-valued (upper=1) — should be excluded
+        OneWayRelationMember aggSingle = newOneWayRelationMemberBuilder()
+            .withName("aggSingle")
+            .withTarget(target)
+            .withRelationKind(RelationKind.AGGREGATION)
+            .withUpper(1)
+            .build();
+        aggSingle.setBinding(aggSingle);
+
+        TransferObjectType owner = newTransferObjectTypeBuilder()
+            .withName("Owner")
+            .withRelations(aggCollection, compCollection, assocCollection, aggSingle)
+            .build();
+
+        TransferObjectTable table = newTransferObjectTableBuilder()
+            .withName("table")
+            .build();
+        owner.setTable(table);
+
+        RelationColumn relationColumn = UiFactory.eINSTANCE.createRelationColumn();
+        table.getColumns().add(relationColumn);
+
+        List<RelationFeature> result = EsmUtils.getAvailableRelationColumnMembers(relationColumn);
+
+        assertEquals(2, result.size());
+        assertTrue(result.contains(aggCollection));
+        assertTrue(result.contains(compCollection));
+        assertFalse(result.contains(assocCollection));
+        assertFalse(result.contains(aggSingle));
+    }
+
+    @Test
+    public void testGetAvailableRelationColumnDataFeaturesReturnsTargetMembers() {
+        StringType str = newStringTypeBuilder()
+            .withName("String")
+            .withMaxLength(255)
+            .build();
+
+        DataMember attr1 = newDataMemberBuilder()
+            .withName("name")
+            .withDataType(str)
+            .withMemberType(MemberType.STORED)
+            .build();
+        DataMember attr2 = newDataMemberBuilder()
+            .withName("description")
+            .withDataType(str)
+            .withMemberType(MemberType.STORED)
+            .build();
+
+        TransferObjectType target = newTransferObjectTypeBuilder()
+            .withName("Target")
+            .withAttributes(attr1, attr2)
+            .build();
+
+        OneWayRelationMember relation = newOneWayRelationMemberBuilder()
+            .withName("items")
+            .withTarget(target)
+            .withRelationKind(RelationKind.AGGREGATION)
+            .withUpper(-1)
+            .build();
+        relation.setBinding(relation);
+
+        TransferObjectType owner = newTransferObjectTypeBuilder()
+            .withName("Owner")
+            .withRelations(relation)
+            .build();
+
+        TransferObjectTable table = newTransferObjectTableBuilder()
+            .withName("table")
+            .build();
+        owner.setTable(table);
+
+        RelationColumn relationColumn = UiFactory.eINSTANCE.createRelationColumn();
+        relationColumn.setRelationFeature(relation);
+        table.getColumns().add(relationColumn);
+
+        List<DataMember> result = EsmUtils.getAvailableRelationColumnDataFeatures(relationColumn);
+
+        assertEquals(2, result.size());
+        assertTrue(result.contains(attr1));
+        assertTrue(result.contains(attr2));
+    }
+
+    @Test
+    public void testGetAvailableRelationColumnDataFeaturesNullRelationFeature() {
+        TransferObjectType owner = newTransferObjectTypeBuilder()
+            .withName("Owner")
+            .build();
+
+        TransferObjectTable table = newTransferObjectTableBuilder()
+            .withName("table")
+            .build();
+        owner.setTable(table);
+
+        RelationColumn relationColumn = UiFactory.eINSTANCE.createRelationColumn();
+        table.getColumns().add(relationColumn);
+
+        List<DataMember> result = EsmUtils.getAvailableRelationColumnDataFeatures(relationColumn);
+
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    public void testGetAvailableRelationColumnDataFeaturesNullTarget() {
+        OneWayRelationMember relation = newOneWayRelationMemberBuilder()
+            .withName("items")
+            .withRelationKind(RelationKind.AGGREGATION)
+            .withUpper(-1)
+            .build();
+        relation.setBinding(relation);
+
+        TransferObjectType owner = newTransferObjectTypeBuilder()
+            .withName("Owner")
+            .withRelations(relation)
+            .build();
+
+        TransferObjectTable table = newTransferObjectTableBuilder()
+            .withName("table")
+            .build();
+        owner.setTable(table);
+
+        RelationColumn relationColumn = UiFactory.eINSTANCE.createRelationColumn();
+        relationColumn.setRelationFeature(relation);
+        table.getColumns().add(relationColumn);
+
+        List<DataMember> result = EsmUtils.getAvailableRelationColumnDataFeatures(relationColumn);
+
+        assertTrue(result.isEmpty());
+    }
 }

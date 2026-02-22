@@ -41,15 +41,18 @@ Rules are in `model/src/main/epsilon/validations/ui/`.
 |-----------|---------|----------|-------|---------|
 | `DataFeatureInTableIsValid` | DataColumn | error | Direct data feature belongs to root type | Feature must belong to owner |
 | `DataFeatureInTableReferenceIsValid` | DataColumn | error | Reference data feature belongs to referenced type | Feature must belong to reference |
-| `RelationFeatureInTableIsValid` | DataColumn | error | Relation feature belongs to root type | Relation must belong to owner |
-| `RelationFeatureInTableReferenceIsValid` | DataColumn | error | Relation reference belongs to root type | Reference must belong to owner |
-| `RelationFeatureIsCollection` | DataColumn | error | Relation has upper > 1 | Relation must be collection |
-| `RelationFeatureIsAggregated` | DataColumn | error | Relation is aggregation or composition | Relation must be aggregated |
-| `DataColumnOnlyHasDataFeatureOrRelationFeature` | DataColumn | error | Exactly one of dataFeature or relationFeature | Must have exactly one data source |
-| `DataFeatureOfRelationFeatureIsProvidedForRelationFeature` | DataColumn | error | If relationFeature set, dataFeatureOfRelationFeature set | Relation column needs display attribute |
-| `DataFeatureOfRelationFeatureIsValid` | DataColumn | error | Display attribute belongs to relation target | Display attribute must be on target |
-| `DataFeatureOfRelationFeatureNotSetForDataFeature` | DataColumn | error | If dataFeature set, no dataFeatureOfRelationFeature | No display attr for direct columns |
 | `DataColumnHasLabel` | DataColumn | warning | Has a label | Columns should have labels |
+
+### File: `relationColumn.evl`
+
+| Constraint | Context | Severity | Check | Message |
+|-----------|---------|----------|-------|---------|
+| `RelationFeatureInTableIsValid` | RelationColumn | error | Relation feature belongs to root TransferObjectType | Relation must belong to owner |
+| `RelationFeatureInTableReferenceIsValid` | RelationColumn | error | Relation reference belongs to referenced type | Reference must belong to owner |
+| `RelationFeatureIsCollection` | RelationColumn | error | Relation has upper > 1 | Relation must be collection |
+| `RelationFeatureIsAggregatedOrComposition` | RelationColumn | error | Relation is aggregation or composition (NOT association — causes N+1 selects on frontend) | Relation must be aggregation or composition, association is not allowed |
+| `DataFeatureOfRelationFeatureIsValid` | RelationColumn | error | Display attribute belongs to relation target type | Display attribute must be on target |
+| `RelationColumnHasLabel` | RelationColumn | warning | Has a label | Columns should have labels |
 
 ### File: `referenceField.evl`
 
@@ -140,7 +143,8 @@ Rules are in `model/src/main/epsilon/validations/ui/`.
 | Component | 2 | 0 | 2 |
 | Container/Group | 1 | 1 | 2 |
 | DataField | 1 | 1 | 2 |
-| DataColumn | 10 | 1 | 11 |
+| DataColumn | 2 | 1 | 3 |
+| RelationColumn | 5 | 1 | 6 |
 | ReferenceField | 1 | 0 | 1 |
 | TabularReferenceField | 3 | 1 | 4 |
 | OperationForm | 10 | 1 | 11 |
@@ -151,4 +155,4 @@ Rules are in `model/src/main/epsilon/validations/ui/`.
 | ActionGroup | 1 | 3 | 4 |
 | Icon | 0 | 1 | 1 |
 | MenuItem | 0 | 1 | 1 |
-| **Total** | **38** | **11** | **49** |
+| **Total** | **35** | **12** | **47** |
