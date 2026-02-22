@@ -169,4 +169,22 @@ context ESM!Operation {
         check: esmUtils.getInheritedStaticOperationsByName(self.eContainer, self.name).isEmpty()
         message: "Non-static operation: " + self.eContainer.name + "." + self.name + " cannot override static operation."
     }
+
+    constraint OperationInputTargetIsDefined {
+        guard: self.input.isDefined()
+        check: self.input.target.isDefined()
+        message: "Operation: " + self.eContainer.name + "." + self.name + " input parameter has no target defined."
+    }
+
+    constraint OperationOutputTargetIsDefined {
+        guard: self.output.isDefined()
+        check: self.output.target.isDefined()
+        message: "Operation: " + self.eContainer.name + "." + self.name + " output parameter has no target defined."
+    }
+
+    constraint OperationFaultTargetsAreDefined {
+        guard: self.faults.notEmpty()
+        check: self.faults.forAll(f | f.target.isDefined())
+        message: "Operation: " + self.eContainer.name + "." + self.name + " has fault parameters with no target defined."
+    }
 }

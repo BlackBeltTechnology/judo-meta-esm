@@ -1,8 +1,14 @@
 context ESM!ActionButton {
-    
+
     critique ActionButtonHasLabelOrIcon {
         check: (self.label.isDefined() and self.label.trim().length() > 0) or (self.iconName.isDefined() and self.iconName.trim().length() > 0)
         message: "Action Button should have a label or an icon defined. (" + self.getFQName() + ")"
+    }
+
+    constraint ActionButtonOnViewMustBeVirtual {
+        guard: self.getRoot().isTypeOf(ESM!TransferObjectView)
+        check: self.action == ESM!Action#VIRTUAL
+        message: "Action button on a view page must have action type VIRTUAL. (" + self.getFQName() + ")"
     }
 
 }
