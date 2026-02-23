@@ -1,12 +1,24 @@
 context ESM!DataField {
-    
+
+    constraint DataFieldMemberIsResolvable {
+        check: self.dataFeature.getMember().isDefined()
+        message: "DataField: " + self.getFQName() + " dataFeature cannot be resolved to a member."
+    }
+
+    constraint DataFieldMemberHasDataType {
+        guard: self.satisfies("DataFieldMemberIsResolvable")
+        check: self.dataFeature.getMember().dataType.isDefined()
+        message: "DataField: " + self.getFQName() + " member (" + self.dataFeature.getMember().name + ") has no data type defined."
+    }
+
     constraint DataFeatureIsValid {
+        guard: self.satisfies("DataFieldMemberIsResolvable")
         check: esmUtils.getAllDataMembers(self.getRoot().eContainer).includes(self.dataFeature.getMember())
         message: "Attribute: " + self.dataFeature.getMember().name  + " of data field " + self.getFQName() + " must belong to the root type: " + self.getRoot().eContainer.name
     }
-        
+
     critique BinaryDataFieldHasLabelOrIcon {
-        guard: self.dataFeature.getMember().dataType.isKindOf(ESM!BinaryType)
+        guard: self.satisfies("DataFieldMemberIsResolvable") and self.dataFeature.getMember().dataType.isKindOf(ESM!BinaryType)
         check: (self.label.isDefined() and self.label.trim().length() > 0) or (self.iconName.isDefined() and self.iconName.trim().length() > 0)
         message: "Data Field of binary data should have a label or an icon defined. (" + self.getFQName() + ")"
     }

@@ -671,4 +671,5 @@ public class EsmValidationAccesspointTest {
         runEpsilon(ImmutableList.of("AccessTargetMustBeMapped|Access target have to be mapped : entity1."),
                 null);
     }
+
 }
