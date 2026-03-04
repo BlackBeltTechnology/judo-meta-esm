@@ -1,0 +1,60 @@
+# Judo Meta ESM
+
+> Enterprise Service Model (ESM) metamodel for the JUDO platform — defines the core modeling language used to describe business entities, operations, access points, and UI structures.
+
+Key facts:
+- Java 21, Maven 3.9.4+ with Tycho (Eclipse build tooling)
+- Eclipse Modeling Framework (EMF) / Ecore-based metamodel
+- 17 modules: model definition, code generation, Sirius-based visual designer, OSGi runtime, and Eclipse distribution
+- Code generation via Handlebars templates, Epsilon scripting, and Spring Expression Language (SpEL)
+- MWE2 workflows for EMF code generation from Ecore
+- Epsilon Validation Language (EVL) for model validation rules
+- Distributed via Maven Central and Eclipse P2 repositories
+- License: Eclipse Public License 2.0 (EPL-2.0)
+
+## Docs
+
+- [README.adoc](README.adoc): Project overview, module descriptions, build and installation instructions
+- [AGENTS.md](AGENTS.md): Developer guide with architecture, build commands, technology stack, and coding conventions
+- [openspec/project.md](openspec/project.md): OpenSpec project conventions for spec-driven development
+
+## Modules — Core Metamodel
+
+- [model/pom.xml](model/pom.xml): Core ESM metamodel (Ecore) with EMF-generated Java classes, builders, helpers, and Epsilon validation rules
+- [model-test/pom.xml](model-test/pom.xml): Unit tests for the ESM metamodel using JUnit 5 and Epsilon runtime
+- [northwind-model/pom.xml](northwind-model/pom.xml): Example ESM model implementation demonstrating usage patterns
+
+## Modules — Code Generation
+
+- [generator-engine/pom.xml](generator-engine/pom.xml): Code generation engine using Handlebars, SpEL, and Jackson YAML
+- [generator-maven-plugin/pom.xml](generator-maven-plugin/pom.xml): Maven plugin for code generation with goals: generate, create, clean, calculate-checksum, reset-checksum, synchronize-gitignore
+- [generator-maven-plugin-test/pom.xml](generator-maven-plugin-test/pom.xml): Tests for the generator Maven plugin
+
+## Modules — Designer (Sirius Visual Editor)
+
+- [designer/pom.xml](designer/pom.xml): Sirius-based visual editor for ESM models
+- [designer-eclipse-runtime/pom.xml](designer-eclipse-runtime/pom.xml): Eclipse platform integration for the designer
+- [designer-defaultmodelfactory/pom.xml](designer-defaultmodelfactory/pom.xml): Default model factory for creating new ESM models
+- [designer-templatemodel-default/pom.xml](designer-templatemodel-default/pom.xml): Default template model configuration
+- [designer-templatemodel-empty/pom.xml](designer-templatemodel-empty/pom.xml): Empty template model configuration
+- [designer-wizard/pom.xml](designer-wizard/pom.xml): Eclipse wizard for ESM model creation
+
+## Modules — OSGi Runtime
+
+- [osgi/pom.xml](osgi/pom.xml): Repackages the model for OSGi environments using Apache Felix Bundle Plugin
+- [osgi-itest/pom.xml](osgi-itest/pom.xml): Pax Exam integration tests for Apache Karaf container
+
+## Modules — Eclipse Distribution
+
+- [feature/feature.xml](feature/feature.xml): Eclipse feature bundling model and plugins
+- [designer-feature/feature.xml](designer-feature/feature.xml): Eclipse feature for the Sirius designer UI
+- [site/pom.xml](site/pom.xml): Eclipse P2 update site for distribution
+
+## Optional
+
+- [docs/aql.md](docs/aql.md): AQL (Acceleo Query Language) expression documentation
+- [docs/icons.md](docs/icons.md): Designer icon reference
+- [docs/dataColumn-validation-rules.md](docs/dataColumn-validation-rules.md): Data column validation rules documentation
+- [designer/README.adoc](designer/README.adoc): Designer module details
+- [generator-maven-plugin/README.adoc](generator-maven-plugin/README.adoc): Generator Maven plugin details
+- [LICENSE.txt](LICENSE.txt): Eclipse Public License 2.0 text
