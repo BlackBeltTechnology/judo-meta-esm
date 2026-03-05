@@ -52,25 +52,25 @@ Key facts:
 
 ## Depends on
 
-- [judo-cli-api](../judo-cli-api): models/judo-cli-api
-- [judo-generator-commons](../../runtime/judo-generator-commons): runtime/judo-generator-commons
-- [osgi-utils](../../runtime/osgi-utils): runtime/osgi-utils
-- [epsilon-runtime](../../tools/epsilon-runtime): tools/epsilon-runtime
+- [judo-cli-api](../judo-cli-api): CLI API contracts and caching layer decoupling CLI from metamodels
+- [judo-generator-commons](../../runtime/judo-generator-commons): Handlebars template-based code generation framework
+- [osgi-utils](../../runtime/osgi-utils): OSGi utility library — lifecycle tracking, config monitoring, ranked services
+- [epsilon-runtime](../../tools/epsilon-runtime): Eclipse Epsilon runtime for Maven and OSGi environments
 
 ## Used by
 
-- [judo-jql-ide-eclipse](../../eclipse/judo-jql-ide-eclipse): eclipse/judo-jql-ide-eclipse
-- [judo-meta-expression-esm](../judo-meta-expression-esm): models/judo-meta-expression-esm
-- [judo-meta-script](../judo-meta-script): models/judo-meta-script
-- [judo-model-cli](../../runtime/judo-model-cli): runtime/judo-model-cli
-- [judo-platform](../../runtime/judo-platform): runtime/judo-platform
-- [judo-runtime-core-esm-itest](../../runtime/judo-runtime-core-esm-itest): runtime/judo-runtime-core-esm-itest
-- [judo-services](../../runtime/judo-services): runtime/judo-services
-- [judo-tatami](../../runtime/judo-tatami): runtime/judo-tatami
-- [judo-tatami-client](../../runtime/judo-tatami-client): runtime/judo-tatami-client
-- [judo-tatami-tests](../../runtime/judo-tatami-tests): runtime/judo-tatami-tests
-- [judo-esm-fullstack-project-template](../../template/judo-esm-fullstack-project-template): template/judo-esm-fullstack-project-template
-- [judo-esm-schema-merge-maven-plugin](../../tools/judo-esm-schema-merge-maven-plugin): tools/judo-esm-schema-merge-maven-plugin
+- [judo-jql-ide-eclipse](../../eclipse/judo-jql-ide-eclipse): Eclipse plugin for JQL editing with content assist and validation
+- [judo-meta-expression-esm](../judo-meta-expression-esm): Bridges Expression metamodel with ESM for expression evaluation and validation
+- [judo-meta-script](../judo-meta-script): Script metamodel — typed scripting language with ASM/ESM adapters
+- [judo-model-cli](../../runtime/judo-model-cli): CLI for querying and transforming JUDO models via GraphQL
+- [judo-platform](../../runtime/judo-platform): Model-driven OSGi runtime platform with REST APIs and Karaf deployment
+- [judo-runtime-core-esm-itest](../../runtime/judo-runtime-core-esm-itest): Integration tests for ESM-to-RDBMS transformation pipeline
+- [judo-services](../../runtime/judo-services): OSGi runtime services enabling multiple data models in a single Karaf container
+- [judo-tatami](../../runtime/judo-tatami): Model transformation pipeline — ESM/PSM to deployable application artifacts
+- [judo-tatami-client](../../runtime/judo-tatami-client): ESM-to-UI model transformation using Eclipse Epsilon ETL
+- [judo-tatami-tests](../../runtime/judo-tatami-tests): Integration test suite demonstrating platform capabilities
+- [judo-esm-fullstack-project-template](../../template/judo-esm-fullstack-project-template): Code generation archetype for fullstack JUDO applications from ESM
+- [judo-esm-schema-merge-maven-plugin](../../tools/judo-esm-schema-merge-maven-plugin): Maven plugin merging ESM entity definitions across split schemas
 
 ## Optional
 
