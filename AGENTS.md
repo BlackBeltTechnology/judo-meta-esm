@@ -14,6 +14,17 @@ This is a sophisticated Eclipse/Tycho-based metamodel project that:
 4. **Implements** a code generation framework using Handlebars templates, Epsilon scripting, and Spring Expression Language
 5. **Distributes** via both Maven Central and Eclipse P2 repositories
 
+## Code Instructions
+
+1. First think through the problem, read the codebase for relevant files.
+2. Before you make any major changes, check in with me and I will verify the plan.
+3. Please every step of the way just give me a high level explanation of what changes you made.
+4. Make every task and code change you do as simple as possible. We want to avoid making any massive or complex changes. Every change should impact as little code as possible. Everything is about simplicity.
+5. Maintain a documentation file that describes how the architecture of the app works inside and out.
+6. Never speculate about code you have not opened. If the user references a specific file, you MUST read the file before answering. Make sure to investigate and read relevant files BEFORE answering questions about the codebase. Never make any claims about code before investigating unless you are certain of the correct answer - give grounded and hallucination-free answers.
+7. For implementation use TDD (Test-Driven Development): write or update tests first to define the expected behaviour, verify they fail, then write the minimal implementation to make them pass.
+8. Use DRY (Don't Repeat Yourself): extract reusable logic into separate classes, utilities, or components. If the same pattern appears in multiple places, refactor it into a shared helper.
+
 ## Directory Structure
 
 ```
@@ -99,7 +110,9 @@ The core metamodel (`model/model/esm.ecore`) defines these packages:
 | `expression` | Expression support |
 | `script` | Script support |
 
-**Validation Rules:** Located in `model/src/main/epsilon/validations/` using Epsilon Validation Language (EVL)
+**Validation Rules:** 
+- **EVL (Epsilon):** Located in `model/src/main/epsilon/validations/` using Epsilon Validation Language
+- **Java Validation Framework:** Located in `model/src/main/java/hu/blackbelt/judo/meta/esm/validation/` - Native Java alternative with better IDE support, debugging, and performance
 
 ## Technology Stack
 
@@ -228,7 +241,10 @@ When a proposal/change is connected to a JIRA ticket (e.g. `JNG-XXXX` referenced
 
 1. **Understand EMF/Ecore patterns** before modifying model code
 2. **Respect Tycho build constraints** when modifying Eclipse plugins
-3. **Validation rules are in Epsilon** - Located in `model/src/main/epsilon/validations/`
+3. **Validation rules** - Two implementations available:
+   - **EVL (Epsilon):** Located in `model/src/main/epsilon/validations/`
+   - **Java Validation Framework:** Located in `model/src/main/java/hu/blackbelt/judo/meta/esm/validation/`
+   - See `docs/validation/java-validation-framework.md` for Java framework documentation
 4. **Generator templates use Handlebars** - Located in generator-engine module
 5. **Use OpenSpec for significant changes** - See `openspec/AGENTS.md` for proposal workflow
 
@@ -237,6 +253,9 @@ When a proposal/change is connected to a JIRA ticket (e.g. `JNG-XXXX` referenced
 - `README.adoc` - Detailed project documentation
 - `openspec/AGENTS.md` - OpenSpec workflow for spec-driven development
 - `openspec/project.md` - Project conventions for OpenSpec
+- `docs/validation/java-validation-framework.md` - Java validation framework documentation
+- `docs/validation/README.md` - Validation rules overview
+
 
 # CLI Documentation
 
