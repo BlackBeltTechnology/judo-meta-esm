@@ -20,6 +20,7 @@ package hu.blackbelt.judo.meta.esm.validation.core;
  * #L%
  */
 
+import hu.blackbelt.judo.meta.esm.runtime.EsmModelCache;
 import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -242,7 +243,20 @@ public class ValidationContext {
      * @return collection of instances
      */
     public <T extends EObject> Collection<T> getAllInstances(Class<T> eClass) {
-        return EsmUtils.getAllContents(resourceSet, eClass);
+        EObject element = getCurrentElement();
+        if (element != null) {
+            return EsmModelCache.getAllContentsForType(element, eClass);
+        }
+        // Fallback: iterate resources directly
+        java.util.List<T> result = new java.util.ArrayList<>();
+        for (org.eclipse.emf.ecore.resource.Resource r : resourceSet.getResources()) {
+            r.getAllContents().forEachRemaining(e -> {
+                if (eClass.isInstance(e)) {
+                    result.add(eClass.cast(e));
+                }
+            });
+        }
+        return result;
     }
 
     /**

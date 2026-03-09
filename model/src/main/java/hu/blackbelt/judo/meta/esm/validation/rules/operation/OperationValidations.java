@@ -68,6 +68,12 @@ public class OperationValidations {
         "UnmappedTransferObjectTypeHasStaticOperations";
     public static final String CONSTRAINT_STATIC_OPERATION_IS_NOT_OVERRIDEN_BY_NON_STATIC_OPERATION =
         "StaticOperationIsNotOverridenByNonStaticOperation";
+    public static final String CONSTRAINT_OPERATION_INPUT_TARGET_IS_DEFINED =
+        "OperationInputTargetIsDefined";
+    public static final String CONSTRAINT_OPERATION_OUTPUT_TARGET_IS_DEFINED =
+        "OperationOutputTargetIsDefined";
+    public static final String CONSTRAINT_OPERATION_FAULT_TARGETS_ARE_DEFINED =
+        "OperationFaultTargetsAreDefined";
 
     // ==================== Critique Name Constants ====================
     public static final String CRITIQUE_ABSTRACT_OPERATION_CANNOT_HAVE_IMPLEMENTATION =
@@ -98,6 +104,12 @@ public class OperationValidations {
         "guardNonStaticOperation";
     public static final String GUARD_OPERATION_IN_UNMAPPED_TRANSFER_OBJECT =
         "guardOperationInUnmappedTransferObject";
+    public static final String GUARD_OPERATION_INPUT_TARGET_IS_DEFINED =
+        "guardOperationInputTargetIsDefined";
+    public static final String GUARD_OPERATION_OUTPUT_TARGET_IS_DEFINED =
+        "guardOperationOutputTargetIsDefined";
+    public static final String GUARD_OPERATION_FAULT_TARGETS_ARE_DEFINED =
+        "guardOperationFaultTargetsAreDefined";
 
     // ==================== ABSTRACT Operation Validations ====================
 
@@ -1143,6 +1155,119 @@ public class OperationValidations {
                         "." +
                         self.getName() +
                         " cannot override static operation."
+                );
+            }
+
+            return ValidationResult.pass();
+        };
+    }
+
+    // ==================== Operation Parameter Target Validations ====================
+
+    public boolean guardOperationInputTargetIsDefined(
+        EObject element,
+        hu.blackbelt.judo.meta.esm.validation.core.ValidationContext ctx
+    ) {
+        Operation self = (Operation) element;
+        return self.eContainer() != null && self.getInput() != null;
+    }
+
+    /**
+     * EVL: OperationInputTargetIsDefined (constraint)
+     */
+    @Constraint(
+        name = CONSTRAINT_OPERATION_INPUT_TARGET_IS_DEFINED,
+        message = "Operation input parameter has no target defined"
+    )
+    @Guard(method = GUARD_OPERATION_INPUT_TARGET_IS_DEFINED)
+    public ValidationRule operationInputTargetIsDefined() {
+        return (element, ctx) -> {
+            Operation self = (Operation) element;
+
+            if (self.getInput().getTarget() == null) {
+                String containerName =
+                    ((hu.blackbelt.judo.meta.esm.namespace.NamedElement) self.eContainer()).getName();
+                return ValidationResult.fail(
+                    "Operation: " +
+                        containerName +
+                        "." +
+                        self.getName() +
+                        " input parameter has no target defined."
+                );
+            }
+
+            return ValidationResult.pass();
+        };
+    }
+
+    public boolean guardOperationOutputTargetIsDefined(
+        EObject element,
+        hu.blackbelt.judo.meta.esm.validation.core.ValidationContext ctx
+    ) {
+        Operation self = (Operation) element;
+        return self.eContainer() != null && self.getOutput() != null;
+    }
+
+    /**
+     * EVL: OperationOutputTargetIsDefined (constraint)
+     */
+    @Constraint(
+        name = CONSTRAINT_OPERATION_OUTPUT_TARGET_IS_DEFINED,
+        message = "Operation output parameter has no target defined"
+    )
+    @Guard(method = GUARD_OPERATION_OUTPUT_TARGET_IS_DEFINED)
+    public ValidationRule operationOutputTargetIsDefined() {
+        return (element, ctx) -> {
+            Operation self = (Operation) element;
+
+            if (self.getOutput().getTarget() == null) {
+                String containerName =
+                    ((hu.blackbelt.judo.meta.esm.namespace.NamedElement) self.eContainer()).getName();
+                return ValidationResult.fail(
+                    "Operation: " +
+                        containerName +
+                        "." +
+                        self.getName() +
+                        " output parameter has no target defined."
+                );
+            }
+
+            return ValidationResult.pass();
+        };
+    }
+
+    public boolean guardOperationFaultTargetsAreDefined(
+        EObject element,
+        hu.blackbelt.judo.meta.esm.validation.core.ValidationContext ctx
+    ) {
+        Operation self = (Operation) element;
+        return self.eContainer() != null && !self.getFaults().isEmpty();
+    }
+
+    /**
+     * EVL: OperationFaultTargetsAreDefined (constraint)
+     */
+    @Constraint(
+        name = CONSTRAINT_OPERATION_FAULT_TARGETS_ARE_DEFINED,
+        message = "Operation has fault parameters with no target defined"
+    )
+    @Guard(method = GUARD_OPERATION_FAULT_TARGETS_ARE_DEFINED)
+    public ValidationRule operationFaultTargetsAreDefined() {
+        return (element, ctx) -> {
+            Operation self = (Operation) element;
+
+            boolean allFaultsHaveTarget = self.getFaults().stream()
+                .allMatch(f -> f.getTarget() != null);
+
+            if (!allFaultsHaveTarget) {
+                String containerName =
+                    ((hu.blackbelt.judo.meta.esm.namespace.NamedElement) self.eContainer()).getName();
+                return ValidationResult.fail(
+                    "Operation: " +
+                        containerName +
+                        "." +
+                        self.getName() +
+                        " has fault parameters with no target defined."
                 );
             }
 

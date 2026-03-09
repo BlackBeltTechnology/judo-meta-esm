@@ -90,10 +90,7 @@ public class TransferObjectTypeValidations {
     private Collection<TransferObjectType> getAllTransferObjectTypes(
         hu.blackbelt.judo.meta.esm.validation.core.ValidationContext ctx
     ) {
-        return EsmUtils.getAllContents(
-            ctx.getResourceSet(),
-            TransferObjectType.class
-        );
+        return ctx.getAllInstances(TransferObjectType.class);
     }
 
     /**
@@ -102,10 +99,7 @@ public class TransferObjectTypeValidations {
     private Collection<OneWayRelationMember> getAllOneWayRelationMembers(
         hu.blackbelt.judo.meta.esm.validation.core.ValidationContext ctx
     ) {
-        return EsmUtils.getAllContents(
-            ctx.getResourceSet(),
-            OneWayRelationMember.class
-        );
+        return ctx.getAllInstances(OneWayRelationMember.class);
     }
 
     /**
@@ -114,7 +108,7 @@ public class TransferObjectTypeValidations {
     private Collection<Access> getAllAccesses(
         hu.blackbelt.judo.meta.esm.validation.core.ValidationContext ctx
     ) {
-        return EsmUtils.getAllContents(ctx.getResourceSet(), Access.class);
+        return ctx.getAllInstances( Access.class);
     }
 
     /**
@@ -123,7 +117,7 @@ public class TransferObjectTypeValidations {
     private Collection<DataMember> getAllDataMembers(
         hu.blackbelt.judo.meta.esm.validation.core.ValidationContext ctx
     ) {
-        return EsmUtils.getAllContents(ctx.getResourceSet(), DataMember.class);
+        return ctx.getAllInstances( DataMember.class);
     }
 
     /**
@@ -132,10 +126,7 @@ public class TransferObjectTypeValidations {
     private Collection<StaticNavigation> getAllStaticNavigations(
         hu.blackbelt.judo.meta.esm.validation.core.ValidationContext ctx
     ) {
-        return EsmUtils.getAllContents(
-            ctx.getResourceSet(),
-            StaticNavigation.class
-        );
+        return ctx.getAllInstances(StaticNavigation.class);
     }
 
     /**
@@ -144,7 +135,7 @@ public class TransferObjectTypeValidations {
     private Collection<StaticData> getAllStaticData(
         hu.blackbelt.judo.meta.esm.validation.core.ValidationContext ctx
     ) {
-        return EsmUtils.getAllContents(ctx.getResourceSet(), StaticData.class);
+        return ctx.getAllInstances( StaticData.class);
     }
 
     // ==================== Name Uniqueness ====================

@@ -12,7 +12,7 @@ import org.eclipse.emf.ecore.EObject;
 
 /**
  * Validation rules for RelationFeature from relationFeature.evl
- * Includes 11 rules (10 constraints + 1 critique)
+ * Includes 12 rules (11 constraints + 1 critique)
  */
 @hu.blackbelt.judo.meta.esm.validation.annotation.ValidationContext(
     RelationFeature.class
@@ -38,6 +38,8 @@ public class RelationFeatureValidations {
         "DerivedRangeHasRangeExpression";
     public static final String CONSTRAINT_QUERY_MUST_BE_ASSOCIATION =
         "QueryMustBeAssociation";
+    public static final String CONSTRAINT_RELATION_FEATURE_TARGET_MUST_BE_DEFINED =
+        "RelationFeatureTargetMustBeDefined";
 
     // Critique names
     public static final String CRITIQUE_ANY_RANGE_IS_EXPOSED_BY_HUMAN_ACTOR =
@@ -64,6 +66,34 @@ public class RelationFeatureValidations {
         "guardQueryMustBeAssociation";
     public static final String GUARD_ANY_RANGE_IS_EXPOSED_BY_HUMAN_ACTOR =
         "guardAnyRangeIsExposedByHumanActor";
+
+    // ==================== Target Must Be Defined ====================
+
+    @Constraint(
+        name = CONSTRAINT_RELATION_FEATURE_TARGET_MUST_BE_DEFINED,
+        message = "RelationFeature must have a target defined"
+    )
+    public ValidationRule relationFeatureTargetMustBeDefined() {
+        return (element, ctx) -> {
+            RelationFeature self = (RelationFeature) element;
+
+            if (self.getTarget() == null) {
+                String containerName = self.eContainer() instanceof
+                        hu.blackbelt.judo.meta.esm.namespace.NamedElement
+                    ? ((hu.blackbelt.judo.meta.esm.namespace.NamedElement) self.eContainer()).getName()
+                    : "unknown";
+                return ValidationResult.fail(
+                    "RelationFeature: " +
+                        containerName +
+                        "." +
+                        self.getName() +
+                        " must have a target defined."
+                );
+            }
+
+            return ValidationResult.pass();
+        };
+    }
 
     // ==================== Inherited Names ====================
 

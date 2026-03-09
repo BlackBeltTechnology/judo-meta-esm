@@ -46,7 +46,7 @@ public class UnitValidations {
     private Collection<Unit> getAllUnits(
         hu.blackbelt.judo.meta.esm.validation.core.ValidationContext ctx
     ) {
-        return EsmUtils.getAllContents(ctx.getResourceSet(), Unit.class);
+        return ctx.getAllInstances(Unit.class);
     }
 
     /**

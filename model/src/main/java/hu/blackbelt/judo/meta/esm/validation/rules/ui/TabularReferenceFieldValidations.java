@@ -2,9 +2,11 @@ package hu.blackbelt.judo.meta.esm.validation.rules.ui;
 
 import hu.blackbelt.judo.meta.esm.namespace.NamedElement;
 import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
+import hu.blackbelt.judo.meta.esm.structure.RelationKind;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.ui.TabularReferenceField;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Constraint;
+import hu.blackbelt.judo.meta.esm.validation.annotation.Critique;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Guard;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Satisfies;
 import hu.blackbelt.judo.meta.esm.validation.core.Severity;
@@ -26,6 +28,12 @@ public class TabularReferenceFieldValidations {
         "RelationFeatureIsValid";
     public static final String CONSTRAINT_EXPOSED_TABLE_TARGET_HAS_ATTRIBUTES =
         "ExposedTableTargetHasAttributes";
+    public static final String CONSTRAINT_TABULAR_REFERENCE_FIELD_MEMBER_IS_RESOLVABLE =
+        "TabularReferenceFieldMemberIsResolvable";
+
+    // ==================== Critique Name Constants ====================
+    public static final String CRITIQUE_TABULAR_REFERENCE_HAS_LABEL_OR_ICON =
+        "TabularReferenceHasLabelOrIcon";
 
     // ==================== Guard Method Name Constants ====================
     public static final String GUARD_EXPOSED_TARGET_DEFINED_TABLE_HAS_COLUMNS =
@@ -36,6 +44,8 @@ public class TabularReferenceFieldValidations {
         "guardRelationFeatureIsValid";
     public static final String GUARD_EXPOSED_TABLE_TARGET_HAS_ATTRIBUTES =
         "guardExposedTableTargetHasAttributes";
+    public static final String GUARD_TABULAR_REFERENCE_HAS_LABEL_OR_ICON =
+        "guardTabularReferenceHasLabelOrIcon";
 
     @Constraint(
         name = CONSTRAINT_EXPOSED_TARGET_DEFINED_TABLE_HAS_COLUMNS,
@@ -213,6 +223,64 @@ public class TabularReferenceFieldValidations {
             EsmUtils.isExposedByHumanActorKind(
                 (TransferObjectType) self.getRoot().eContainer()
             )
+        );
+    }
+
+    @Constraint(
+        name = CONSTRAINT_TABULAR_REFERENCE_FIELD_MEMBER_IS_RESOLVABLE,
+        message = "TabularReferenceField relationFeature cannot be resolved to a member"
+    )
+    public ValidationRule tabularReferenceFieldMemberIsResolvable() {
+        return (element, ctx) -> {
+            TabularReferenceField self = (TabularReferenceField) element;
+
+            if (self.getRelationFeature().getMember() == null) {
+                return ValidationResult.fail(
+                    "TabularReferenceField: " +
+                        self.getFQName() +
+                        " relationFeature cannot be resolved to a member."
+                );
+            }
+            return ValidationResult.pass();
+        };
+    }
+
+    @Critique(
+        name = CRITIQUE_TABULAR_REFERENCE_HAS_LABEL_OR_ICON,
+        message = "Reference Field should have a label or an icon defined"
+    )
+    @Guard(method = GUARD_TABULAR_REFERENCE_HAS_LABEL_OR_ICON)
+    public ValidationRule tabularReferenceHasLabelOrIcon() {
+        return (element, ctx) -> {
+            TabularReferenceField self = (TabularReferenceField) element;
+
+            boolean hasLabel =
+                self.getLabel() != null && !self.getLabel().trim().isEmpty();
+            boolean hasIcon =
+                self.getIconName() != null &&
+                !self.getIconName().trim().isEmpty();
+
+            if (!hasLabel && !hasIcon) {
+                return ValidationResult.fail(
+                    "Reference Field " +
+                        self.getFQName() +
+                        " should have a label or an icon defined."
+                );
+            }
+            return ValidationResult.pass();
+        };
+    }
+
+    public boolean guardTabularReferenceHasLabelOrIcon(
+        EObject element,
+        hu.blackbelt.judo.meta.esm.validation.core.ValidationContext ctx
+    ) {
+        TabularReferenceField self = (TabularReferenceField) element;
+        return (
+            self.getRelationFeature() != null &&
+            self.getRelationFeature().getMember() != null &&
+            self.getRelationFeature().getMember().getRelationKind() ==
+                RelationKind.ASSOCIATION
         );
     }
 }

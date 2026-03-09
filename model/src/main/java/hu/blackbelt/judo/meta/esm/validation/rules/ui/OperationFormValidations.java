@@ -1,10 +1,12 @@
 package hu.blackbelt.judo.meta.esm.validation.rules.ui;
 
+import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.type.BooleanType;
 import hu.blackbelt.judo.meta.esm.ui.ConfirmationType;
 import hu.blackbelt.judo.meta.esm.ui.MenuItem;
 import hu.blackbelt.judo.meta.esm.ui.OperationForm;
+import hu.blackbelt.judo.meta.esm.ui.TransferObjectForm;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Constraint;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Critique;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Guard;
@@ -36,6 +38,10 @@ public class OperationFormValidations {
         "MappedInputTargetTableHasColumn";
     public static final String CONSTRAINT_MAPPED_INPUT_TARGET_HAS_ATTRIBUTES =
         "MappedInputTargetHasAttributes";
+    public static final String CONSTRAINT_OPERATION_MEMBER_IS_RESOLVABLE =
+        "OperationMemberIsResolvable";
+    public static final String CONSTRAINT_OPERATION_MUST_BE_STATIC_IN_FORM =
+        "OperationMustBeStaticInForm";
 
     // ==================== Critique Name Constants ====================
     public static final String CRITIQUE_OPERATION_FORM_HAS_LABEL_OR_ICON =
@@ -62,6 +68,10 @@ public class OperationFormValidations {
         "guardMappedInputTargetTableHasColumn";
     public static final String GUARD_MAPPED_INPUT_TARGET_HAS_ATTRIBUTES =
         "guardMappedInputTargetHasAttributes";
+    public static final String GUARD_OPERATION_MEMBER_IS_RESOLVABLE =
+        "guardOperationMemberIsResolvable";
+    public static final String GUARD_OPERATION_MUST_BE_STATIC_IN_FORM =
+        "guardOperationMustBeStaticInForm";
 
     @Constraint(
         name = CONSTRAINT_OPERATION_IS_VALID,
@@ -508,6 +518,71 @@ public class OperationFormValidations {
                 TransferObjectType &&
             self.getRoot() != null &&
             self.getRoot().eContainer() instanceof TransferObjectType
+        );
+    }
+
+    @Constraint(
+        name = CONSTRAINT_OPERATION_MEMBER_IS_RESOLVABLE,
+        message = "OperationForm operation reference cannot be resolved to a member"
+    )
+    @Guard(method = GUARD_OPERATION_MEMBER_IS_RESOLVABLE)
+    public ValidationRule operationMemberIsResolvable() {
+        return (element, ctx) -> {
+            OperationForm self = (OperationForm) element;
+
+            if (self.getOperationReference().getMember() == null) {
+                return ValidationResult.fail(
+                    "OperationForm: " +
+                        self.getFQName() +
+                        " operation reference cannot be resolved to a member."
+                );
+            }
+            return ValidationResult.pass();
+        };
+    }
+
+    public boolean guardOperationMemberIsResolvable(
+        EObject element,
+        hu.blackbelt.judo.meta.esm.validation.core.ValidationContext ctx
+    ) {
+        OperationForm self = (OperationForm) element;
+        return self.getOperationReference() != null;
+    }
+
+    @Constraint(
+        name = CONSTRAINT_OPERATION_MUST_BE_STATIC_IN_FORM,
+        message = "Operation must be a static operation when used in a TransferObjectForm"
+    )
+    @Guard(method = GUARD_OPERATION_MUST_BE_STATIC_IN_FORM)
+    public ValidationRule operationMustBeStaticInForm() {
+        return (element, ctx) -> {
+            OperationForm self = (OperationForm) element;
+
+            if (
+                self.getOperationReference().getMember().getOperationType() !=
+                    OperationType.STATIC
+            ) {
+                return ValidationResult.fail(
+                    "Operation: " +
+                        self.getOperation() +
+                        " of operation form " +
+                        self.getFQName() +
+                        " must be a static operation when used in a TransferObjectForm"
+                );
+            }
+            return ValidationResult.pass();
+        };
+    }
+
+    public boolean guardOperationMustBeStaticInForm(
+        EObject element,
+        hu.blackbelt.judo.meta.esm.validation.core.ValidationContext ctx
+    ) {
+        OperationForm self = (OperationForm) element;
+        return (
+            self.getOperationReference() != null &&
+            self.getOperationReference().getMember() != null &&
+            self.getRoot() instanceof TransferObjectForm
         );
     }
 }

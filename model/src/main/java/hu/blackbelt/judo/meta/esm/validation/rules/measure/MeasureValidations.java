@@ -47,7 +47,7 @@ public class MeasureValidations {
     private Collection<Measure> getAllMeasures(
         hu.blackbelt.judo.meta.esm.validation.core.ValidationContext ctx
     ) {
-        return EsmUtils.getAllContents(ctx.getResourceSet(), Measure.class);
+        return ctx.getAllInstances(Measure.class);
     }
 
     /**

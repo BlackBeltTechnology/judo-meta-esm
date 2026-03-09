@@ -1,6 +1,8 @@
 package hu.blackbelt.judo.meta.esm.validation.rules.ui;
 
+import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.ui.ActionGroup;
+import hu.blackbelt.judo.meta.esm.validation.annotation.Constraint;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Critique;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Guard;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationResult;
@@ -12,6 +14,10 @@ import org.eclipse.emf.ecore.EObject;
 )
 public class ActionGroupValidations {
 
+    // ==================== Constraint Name Constants ====================
+    public static final String CONSTRAINT_ONLY_ONE_FLOATING_ACTION_BUTTON_PER_PAGE_OR_FORM =
+        "OnlyOneFloatingActionButtonPerPageOrForm";
+
     // ==================== Critique Name Constants ====================
     public static final String CRITIQUE_FEATURED_ACTIONS_VALUE_IS_NON_NEGATIVE =
         "FeaturedActionsValueIsNonNegative";
@@ -21,6 +27,8 @@ public class ActionGroupValidations {
         "ActionGroupHasLabelOrIcon";
 
     // ==================== Guard Method Name Constants ====================
+    public static final String GUARD_ONLY_ONE_FLOATING_ACTION_BUTTON_PER_PAGE_OR_FORM =
+        "guardOnlyOneFloatingActionButtonPerPageOrForm";
     public static final String GUARD_ACTION_GROUP_HAS_LABEL_OR_ICON =
         "guardActionGroupHasLabelOrIcon";
 
@@ -94,5 +102,38 @@ public class ActionGroupValidations {
     ) {
         ActionGroup self = (ActionGroup) element;
         return self.getFeaturedActions() < self.getActions().size();
+    }
+
+    @Constraint(
+        name = CONSTRAINT_ONLY_ONE_FLOATING_ACTION_BUTTON_PER_PAGE_OR_FORM,
+        message = "Only one ActionGroup can have isFloatingActionButton set per page/form"
+    )
+    @Guard(method = GUARD_ONLY_ONE_FLOATING_ACTION_BUTTON_PER_PAGE_OR_FORM)
+    public ValidationRule onlyOneFloatingActionButtonPerPageOrForm() {
+        return (element, ctx) -> {
+            ActionGroup self = (ActionGroup) element;
+
+            boolean hasOther = EsmUtils.getAllActionGroupsOfContainer(self.getRoot())
+                .stream()
+                .filter(ag -> ag != self)
+                .anyMatch(ag -> ag.isIsFloatingActionButton());
+
+            if (hasOther) {
+                return ValidationResult.fail(
+                    "Only one ActionGroup can have isFloatingActionButton set per page/form. (" +
+                        self.getFQName() +
+                        ")"
+                );
+            }
+            return ValidationResult.pass();
+        };
+    }
+
+    public boolean guardOnlyOneFloatingActionButtonPerPageOrForm(
+        EObject element,
+        hu.blackbelt.judo.meta.esm.validation.core.ValidationContext ctx
+    ) {
+        ActionGroup self = (ActionGroup) element;
+        return self.isIsFloatingActionButton();
     }
 }

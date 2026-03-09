@@ -7,6 +7,7 @@ import hu.blackbelt.judo.meta.esm.ui.DataField;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Constraint;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Critique;
 import hu.blackbelt.judo.meta.esm.validation.annotation.Guard;
+import hu.blackbelt.judo.meta.esm.validation.annotation.Satisfies;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationResult;
 import hu.blackbelt.judo.meta.esm.validation.core.ValidationRule;
 import org.eclipse.emf.ecore.EObject;
@@ -19,6 +20,10 @@ public class DataFieldValidations {
     // ==================== Constraint Name Constants ====================
     public static final String CONSTRAINT_DATA_FEATURE_IS_VALID =
         "DataFeatureIsValid";
+    public static final String CONSTRAINT_DATA_FIELD_MEMBER_IS_RESOLVABLE =
+        "DataFieldMemberIsResolvable";
+    public static final String CONSTRAINT_DATA_FIELD_MEMBER_HAS_DATA_TYPE =
+        "DataFieldMemberHasDataType";
 
     // ==================== Critique Name Constants ====================
     public static final String CRITIQUE_BINARY_DATA_FIELD_HAS_LABEL_OR_ICON =
@@ -27,6 +32,8 @@ public class DataFieldValidations {
     // ==================== Guard Method Name Constants ====================
     public static final String GUARD_DATA_FEATURE_IS_VALID =
         "guardDataFeatureIsValid";
+    public static final String GUARD_DATA_FIELD_MEMBER_HAS_DATA_TYPE =
+        "guardDataFieldMemberHasDataType";
     public static final String GUARD_BINARY_DATA_FIELD_HAS_LABEL_OR_ICON =
         "guardBinaryDataFieldHasLabelOrIcon";
 
@@ -71,6 +78,59 @@ public class DataFieldValidations {
             self.getDataFeature().getMember() != null &&
             self.getRoot() != null &&
             self.getRoot().eContainer() != null
+        );
+    }
+
+    @Constraint(
+        name = CONSTRAINT_DATA_FIELD_MEMBER_IS_RESOLVABLE,
+        message = "DataField dataFeature cannot be resolved to a member"
+    )
+    public ValidationRule dataFieldMemberIsResolvable() {
+        return (element, ctx) -> {
+            DataField self = (DataField) element;
+
+            if (self.getDataFeature().getMember() == null) {
+                return ValidationResult.fail(
+                    "DataField: " +
+                        self.getFQName() +
+                        " dataFeature cannot be resolved to a member."
+                );
+            }
+            return ValidationResult.pass();
+        };
+    }
+
+    @Constraint(
+        name = CONSTRAINT_DATA_FIELD_MEMBER_HAS_DATA_TYPE,
+        message = "DataField member has no data type defined"
+    )
+    @Guard(method = GUARD_DATA_FIELD_MEMBER_HAS_DATA_TYPE)
+    @Satisfies(constraints = CONSTRAINT_DATA_FIELD_MEMBER_IS_RESOLVABLE)
+    public ValidationRule dataFieldMemberHasDataType() {
+        return (element, ctx) -> {
+            DataField self = (DataField) element;
+
+            if (self.getDataFeature().getMember().getDataType() == null) {
+                return ValidationResult.fail(
+                    "DataField: " +
+                        self.getFQName() +
+                        " member (" +
+                        self.getDataFeature().getMember().getName() +
+                        ") has no data type defined."
+                );
+            }
+            return ValidationResult.pass();
+        };
+    }
+
+    public boolean guardDataFieldMemberHasDataType(
+        EObject element,
+        hu.blackbelt.judo.meta.esm.validation.core.ValidationContext ctx
+    ) {
+        DataField self = (DataField) element;
+        return (
+            self.getDataFeature() != null &&
+            self.getDataFeature().getMember() != null
         );
     }
 

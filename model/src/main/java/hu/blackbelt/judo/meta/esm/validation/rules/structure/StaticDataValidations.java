@@ -33,7 +33,7 @@ public class StaticDataValidations {
     private Collection<StaticData> getAllStaticDataElements(
         hu.blackbelt.judo.meta.esm.validation.core.ValidationContext ctx
     ) {
-        return EsmUtils.getAllContents(ctx.getResourceSet(), StaticData.class);
+        return ctx.getAllInstances(StaticData.class);
     }
 
     // ==================== Name Uniqueness ====================

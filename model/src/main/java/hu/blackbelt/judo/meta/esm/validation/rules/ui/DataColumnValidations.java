@@ -18,6 +18,8 @@ import org.eclipse.emf.ecore.EObject;
 public class DataColumnValidations {
 
     // ==================== Constraint Name Constants ====================
+    public static final String CONSTRAINT_DATA_COLUMN_MEMBER_IS_RESOLVABLE =
+        "DataColumnMemberIsResolvable";
     public static final String CONSTRAINT_DATA_FEATURE_IN_TABLE_IS_VALID =
         "DataFeatureInTableIsValid";
     public static final String CONSTRAINT_DATA_FEATURE_IN_TABLE_REFERENCE_IS_VALID =
@@ -28,12 +30,42 @@ public class DataColumnValidations {
         "DataColumnHasLabel";
 
     // ==================== Guard Method Name Constants ====================
+    public static final String GUARD_DATA_COLUMN_MEMBER_IS_RESOLVABLE =
+        "guardDataColumnMemberIsResolvable";
     public static final String GUARD_DATA_FEATURE_IN_TABLE_IS_VALID =
         "guardDataFeatureInTableIsValid";
     public static final String GUARD_DATA_FEATURE_IN_TABLE_REFERENCE_IS_VALID =
         "guardDataFeatureInTableReferenceIsValid";
     public static final String GUARD_DATA_COLUMN_HAS_LABEL =
         "guardDataColumnHasLabel";
+
+    @Constraint(
+        name = CONSTRAINT_DATA_COLUMN_MEMBER_IS_RESOLVABLE,
+        message = "DataColumn dataFeature cannot be resolved to a member"
+    )
+    @Guard(method = GUARD_DATA_COLUMN_MEMBER_IS_RESOLVABLE)
+    public ValidationRule dataColumnMemberIsResolvable() {
+        return (element, ctx) -> {
+            DataColumn self = (DataColumn) element;
+
+            if (self.getDataFeature().getMember() == null) {
+                return ValidationResult.fail(
+                    "DataColumn: " +
+                        self.getFQName() +
+                        " dataFeature cannot be resolved to a member."
+                );
+            }
+            return ValidationResult.pass();
+        };
+    }
+
+    public boolean guardDataColumnMemberIsResolvable(
+        EObject element,
+        hu.blackbelt.judo.meta.esm.validation.core.ValidationContext ctx
+    ) {
+        DataColumn self = (DataColumn) element;
+        return self.getDataFeature() != null;
+    }
 
     @Constraint(
         name = CONSTRAINT_DATA_FEATURE_IN_TABLE_IS_VALID,
