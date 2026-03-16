@@ -327,6 +327,18 @@ Widget names SHALL be unique within their immediate container.
 - **GIVEN** a Widget in a Container
 - **THEN** its name SHALL be unique among all widgets in the same container (EVL: `WidgetNameIsUniqueInContainer`)
 
+### Requirement: Group
+The `Group` EClass SHALL extend `Container` and `Component`, providing a grouping container for UI elements.
+
+#### Attributes
+| Attribute | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `collapsible` | EBoolean | false | Whether the group content can be collapsed by the user |
+
+#### Scenario: Group has collapsible attribute
+- **WHEN** a `ui::Group` instance exists in the model
+- **THEN** it SHALL have a `collapsible` structural feature of type `EBoolean` with default `false`
+
 ### Requirement: SwitchView (tabs/stepper)
 The `SwitchView` abstract class SHALL represent a container that shows one child Group at a time, either as tabs (`TabBar`) or wizard steps (`Stepper`).
 

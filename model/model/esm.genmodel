@@ -786,6 +786,7 @@
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/ActionGroupAlignment/BOTTOM_RIGHT"/>
       </genEnums>
       <genClasses ecoreClass="esm.ecore#//ui/Group">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Group/collapsible"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Group/getDisplayLabel" body="String label = this.getEffectiveLabel();&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL) label = label + &quot; (H)&quot;;&#xA;if (this.getLayout() == hu.blackbelt.judo.meta.esm.ui.Layout.VERTICAL) label = label + &quot; (V)&quot;;&#xA;return label;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Group/getContainerLayout" body="if (this.eContainer() instanceof hu.blackbelt.judo.meta.esm.ui.Container) return ((hu.blackbelt.judo.meta.esm.ui.Container)this.eContainer()).getEffectiveLayout();&#xA;return hu.blackbelt.judo.meta.esm.ui.Layout.HORIZONTAL;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Group/getContainerAlign" body="if (this.eContainer() instanceof hu.blackbelt.judo.meta.esm.ui.Container) return ((hu.blackbelt.judo.meta.esm.ui.Container)this.eContainer()).getEffectiveAlign();&#xA;return hu.blackbelt.judo.meta.esm.ui.Align.STRETCH;"/>
