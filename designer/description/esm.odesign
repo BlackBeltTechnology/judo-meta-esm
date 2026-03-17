@@ -22610,7 +22610,7 @@
                 domainClass="ui::Group"
                 semanticCandidateExpression="var:self"
                 preconditionExpression="aql:true"
-                groups="//@extensions.7/@categories.1/@groups.0"
+                groups="//@extensions.7/@categories.1/@groups.0 //@extensions.7/@categories.5/@groups.1"
                 extends="//@extensions.7/@categories.0/@pages.0"
             />
       <pages
@@ -22658,6 +22658,36 @@
                         labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']"
                         labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"
                     />
+        </controls>
+      </groups>
+      <groups
+                name="Group::CollapsibleProperties"
+                labelExpression="Group properties"
+                domainClass="ui::Group"
+                semanticCandidateExpression="var:self"
+            >
+        <controls
+                    xsi:type="properties:RadioDescription"
+                    name="Group::CollapsibleProperties::Collapsible"
+                    labelExpression="Collapsible:"
+                    helpExpression="Sets if the group content can be collapsed by the user."
+                    valueExpression="aql:self.collapsible"
+                    candidatesExpression="aql:Sequence{true, false}"
+                    candidateDisplayExpression="aql:self.toBooleanLabel(candidate) "
+                >
+          <initialOperation>
+            <firstModelOperations
+                            xsi:type="tool_1:SetValue"
+                            featureName="collapsible"
+                            valueExpression="var:newValue"
+                        />
+          </initialOperation>
+          <style
+                        labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']"
+                        labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"
+                    >
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
         </controls>
       </groups>
     </categories>
