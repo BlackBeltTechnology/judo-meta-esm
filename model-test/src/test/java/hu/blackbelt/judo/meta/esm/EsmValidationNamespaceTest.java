@@ -152,6 +152,72 @@ public class EsmValidationNamespaceTest {
                 + "with an English letter or a digit: string_"), null);
     }
 
+    // namedElement.evl — root Model name (JNG-6395)
+
+    private void runModelNameTest(String modelName, String expectedError) throws Exception {
+        Model m = ModelBuilder.create().withName(modelName).build();
+        esmModel.addContent(m);
+        runEpsilon(ImmutableList.of(expectedError),
+                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+    }
+
+    @Test
+    public void testModelNameLastCharacterCannotBeUnderscore() throws Exception {
+        log.info("Testing constraint: NamedElementNameLastCharacterCannotBeUnderscore on root Model");
+        runModelNameTest("Action_group_test_",
+                "NamedElementNameLastCharacterCannotBeUnderscore|Named element's name must end "
+                        + "with an English letter or a digit: Action_group_test_");
+    }
+
+    @Test
+    public void testModelNameContainsValidCharactersHyphen() throws Exception {
+        log.info("Testing constraint: NamedElementNameContainsValidCharacters on root Model (hyphen)");
+        runModelNameTest("Action-group-test",
+                "NamedElementNameContainsValidCharacters|Named element's name can only contain "
+                        + "English letters (A-Z, a-z), digits (0-9) and underscore characters (_): Action-group-test");
+    }
+
+    @Test
+    public void testModelNameFirstCharacterMustBeALetterDigit() throws Exception {
+        log.info("Testing constraint: NamedElementNameFirstCharacterMustBeALetter on root Model (leading digit)");
+        runModelNameTest("123ActionGroupTest",
+                "NamedElementNameFirstCharacterMustBeALetter|Named element's name must start "
+                        + "with an English letter: 123ActionGroupTest");
+    }
+
+    @Test
+    public void testModelNameFirstCharacterMustBeALetterUnderscore() throws Exception {
+        log.info("Testing constraint: NamedElementNameFirstCharacterMustBeALetter on root Model (leading underscore)");
+        runModelNameTest("_ActionGroupTest",
+                "NamedElementNameFirstCharacterMustBeALetter|Named element's name must start "
+                        + "with an English letter: _ActionGroupTest");
+    }
+
+    @Test
+    public void testModelNameCannotContainSubsequentUnderscores() throws Exception {
+        log.info("Testing constraint: NamedElementNameCannotContainSubsequentUnderscores on root Model");
+        runModelNameTest("Action__group__test",
+                "NamedElementNameCannotContainSubsequentUnderscores|Named element's name cannot contain "
+                        + "two subsequent underscore characters: Action__group__test");
+    }
+
+    @Test
+    public void testModelNameContainsValidCharactersDot() throws Exception {
+        log.info("Testing constraint: NamedElementNameContainsValidCharacters on root Model (dot)");
+        runModelNameTest("Action.group.test",
+                "NamedElementNameContainsValidCharacters|Named element's name can only contain "
+                        + "English letters (A-Z, a-z), digits (0-9) and underscore characters (_): Action.group.test");
+    }
+
+    @Test
+    public void testModelNameValid() throws Exception {
+        log.info("Testing valid root Model name produces no naming diagnostics");
+        Model m = ModelBuilder.create().withName("ActionGroupTest").build();
+        esmModel.addContent(m);
+        runEpsilon(null,
+                ImmutableList.of("AtLeastOneActorIsDefined|At least one Actor should be defined."));
+    }
+
     @Test
     public void testNamedElementHasContainer() throws Exception {
         log.info("Testing constraint: NamedElementHasContainer");
