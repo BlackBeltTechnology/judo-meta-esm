@@ -1,0 +1,11 @@
+# `generator-maven-plugin/src/main/java/hu/blackbelt/judo/meta/esm/generator/maven/plugin` — Maven goals driving `EsmGenerator`
+
+| File | Purpose |
+|---|---|
+| `AbstractEsmProjectMojo.java` | Base Mojo every goal here extends. `execute()` installs the context `URLClassLoader`, loads the `esm` model, and delegates to abstract `performExecutionOnEsmParameters`/`provideUriMap`/`getDestination`. → see `AbstractEsmProjectMojo.AGENTS.md` |
+| `EsmCreateMojo.java` | Goal `create` (`requiresProject = false`) — seeds `<modelDirectory>/<modelName>.model` from bundled `DefaultModel.model`, then generates a fullstack project. Requires an existing `versionProperties` file. → see `EsmCreateMojo.AGENTS.md` |
+| `EsmProjectCalculateChecksumMojo.java` | Goal `checksum`, phase `generate-resources` — calls `EsmGenerator.recalculateChecksumForDirectory` so hand-edited generated files are re-baselined and stop failing `validateChecksum`. `provideUriMap()` returns `null` (no template resolution); writes under `destination`, default `${project.basedir}`. |
+| `EsmProjectCleanMojo.java` | Goal `clean`, phase `clean` — calls `EsmGenerator.cleanGeneratedFromChecksumInDirectory`, deleting only files whose recorded checksum still matches, so modified files survive. `provideUriMap()` returns `null`; operates on `destination`, default `${project.basedir}`. |
+| `EsmProjectGenerateMojo.java` | Goal `generate`, phase `generate-resources` — main code-generation goal. Resolves template `uris`, collects `@TemplateHelper` classes, layers template variables by `variablePrecedence`, runs `EsmGenerator.generateToDirectory`. → see `EsmProjectGenerateMojo.AGENTS.md` |
+| `EsmProjectResetChecksumMojo.java` | Goal `resetChecksum`, phase `clean` — calls `EsmGenerator.resetChecksumsInDirectory`, discarding the stored checksum registry so the next `generate` overwrites every generated file unconditionally. `provideUriMap()` returns `null`; operates on `destination`, default `${project.basedir}`. |
+| `EsmProjectSynchronizeGitignoreMojo.java` | Goal `synchronizeGitignore`, phase `process-resources` — calls `EsmGenerator.synchronizeGitignoreInDirectory(parameter, ignoredFiles)` so generated artifacts stay untracked. Only the `ignoredFiles` parameter list is added; `provideUriMap()` returns `null`; operates on `destination`, default `${project.basedir}`. |
