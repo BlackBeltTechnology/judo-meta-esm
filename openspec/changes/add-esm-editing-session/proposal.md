@@ -49,7 +49,10 @@ call them, so new behaviour is added as new functions that build on the existing
   - `merge(base, mine, theirs)`: the git merge driver loads the common ancestor and the two
     worktree states, applies all non-conflicting changes from `theirs` to `mine`, and returns
     real conflicts. The merge is state-based; transactions are not replayed.
-- Dependencies: `org.eclipse.emf.transaction` and `org.eclipse.emf.compare` (core only).
+- Existing target-platform bundles reused: `org.eclipse.emf.transaction` and
+  `org.eclipse.emf.compare` (core only), using the same unversioned `Require-Bundle` pattern
+  as the Designer and sibling Judo bundles; no new external package or republished artifact
+  is introduced.
 
 ## Capabilities
 
@@ -68,14 +71,12 @@ None.
 ## Impact
 
 - **Code:** `EsmEditingSession`, `EsmModelCompare` in `model/src/main/java/hu/blackbelt/judo/meta/esm/runtime/`;
-  `model/META-INF/MANIFEST.MF` (`Require-Bundle` for the two new bundles); `model/pom.xml`
-  (Maven dependencies for plain-Maven consumers).
-- **Dependencies:** every user of the `model` bundle gets EMF Transaction (+ `emf.validation`,
-  `emf.edit`, `emf.ecore.change`, about 1 MB) and EMF Compare core (+ Guava, already used,
-  about 0.6 MB). `emf.transaction`, `emf.validation` and `emf.compare` are p2-only: Tycho
-  resolves them from the p2 repositories; plain-Maven consumers need them published to the
-  BlackBelt Maven repository.
-- **Tests:** `model-test/.../EsmEditingSessionTest.java`, `EsmModelCompareTest.java`.
+  `model/META-INF/MANIFEST.MF` (`Require-Bundle` for the two existing target-platform bundles).
+- **Dependencies:** every user of the `model` bundle uses the EMF Transaction and EMF Compare
+  bundles already supplied by the configured `judo-epp-commons` p2 target. They are required
+  without guessed version ranges; no external package is added or republished.
+- **Tests:** `model-eclipse-test/.../EsmEditingSessionTest.java` runs under Tycho;
+  `model-test/.../EsmModelCompareTest.java` covers state comparison.
 - **Consumers:** judo-model-cli runs each command as one `execute`, uses `undo` for
   `--dry-run` (it requires a comment per command, e.g. `-m`), saves the resulting model state,
   commits it to git with the transaction comments (intent) and `summarize` (what changed), and

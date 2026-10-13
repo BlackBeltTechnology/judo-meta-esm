@@ -97,13 +97,22 @@ throws `EsmEditingSession.ValidationException` with the EVL messages. Whole-mode
 (seconds on large models), so the CLI can leave it off and validate before save instead.
 
 ### D6. Dependencies
-`MANIFEST.MF` `Require-Bundle`: `org.eclipse.emf.transaction`, `org.eclipse.emf.compare`.
-Tycho resolves them from the existing `judo-epp-commons` p2 repository, which already ships EMF
-Compare and EMF Transaction (task 1.1 checks this; otherwise the Eclipse release p2 repository
-is added to the root `pom.xml`). For plain-Maven consumers `model/pom.xml` declares them as
-Maven dependencies; `emf.edit` and `emf.ecore.change` come from Maven Central,
-`emf.transaction`, `emf.validation` and `emf.compare` must be available in the BlackBelt Maven
-repository (published separately, pinned versions). The `osgi` bundle imports the new packages.
+`model/META-INF/MANIFEST.MF` reuses `org.eclipse.emf.transaction` and
+`org.eclipse.emf.compare` from the configured `judo-epp-commons` target. Both are unversioned
+`Require-Bundle` entries, matching the existing `designer` bundle and sibling Judo Sirius
+bundles. Their transitive requirements are resolved by Tycho from the same target platform.
+No external package, copied jar, vendored source, republished Maven artifact, additional
+repository, explicit Equinox dependency, or guessed bundle-version range is introduced.
+
+Tests that execute EMF Transaction run in the `model-eclipse-test` Tycho
+`eclipse-test-plugin`, matching sibling Sirius test modules. They do not mix signed p2 bundles
+with the existing plain-Maven `model-test` Surefire classpath.
+
+The `osgi` compatibility bundle keeps its imports of Eclipse Core Runtime, EMF Transaction and
+EMF Compare optional. This preserves installation in the existing Karaf feature, which does not
+provision those p2-only bundles. Existing ESM APIs remain available there; callers may use
+`EsmEditingSession` or `EsmModelCompare` in OSGi only when their runtime explicitly supplies the
+corresponding Eclipse bundles. The Eclipse/Designer target supplies them normally.
 
 ### D7. `EsmModelCompare`
 - `diff(Resource older, Resource newer)` → EMF Compare `Comparison` (2-way, default match
@@ -133,13 +142,38 @@ record intent in each branch's git commit messages; git retains those comments i
 merged model state and the branch commit history together provide versioning and traceability.
 
 ### D8. Tests on the shared fixture
-`EsmEditingSessionTest` and `EsmModelCompareTest` in `model-test`, using `EsmTestFixture`;
-byte comparison of saved resources for exact undo/redo.
+`EsmEditingSessionTest` runs in the `model-eclipse-test` Tycho test plug-in with a copy of the
+shared fixture so EMF Transaction executes in a coherent OSGi runtime. `EsmModelCompareTest`
+runs in `model-test` using `EsmTestFixture`. Session tests use byte comparison of saved
+resources for exact undo/redo; compare tests save and reload the merged resource and assert
+that no unresolved proxy remains.
+
+### D9. CLI and git integration contract
+The model library owns editing and state comparison; the CLI owns files and git operations:
+
+1. The CLI loads the working-copy model and wraps each user command in
+   `EsmEditingSession.execute(comment, work)`. `getComments()` supplies the **intent** section
+   of the git commit message. A failed or dry-run command is rolled back/undone and is not saved.
+2. Before committing, the CLI loads the previous committed `.model` state independently and
+   calls `EsmModelCompare.diff(previous, working)` followed by `summarize`. Those lines supply
+   the **change** section of the commit message. The CLI validates and saves the working model,
+   commits the `.model` file, then calls `flush()` or closes the session.
+3. A git merge driver obtains the merge-base, ours and theirs `.model` blobs from git, loads
+   them as three independent resources, and calls `EsmModelCompare.merge(base, mine, theirs)`.
+   On success it validates and saves `mine`; on REAL conflicts it reports `MergeResult.conflicts`
+   and leaves the conflicting mine values unchanged for the caller to handle.
+
+Transaction commands and comments are never serialized, replayed or used as merge input. There
+is no transaction journal, model-owned git commit operation or sidecar history file. Git commits
+are the durable model versions and stable `xmi:id` values connect elements across those states.
 
 ## Risks / Trade-offs
 
-- **[Risk] Every `model` consumer gets ~1.6 MB more dependencies,** two of them p2-only.
-  → Accepted with D1; publishing to the BlackBelt Maven repository is a prerequisite for the CLI.
+- **[Trade-off] The model bundle now requires two existing target-platform bundles.**
+  → Accepted with D1; they are resolved from `judo-epp-commons` using the repository's
+  established unversioned `Require-Bundle` pattern, with no new dependency source. The Karaf
+  compatibility bundle marks their package imports optional because its existing feature does
+  not provision p2-only Eclipse bundles.
 - **[Risk] Write transactions are exclusive.** Code that changes the ResourceSet outside
   `execute` (e.g. `Resource.setURI`, loading resources) fails once a session exists.
   → `EsmEditingSession.run(Runnable)` for non-undoable changes (unprotected/`runExclusive`

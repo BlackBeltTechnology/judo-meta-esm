@@ -7969,6 +7969,58 @@ public class EsmUtils {
     }
 
     /**
+     * Deletes an element with {@link #delete(EObject)}, then clears references to every object
+     * that the typed delete detached as a side effect. Existing delete behaviour is unchanged;
+     * programmatic clients that need to save immediately after a delete should use this method.
+     *
+     * @param element the element to delete
+     */
+    public static void deleteAndCleanUp(EObject element) {
+        Resource resource = element.eResource();
+        EObject root = EcoreUtil.getRootContainer(element);
+        List<EObject> before = new ArrayList<>();
+        if (resource != null && resource.getResourceSet() != null) {
+            resource.getResourceSet().getAllContents().forEachRemaining(notifier -> {
+                if (notifier instanceof EObject) {
+                    before.add((EObject) notifier);
+                }
+            });
+        } else if (resource != null) {
+            resource.getAllContents().forEachRemaining(before::add);
+        } else {
+            before.add(root);
+            root.eAllContents().forEachRemaining(before::add);
+        }
+
+        delete(element);
+
+        List<EObject> detached = before.stream()
+            .filter(candidate -> !candidate.eIsProxy())
+            .filter(candidate -> resource != null
+                ? candidate.eResource() == null
+                : EcoreUtil.getRootContainer(candidate) != root)
+            .collect(Collectors.toList());
+        if (detached.isEmpty()) {
+            return;
+        }
+
+        Map<EObject, Collection<EStructuralFeature.Setting>> leftovers;
+        if (resource != null && resource.getResourceSet() != null) {
+            leftovers = EcoreUtil.UsageCrossReferencer.findAll(detached, resource.getResourceSet());
+        } else if (resource != null) {
+            leftovers = EcoreUtil.UsageCrossReferencer.findAll(detached, resource);
+        } else {
+            leftovers = EcoreUtil.UsageCrossReferencer.findAll(detached, root);
+        }
+        leftovers.forEach((target, settings) -> settings.forEach(setting -> {
+            EStructuralFeature feature = setting.getEStructuralFeature();
+            if (feature.isChangeable() && !feature.isDerived() && !feature.isTransient()) {
+                EcoreUtil.remove(setting, target);
+            }
+        }));
+    }
+
+    /**
      * Moves an element to another position in the list that contains it.
      *
      * @param element the element
