@@ -16,6 +16,8 @@ package hu.blackbelt.judo.meta.esm;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import hu.blackbelt.judo.meta.esm.namespace.Model;
@@ -160,6 +162,266 @@ class EsmModelCompareTest {
         assertEquals("RackUnit", entity(versions.mine, "RackUnit").getName());
     }
 
+    @Test
+    void conflictingRenamesHaveStructuredDetails() throws Exception {
+        Versions versions = versions();
+        EntityType mineRack = entity(versions.mine, "Rack");
+        mineRack.setName("RackUnit");
+        entity(versions.theirs, "Rack").setName("Shelf");
+
+        EsmModelCompare.MergeResult result = EsmModelCompare.merge(
+            versions.base.getResource(),
+            versions.mine.getResource(),
+            versions.theirs.getResource()
+        );
+
+        assertEquals(1, result.details().size(), result.details().toString());
+        EsmModelCompare.MergeConflict conflict = result.details().get(0);
+        assertEquals(EsmModelCompare.MergeConflictKind.CHANGE_CHANGE, conflict.kind());
+        assertEquals("name", conflict.feature());
+        assertEquals("Rack", conflict.baseValue());
+        assertEquals("RackUnit", conflict.mineValue());
+        assertEquals("Shelf", conflict.theirsValue());
+        assertSame(mineRack, conflict.mineElement());
+        assertEquals("Shelf", ((EntityType) conflict.theirsElement()).getName());
+        assertFalse(conflict.applied());
+        assertEquals(result.conflicts().get(0), conflict.summary());
+    }
+
+    @Test
+    void deleteInMineVersusChangeInTheirsIsDeleteChange() throws Exception {
+        Versions versions = versions();
+        EsmUtils.deleteAndCleanUp(entity(versions.mine, "Item"));
+        entity(versions.theirs, "Item").setName("Thing");
+
+        EsmModelCompare.MergeResult result = EsmModelCompare.merge(
+            versions.base.getResource(),
+            versions.mine.getResource(),
+            versions.theirs.getResource()
+        );
+
+        assertEquals(1, result.details().size(), result.details().toString());
+        EsmModelCompare.MergeConflict conflict = result.details().get(0);
+        assertEquals(EsmModelCompare.MergeConflictKind.DELETE_CHANGE, conflict.kind());
+        assertNull(conflict.mineElement());
+        assertEquals("Thing", ((EntityType) conflict.theirsElement()).getName());
+        assertEquals("Item", ((EntityType) conflict.baseElement()).getName());
+        assertTrue(pkg(versions.mine, "core").getElements().stream()
+            .noneMatch(element -> "Item".equals(element.getName()) || "Thing".equals(element.getName())));
+    }
+
+    @Test
+    void changeInMineVersusDeleteInTheirsIsChangeDelete() throws Exception {
+        Versions versions = versions();
+        entity(versions.mine, "Item").setName("Thing");
+        EsmUtils.deleteAndCleanUp(entity(versions.theirs, "Item"));
+
+        EsmModelCompare.MergeResult result = EsmModelCompare.merge(
+            versions.base.getResource(),
+            versions.mine.getResource(),
+            versions.theirs.getResource()
+        );
+
+        assertEquals(1, result.details().size(), result.details().toString());
+        EsmModelCompare.MergeConflict conflict = result.details().get(0);
+        assertEquals(EsmModelCompare.MergeConflictKind.CHANGE_DELETE, conflict.kind());
+        assertNull(conflict.theirsElement());
+        assertEquals("Thing", ((EntityType) conflict.mineElement()).getName());
+        assertEquals("Thing", entity(versions.mine, "Thing").getName());
+    }
+
+    @Test
+    void preferTheirsAppliesConflictingRename() throws Exception {
+        Versions versions = versions();
+        entity(versions.mine, "Rack").setName("RackUnit");
+        entity(versions.theirs, "Rack").setName("Shelf");
+
+        EsmModelCompare.MergeResult result = EsmModelCompare.merge(
+            versions.base.getResource(),
+            versions.mine.getResource(),
+            versions.theirs.getResource(),
+            EsmModelCompare.Prefer.THEIRS
+        );
+
+        assertFalse(result.hasConflicts(), result.conflicts().toString());
+        assertEquals(1, result.details().size());
+        assertTrue(result.details().get(0).applied());
+        assertEquals("Shelf", entity(versions.mine, "Shelf").getName());
+    }
+
+    @Test
+    void preferTheirsRestoresElementDeletedInMine() throws Exception {
+        Versions versions = versions();
+        EsmUtils.deleteAndCleanUp(entity(versions.mine, "Item"));
+        entity(versions.theirs, "Item").setName("Thing");
+
+        EsmModelCompare.MergeResult result = EsmModelCompare.merge(
+            versions.base.getResource(),
+            versions.mine.getResource(),
+            versions.theirs.getResource(),
+            EsmModelCompare.Prefer.THEIRS
+        );
+
+        assertFalse(result.hasConflicts(), result.conflicts().toString());
+        assertEquals("Thing", entity(versions.mine, "Thing").getName());
+        assertEquals(0, unresolvedProxyCount(versions.mine.getResource()));
+    }
+
+    @Test
+    void preferTheirsDeletesElementChangedInMine() throws Exception {
+        Versions versions = versions();
+        entity(versions.mine, "Item").setName("Thing");
+        EsmUtils.deleteAndCleanUp(entity(versions.theirs, "Item"));
+
+        EsmModelCompare.MergeResult result = EsmModelCompare.merge(
+            versions.base.getResource(),
+            versions.mine.getResource(),
+            versions.theirs.getResource(),
+            EsmModelCompare.Prefer.THEIRS
+        );
+
+        assertFalse(result.hasConflicts(), result.conflicts().toString());
+        assertTrue(pkg(versions.mine, "core").getElements().stream()
+            .noneMatch(element -> "Item".equals(element.getName()) || "Thing".equals(element.getName())));
+    }
+
+    @Test
+    void deletedAttributeVersusChangedFeatureIsDeleteChange() throws Exception {
+        // EMF Compare treats "deleted vs. changed to the default value" as compatible; the merge
+        // reports it, because the other side's edit would otherwise vanish silently.
+        Versions versions = versionsWithAttribute();
+        EsmUtils.deleteAndCleanUp(entity(versions.mine, "Rack").getAttributes().get(0));
+        entity(versions.theirs, "Rack").getAttributes().get(0).setRequired(false);
+
+        EsmModelCompare.MergeResult result = EsmModelCompare.merge(versions.base.getResource(),
+            versions.mine.getResource(), versions.theirs.getResource());
+
+        assertEquals(1, result.details().size(), "theirs' change on mine's deleted attribute must conflict: "
+            + result.details() + " merged=" + result.mergedChangeCount());
+        assertEquals(EsmModelCompare.MergeConflictKind.DELETE_CHANGE, result.details().get(0).kind());
+    }
+
+    @Test
+    void changedAttributeVersusDeleteInTheirsIsChangeDeleteAndKeepsMine() throws Exception {
+        Versions versions = versionsWithAttribute();
+        entity(versions.mine, "Rack").getAttributes().get(0).setRequired(false);
+        EsmUtils.deleteAndCleanUp(entity(versions.theirs, "Rack").getAttributes().get(0));
+
+        EsmModelCompare.MergeResult result = EsmModelCompare.merge(versions.base.getResource(),
+            versions.mine.getResource(), versions.theirs.getResource());
+
+        assertEquals(1, result.details().size(), result.details().toString());
+        assertEquals(EsmModelCompare.MergeConflictKind.CHANGE_DELETE, result.details().get(0).kind());
+        assertEquals(1, entity(versions.mine, "Rack").getAttributes().size(), "mine keeps its changed attribute");
+    }
+
+    @Test
+    void implicitDeleteChangeTakeTheirsRestoresTheElement() throws Exception {
+        Versions versions = versionsWithAttribute();
+        EsmUtils.deleteAndCleanUp(entity(versions.mine, "Rack").getAttributes().get(0));
+        entity(versions.theirs, "Rack").getAttributes().get(0).setRequired(false);
+
+        EsmModelCompare.MergeResult result = EsmModelCompare.merge(versions.base.getResource(),
+            versions.mine.getResource(), versions.theirs.getResource(), EsmModelCompare.Prefer.THEIRS);
+
+        assertFalse(result.hasConflicts());
+        assertEquals(1, entity(versions.mine, "Rack").getAttributes().size());
+        assertFalse(entity(versions.mine, "Rack").getAttributes().get(0).isRequired());
+        assertEquals("String", entity(versions.mine, "Rack").getAttributes().get(0).getDataType().getName(),
+            "own references the delete had unset are restored too");
+        hu.blackbelt.judo.meta.esm.structure.DataMember restored =
+            (hu.blackbelt.judo.meta.esm.structure.DataMember) entity(versions.mine, "Rack").getAttributes().get(0);
+        assertSame(restored, restored.getBinding());
+        EsmModelCompare.MergeResult again = EsmModelCompare.merge(versions.base.getResource(),
+            versions.mine.getResource(), versions.theirs.getResource());
+        assertEquals(0, again.mergedChangeCount());
+        assertFalse(again.hasConflicts(), again.conflicts().toString());
+    }
+
+    @Test
+    void takeTheirsOnDeleteChangeAlsoRestoresReferencesMineCleanedUp() throws Exception {
+        EsmTestFixture fixture = new EsmTestFixture();
+        EntityType rack = EsmTestFixture.entity(fixture.core, "Rack");
+        EsmTestFixture.mappedTo(fixture.api, "RackInfo", rack);
+        byte[] state = save(fixture.esmModel);
+        Versions versions = new Versions(load(state, "urn:esm.base"), load(state, "urn:esm.mine"), load(state, "urn:esm.theirs"));
+        EsmUtils.deleteAndCleanUp(entity(versions.mine, "Rack"));
+        assertNull(transferObject(versions.mine, "RackInfo").getMappedEntity(), "cleanup unset the mapping");
+        entity(versions.theirs, "Rack").setName("Shelf");
+
+        EsmModelCompare.MergeResult result = EsmModelCompare.merge(versions.base.getResource(),
+            versions.mine.getResource(), versions.theirs.getResource(), EsmModelCompare.Prefer.THEIRS);
+
+        assertFalse(result.hasConflicts());
+        assertSame(entity(versions.mine, "Shelf"), transferObject(versions.mine, "RackInfo").getMappedEntity());
+        assertEquals(0, unresolvedProxyCount(versions.mine.getResource()));
+    }
+
+    @Test
+    void bothSidesDeletingTheSameElementIsNoConflict() throws Exception {
+        Versions versions = versionsWithAttribute();
+        EsmModelCompare.MergeResult setup = EsmModelCompare.merge(versions.base.getResource(),
+            versions.mine.getResource(), versions.theirs.getResource());
+        assertFalse(setup.hasConflicts());
+        EsmUtils.deleteAndCleanUp(entity(versions.mine, "Rack"));
+        EsmUtils.deleteAndCleanUp(entity(versions.theirs, "Rack"));
+
+        EsmModelCompare.MergeResult result = EsmModelCompare.merge(versions.base.getResource(),
+            versions.mine.getResource(), versions.theirs.getResource());
+
+        assertTrue(result.details().isEmpty(), result.details().toString());
+    }
+
+    @Test
+    void changesBothSidesAlreadyShareAreNotCounted() throws Exception {
+        Versions versions = versions();
+        entity(versions.theirs, "Rack").setName("Shelf");
+        EsmModelCompare.merge(versions.base.getResource(), versions.mine.getResource(),
+            versions.theirs.getResource());
+
+        EsmModelCompare.MergeResult again = EsmModelCompare.merge(versions.base.getResource(),
+            versions.mine.getResource(), versions.theirs.getResource());
+
+        assertEquals(0, again.mergedChangeCount(), "re-merging an already merged copy changes nothing");
+        assertFalse(again.hasConflicts());
+    }
+
+    @Test
+    void selectedConflictsTakeTheirsOthersKeepMine() throws Exception {
+        Versions versions = versions();
+        entity(versions.mine, "Rack").setName("RackUnit");
+        entity(versions.theirs, "Rack").setName("Shelf");
+        entity(versions.mine, "Item").setName("MineItem");
+        entity(versions.theirs, "Item").setName("TheirItem");
+
+        EsmModelCompare.MergeResult result = EsmModelCompare.merge(
+            versions.base.getResource(),
+            versions.mine.getResource(),
+            versions.theirs.getResource(),
+            conflict -> "Rack".equals(conflict.baseValue())
+        );
+
+        assertEquals(2, result.details().size(), result.details().toString());
+        assertEquals(1, result.conflicts().size(), result.conflicts().toString());
+        assertEquals("Shelf", entity(versions.mine, "Shelf").getName());
+        assertEquals("MineItem", entity(versions.mine, "MineItem").getName());
+        assertTrue(result.details().stream()
+            .anyMatch(c -> "Rack".equals(c.baseValue()) && c.applied()));
+        assertTrue(result.details().stream()
+            .anyMatch(c -> "Item".equals(c.baseValue()) && !c.applied()));
+    }
+
+    private static Versions versionsWithAttribute() throws Exception {
+        EsmTestFixture fixture = new EsmTestFixture();
+        EntityType rack = EsmTestFixture.entity(fixture.core, "Rack");
+        EsmTestFixture.entity(fixture.core, "Item");
+        Primitive string = (Primitive) fixture.types.getElements().stream()
+            .filter(element -> "String".equals(element.getName())).findFirst().orElseThrow();
+        EsmTestFixture.stored(rack, "label", string, true);
+        byte[] state = save(fixture.esmModel);
+        return new Versions(load(state, "urn:esm.base"), load(state, "urn:esm.mine"), load(state, "urn:esm.theirs"));
+    }
+
     private static Versions versions() throws Exception {
         EsmTestFixture fixture = new EsmTestFixture();
         EsmTestFixture.entity(fixture.core, "Rack");
@@ -198,6 +460,13 @@ class EsmModelCompareTest {
 
     private static EntityType entity(EsmModel model, String name) {
         return (EntityType) pkg(model, "core").getElements().stream()
+            .filter(element -> name.equals(element.getName()))
+            .findFirst()
+            .orElseThrow();
+    }
+
+    private static hu.blackbelt.judo.meta.esm.structure.TransferObjectType transferObject(EsmModel model, String name) {
+        return (hu.blackbelt.judo.meta.esm.structure.TransferObjectType) pkg(model, "api").getElements().stream()
             .filter(element -> name.equals(element.getName()))
             .findFirst()
             .orElseThrow();

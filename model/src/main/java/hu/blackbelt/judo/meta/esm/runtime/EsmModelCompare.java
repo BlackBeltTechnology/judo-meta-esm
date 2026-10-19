@@ -48,6 +48,7 @@ import org.eclipse.emf.compare.merge.IMerger;
 import org.eclipse.emf.compare.scope.DefaultComparisonScope;
 import org.eclipse.emf.compare.utils.UseIdentifiers;
 import org.eclipse.emf.ecore.EObject;
+import org.eclipse.emf.ecore.EStructuralFeature;
 import org.eclipse.emf.ecore.resource.Resource;
 
 /**
@@ -56,10 +57,50 @@ import org.eclipse.emf.ecore.resource.Resource;
  */
 public final class EsmModelCompare {
 
-    /** Result of merging {@code theirs} into {@code mine}. */
-    public record MergeResult(int mergedChangeCount, List<String> conflicts) {
+    /** Which side wins a REAL conflict. */
+    public enum Prefer { MINE, THEIRS }
+
+    /** What each side did to the conflicting element. */
+    public enum MergeConflictKind {
+        /** Both sides changed the same feature differently. */
+        CHANGE_CHANGE,
+        /** {@code mine} deleted the element, {@code theirs} changed it. */
+        DELETE_CHANGE,
+        /** {@code mine} changed the element, {@code theirs} deleted it. */
+        CHANGE_DELETE
+    }
+
+    /**
+     * One REAL conflict. Elements are the conflicting element in each state ({@code null} where it
+     * does not exist); values are the feature's values before the merge ({@code EObject}s for
+     * references, lists for multi-valued features). {@code applied} is true when {@code theirs} won.
+     */
+    public record MergeConflict(
+        MergeConflictKind kind,
+        EObject baseElement,
+        EObject mineElement,
+        EObject theirsElement,
+        String feature,
+        Object baseValue,
+        Object mineValue,
+        Object theirsValue,
+        String summary,
+        boolean applied
+    ) {
+    }
+
+    /**
+     * Result of merging {@code theirs} into {@code mine}. {@code conflicts} lists the summaries of
+     * the conflicts left open (mine kept); {@code details} lists every REAL conflict.
+     */
+    public record MergeResult(int mergedChangeCount, List<String> conflicts, List<MergeConflict> details) {
         public MergeResult {
             conflicts = List.copyOf(conflicts);
+            details = List.copyOf(details);
+        }
+
+        public MergeResult(int mergedChangeCount, List<String> conflicts) {
+            this(mergedChangeCount, conflicts, List.of());
         }
 
         public boolean hasConflicts() {
@@ -141,30 +182,216 @@ public final class EsmModelCompare {
      * {@code theirs} are copied into {@code mine}; REAL conflicts are returned and left untouched.
      */
     public static MergeResult merge(Resource base, Resource mine, Resource theirs) {
+        return merge(base, mine, theirs, Prefer.MINE);
+    }
+
+    /**
+     * Three-way merge as {@link #merge(Resource, Resource, Resource)}. With {@link Prefer#THEIRS}
+     * REAL conflicts are resolved for {@code theirs}: mine's conflicting changes are reverted and
+     * theirs' applied. The details always describe the states before the merge.
+     */
+    public static MergeResult merge(Resource base, Resource mine, Resource theirs, Prefer prefer) {
+        requireNonNull(prefer, "prefer");
+        return merge(base, mine, theirs, conflict -> prefer == Prefer.THEIRS);
+    }
+
+    /**
+     * Three-way merge where {@code takeTheirs} decides per REAL conflict (described as before the
+     * merge, {@code applied == false}) whether {@code theirs} wins; the others keep mine.
+     */
+    public static MergeResult merge(Resource base, Resource mine, Resource theirs,
+                                    java.util.function.Predicate<MergeConflict> takeTheirs) {
         requireNonNull(base, "base");
         requireNonNull(mine, "mine");
         requireNonNull(theirs, "theirs");
+        requireNonNull(takeTheirs, "takeTheirs");
 
         Comparison comparison = compare(mine, theirs, base);
-        List<Conflict> realConflicts = comparison.getConflicts().stream()
-            .filter(conflict -> conflict.getKind() == ConflictKind.REAL)
-            .toList();
+        List<List<Diff>> groups = new ArrayList<>();
+        List<String> summaries = new ArrayList<>();
         Set<Diff> conflicted = Collections.newSetFromMap(new IdentityHashMap<>());
-        realConflicts.forEach(conflict -> conflicted.addAll(conflict.getDifferences()));
+        for (Conflict conflict : comparison.getConflicts()) {
+            if (conflict.getKind() == ConflictKind.REAL) {
+                groups.add(conflict.getDifferences());
+                summaries.add(summarizeConflict(conflict));
+                conflicted.addAll(conflict.getDifferences());
+            }
+        }
+        addImplicitDeleteConflicts(comparison, conflicted, groups, summaries);
 
-        List<Diff> mergeable = comparison.getDifferences().stream()
-            .filter(diff -> diff.getSource() == DifferenceSource.RIGHT)
-            .filter(diff -> !conflicted.contains(diff))
-            .toList();
-        if (!mergeable.isEmpty()) {
-            IMerger.Registry registry = IMerger.RegistryImpl.createStandaloneInstance();
-            new BatchMerger(registry).copyAllRightToLeft(mergeable, new BasicMonitor());
+        Set<Diff> taken = Collections.newSetFromMap(new IdentityHashMap<>());
+        List<MergeConflict> details = new ArrayList<>();
+        for (int i = 0; i < groups.size(); i++) {
+            MergeConflict open = describeConflict(groups.get(i), summaries.get(i), false);
+            if (takeTheirs.test(open)) {
+                taken.addAll(groups.get(i));
+                taken.addAll(deleteCleanups(comparison, groups.get(i)));
+                details.add(describeConflict(groups.get(i), summaries.get(i), true));
+            } else {
+                details.add(open);
+            }
         }
 
-        List<String> conflicts = realConflicts.stream()
-            .map(EsmModelCompare::summarizeConflict)
+        // PSEUDO conflict = both sides made the same change: already in mine, nothing to merge.
+        Set<Diff> shared = Collections.newSetFromMap(new IdentityHashMap<>());
+        comparison.getConflicts().stream()
+            .filter(conflict -> conflict.getKind() == ConflictKind.PSEUDO)
+            .forEach(conflict -> shared.addAll(conflict.getDifferences()));
+        List<Diff> mergeable = comparison.getDifferences().stream()
+            .filter(diff -> diff.getSource() == DifferenceSource.RIGHT)
+            .filter(diff -> !conflicted.contains(diff) && !shared.contains(diff))
             .toList();
-        return new MergeResult(mergeable.size(), conflicts);
+        BatchMerger merger = new BatchMerger(IMerger.RegistryImpl.createStandaloneInstance());
+        if (!mergeable.isEmpty()) {
+            merger.copyAllRightToLeft(mergeable, new BasicMonitor());
+        }
+        int merged = mergeable.size();
+        if (!taken.isEmpty()) {
+            // copyRightToLeft on a LEFT diff reverts mine's change; on a RIGHT diff applies theirs.
+            // Containment deletes first: an element deleted in mine must exist again before
+            // theirs' feature changes on it can be applied.
+            List<Diff> conflictDiffs = comparison.getDifferences().stream()
+                .filter(taken::contains)
+                .sorted(java.util.Comparator.comparing(diff -> !isContainmentDelete(diff)))
+                .toList();
+            merger.copyAllRightToLeft(conflictDiffs, new BasicMonitor());
+            merged += (int) conflictDiffs.stream().filter(diff -> diff.getSource() == DifferenceSource.RIGHT).count();
+        }
+
+        List<String> conflicts = details.stream()
+            .filter(conflict -> !conflict.applied())
+            .map(MergeConflict::summary)
+            .toList();
+        return new MergeResult(merged, conflicts, details);
+    }
+
+    /**
+     * The cleanup of a containment delete in {@code group}: same-side changes inside the deleted
+     * subtree (e.g. its dataType unset before removal) and same-side references pointing into it
+     * (e.g. an unset mapping). Reverting the delete reverts these too, or the restored element
+     * comes back incomplete or unreferenced.
+     */
+    private static List<Diff> deleteCleanups(Comparison comparison, List<Diff> group) {
+        List<Diff> out = new ArrayList<>();
+        for (Diff delete : group) {
+            if (!isContainmentDelete(delete)) {
+                continue;
+            }
+            Match deleted = comparison.getMatch(((ReferenceChange) delete).getValue());
+            if (deleted == null) {
+                continue;
+            }
+            Set<Match> subtree = Collections.newSetFromMap(new IdentityHashMap<>());
+            subtree.add(deleted);
+            deleted.getAllSubmatches().forEach(subtree::add);
+            for (Diff diff : comparison.getDifferences()) {
+                if (diff.getSource() != delete.getSource() || group.contains(diff)) {
+                    continue;
+                }
+                boolean inside = subtree.contains(diff.getMatch()); // e.g. unset dataType before removal
+                boolean pointingIn = diff instanceof ReferenceChange change &&
+                    !change.getReference().isContainment() && change.getValue() != null &&
+                    subtree.contains(comparison.getMatch(change.getValue()));
+                if (inside || pointingIn) {
+                    out.add(diff);
+                }
+            }
+        }
+        return out;
+    }
+
+    /**
+     * EMF Compare treats "deleted on one side, changed to the default value on the other" as
+     * compatible (deleting resets every feature) and raises no conflict. For a merge that would
+     * silently drop the other side's edit (or merge theirs' delete over mine's change), so every
+     * containment delete with non-conflicting changes of the other side inside the deleted subtree
+     * becomes one conflict group.
+     */
+    private static void addImplicitDeleteConflicts(Comparison comparison, Set<Diff> conflicted,
+                                                   List<List<Diff>> groups, List<String> summaries) {
+        for (Diff delete : comparison.getDifferences()) {
+            if (!isContainmentDelete(delete) || conflicted.contains(delete)) {
+                continue;
+            }
+            Match deleted = comparison.getMatch(((ReferenceChange) delete).getValue());
+            if (deleted == null) {
+                continue;
+            }
+            List<Diff> group = new ArrayList<>();
+            group.add(delete);
+            List<Match> subtree = new ArrayList<>();
+            subtree.add(deleted);
+            deleted.getAllSubmatches().forEach(subtree::add);
+            for (Match match : subtree) {
+                // Only edits of an element that still exists on the editing side count: when
+                // both sides deleted it, the other side's diffs are just its own cleanup.
+                EObject onOtherSide = delete.getSource() == DifferenceSource.LEFT ? match.getRight() : match.getLeft();
+                if (onOtherSide == null) {
+                    continue;
+                }
+                for (Diff diff : match.getDifferences()) {
+                    if (diff.getSource() != delete.getSource() && !conflicted.contains(diff) && !isContainmentDelete(diff)) {
+                        group.add(diff);
+                    }
+                }
+            }
+            if (group.size() > 1) {
+                conflicted.addAll(group);
+                groups.add(List.copyOf(group));
+                summaries.add(group.stream()
+                    .map(EsmModelCompare::summarizeDifference)
+                    .filter(java.util.Objects::nonNull)
+                    .distinct()
+                    .collect(Collectors.joining(" <> ")));
+            }
+        }
+    }
+
+    private static MergeConflict describeConflict(List<Diff> diffs, String summary, boolean applied) {
+        boolean mineDeleted = diffs.stream().anyMatch(diff ->
+            diff.getSource() == DifferenceSource.LEFT && isContainmentDelete(diff));
+        boolean theirsDeleted = diffs.stream().anyMatch(diff ->
+            diff.getSource() == DifferenceSource.RIGHT && isContainmentDelete(diff));
+        MergeConflictKind kind = mineDeleted ? MergeConflictKind.DELETE_CHANGE
+            : theirsDeleted ? MergeConflictKind.CHANGE_DELETE
+            : MergeConflictKind.CHANGE_CHANGE;
+
+        // The changed element is the match of the first non-delete diff (the deleted element
+        // itself when one side deleted it and the other changed it).
+        Diff change = diffs.stream()
+            .filter(diff -> !isContainmentDelete(diff))
+            .findFirst()
+            .orElse(diffs.get(0));
+        Match match = change.getMatch();
+        EStructuralFeature feature = change instanceof AttributeChange attributeChange
+            ? attributeChange.getAttribute()
+            : change instanceof ReferenceChange referenceChange ? referenceChange.getReference() : null;
+        return new MergeConflict(
+            kind,
+            match.getOrigin(),
+            match.getLeft(),
+            match.getRight(),
+            feature == null ? null : feature.getName(),
+            value(match.getOrigin(), feature),
+            value(match.getLeft(), feature),
+            value(match.getRight(), feature),
+            summary,
+            applied
+        );
+    }
+
+    private static boolean isContainmentDelete(Diff diff) {
+        return diff instanceof ReferenceChange referenceChange &&
+            referenceChange.getReference().isContainment() &&
+            diff.getKind() == DifferenceKind.DELETE;
+    }
+
+    private static Object value(EObject element, EStructuralFeature feature) {
+        if (element == null || feature == null || !feature.getEContainingClass().isSuperTypeOf(element.eClass())) {
+            return null;
+        }
+        Object value = element.eGet(feature);
+        return value instanceof List<?> list ? List.copyOf(list) : value;
     }
 
     private static Comparison compare(Resource left, Resource right, Resource origin) {
