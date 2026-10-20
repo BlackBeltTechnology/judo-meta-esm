@@ -1,0 +1,19 @@
+  [spike] EsmUtils.delete(Brand) left 2 references to detached objects (bug in delete helper)
+== T1 2-way compare origin vs left (Alice's working copy)
+  run 1: 564 ms
+  run 2: 193 ms
+  run 3: 189 ms
+  diffs=24 {ADD/ReferenceChange=13, CHANGE/AttributeChange=1, CHANGE/ReferenceChange=9, MOVE/ReferenceChange=1} conflicts=0 (real=0)
+    LEFT CHANGE entities::RackUnit.name=RackUnit
+    LEFT MOVE entities.elements FaultRegistryError
+    LEFT ADD entities.elements RackUnit_2
+== T2 3-way origin / left(Alice) / right(Bob), merge Bob into Alice
+  compare: 231 ms
+  diffs=105 {ADD/ReferenceChange=15, CHANGE/AttributeChange=5, CHANGE/ReferenceChange=64, DELETE/ReferenceChange=20, MOVE/ReferenceChange=1} conflicts=0 (real=0)
+  merge right->left: 7 ms (81 diffs)
+  merged: Brand deleted=true bobNote added=true Alice's rename+reorder kept=true
+  dangling/unattached refs in merged model: 0
+== T3 3-way origin / left(Alice: Rack->RackUnit) / conflict(Carol: Rack->Shelf)
+  compare: 302 ms
+  diffs=25 {ADD/ReferenceChange=13, CHANGE/AttributeChange=2, CHANGE/ReferenceChange=9, MOVE/ReferenceChange=1} conflicts=1 (real=1)
+    REAL conflict: [LEFT CHANGE entities::RackUnit.name=RackUnit, RIGHT CHANGE entities::RackUnit.name=Shelf]
