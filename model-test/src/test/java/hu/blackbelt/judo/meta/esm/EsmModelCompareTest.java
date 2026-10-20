@@ -26,6 +26,8 @@ import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModelCompare;
 import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.Mapping;
+import hu.blackbelt.judo.meta.esm.structure.StructureFactory;
 import hu.blackbelt.judo.meta.esm.type.Primitive;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -143,6 +145,32 @@ class EsmModelCompareTest {
         EsmModel reloaded = load(save(versions.mine), "urn:esm.merged.reload");
         assertEquals(0, unresolvedProxyCount(reloaded.getResource()));
         assertEquals("RackUnit", entity(reloaded, "RackUnit").getName());
+    }
+
+    @Test
+    void cleanChangesInsideAConflictKeptForMineAreNotMerged() throws Exception {
+        Versions versions = versions();
+        // Both sides replace Rack's single contained mapping (a conflict). Theirs points its new
+        // mapping at a new entity: that clean change requires the conflicting replacement, and
+        // merging it must not pull theirs' mapping in over mine's.
+        Mapping mine = StructureFactory.eINSTANCE.createMapping();
+        entity(versions.mine, "Rack").setMapping(mine);
+        String mineMappingId = versions.mine.getResource().getURIFragment(mine);
+        Mapping theirs = StructureFactory.eINSTANCE.createMapping();
+        entity(versions.theirs, "Rack").setMapping(theirs);
+        theirs.setTarget(EsmTestFixture.entity(pkg(versions.theirs, "core"), "Shelf"));
+
+        EsmModelCompare.MergeResult result = EsmModelCompare.merge(
+            versions.base.getResource(),
+            versions.mine.getResource(),
+            versions.theirs.getResource()
+        );
+
+        assertEquals(1, result.conflicts().size(), result.conflicts().toString());
+        Mapping merged = entity(versions.mine, "Rack").getMapping();
+        assertEquals(mineMappingId, versions.mine.getResource().getURIFragment(merged));
+        assertNull(merged.getTarget(), "theirs' change on its own mapping must not pull the conflict in");
+        assertEquals("Shelf", entity(versions.mine, "Shelf").getName(), "the unrelated new entity is merged");
     }
 
     @Test

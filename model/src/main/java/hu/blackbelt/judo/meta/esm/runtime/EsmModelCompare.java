@@ -237,9 +237,14 @@ public final class EsmModelCompare {
         comparison.getConflicts().stream()
             .filter(conflict -> conflict.getKind() == ConflictKind.PSEUDO)
             .forEach(conflict -> shared.addAll(conflict.getDifferences()));
+        // A clean diff that requires a conflicting diff kept for mine would pull it in when
+        // merged (EMF Compare merges requirements first), so it stays out with its conflict.
+        Set<Diff> kept = Collections.newSetFromMap(new IdentityHashMap<>());
+        conflicted.stream().filter(diff -> !taken.contains(diff)).forEach(kept::add);
         List<Diff> mergeable = comparison.getDifferences().stream()
             .filter(diff -> diff.getSource() == DifferenceSource.RIGHT)
             .filter(diff -> !conflicted.contains(diff) && !shared.contains(diff))
+            .filter(diff -> !requiresAny(diff, kept, Collections.newSetFromMap(new IdentityHashMap<>())))
             .toList();
         BatchMerger merger = new BatchMerger(IMerger.RegistryImpl.createStandaloneInstance());
         if (!mergeable.isEmpty()) {
@@ -378,6 +383,19 @@ public final class EsmModelCompare {
             summary,
             applied
         );
+    }
+
+    /** Whether {@code diff} transitively requires one of {@code kept}. */
+    private static boolean requiresAny(Diff diff, Set<Diff> kept, Set<Diff> seen) {
+        if (kept.isEmpty() || !seen.add(diff)) {
+            return false;
+        }
+        for (Diff required : diff.getRequires()) {
+            if (kept.contains(required) || requiresAny(required, kept, seen)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static boolean isContainmentDelete(Diff diff) {
