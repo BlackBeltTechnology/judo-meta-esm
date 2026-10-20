@@ -1,0 +1,27 @@
+== T0 editing domain on the EsmModel ResourceSet (no OSGi): 72 ms
+== T1 unit 'delete Address' executed: 955 ms; canUndo=true [pre-commit: 190 notifications]
+   undo: 3 ms, byte-identical to before: true
+   redo: 1 ms, byte-identical to after delete: true
+== T2 3-call unit (rename+reorder+create) undo exact: true
+   redo exact: true
+   execute threw: java.util.MissingResourceException: The string resource '_UI_IgnoreException_exception' could not be located
+== T3 exception inside unit -> model unchanged: true, canUndo=false (should be false after undo of T2? undo stack top=null)
+   execute threw: org.eclipse.emf.transaction.RollbackException: 
+== T4 pre-commit veto -> model unchanged: true
+== T5 change description of 'delete Brand': objectChanges=42 objectsToAttach=0
+   composite children: 1
+   change description class: CompositeChangeDescription -> using ChangeDescriptionImpl objectChanges=42 objectsToAttach=0
+   ids known for detached objects: 20
+   detached roots moved into journal: 10
+   journal saved: 9 ms, 16325 bytes
+   fresh-session undo from journal: 24 ms, unresolved refs=0, byte-identical to before: false
+   order-insensitive: lines missing=57 extra=37
+     - <columns xsi:type="ui:DataColumn" xmi:id="_-X0LAHhKEfCPtcijkxz32A" name="name" label="Name" iconName="format-size" dataFeature="_fACVQHeZEfCPtcijkxz32A"/>
+     - <columns xsi:type="ui:DataColumn" xmi:id="_-Xv5kHhKEfCPtcijkxz32A" name="manufacturer" label="Manufacturer" iconName="format-size" dataFeature="_e_9cwHeZEfCPtcijkxz32A"/>
+     - <columns xsi:type="ui:DataColumn" xmi:id="_13oFwHwzEfC4xftqMoO5Ww" name="manufacturer" label="Manufacturer" iconName="format-size" dataFeature="_e_9cwHeZEfCPtcijkxz32A"/>
+     + <columns xsi:type="ui:DataColumn" xmi:id="_-X0LAHhKEfCPtcijkxz32A" name="name" label="Name" iconName="format-size" dataFeature="_fAEKcHeZEfCPtcijkxz32A"/>
+     + <columns xsi:type="ui:DataColumn" xmi:id="_-Xv5kHhKEfCPtcijkxz32A" name="manufacturer" label="Manufacturer" iconName="format-size" dataFeature="_e__5AHeZEfCPtcijkxz32A"/>
+     + <columns xsi:type="ui:DataColumn" xmi:id="_13oFwHwzEfC4xftqMoO5Ww" name="manufacturer" label="Manufacturer" iconName="format-size" dataFeature="_e__5AHeZEfCPtcijkxz32A"/>
+   first diff at char 15752: TICAL"/>     </elements>     <elements xsi:type="structure:EntityType" xmi:id="_-iFyIHdqEfCPtcijkxz32A" name="Brand">       <attributes xsi:type="structure:Data
+   vs TICAL"/>     </elements>     <elements xsi:type="structure:EntityType" xmi:id="_4kkbwXudEfGnJKnq9zunnQ" name="City">       <relations xsi:type="structure:TwoWay
+   fresh-session redo from same journal: byte-identical to after delete: true
