@@ -317,6 +317,15 @@ final class EsmFieldMetadata {
         // TableOperation::Bulk: display only
         editable(UiPackage.Literals.TABLE_OPERATION, "isBulk", TableOperation.class, t -> false);
 
+        // Names computed by getter overrides (DataColumnImpl / DataFilterImpl / RelationColumnImpl.getName); a write
+        // has no visible effect and the Designer offers no widget for them
+        editable(UiPackage.Literals.DATA_COLUMN, "name", DataColumn.class, c -> false);
+        editable(UiPackage.Literals.DATA_FILTER, "name", hu.blackbelt.judo.meta.esm.ui.DataFilter.class, c -> false);
+        editable(UiPackage.Literals.RELATION_COLUMN, "name", RelationColumn.class, c -> false);
+        // TwoWayRelationMemberImpl.getMemberType always returns STORED; no Designer widget
+        editable(StructurePackage.Literals.TWO_WAY_RELATION_MEMBER, "memberType",
+            hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember.class, r -> false);
+
         // VisualElement::DataColumn::Sort: not for binary attributes
         editable(UiPackage.Literals.DATA_COLUMN, "sort", DataColumn.class,
             c -> !(c.getDataFeature() != null && c.getDataFeature().getMember() != null &&

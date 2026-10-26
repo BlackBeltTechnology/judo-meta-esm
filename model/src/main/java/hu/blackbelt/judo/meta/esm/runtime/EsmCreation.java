@@ -57,13 +57,20 @@ final class EsmCreation {
 
     private static final List<Creatable> TABLE = new ArrayList<>();
     private static final Map<EClass, CreationRoute> ROUTES = new LinkedHashMap<>();
+    private static final Map<EClass, List<Creator>> CREATORS = new LinkedHashMap<>();
 
     static {
         registerTable();
         registerRoutes();
+        registerCreators();
     }
 
     private EsmCreation() {
+    }
+
+    private static EObject withPages(TransferObjectType type) {
+        EsmUtils.fixTransferUi(type);
+        return type;
     }
 
     private static void add(EClass parent, EReference containment, EClass type, Function<EObject, EObject> creator) {
@@ -74,8 +81,10 @@ final class EsmCreation {
         EClass ns = NamespacePackage.Literals.NAMESPACE;
         EReference elements = NamespacePackage.Literals.NAMESPACE__ELEMENTS;
         add(ns, elements, NamespacePackage.Literals.PACKAGE, p -> EsmUtils.createPackage((Namespace) p));
-        add(ns, elements, StructurePackage.Literals.ENTITY_TYPE, p -> EsmUtils.createEntity((Namespace) p));
-        add(ns, elements, StructurePackage.Literals.TRANSFER_OBJECT_TYPE, p -> EsmUtils.createTransferObject((Namespace) p));
+        // Services.createEntity / createTransferObject: the EsmUtils creator, then updateRepresentations, whose model
+        // part is EsmUtils.fixTransferUi (view, form and table pages)
+        add(ns, elements, StructurePackage.Literals.ENTITY_TYPE, p -> withPages(EsmUtils.createEntity((Namespace) p)));
+        add(ns, elements, StructurePackage.Literals.TRANSFER_OBJECT_TYPE, p -> withPages(EsmUtils.createTransferObject((Namespace) p)));
         add(ns, elements, TypePackage.Literals.ENUMERATION_TYPE, p -> EsmUtils.createEnumerationType((Namespace) p));
         add(ns, elements, AccesspointPackage.Literals.ACTOR_TYPE, p -> EsmUtils.createActor((Namespace) p));
         add(ns, elements, MeasurePackage.Literals.MEASURE, p -> EsmUtils.createMeasure((Namespace) p));
@@ -176,6 +185,42 @@ final class EsmCreation {
     /** The whole creation table (all parents), in registration order. */
     static List<Creatable> table() {
         return List.copyOf(TABLE);
+    }
+
+    private static void creator(EClass type, String function, List<String> parameters, String designerCall) {
+        CREATORS.computeIfAbsent(type, t -> new java.util.ArrayList<>()).add(new Creator(function, parameters, designerCall));
+    }
+
+    /** Creators the Designer uses (or reproduces) for types needing more than a parent, in Designer tool order. */
+    private static void registerCreators() {
+        EClass dataMember = StructurePackage.Literals.DATA_MEMBER;
+        creator(dataMember, "createAttribute", List.of("TransferObjectType owner"), "aql:self.createAttribute() (Services.createAttribute)");
+        creator(dataMember, "createQuery", List.of("TransferObjectType owner"), "aql:container.createQuery() (tool createPrimitiveQuery)");
+        creator(dataMember, "createAttributeBinding", List.of("TransferObjectType transferObject", "DataFeature dataFeature"),
+            "aql:self.createAttributeBinding(attr) (Services.createAttributeBinding)");
+        EClass oneWay = StructurePackage.Literals.ONE_WAY_RELATION_MEMBER;
+        creator(oneWay, "createOneWayRelation", List.of("Class source", "Class target"), "aql:source.createOneWayRelation(target) (Services.createOneWayRelation)");
+        creator(oneWay, "createComplexQuery", List.of("TransferObjectType owner"), "aql:container.createComplexQuery() (tool createComplexQuery)");
+        creator(oneWay, "createRelationBinding", List.of("TransferObjectType transferObject", "RelationFeature relationFeature"),
+            "aql:self.createRelationBinding(relation) (Services.createRelationBinding)");
+        creator(StructurePackage.Literals.TWO_WAY_RELATION_MEMBER, "createTwoWayRelation", List.of("Class source", "Class target"),
+            "aql:source.createTwoWayRelation(target) (Services.createTwoWayRelation)");
+        EClass operation = OperationPackage.Literals.OPERATION;
+        creator(operation, "createOperation", List.of("TransferObjectType owner", "Class outputTarget"), "aql:self.createOperation(output) (Services.createOperation)");
+        creator(operation, "createOperationBinding", List.of("TransferObjectType transferObject", "Operation operation"),
+            "aql:self.createOperationBinding(operation) (Services.createOperationBinding)");
+        creator(AccesspointPackage.Literals.ACCESS, "createAccess", List.of("ActorType actor", "TransferObjectType target"),
+            "aql:self.createAccess(target) (Services.createAccess)");
+        creator(AccesspointPackage.Literals.CLAIM, "addClaim", List.of("ActorType actor", "ClaimType claimType", "DataMember attribute"),
+            "ActorType::RealmGroup::Claims add: new Claim in actor.claims, claimType UNDEFINED, attribute = first principal attribute (= addClaim(actor, null, null))");
+        creator(UiPackage.Literals.MENU_ITEM_OPERATION, "addMenuItemOperation",
+            List.of("ActorType actor", "Operation operation", "TransferObjectType target", "MenuItemGroup parent"),
+            "tool createMenuOperationItem: new MenuItemOperation in actor.menuItems named getUniqueName('Operation') with an OperationForm; operation and target then set in the properties view");
+    }
+
+    /** Creators for {@code type} (see {@link Creator}); empty when the type needs only a parent or is not authored. */
+    static List<Creator> getCreators(EClass type) {
+        return type == null ? List.of() : List.copyOf(CREATORS.getOrDefault(type, List.of()));
     }
 
     /** Directly creatable child types of {@code parent}, each with its containment, in table order. */

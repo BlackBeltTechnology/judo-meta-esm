@@ -105,6 +105,28 @@ The rules are the Designer tree tools' rules:
 "Already placed" compares members by identity. Operation forms compare by operation name, which is
 what they store.
 
+## Creators and Designer parity
+
+`getCreators(type)` lists the creator functions for types that need more than a parent, each with its
+parameters and the Designer call it reproduces:
+- `DataMember`: `createAttribute`, `createQuery`, `createAttributeBinding`
+- `OneWayRelationMember`: `createOneWayRelation`, `createComplexQuery`, `createRelationBinding`
+- `TwoWayRelationMember`: `createTwoWayRelation`
+- `Operation`: `createOperation`, `createOperationBinding`
+- `Access`: `createAccess`
+- `Claim`: `addClaim`
+- `MenuItemOperation`: `addMenuItemOperation`
+
+Create mapped members with the binding creators: they copy `required`, `dataType` and the name from the
+bound feature, as the Designer does.
+
+Like the Designer:
+- `create` for entities and transfer objects also creates their pages (`fixTransferUi`).
+- `setValue(to, "name")` renames the pages.
+
+Names of data columns, filters and relation columns, and `TwoWayRelationMember.memberType`, are computed by
+their getters, so they are not editable.
+
 ## Relocation
 
 `getRelocationTargets(element)` lists the `(owner, containment)` pairs that `relocate` accepts, following

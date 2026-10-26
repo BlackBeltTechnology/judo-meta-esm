@@ -8928,6 +8928,15 @@ public class EsmUtils {
         return EsmPlacement.fill(transferObject, pages);
     }
 
+    /**
+     * Creator functions for an element type that needs more than a parent (relations, bindings, queries, access,
+     * claims, menu operations), each with its parameters and the Designer call it reproduces. Empty for types
+     * created from a parent alone ({@link #create}) and for non-authored types. Read-only and total.
+     */
+    public static List<Creator> getCreators(EClass type) {
+        return EsmCreation.getCreators(type);
+    }
+
     // ---------------------------------------------------------------- relocation targets (P3)
 
     /**

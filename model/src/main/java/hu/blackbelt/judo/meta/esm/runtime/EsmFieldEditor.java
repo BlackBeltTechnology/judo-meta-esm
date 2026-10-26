@@ -394,6 +394,11 @@ final class EsmFieldEditor {
             // Designer does not offer re-targeting a table-operation form)
             Operation operation = (Operation) value;
             form.setOperation(operation == null ? null : operation.getName());
+        } else if (self instanceof TransferObjectType to && "name".equals(name)) {
+            // JudoDesignerResourceAdapter: a name change runs Services.updateRepresentations, whose model part is
+            // EsmUtils.fixTransferUi (pages renamed <name>_View_Edit / _Form / _Table, missing pages added)
+            to.setName((String) value);
+            EsmUtils.fixTransferUi(to);
         } else if (self instanceof ActorType actor && "principal".equals(name)) {
             EsmUtils.setPrincipal(actor, (TransferObjectType) value);
         } else if (self instanceof TransferObjectType to && "mappedEntity".equals(name)) {
