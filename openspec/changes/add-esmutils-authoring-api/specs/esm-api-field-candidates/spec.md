@@ -178,8 +178,8 @@ collide. `findCandidateByLabel` SHALL invert it.
 ### Requirement: Coverage of Designer pickers
 Every properties-view select, radio, reference and list widget in `esm.odesign` SHALL map to a
 feature or virtual feature answered by `getCandidates`, except widgets on an explicit, documented
-exclusion list.
+exclusion list. The check reads `esm.odesign` only; the Designer is not changed.
 
 #### Scenario: Coverage test
 - **WHEN** the coverage test parses `esm.odesign`
-- **THEN** it SHALL fail for any picker widget whose candidates expression is inline AQL or which has no dispatcher mapping and is not excluded
+- **THEN** it SHALL fail for any picker widget that has no dispatcher mapping and is not on the documented list

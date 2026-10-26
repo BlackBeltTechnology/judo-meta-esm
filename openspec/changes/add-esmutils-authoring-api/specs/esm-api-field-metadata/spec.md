@@ -95,12 +95,3 @@ derived names and features that the runtime API fills in itself.
 #### Scenario: Unmapped TO operation input
 - **WHEN** an operation input parameter has no target
 - **THEN** `target` SHALL be listed
-
-### Requirement: Designer uses the metadata
-Designer properties-view visibility and enablement for fields in scope SHALL call
-`isFeatureApplicable` / `isFeatureEditable`, so that the Designer and the API share one rule
-definition.
-
-#### Scenario: Shared rule
-- **WHEN** a rule entry for a field changes
-- **THEN** both the Designer and the API result SHALL change without editing `esm.odesign`

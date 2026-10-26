@@ -15,7 +15,7 @@
 - [x] 1.11 Implement `getCandidateLabel` / `findCandidateByLabel` (unique within a list, FQName on collision); verify the collision test
 - [x] 1.12 Add `getCreationRoute(EClass)` and `create(parent, type, containment)` returning empty for feature-bound widgets; verify the 0018 regression test (`create(group, DataField, components)` is empty, model unchanged, route = PLACEMENT)
 - [x] 1.13 Add the read-only invariance test (serialise northwind, call all query functions on all elements, compare) and the candidate-vs-EVL parity test over northwind for the P1-covered fields; verify both pass in `model-test`
-- [x] 1.14 Add the odesign coverage test with an allow-list of not-yet-migrated pickers; verify it passes with the current allow-list and fails when an unknown inline AQL picker is added
+- [x] 1.14 Add the odesign coverage test with a documented list of unmapped pickers; verify it passes with the current list and fails when an unmapped picker is added
 - [x] 1.15 Document the P1 API in `model/src/main/java/hu/blackbelt/judo/meta/esm/runtime/AGENTS.md` and `docs/authoring-api.md` (linked from README.adoc); verify the documented calls compile and run in `AuthoringApiDocSnippetTest`
 
 ## 2. P2 – Field editing and metadata
@@ -40,22 +40,11 @@
 - [x] 3.6 Implement `getRelocationTargets`; verify the `esm-api-structural-editing` scenarios
 - [x] 3.7 Document the placement and creation APIs in `runtime/AGENTS.md` and `docs/authoring-api.md`; verify the examples compile and run in `AuthoringApiDocSnippetTest`
 
-## 4. P4 – Designer rewiring
+## 4. Integration and release
 
-- [ ] 4.1 Expose the new functions in `Services.java` as thin delegates (String-overload `getCandidates`, `setValue`, metadata, placement); verify the designer module builds
-- [ ] 4.2 Replace the properties-view inline AQL `candidatesExpression`s with `self.getCandidates('<feature>')` (with `->prepend(null)` where `isUnsettable`); verify the coverage-test allow-list shrinks to the excluded widgets only
-- [ ] 4.3 Replace the properties-view edit operations that carry follow-on logic with `self.setValue('<feature>', newValue)`; verify the setter parity tests and a manual Designer smoke check of memberType, cardinality, composition and dataType
-- [ ] 4.4 Replace in-scope `isEnabledExpression`s and visibility conditions with `isFeatureEditable` / `isFeatureApplicable`; verify a manual smoke check: inherited attribute read-only, getterExpression shown only when DERIVED
-- [ ] 4.5 Replace tree-tool and popup-menu candidate expressions (`views…`/`transferObjectTable…`) with `getPlaceableFeatures` / role filters; verify the tree tools and the context menu offer identical lists on northwind
-- [ ] 4.6 Migrate `EsmContextMenuActionProvider` placement dialogs, creation actions (Package, Enumeration, Enum Member, TO for entity) and "Move element…" to the API, and remove the inline filters; verify the `model-explorer-context-actions` scenarios manually and via a headless test where possible
-- [ ] 4.7 Delete the empty `Modifier` and `OnBlur` radio descriptions (the odesign `col`/`row` audits stay); verify the coverage test exclusion list shrinks and the properties view opens without them
-- [ ] 4.8 Update `openspec`-tracked docs and the README designer section for the new delegation; verify the coverage test allow-list is empty except for documented exclusions
-
-## 5. Integration and release
-
-- [ ] 5.1 Run the full build `./mvnw clean install` including `model-test`, `osgi-itest` and the designer modules; verify a green build
-- [ ] 5.2 Run the EVL parity and read-only invariance tests over all P1–P3 covered fields on northwind; verify they pass
-- [ ] 5.3 Write release notes listing the new authoring API functions and the Designer picker changes (EVL-valid candidates only, identity-based placement, relation-column dedupe); state that no existing EsmUtils function or EVL rule changed; verify they are included in the release PR
+- [ ] 4.1 Run the full build `./mvnw clean install` including `model-test` and `osgi-itest`; verify a green build and that `designer/` and the EVL rules have no diff
+- [ ] 4.2 Run the EVL parity and read-only invariance tests over all P1–P3 covered fields on northwind; verify they pass
+- [ ] 4.3 Write release notes listing the new authoring API functions; state that the Designer, the EVL rules and the existing EsmUtils functions are unchanged; verify they are included in the release PR
 
 ## Workflow follow-up
 

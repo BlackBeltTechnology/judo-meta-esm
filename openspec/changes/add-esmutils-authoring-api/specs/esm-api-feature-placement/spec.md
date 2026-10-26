@@ -3,7 +3,7 @@
 ## Purpose
 
 Place transfer-object features into page containers and tabulars as correctly bound widgets. One
-canonical rule decides which features are placeable and in which roles, shared by the Designer tools,
+canonical rule, transcribed from the Designer tools, decides which features are placeable and in which roles, for
 the model-explorer context menu and programmatic clients.
 
 ## ADDED Requirements
@@ -64,11 +64,3 @@ For each page the result SHALL be identical to the full fill.
 #### Scenario: View only
 - **WHEN** the overload is called with `{VIEW}`
 - **THEN** the view SHALL equal the view produced by the full fill and form/table SHALL be unchanged
-
-### Requirement: One placement rule in all Designer entry points
-The Designer tree tools, the properties dialogs and the model-explorer context menu SHALL obtain
-placeable features and roles from these functions.
-
-#### Scenario: Context menu and tree tool agree
-- **WHEN** "Column from transfer object" (context menu) and "Create column…" (tree tool) are opened on the same table
-- **THEN** they SHALL offer the same features

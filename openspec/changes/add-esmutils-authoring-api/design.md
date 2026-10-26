@@ -31,8 +31,8 @@ See proposal.md (Why). Current state that shapes the approach:
 ## Goals / Non-Goals
 
 **Goals:**
-- A single place where each authoring rule is defined, called by odesign AQL, `Services`, the context
-  menu and the CLI.
+- Public `EsmUtils` functions for every authoring rule the CLI needs, transcribed from the Designer
+  and consistent with EVL.
 - All new query functions read-only and total. All new write functions return a change report instead
   of throwing for domain rejections.
 - A phased delivery where each phase is releasable, so the CLI can pin after P1.
@@ -41,7 +41,8 @@ See proposal.md (Why). Current state that shapes the approach:
 - No metamodel (`esm.ecore`) changes.
 - No change to diagram-layer edit gating (`editEntityAllowed` etc.). It depends on the active Sirius
   diagram, stays in `Services`, and is excluded from the API (convention C9).
-- No re-design of Designer UX. Visible behaviour changes only where the proposal lists a fix.
+- No Designer change: `esm.odesign`, `Services` and `EsmContextMenuActionProvider` are not modified.
+- No EVL change, and no change to existing `EsmUtils` functions.
 - The CLI-side deletion work is not done here. It is done in `judo-model-cli` after the release.
 
 ## Decisions
@@ -220,29 +221,19 @@ Feature-bound widgets are absent from the table by construction, which closes 00
   assert no constraint for that field fails.
 - **Coverage:** parse `esm.odesign` with plain XML (no Sirius at test time) and enumerate properties
   pickers (`SelectDescription`, `RadioDescription`, `ExtReferenceDescription`, `ListDescription`). Fail
-  when a picker's candidates are not `aql:self.getCandidates(...)` or a listed EsmUtils function, or
-  when its `(domainClass, feature)` has no `FieldRule` and is not on the exclusion list. The exclusion
-  list starts with the empty `Modifier` and `OnBlur` radios, which are to be deleted.
-- **Designer parity for setters:** apply the odesign edit-operation semantics (transcribed) and
-  `setValue`, then EMF Compare the results. Once the odesign calls `setValue` directly, this reduces to
-  a smoke test.
+  when a picker's `(domainClass, feature)` has no `FieldRule` and is not on the documented list (which
+  includes the empty `Modifier` and `OnBlur` radios). The odesign is only read.
+- **Designer parity for setters:** one test per follow-on rule against the transcribed odesign
+  edit-operation semantics.
 
 ## Risks / Trade-offs
 
-- [Transcription errors while moving ~250 odesign expressions into Java] → Each phase lands with the
-  coverage test as a ratchet: an allow-list of not-yet-migrated pickers that may only shrink. Parity
-  tests run against the northwind model.
-- [Visible Designer behaviour changes from canonicalising divergent rules (by identity vs. by name,
-  action-group operation filter)] → These are listed in the proposal. Manual Designer smoke checklist
-  in tasks.
+- [Transcription errors while transcribing ~250 odesign expressions into Java] → The coverage test
+  catches pickers the API does not answer. Parity tests run against the northwind model.
 - [The Designer offers values that EVL rejects (e.g. row-TO `confirmationCondition` on embedded-table
-  row actions)] → The new functions offer only EVL-valid values. Once the odesign delegates to them (P4),
-  the Designer stops offering invalid values; EVL itself is unchanged.
+  row actions)] → The new functions offer only EVL-valid values. The Designer and EVL are unchanged.
 - [The `FieldRule` table becomes a new central hotspot] → One registration file per area
   (structure/operation/ui/menu/measure). Lookup is by `(EClass, feature)`, so the files don't overlap.
-- [AQL service resolution with overloads (`getCandidates(EObject, EStructuralFeature)` vs `String`)]
-  → The odesign uses only the String overload (`self.getCandidates('hiddenBy')`), which avoids
-  ambiguous dispatch.
 - [OSGi bundle exports] → Helpers are package-private inside the already-exported `...runtime`
   package. `EditResult`, `VirtualFeature`, `PlacementRole` and `CreationRoute` are public types there.
   Checked by `osgi-itest`.
@@ -251,9 +242,8 @@ Feature-bound widgets are absent from the table by construction, which closes 00
 
 1. **P1** — the candidate dispatcher (D3, D10) and creation routing. Release `x.y.0`; the CLI can pin it and drop ValidSets.
 2. **P2** — `setValue` / virtual features / `FieldRules` editability and applicability. Release.
-3. **P3** — placement and creation routing; context menu and tree tools migrated. Release.
-4. **P4** — odesign properties rewired to the API; coverage allow-list reaches zero.
-5. **Rollback:** every phase is additive (D10); reverting a phase removes only new functions.
+3. **P3** — placement, creation routes and relocation targets. Release.
+4. **Rollback:** every phase is additive (D10); reverting a phase removes only new functions.
 
 ## Open Questions
 

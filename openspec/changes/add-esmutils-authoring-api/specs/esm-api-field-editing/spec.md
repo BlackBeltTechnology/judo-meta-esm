@@ -100,11 +100,3 @@ They SHALL delegate to the existing wiring functions where those exist.
 #### Scenario: Add a duplicate
 - **WHEN** `addValue` is called with a value already present
 - **THEN** the model SHALL be unchanged and the result SHALL report no change
-
-### Requirement: Designer uses the setter
-Designer property widgets whose edit operation does more than assign `newValue` SHALL call the
-runtime setter, instead of inline conditional set and unset operations.
-
-#### Scenario: Designer and API agree
-- **WHEN** the same field change is applied once through the Designer edit operation and once through `setValue`
-- **THEN** the two resulting models SHALL be equal under EMF Compare

@@ -1,4 +1,4 @@
-# Proposal: EsmUtils authoring API (one source of ESM editing rules for Designer and CLI)
+# Proposal: EsmUtils authoring API (ESM editing rules for the CLI)
 
 ## Why
 
@@ -15,8 +15,8 @@ these copies already disagree. Two production defects come from this drift:
 - **0018**: `create { dataField }` throws an NPE. An unbound `DataField` reaches
   `getTypedDataMembers`, which dereferences `getDataFeature().getMember()`.
 
-The Designer and the CLI must get every authoring answer from the same public static `EsmUtils`
-functions. Neither may contain ESM rules of its own.
+The CLI must get every authoring answer from public static `EsmUtils` functions that follow the
+Designer and EVL, instead of containing ESM rules of its own. The Designer itself is not changed.
 
 ## What Changes
 
@@ -28,27 +28,22 @@ functions. Neither may contain ESM rules of its own.
 - **Field editing (write side).** A single `setValue(self, feature, value)` (plus `addValue` /
   `removeValue` for many-valued fields). It applies the Designer's follow-on changes, for example:
   memberType sets `required := false`; cardinality maps to lower/upper/relationKind; dataType clears
-  `binding`; theme colours and icons normalise null to `""`. The odesign edit operations call it instead
-  of inline `If`/`SetValue` chains.
+  `binding`; icons normalise null to `""`. The semantics are transcribed from the odesign edit operations.
 - **Field metadata.** `isFeatureApplicable` (shown), `isFeatureEditable` (enabled; new: inherited members
   are read-only), `getApplicabilityCondition`, `isUnsettable`, derived-name metadata, connector features,
   `getMissingRequiredFeatures`, and `getCandidateLabel` for unambiguous printing and parsing of candidates.
 - **Feature placement.** `getFeatureSource`, `getPlaceableFeatures`, `getPlacementRoles`, `placeFeature`,
-  and a page-subset overload of `addFeaturesToRepresentations`. One canonical rule replaces the three
-  diverging copies (inline AQL in tree tools, `EsmContextMenuActionProvider`, older EsmUtils helpers).
+  and a page-subset overload of `addFeaturesToRepresentations`, with the rules of the Designer tree tools.
 - **Creation routing.** `getCreatableTypes(parent)`, a single `create(parent, type, containment)` that
   applies Designer defaults, and `getCreationRoute(type)` for types that must be produced via
   connectors or placement. Feature-bound widgets can never be created unbound (closes 0018).
-- **Structural editing.** `getRelocationTargets(element)`, so "Move element…" legality is no longer
-  inline Designer code.
+- **Structural editing.** `getRelocationTargets(element)`, with the legality of the Designer's "Move element…".
 - **Additive only.** Existing `EsmUtils` functions and the EVL rules are not modified: EVL is the
   source of truth and the new functions follow it. Where a new function needs a total (never throwing),
   deterministic or binding-aware variant of an existing query (`getTypedDataMembers`,
   `getOwnerTransferObject`, `availableOperationsFor*`, `getAvailableRelationColumnMembers`, ...), it uses
   a new package-private copy (`EsmAuthoringQueries`); the original keeps its behaviour for EVL and the
   Designer. 0017 and 0018 are closed by the new functions, which the CLI calls instead of its own rules.
-- **Designer rewiring.** `esm.odesign` properties, tree tools and `EsmContextMenuActionProvider` call the
-  new functions. The inherited-operation logic moves from `Services` into `EsmUtils`.
 - **Consumer contract.** After release, the CLI pins this version and deletes:
   - its ValidSets scope rules;
   - `placeable*`;
@@ -58,8 +53,8 @@ functions. Neither may contain ESM rules of its own.
   - `isFallbackName`;
   - its connector and auto-type tables.
 
-No **BREAKING** changes. No existing `EsmUtils` function and no EVL rule changes its behaviour; the
-change only adds functions.
+No **BREAKING** changes. No existing `EsmUtils` function, no EVL rule and nothing in the Designer
+(`esm.odesign`, `Services`, `EsmContextMenuActionProvider`) changes; the change only adds functions.
 
 ## Capabilities
 
@@ -78,25 +73,18 @@ change only adds functions.
 
 ### Modified Capabilities
 
-- `esm-designer-properties`: candidate-selection logic SHALL delegate to the `esm-api-field-candidates`
-  functions instead of inline AQL; edit operations SHALL delegate to `esm-api-field-editing`.
-- `model-explorer-context-actions`: context-menu creation and placement dialogs SHALL use the
-  placement and creation-routing functions instead of inline filters.
 - `esm-api-structural-editing`: adds relocation-target discovery.
 
 ## Impact
 
 - **Code**:
   - `model/src/main/java/hu/blackbelt/judo/meta/esm/runtime/EsmUtils.java`, likely split into
-    package-private helpers behind the static facade (see design.md);
-  - `designer/description/esm.odesign`;
-  - `designer/.../Services.java`;
-  - `designer/.../EsmContextMenuActionProvider.java`.
-  EVL rules (`model/src/main/epsilon/validations`) are not modified.
+    package-private helpers behind the static facade (see design.md), plus new public value types in
+    the same `runtime` package.
+  EVL rules (`model/src/main/epsilon/validations`) and the Designer modules are not modified.
 - **Tests**: new suites in `model-test`. They cover candidates, editing, metadata, placement, creation,
   the 0017/0018 regressions, a read-only invariance check, an EVL-parity sweep over the northwind
-  model, and an odesign coverage test.
-- **Consumers**: `judo-model-cli` (pins the released version); the Designer (behaviour is unchanged for
-  users).
+  model, and an odesign coverage test (reads `esm.odesign`, checks that the API covers every picker).
+- **Consumers**: `judo-model-cli` (pins the released version). The Designer is not a consumer.
 - **Release**: shipped in a judo-meta-esm version, published to Maven Central and P2.
-- **JIRA**: components `ESM`, `Designer`, `Model Tests`.
+- **JIRA**: components `ESM`, `Model Tests`.

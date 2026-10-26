@@ -20,12 +20,10 @@ import hu.blackbelt.judo.meta.esm.EsmPackage;
 import hu.blackbelt.judo.meta.esm.operation.OperationPackage;
 import hu.blackbelt.judo.meta.esm.structure.StructurePackage;
 import java.io.File;
-import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
-import java.util.regex.Pattern;
 import javax.xml.parsers.DocumentBuilderFactory;
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
@@ -39,17 +37,12 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 /**
- * Task 1.14: every Designer property picker is answered by the candidate dispatcher, and the odesign delegates to
- * it. Pickers still using inline AQL or a legacy function are listed in {@code odesign-picker-allowlist.txt}; the
- * list may only shrink (task 4.2 empties it).
+ * Task 1.14: every Designer property picker is answered by the candidate dispatcher. The odesign is only read; the
+ * Designer is not changed.
  */
 class OdesignPickerCoverageTest {
 
     static final File ODESIGN = new File("../designer/description/esm.odesign");
-    static final File ALLOW_LIST = new File("src/test/resources/odesign-picker-allowlist.txt");
-
-    /** Delegating form: {@code aql:self.getCandidates('feature')}, optionally followed by {@code ->prepend(null)}. */
-    static final Pattern DELEGATING = Pattern.compile("aql:self\\.getCandidates\\('\\w+'\\)(->prepend\\(null\\))?");
 
     /**
      * Pickers the dispatcher deliberately does not answer, with the reason. Keyed by widget name.
@@ -199,28 +192,6 @@ class OdesignPickerCoverageTest {
             }
         }
         assertEquals(List.of(), unanswered);
-    }
-
-    @Test
-    void inlinePickersAreOnTheShrinkingAllowList() throws Exception {
-        Set<String> notDelegating = new TreeSet<>();
-        for (Picker picker : pickers()) {
-            if (EXCLUDED.contains(picker.widget())) {
-                continue;
-            }
-            if (!DELEGATING.matcher(picker.candidates()).matches()) {
-                notDelegating.add(picker.key());
-            }
-        }
-        Set<String> allowed = new TreeSet<>(
-            Files.readAllLines(ALLOW_LIST.toPath()).stream().map(String::trim).filter(l -> !l.isEmpty() && !l.startsWith("#")).toList()
-        );
-        Set<String> newInline = new TreeSet<>(notDelegating);
-        newInline.removeAll(allowed);
-        Set<String> obsolete = new TreeSet<>(allowed);
-        obsolete.removeAll(notDelegating);
-        assertEquals(Set.of(), newInline, "picker(s) with inline candidates not on the allow list: delegate to getCandidates");
-        assertEquals(Set.of(), obsolete, "allow list entries that now delegate (or no longer exist): remove them");
     }
 
     /** Small adapter around the XML/EClass helpers shared with {@code EnumCandidatesTest}. */
