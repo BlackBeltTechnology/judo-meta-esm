@@ -1,0 +1,64 @@
+# EsmUtils authoring API
+
+One source of ESM editing rules for the Designer (`esm.odesign`, `Services`, the model explorer) and
+programmatic clients such as `judo-model-cli`. Everything is a `public static` function on
+`hu.blackbelt.judo.meta.esm.runtime.EsmUtils`. OpenSpec change: `add-esmutils-authoring-api`.
+
+## Conventions
+
+- **Element-based.** Query functions take the element being edited, already attached to its container.
+  Placement and creation functions take the container instead.
+- **Read-only and total.** Query functions never modify the model and never throw on incomplete elements
+  (an unset binding, a missing container, a detached element). When there is no answer they return an
+  empty list or `Optional.empty()`.
+- **Exact values.** Candidates are the values to store, converted with `getFeatureValue` where the stored
+  type differs. For example, `OperationForm.operation` stores the operation's name.
+- **No null entries.** Clearability is metadata, never a `null` in a candidate list.
+- **Deterministic order.** Declaration or model order, unless the Designer shows a fixed literal order.
+- **Consistent with EVL.** EVL is the source of truth and is never changed by this API. Assigning a
+  candidate does not introduce EVL errors on the field, which `CandidateEvlParityTest` checks over the
+  northwind model.
+- **Additive.** Existing `EsmUtils` functions keep their behaviour.
+
+## Candidates (allowed values)
+
+```java
+// the dispatcher: empty = free-form field, otherwise the Designer's picker values
+Optional<List<?>> hiddenBy = EsmUtils.getCandidates(widget, UiPackage.Literals.COMPONENT__HIDDEN_BY);
+Optional<List<?>> superTypes = EsmUtils.getCandidates(entity, "superTypes");      // by name, incl. virtual features
+
+// labels for printing and parsing (unique within the list; FQName on collision)
+List<String> labels = EsmUtils.getCandidateLabels(widget, "hiddenBy");
+Optional<Object> picked = EsmUtils.findCandidateByLabel(widget, "hiddenBy", "isActive");
+
+// the value to eSet (identity except OperationForm.operation -> operation name)
+Object value = EsmUtils.getFeatureValue(form, "operation", operation);
+```
+
+Per-field functions behind the dispatcher:
+
+| Field | Function | Rule |
+|---|---|---|
+| `hiddenBy`, `enabledBy`, `requiredBy` | `getCandidates` | Boolean members of the page TO. For `hiddenBy`/`enabledBy` on an embedded table's row action, also the row TO's members (EVL accepts those). `requiredBy`: root TO only. |
+| `confirmationCondition` | `getCandidates` | Booleans of the operation's owner that EVL accepts: root-type attributes only. |
+| `minValueBy`, `maxValueBy` | `getCandidates` | Same scope, chosen by the bound attribute's type (numeric, date, timestamp, time). |
+| `OperationForm.operation` | `getOperationCandidates(OperationForm)` | Row action: INSTANCE/MAPPED operations of the row TO. Bulk action: the same, without input or output. Table action: STATIC operations (table page) or non-ABSTRACT/INITIALIZER operations (embedded table). Page or action group: the page TO's operations, STATIC only on a form page. Operations already placed are excluded, except the form's own. |
+| `DataField/DataColumn/DataFilter.dataFeature` | `getDataFeatureCandidates(...)` | Re-binding only: non-query attributes not yet placed in the same page (fields) or tabular (columns, filters), plus the current binding. Fields offer inherited members as their `InheritedDataFeatureReference`. |
+| `ReferenceField/RelationColumn.relationFeature` | `getRelationFeatureCandidates(...)` | Re-binding only, analogous. Relation columns: one-way composition/aggregation, upper ≠ 1. |
+| supertypes | `getSuperTypeCandidates(Class)` | Same layer, no self or descendants. A mapped TO supertype must have a compatible mapping. |
+| `mappedEntity` | `getMappingCandidates(TransferObjectType)` | Entities. |
+| operation input/output/faults | `getParameterTargetCandidates(Operation, kind)` | Transfer objects (not entities). Locked to the current type for overriding, overridden or bound operations. |
+| principal, access/relation target, units | `getTargetCandidates(EObject, EReference)` | See the javadoc. Relation targets follow layer, partner and binding rules. |
+| enum attributes | `getCandidates` | The Designer's literal order. Context subsets for `memberType`, `operationType` and `relationKind`. |
+
+## Creation
+
+```java
+List<CreatableType> types = EsmUtils.getCreatableTypes(group);                     // Group, TabBar, ..., ActionButton
+Optional<EObject> divider = EsmUtils.create(group, UiPackage.Literals.DIVIDER, null); // Designer defaults applied
+Optional<CreationRoute> route = EsmUtils.getCreationRoute(UiPackage.Literals.DATA_FIELD); // PLACEMENT, role FIELD
+```
+
+Feature-bound widgets (`DataField`, `DataColumn`, `DataFilter`, `RelationColumn`, `TabularReferenceField`,
+`OperationForm`) are never created unbound. `create` returns empty for them, and `getCreationRoute` names
+the placement role.

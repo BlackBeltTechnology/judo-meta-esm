@@ -8564,4 +8564,304 @@ public class EsmUtils {
         container.setLayout(layout);
         return List.of(first, second);
     }
+
+    // ---------------------------------------------------------------------------------------------
+    // Authoring API (change add-esmutils-authoring-api): one source of ESM editing rules for the
+    // Designer and programmatic clients. Query functions are read-only and total.
+    // ---------------------------------------------------------------------------------------------
+
+    /**
+     * The values the Designer property widget offers for {@code feature} on {@code self}.
+     * <p>
+     * Empty when the field is free-form (strings, numbers, expressions) or the feature does not belong to the
+     * element's class. Otherwise a list without nulls and duplicates, in the Designer's order: EObjects for
+     * references, enum instances for enum attributes, {@code TRUE, FALSE} for boolean attributes. Whether the
+     * field may be cleared is reported by metadata, never by a null entry. Never modifies the model, never
+     * throws.
+     *
+     * @param self    the element being edited, attached to its container
+     * @param feature a structural feature of {@code self}'s class
+     * @return the candidates, or empty for free-form / unknown fields
+     */
+    public static Optional<List<?>> getCandidates(EObject self, EStructuralFeature feature) {
+        return EsmCandidates.getCandidates(self, feature);
+    }
+
+    /**
+     * Same as {@link #getCandidates(EObject, EStructuralFeature)}, addressed by name. Also answers virtual
+     * features (for example {@code cardinality}); this is the overload the Designer's AQL calls.
+     *
+     * @param self        the element being edited
+     * @param featureName a structural or virtual feature name
+     * @return the candidates, or empty for free-form / unknown fields
+     */
+    public static Optional<List<?>> getCandidates(EObject self, String featureName) {
+        return EsmCandidates.getCandidates(self, featureName);
+    }
+
+    /**
+     * Converts a candidate returned by {@link #getCandidates(EObject, String)} into the value stored in the
+     * feature. The identity for every field except those whose stored type differs from the offered type
+     * ({@code OperationForm.operation} stores the operation's simple name).
+     */
+    public static Object getFeatureValue(EObject self, String featureName, Object candidate) {
+        return EsmCandidates.getFeatureValue(self, featureName, candidate);
+    }
+
+    /**
+     * Operations an operation form may target in its context: page container, action group, table action,
+     * bulk action or row action. Operations already used in the same context are excluded, except the form's
+     * own current operation. Convert a candidate to the stored {@code OperationForm.operation} value with
+     * {@link #getFeatureValue(EObject, String, Object)} (the operation's simple name).
+     * <p>
+     * Replaces {@code availableOperationsForTable / availableBulkOperationsForTable /
+     * availableOperationsForTableRow / getAvailableOperationFormMembers} for property editing. Read-only, total.
+     */
+    public static List<Operation> getOperationCandidates(OperationForm self) {
+        return EsmCandidates.operationCandidates(self);
+    }
+
+    /**
+     * Re-binding candidates for {@code DataField.dataFeature}: non-query attributes of the page TO not already
+     * shown by another data field of the page, plus the field's current binding. Inherited attributes are
+     * offered as their {@code InheritedDataFeatureReference}, exactly as the Designer stores them. New fields
+     * are created by placement ({@code getPlaceableFeatures} / {@code placeFeature}), not by re-binding.
+     */
+    public static List<DataFeatureReference> getDataFeatureCandidates(DataField self) {
+        return EsmCandidates.dataFeatureCandidates(self);
+    }
+
+    /**
+     * Re-binding candidates for {@code DataColumn.dataFeature}: non-query attributes of the tabular's row TO
+     * ({@code getColumnsOwner()}) not used by another data column of the tabular, plus the current binding.
+     */
+    public static List<DataFeatureReference> getDataFeatureCandidates(DataColumn self) {
+        return EsmCandidates.dataFeatureCandidates(self);
+    }
+
+    /**
+     * Re-binding candidates for {@code DataFilter.dataFeature}: non-query attributes of the tabular's row TO
+     * ({@code getFiltersOwner()}) not used by another data filter of the tabular, plus the current binding.
+     */
+    public static List<DataFeatureReference> getDataFeatureCandidates(DataFilter self) {
+        return EsmCandidates.dataFeatureCandidates(self);
+    }
+
+    /**
+     * Re-binding candidates for {@code ReferenceField / TabularReferenceField.relationFeature}: non-query
+     * relations of the page TO not already shown by another reference field of the page, plus the current
+     * binding. Inherited relations are offered as their {@code InheritedRelationFeatureReference}.
+     */
+    public static List<RelationFeatureReference> getRelationFeatureCandidates(ReferenceField self) {
+        return EsmCandidates.relationFeatureCandidates(self);
+    }
+
+    /**
+     * Re-binding candidates for {@code RelationColumn.relationFeature}: one-way composition or aggregation
+     * relations of the row TO with upper bound other than 1, not used by another relation column of the
+     * tabular, plus the current binding.
+     */
+    public static List<RelationFeatureReference> getRelationFeatureCandidates(RelationColumn self) {
+        return EsmCandidates.relationFeatureCandidates(self);
+    }
+
+    /**
+     * Classes that can be added as supertype of {@code self}: the same layer (entities for entities, transfer
+     * objects for transfer objects), excluding {@code self} and its descendants (no cycles). A mapped transfer
+     * object supertype is only offered when {@code self} is mapped to the same entity or one of its subtypes.
+     * Current supertypes are included. Every candidate passes {@link #addSuperType} and the generalization EVL.
+     * Also answered by {@code getCandidates(self, "superTypes")}.
+     */
+    public static List<hu.blackbelt.judo.meta.esm.structure.Class> getSuperTypeCandidates(
+        hu.blackbelt.judo.meta.esm.structure.Class self
+    ) {
+        return self == null ? List.of() : EsmCandidates.superTypeCandidates(self);
+    }
+
+    /**
+     * Entities a transfer object can be mapped to ({@code mappedEntity}), in model order. The Designer widget
+     * has no candidate rule and offers every entity; an entity type is only mapped to itself.
+     */
+    public static List<EntityType> getMappingCandidates(TransferObjectType self) {
+        return self == null ? List.of() : EsmCandidates.mappingCandidates(self);
+    }
+
+    /**
+     * Transfer object types (not entities) usable as operation parameter target for {@code kind}
+     * ({@code "input"}, {@code "output"} or {@code "fault"}), in model order. The Designer widgets have no
+     * candidate rule; entities are excluded because operation parameters are transfer objects.
+     */
+    public static List<TransferObjectType> getParameterTargetCandidates(Operation self, String kind) {
+        if (self == null || !List.of("input", "output", "fault", "faults").contains(kind)) {
+            return List.of();
+        }
+        return EsmCandidates.parameterTypes(self);
+    }
+
+    /**
+     * Candidates for a reference that points at a type: {@code ActorType.principal}, {@code Access.target},
+     * relation {@code target}, {@code Parameter.target}, query {@code input}, {@code MeasuredType.storeUnit},
+     * {@code MeasureDefinitionTerm.unit}. Empty when the reference has no candidate rule.
+     */
+    @SuppressWarnings("unchecked")
+    public static List<EObject> getTargetCandidates(EObject self, EReference feature) {
+        return getCandidates(self, feature).map(l -> (List<EObject>) l).orElse(List.of());
+    }
+
+    /**
+     * The text the Designer displays for {@code candidate} of the field: the simple name (types: the fully
+     * qualified name, as the Designer shows them), enum literal, boolean or string. Within one candidate list the
+     * labels are unique: colliding labels are replaced by fully qualified names (and {@code #n} suffixes as the
+     * last resort). Read-only, total.
+     */
+    public static String getCandidateLabel(EObject self, String featureName, Object candidate) {
+        return EsmCandidates.getCandidateLabel(self, featureName, candidate);
+    }
+
+    /** Labels of all candidates of the field, aligned index by index with {@link #getCandidates(EObject, String)}. */
+    public static List<String> getCandidateLabels(EObject self, String featureName) {
+        return EsmCandidates.getCandidateLabels(self, featureName);
+    }
+
+    /**
+     * Inverse of {@link #getCandidateLabel}: the candidate with that label; otherwise the only candidate whose simple
+     * or fully qualified name equals it. Empty when there is none or the name is ambiguous.
+     */
+    public static Optional<Object> findCandidateByLabel(EObject self, String featureName, String label) {
+        return EsmCandidates.findCandidateByLabel(self, featureName, label);
+    }
+
+    /**
+     * The element types the Designer can create directly under {@code parent}, each with its containment, in a
+     * deterministic order. Feature-bound widgets (placement), connector-produced types (mapping, generalization,
+     * parameter), pages and inheritance helpers are never listed; see {@link #getCreationRoute(EClass)}.
+     */
+    public static List<CreatableType> getCreatableTypes(EObject parent) {
+        return EsmCreation
+            .getCreatableTypes(parent)
+            .stream()
+            .map(c -> new CreatableType(c.type(), c.containment()))
+            .toList();
+    }
+
+    /**
+     * Creates {@code type} under {@code parent} through the Designer's creator for that context, so every Designer
+     * default applies (unique name, ordinal, member/relation/operation type, entity self-binding, labels). Returns
+     * the new element, or empty without changing the model when the type is not directly creatable there (for
+     * example any feature-bound widget, which is only produced by placement).
+     *
+     * @param containment the parent's containment reference; may be null when the type has only one
+     */
+    public static Optional<EObject> create(EObject parent, EClass type, EReference containment) {
+        return EsmCreation.create(parent, type, containment);
+    }
+
+    /**
+     * How a type that cannot be created with {@link #create} is produced: through a connector feature, placement,
+     * page fill, inheritance or a dedicated creator. Empty for directly creatable types.
+     */
+    public static Optional<CreationRoute> getCreationRoute(EClass type) {
+        return EsmCreation.getCreationRoute(type);
+    }
+
+    /** {@link #getFeatureValue(EObject, String, Object)} addressed by structural feature. */
+    public static Object getFeatureValue(EObject self, EStructuralFeature feature, Object candidate) {
+        return feature == null ? candidate : EsmCandidates.getFeatureValue(self, feature.getName(), candidate);
+    }
+
+    // ---------------------------------------------------------------- page/row helpers of the authoring API
+
+    /**
+     * Returns the page (TransferObjectView, TransferObjectForm or TransferObjectTable) that contains the element,
+     * or the element itself when it is a page. Unlike {@code VisualElement.getRoot()} it never throws on a
+     * detached element; it returns null instead.
+     */
+    static EObject getPage(EObject element) {
+        EObject current = element;
+        while (current != null) {
+            if (
+                current instanceof TransferObjectView ||
+                current instanceof TransferObjectForm ||
+                current instanceof TransferObjectTable
+            ) {
+                return current;
+            }
+            current = current.eContainer();
+        }
+        return null;
+    }
+
+    /**
+     * The transfer object type whose instances are the rows of a tabular: the page TO for a
+     * TransferObjectTable, the relation target for a TabularReferenceField. Null when it cannot be determined
+     * (unset relation, detached table); never throws.
+     */
+    static TransferObjectType getRowTransferObject(Tabular tabular) {
+        if (tabular instanceof TabularReferenceField tabularReferenceField) {
+            RelationFeatureReference reference = tabularReferenceField.getRelationFeature();
+            RelationFeature member = reference != null ? reference.getMember() : null;
+            return member != null && member.getTarget() instanceof TransferObjectType target ? target : null;
+        } else if (tabular instanceof TransferObjectTable) {
+            return tabular.eContainer() instanceof TransferObjectType owner ? owner : null;
+        }
+        return null;
+    }
+
+    /**
+     * The row transfer object of the row operation the element is placed in, or null when the element is not
+     * (inside) a row operation of a tabular.
+     */
+    static TransferObjectType getRowOperationTransferObject(EObject element) {
+        EObject current = element;
+        while (current != null && !(current instanceof TableOperation)) {
+            if (current instanceof Tabular || current instanceof Container) {
+                return null;
+            }
+            current = current.eContainer();
+        }
+        if (
+            current instanceof TableOperation tableOperation &&
+            tableOperation.eContainer() instanceof Tabular tabular &&
+            tabular.getRowOperations().contains(tableOperation)
+        ) {
+            return getRowTransferObject(tabular);
+        }
+        return null;
+    }
+
+    /**
+     * The transfer object type owning the page that contains the element, or null. Never throws.
+     */
+    static TransferObjectType getPageOwner(EObject element) {
+        EObject page = getPage(element);
+        return page != null && page.eContainer() instanceof TransferObjectType owner ? owner : null;
+    }
+
+    /**
+     * Operations already placed by the given table operations. {@code bulk} filters on {@code isBulk}
+     * (null: no filter). Uses {@code TableOperation.operation}, falling back to the operation form's resolved
+     * reference; incomplete table operations are skipped.
+     */
+    static Set<Operation> getPlacedOperations(List<TableOperation> tableOperations, Boolean bulk) {
+        Set<Operation> result = new LinkedHashSet<>();
+        for (TableOperation tableOperation : tableOperations) {
+            if (bulk != null && tableOperation.isIsBulk() != bulk) {
+                continue;
+            }
+            Operation operation = tableOperation.getOperation();
+            if (operation == null && tableOperation.getOperationForm() != null) {
+                OperationForm form = tableOperation.getOperationForm();
+                try {
+                    OperationReference reference = form.getOperationReference();
+                    operation = reference != null ? reference.getMember() : null;
+                } catch (RuntimeException e) {
+                    operation = null;
+                }
+            }
+            if (operation != null) {
+                result.add(operation);
+            }
+        }
+        return result;
+    }
 }
