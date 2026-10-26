@@ -20,15 +20,15 @@
 
 ## 2. P2 – Field editing and metadata
 
-- [ ] 2.1 Implement `setValue` / `addValue` / `removeValue` with `EditResult` change capture (a temporary adapter, no transactions), candidate and editability validation, and rejection reporting; verify the plain, rejected and read-only scenarios
-- [ ] 2.2 Implement follow-on setters for memberType (attribute, one-way relation, TO relation) and dataType→binding; verify one test per follow-on rule against the transcribed odesign semantics
-- [ ] 2.3 Implement virtual features `cardinality`, `aggregation`, `composition`, `featuresAsOptional` (`getVirtualFeatures`, candidates, setters); verify the virtual-feature tests including the TO `0..*` → AGGREGATION case
-- [ ] 2.4 Implement icon and colour null→"" normalisation and the `OperationForm.operation` setter that keeps `TableOperation.operation` in sync; verify with tests
-- [ ] 2.5 Map many-valued edits (superTypes, faults, claims, mimeTypes, appliedAnnotations, additionalMaskFeatures) to the existing wiring functions; verify the add, duplicate and remove tests
-- [ ] 2.6 Transcribe the 154 `isEnabledExpression`s and the properties visibility conditions into `FieldRule.editable` / `applicable` + `applicableText`, including inherited-reference read-only handling; verify a table-driven test per rule group
-- [ ] 2.7 Implement `isFeatureApplicable`, `isFeatureEditable`, `getApplicabilityCondition`, `isUnsettable`, `hasDerivedName`, `isNameFallback`, `getConnectorFeatures`, `getMissingRequiredFeatures`; verify the `esm-api-field-metadata` scenarios
-- [ ] 2.8 Extend the read-only invariance test to the metadata functions; verify it passes
-- [ ] 2.9 Document the editing and metadata API in `runtime/AGENTS.md`; verify the examples compile
+- [x] 2.1 Implement `setValue` / `addValue` / `removeValue` with `EditResult` change capture (a temporary adapter, no transactions), candidate and editability validation, and rejection reporting; verify the plain, rejected and read-only scenarios
+- [x] 2.2 Implement follow-on setters for memberType (attribute, one-way relation, TO relation) and dataType→binding; verify one test per follow-on rule against the transcribed odesign semantics
+- [x] 2.3 Implement virtual features `cardinality`, `aggregation`, `composition`, `featuresAsOptional` (`getVirtualFeatures`, candidates, setters); verify the virtual-feature tests including the TO `0..*` → AGGREGATION case
+- [x] 2.4 Implement icon null→"" normalisation (colours stored as given) and the `OperationForm.operation` setter that keeps `TableOperation.operation` in sync; verify with tests
+- [x] 2.5 Map many-valued edits (superTypes, faults, claims, mimeTypes, appliedAnnotations, additionalMaskFeatures) to the existing wiring functions; verify the add, duplicate and remove tests
+- [x] 2.6 Transcribe the 154 `isEnabledExpression`s and the properties visibility conditions into `FieldRule.editable` / `applicable` + `applicableText`, including inherited-reference read-only handling; verify a table-driven test per rule group
+- [x] 2.7 Implement `isFeatureApplicable`, `isFeatureEditable`, `getApplicabilityCondition`, `isUnsettable`, `hasDerivedName`, `isNameFallback`, `getConnectorFeatures`, `getMissingRequiredFeatures`; verify the `esm-api-field-metadata` scenarios
+- [x] 2.8 Extend the read-only invariance test to the metadata functions; verify it passes
+- [x] 2.9 Document the editing and metadata API in `runtime/AGENTS.md` and `docs/authoring-api.md`; verify the examples compile and run in `AuthoringApiDocSnippetTest`
 
 ## 3. P3 – Placement and creation routing
 

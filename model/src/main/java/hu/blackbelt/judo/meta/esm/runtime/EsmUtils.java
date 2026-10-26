@@ -8769,6 +8769,120 @@ public class EsmUtils {
         return feature == null ? candidate : EsmCandidates.getFeatureValue(self, feature.getName(), candidate);
     }
 
+    // ---------------------------------------------------------------- field editing (P2)
+
+    /**
+     * Virtual features of a class: Designer fields that do not map to one structural feature
+     * ({@code cardinality}, {@code composition}, {@code aggregation}, {@code featuresAsOptional}). Address them
+     * by name in {@link #getCandidates(EObject, String)}, {@link #getValue} and {@link #setValue}.
+     */
+    public static List<VirtualFeature> getVirtualFeatures(EClass type) {
+        return EsmFieldEditor.virtualFeatures(type);
+    }
+
+    /**
+     * Current value of a structural or virtual feature ({@code superTypes} lists the direct supertypes).
+     * Empty for unknown features and for virtual features that do not apply to the element.
+     */
+    public static Optional<Object> getValue(EObject self, String featureName) {
+        return EsmFieldEditor.getValue(self, featureName);
+    }
+
+    /**
+     * Sets a single-valued structural or virtual feature with the Designer's follow-on changes (memberType,
+     * dataType, cardinality, aggregation, composition, featuresAsOptional, icons, operation form target).
+     * <p>
+     * The value is validated against {@link #getCandidates(EObject, String)} when the field has candidates
+     * ({@code OperationForm.operation} also accepts the operation's name); null clears only fields the Designer
+     * lets the user clear. A rejected or failing write leaves the model unchanged. Never opens a transaction.
+     *
+     * @return every change made, or the rejection reason
+     */
+    public static EditResult setValue(EObject self, String featureName, Object value) {
+        return EsmFieldEditor.setValue(self, featureName, value);
+    }
+
+    /**
+     * Adds a value to a many-valued field edited by a Designer list dialog: {@code superTypes}
+     * ({@link #addSuperType}), {@code faults} ({@link #addFault}, value = fault type), {@code claims}
+     * ({@link #addClaim} with UNDEFINED type, value = attribute), and the reference lists {@code mimeTypes},
+     * {@code appliedAnnotations}, {@code additionalMaskFeatures}. A value already present changes nothing.
+     */
+    public static EditResult addValue(EObject self, String featureName, Object value) {
+        return EsmFieldEditor.addValue(self, featureName, value);
+    }
+
+    /**
+     * Removes a value from a many-valued field (see {@link #addValue}); {@code faults} and {@code claims} also
+     * accept the contained {@code Parameter} / {@code Claim}. A value not present changes nothing.
+     */
+    public static EditResult removeValue(EObject self, String featureName, Object value) {
+        return EsmFieldEditor.removeValue(self, featureName, value);
+    }
+
+    // ---------------------------------------------------------------- field metadata (P2)
+
+    /**
+     * Whether the Designer shows the field for the element in its current state (for example
+     * {@code getterExpression} only for DERIVED entity attributes). Accepts structural and virtual features.
+     * False for unknown features. Read-only, total.
+     */
+    public static boolean isFeatureApplicable(EObject self, String featureName) {
+        return EsmFieldMetadata.isFeatureApplicable(self, featureName);
+    }
+
+    /**
+     * Whether the Designer enables the field: applicable, not reached through an inherited reference, the
+     * field's enablement condition holds (for example {@code confirmationMessage} needs a confirmation type),
+     * and the EMF feature is changeable. {@link #setValue} rejects exactly the fields where this is false.
+     */
+    public static boolean isFeatureEditable(EObject self, String featureName) {
+        return EsmFieldMetadata.isFeatureEditable(self, featureName);
+    }
+
+    /**
+     * The applicability condition of a field as human-readable text (for example {@code memberType=DERIVED}),
+     * or empty when the field always applies. Same rule definition as {@link #isFeatureApplicable}.
+     */
+    public static String getApplicabilityCondition(EClass type, String featureName) {
+        return EsmFieldMetadata.getApplicabilityCondition(type, featureName);
+    }
+
+    /** Whether the Designer offers an empty choice for the field (candidate lists never contain null). */
+    public static boolean isUnsettable(EObject self, String featureName) {
+        return self != null && featureName != null && EsmFieldEditor.isUnsettable(self, featureName);
+    }
+
+    /**
+     * Whether widgets of the type compute their name from the bound feature or operation (DataField,
+     * ReferenceField and TabularReferenceField, OperationForm, DataColumn, DataFilter, RelationColumn).
+     */
+    public static boolean hasDerivedName(EClass type) {
+        return EsmFieldMetadata.hasDerivedName(type);
+    }
+
+    /**
+     * For types with a derived name: whether a manually set name is kept and the derived name is only the
+     * fallback for an empty name (DataField, ReferenceField, OperationForm). Column and filter names are always
+     * derived.
+     */
+    public static boolean isNameFallback(EClass type) {
+        return EsmFieldMetadata.isNameFallback(type);
+    }
+
+    /** Fields of the type that connect it to another element through a wiring function (mapping, supertypes, ...). */
+    public static List<ConnectorFeature> getConnectorFeatures(EClass type) {
+        return EsmFieldMetadata.getConnectorFeatures(type);
+    }
+
+    /**
+     * Required, applicable features of the element that are still unset. Derived widget names and features
+     * the runtime API fills itself are ignored. Read-only, total.
+     */
+    public static List<String> getMissingRequiredFeatures(EObject self) {
+        return EsmFieldMetadata.getMissingRequiredFeatures(self);
+    }
+
     // ---------------------------------------------------------------- page/row helpers of the authoring API
 
     /**

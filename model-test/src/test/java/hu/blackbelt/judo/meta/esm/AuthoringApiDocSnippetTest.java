@@ -15,6 +15,7 @@ package hu.blackbelt.judo.meta.esm;
  */
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import hu.blackbelt.judo.meta.esm.operation.Operation;
@@ -55,6 +56,38 @@ class AuthoringApiDocSnippetTest {
         assertEquals(List.of("flag", "rowFlag"), labels);
         assertEquals(Optional.of(f.rowFlag), picked);
         assertEquals("rootStatic", value);
+    }
+
+    @Test
+    void editingAndMetadataSnippets() {
+        AuthoringFixture f = new AuthoringFixture();
+        hu.blackbelt.judo.meta.esm.structure.DataMember attribute = (hu.blackbelt.judo.meta.esm.structure.DataMember) f.rootEntity.getAttributes().get(1);
+        hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember relation = f.rows;
+        EntityType entity = f.rootEntity;
+        EntityType base = EsmTestFixture.entity(f.p, "Base");
+        OperationForm form = f.tableActionForm;
+        hu.blackbelt.judo.meta.esm.operation.Parameter parameter = EsmUtils.setInput(f.rootStatic, f.row);
+        parameter.setTarget(null);
+
+        // --- docs/authoring-api.md: Editing ---
+        hu.blackbelt.judo.meta.esm.runtime.EditResult r = EsmUtils.setValue(attribute, "memberType", hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED);
+        EsmUtils.setValue(relation, "cardinality", "0..*");
+        EsmUtils.addValue(entity, "superTypes", base);
+        // ---
+        // --- docs/authoring-api.md: Field metadata ---
+        boolean shown = EsmUtils.isFeatureApplicable(attribute, "getterExpression");
+        boolean enabled = EsmUtils.isFeatureEditable(form, "confirmationMessage");
+        String when = EsmUtils.getApplicabilityCondition(hu.blackbelt.judo.meta.esm.structure.StructurePackage.Literals.DATA_MEMBER, "getterExpression");
+        List<String> missing = EsmUtils.getMissingRequiredFeatures(parameter);
+        // ---
+
+        assertTrue(r.applied());
+        assertFalse(attribute.isRequired());
+        assertEquals(List.of(base), EsmUtils.getValue(entity, "superTypes").orElseThrow());
+        assertTrue(shown);
+        assertEquals(form.getConfirmationType() != hu.blackbelt.judo.meta.esm.ui.ConfirmationType.NONE, enabled);
+        assertEquals("memberType=DERIVED", when);
+        assertTrue(missing.contains("target"));
     }
 
     @Test

@@ -61,8 +61,23 @@ class AuthoringInvarianceTest {
         for (String name : fieldNames(element)) {
             EsmUtils.getCandidates(element, name);
             EsmUtils.getCandidateLabels(element, name);
-            calls += 2;
+            // task 2.8: metadata functions are read-only and total as well
+            EsmUtils.getValue(element, name);
+            EsmUtils.isFeatureApplicable(element, name);
+            EsmUtils.isFeatureEditable(element, name);
+            EsmUtils.isUnsettable(element, name);
+            EsmUtils.getApplicabilityCondition(element.eClass(), name);
+            calls += 7;
         }
+        EsmUtils.getVirtualFeatures(element.eClass()).forEach(v -> {
+            EsmUtils.getValue(element, v.name());
+            EsmUtils.isFeatureEditable(element, v.name());
+        });
+        EsmUtils.getMissingRequiredFeatures(element);
+        EsmUtils.getConnectorFeatures(element.eClass());
+        EsmUtils.hasDerivedName(element.eClass());
+        EsmUtils.isNameFallback(element.eClass());
+        calls += 4;
         for (EStructuralFeature feature : element.eClass().getEAllStructuralFeatures()) {
             EsmUtils.getCandidates(element, feature);
             calls++;

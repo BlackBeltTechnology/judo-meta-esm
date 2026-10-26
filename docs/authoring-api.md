@@ -51,6 +51,39 @@ Per-field functions behind the dispatcher:
 | principal, access/relation target, units | `getTargetCandidates(EObject, EReference)` | See the javadoc. Relation targets follow layer, partner and binding rules. |
 | enum attributes | `getCandidates` | The Designer's literal order. Context subsets for `memberType`, `operationType` and `relationKind`. |
 
+## Editing
+
+```java
+EditResult r = EsmUtils.setValue(attribute, "memberType", MemberType.DERIVED);   // also sets required := false
+EsmUtils.setValue(relation, "cardinality", "0..*");                              // virtual feature: lower/upper (+ follow-ons)
+EsmUtils.addValue(entity, "superTypes", base);                                   // through addSuperType
+if (r.isRejected()) System.out.println(r.rejection().get());                     // e.g. "'getterExpression' does not apply ... (applies when memberType=DERIVED)"
+r.changes().forEach(c -> System.out.println(c.feature() + ": " + c.oldValue() + " -> " + c.newValue()));
+```
+
+- `setValue` validates against the candidates and the field metadata, applies the Designer's follow-on
+  changes (transcribed from the `esm.odesign` edit operations) and lists every change it made. A
+  rejected or failing write leaves the model unchanged. It never opens a transaction.
+- Virtual features (`getVirtualFeatures(EClass)`): `cardinality` (`0..1`, `1..1`, `0..*`), `composition`
+  and `aggregation` (booleans over `relationKind`), and `featuresAsOptional` (the operation input's
+  `wrapAsOptional`). Read them with `getValue`.
+- Connector fields go through their wiring functions: `mappedEntity` (`setMapping` / `removeMapping`),
+  `principal` (`setPrincipal`), `inputType` / `outputType` (`setInput` / `setOutput`), and through
+  `addValue`/`removeValue`: `superTypes`, `faults` and `claims`.
+
+## Field metadata
+
+```java
+boolean shown = EsmUtils.isFeatureApplicable(attribute, "getterExpression");              // Designer shows it
+boolean enabled = EsmUtils.isFeatureEditable(form, "confirmationMessage");                // Designer enables it
+String when = EsmUtils.getApplicabilityCondition(StructurePackage.Literals.DATA_MEMBER, "getterExpression");
+List<String> missing = EsmUtils.getMissingRequiredFeatures(parameter);                     // e.g. [target]
+```
+
+Applicability comes from the properties-view page and group preconditions, and editability from the
+widget `isEnabledExpression`s. Fields reached through an `Inherited*Reference` are never editable.
+`isUnsettable`, `hasDerivedName`, `isNameFallback` and `getConnectorFeatures` complete the metadata.
+
 ## Creation
 
 ```java

@@ -68,8 +68,8 @@ class OdesignPickerCoverageTest {
         ""
     );
 
-    /** Virtual features answered from task group 2 (field editing); covered once they are registered. */
-    static final Set<String> PENDING_VIRTUAL = Set.of("cardinality", "aggregation", "composition", "featuresAsOptional");
+    /** Virtual features: Designer widgets that edit several structural features (EsmUtils.getVirtualFeatures). */
+    static final Set<String> VIRTUAL = Set.of("cardinality", "aggregation", "composition", "featuresAsOptional");
 
     record Picker(String key, String widget, String domain, String feature, String candidates) {
     }
@@ -113,7 +113,7 @@ class OdesignPickerCoverageTest {
             }
         }
         String name = widget.getAttribute("name").toLowerCase();
-        for (String virtual : PENDING_VIRTUAL) {
+        for (String virtual : VIRTUAL) {
             if (name.endsWith("::" + virtual.toLowerCase()) || name.equals(virtual.toLowerCase())) {
                 return virtual;
             }
@@ -191,7 +191,7 @@ class OdesignPickerCoverageTest {
     void everyPickerIsAnsweredByTheDispatcher() throws Exception {
         List<String> unanswered = new ArrayList<>();
         for (Picker picker : pickers()) {
-            if (EXCLUDED.contains(picker.widget()) || (picker.feature() != null && PENDING_VIRTUAL.contains(picker.feature()))) {
+            if (EXCLUDED.contains(picker.widget())) {
                 continue;
             }
             if (picker.feature() == null || !answered(picker.domain(), picker.feature())) {

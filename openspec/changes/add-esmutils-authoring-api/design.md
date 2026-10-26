@@ -125,13 +125,24 @@ The order is the feature-source declaration order, inherited before local, the s
 ### D7. Editability rules
 `isFeatureEditable` is false in these cases:
 - the element is reached through an `Inherited*Reference`;
-- the widget is inside a `TableOperation`, for its layout fields;
+- the widget is inside a `TableOperation`, for `requiredBy` / `minValueBy` / `maxValueBy`;
 - the field's dependency condition does not hold (for example `confirmationMessage` requires
   `confirmationType != NONE`, `symbol` requires a changeable feature, and range expressions require
   `rangeType = DERIVED`).
 
 The table is seeded by transcribing the 154 `isEnabledExpression`s, grouped by rule. Layer gating
 (`edit*Allowed`) stays outside the API.
+- Applicability is transcribed from page and group `preconditionExpression`s, OR-ed over the groups that
+  show a feature on a page. A feature without any widget on a page is not treated as a condition.
+- Not transcribed (they depend on the Sirius selection or are not field edits): Column/Filter label,
+  name and icon (`input.getOriginalSelection()`), the inherited-operation fault list
+  (`getDiagramElementName`), creation-dialog widgets, and display-only labels. The menu-operation
+  `confirmationCondition` enablement (`not self.isIsBulk()` on `MenuItemOperation`, which has no
+  `isBulk`) does not evaluate in the Designer and is left out.
+- `setValue` and `addValue` reject fields that are not applicable or not editable; the rejection names
+  the applicability condition.
+- Rule lookup merges each part (candidates, applicability, editability, ...) from the most specific
+  class that defines it, so metadata registered on a subclass does not hide candidates of a supertype.
 
 ### D8. Write side: `setValue` / `addValue` / `removeValue` return `EditResult`
 `EditResult` contains `{ boolean applied; List<Change(EObject, String feature, Object old, Object new)> changes; Optional<String> rejection }`.
@@ -140,8 +151,21 @@ plain `eSet`), and record the changes through a temporary `EContentAdapter` atta
 of the call. They do not open transactions, which follows the existing L1 rule ("EsmUtils never opens
 transactions"; see `add-esm-editing-session` research). Callers wrap the call in their own transaction.
 Follow-on setters are transcribed from the odesign `If`/`SetValue` chains: memberType, cardinality,
-aggregation, composition, dataType→binding, and icon/colour normalisation. Many-valued edits delegate to
+aggregation, composition, dataType→binding, and icon normalisation. Many-valued edits delegate to
 the existing `esm-api-model-wiring` functions (`addSuperType`, `addFault`, …).
+- Transcribed as the Designer does it (P2 check against `esm.odesign`): attributes clear `required`
+  only for `DERIVED`; entity relations set to `DERIVED` get ASSOCIATION / no reverse cascade / lower 0;
+  TO relations set to `TRANSIENT` become AGGREGATION and set to `DERIVED` get lower 0; `0..*` clears
+  `reverseCascadeDelete` (entity relations) or sets AGGREGATION (TO relations); `composition=false`
+  only resets the kind; entity/query `dataType` runs `purifyAttribute`, TO `dataType` clears `binding`;
+  only `iconName`/`applicationIcon` map null to `""` (theme colours are stored as given).
+- Virtual-field enablement follows the Designer: `composition` only for STORED entity relations,
+  `aggregation` only for non-TRANSIENT relations of a mapped TO, `featuresAsOptional` only for an
+  unmapped input type, `Access` cardinality only for DERIVED accesses.
+- `OperationForm.operation` applies to page and action-group forms only (the Designer hides it inside
+  table operations), so a table action's operation stays the one set at creation.
+- A write that throws after changing the model is reversed from the recorded notifications and
+  reported as a rejection. Elements reached through an `Inherited*Reference` are rejected outright.
 
 ### D9. Creation routing table
 `Creation` holds a static table `(parentEClass, containment, childEClass) → creator`. It is built from

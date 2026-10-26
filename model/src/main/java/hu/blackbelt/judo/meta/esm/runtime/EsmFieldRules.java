@@ -51,7 +51,7 @@ final class EsmFieldRules {
         Predicate<EObject> applicable;
         String applicableText = "";
         Predicate<EObject> editable;
-        boolean unsettable;
+        Boolean unsettable;
         BiFunction<EObject, Object, String> label;
         BiFunction<EObject, Object, Object> featureValue;
 
@@ -95,7 +95,7 @@ final class EsmFieldRules {
         }
 
         Registration unsettable() {
-            rule.unsettable = true;
+            rule.unsettable = Boolean.TRUE;
             return this;
         }
 
@@ -132,6 +132,8 @@ final class EsmFieldRules {
             synchronized (EsmFieldRules.class) {
                 if (!initialized) {
                     EsmCandidates.register();
+                    EsmFieldEditor.register();
+                    EsmFieldMetadata.register();
                     initialized = true;
                 }
             }
@@ -139,20 +141,46 @@ final class EsmFieldRules {
     }
 
     /**
-     * The most specific rule for {@code feature} on {@code eClass} or one of its supertypes.
+     * The rule for {@code feature} on {@code eClass}, merged over the class and its supertypes: each part
+     * (candidates, applicability, editability, clearability, label, value conversion) comes from the most
+     * specific class that defines it. Empty when no class in the hierarchy has a rule for the feature.
      */
     static Optional<FieldRule> lookup(EClass eClass, String feature) {
         if (eClass == null || feature == null) {
             return Optional.empty();
         }
         ensureInitialized();
+        FieldRule merged = null;
         for (EClass candidate : hierarchy(eClass)) {
             Map<String, FieldRule> rules = RULES.get(candidate);
-            if (rules != null && rules.containsKey(feature)) {
-                return Optional.of(rules.get(feature));
+            FieldRule rule = rules == null ? null : rules.get(feature);
+            if (rule == null) {
+                continue;
+            }
+            if (merged == null) {
+                merged = new FieldRule(rule.eClass, feature);
+            }
+            if (merged.candidates == null) {
+                merged.candidates = rule.candidates;
+            }
+            if (merged.applicable == null && rule.applicable != null) {
+                merged.applicable = rule.applicable;
+                merged.applicableText = rule.applicableText;
+            }
+            if (merged.editable == null) {
+                merged.editable = rule.editable;
+            }
+            if (merged.unsettable == null) {
+                merged.unsettable = rule.unsettable;
+            }
+            if (merged.label == null) {
+                merged.label = rule.label;
+            }
+            if (merged.featureValue == null) {
+                merged.featureValue = rule.featureValue;
             }
         }
-        return Optional.empty();
+        return Optional.ofNullable(merged);
     }
 
     /** Every (class, feature) that has a rule, in registration order. */

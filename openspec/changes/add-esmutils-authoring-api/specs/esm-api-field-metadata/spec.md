@@ -16,19 +16,30 @@ in its current state. It SHALL accept structural and virtual features.
 - **WHEN** `isFeatureApplicable(attr, "getterExpression")` is called on a stored attribute
 - **THEN** it SHALL return false, and true after memberType is set to `DERIVED`
 
-#### Scenario: Operation body only without custom implementation
-- **WHEN** an operation has `customImplementation = true`
-- **THEN** `isFeatureApplicable(op, "body")` SHALL return false
+#### Scenario: Binding only for mapped transfer-object operations
+- **WHEN** a transfer-object operation is not `MAPPED`
+- **THEN** `isFeatureApplicable(op, "binding")` SHALL return false
 
 ### Requirement: Field editability
 `isFeatureEditable(self, feature)` SHALL return whether the Designer enables the field. Inherited
-members SHALL be read-only. Widgets inside a table operation SHALL have their layout fields disabled.
-Fields that depend on another value SHALL follow it, for example `confirmationMessage` only when
-`confirmationType` is not `NONE`.
+members SHALL be read-only. Fields that depend on another value SHALL follow it, for example
+`confirmationMessage` only when `confirmationType` is not `NONE`.
+
+#### Scenario: Conditional fields inside a table operation
+- **WHEN** a widget is placed inside a `TableOperation`
+- **THEN** `isFeatureEditable` SHALL return false for `requiredBy`, `minValueBy` and `maxValueBy`
+
+#### Scenario: Selection-dependent conditions
+- **WHEN** a Designer enablement depends on the Sirius selection rather than the element (Column/Filter label, name and icon)
+- **THEN** it SHALL NOT be part of the API rules
 
 #### Scenario: Inherited attribute
 - **WHEN** `isFeatureEditable` is called for any field on an inherited attribute reference
 - **THEN** it SHALL return false
+
+#### Scenario: Operation body with custom implementation
+- **WHEN** an operation has `customImplementation = true`
+- **THEN** `isFeatureEditable(op, "body")` SHALL return false
 
 #### Scenario: Confirmation message
 - **WHEN** `confirmationType` is `NONE`
