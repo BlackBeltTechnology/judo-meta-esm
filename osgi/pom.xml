@@ -33,6 +33,10 @@
                             hu.blackbelt.epsilon.runtime.execution.impl;resolution:=optional,
                             hu.blackbelt.epsilon.runtime.execution.model.emf;resolution:=optional,
                             org.eclipse.epsilon.common.util;resolution:=optional,
+                            org.eclipse.core.runtime;resolution:=optional,
+                            org.eclipse.emf.common.command;resolution:=optional,
+                            org.eclipse.emf.transaction*;resolution:=optional,
+                            org.eclipse.emf.compare*;resolution:=optional,
                             !hu.blackbelt.judo.cli.api,
 							*
 						</Import-Package>
