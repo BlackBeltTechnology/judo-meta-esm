@@ -57,6 +57,10 @@ empty for directly creatable types.
 - **WHEN** `getCreationRoute(TransferObjectView)` is called
 - **THEN** it SHALL name the page fill / add-view route
 
+#### Scenario: Type the Designer cannot create
+- **WHEN** `getCreationRoute(EntitySequence)` is called
+- **THEN** it SHALL return a `NOT_AUTHORED` route, and every containable type SHALL be creatable or routed
+
 ### Requirement: Designer creators use the shared defaults
 Model-explorer and Designer creation actions SHALL create elements through the runtime creators.
 They SHALL NOT set names, ordinals or mappings inline.

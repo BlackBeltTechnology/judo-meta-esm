@@ -84,6 +84,33 @@ Applicability comes from the properties-view page and group preconditions, and e
 widget `isEnabledExpression`s. Fields reached through an `Inherited*Reference` are never editable.
 `isUnsettable`, `hasDerivedName`, `isNameFallback` and `getConnectorFeatures` complete the metadata.
 
+## Placement
+
+```java
+TransferObjectType source = EsmUtils.getFeatureSource(table);                      // row TO of a tabular, page TO otherwise
+List<Object> placeable = EsmUtils.getPlaceableFeatures(table);                      // not yet placed, declaration order
+List<PlacementRole> roles = EsmUtils.getPlacementRoles(table, operation);           // e.g. [ROW_ACTION, BULK_ACTION]
+Optional<EObject> action = EsmUtils.placeFeature(table, operation, roles.get(0));   // TableOperation via the creators
+EsmUtils.addFeaturesToRepresentations(to, Set.of(PageKind.VIEW));                   // fill only the view
+```
+
+The rules are the Designer tree tools' rules:
+- **FIELD:** attributes, relations and operations not yet shown in the page. Forms take STATIC
+  operations only.
+- **ACTION:** operations placed in an action group.
+- **COLUMN / FILTER:** attributes without a column or filter.
+- **RELATION_COLUMN:** one-way composition or aggregation relations with `upper != 1`.
+- **TABLE_ACTION / ROW_ACTION / BULK_ACTION:** the `available*Operations*` rules.
+
+"Already placed" compares members by identity. Operation forms compare by operation name, which is
+what they store.
+
+## Relocation
+
+`getRelocationTargets(element)` lists the `(owner, containment)` pairs that `relocate` accepts, following
+the Designer's "Move element". Namespace elements can move into the model or any package, excluding
+themselves, their descendants and their current owner. Other elements are not relocatable.
+
 ## Creation
 
 ```java
@@ -94,4 +121,6 @@ Optional<CreationRoute> route = EsmUtils.getCreationRoute(UiPackage.Literals.DAT
 
 Feature-bound widgets (`DataField`, `DataColumn`, `DataFilter`, `RelationColumn`, `TabularReferenceField`,
 `OperationForm`) are never created unbound. `create` returns empty for them, and `getCreationRoute` names
-the placement role.
+the placement role. Every contained element type is either creatable somewhere or has a route. The route
+can be connector, placement, page fill, inheritance, dedicated creator, or `NOT_AUTHORED` for types the
+Designer cannot create (sequences, invariant constraints, static data and static navigations).

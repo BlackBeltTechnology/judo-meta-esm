@@ -165,6 +165,17 @@ final class EsmCreation {
         ROUTES.put(MeasurePackage.Literals.MEASURED_TYPE, CreationRoute.dedicated(NamespacePackage.Literals.NAMESPACE, "createMeasuredType(namespace, storeUnit)"));
         ROUTES.put(MeasurePackage.Literals.MEASURE_DEFINITION_TERM, CreationRoute.dedicated(MeasurePackage.Literals.MEASURE, "addMeasureDefinitionTerm(measure, unit)"));
         ROUTES.put(NamespacePackage.Literals.MIME_TYPE, CreationRoute.dedicated(NamespacePackage.Literals.MODEL, "addMimeType(model, type, subType)"));
+        // no Designer creation tool and no creator: not part of authoring
+        ROUTES.put(StructurePackage.Literals.ENTITY_SEQUENCE, CreationRoute.notAuthored(StructurePackage.Literals.ENTITY_TYPE, "entity sequences have no Designer creation tool"));
+        ROUTES.put(StructurePackage.Literals.NAMESPACE_SEQUENCE, CreationRoute.notAuthored(NamespacePackage.Literals.NAMESPACE, "namespace sequences have no Designer creation tool"));
+        ROUTES.put(StructurePackage.Literals.INVARIANT_CONSTRAINT, CreationRoute.notAuthored(StructurePackage.Literals.ENTITY_TYPE, "invariant constraints have no Designer creation tool"));
+        ROUTES.put(StructurePackage.Literals.STATIC_DATA, CreationRoute.notAuthored(NamespacePackage.Literals.NAMESPACE, "static data has no Designer creation tool"));
+        ROUTES.put(StructurePackage.Literals.STATIC_NAVIGATION, CreationRoute.notAuthored(NamespacePackage.Literals.NAMESPACE, "static navigations have no Designer creation tool"));
+    }
+
+    /** The whole creation table (all parents), in registration order. */
+    static List<Creatable> table() {
+        return List.copyOf(TABLE);
     }
 
     /** Directly creatable child types of {@code parent}, each with its containment, in table order. */

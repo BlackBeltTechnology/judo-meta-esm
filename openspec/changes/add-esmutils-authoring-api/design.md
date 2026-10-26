@@ -113,11 +113,14 @@ shadowed inherited members. Per role:
   operations for `TabularReferenceField`
 - `bulkAction`: INSTANCE or MAPPED operations without input and output
 - `rowAction`: INSTANCE or MAPPED operations
-- `action` (ActionGroup): operations of the page TO, using the same visibility rule as
-  `getVisibleInheritedOperations` (moved from `Services` into `EsmUtils`)
+- `action` (ActionGroup): operations of the page TO not yet in the page (the "Action from transfer
+  object" tool). `Services.getVisibleInheritedOperations` is commented-out dead code, so it is not used.
 
 The order is the feature-source declaration order, inherited before local, the same order
-`getAll*` uses.
+`getAll*` uses. The rules are the Designer tree tools' rules. Columns of an embedded table require
+`isTable()`. Forms take STATIC operations only. "Already placed" is checked by a total page walk with
+the `includesFeature` semantics (members by identity, operation forms by name) instead of the
+EOperations, which throw on unbound widgets.
 `placeFeature` delegates to the existing `addDataField`, `addDataColumn`, `addRelationColumn`,
 `addDataFilter`, `addTabularReferenceField`, `addOperationForm*` and
 `addOperationFormToTable*Actions` creators, so the defaults stay in one place.
@@ -179,6 +182,11 @@ one of these routes:
 - `MENU_ACCESS` for `MenuItemAccess`.
 
 Feature-bound widgets are absent from the table by construction, which closes 0018.
+- Every containable concrete type is either in the creation table or has a route (`CreationCoverageTest`).
+  Types without a Designer creation tool or creator (entity and namespace sequences, invariant
+  constraints, static data, static navigations) get the `NOT_AUTHORED` route instead of invented defaults.
+- Relocation (`getRelocationTargets`) follows the Designer's "Move element": namespace elements into any
+  other namespace of the model via `elements`. Widgets are copied, not moved, so they have no targets.
 
 ### D10. Additive only: existing functions and EVL stay unchanged
 - No existing `EsmUtils` function changes its behaviour or signature, and no EVL rule, odesign audit or

@@ -32,13 +32,13 @@
 
 ## 3. P3 – Placement and creation routing
 
-- [ ] 3.1 Move `getInheritedOperations` / `getVisibleInheritedOperations` from `Services` into `EsmUtils` (Services delegates); verify the existing Designer operation lists are unchanged with a parity test
-- [ ] 3.2 Implement `getFeatureSource`, `getPlaceableFeatures` (identity-based "already placed"), and `getPlacementRoles` with the canonical per-role rules from design D6; verify the placement scenarios including the shadowed inherited member
-- [ ] 3.3 Implement `placeFeature` delegating to the existing `add*` creators for every role; verify that each role produces a bound widget with the Designer defaults, and that an illegal role leaves the model unchanged
-- [ ] 3.4 Add the `addFeaturesToRepresentations(TransferObjectType, Set<PageKind>)` overload; verify that a subset fill equals the full fill per page
-- [ ] 3.5 Build the creation table and implement `getCreatableTypes` and the full `create` (unique name, ordinal, memberType/relationKind/operationType defaults, entity self-binding), plus the remaining `getCreationRoute` entries; verify a creation test per table row and per route kind
-- [ ] 3.6 Implement `getRelocationTargets`; verify the `esm-api-structural-editing` scenarios
-- [ ] 3.7 Document the placement and creation APIs in `runtime/AGENTS.md`; verify the examples compile
+- [x] 3.1 ~~Move `getInheritedOperations` / `getVisibleInheritedOperations` from `Services` into `EsmUtils`~~ Obsolete: both are commented-out dead code in `Services` and unused by the odesign; the ACTION role uses the "Action from transfer object" tool rule instead (design D6)
+- [x] 3.2 Implement `getFeatureSource`, `getPlaceableFeatures` (identity-based "already placed"), and `getPlacementRoles` with the canonical per-role rules from design D6; verify the placement scenarios including the shadowed inherited member
+- [x] 3.3 Implement `placeFeature` delegating to the existing `add*` creators for every role; verify that each role produces a bound widget with the Designer defaults, and that an illegal role leaves the model unchanged
+- [x] 3.4 Add the `addFeaturesToRepresentations(TransferObjectType, Set<PageKind>)` overload; verify that a subset fill equals the full fill per page
+- [x] 3.5 Build the creation table and implement `getCreatableTypes` and the full `create` (unique name, ordinal, memberType/relationKind/operationType defaults, entity self-binding), plus the remaining `getCreationRoute` entries; verify a creation test per table row and per route kind
+- [x] 3.6 Implement `getRelocationTargets`; verify the `esm-api-structural-editing` scenarios
+- [x] 3.7 Document the placement and creation APIs in `runtime/AGENTS.md` and `docs/authoring-api.md`; verify the examples compile and run in `AuthoringApiDocSnippetTest`
 
 ## 4. P4 – Designer rewiring
 

@@ -8883,6 +8883,74 @@ public class EsmUtils {
         return EsmFieldMetadata.getMissingRequiredFeatures(self);
     }
 
+    // ---------------------------------------------------------------- feature placement (P3)
+
+    /**
+     * The transfer object whose members can be placed into the container: the row TO for a tabular (relation
+     * target of an embedded table, the page TO of a table page), the page TO for page containers and action
+     * groups. Null when it cannot be determined. Read-only, total.
+     */
+    public static TransferObjectType getFeatureSource(EObject container) {
+        return EsmPlacement.featureSource(container);
+    }
+
+    /**
+     * Features of {@link #getFeatureSource} that can be placed into the container now in at least one role,
+     * in declaration order (attributes, relations, operations). "Already placed" compares members by identity.
+     * The rule is the Designer tree tools' ("Create widget / column / filter / operations..."). Read-only, total.
+     */
+    public static List<Object> getPlaceableFeatures(EObject container) {
+        return EsmPlacement.placeableFeatures(container);
+    }
+
+    /** Legal placement roles for the feature in the container, default role first; empty when it cannot be placed. */
+    public static List<PlacementRole> getPlacementRoles(EObject container, Object feature) {
+        return EsmPlacement.roles(container, feature);
+    }
+
+    /**
+     * Places the feature into the container in the given role with the existing creators ({@code addDataField},
+     * {@code addTabularReferenceField}, {@code addOperationForm}, {@code addOperationFormToActionGroup},
+     * {@code addDataColumn}, {@code addDataFilter}, {@code addRelationColumn},
+     * {@code addOperationFormToTableActions}, {@code addOperationFormToTableRowActions}), so the widget gets
+     * the Designer defaults. Returns the created widget (a {@code TableOperation} for table roles), or empty and
+     * leaves the model unchanged when the role is not in {@link #getPlacementRoles}.
+     */
+    public static Optional<EObject> placeFeature(EObject container, Object feature, PlacementRole role) {
+        return EsmPlacement.place(container, feature, role);
+    }
+
+    /**
+     * Fills only the given pages of the transfer object, each exactly as
+     * {@link #addFeaturesToRepresentations(TransferObjectType)} fills it.
+     */
+    public static boolean addFeaturesToRepresentations(TransferObjectType transferObject, Set<PageKind> pages) {
+        return EsmPlacement.fill(transferObject, pages);
+    }
+
+    // ---------------------------------------------------------------- relocation targets (P3)
+
+    /**
+     * Owners the element can be moved into with {@link #relocate}, each with its containment reference, as the
+     * Designer's "Move element" offers them: namespace elements move into any namespace of the model (the model
+     * and its packages) via {@code elements}. The element, its descendants and its current owner are excluded.
+     * Other elements are not relocatable and get an empty list. Model order; read-only and total.
+     */
+    public static List<RelocationTarget> getRelocationTargets(EObject element) {
+        List<RelocationTarget> result = new ArrayList<>();
+        if (!(element instanceof hu.blackbelt.judo.meta.esm.namespace.NamespaceElement) ||
+            element.eContainmentFeature() != hu.blackbelt.judo.meta.esm.namespace.NamespacePackage.Literals.NAMESPACE__ELEMENTS) {
+            return result;
+        }
+        for (EObject candidate : getAllInstancesOf(element, hu.blackbelt.judo.meta.esm.namespace.NamespacePackage.Literals.NAMESPACE)) {
+            if (candidate == element || candidate == element.eContainer() || EcoreUtil.isAncestor(element, candidate)) {
+                continue;
+            }
+            result.add(new RelocationTarget(candidate, hu.blackbelt.judo.meta.esm.namespace.NamespacePackage.Literals.NAMESPACE__ELEMENTS));
+        }
+        return result;
+    }
+
     // ---------------------------------------------------------------- page/row helpers of the authoring API
 
     /**

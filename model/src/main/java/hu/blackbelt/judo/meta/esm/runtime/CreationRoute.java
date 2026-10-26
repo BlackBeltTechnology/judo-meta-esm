@@ -45,7 +45,9 @@ public record CreationRoute(
         /** Derived from inheritance; never created by clients. */
         INHERITANCE,
         /** Produced together with its owner by a dedicated creator (for example menu items). */
-        DEDICATED
+        DEDICATED,
+        /** Not authored through the Designer or this API (no creation tool, no creator); edit the model directly. */
+        NOT_AUTHORED
     }
 
     public static CreationRoute connector(EClass owner, String feature, String description) {
@@ -62,6 +64,10 @@ public record CreationRoute(
 
     public static CreationRoute inheritance(String description) {
         return new CreationRoute(Kind.INHERITANCE, Optional.empty(), Optional.empty(), Optional.empty(), description);
+    }
+
+    public static CreationRoute notAuthored(EClass owner, String description) {
+        return new CreationRoute(Kind.NOT_AUTHORED, Optional.ofNullable(owner), Optional.empty(), Optional.empty(), description);
     }
 
     public static CreationRoute dedicated(EClass owner, String description) {

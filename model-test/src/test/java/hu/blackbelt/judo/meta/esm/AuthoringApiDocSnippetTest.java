@@ -91,6 +91,27 @@ class AuthoringApiDocSnippetTest {
     }
 
     @Test
+    void placementSnippets() {
+        AuthoringFixture f = new AuthoringFixture();
+        hu.blackbelt.judo.meta.esm.ui.TransferObjectTable table = f.root.getTable();
+        Operation operation = AuthoringFixture.operation(f.root, "archive", hu.blackbelt.judo.meta.esm.operation.OperationType.INSTANCE);
+        hu.blackbelt.judo.meta.esm.structure.TransferObjectType to = f.root;
+
+        // --- docs/authoring-api.md: Placement ---
+        hu.blackbelt.judo.meta.esm.structure.TransferObjectType source = EsmUtils.getFeatureSource(table);
+        List<Object> placeable = EsmUtils.getPlaceableFeatures(table);
+        List<hu.blackbelt.judo.meta.esm.runtime.PlacementRole> roles = EsmUtils.getPlacementRoles(table, operation);
+        Optional<EObject> action = EsmUtils.placeFeature(table, operation, roles.get(0));
+        EsmUtils.addFeaturesToRepresentations(to, java.util.Set.of(hu.blackbelt.judo.meta.esm.runtime.PageKind.VIEW));
+        // ---
+
+        assertEquals(f.root, source);
+        assertTrue(placeable.contains(operation));
+        assertEquals(List.of(hu.blackbelt.judo.meta.esm.runtime.PlacementRole.ROW_ACTION, hu.blackbelt.judo.meta.esm.runtime.PlacementRole.BULK_ACTION), roles);
+        assertTrue(action.orElseThrow() instanceof hu.blackbelt.judo.meta.esm.ui.TableOperation);
+    }
+
+    @Test
     void creationSnippets() {
         AuthoringFixture f = new AuthoringFixture();
         Group group = EsmUtils.addGroup(f.root.getView());
