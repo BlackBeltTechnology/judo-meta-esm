@@ -6,8 +6,9 @@ It acts as an eclipse plugin with features and sites, can be used standalone and
 
 == Authoring API
 
-The Designer and programmatic clients (judo-model-cli) share the ESM editing rules through the
-static authoring API on `EsmUtils` (candidates, creation, placement, metadata). See
+Programmatic clients (judo-model-cli) get the ESM editing rules the Designer applies from the
+static authoring API on `EsmUtils` (candidates, creation, placement, metadata). The Designer itself
+is not changed. See
 link:docs/authoring-api.md[docs/authoring-api.md].
 
 == Modules:
