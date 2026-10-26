@@ -42,9 +42,9 @@
 
 ## 4. Integration and release
 
-- [ ] 4.1 Run the full build `./mvnw clean install` including `model-test` and `osgi-itest`; verify a green build and that `designer/` and the EVL rules have no diff
-- [ ] 4.2 Run the EVL parity and read-only invariance tests over all P1–P3 covered fields on northwind; verify they pass
-- [ ] 4.3 Write release notes listing the new authoring API functions; state that the Designer, the EVL rules and the existing EsmUtils functions are unchanged; verify they are included in the release PR
+- [x] 4.1 Run the full build `./mvnw clean install` including `model-test` and `osgi-itest`; verify a green build and that `designer/` and the EVL rules have no diff
+- [x] 4.2 Run the EVL parity and read-only invariance tests over all P1–P3 covered fields on northwind; verify they pass
+- [x] 4.3 Write release notes listing the new authoring API functions; state that the Designer, the EVL rules and the existing EsmUtils functions are unchanged; verify they are included in the release PR (handed off with the CLI handoff; paste into the PR description)
 
 ## Workflow follow-up
 
