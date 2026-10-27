@@ -101,6 +101,23 @@ import hu.blackbelt.judo.meta.esm.ui.UiFactory;
 import hu.blackbelt.judo.meta.esm.ui.UiPackage;
 import hu.blackbelt.judo.meta.esm.ui.VisualElement;
 import hu.blackbelt.judo.meta.esm.ui.Widget;
+import hu.blackbelt.judo.meta.esm.accesspoint.ClaimType;
+import hu.blackbelt.judo.meta.esm.measure.MeasureFactory;
+import hu.blackbelt.judo.meta.esm.namespace.MimeType;
+import hu.blackbelt.judo.meta.esm.namespace.NamespaceFactory;
+import hu.blackbelt.judo.meta.esm.type.EnumerationMember;
+import hu.blackbelt.judo.meta.esm.type.TypeFactory;
+import hu.blackbelt.judo.meta.esm.type.TypePackage;
+import hu.blackbelt.judo.meta.esm.ui.ActionButton;
+import hu.blackbelt.judo.meta.esm.ui.Divider;
+import hu.blackbelt.judo.meta.esm.ui.Icon;
+import hu.blackbelt.judo.meta.esm.ui.Placeholder;
+import hu.blackbelt.judo.meta.esm.ui.Stepper;
+import hu.blackbelt.judo.meta.esm.ui.Stretch;
+import hu.blackbelt.judo.meta.esm.ui.TabBar;
+import hu.blackbelt.judo.meta.esm.ui.TextField;
+import org.eclipse.emf.ecore.EReference;
+import org.eclipse.emf.ecore.resource.Resource;
 import java.lang.Class;
 import java.util.*;
 import java.util.regex.Pattern;
@@ -7824,6 +7841,1218 @@ public class EsmUtils {
                 StructurePackage.eINSTANCE.getTransferObjectType()
             )
         );
+        return result;
+    }
+
+    // ========================================================================================
+    // Model editing helpers for programmatic clients (CLI). They do what the Designer does
+    // through its context menu and diagram tools, without Sirius. Change extend-esm-utils.
+    // Invalid arguments throw IllegalArgumentException.
+    // ========================================================================================
+
+    private static String nameOf(EObject element) {
+        if (element instanceof NamedElement && ((NamedElement) element).getName() != null) {
+            return element.eClass().getName() + " " + ((NamedElement) element).getName();
+        }
+        return element == null ? "null" : element.eClass().getName();
+    }
+
+    private static void require(boolean condition, String message) {
+        if (!condition) {
+            throw new IllegalArgumentException(message);
+        }
+    }
+
+    // ---------------------------------------------------------------- referrers, delete, move
+
+    /**
+     * Returns every non-containment reference that points at the element or anything it
+     * contains, from outside the element, in the whole ResourceSet (or resource / root when
+     * not in a ResourceSet). Derived and transient references are skipped.
+     *
+     * @param element the referenced element
+     * @return the settings referring to the element or its contents
+     */
+    public static List<EStructuralFeature.Setting> findReferrers(EObject element) {
+        List<EObject> subtree = new ArrayList<>();
+        subtree.add(element);
+        element.eAllContents().forEachRemaining(subtree::add);
+        Set<EObject> inside = new HashSet<>(subtree);
+
+        Resource resource = element.eResource();
+        Map<EObject, Collection<EStructuralFeature.Setting>> usages;
+        if (resource != null && resource.getResourceSet() != null) {
+            usages = EcoreUtil.UsageCrossReferencer.findAll(subtree, resource.getResourceSet());
+        } else if (resource != null) {
+            usages = EcoreUtil.UsageCrossReferencer.findAll(subtree, resource);
+        } else {
+            usages = EcoreUtil.UsageCrossReferencer.findAll(subtree, EcoreUtil.getRootContainer(element));
+        }
+
+        List<EStructuralFeature.Setting> result = new ArrayList<>();
+        for (Collection<EStructuralFeature.Setting> settings : usages.values()) {
+            for (EStructuralFeature.Setting setting : settings) {
+                EStructuralFeature feature = setting.getEStructuralFeature();
+                if (
+                    !inside.contains(setting.getEObject()) &&
+                    !feature.isDerived() &&
+                    !feature.isTransient() &&
+                    !result.contains(setting)
+                ) {
+                    result.add(setting);
+                }
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Deletes an element. Uses the typed delete where one exists (deleteClass, deleteAttribute,
+     * deleteRelation, ...), so the Designer's follow-up work is kept, then removes every
+     * reference to the element that is still left anywhere in the ResourceSet, so nothing
+     * dangles. Call {@link #findReferrers(EObject)} first to refuse deleting a used element.
+     *
+     * @param element the element to delete
+     */
+    public static void delete(EObject element) {
+        List<EObject> subtree = new ArrayList<>();
+        subtree.add(element);
+        element.eAllContents().forEachRemaining(subtree::add);
+        Resource resource = element.eResource();
+        EObject root = EcoreUtil.getRootContainer(element);
+
+        if (element instanceof hu.blackbelt.judo.meta.esm.structure.Class) {
+            deleteClass((hu.blackbelt.judo.meta.esm.structure.Class) element);
+        } else if (element instanceof Package) {
+            deletePackage((Package) element);
+        } else if (element instanceof Access) {
+            deleteAccess((Access) element);
+        } else if (element instanceof RelationFeature) {
+            deleteRelation((RelationFeature) element);
+        } else if (element instanceof DataMember) {
+            deleteAttribute((DataMember) element);
+        } else if (element instanceof Operation) {
+            deleteOperation((Operation) element);
+        } else if (element instanceof Unit) {
+            deleteUnit((Unit) element);
+        } else if (element instanceof Measure) {
+            deleteMeasure((Measure) element);
+        } else if (
+            element instanceof Generalization &&
+            element.eContainer() instanceof hu.blackbelt.judo.meta.esm.structure.Class
+        ) {
+            removeSuperType(
+                (hu.blackbelt.judo.meta.esm.structure.Class) element.eContainer(),
+                ((Generalization) element).getTarget()
+            );
+        } else if (element instanceof ClassReference) {
+            deleteReference((ClassReference) element);
+        }
+        EcoreUtil.remove(element);
+
+        // remove the references the typed delete left behind
+        Map<EObject, Collection<EStructuralFeature.Setting>> leftovers;
+        if (resource != null && resource.getResourceSet() != null) {
+            leftovers = EcoreUtil.UsageCrossReferencer.findAll(subtree, resource.getResourceSet());
+        } else if (resource != null) {
+            leftovers = EcoreUtil.UsageCrossReferencer.findAll(subtree, resource);
+        } else {
+            leftovers = EcoreUtil.UsageCrossReferencer.findAll(subtree, root);
+        }
+        for (Map.Entry<EObject, Collection<EStructuralFeature.Setting>> entry : leftovers.entrySet()) {
+            for (EStructuralFeature.Setting setting : entry.getValue()) {
+                if (setting.getEStructuralFeature().isChangeable() && !setting.getEStructuralFeature().isDerived()) {
+                    EcoreUtil.remove(setting, entry.getKey());
+                }
+            }
+        }
+    }
+
+    /**
+     * Deletes an element with {@link #delete(EObject)}, then clears references to every object
+     * that the typed delete detached as a side effect. Existing delete behaviour is unchanged;
+     * programmatic clients that need to save immediately after a delete should use this method.
+     *
+     * @param element the element to delete
+     */
+    public static void deleteAndCleanUp(EObject element) {
+        Resource resource = element.eResource();
+        EObject root = EcoreUtil.getRootContainer(element);
+        List<EObject> before = new ArrayList<>();
+        if (resource != null && resource.getResourceSet() != null) {
+            resource.getResourceSet().getAllContents().forEachRemaining(notifier -> {
+                if (notifier instanceof EObject) {
+                    before.add((EObject) notifier);
+                }
+            });
+        } else if (resource != null) {
+            resource.getAllContents().forEachRemaining(before::add);
+        } else {
+            before.add(root);
+            root.eAllContents().forEachRemaining(before::add);
+        }
+
+        delete(element);
+
+        List<EObject> detached = before.stream()
+            .filter(candidate -> !candidate.eIsProxy())
+            .filter(candidate -> resource != null
+                ? candidate.eResource() == null
+                : EcoreUtil.getRootContainer(candidate) != root)
+            .collect(Collectors.toList());
+        if (detached.isEmpty()) {
+            return;
+        }
+
+        Map<EObject, Collection<EStructuralFeature.Setting>> leftovers;
+        if (resource != null && resource.getResourceSet() != null) {
+            leftovers = EcoreUtil.UsageCrossReferencer.findAll(detached, resource.getResourceSet());
+        } else if (resource != null) {
+            leftovers = EcoreUtil.UsageCrossReferencer.findAll(detached, resource);
+        } else {
+            leftovers = EcoreUtil.UsageCrossReferencer.findAll(detached, root);
+        }
+        leftovers.forEach((target, settings) -> settings.forEach(setting -> {
+            EStructuralFeature feature = setting.getEStructuralFeature();
+            if (feature.isChangeable() && !feature.isDerived() && !feature.isTransient()) {
+                EcoreUtil.remove(setting, target);
+            }
+        }));
+    }
+
+    /**
+     * Moves an element to another position in the list that contains it.
+     *
+     * @param element the element
+     * @param index the new position
+     */
+    @SuppressWarnings("unchecked")
+    public static void move(EObject element, int index) {
+        EReference feature = element.eContainmentFeature();
+        require(feature != null && feature.isMany(), nameOf(element) + " is not in a containment list");
+        EList<EObject> list = (EList<EObject>) element.eContainer().eGet(feature);
+        require(index >= 0 && index < list.size(), "Index " + index + " is out of range for " + nameOf(element));
+        list.move(index, element);
+    }
+
+    /**
+     * Moves an element into another parent through the given containment feature. The element
+     * keeps its identity (xmi:id) and the references pointing at it. Namespace elements can also
+     * be moved with {@link #setNamespace}.
+     *
+     * @param element the element to move
+     * @param newParent the new parent
+     * @param feature the containment feature of the new parent
+     * @param index the position in a list feature, -1 to append
+     */
+    @SuppressWarnings("unchecked")
+    public static void relocate(EObject element, EObject newParent, EReference feature, int index) {
+        require(feature.isContainment(), feature.getName() + " is not a containment feature");
+        require(
+            newParent.eClass().getEAllReferences().contains(feature),
+            feature.getName() + " is not a feature of " + nameOf(newParent)
+        );
+        require(
+            feature.getEReferenceType().isInstance(element),
+            feature.getName() + " does not accept " + nameOf(element)
+        );
+        require(
+            newParent != element && !EcoreUtil.isAncestor(element, newParent),
+            "Cannot move " + nameOf(element) + " into itself"
+        );
+        if (!feature.isMany()) {
+            Object current = newParent.eGet(feature);
+            require(current == null || current == element, feature.getName() + " of " + nameOf(newParent) + " is not empty");
+            newParent.eSet(feature, element);
+            return;
+        }
+        EList<EObject> list = (EList<EObject>) newParent.eGet(feature);
+        if (list.contains(element)) {
+            list.move(index < 0 ? list.size() - 1 : index, element);
+        } else {
+            list.add(index < 0 ? list.size() : index, element);
+        }
+    }
+
+    // ---------------------------------------------------------------- inheritance
+
+    private static Set<hu.blackbelt.judo.meta.esm.structure.Class> allSuperTypes(
+        hu.blackbelt.judo.meta.esm.structure.Class clazz
+    ) {
+        // own walk: getAllSuperClasses() does not terminate on cyclic models
+        Set<hu.blackbelt.judo.meta.esm.structure.Class> result = new LinkedHashSet<>();
+        Deque<hu.blackbelt.judo.meta.esm.structure.Class> todo = new ArrayDeque<>();
+        todo.push(clazz);
+        while (!todo.isEmpty()) {
+            for (Generalization generalization : todo.pop().getGeneralizations()) {
+                if (generalization.getTarget() != null && result.add(generalization.getTarget())) {
+                    todo.push(generalization.getTarget());
+                }
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Adds a supertype, with the Designer's checks: no cycle, no duplicate, entity only from
+     * entity, and a transfer object can inherit from a mapped one only when it is mapped to the
+     * same entity or a subtype of it.
+     *
+     * @param subType the class getting the supertype
+     * @param superType the supertype
+     * @return the created generalization
+     */
+    public static Generalization addSuperType(
+        hu.blackbelt.judo.meta.esm.structure.Class subType,
+        hu.blackbelt.judo.meta.esm.structure.Class superType
+    ) {
+        require(
+            subType != superType && !allSuperTypes(superType).contains(subType),
+            nameOf(superType) + " as supertype of " + nameOf(subType) + " would create a cycle"
+        );
+        require(
+            subType.getGeneralizations().stream().noneMatch(g -> g.getTarget() == superType),
+            nameOf(superType) + " is already a supertype of " + nameOf(subType)
+        );
+        require(
+            (subType instanceof EntityType) == (superType instanceof EntityType),
+            "Entities inherit from entities, transfer objects from transfer objects"
+        );
+        if (!(subType instanceof EntityType) && ((TransferObjectType) superType).isMapped()) {
+            TransferObjectType sub = (TransferObjectType) subType;
+            hu.blackbelt.judo.meta.esm.structure.Class entity = ((TransferObjectType) superType).getMapping().getTarget();
+            require(
+                sub.isMapped() &&
+                (sub.getMapping().getTarget() == entity || allSuperTypes(sub.getMapping().getTarget()).contains(entity)),
+                nameOf(subType) + " must be mapped to " + nameOf(entity) + " or its subtype"
+            );
+        }
+        return subType.addGeneralization(superType);
+    }
+
+    /**
+     * Removes a supertype and purifies the transfer objects that lose the inherited members.
+     *
+     * @param subType the class
+     * @param superType the supertype to remove
+     * @return false when it was not a direct supertype
+     */
+    public static boolean removeSuperType(
+        hu.blackbelt.judo.meta.esm.structure.Class subType,
+        hu.blackbelt.judo.meta.esm.structure.Class superType
+    ) {
+        Generalization generalization = subType.getGeneralizations()
+            .stream()
+            .filter(g -> g.getTarget() == superType)
+            .findFirst()
+            .orElse(null);
+        if (generalization == null) {
+            return false;
+        }
+        List<DataFeature> lostAttributes = new ArrayList<>(superType.getAllAttributes());
+        List<RelationFeature> lostRelations = new ArrayList<>(superType.getAllRelations());
+        EcoreUtil.remove(generalization);
+
+        if (subType instanceof EntityType) {
+            for (EObject candidate : getAllInstancesOf(subType, StructurePackage.eINSTANCE.getTransferObjectType())) {
+                TransferObjectType to = (TransferObjectType) candidate;
+                if (!(to instanceof EntityType) && to.isMapped() && to.getMapping().getTarget() == subType) {
+                    purifyTransferObject(to);
+                }
+            }
+        } else {
+            purifyTransferObject((TransferObjectType) subType);
+            lostAttributes.forEach(EsmUtils::purifyAttribute);
+            lostRelations.forEach(EsmUtils::purifyRelation);
+        }
+        return true;
+    }
+
+    // ---------------------------------------------------------------- principal, mapping
+
+    /**
+     * Sets (or clears with null) the principal of an actor. A transfer object can be the
+     * principal of one actor only, and a mapped principal cannot be replaced. Claims are removed
+     * when the principal changes.
+     *
+     * @param actor the actor
+     * @param principal the new principal or null
+     */
+    public static void setPrincipal(ActorType actor, TransferObjectType principal) {
+        TransferObjectType current = actor.getPrincipal();
+        if (principal == current) {
+            return;
+        }
+        if (principal != null) {
+            require(
+                principal.getActorType() == null,
+                nameOf(principal) + " is already the principal of " + nameOf(principal.getActorType())
+            );
+            require(current == null || !current.isMapped(), nameOf(actor) + " already has a mapped principal");
+        }
+        actor.getClaims().clear();
+        actor.setPrincipal(principal);
+    }
+
+    /**
+     * Maps a transfer object to an entity (or changes the mapping) and purifies it.
+     *
+     * @param transferObject the transfer object
+     * @param entity the entity
+     * @return the mapping
+     */
+    public static Mapping setMapping(TransferObjectType transferObject, EntityType entity) {
+        require(!(transferObject instanceof EntityType), "The mapping of an entity cannot be changed");
+        transferObject.setMappedEntity(entity);
+        purifyTransferObject(transferObject);
+        return transferObject.getMapping();
+    }
+
+    /**
+     * Removes the mapping of a transfer object and purifies it.
+     *
+     * @param transferObject the transfer object
+     * @return false when it was not mapped
+     */
+    public static boolean removeMapping(TransferObjectType transferObject) {
+        require(!(transferObject instanceof EntityType), "The mapping of an entity cannot be changed");
+        if (transferObject.getMapping() == null) {
+            return false;
+        }
+        transferObject.setMappedEntity(null);
+        purifyTransferObject(transferObject);
+        return true;
+    }
+
+    // ---------------------------------------------------------------- operation parameters
+
+    /**
+     * Sets (or removes with null) the input parameter of an operation. Initializers have no input.
+     *
+     * @param operation the operation
+     * @param inputType the input type or null
+     * @return the input parameter or null
+     */
+    public static Parameter setInput(Operation operation, TransferObjectType inputType) {
+        require(inputType == null || !operation.isInitializer(), "An initializer cannot have an input");
+        operation.setInputType(inputType);
+        return operation.getInput();
+    }
+
+    /**
+     * Sets (or removes with null) the output parameter of an operation.
+     *
+     * @param operation the operation
+     * @param outputType the output type or null
+     * @return the output parameter or null
+     */
+    public static Parameter setOutput(Operation operation, TransferObjectType outputType) {
+        operation.setOutputType(outputType);
+        return operation.getOutput();
+    }
+
+    /**
+     * Adds a fault parameter (named fault, fault_2, ..., 1..1).
+     *
+     * @param operation the operation
+     * @param faultType the fault type
+     * @return the fault parameter
+     */
+    public static Parameter addFault(Operation operation, TransferObjectType faultType) {
+        Parameter fault = OperationFactory.eINSTANCE.createParameter();
+        operation.getFaults().add(fault);
+        fault.setName(fault.getUniqueName("fault"));
+        fault.setLower(1);
+        fault.setUpper(1);
+        fault.setTarget(faultType);
+        return fault;
+    }
+
+    /**
+     * Removes the fault parameter of the given type.
+     *
+     * @param operation the operation
+     * @param faultType the fault type
+     * @return false when there was no such fault
+     */
+    public static boolean removeFault(Operation operation, TransferObjectType faultType) {
+        return operation.getFaults().removeIf(fault -> fault.getTarget() == faultType);
+    }
+
+    // ---------------------------------------------------------------- element creators (Designer defaults)
+
+    private static <T extends NamedElement> T named(T element, String prefix) {
+        element.setName(element.getUniqueName(prefix));
+        return element;
+    }
+
+    public static Package createPackage(Namespace parent) {
+        Package pkg = NamespaceFactory.eINSTANCE.createPackage();
+        parent.getElements().add(pkg);
+        return named(pkg, "package");
+    }
+
+    public static EnumerationType createEnumerationType(Namespace namespace) {
+        EnumerationType enumeration = TypeFactory.eINSTANCE.createEnumerationType();
+        namespace.getElements().add(enumeration);
+        return named(enumeration, "enumeration");
+    }
+
+    /** Adds a member with the next free ordinal, named LITERAL_ordinal. */
+    public static EnumerationMember addEnumerationMember(EnumerationType enumeration) {
+        EnumerationMember member = TypeFactory.eINSTANCE.createEnumerationMember();
+        enumeration.getMembers().add(member);
+        member.setOrdinal(getNextOrdinal(member));
+        return named(member, "LITERAL_" + member.getOrdinal());
+    }
+
+    /** Creates a primitive type of the given type package class (numeric types: precision 9, scale 0). */
+    public static Primitive createPrimitiveType(Namespace namespace, EClass primitiveClass) {
+        require(
+            TypePackage.eINSTANCE.getFlatPrimitiveType().isSuperTypeOf(primitiveClass) &&
+            !primitiveClass.isAbstract() &&
+            !primitiveClass.isInterface(),
+            primitiveClass.getName() + " is not a primitive type"
+        );
+        Primitive primitive = (Primitive) TypeFactory.eINSTANCE.create(primitiveClass);
+        namespace.getElements().add(primitive);
+        primitive.setName(getUniqueName(primitive));
+        if (primitive instanceof NumericType) {
+            ((NumericType) primitive).setPrecision(9);
+            ((NumericType) primitive).setScale(0);
+        }
+        return primitive;
+    }
+
+    public static Measure createMeasure(Namespace namespace) {
+        Measure measure = MeasureFactory.eINSTANCE.createMeasure();
+        namespace.getElements().add(measure);
+        return named(measure, "measure");
+    }
+
+    /** Adds a unit with rate 1/1. */
+    public static Unit addUnit(Measure measure) {
+        Unit unit = MeasureFactory.eINSTANCE.createUnit();
+        measure.getUnits().add(unit);
+        unit.setRateDividend(1.0);
+        unit.setRateDivisor(1.0);
+        return named(unit, "unit");
+    }
+
+    /** Adds a duration unit with rate 1/1. */
+    public static DurationUnit addDurationUnit(Measure measure) {
+        DurationUnit unit = MeasureFactory.eINSTANCE.createDurationUnit();
+        measure.getUnits().add(unit);
+        unit.setRateDividend(1.0);
+        unit.setRateDivisor(1.0);
+        return named(unit, "durationUnit");
+    }
+
+    /** Adds a definition term with exponent 1. */
+    public static MeasureDefinitionTerm addMeasureDefinitionTerm(Measure measure, Unit unit) {
+        MeasureDefinitionTerm term = MeasureFactory.eINSTANCE.createMeasureDefinitionTerm();
+        measure.getTerms().add(term);
+        term.setUnit(unit);
+        term.setExponent(1);
+        return term;
+    }
+
+    public static MeasuredType createMeasuredType(Namespace namespace, Unit storeUnit) {
+        MeasuredType type = MeasureFactory.eINSTANCE.createMeasuredType();
+        namespace.getElements().add(type);
+        type.setStoreUnit(storeUnit);
+        return named(type, "measuredType");
+    }
+
+    /**
+     * Creates a transfer object mapped to the entity with a binding for every entity attribute
+     * and its default pages, like the Designer's "Add transfer object".
+     */
+    public static TransferObjectType createMappedTransferObject(Namespace namespace, EntityType entity) {
+        TransferObjectType transferObject = createTransferObject(namespace);
+        transferObject.setName(transferObject.getUniqueName(entity.getName()));
+        setMapping(transferObject, entity);
+        for (DataFeature attribute : entity.getAllAttributes()) {
+            createAttributeBinding(transferObject, attribute);
+        }
+        fixTransferUi(transferObject);
+        return transferObject;
+    }
+
+    /**
+     * Adds a claim to an actor. The attribute must belong to the principal; null picks the
+     * principal's first attribute. A null claim type means UNDEFINED.
+     */
+    public static Claim addClaim(ActorType actor, ClaimType claimType, DataMember attribute) {
+        TransferObjectType principal = actor.getPrincipal();
+        require(principal != null, nameOf(actor) + " has no principal");
+        DataMember claimed = attribute;
+        if (claimed == null) {
+            claimed = principal.getAllAttributes()
+                .stream()
+                .filter(DataMember.class::isInstance)
+                .map(DataMember.class::cast)
+                .findFirst()
+                .orElse(null);
+        }
+        require(
+            claimed != null && principal.getAllAttributes().contains(claimed),
+            "The claim attribute must be an attribute of " + nameOf(principal)
+        );
+        Claim claim = AccesspointFactory.eINSTANCE.createClaim();
+        claim.setClaimType(claimType != null ? claimType : ClaimType.UNDEFINED);
+        claim.setAttribute(claimed);
+        actor.getClaims().add(claim);
+        return claim;
+    }
+
+    public static MenuItemGroup addMenuItemGroup(ActorType actor, MenuItemGroup parent) {
+        MenuItemGroup group = UiFactory.eINSTANCE.createMenuItemGroup();
+        actor.getMenuItems().add(group);
+        named(group, "Group");
+        group.setMenuGroup(parent);
+        return group;
+    }
+
+    /** Adds an operation menu item; a null target means the transfer object owning the operation. */
+    public static MenuItemOperation addMenuItemOperation(
+        ActorType actor,
+        Operation operation,
+        TransferObjectType target,
+        MenuItemGroup parent
+    ) {
+        TransferObjectType targetType = target != null ? target
+            : operation.eContainer() instanceof TransferObjectType ? (TransferObjectType) operation.eContainer()
+            : null;
+        require(targetType != null, "A target transfer object is required for " + nameOf(operation));
+        MenuItemOperation item = UiFactory.eINSTANCE.createMenuItemOperation();
+        actor.getMenuItems().add(item);
+        named(item, "Operation");
+        item.setTargetOperation(operation);
+        item.setTargetTransferObjectType(targetType);
+        item.setOperationForm(UiFactory.eINSTANCE.createOperationForm());
+        updateOperationMenuItemOperationName(item, operation);
+        item.setMenuGroup(parent);
+        return item;
+    }
+
+    public static Annotation addAnnotation(Model model) {
+        Annotation annotation = NamespaceFactory.eINSTANCE.createAnnotation();
+        annotation.setName("New Annotation");
+        annotation.setClassName("");
+        model.getAnnotations().add(annotation);
+        return annotation;
+    }
+
+    public static MimeType addMimeType(Model model, String type, String subType) {
+        MimeType mimeType = NamespaceFactory.eINSTANCE.createMimeType();
+        mimeType.setType(type != null ? type : "type");
+        mimeType.setSubType(subType != null ? subType : "subType");
+        model.getMimeTypes().add(mimeType);
+        return mimeType;
+    }
+
+    // ---------------------------------------------------------------- widgets
+
+    /** Name unique on the whole page: prefix, prefix_2, ... (case-insensitive). */
+    private static String uniqueWidgetName(EObject anchor, String prefix) {
+        EObject page = anchor;
+        while (page.eContainer() instanceof VisualElement) {
+            page = page.eContainer();
+        }
+        Set<String> used = new HashSet<>();
+        List<EObject> all = new ArrayList<>();
+        all.add(page);
+        page.eAllContents().forEachRemaining(all::add);
+        for (EObject o : all) {
+            if (o instanceof NamedElement && ((NamedElement) o).getName() != null) {
+                used.add(((NamedElement) o).getName().toLowerCase());
+            }
+        }
+        String name = prefix;
+        for (int i = 2; used.contains(name.toLowerCase()); i++) {
+            name = prefix + "_" + i;
+        }
+        return name;
+    }
+
+    private static <T extends Component> T addComponent(Container container, T component, String prefix) {
+        component.setName(uniqueWidgetName(container, prefix));
+        container.getComponents().add(component);
+        return component;
+    }
+
+    public static Group addGroup(Container container) {
+        return addComponent(container, UiFactory.eINSTANCE.createGroup(), "group");
+    }
+
+    public static TabBar addTabBar(Container container) {
+        return addComponent(container, UiFactory.eINSTANCE.createTabBar(), "tabs");
+    }
+
+    public static Stepper addStepper(Container container) {
+        return addComponent(container, UiFactory.eINSTANCE.createStepper(), "stepper");
+    }
+
+    /** Adds a tab (a group) to a tab bar or stepper; its label is the name with upper first letter. */
+    public static Group addTab(SwitchView switchView) {
+        Group tab = UiFactory.eINSTANCE.createGroup();
+        tab.setName(uniqueWidgetName(switchView, "group"));
+        tab.setLabel(tab.getName().substring(0, 1).toUpperCase() + tab.getName().substring(1));
+        switchView.getTabs().add(tab);
+        return tab;
+    }
+
+    public static TextField addTextField(Container container) {
+        TextField field = addComponent(container, UiFactory.eINSTANCE.createTextField(), "text");
+        field.setLabel(field.getName());
+        return field;
+    }
+
+    public static Divider addDivider(Container container) {
+        return addComponent(container, UiFactory.eINSTANCE.createDivider(), "divider");
+    }
+
+    public static Icon addIcon(Container container) {
+        Icon icon = addComponent(container, UiFactory.eINSTANCE.createIcon(), "icon");
+        icon.setIconName("texture");
+        return icon;
+    }
+
+    public static Placeholder addPlaceholder(Container container) {
+        return addComponent(container, UiFactory.eINSTANCE.createPlaceholder(), "placeholder");
+    }
+
+    public static ActionGroup addActionGroup(Container container) {
+        ActionGroup group = addComponent(container, UiFactory.eINSTANCE.createActionGroup(), "actionGroup");
+        group.setLabel(group.getName());
+        group.setIconName("chevron-down");
+        return group;
+    }
+
+    public static ActionButton addActionButton(Container container) {
+        ActionButton button = addComponent(container, UiFactory.eINSTANCE.createActionButton(), "actionButton");
+        button.setLabel(button.getName());
+        return button;
+    }
+
+    public static ActionButton addActionButton(ActionGroup actionGroup) {
+        ActionButton button = UiFactory.eINSTANCE.createActionButton();
+        button.setName(uniqueWidgetName(actionGroup, "actionButton"));
+        button.setLabel(button.getName());
+        actionGroup.getActions().add(button);
+        return button;
+    }
+
+    /**
+     * Splits a container in two groups, like the Designer's "Split horizontally / vertically".
+     * VERTICAL layout gives Top and Bottom, HORIZONTAL gives Left and Right. The existing
+     * components move into the first group.
+     *
+     * @param container the container to split
+     * @param layout the resulting layout of the container
+     * @return the two groups
+     */
+    public static List<Group> splitContainer(Container container, Layout layout) {
+        boolean topBottom = layout == Layout.VERTICAL;
+        List<Component> existing = new ArrayList<>(container.getComponents());
+        Group first = addComponent(container, UiFactory.eINSTANCE.createGroup(), topBottom ? "Top" : "Left");
+        Group second = addComponent(container, UiFactory.eINSTANCE.createGroup(), topBottom ? "Bottom" : "Right");
+        first.setStretch(Stretch.BOTH);
+        second.setStretch(Stretch.BOTH);
+        first.getComponents().addAll(existing);
+        container.setLayout(layout);
+        return List.of(first, second);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    // Authoring API (change add-esmutils-authoring-api): one source of ESM editing rules for the
+    // Designer and programmatic clients. Query functions are read-only and total.
+    // ---------------------------------------------------------------------------------------------
+
+    /**
+     * The values the Designer property widget offers for {@code feature} on {@code self}.
+     * <p>
+     * Empty when the field is free-form (strings, numbers, expressions) or the feature does not belong to the
+     * element's class. Otherwise a list without nulls and duplicates, in the Designer's order: EObjects for
+     * references, enum instances for enum attributes, {@code TRUE, FALSE} for boolean attributes. Whether the
+     * field may be cleared is reported by metadata, never by a null entry. Never modifies the model, never
+     * throws.
+     *
+     * @param self    the element being edited, attached to its container
+     * @param feature a structural feature of {@code self}'s class
+     * @return the candidates, or empty for free-form / unknown fields
+     */
+    public static Optional<List<?>> getCandidates(EObject self, EStructuralFeature feature) {
+        return EsmCandidates.getCandidates(self, feature);
+    }
+
+    /**
+     * Same as {@link #getCandidates(EObject, EStructuralFeature)}, addressed by name. Also answers virtual
+     * features (for example {@code cardinality}); this is the overload the Designer's AQL calls.
+     *
+     * @param self        the element being edited
+     * @param featureName a structural or virtual feature name
+     * @return the candidates, or empty for free-form / unknown fields
+     */
+    public static Optional<List<?>> getCandidates(EObject self, String featureName) {
+        return EsmCandidates.getCandidates(self, featureName);
+    }
+
+    /**
+     * Converts a candidate returned by {@link #getCandidates(EObject, String)} into the value stored in the
+     * feature. The identity for every field except those whose stored type differs from the offered type
+     * ({@code OperationForm.operation} stores the operation's simple name).
+     */
+    public static Object getFeatureValue(EObject self, String featureName, Object candidate) {
+        return EsmCandidates.getFeatureValue(self, featureName, candidate);
+    }
+
+    /**
+     * Operations an operation form may target in its context: page container, action group, table action,
+     * bulk action or row action. Operations already used in the same context are excluded, except the form's
+     * own current operation. Convert a candidate to the stored {@code OperationForm.operation} value with
+     * {@link #getFeatureValue(EObject, String, Object)} (the operation's simple name).
+     * <p>
+     * Replaces {@code availableOperationsForTable / availableBulkOperationsForTable /
+     * availableOperationsForTableRow / getAvailableOperationFormMembers} for property editing. Read-only, total.
+     */
+    public static List<Operation> getOperationCandidates(OperationForm self) {
+        return EsmCandidates.operationCandidates(self);
+    }
+
+    /**
+     * Re-binding candidates for {@code DataField.dataFeature}: non-query attributes of the page TO not already
+     * shown by another data field of the page, plus the field's current binding. Inherited attributes are
+     * offered as their {@code InheritedDataFeatureReference}, exactly as the Designer stores them. New fields
+     * are created by placement ({@code getPlaceableFeatures} / {@code placeFeature}), not by re-binding.
+     */
+    public static List<DataFeatureReference> getDataFeatureCandidates(DataField self) {
+        return EsmCandidates.dataFeatureCandidates(self);
+    }
+
+    /**
+     * Re-binding candidates for {@code DataColumn.dataFeature}: non-query attributes of the tabular's row TO
+     * ({@code getColumnsOwner()}) not used by another data column of the tabular, plus the current binding.
+     */
+    public static List<DataFeatureReference> getDataFeatureCandidates(DataColumn self) {
+        return EsmCandidates.dataFeatureCandidates(self);
+    }
+
+    /**
+     * Re-binding candidates for {@code DataFilter.dataFeature}: non-query attributes of the tabular's row TO
+     * ({@code getFiltersOwner()}) not used by another data filter of the tabular, plus the current binding.
+     */
+    public static List<DataFeatureReference> getDataFeatureCandidates(DataFilter self) {
+        return EsmCandidates.dataFeatureCandidates(self);
+    }
+
+    /**
+     * Re-binding candidates for {@code ReferenceField / TabularReferenceField.relationFeature}: non-query
+     * relations of the page TO not already shown by another reference field of the page, plus the current
+     * binding. Inherited relations are offered as their {@code InheritedRelationFeatureReference}.
+     */
+    public static List<RelationFeatureReference> getRelationFeatureCandidates(ReferenceField self) {
+        return EsmCandidates.relationFeatureCandidates(self);
+    }
+
+    /**
+     * Re-binding candidates for {@code RelationColumn.relationFeature}: one-way composition or aggregation
+     * relations of the row TO with upper bound other than 1, not used by another relation column of the
+     * tabular, plus the current binding.
+     */
+    public static List<RelationFeatureReference> getRelationFeatureCandidates(RelationColumn self) {
+        return EsmCandidates.relationFeatureCandidates(self);
+    }
+
+    /**
+     * Classes that can be added as supertype of {@code self}: the same layer (entities for entities, transfer
+     * objects for transfer objects), excluding {@code self} and its descendants (no cycles). A mapped transfer
+     * object supertype is only offered when {@code self} is mapped to the same entity or one of its subtypes.
+     * Current supertypes are included. Every candidate passes {@link #addSuperType} and the generalization EVL.
+     * Also answered by {@code getCandidates(self, "superTypes")}.
+     */
+    public static List<hu.blackbelt.judo.meta.esm.structure.Class> getSuperTypeCandidates(
+        hu.blackbelt.judo.meta.esm.structure.Class self
+    ) {
+        return self == null ? List.of() : EsmCandidates.superTypeCandidates(self);
+    }
+
+    /**
+     * Entities a transfer object can be mapped to ({@code mappedEntity}), in model order. The Designer widget
+     * has no candidate rule and offers every entity; an entity type is only mapped to itself.
+     */
+    public static List<EntityType> getMappingCandidates(TransferObjectType self) {
+        return self == null ? List.of() : EsmCandidates.mappingCandidates(self);
+    }
+
+    /**
+     * Transfer object types (not entities) usable as operation parameter target for {@code kind}
+     * ({@code "input"}, {@code "output"} or {@code "fault"}), in model order. The Designer widgets have no
+     * candidate rule; entities are excluded because operation parameters are transfer objects.
+     */
+    public static List<TransferObjectType> getParameterTargetCandidates(Operation self, String kind) {
+        if (self == null || !List.of("input", "output", "fault", "faults").contains(kind)) {
+            return List.of();
+        }
+        return EsmCandidates.parameterTypes(self);
+    }
+
+    /**
+     * Candidates for a reference that points at a type: {@code ActorType.principal}, {@code Access.target},
+     * relation {@code target}, {@code Parameter.target}, query {@code input}, {@code MeasuredType.storeUnit},
+     * {@code MeasureDefinitionTerm.unit}. Empty when the reference has no candidate rule.
+     */
+    @SuppressWarnings("unchecked")
+    public static List<EObject> getTargetCandidates(EObject self, EReference feature) {
+        return getCandidates(self, feature).map(l -> (List<EObject>) l).orElse(List.of());
+    }
+
+    /**
+     * The text the Designer displays for {@code candidate} of the field: the simple name (types: the fully
+     * qualified name, as the Designer shows them), enum literal, boolean or string. Within one candidate list the
+     * labels are unique: colliding labels are replaced by fully qualified names (and {@code #n} suffixes as the
+     * last resort). Read-only, total.
+     */
+    public static String getCandidateLabel(EObject self, String featureName, Object candidate) {
+        return EsmCandidates.getCandidateLabel(self, featureName, candidate);
+    }
+
+    /** Labels of all candidates of the field, aligned index by index with {@link #getCandidates(EObject, String)}. */
+    public static List<String> getCandidateLabels(EObject self, String featureName) {
+        return EsmCandidates.getCandidateLabels(self, featureName);
+    }
+
+    /**
+     * Inverse of {@link #getCandidateLabel}: the candidate with that label; otherwise the only candidate whose simple
+     * or fully qualified name equals it. Empty when there is none or the name is ambiguous.
+     */
+    public static Optional<Object> findCandidateByLabel(EObject self, String featureName, String label) {
+        return EsmCandidates.findCandidateByLabel(self, featureName, label);
+    }
+
+    /**
+     * The element types the Designer can create directly under {@code parent}, each with its containment, in a
+     * deterministic order. Feature-bound widgets (placement), connector-produced types (mapping, generalization,
+     * parameter), pages and inheritance helpers are never listed; see {@link #getCreationRoute(EClass)}.
+     */
+    public static List<CreatableType> getCreatableTypes(EObject parent) {
+        return EsmCreation
+            .getCreatableTypes(parent)
+            .stream()
+            .map(c -> new CreatableType(c.type(), c.containment()))
+            .toList();
+    }
+
+    /**
+     * Creates {@code type} under {@code parent} through the Designer's creator for that context, so every Designer
+     * default applies (unique name, ordinal, member/relation/operation type, entity self-binding, labels). Returns
+     * the new element, or empty without changing the model when the type is not directly creatable there (for
+     * example any feature-bound widget, which is only produced by placement).
+     *
+     * @param containment the parent's containment reference; may be null when the type has only one
+     */
+    public static Optional<EObject> create(EObject parent, EClass type, EReference containment) {
+        return EsmCreation.create(parent, type, containment);
+    }
+
+    /**
+     * How a type that cannot be created with {@link #create} is produced: through a connector feature, placement,
+     * page fill, inheritance or a dedicated creator. Empty for directly creatable types.
+     */
+    public static Optional<CreationRoute> getCreationRoute(EClass type) {
+        return EsmCreation.getCreationRoute(type);
+    }
+
+    /** {@link #getFeatureValue(EObject, String, Object)} addressed by structural feature. */
+    public static Object getFeatureValue(EObject self, EStructuralFeature feature, Object candidate) {
+        return feature == null ? candidate : EsmCandidates.getFeatureValue(self, feature.getName(), candidate);
+    }
+
+    // ---------------------------------------------------------------- field editing (P2)
+
+    /**
+     * Virtual features of a class: Designer fields that do not map to one structural feature
+     * ({@code cardinality}, {@code composition}, {@code aggregation}, {@code featuresAsOptional}). Address them
+     * by name in {@link #getCandidates(EObject, String)}, {@link #getValue} and {@link #setValue}.
+     */
+    public static List<VirtualFeature> getVirtualFeatures(EClass type) {
+        return EsmFieldEditor.virtualFeatures(type);
+    }
+
+    /**
+     * Current value of a structural or virtual feature ({@code superTypes} lists the direct supertypes).
+     * Empty for unknown features and for virtual features that do not apply to the element.
+     */
+    public static Optional<Object> getValue(EObject self, String featureName) {
+        return EsmFieldEditor.getValue(self, featureName);
+    }
+
+    /**
+     * Sets a single-valued structural or virtual feature with the Designer's follow-on changes (memberType,
+     * dataType, cardinality, aggregation, composition, featuresAsOptional, icons, operation form target).
+     * <p>
+     * The value is validated against {@link #getCandidates(EObject, String)} when the field has candidates
+     * ({@code OperationForm.operation} also accepts the operation's name); null clears only fields the Designer
+     * lets the user clear. A rejected or failing write leaves the model unchanged. Never opens a transaction.
+     *
+     * @return every change made, or the rejection reason
+     */
+    public static EditResult setValue(EObject self, String featureName, Object value) {
+        return EsmFieldEditor.setValue(self, featureName, value);
+    }
+
+    /**
+     * Adds a value to a many-valued field edited by a Designer list dialog: {@code superTypes}
+     * ({@link #addSuperType}), {@code faults} ({@link #addFault}, value = fault type), {@code claims}
+     * ({@link #addClaim} with UNDEFINED type, value = attribute), and the reference lists {@code mimeTypes},
+     * {@code appliedAnnotations}, {@code additionalMaskFeatures}. A value already present changes nothing.
+     */
+    public static EditResult addValue(EObject self, String featureName, Object value) {
+        return EsmFieldEditor.addValue(self, featureName, value);
+    }
+
+    /**
+     * Removes a value from a many-valued field (see {@link #addValue}); {@code faults} and {@code claims} also
+     * accept the contained {@code Parameter} / {@code Claim}. A value not present changes nothing.
+     */
+    public static EditResult removeValue(EObject self, String featureName, Object value) {
+        return EsmFieldEditor.removeValue(self, featureName, value);
+    }
+
+    // ---------------------------------------------------------------- field metadata (P2)
+
+    /**
+     * Whether the Designer shows the field for the element in its current state (for example
+     * {@code getterExpression} only for DERIVED entity attributes). Accepts structural and virtual features.
+     * False for unknown features. Read-only, total.
+     */
+    public static boolean isFeatureApplicable(EObject self, String featureName) {
+        return EsmFieldMetadata.isFeatureApplicable(self, featureName);
+    }
+
+    /**
+     * Whether the Designer enables the field: applicable, not reached through an inherited reference, the
+     * field's enablement condition holds (for example {@code confirmationMessage} needs a confirmation type),
+     * and the EMF feature is changeable. {@link #setValue} rejects exactly the fields where this is false.
+     */
+    public static boolean isFeatureEditable(EObject self, String featureName) {
+        return EsmFieldMetadata.isFeatureEditable(self, featureName);
+    }
+
+    /**
+     * The applicability condition of a field as human-readable text (for example {@code memberType=DERIVED}),
+     * or empty when the field always applies. Same rule definition as {@link #isFeatureApplicable}.
+     */
+    public static String getApplicabilityCondition(EClass type, String featureName) {
+        return EsmFieldMetadata.getApplicabilityCondition(type, featureName);
+    }
+
+    /** Whether the Designer offers an empty choice for the field (candidate lists never contain null). */
+    public static boolean isUnsettable(EObject self, String featureName) {
+        return self != null && featureName != null && EsmFieldEditor.isUnsettable(self, featureName);
+    }
+
+    /**
+     * Whether widgets of the type compute their name from the bound feature or operation (DataField,
+     * ReferenceField and TabularReferenceField, OperationForm, DataColumn, DataFilter, RelationColumn).
+     */
+    public static boolean hasDerivedName(EClass type) {
+        return EsmFieldMetadata.hasDerivedName(type);
+    }
+
+    /**
+     * For types with a derived name: whether a manually set name is kept and the derived name is only the
+     * fallback for an empty name (DataField, ReferenceField, OperationForm). Column and filter names are always
+     * derived.
+     */
+    public static boolean isNameFallback(EClass type) {
+        return EsmFieldMetadata.isNameFallback(type);
+    }
+
+    /** Fields of the type that connect it to another element through a wiring function (mapping, supertypes, ...). */
+    public static List<ConnectorFeature> getConnectorFeatures(EClass type) {
+        return EsmFieldMetadata.getConnectorFeatures(type);
+    }
+
+    /**
+     * Required, applicable features of the element that are still unset. Derived widget names and features
+     * the runtime API fills itself are ignored. Read-only, total.
+     */
+    public static List<String> getMissingRequiredFeatures(EObject self) {
+        return EsmFieldMetadata.getMissingRequiredFeatures(self);
+    }
+
+    // ---------------------------------------------------------------- feature placement (P3)
+
+    /**
+     * The transfer object whose members can be placed into the container: the row TO for a tabular (relation
+     * target of an embedded table, the page TO of a table page), the page TO for page containers and action
+     * groups. Null when it cannot be determined. Read-only, total.
+     */
+    public static TransferObjectType getFeatureSource(EObject container) {
+        return EsmPlacement.featureSource(container);
+    }
+
+    /**
+     * Features of {@link #getFeatureSource} that can be placed into the container now in at least one role,
+     * in declaration order (attributes, relations, operations). "Already placed" compares members by identity.
+     * The rule is the Designer tree tools' ("Create widget / column / filter / operations..."). Read-only, total.
+     */
+    public static List<Object> getPlaceableFeatures(EObject container) {
+        return EsmPlacement.placeableFeatures(container);
+    }
+
+    /** Legal placement roles for the feature in the container, default role first; empty when it cannot be placed. */
+    public static List<PlacementRole> getPlacementRoles(EObject container, Object feature) {
+        return EsmPlacement.roles(container, feature);
+    }
+
+    /**
+     * Places the feature into the container in the given role with the existing creators ({@code addDataField},
+     * {@code addTabularReferenceField}, {@code addOperationForm}, {@code addOperationFormToActionGroup},
+     * {@code addDataColumn}, {@code addDataFilter}, {@code addRelationColumn},
+     * {@code addOperationFormToTableActions}, {@code addOperationFormToTableRowActions}), so the widget gets
+     * the Designer defaults. Returns the created widget (a {@code TableOperation} for table roles), or empty and
+     * leaves the model unchanged when the role is not in {@link #getPlacementRoles}.
+     */
+    public static Optional<EObject> placeFeature(EObject container, Object feature, PlacementRole role) {
+        return EsmPlacement.place(container, feature, role);
+    }
+
+    /**
+     * Fills only the given pages of the transfer object, each exactly as
+     * {@link #addFeaturesToRepresentations(TransferObjectType)} fills it.
+     */
+    public static boolean addFeaturesToRepresentations(TransferObjectType transferObject, Set<PageKind> pages) {
+        return EsmPlacement.fill(transferObject, pages);
+    }
+
+    /**
+     * Creator functions for an element type that needs more than a parent (relations, bindings, queries, access,
+     * claims, menu operations), each with its parameters and the Designer call it reproduces. Empty for types
+     * created from a parent alone ({@link #create}) and for non-authored types. Read-only and total.
+     */
+    public static List<Creator> getCreators(EClass type) {
+        return EsmCreation.getCreators(type);
+    }
+
+    // ---------------------------------------------------------------- relocation targets (P3)
+
+    /**
+     * Owners the element can be moved into with {@link #relocate}, each with its containment reference, as the
+     * Designer's "Move element" offers them: namespace elements move into any namespace of the model (the model
+     * and its packages) via {@code elements}. The element, its descendants and its current owner are excluded.
+     * Other elements are not relocatable and get an empty list. Model order; read-only and total.
+     */
+    public static List<RelocationTarget> getRelocationTargets(EObject element) {
+        List<RelocationTarget> result = new ArrayList<>();
+        if (!(element instanceof hu.blackbelt.judo.meta.esm.namespace.NamespaceElement) ||
+            element.eContainmentFeature() != hu.blackbelt.judo.meta.esm.namespace.NamespacePackage.Literals.NAMESPACE__ELEMENTS) {
+            return result;
+        }
+        for (EObject candidate : getAllInstancesOf(element, hu.blackbelt.judo.meta.esm.namespace.NamespacePackage.Literals.NAMESPACE)) {
+            if (candidate == element || candidate == element.eContainer() || EcoreUtil.isAncestor(element, candidate)) {
+                continue;
+            }
+            result.add(new RelocationTarget(candidate, hu.blackbelt.judo.meta.esm.namespace.NamespacePackage.Literals.NAMESPACE__ELEMENTS));
+        }
+        return result;
+    }
+
+    // ---------------------------------------------------------------- page/row helpers of the authoring API
+
+    /**
+     * Returns the page (TransferObjectView, TransferObjectForm or TransferObjectTable) that contains the element,
+     * or the element itself when it is a page. Unlike {@code VisualElement.getRoot()} it never throws on a
+     * detached element; it returns null instead.
+     */
+    static EObject getPage(EObject element) {
+        EObject current = element;
+        while (current != null) {
+            if (
+                current instanceof TransferObjectView ||
+                current instanceof TransferObjectForm ||
+                current instanceof TransferObjectTable
+            ) {
+                return current;
+            }
+            current = current.eContainer();
+        }
+        return null;
+    }
+
+    /**
+     * The transfer object type whose instances are the rows of a tabular: the page TO for a
+     * TransferObjectTable, the relation target for a TabularReferenceField. Null when it cannot be determined
+     * (unset relation, detached table); never throws.
+     */
+    static TransferObjectType getRowTransferObject(Tabular tabular) {
+        if (tabular instanceof TabularReferenceField tabularReferenceField) {
+            RelationFeatureReference reference = tabularReferenceField.getRelationFeature();
+            RelationFeature member = reference != null ? reference.getMember() : null;
+            return member != null && member.getTarget() instanceof TransferObjectType target ? target : null;
+        } else if (tabular instanceof TransferObjectTable) {
+            return tabular.eContainer() instanceof TransferObjectType owner ? owner : null;
+        }
+        return null;
+    }
+
+    /**
+     * The row transfer object of the row operation the element is placed in, or null when the element is not
+     * (inside) a row operation of a tabular.
+     */
+    static TransferObjectType getRowOperationTransferObject(EObject element) {
+        EObject current = element;
+        while (current != null && !(current instanceof TableOperation)) {
+            if (current instanceof Tabular || current instanceof Container) {
+                return null;
+            }
+            current = current.eContainer();
+        }
+        if (
+            current instanceof TableOperation tableOperation &&
+            tableOperation.eContainer() instanceof Tabular tabular &&
+            tabular.getRowOperations().contains(tableOperation)
+        ) {
+            return getRowTransferObject(tabular);
+        }
+        return null;
+    }
+
+    /**
+     * The transfer object type owning the page that contains the element, or null. Never throws.
+     */
+    static TransferObjectType getPageOwner(EObject element) {
+        EObject page = getPage(element);
+        return page != null && page.eContainer() instanceof TransferObjectType owner ? owner : null;
+    }
+
+    /**
+     * Operations already placed by the given table operations. {@code bulk} filters on {@code isBulk}
+     * (null: no filter). Uses {@code TableOperation.operation}, falling back to the operation form's resolved
+     * reference; incomplete table operations are skipped.
+     */
+    static Set<Operation> getPlacedOperations(List<TableOperation> tableOperations, Boolean bulk) {
+        Set<Operation> result = new LinkedHashSet<>();
+        for (TableOperation tableOperation : tableOperations) {
+            if (bulk != null && tableOperation.isIsBulk() != bulk) {
+                continue;
+            }
+            Operation operation = tableOperation.getOperation();
+            if (operation == null && tableOperation.getOperationForm() != null) {
+                OperationForm form = tableOperation.getOperationForm();
+                try {
+                    OperationReference reference = form.getOperationReference();
+                    operation = reference != null ? reference.getMember() : null;
+                } catch (RuntimeException e) {
+                    operation = null;
+                }
+            }
+            if (operation != null) {
+                result.add(operation);
+            }
+        }
         return result;
     }
 }
