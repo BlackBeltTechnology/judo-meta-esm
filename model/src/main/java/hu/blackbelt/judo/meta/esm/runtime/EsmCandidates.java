@@ -1176,6 +1176,10 @@ final class EsmCandidates {
         if (named instanceof hu.blackbelt.judo.meta.esm.namespace.NamedElement element) {
             return element.getName();
         }
+        if (named instanceof hu.blackbelt.judo.meta.esm.namespace.Annotation annotation) {
+            // not a NamedElement; the Designer displays candidate.name (SelectAnnotationGroup::Select)
+            return annotation.getName();
+        }
         if (named instanceof org.eclipse.emf.common.util.Enumerator enumerator) {
             return enumerator.getLiteral();
         }

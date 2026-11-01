@@ -399,6 +399,16 @@ final class EsmFieldEditor {
             // EsmUtils.fixTransferUi (pages renamed <name>_View_Edit / _Form / _Table, missing pages added)
             to.setName((String) value);
             EsmUtils.fixTransferUi(to);
+        } else if (self instanceof RelationFeature relation && "target".equals(name)) {
+            // JudoDesignerResourceAdapter: a target change runs Services.purifyRelation (= EsmUtils.purifyRelation)
+            // and moves a two-way partner to the new target
+            relation.setTarget((hu.blackbelt.judo.meta.esm.structure.Class) value);
+            if (value != null) {
+                EsmUtils.purifyRelation(relation);
+                if (relation instanceof hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember twoWay && twoWay.getPartner() != null) {
+                    twoWay.getTarget().getRelations().add(twoWay.getPartner());
+                }
+            }
         } else if (self instanceof ActorType actor && "principal".equals(name)) {
             EsmUtils.setPrincipal(actor, (TransferObjectType) value);
         } else if (self instanceof TransferObjectType to && "mappedEntity".equals(name)) {

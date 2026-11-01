@@ -183,3 +183,11 @@ exclusion list. The check reads `esm.odesign` only; the Designer is not changed.
 #### Scenario: Coverage test
 - **WHEN** the coverage test parses `esm.odesign`
 - **THEN** it SHALL fail for any picker widget that has no dispatcher mapping and is not on the documented list
+
+### Requirement: Annotation candidates are labelled by name
+`getCandidateLabel` / `getCandidateLabels` SHALL label an `Annotation` candidate by its name, as the Designer's
+annotation selector displays it, and `findCandidateByLabel` SHALL resolve that name back to the annotation.
+
+#### Scenario: Applied annotations of a transfer object
+- **WHEN** the labels of `appliedAnnotations` are requested on a transfer object and the model has an annotation named `dashboard`
+- **THEN** the labels SHALL contain `dashboard` and no object-identity text, and `findCandidateByLabel(to, "appliedAnnotations", "dashboard")` SHALL return that annotation

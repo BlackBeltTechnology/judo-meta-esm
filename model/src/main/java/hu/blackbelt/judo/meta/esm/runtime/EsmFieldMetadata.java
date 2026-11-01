@@ -448,6 +448,11 @@ final class EsmFieldMetadata {
             if (feature.getLowerBound() < 1 || feature.isDerived() || !feature.isChangeable() || feature.isTransient()) {
                 continue;
             }
+            // containment lists (enum members, units, ...) are filled by creating children, not by setting a field;
+            // the Designer's creators leave them empty too
+            if (feature instanceof org.eclipse.emf.ecore.EReference reference && reference.isContainment() && reference.isMany()) {
+                continue;
+            }
             if (feature == NamespacePackage.Literals.NAMED_ELEMENT__NAME && hasDerivedName(self.eClass())) {
                 continue;
             }

@@ -24,14 +24,18 @@ changes.
 - `setValue(transferObject, "name")` also runs `fixTransferUi`, as the Designer's resource adapter does.
 - New `EsmUtils.getCreators(EClass)` returning `Creator(function, parameters, designerCall)`.
 - `isFeatureEditable` is false for the getter-computed fields; `setValue` rejects them.
+- From the CLI handoff (8.4): annotation candidates are labelled by name (0038); `getMissingRequiredFeatures`
+  skips containment lists; `setValue(relation, "target")` runs `purifyRelation` and moves a two-way partner, like
+  the Designer's resource adapter.
 
 ## Capabilities
 
 ### Modified Capabilities
 
 - `esm-api-creation-routing`: Designer page creation in `create`; creator discovery.
-- `esm-api-field-editing`: renaming a transfer object renames its pages.
-- `esm-api-field-metadata`: getter-computed fields are not editable.
+- `esm-api-field-editing`: renaming a transfer object renames its pages; retargeting a relation purifies it.
+- `esm-api-field-metadata`: getter-computed fields are not editable; containment lists are not missing fields.
+- `esm-api-field-candidates`: annotation labels.
 
 ## Impact
 

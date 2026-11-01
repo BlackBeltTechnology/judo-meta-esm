@@ -195,6 +195,38 @@ class DesignerParityTest {
         assertSame(f.root, item.getTargetTransferObjectType());
     }
 
+    // ---------------------------------------------------------------- CLI handoff (8.4)
+
+    /** 0038: annotations are labelled by name, as SelectAnnotationGroup::Select displays candidate.name. */
+    @Test
+    void annotationCandidatesAreLabelledByName() {
+        AuthoringFixture f = new AuthoringFixture();
+        hu.blackbelt.judo.meta.esm.namespace.Annotation dashboard = EsmUtils.addAnnotation(f.model);
+        dashboard.setName("dashboard");
+        List<String> labels = EsmUtils.getCandidateLabels(f.root, "appliedAnnotations");
+        assertTrue(labels.contains("dashboard"), labels.toString());
+        assertTrue(labels.stream().noneMatch(l -> l.contains("Impl@")), labels.toString());
+        assertSame(dashboard, EsmUtils.findCandidateByLabel(f.root, "appliedAnnotations", "dashboard").orElseThrow());
+    }
+
+    /** Containment lists are filled by creating children; a fresh enumeration has no missing field. */
+    @Test
+    void containmentListsAreNotMissingRequiredFields() {
+        AuthoringFixture f = new AuthoringFixture();
+        assertEquals(List.of(), EsmUtils.getMissingRequiredFeatures(EsmUtils.createEnumerationType(f.p)));
+    }
+
+    /** setValue(relation, "target") equals the Designer adapter's set + purifyRelation. */
+    @Test
+    void retargetingARelationPurifiesItLikeTheDesigner() throws Exception {
+        AuthoringFixture api = new AuthoringFixture();
+        hu.blackbelt.judo.meta.esm.structure.RelationFeature relation = api.rootEntity.getRelations().get(0);
+        assertTrue(EsmUtils.setValue(relation, "target", api.rootEntity).applied());
+        String afterApi = serialise(api);
+        EsmUtils.purifyRelation(relation);
+        assertEquals(afterApi, serialise(api), "nothing left for the adapter's purifyRelation to do");
+    }
+
     private static List<String> functions(EClass type) {
         return EsmUtils.getCreators(type).stream().map(Creator::function).toList();
     }
