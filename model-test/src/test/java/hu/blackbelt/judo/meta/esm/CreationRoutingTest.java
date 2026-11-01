@@ -19,10 +19,10 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import hu.blackbelt.judo.meta.esm.runtime.CreatableType;
-import hu.blackbelt.judo.meta.esm.runtime.CreationRoute;
+import hu.blackbelt.judo.meta.esm.runtime.EsmUtils.CreatableType;
+import hu.blackbelt.judo.meta.esm.runtime.EsmUtils.CreationRoute;
 import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
-import hu.blackbelt.judo.meta.esm.runtime.PlacementRole;
+import hu.blackbelt.judo.meta.esm.runtime.EsmUtils.PlacementRole;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.StructurePackage;

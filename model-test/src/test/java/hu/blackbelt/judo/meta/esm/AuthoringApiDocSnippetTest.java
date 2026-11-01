@@ -19,8 +19,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import hu.blackbelt.judo.meta.esm.operation.Operation;
-import hu.blackbelt.judo.meta.esm.runtime.CreatableType;
-import hu.blackbelt.judo.meta.esm.runtime.CreationRoute;
+import hu.blackbelt.judo.meta.esm.runtime.EsmUtils.CreatableType;
+import hu.blackbelt.judo.meta.esm.runtime.EsmUtils.CreationRoute;
 import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.ui.Group;
@@ -70,7 +70,7 @@ class AuthoringApiDocSnippetTest {
         parameter.setTarget(null);
 
         // --- docs/authoring-api.md: Editing ---
-        hu.blackbelt.judo.meta.esm.runtime.EditResult r = EsmUtils.setValue(attribute, "memberType", hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED);
+        hu.blackbelt.judo.meta.esm.runtime.EsmUtils.EditResult r = EsmUtils.setValue(attribute, "memberType", hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED);
         EsmUtils.setValue(relation, "cardinality", "0..*");
         EsmUtils.addValue(entity, "superTypes", base);
         // ---
@@ -100,14 +100,14 @@ class AuthoringApiDocSnippetTest {
         // --- docs/authoring-api.md: Placement ---
         hu.blackbelt.judo.meta.esm.structure.TransferObjectType source = EsmUtils.getFeatureSource(table);
         List<Object> placeable = EsmUtils.getPlaceableFeatures(table);
-        List<hu.blackbelt.judo.meta.esm.runtime.PlacementRole> roles = EsmUtils.getPlacementRoles(table, operation);
+        List<hu.blackbelt.judo.meta.esm.runtime.EsmUtils.PlacementRole> roles = EsmUtils.getPlacementRoles(table, operation);
         Optional<EObject> action = EsmUtils.placeFeature(table, operation, roles.get(0));
-        EsmUtils.addFeaturesToRepresentations(to, java.util.Set.of(hu.blackbelt.judo.meta.esm.runtime.PageKind.VIEW));
+        EsmUtils.addFeaturesToRepresentations(to, java.util.Set.of(hu.blackbelt.judo.meta.esm.runtime.EsmUtils.PageKind.VIEW));
         // ---
 
         assertEquals(f.root, source);
         assertTrue(placeable.contains(operation));
-        assertEquals(List.of(hu.blackbelt.judo.meta.esm.runtime.PlacementRole.ROW_ACTION, hu.blackbelt.judo.meta.esm.runtime.PlacementRole.BULK_ACTION), roles);
+        assertEquals(List.of(hu.blackbelt.judo.meta.esm.runtime.EsmUtils.PlacementRole.ROW_ACTION, hu.blackbelt.judo.meta.esm.runtime.EsmUtils.PlacementRole.BULK_ACTION), roles);
         assertTrue(action.orElseThrow() instanceof hu.blackbelt.judo.meta.esm.ui.TableOperation);
     }
 

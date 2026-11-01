@@ -25,18 +25,22 @@ import hu.blackbelt.judo.meta.esm.accesspoint.AccesspointPackage;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorKind;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.accesspoint.Claim;
+import hu.blackbelt.judo.meta.esm.accesspoint.ClaimType;
 import hu.blackbelt.judo.meta.esm.accesspoint.impl.ActorTypeImpl;
 import hu.blackbelt.judo.meta.esm.measure.DurationType;
 import hu.blackbelt.judo.meta.esm.measure.DurationUnit;
 import hu.blackbelt.judo.meta.esm.measure.Measure;
 import hu.blackbelt.judo.meta.esm.measure.MeasureDefinitionTerm;
+import hu.blackbelt.judo.meta.esm.measure.MeasureFactory;
 import hu.blackbelt.judo.meta.esm.measure.MeasuredType;
 import hu.blackbelt.judo.meta.esm.measure.Unit;
 import hu.blackbelt.judo.meta.esm.namespace.Annotation;
+import hu.blackbelt.judo.meta.esm.namespace.MimeType;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.NamedElement;
 import hu.blackbelt.judo.meta.esm.namespace.Namespace;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
+import hu.blackbelt.judo.meta.esm.namespace.NamespaceFactory;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.namespace.impl.PackageImpl;
 import hu.blackbelt.judo.meta.esm.operation.InheritedOperationReference;
@@ -52,6 +56,7 @@ import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
 import hu.blackbelt.judo.meta.esm.structure.RelationFeatureReference;
+import hu.blackbelt.judo.meta.esm.structure.RelationKind;
 import hu.blackbelt.judo.meta.esm.structure.StructureFactory;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
@@ -61,6 +66,7 @@ import hu.blackbelt.judo.meta.esm.type.BinaryType;
 import hu.blackbelt.judo.meta.esm.type.BooleanType;
 import hu.blackbelt.judo.meta.esm.type.DataType;
 import hu.blackbelt.judo.meta.esm.type.DateType;
+import hu.blackbelt.judo.meta.esm.type.EnumerationMember;
 import hu.blackbelt.judo.meta.esm.type.EnumerationType;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
 import hu.blackbelt.judo.meta.esm.type.PasswordType;
@@ -68,20 +74,23 @@ import hu.blackbelt.judo.meta.esm.type.Primitive;
 import hu.blackbelt.judo.meta.esm.type.StringType;
 import hu.blackbelt.judo.meta.esm.type.TimeType;
 import hu.blackbelt.judo.meta.esm.type.TimestampType;
+import hu.blackbelt.judo.meta.esm.type.TypeFactory;
+import hu.blackbelt.judo.meta.esm.type.TypePackage;
 import hu.blackbelt.judo.meta.esm.ui.AbstractColumnReference;
 import hu.blackbelt.judo.meta.esm.ui.AbstractFilterReference;
+import hu.blackbelt.judo.meta.esm.ui.ActionButton;
 import hu.blackbelt.judo.meta.esm.ui.ActionGroup;
 import hu.blackbelt.judo.meta.esm.ui.Column;
 import hu.blackbelt.judo.meta.esm.ui.Component;
 import hu.blackbelt.judo.meta.esm.ui.Container;
-import hu.blackbelt.judo.meta.esm.structure.RelationKind;
 import hu.blackbelt.judo.meta.esm.ui.DataColumn;
 import hu.blackbelt.judo.meta.esm.ui.DataField;
-import hu.blackbelt.judo.meta.esm.ui.RelationColumn;
 import hu.blackbelt.judo.meta.esm.ui.DataFilter;
+import hu.blackbelt.judo.meta.esm.ui.Divider;
 import hu.blackbelt.judo.meta.esm.ui.Filter;
 import hu.blackbelt.judo.meta.esm.ui.FilterOperationType;
 import hu.blackbelt.judo.meta.esm.ui.Group;
+import hu.blackbelt.judo.meta.esm.ui.Icon;
 import hu.blackbelt.judo.meta.esm.ui.Layout;
 import hu.blackbelt.judo.meta.esm.ui.MenuItem;
 import hu.blackbelt.judo.meta.esm.ui.MenuItemAccess;
@@ -89,11 +98,17 @@ import hu.blackbelt.judo.meta.esm.ui.MenuItemGroup;
 import hu.blackbelt.judo.meta.esm.ui.MenuItemOperation;
 import hu.blackbelt.judo.meta.esm.ui.OperationForm;
 import hu.blackbelt.judo.meta.esm.ui.PerformableAction;
+import hu.blackbelt.judo.meta.esm.ui.Placeholder;
 import hu.blackbelt.judo.meta.esm.ui.ReferenceField;
+import hu.blackbelt.judo.meta.esm.ui.RelationColumn;
+import hu.blackbelt.judo.meta.esm.ui.Stepper;
+import hu.blackbelt.judo.meta.esm.ui.Stretch;
 import hu.blackbelt.judo.meta.esm.ui.SwitchView;
+import hu.blackbelt.judo.meta.esm.ui.TabBar;
 import hu.blackbelt.judo.meta.esm.ui.TableOperation;
 import hu.blackbelt.judo.meta.esm.ui.Tabular;
 import hu.blackbelt.judo.meta.esm.ui.TabularReferenceField;
+import hu.blackbelt.judo.meta.esm.ui.TextField;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectForm;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectTable;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectView;
@@ -101,25 +116,20 @@ import hu.blackbelt.judo.meta.esm.ui.UiFactory;
 import hu.blackbelt.judo.meta.esm.ui.UiPackage;
 import hu.blackbelt.judo.meta.esm.ui.VisualElement;
 import hu.blackbelt.judo.meta.esm.ui.Widget;
-import hu.blackbelt.judo.meta.esm.accesspoint.ClaimType;
-import hu.blackbelt.judo.meta.esm.measure.MeasureFactory;
-import hu.blackbelt.judo.meta.esm.namespace.MimeType;
-import hu.blackbelt.judo.meta.esm.namespace.NamespaceFactory;
-import hu.blackbelt.judo.meta.esm.type.EnumerationMember;
-import hu.blackbelt.judo.meta.esm.type.TypeFactory;
-import hu.blackbelt.judo.meta.esm.type.TypePackage;
-import hu.blackbelt.judo.meta.esm.ui.ActionButton;
-import hu.blackbelt.judo.meta.esm.ui.Divider;
-import hu.blackbelt.judo.meta.esm.ui.Icon;
-import hu.blackbelt.judo.meta.esm.ui.Placeholder;
-import hu.blackbelt.judo.meta.esm.ui.Stepper;
-import hu.blackbelt.judo.meta.esm.ui.Stretch;
-import hu.blackbelt.judo.meta.esm.ui.TabBar;
-import hu.blackbelt.judo.meta.esm.ui.TextField;
-import org.eclipse.emf.ecore.EReference;
-import org.eclipse.emf.ecore.resource.Resource;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.UncheckedIOException;
 import java.lang.Class;
+import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Locale;
+import java.util.Optional;
+import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 import java.util.stream.Collectors;
@@ -133,7 +143,9 @@ import org.eclipse.emf.common.util.UniqueEList;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EClassifier;
 import org.eclipse.emf.ecore.EObject;
+import org.eclipse.emf.ecore.EReference;
 import org.eclipse.emf.ecore.EStructuralFeature;
+import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 
@@ -8567,7 +8579,10 @@ public class EsmUtils {
 
     // ---------------------------------------------------------------------------------------------
     // Authoring API (change add-esmutils-authoring-api): one source of ESM editing rules for the
-    // Designer and programmatic clients. Query functions are read-only and total.
+    // Designer and programmatic clients. Query functions are read-only and total. Additive only: no
+    // existing EsmUtils function and no EVL rule changes for it. Implementation: EsmCandidates,
+    // EsmFieldRules (rule table and field metadata), EsmFieldEditor, EsmAuthoringQueries, EsmPlacement,
+    // EsmCreation; the value types are nested at the end of this class. See docs/authoring-api.md.
     // ---------------------------------------------------------------------------------------------
 
     /**
@@ -8828,7 +8843,7 @@ public class EsmUtils {
      * False for unknown features. Read-only, total.
      */
     public static boolean isFeatureApplicable(EObject self, String featureName) {
-        return EsmFieldMetadata.isFeatureApplicable(self, featureName);
+        return EsmFieldRules.isFeatureApplicable(self, featureName);
     }
 
     /**
@@ -8837,7 +8852,7 @@ public class EsmUtils {
      * and the EMF feature is changeable. {@link #setValue} rejects exactly the fields where this is false.
      */
     public static boolean isFeatureEditable(EObject self, String featureName) {
-        return EsmFieldMetadata.isFeatureEditable(self, featureName);
+        return EsmFieldRules.isFeatureEditable(self, featureName);
     }
 
     /**
@@ -8845,7 +8860,7 @@ public class EsmUtils {
      * or empty when the field always applies. Same rule definition as {@link #isFeatureApplicable}.
      */
     public static String getApplicabilityCondition(EClass type, String featureName) {
-        return EsmFieldMetadata.getApplicabilityCondition(type, featureName);
+        return EsmFieldRules.getApplicabilityCondition(type, featureName);
     }
 
     /** Whether the Designer offers an empty choice for the field (candidate lists never contain null). */
@@ -8858,7 +8873,7 @@ public class EsmUtils {
      * ReferenceField and TabularReferenceField, OperationForm, DataColumn, DataFilter, RelationColumn).
      */
     public static boolean hasDerivedName(EClass type) {
-        return EsmFieldMetadata.hasDerivedName(type);
+        return EsmFieldRules.hasDerivedName(type);
     }
 
     /**
@@ -8867,12 +8882,12 @@ public class EsmUtils {
      * derived.
      */
     public static boolean isNameFallback(EClass type) {
-        return EsmFieldMetadata.isNameFallback(type);
+        return EsmFieldRules.isNameFallback(type);
     }
 
     /** Fields of the type that connect it to another element through a wiring function (mapping, supertypes, ...). */
     public static List<ConnectorFeature> getConnectorFeatures(EClass type) {
-        return EsmFieldMetadata.getConnectorFeatures(type);
+        return EsmFieldRules.getConnectorFeatures(type);
     }
 
     /**
@@ -8880,7 +8895,7 @@ public class EsmUtils {
      * the runtime API fills itself are ignored. Read-only, total.
      */
     public static List<String> getMissingRequiredFeatures(EObject self) {
-        return EsmFieldMetadata.getMissingRequiredFeatures(self);
+        return EsmFieldRules.getMissingRequiredFeatures(self);
     }
 
     // ---------------------------------------------------------------- feature placement (P3)
@@ -8944,7 +8959,7 @@ public class EsmUtils {
      * sorted by name. Works without Eclipse or the Designer. Read-only and total.
      */
     public static List<String> getIconNames() {
-        return EsmIcons.names();
+        return IconCatalog.names();
     }
 
     /**
@@ -8952,7 +8967,7 @@ public class EsmUtils {
      * searches; all icons for a null or empty query. Sorted by name. Read-only and total.
      */
     public static List<String> searchIcons(String query) {
-        return EsmIcons.search(query);
+        return IconCatalog.search(query);
     }
 
     /**
@@ -8961,7 +8976,7 @@ public class EsmUtils {
      * {@code check_box}). Advisory: {@code iconName} stays free text and {@link #setValue} accepts any string.
      */
     public static boolean isKnownIconName(String name) {
-        return EsmIcons.isKnown(name);
+        return IconCatalog.isKnown(name);
     }
 
     // ---------------------------------------------------------------- relocation targets (P3)
@@ -9081,5 +9096,298 @@ public class EsmUtils {
             }
         }
         return result;
+    }
+
+    // ---------------------------------------------------------------- authoring API value types
+
+    /**
+     * Outcome of an authoring write ({@code EsmUtils.setValue}, {@code addValue}, {@code removeValue}).
+     * <p>
+     * A write either applies (possibly with follow-on changes on other features or elements, all listed in
+     * {@link #changes()}) or is rejected with a human-readable reason and leaves the model unchanged.
+     *
+     * @param applied   true when the model was changed
+     * @param changes   every feature value that changed, in the order it changed; empty when not applied
+     * @param rejection the reason the write was refused, empty when applied or when there was nothing to do
+     */
+    public record EditResult(boolean applied, List<Change> changes, Optional<String> rejection) {
+
+        /**
+         * A single feature value change performed by a write.
+         *
+         * @param element  the element whose feature changed
+         * @param feature  the structural feature name
+         * @param oldValue value before the change (for many-valued features: the removed value, or null)
+         * @param newValue value after the change (for many-valued features: the added value, or null)
+         */
+        public record Change(EObject element, String feature, Object oldValue, Object newValue) {
+        }
+
+        public EditResult {
+            changes = changes == null ? List.of() : List.copyOf(changes);
+            rejection = rejection == null ? Optional.empty() : rejection;
+        }
+
+        /** A successful write with the given changes. */
+        public static EditResult applied(List<Change> changes) {
+            return new EditResult(!changes.isEmpty(), changes, Optional.empty());
+        }
+
+        /** A refused write; the model is unchanged. */
+        public static EditResult rejected(String reason) {
+            return new EditResult(false, List.of(), Optional.of(reason));
+        }
+
+        /** A write that changed nothing because the value was already in place. */
+        public static EditResult unchanged() {
+            return new EditResult(false, List.of(), Optional.empty());
+        }
+
+        /** True when the write was refused. */
+        public boolean isRejected() {
+            return rejection.isPresent();
+        }
+    }
+
+    /**
+     * The role a transfer-object feature takes when it is placed into a page container or tabular.
+     */
+    public enum PlacementRole {
+        /** A widget in a container: DataField, ReferenceField / TabularReferenceField or OperationForm. */
+        FIELD,
+        /** A DataColumn of a tabular. */
+        COLUMN,
+        /** A RelationColumn of a tabular. */
+        RELATION_COLUMN,
+        /** A DataFilter of a tabular. */
+        FILTER,
+        /** A non-bulk table operation of a tabular. */
+        TABLE_ACTION,
+        /** A bulk table operation of a tabular. */
+        BULK_ACTION,
+        /** A row operation of a tabular. */
+        ROW_ACTION,
+        /** An OperationForm inside an ActionGroup. */
+        ACTION
+    }
+
+    /**
+     * How an element type that cannot be created directly with {@code EsmUtils.create} is produced.
+     *
+     * @param kind        the route kind
+     * @param ownerType   the class owning the connector feature or receiving the placement/fill, if any
+     * @param feature     the connector feature name ({@link Kind#CONNECTOR}) or containment, if any
+     * @param role        the placement role ({@link Kind#PLACEMENT}), if any
+     * @param description a human-readable instruction, e.g. "set TransferObjectType.mapping"
+     */
+    public record CreationRoute(
+        Kind kind,
+        Optional<EClass> ownerType,
+        Optional<String> feature,
+        Optional<PlacementRole> role,
+        String description
+    ) {
+
+        /** Route kinds. */
+        public enum Kind {
+            /** Produced by setting a connector feature on its owner (mapping, superTypes, input, ...). */
+            CONNECTOR,
+            /** Produced by placing a transfer-object feature into a container ({@code placeFeature}). */
+            PLACEMENT,
+            /** Produced by filling or adding the pages of a transfer object type. */
+            PAGE_FILL,
+            /** Derived from inheritance; never created by clients. */
+            INHERITANCE,
+            /** Produced together with its owner by a dedicated creator (for example menu items). */
+            DEDICATED,
+            /** Not authored through the Designer or this API (no creation tool, no creator); edit the model directly. */
+            NOT_AUTHORED
+        }
+
+        public static CreationRoute connector(EClass owner, String feature, String description) {
+            return new CreationRoute(Kind.CONNECTOR, Optional.of(owner), Optional.of(feature), Optional.empty(), description);
+        }
+
+        public static CreationRoute placement(PlacementRole role, String description) {
+            return new CreationRoute(Kind.PLACEMENT, Optional.empty(), Optional.empty(), Optional.of(role), description);
+        }
+
+        public static CreationRoute pageFill(EClass owner, String description) {
+            return new CreationRoute(Kind.PAGE_FILL, Optional.of(owner), Optional.empty(), Optional.empty(), description);
+        }
+
+        public static CreationRoute inheritance(String description) {
+            return new CreationRoute(Kind.INHERITANCE, Optional.empty(), Optional.empty(), Optional.empty(), description);
+        }
+
+        public static CreationRoute notAuthored(EClass owner, String description) {
+            return new CreationRoute(Kind.NOT_AUTHORED, Optional.ofNullable(owner), Optional.empty(), Optional.empty(), description);
+        }
+
+        public static CreationRoute dedicated(EClass owner, String description) {
+            return new CreationRoute(Kind.DEDICATED, Optional.of(owner), Optional.empty(), Optional.empty(), description);
+        }
+    }
+
+    /**
+     * A creator function for an element type that needs more than a parent, or that has more than one creator, as
+     * returned by {@code EsmUtils.getCreators}.
+     *
+     * @param function     the public static {@code EsmUtils} function
+     * @param parameters   its parameters, in order, as {@code Type name}
+     * @param designerCall the call the Designer makes for this creation (AQL tool expression or {@code Services} /
+     *                     context-menu Java call), or the Designer tool the function reproduces when the Designer
+     *                     creates the element inline
+     */
+    public record Creator(String function, List<String> parameters, String designerCall) {
+
+        public Creator {
+            parameters = List.copyOf(parameters);
+        }
+    }
+
+    /**
+     * An element type that {@code EsmUtils.create} can create directly under a parent.
+     *
+     * @param type        the element class
+     * @param containment the containment reference of the parent that receives it
+     */
+    public record CreatableType(EClass type, EReference containment) {
+    }
+
+    /** The pages of a transfer object, for {@code EsmUtils.addFeaturesToRepresentations(TransferObjectType, Set)}. */
+    public enum PageKind {
+        /** The TransferObjectView. */
+        VIEW,
+        /** The TransferObjectForm. */
+        FORM,
+        /** The TransferObjectTable. */
+        TABLE
+    }
+
+    /**
+     * An owner an element can be moved into with {@code EsmUtils.relocate(element, owner, containment, index)}, as
+     * returned by {@code EsmUtils.getRelocationTargets}.
+     *
+     * @param owner       the new parent
+     * @param containment the containment reference of the new parent that receives the element
+     */
+    public record RelocationTarget(EObject owner, EReference containment) {
+    }
+
+    /**
+     * A Designer field that is not an {@code EStructuralFeature} of the edited element but is computed from,
+     * and written to, one or more real features (for example {@code cardinality} over {@code lower}/{@code upper}).
+     *
+     * @param name             the virtual feature name used with {@code getCandidates(self, name)} and
+     *                         {@code setValue(self, name, value)}
+     * @param valueType        the Java type of its values ({@code String} or {@code Boolean})
+     * @param backingFeatures  the real features a write may change, in the order they are written
+     */
+    public record VirtualFeature(String name, Class<?> valueType, List<String> backingFeatures) {
+
+        public VirtualFeature {
+            backingFeatures = List.copyOf(backingFeatures);
+        }
+    }
+
+    /**
+     * A field that is set from one side and creates or replaces helper objects (mapping, generalization,
+     * parameter, claims), as reported by {@code EsmUtils.getConnectorFeatures}. {@code EsmUtils.setValue} and
+     * {@code addValue} route these fields through the named wiring function.
+     *
+     * @param feature        the structural or virtual feature name
+     * @param targetType     the type of the connected element
+     * @param wiringFunction the {@code EsmUtils} function(s) that perform the connection
+     */
+    public record ConnectorFeature(String feature, EClass targetType, String wiringFunction) {
+    }
+
+    /**
+     * Icon catalog behind {@code EsmUtils.getIconNames / searchIcons / isKnownIconName}: the Material Design Icons the
+     * Designer's icon picker offers ({@code designer/icons/mdi/meta.json}), as a names-only copy
+     * ({@code mdi-icons.tsv} in this package). Search uses the Designer browser's rule
+     * ({@code MdiIconRegistry.searchIcons}): case-insensitive substring of "name aliases tags".
+     * {@code IconCatalogDriftTest} (model-test) fails when the copy and the Designer's file differ; after an MDI
+     * update of the Designer, regenerate {@code mdi-icons.tsv} from it.
+     */
+    private static final class IconCatalog {
+
+        /**
+         * Underscore names that are not MDI names but are valid in the generated UI (it maps {@code _} to {@code -}, and
+         * {@code table_rows} / {@code check_box} explicitly) and are written by ESM's own creators.
+         */
+        static final Set<String> LEGACY_NAMES = Set.of("chevron_right", "format_size", "table_rows", "check_box");
+
+        private record Icon(String name, String searchText) {
+        }
+
+        private static volatile List<Icon> icons;
+
+        private IconCatalog() {
+        }
+
+        private static List<Icon> icons() {
+            List<Icon> result = icons;
+            if (result == null) {
+                synchronized (IconCatalog.class) {
+                    result = icons;
+                    if (result == null) {
+                        result = load();
+                        icons = result;
+                    }
+                }
+            }
+            return result;
+        }
+
+        private static List<Icon> load() {
+            List<Icon> result = new ArrayList<>();
+            try (InputStream in = IconCatalog.class.getResourceAsStream("mdi-icons.tsv")) {
+                if (in == null) {
+                    return Collections.emptyList();
+                }
+                BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    if (line.isEmpty() || line.startsWith("#")) {
+                        continue;
+                    }
+                    String[] columns = line.split("\t", -1);
+                    StringBuilder searchText = new StringBuilder(columns[0].toLowerCase(Locale.ROOT));
+                    for (int i = 1; i < columns.length; i++) {
+                        for (String value : columns[i].split("\\|")) {
+                            if (!value.isEmpty()) {
+                                searchText.append(' ').append(value.toLowerCase(Locale.ROOT));
+                            }
+                        }
+                    }
+                    result.add(new Icon(columns[0], searchText.toString()));
+                }
+            } catch (IOException e) {
+                throw new UncheckedIOException("Cannot read the icon catalog", e);
+            }
+            result.sort((a, b) -> a.name().compareTo(b.name()));
+            return List.copyOf(result);
+        }
+
+        static List<String> names() {
+            return icons().stream().map(Icon::name).toList();
+        }
+
+        static List<String> search(String query) {
+            if (query == null || query.isEmpty()) {
+                return names();
+            }
+            String lower = query.toLowerCase(Locale.ROOT);
+            return icons().stream().filter(i -> i.searchText().contains(lower)).map(Icon::name).toList();
+        }
+
+        static boolean isKnown(String name) {
+            if (name == null || name.isEmpty()) {
+                return false;
+            }
+            return LEGACY_NAMES.contains(name) || Collections.binarySearch(names(), name) >= 0;
+        }
     }
 }

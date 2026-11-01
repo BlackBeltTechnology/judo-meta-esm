@@ -21,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import hu.blackbelt.judo.meta.esm.namespace.NamespacePackage;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
-import hu.blackbelt.judo.meta.esm.runtime.RelocationTarget;
+import hu.blackbelt.judo.meta.esm.runtime.EsmUtils.RelocationTarget;
 import java.util.List;
 import org.eclipse.emf.ecore.EObject;
 import org.junit.jupiter.api.Test;

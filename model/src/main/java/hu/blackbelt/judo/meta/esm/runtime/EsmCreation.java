@@ -22,6 +22,9 @@ import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.Namespace;
 import hu.blackbelt.judo.meta.esm.namespace.NamespacePackage;
 import hu.blackbelt.judo.meta.esm.operation.OperationPackage;
+import hu.blackbelt.judo.meta.esm.runtime.EsmUtils.CreationRoute;
+import hu.blackbelt.judo.meta.esm.runtime.EsmUtils.Creator;
+import hu.blackbelt.judo.meta.esm.runtime.EsmUtils.PlacementRole;
 import hu.blackbelt.judo.meta.esm.structure.StructurePackage;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.type.EnumerationType;
@@ -46,6 +49,7 @@ import org.eclipse.emf.ecore.EReference;
  * The creation table maps (parent class, containment, child class) to the existing typed creator, so that
  * {@code create} applies exactly the Designer's defaults. Feature-bound widgets and connector-produced types are
  * absent from the table by construction; {@link #getCreationRoute(EClass)} names how they are produced.
+ * {@code CreationCoverageTest} (model-test) checks that every containable type is creatable or routed.
  * <p>
  * Package-private implementation detail; the public API is the static facade on {@link EsmUtils}.
  */

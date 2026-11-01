@@ -18,9 +18,12 @@ import hu.blackbelt.judo.meta.esm.accesspoint.Access;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.accesspoint.Claim;
 import hu.blackbelt.judo.meta.esm.accesspoint.ClaimType;
+import hu.blackbelt.judo.meta.esm.operation.InheritedOperationReference;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationPackage;
 import hu.blackbelt.judo.meta.esm.operation.Parameter;
+import hu.blackbelt.judo.meta.esm.runtime.EsmUtils.EditResult;
+import hu.blackbelt.judo.meta.esm.runtime.EsmUtils.VirtualFeature;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.InheritedDataFeatureReference;
@@ -33,7 +36,6 @@ import hu.blackbelt.judo.meta.esm.structure.StructurePackage;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.type.Cardinality;
 import hu.blackbelt.judo.meta.esm.type.TypePackage;
-import hu.blackbelt.judo.meta.esm.operation.InheritedOperationReference;
 import hu.blackbelt.judo.meta.esm.ui.OperationForm;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -296,8 +298,8 @@ final class EsmFieldEditor {
 
     /** Rejection for a field the Designer hides or disables, naming the applicability condition; null when editable. */
     private static EditResult notEditable(EObject self, String name) {
-        if (!EsmFieldMetadata.isFeatureApplicable(self, name)) {
-            String condition = EsmFieldMetadata.getApplicabilityCondition(self.eClass(), name);
+        if (!EsmFieldRules.isFeatureApplicable(self, name)) {
+            String condition = EsmFieldRules.getApplicabilityCondition(self.eClass(), name);
             return EditResult.rejected(
                 "'" + name + "' does not apply to " + label(self) + (condition.isEmpty() ? "" : " (applies when " + condition + ")")
             );

@@ -23,7 +23,7 @@ import hu.blackbelt.judo.meta.esm.accesspoint.ActorKind;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.operation.OperationPackage;
 import hu.blackbelt.judo.meta.esm.operation.Parameter;
-import hu.blackbelt.judo.meta.esm.runtime.ConnectorFeature;
+import hu.blackbelt.judo.meta.esm.runtime.EsmUtils.ConnectorFeature;
 import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.MemberType;

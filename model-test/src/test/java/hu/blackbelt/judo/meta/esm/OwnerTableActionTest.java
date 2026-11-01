@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
-import hu.blackbelt.judo.meta.esm.runtime.PlacementRole;
+import hu.blackbelt.judo.meta.esm.runtime.EsmUtils.PlacementRole;
 import hu.blackbelt.judo.meta.esm.ui.TableOperation;
 import java.util.List;
 import org.junit.jupiter.api.Test;

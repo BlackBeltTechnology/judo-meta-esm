@@ -16,6 +16,8 @@ package hu.blackbelt.judo.meta.esm.runtime;
 
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
+import hu.blackbelt.judo.meta.esm.runtime.EsmUtils.PageKind;
+import hu.blackbelt.judo.meta.esm.runtime.EsmUtils.PlacementRole;
 import hu.blackbelt.judo.meta.esm.structure.DataFeature;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
