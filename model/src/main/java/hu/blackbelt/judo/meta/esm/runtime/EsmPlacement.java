@@ -224,6 +224,11 @@ final class EsmPlacement {
         features.addAll(source.getAllAttributes());
         features.addAll(source.getAllRelations());
         features.addAll(source.getAllOperations());
+        if (container instanceof TabularReferenceField tabular) {
+            // the Designer's "Create operations..." tool on an embedded table also offers the page owner's
+            // operations as table actions (availableOperationsForTable); after the row type's features
+            features.addAll(EsmAuthoringQueries.availableOperationsForTable(tabular));
+        }
         for (Object feature : features) {
             if (!roles(container, feature).isEmpty()) {
                 result.add(feature);

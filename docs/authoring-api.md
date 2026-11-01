@@ -102,6 +102,10 @@ The rules are the Designer tree tools' rules:
 - **RELATION_COLUMN:** one-way composition or aggregation relations with `upper != 1`.
 - **TABLE_ACTION / ROW_ACTION / BULK_ACTION:** the `available*Operations*` rules.
 
+On a table embedded in a page, the placeable features also include the page owner's operations, as the
+Designer's "Create operations…" tool offers them (all except ABSTRACT and INITIALIZER). They follow the row
+type's features and have only the TABLE_ACTION role.
+
 "Already placed" compares members by identity. Operation forms compare by operation name, which is
 what they store.
 
@@ -126,6 +130,20 @@ Like the Designer:
 
 Names of data columns, filters and relation columns, and `TwoWayRelationMember.memberType`, are computed by
 their getters, so they are not editable.
+
+## Icons
+
+The Designer picks icons from Material Design Icons. The same list is available without the Designer:
+
+```java
+List<String> all = EsmUtils.getIconNames();              // sorted names, same version as the Designer
+List<String> found = EsmUtils.searchIcons("warehouse");  // name, alias or tag, case-insensitive
+boolean ok = EsmUtils.isKnownIconName("chevron_right");  // true: MDI name or legacy UI name
+```
+
+`iconName` and `applicationIcon` stay free text: `setValue` accepts any string. `isKnownIconName` is advisory.
+Besides MDI names it accepts the underscore names the generated UI maps and ESM's defaults use
+(`chevron_right`, `format_size`, `table_rows`, `check_box`).
 
 ## Relocation
 

@@ -112,6 +112,19 @@ class AuthoringApiDocSnippetTest {
     }
 
     @Test
+    void iconSnippets() {
+        // --- docs/authoring-api.md: Icons ---
+        List<String> all = EsmUtils.getIconNames();
+        List<String> found = EsmUtils.searchIcons("warehouse");
+        boolean ok = EsmUtils.isKnownIconName("chevron_right");
+        // ---
+
+        assertTrue(all.size() > 7000);
+        assertTrue(found.contains("warehouse"));
+        assertTrue(ok);
+    }
+
+    @Test
     void creationSnippets() {
         AuthoringFixture f = new AuthoringFixture();
         Group group = EsmUtils.addGroup(f.root.getView());

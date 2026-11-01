@@ -8937,6 +8937,33 @@ public class EsmUtils {
         return EsmCreation.getCreators(type);
     }
 
+    // ---------------------------------------------------------------- icon catalog
+
+    /**
+     * Icon names the Designer's icon picker offers (Material Design Icons, same version as the Designer bundle),
+     * sorted by name. Works without Eclipse or the Designer. Read-only and total.
+     */
+    public static List<String> getIconNames() {
+        return EsmIcons.names();
+    }
+
+    /**
+     * Icons whose name, alias or tag contains {@code query} (case-insensitive), as the Designer's icon browser
+     * searches; all icons for a null or empty query. Sorted by name. Read-only and total.
+     */
+    public static List<String> searchIcons(String query) {
+        return EsmIcons.search(query);
+    }
+
+    /**
+     * Whether an icon name is known: an icon of {@link #getIconNames()}, or one of the legacy underscore names the
+     * generated UI maps and ESM's own defaults use ({@code chevron_right}, {@code format_size}, {@code table_rows},
+     * {@code check_box}). Advisory: {@code iconName} stays free text and {@link #setValue} accepts any string.
+     */
+    public static boolean isKnownIconName(String name) {
+        return EsmIcons.isKnown(name);
+    }
+
     // ---------------------------------------------------------------- relocation targets (P3)
 
     /**
