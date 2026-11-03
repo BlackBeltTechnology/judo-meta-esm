@@ -192,7 +192,7 @@ MWE2 workflow.
 - **Eclipse Modeling Framework (EMF)** 2.38.0+ — metamodel foundation
 - **Ecore** — model definition language
 - **MWE2** (Model Workflow Engine) 2.13.0 — code generation workflows
-- **Epsilon** 2.8.0 — model validation and transformation
+- **Epsilon** 2.8.0 — model validation and transformation; `model` declares `epsilon-runtime-execution` `provided` (optional, only `EsmEpsilonValidator` needs it; callers declare Epsilon themselves, not transitive). See change: split-etl-artifacts.
 - **Tycho** 4.0.13 — Eclipse plugin build
 - **Xtext** 2.39.0 — MWE2 tooling
 
