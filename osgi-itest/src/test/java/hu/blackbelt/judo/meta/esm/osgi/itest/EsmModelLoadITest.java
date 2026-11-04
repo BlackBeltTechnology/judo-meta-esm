@@ -97,6 +97,15 @@ public class EsmModelLoadITest {
                 .build( withBnd());
     }
 
+    /** The icon catalog resource loads from the OSGi bundle (change place-owner-operations-as-table-actions). */
+    @Test
+    public void testIconCatalogLoads() {
+        java.util.List<String> icons = hu.blackbelt.judo.meta.esm.runtime.EsmUtils.getIconNames();
+        org.junit.Assert.assertTrue("icon catalog empty in OSGi", icons.size() > 7000);
+        org.junit.Assert.assertTrue(icons.contains("plus"));
+        org.junit.Assert.assertTrue(hu.blackbelt.judo.meta.esm.runtime.EsmUtils.searchIcons("warehouse").contains("warehouse"));
+    }
+
     @Test
     public void testModelValidation() throws Exception {
         try (BufferedSlf4jLogger bufferedLog = new BufferedSlf4jLogger(log)) {

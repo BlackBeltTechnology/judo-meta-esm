@@ -4,6 +4,12 @@ It contains esm meta model.
 
 It acts as an eclipse plugin with features and sites, can be used standalone and in standard OSGi (without eclipse).
 
+## Authoring API
+
+Programmatic clients (judo-model-cli) get the ESM editing rules the Designer applies from the
+static authoring API on `EsmUtils` (candidates, creation, placement, metadata). The Designer itself
+is not changed. See [docs/authoring-api.md](docs/authoring-api.md).
+
 ## Modules
 
 - **targetdefinition** - Eclipse target definition defines the P2 repositories for all of required MANIFEST feature.
