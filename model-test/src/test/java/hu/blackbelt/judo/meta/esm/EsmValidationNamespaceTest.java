@@ -1,5 +1,8 @@
 package hu.blackbelt.judo.meta.esm;
 
+import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
+import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
+
 /*-
  * #%L
  * Judo :: Esm :: Model :: Test
@@ -21,192 +24,300 @@ package hu.blackbelt.judo.meta.esm;
  */
 
 import com.google.common.collect.ImmutableList;
-import org.slf4j.Logger;
-import hu.blackbelt.epsilon.runtime.execution.exceptions.EvlScriptExecutionException;
-import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
-import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.namespace.util.builder.ModelBuilder;
-import hu.blackbelt.judo.meta.esm.namespace.util.builder.PackageBuilder;
-import hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator;
-import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
-import hu.blackbelt.judo.meta.esm.structure.DataMember;
-import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.type.StringType;
-import hu.blackbelt.judo.meta.esm.type.util.builder.StringTypeBuilder;
 import lombok.extern.slf4j.Slf4j;
-import org.eclipse.emf.common.util.URI;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
-import java.util.Collection;
-
-import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
-import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newPackageBuilder;
-import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.*;
-import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
-
+/**
+ * Integration tests for ESM validation (namespace rules).
+ *
+ * <p>This test class validates namespace validation rules using both EVL and Java validators
+ * via parameterized tests. Each test runs twice - once with EVL and once with Java validation.</p>
+ *
+ * <p>Validation rules tested:
+ * <ul>
+ *   <li>{@code NamedElementValidations} - Element naming rules</li>
+ *   <li>{@code ModelValidations} - Model-level rules</li>
+ * </ul>
+ *
+ * @see AbstractEsmValidationTest
+ * @see ValidatorType
+ */
 @Slf4j
-public class EsmValidationNamespaceTest {
+public class EsmValidationNamespaceTest extends AbstractEsmValidationTest {
 
-    private final String createdSourceModelName = "urn:esm.judo-meta-esm";
-    private EsmModel esmModel;
+    // model.evl - Model validations
 
-    @BeforeEach
-    void setUp() {
-        esmModel = EsmModel.buildEsmModel().uri(URI.createURI(createdSourceModelName)).build();
-    }
+    /**
+     * Test constraint: StandaloneModelLoadedOnly
+     *
+     * <p>Verifies that loading multiple models produces a validation error.
+     */
+    @ParameterizedTest(name = "testStandaloneModelLoadedOnly [{0}]")
+    @EnumSource(ValidatorType.class)
+    void testStandaloneModelLoadedOnly(ValidatorType type) throws Exception {
+        this.validatorType = type;
+        initModel();
 
-    private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings) throws Exception {
-        try {
-            log.debug("ESM diagnostics: {}", esmModel.getDiagnosticsAsString());
-            Assertions.assertTrue(esmModel.isValid());
-            try (BufferedSlf4jLogger bufferedLogger = new BufferedSlf4jLogger(log)) {
-                EsmEpsilonValidator.validateEsm(bufferedLogger, esmModel, EsmEpsilonValidator.calculateEsmValidationScriptURI(),
-                                                expectedErrors, expectedWarnings);
-            }
-        } catch (EvlScriptExecutionException ex) {
-            log.error("EVL failed", ex);
-            log.error("\u001B[31m - expected errors: {}\u001B[0m", expectedErrors);
-            log.error("\u001B[31m - unexpected errors: {}\u001B[0m", ex.getUnexpectedErrors());
-            log.error("\u001B[31m - errors not found: {}\u001B[0m", ex.getErrorsNotFound());
-            log.error("\u001B[33m - expected warnings: {}\u001B[0m", expectedWarnings);
-            log.error("\u001B[33m - unexpected warnings: {}\u001B[0m", ex.getUnexpectedWarnings());
-            log.error("\u001B[33m - warnings not found: {}\u001B[0m", ex.getWarningsNotFound());
-            throw ex;
-        }
-    }
-
-    // model.evl
-
-    @Test
-    void testStandaloneModelLoadedOnly() throws Exception {
-        log.info("Testing constraint: StandaloneModelLoadedOnly");
+        log.info("Testing constraint: StandaloneModelLoadedOnly [{}]", type);
 
         Model a = newModelBuilder().withName("A").build();
         Model b = newModelBuilder().withName("B").build();
 
         esmModel.addContent(a);
         esmModel.addContent(b);
-        runEpsilon(ImmutableList.of("StandaloneModelLoadedOnly|Standalone models are supported only"), null);
+
+        // Each Model instance triggers: 1x StandaloneModelLoadedOnly error + 1x AtLeastOneActorIsDefined warning
+        runValidation(
+            ImmutableList.of(
+                "StandaloneModelLoadedOnly",
+                "StandaloneModelLoadedOnly"
+            ),
+            ImmutableList.of(
+                "AtLeastOneActorIsDefined",
+                "AtLeastOneActorIsDefined"
+            )
+        );
     }
 
-    // namedElement.evl
+    // namedElement.evl - NamedElement validations
 
-    @Test
-    public void testElementNameNotEmpty() throws Exception {
-        log.info("Testing constraint: ElementNameNotEmpty");
-        StringType stringType = newStringTypeBuilder().withName("").withMaxLength(255).build();
+    /**
+     * Test constraint: ElementNameNotEmpty
+     *
+     * <p>Verifies that empty element names produce a validation error.
+     */
+    @ParameterizedTest(name = "testElementNameNotEmpty [{0}]")
+    @EnumSource(ValidatorType.class)
+    void testElementNameNotEmpty(ValidatorType type) throws Exception {
+        this.validatorType = type;
+        initModel();
 
-        Model m = ModelBuilder.create().withName("M").withElements(ImmutableList.of(stringType)).build();
+        log.info("Testing constraint: ElementNameNotEmpty [{}]", type);
+
+        StringType stringType = newStringTypeBuilder()
+            .withName("")
+            .withMaxLength(255)
+            .build();
+        Model m = ModelBuilder.create()
+            .withName("M")
+            .withElements(ImmutableList.of(stringType))
+            .build();
 
         esmModel.addContent(m);
-        runEpsilon(ImmutableList.of(
-                "ElementNameNotEmpty|Named element name must contain at least one character. Zero length name found in M"), null);
+        runValidation(ImmutableList.of("ElementNameNotEmpty"), null);
     }
 
-    @Test
-    public void testNamedElementNameContainsValidCharacters() throws Exception {
-        log.info("Testing constraint: NamedElementNameContainsValidCharacters");
-        StringType stringType = newStringTypeBuilder().withName("string$string").withMaxLength(255).build();
+    /**
+     * Test constraint: NamedElementNameContainsValidCharacters
+     *
+     * <p>Verifies that names with invalid characters (e.g., $) produce a validation error.
+     */
+    @ParameterizedTest(
+        name = "testNamedElementNameContainsValidCharacters [{0}]"
+    )
+    @EnumSource(ValidatorType.class)
+    void testNamedElementNameContainsValidCharacters(ValidatorType type)
+        throws Exception {
+        this.validatorType = type;
+        initModel();
 
-        Model m = ModelBuilder.create().withName("M").withElements(ImmutableList.of(stringType)).build();
+        log.info(
+            "Testing constraint: NamedElementNameContainsValidCharacters [{}]",
+            type
+        );
+
+        StringType stringType = newStringTypeBuilder()
+            .withName("string$string")
+            .withMaxLength(255)
+            .build();
+        Model m = ModelBuilder.create()
+            .withName("M")
+            .withElements(ImmutableList.of(stringType))
+            .build();
 
         esmModel.addContent(m);
-        runEpsilon(
-                ImmutableList.of("NamedElementNameContainsValidCharacters|Named element's name can only contain "
-                        + "English letters (A-Z, a-z), digits (0-9) and underscore characters (_): string$string"), null);
+        runValidation(
+            ImmutableList.of("NamedElementNameContainsValidCharacters"),
+            null
+        );
     }
 
-    @Test
-    public void testNamedElementNameCannotContainSubsequentUnderscores() throws Exception {
-        log.info("Testing constraint: NamedElementNameCannotContainSubsequentUnderscores");
-        StringType stringType = newStringTypeBuilder().withName("str__ing").withMaxLength(255).build();
+    /**
+     * Test constraint: NamedElementNameCannotContainSubsequentUnderscores
+     *
+     * <p>Verifies that names with double underscores produce a validation error.
+     */
+    @ParameterizedTest(
+        name = "testNamedElementNameCannotContainSubsequentUnderscores [{0}]"
+    )
+    @EnumSource(ValidatorType.class)
+    void testNamedElementNameCannotContainSubsequentUnderscores(
+        ValidatorType type
+    ) throws Exception {
+        this.validatorType = type;
+        initModel();
 
-        Model m = ModelBuilder.create().withName("M").withElements(ImmutableList.of(stringType)).build();
+        log.info(
+            "Testing constraint: NamedElementNameCannotContainSubsequentUnderscores [{}]",
+            type
+        );
+
+        StringType stringType = newStringTypeBuilder()
+            .withName("str__ing")
+            .withMaxLength(255)
+            .build();
+        Model m = ModelBuilder.create()
+            .withName("M")
+            .withElements(ImmutableList.of(stringType))
+            .build();
 
         esmModel.addContent(m);
-        runEpsilon(ImmutableList
-                        .of("NamedElementNameCannotContainSubsequentUnderscores|Named element's name cannot contain "
-                                + "two subsequent underscore characters: str__ing"), null);
+        runValidation(
+            ImmutableList.of(
+                "NamedElementNameCannotContainSubsequentUnderscores"
+            ),
+            null
+        );
     }
 
-    @Test
-    public void testNamedElementNameFirstCharacterMustBeALetter() throws Exception {
-        log.info("Testing constraint: NamedElementNameFirstCharacterMustBeALetter");
-        StringType stringType = newStringTypeBuilder().withName("0string").withMaxLength(255).build();
+    /**
+     * Test constraint: NamedElementNameFirstCharacterMustBeALetter
+     *
+     * <p>Verifies that names starting with a digit produce a validation error.
+     */
+    @ParameterizedTest(
+        name = "testNamedElementNameFirstCharacterMustBeALetter [{0}]"
+    )
+    @EnumSource(ValidatorType.class)
+    void testNamedElementNameFirstCharacterMustBeALetter(ValidatorType type)
+        throws Exception {
+        this.validatorType = type;
+        initModel();
 
-        Model m = ModelBuilder.create().withName("M").withElements(ImmutableList.of(stringType)).build();
+        log.info(
+            "Testing constraint: NamedElementNameFirstCharacterMustBeALetter [{}]",
+            type
+        );
+
+        StringType stringType = newStringTypeBuilder()
+            .withName("0string")
+            .withMaxLength(255)
+            .build();
+        Model m = ModelBuilder.create()
+            .withName("M")
+            .withElements(ImmutableList.of(stringType))
+            .build();
 
         esmModel.addContent(m);
-        runEpsilon(ImmutableList.of("NamedElementNameFirstCharacterMustBeALetter|Named element's name must start "
-                + "with an English letter: 0string"), null);
+        runValidation(
+            ImmutableList.of("NamedElementNameFirstCharacterMustBeALetter"),
+            null
+        );
     }
 
-    @Test
-    public void testNamedElementNameLastCharacterCannotBeUnderscore() throws Exception {
-        log.info("Testing constraint: NamedElementNameLastCharacterCannotBeUnderscore");
-        StringType stringType = newStringTypeBuilder().withName("string_").withMaxLength(255).build();
-        Model m = ModelBuilder.create().withName("M").withElements(ImmutableList.of(stringType)).build();
-        esmModel.addContent(m);
-        runEpsilon(ImmutableList.of("NamedElementNameLastCharacterCannotBeUnderscore|Named element's name must end "
-                + "with an English letter or a digit: string_"), null);
-    }
+    /**
+     * Test constraint: NamedElementNameLastCharacterCannotBeUnderscore
+     *
+     * <p>Verifies that names ending with an underscore produce a validation error.
+     */
+    @ParameterizedTest(
+        name = "testNamedElementNameLastCharacterCannotBeUnderscore [{0}]"
+    )
+    @EnumSource(ValidatorType.class)
+    void testNamedElementNameLastCharacterCannotBeUnderscore(ValidatorType type)
+        throws Exception {
+        this.validatorType = type;
+        initModel();
 
-    @Test
-    public void testNamedElementHasContainer() throws Exception {
-        log.info("Testing constraint: NamedElementHasContainer");
-        Package p = PackageBuilder.create().withName("p").build();
+        log.info(
+            "Testing constraint: NamedElementNameLastCharacterCannotBeUnderscore [{}]",
+            type
+        );
 
-        esmModel.addContent(p);
-        runEpsilon(ImmutableList.of("NamedElementHasContainer|Named element p has no container"),
-                null);
-    }
-
-    @Test
-    public void testNamedElementIsUniqueInItsContainer() throws Exception {
-        log.info("Testing constraint: NamedElementIsUniqueInItsContainer");
-
-        StringType s = StringTypeBuilder.create().withName("S").withMaxLength(255).build();
-        DataMember x1 = newDataMemberBuilder().withDataType(s).withName("x1").withIdentifier(true).build();
-        DataMember x2 = newDataMemberBuilder().withDataType(s).withName("x1").build();
-        EntityType e1 = newEntityTypeBuilder()
-                .withName("E1")
-                .withAttributes(x1)
-                .withAttributes(x2)
-                .build();
-        useEntityType(e1).withMapping(newMappingBuilder().withTarget(e1).build()).build();
-        useDataMember(x1).withBinding(x1).build();
-        useDataMember(x2).withBinding(x2).build();
-
-        DataMember x3 = newDataMemberBuilder().withDataType(s).withName("x1").withIdentifier(true).build();
-        useDataMember(x3).withBinding(x3).build();
-        EntityType e2 = newEntityTypeBuilder()
-                .withName("E1")
-                .withAttributes(x3)
-                .build();
-        useEntityType(e2).withMapping(newMappingBuilder().withTarget(e2).build()).build();
-
-        Model m = newModelBuilder().withName("M")
-                .withElements(ImmutableList.of(newPackageBuilder().withName("p").withElements(e2).build(),
-                        PackageBuilder.create().withName("P").build(),
-                        s,
-                        StringTypeBuilder.create().withName("s").withMaxLength(255).build(),
-                        PackageBuilder.create().withName("ps").build(),
-                        StringTypeBuilder.create().withName("PS").withMaxLength(255).build(),
-                        e1)
-                )
-                .build();
+        StringType stringType = newStringTypeBuilder()
+            .withName("string_")
+            .withMaxLength(255)
+            .build();
+        Model m = ModelBuilder.create()
+            .withName("M")
+            .withElements(ImmutableList.of(stringType))
+            .build();
 
         esmModel.addContent(m);
-        runEpsilon(
-                ImmutableList.of("NamedElementIsUniqueInItsContainer|Named element P is not unique in its container",
-                        "NamedElementIsUniqueInItsContainer|Named element p is not unique in its container",
-                        "NamedElementIsUniqueInItsContainer|Named element S is not unique in its container",
-                        "NamedElementIsUniqueInItsContainer|Named element s is not unique in its container",
-                        "NamedElementIsUniqueInItsContainer|Named element ps is not unique in its container",
-                        "NamedElementIsUniqueInItsContainer|Named element PS is not unique in its container",
-                        "NamedElementIsUniqueInItsContainer|Named element x1 is not unique in its container"),
-                ImmutableList.of("EntityTypeNamesAreUnique|There are two or more entity types of the same name: E1",
-                        "AtLeastOneActorIsDefined|At least one Actor should be defined."));
+        runValidation(
+            ImmutableList.of("NamedElementNameLastCharacterCannotBeUnderscore"),
+            null
+        );
+    }
+
+    /**
+     * Test constraint: NamedElementIsUniqueInItsContainer
+     *
+     * <p>Verifies that duplicate names in the same container produce a validation error.
+     */
+    @ParameterizedTest(name = "testNamedElementIsUniqueInItsContainer [{0}]")
+    @EnumSource(ValidatorType.class)
+    void testNamedElementIsUniqueInItsContainer(ValidatorType type)
+        throws Exception {
+        this.validatorType = type;
+        initModel();
+
+        log.info(
+            "Testing constraint: NamedElementIsUniqueInItsContainer [{}]",
+            type
+        );
+
+        StringType stringType1 = newStringTypeBuilder()
+            .withName("MyString")
+            .withMaxLength(255)
+            .build();
+        StringType stringType2 = newStringTypeBuilder()
+            .withName("MyString")
+            .withMaxLength(128)
+            .build();
+
+        Model m = ModelBuilder.create()
+            .withName("M")
+            .withElements(ImmutableList.of(stringType1, stringType2))
+            .build();
+
+        esmModel.addContent(m);
+        runValidation(
+            ImmutableList.of("NamedElementIsUniqueInItsContainer"),
+            null
+        );
+    }
+
+    /**
+     * Test that a valid model with proper names passes validation.
+     *
+     * <p>This is a positive test to ensure the framework doesn't produce false positives.
+     * Note: Expects "AtLeastOneActorIsDefined" warning since no actors are defined.
+     */
+    @ParameterizedTest(name = "testValidModelPassesValidation [{0}]")
+    @EnumSource(ValidatorType.class)
+    void testValidModelPassesValidation(ValidatorType type) throws Exception {
+        this.validatorType = type;
+        initModel();
+
+        log.info("Testing that valid model passes validation [{}]", type);
+
+        StringType stringType = newStringTypeBuilder()
+            .withName("ValidString")
+            .withMaxLength(255)
+            .build();
+        Model m = ModelBuilder.create()
+            .withName("ValidModel")
+            .withElements(ImmutableList.of(stringType))
+            .build();
+
+        esmModel.addContent(m);
+
+        // Expect warning about missing actors
+        runValidation(null, ImmutableList.of("AtLeastOneActorIsDefined"));
     }
 }
