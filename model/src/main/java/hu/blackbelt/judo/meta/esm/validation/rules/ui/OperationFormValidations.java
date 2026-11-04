@@ -451,26 +451,8 @@ public class OperationFormValidations {
         EObject element,
         hu.blackbelt.judo.meta.esm.validation.core.ValidationContext ctx
     ) {
-        OperationForm self = (OperationForm) element;
-        return (
-            self.getOperationReference() != null &&
-            self.getOperationReference().getMember() != null &&
-            self.getOperationReference().getMember().getInput() != null &&
-            self
-                    .getOperationReference()
-                    .getMember()
-                    .getInput()
-                    .getTarget() instanceof
-                TransferObjectType &&
-            ((TransferObjectType) self
-                    .getOperationReference()
-                    .getMember()
-                    .getInput()
-                    .getTarget()).getTable() !=
-            null &&
-            self.getRoot() != null &&
-            self.getRoot().eContainer() instanceof TransferObjectType
-        );
+        // EVL: guard: self.satisfies("MappedInputTargetHasAttributes") — chained, so it applies only to MAPPED input targets.
+        return ctx.satisfies(element, CONSTRAINT_MAPPED_INPUT_TARGET_HAS_ATTRIBUTES);
     }
 
     @Constraint(
@@ -505,20 +487,8 @@ public class OperationFormValidations {
         EObject element,
         hu.blackbelt.judo.meta.esm.validation.core.ValidationContext ctx
     ) {
-        OperationForm self = (OperationForm) element;
-        return (
-            self.getOperationReference() != null &&
-            self.getOperationReference().getMember() != null &&
-            self.getOperationReference().getMember().getInput() != null &&
-            self
-                    .getOperationReference()
-                    .getMember()
-                    .getInput()
-                    .getTarget() instanceof
-                TransferObjectType &&
-            self.getRoot() != null &&
-            self.getRoot().eContainer() instanceof TransferObjectType
-        );
+        // EVL: guard: self.satisfies("MappedInputTargetTableIsDefined") — chained, so it applies only to MAPPED input targets.
+        return ctx.satisfies(element, CONSTRAINT_MAPPED_INPUT_TARGET_TABLE_IS_DEFINED);
     }
 
     @Constraint(
