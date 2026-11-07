@@ -256,6 +256,11 @@ public class EsmValidator {
                 hu.blackbelt.judo.meta.esm.validation.rules.measure
                     .MeasuredTypeValidations.class
             );
+            // EVL parity: DurationUnit rate constraints (were implemented but never registered)
+            registry.register(
+                hu.blackbelt.judo.meta.esm.validation.rules.measure
+                    .DurationUnitValidations.class
+            );
             log.debug("Registered measure validation rules");
         } catch (Exception e) {
             log.error("Failed to register measure validations", e);
@@ -287,6 +292,11 @@ public class EsmValidator {
             registry.register(
                 hu.blackbelt.judo.meta.esm.validation.rules.accesspoint
                     .AccessValidations.class
+            );
+            // EVL parity: ClaimAttributeMustBeDefined (was implemented but never registered)
+            registry.register(
+                hu.blackbelt.judo.meta.esm.validation.rules.accesspoint
+                    .ClaimValidations.class
             );
             log.debug("Registered access point validation rules");
         } catch (Exception e) {
@@ -359,6 +369,19 @@ public class EsmValidator {
             registry.register(
                 hu.blackbelt.judo.meta.esm.validation.rules.ui
                     .DataFieldValidations.class
+            );
+            // EVL parity: relation column + menu item access/operation rules (were implemented but never registered)
+            registry.register(
+                hu.blackbelt.judo.meta.esm.validation.rules.ui
+                    .RelationColumnValidations.class
+            );
+            registry.register(
+                hu.blackbelt.judo.meta.esm.validation.rules.ui
+                    .MenuItemAccessValidations.class
+            );
+            registry.register(
+                hu.blackbelt.judo.meta.esm.validation.rules.ui
+                    .MenuItemOperationValidations.class
             );
             log.debug("Registered UI validation rules");
         } catch (Exception e) {

@@ -169,7 +169,9 @@ public class RelationColumnValidations {
         return (
             self.eContainer() instanceof TabularReferenceField &&
             self.getRelationFeature() != null &&
-            self.getRelationFeature().getMember() != null
+            self.getRelationFeature().getMember() != null &&
+            self.getRoot() != null &&
+            self.getRoot().eContainer() instanceof TransferObjectType
         );
     }
 
@@ -181,8 +183,9 @@ public class RelationColumnValidations {
     public ValidationRule relationFeatureInTableReferenceIsValid() {
         return (element, ctx) -> {
             RelationColumn self = (RelationColumn) element;
+            // EVL: self.getRoot().eContainer (the field's container is the view, not the root type)
             TransferObjectType rootType =
-                (TransferObjectType) self.eContainer().eContainer();
+                (TransferObjectType) self.getRoot().eContainer();
 
             boolean isValid = EsmUtils.getAllRelationFeatures(rootType)
                 .stream()
