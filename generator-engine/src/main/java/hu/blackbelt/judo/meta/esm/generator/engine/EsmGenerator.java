@@ -110,6 +110,13 @@ public class EsmGenerator {
     }
 
     private static GeneratorResult<ActorType> execute(EsmModel esmModel, GeneratorParameter<ActorType> parameter, Logger log) throws InterruptedException, ExecutionException {
+        // Template helpers memoize model-wide indexes per generation run (see ModelCache); the scope ends with the run.
+        try (ModelCache.Handle ignored = ModelCache.open(esmModel.getResourceSet())) {
+            return executeInCacheScope(esmModel, parameter, log);
+        }
+    }
+
+    private static GeneratorResult<ActorType> executeInCacheScope(EsmModel esmModel, GeneratorParameter<ActorType> parameter, Logger log) throws InterruptedException, ExecutionException {
         GeneratorResult<ActorType> result = GeneratorResult.<ActorType>generatorResult().build();
 
         EsmModelResourceSupport modelResourceSupport = EsmModelResourceSupport.esmModelResourceSupportBuilder()
