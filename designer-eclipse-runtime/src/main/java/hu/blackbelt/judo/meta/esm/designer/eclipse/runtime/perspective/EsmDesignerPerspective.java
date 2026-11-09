@@ -65,7 +65,6 @@ public class EsmDesignerPerspective implements IPerspectiveFactory {
         bottom.addView(IPageLayout.ID_PROP_SHEET);
         bottom.addView(IPageLayout.ID_PROBLEM_VIEW);
         bottom.addView(IConsoleConstants.ID_CONSOLE_VIEW);
-        bottom.addView("hu.blackbelt.judo.esm.ui.preview.outline");
     }
 
 }
