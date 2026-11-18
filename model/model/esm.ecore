@@ -794,6 +794,8 @@
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="sortPrecedence" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EIntegerObject"
           defaultValueLiteral="0"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="width" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="pinned" lowerBound="1"
+          eType="#//ui/ColumnPin" defaultValueLiteral="NONE"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="formatValue" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
           defaultValueLiteral="true"/>
     </eClassifiers>
@@ -1038,6 +1040,11 @@
       <eLiterals name="NONE" literal="NONE"/>
       <eLiterals name="ASC" value="1" literal="ASC"/>
       <eLiterals name="DESC" value="2" literal="DESC"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="ColumnPin">
+      <eLiterals name="NONE" literal="NONE"/>
+      <eLiterals name="LEFT" value="1" literal="LEFT"/>
+      <eLiterals name="RIGHT" value="2" literal="RIGHT"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="ActionGroup" eSuperTypes="#//ui/Widget #//ui/PerformableAction">
       <eOperations name="includesFeature" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
