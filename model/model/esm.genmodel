@@ -731,6 +731,11 @@
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/ColumnSort/ASC"/>
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/ColumnSort/DESC"/>
       </genEnums>
+      <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//ui/ColumnPin">
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/ColumnPin/NONE"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/ColumnPin/LEFT"/>
+        <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/ColumnPin/RIGHT"/>
+      </genEnums>
       <genEnums typeSafeEnumCompatible="false" ecoreEnum="esm.ecore#//ui/TitleFrom">
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/TitleFrom/LABEL"/>
         <genEnumLiterals ecoreEnumLiteral="esm.ecore#//ui/TitleFrom/ATTRIBUTE"/>
@@ -919,6 +924,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Column/sort"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Column/sortPrecedence"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Column/width"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Column/pinned"/>
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute esm.ecore#//ui/Column/formatValue"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Column/moveDown" body="hu.blackbelt.judo.meta.esm.ui.Tabular tabular = (hu.blackbelt.judo.meta.esm.ui.Tabular)this.eContainer();&#xA;tabular.getColumns().move(tabular.getColumns().indexOf(this) + 1, this);&#xA;return this;"/>
         <genOperations ecoreOperation="esm.ecore#//ui/Column/moveUp" body="hu.blackbelt.judo.meta.esm.ui.Tabular tabular = (hu.blackbelt.judo.meta.esm.ui.Tabular)this.eContainer();&#xA;tabular.getColumns().move(tabular.getColumns().indexOf(this) - 1, this);&#xA;return this;"/>
