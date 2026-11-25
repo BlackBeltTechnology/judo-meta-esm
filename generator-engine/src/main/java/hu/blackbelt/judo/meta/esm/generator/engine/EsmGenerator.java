@@ -23,7 +23,7 @@ package hu.blackbelt.judo.meta.esm.generator.engine;
 import com.github.jknack.handlebars.Context;
 import com.github.jknack.handlebars.ValueResolver;
 import com.google.common.collect.ImmutableMap;
-import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
+import hu.blackbelt.judo.generator.commons.BufferedSlf4jLogger;
 import hu.blackbelt.judo.meta.esm.namespace.NamedElement;
 import org.slf4j.Logger;
 import hu.blackbelt.judo.generator.commons.*;
