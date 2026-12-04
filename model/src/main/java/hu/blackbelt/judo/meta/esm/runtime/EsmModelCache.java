@@ -130,6 +130,17 @@ public class EsmModelCache {
         )
         .build(cacheLoader);
 
+    /** Test seam (TP-37): runs the cache content-adapter registration for {@code resourceSet}. */
+    static void registerCacheContentAdapterForTest(
+        EsmModelCache cache,
+        ResourceSet resourceSet
+    ) {
+        CacheContentAdapterForResourceSet.registerCacheContentAdapterForResource(
+            cache,
+            resourceSet
+        );
+    }
+
     public static EsmModelCache getCache(ResourceSet resourceSet) {
         EsmModelCache cache = null;
         try {
