@@ -56,7 +56,7 @@ public class EsmModelCache {
         extends EContentAdapter {
 
         final ResourceSet resourceSet;
-        EsmModelCache cache;
+        volatile EsmModelCache cache;
 
         public CacheContentAdapterForResourceSet(
             EsmModelCache cache,
@@ -70,18 +70,22 @@ public class EsmModelCache {
             EsmModelCache cache,
             ResourceSet resourceSet
         ) {
-            Adapter adapterToRemove = null;
-            for (Adapter adapter : resourceSet.eAdapters()) {
-                if (adapter instanceof CacheContentAdapterForResourceSet) {
-                    adapterToRemove = adapter;
+            // Idempotent (JNG-6461): one content adapter per ResourceSet, rebound to the
+            // new cache. Never remove-then-add: that walks the model while others read it.
+            if (cache == null || resourceSet == null) {
+                return;
+            }
+            synchronized (resourceSet) {
+                for (Adapter adapter : resourceSet.eAdapters()) {
+                    if (adapter instanceof CacheContentAdapterForResourceSet) {
+                        ((CacheContentAdapterForResourceSet) adapter).cache = cache;
+                        return;
+                    }
                 }
+                resourceSet
+                    .eAdapters()
+                    .add(new CacheContentAdapterForResourceSet(cache, resourceSet));
             }
-            if (adapterToRemove != null) {
-                resourceSet.eAdapters().remove(adapterToRemove);
-            }
-            resourceSet
-                .eAdapters()
-                .add(new CacheContentAdapterForResourceSet(cache, resourceSet));
         }
 
         public void notifyChanged(Notification notification) {
@@ -103,7 +107,10 @@ public class EsmModelCache {
             } else {
                 return;
             }
-            cache.clear();
+            EsmModelCache current = cache;
+            if (current != null) {
+                current.clear();
+            }
         }
     }
 
