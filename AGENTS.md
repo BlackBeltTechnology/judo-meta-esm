@@ -208,9 +208,9 @@ MWE2 workflow.
 
 ### Build & quality
 - **Maven** 3.9.4+ with wrapper
-- **JaCoCo** 0.8.12 — code coverage
+- **JaCoCo** 0.8.16 — code coverage
 - **SonarQube** 3.9.1 — code quality
-- **Lombok** 1.18.34 — annotation processing
+- **Lombok** 1.18.48 — annotation processing
 - **SLF4J** 2.0.16 / **Logback** 1.5.12, **Surefire** 3.5.1
 
 ## Architecture pointers
