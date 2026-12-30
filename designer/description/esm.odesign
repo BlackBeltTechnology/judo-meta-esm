@@ -22039,6 +22039,35 @@
         </controls>
         <controls
                     xsi:type="properties:RadioDescription"
+                    name="VisualElement::DataColumn::Pinned"
+                    labelExpression="Pinned:"
+                    helpExpression="Keeps the column visible at the left or right edge while the table scrolls horizontally. A pinned column needs a width."
+                    valueExpression="aql:self.pinned"
+                    candidatesExpression="aql:Sequence{ui::ColumnPin::NONE, ui::ColumnPin::LEFT, ui::ColumnPin::RIGHT}"
+                    candidateDisplayExpression="aql:self.toDisplayCase(candidate)"
+                    numberOfColumns="0"
+                >
+          <initialOperation>
+            <firstModelOperations
+                            xsi:type="tool_1:ChangeContext"
+                            browseExpression="aql:self"
+                        >
+              <subModelOperations
+                                xsi:type="tool_1:SetValue"
+                                featureName="pinned"
+                                valueExpression="var:newValue"
+                            />
+            </firstModelOperations>
+          </initialOperation>
+          <style
+                        labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']"
+                        labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"
+                    >
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
+        </controls>
+        <controls
+                    xsi:type="properties:RadioDescription"
                     name="VisualElement::DataColumn::FormatValue"
                     labelExpression="Format value:"
                     helpExpression="If checked, the numeric values will be formatted. Otherwise values will be used as plain numeric values."
@@ -22191,6 +22220,35 @@
                             />
             </firstModelOperations>
           </initialOperation>
+        </controls>
+        <controls
+                    xsi:type="properties:RadioDescription"
+                    name="VisualElement::RelationColumn::Pinned"
+                    labelExpression="Pinned:"
+                    helpExpression="Keeps the column visible at the left or right edge while the table scrolls horizontally. A pinned column needs a width."
+                    valueExpression="aql:self.pinned"
+                    candidatesExpression="aql:Sequence{ui::ColumnPin::NONE, ui::ColumnPin::LEFT, ui::ColumnPin::RIGHT}"
+                    candidateDisplayExpression="aql:self.toDisplayCase(candidate)"
+                    numberOfColumns="0"
+                >
+          <initialOperation>
+            <firstModelOperations
+                            xsi:type="tool_1:ChangeContext"
+                            browseExpression="aql:self"
+                        >
+              <subModelOperations
+                                xsi:type="tool_1:SetValue"
+                                featureName="pinned"
+                                valueExpression="var:newValue"
+                            />
+            </firstModelOperations>
+          </initialOperation>
+          <style
+                        labelBackgroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelBackground']"
+                        labelForegroundColor="//@userColorsPalettes[name='Palette1']/@entries[name='PropertyLabelForeground']"
+                    >
+            <labelFontFormat>bold</labelFontFormat>
+          </style>
         </controls>
         <controls
                     xsi:type="properties:RadioDescription"

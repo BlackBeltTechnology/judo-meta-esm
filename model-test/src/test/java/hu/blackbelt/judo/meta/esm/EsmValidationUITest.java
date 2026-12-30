@@ -964,6 +964,50 @@ public class EsmValidationUITest {
     }
 
     @Test
+    void testPinnedColumnHasWidth() throws Exception {
+        log.info("Testing constraint: PinnedColumnHasWidth");
+
+        StringType str = newStringTypeBuilder().withName("string").withMaxLength(256).build();
+        DataMember left = newDataMemberBuilder().withName("left").withDataType(str).withMemberType(MemberType.STORED).build();
+        useDataMember(left).withBinding(left).build();
+        DataMember right = newDataMemberBuilder().withName("right").withDataType(str).withMemberType(MemberType.STORED).build();
+        useDataMember(right).withBinding(right).build();
+        DataMember plain = newDataMemberBuilder().withName("plain").withDataType(str).withMemberType(MemberType.STORED).build();
+        useDataMember(plain).withBinding(plain).build();
+
+        final EntityType entity = newEntityTypeBuilder().withName("entity").build();
+        useEntityType(entity)
+            .withMapping(newMappingBuilder().withTarget(entity).build())
+            .withAttributes(left, right, plain)
+            .withTable(
+                newTransferObjectTableBuilder()
+                    .withName("table")
+                    .withColumns(
+                        newDataColumnBuilder().withLabel("left").withDataFeature(left)
+                            .withPinned(ColumnPin.LEFT).withWidth("200").build(),
+                        newDataColumnBuilder().withLabel("right").withDataFeature(right)
+                            .withPinned(ColumnPin.RIGHT).build(),
+                        newDataColumnBuilder().withLabel("plain").withDataFeature(plain).build()
+                    )
+                    .build()
+            )
+            .build();
+
+        final Model model = newModelBuilder()
+            .withName("M")
+            .withElements(Arrays.asList(entity, str))
+            .build();
+
+        esmModel.addContent(model);
+        runEpsilon(
+            ImmutableList.of(
+                "PinnedColumnHasWidth|Pinned column M::entity::table::right must have a width."
+            ),
+            null
+        );
+    }
+
+    @Test
     void testOperationInputTargetHasTableOrTableColumns() throws Exception {
         log.info(
             "Testing constraints: MappedInputTargetTableIsDefined, MappedInputTargetHasAttributes, MappedInputTargetTableHasColumn"

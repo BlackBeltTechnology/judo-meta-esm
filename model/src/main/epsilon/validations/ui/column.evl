@@ -1,0 +1,8 @@
+context ESM!Column {
+
+    constraint PinnedColumnHasWidth {
+        guard: self.pinned <> ESM!ColumnPin#NONE
+        check: self.width.isDefined() and self.width.trim().length() > 0
+        message: "Pinned column " + self.getFQName() + " must have a width."
+    }
+}
