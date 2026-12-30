@@ -4,9 +4,10 @@ EVL validation rules and UI layout constraints for view definitions, forms, tabl
 
 | File | Purpose |
 | --- | --- |
-| `_importUi.evl` | Aggregates UI validation modules by importing action buttons/groups, components, containers, columns, fields, menus, operation forms, tables, and views. |
+| `_importUi.evl` | Aggregates UI validation modules by importing action buttons/groups, components, containers, columns (`column.evl` for all kinds, `dataColumn.evl`, `relationColumn.evl`), fields, menus, operation forms, tables, and views. |
 | `actionButton.evl` | Validates `ESM!ActionButton`: critiques presence of label or icon name, and requires buttons directly on `TransferObjectView` to use `VIRTUAL` action type. |
 | `actionGroup.evl` | Validates `ESM!ActionGroup`: bounds `featuredActions` count, critiques label/icon for groups with hidden items, and allows at most one floating action button per page/form. |
+| `column.evl` | Validates `ESM!Column`, so data and relation columns: `PinnedColumnHasWidth` requires a non-blank `width` when `pinned` is not `ColumnPin#NONE`. See change: JNG-6443. |
 | `component.evl` | Validates `ESM!Component` and `ESM!Widget`: ensures `enabledBy`, `hiddenBy`, and `requiredBy` condition attributes belong to the root transfer object and resolve to `BooleanType`. |
 | `container.evl` | Validates `ESM!Container` and `ESM!Group`: prevents nested framed containers (`frame implies inner frame containers empty`) and critiques labels or icons on switch view groups. |
 | `dataColumn.evl` | Validates `ESM!DataColumn`: verifies data feature resolves to a member, checks member membership in the root transfer object or reference targets, and critiques label presence. |
