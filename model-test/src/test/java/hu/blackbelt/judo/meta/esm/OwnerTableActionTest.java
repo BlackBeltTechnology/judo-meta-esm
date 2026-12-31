@@ -51,8 +51,10 @@ class OwnerTableActionTest {
     void abstractAndInitializerOwnerOperationsAreNotListed() {
         AuthoringFixture f = new AuthoringFixture();
         Operation abstractOp = AuthoringFixture.operation(f.root, "abstractOp", OperationType.ABSTRACT);
+        Operation initializerOp = AuthoringFixture.operation(f.root, "initializerOp", OperationType.INITIALIZER);
         List<Object> placeable = EsmUtils.getPlaceableFeatures(f.rowsField);
         assertFalse(placeable.contains(abstractOp));
+        assertFalse(placeable.contains(initializerOp));
     }
 
     /** 1.2: an owner operation already placed as a table action is no longer listed. */
