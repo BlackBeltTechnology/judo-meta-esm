@@ -94,7 +94,7 @@ restoring its `pom.xml`.
 | `model-test` | `…esm.model.test`, `jar` | JUnit 5 proof that the runtime and both validators behave: model load/save round-trips, `EsmUtils` queries, EVL and Java validation outcomes. Depends on `model` at test scope, so it exercises the published API surface rather than internals. |
 | `model-eclipse-test` | `…esm.model.eclipse.test`, `eclipse-test-plugin` | Tycho Surefire tests that need the Eclipse target platform: `EsmEditingSessionTest` proves that `EsmEditingSession` steps undo and redo exactly, roll back on an exception or failed validation, and wrap an existing editing domain. |
 | `osgi` | `…esm.osgi`, `bundle` (Felix) | Repackages `model` for non-Eclipse OSGi containers. The bundle plugin embeds `../model/model` as `meta/esm` and `../model/src/main/epsilon/validations` as `validations`, exports `hu.blackbelt.judo.meta.esm*`, marks the Epsilon runtime imports `resolution:=optional`, and ships `EsmModelBundleTracker` for manifest-driven model discovery. |
-| `osgi-itest` | `…esm.osgi.itest`, `jar` | Pax Exam integration tests that boot an Apache Karaf 4.4.7 container and assert the bundle really resolves there: model loading, OSGi service registration, validation in a live container — the check the unit tests structurally cannot make. |
+| `osgi-itest` | `…esm.osgi.itest`, `jar` | Pax Exam integration tests that boot an Apache Karaf 4.5.1 container and assert the bundle really resolves there: model loading, OSGi service registration, validation in a live container — the check the unit tests structurally cannot make. |
 | `generator-engine` | `judo-esm-generator-engine`, `bundle` | Turns an ESM instance into a project tree: Handlebars templates driven by Spring Expression Language, Jackson-YAML descriptors, entry points `EsmGenerator` / `EsmGeneratorParameter`. Its build stages the Epsilon scripts into `target/classes/tatami/esm2project`, so the generated project carries the transformation assets it needs. |
 | `generator-maven-plugin` | `judo-esm-generator-maven-plugin`, `maven-plugin` | Maven front end for the engine. Goals: `generate`, `create`, `clean`, `checksum`, `resetChecksum`, `synchronizeGitignore` — the checksum goals are what make regeneration non-destructive against hand-edited files. |
 | `generator-maven-plugin-test` | `judo-esm-generator-maven-plugin-test`, `jar` | Unit and integration tests for the plugin goals, run against real generated output rather than mocks. |
@@ -203,7 +203,7 @@ MWE2 workflow.
 - **Jackson** 2.17.2 — YAML/JSON parsing
 
 ### Runtime
-- **Apache Karaf** 4.4.7 — OSGi container
+- **Apache Karaf** 4.5.1 — OSGi container
 - **Apache Felix** 6.0.0 — OSGi bundle plugin
 - **Pax Exam** 4.13.5 — OSGi testing
 
