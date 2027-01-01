@@ -92,6 +92,7 @@ restoring its `pom.xml`.
 | `model` | `…esm.model`, `eclipse-plugin` | The metamodel itself and everything derived from it: `model/esm.ecore` + `.genmodel` + `.aird`, the MWE2 workflow that regenerates `src-gen/`, the EVL validation scripts under `src/main/epsilon/validations/` (one directory per Ecore sub-package plus `esm.evl` and `esm-plugin-validator.evl`), the native Java validation framework, and the hand-written runtime (`EsmUtils`, `EsmClassOperations`, `EsmModelCache`, `EsmResourceImpl`, `EsmEpsilonValidator`, `EsmFqnResolverImpl`, `EsmValidatorImpl`). Every other reactor module consumes or repackages this one. |
 | `northwind-model` | `…esm.model.northwind`, `bundle` | The reference ESM instance (`model/northwind-esm.model`) built with the generated builder API. Downstream repos load it as the canonical non-trivial fixture, so a metamodel change that cannot express Northwind is a metamodel change that breaks the estate. |
 | `model-test` | `…esm.model.test`, `jar` | JUnit 5 proof that the runtime and both validators behave: model load/save round-trips, `EsmUtils` queries, EVL and Java validation outcomes. Depends on `model` at test scope, so it exercises the published API surface rather than internals. |
+| `model-eclipse-test` | `…esm.model.eclipse.test`, `eclipse-test-plugin` | Tycho Surefire tests that need the Eclipse target platform: `EsmEditingSessionTest` proves that `EsmEditingSession` steps undo and redo exactly, roll back on an exception or failed validation, and wrap an existing editing domain. |
 | `osgi` | `…esm.osgi`, `bundle` (Felix) | Repackages `model` for non-Eclipse OSGi containers. The bundle plugin embeds `../model/model` as `meta/esm` and `../model/src/main/epsilon/validations` as `validations`, exports `hu.blackbelt.judo.meta.esm*`, marks the Epsilon runtime imports `resolution:=optional`, and ships `EsmModelBundleTracker` for manifest-driven model discovery. |
 | `osgi-itest` | `…esm.osgi.itest`, `jar` | Pax Exam integration tests that boot an Apache Karaf 4.5.1 container and assert the bundle really resolves there: model loading, OSGi service registration, validation in a live container — the check the unit tests structurally cannot make. |
 | `generator-engine` | `judo-esm-generator-engine`, `bundle` | Turns an ESM instance into a project tree: Handlebars templates driven by Spring Expression Language, Jackson-YAML descriptors, entry points `EsmGenerator` / `EsmGeneratorParameter`. Its build stages the Epsilon scripts into `target/classes/tatami/esm2project`, so the generated project carries the transformation assets it needs. |
@@ -357,3 +358,20 @@ When your reflex is the left column, run the right column instead:
 **Fall-through (explicit):** if the kb call returns nothing relevant, `rg` /
 source read is allowed — then add the missing directory `AGENTS.md` row per the
 WRITE discipline. kb does NOT replace grep; it goes first.
+
+<!-- dox-check -->
+## Pull request check for `AGENTS.md` rows
+
+Which files need a row: files in a directory that has an `AGENTS.md`. Files in the repository root need none, and files
+in an existing directory without an `AGENTS.md` need none until it gets one; never add them to this file. A new source
+directory gets its own `AGENTS.md`. Without the `kb_*` tools, search with `rg` and read the files directly.
+
+`.github/workflows/dox.yml` reports on a pull request: a changed file whose row was not updated, a deleted file that still
+has a row, and in `src/` also a new file without a row, a new directory without an `AGENTS.md`, and a new row that
+names a missing file. It does not ask for changes to `pom.xml` rows. With `--mode warn` in the workflow it only reports, with `--mode fail` it fails the pull request.
+Run it before you push: `python3 .github/scripts/check-dox.py --base origin/develop` (`origin/master` in a repository
+without `develop`).
+
+Rows still right after the change? End a commit message with an empty line and then this line:
+`Dox-Unchanged: <reason>`
+It counts for every unchanged row of the pull request, so read them all first.
