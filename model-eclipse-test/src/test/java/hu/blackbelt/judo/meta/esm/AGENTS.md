@@ -1,6 +1,6 @@
 # AGENTS.md — `model-eclipse-test/src/test/java/hu/blackbelt/judo/meta/esm`
 
-JUnit 5 tests and shared fixture for the ESM model: `EsmEditingSession` undo/redo and `EsmUtils` edits, checked against an EVL-valid model.
+JUnit 5 tests and shared fixture for the ESM model: `EsmEditingSession` undo/redo, driven partly by `EsmUtils` edits, on a fixture model built to pass EVL.
 
 | File | Purpose |
 | --- | --- |
