@@ -1,0 +1,419 @@
+---
+title: esm.structure
+---
+classDiagram
+	class AccessType {
+		<<enumeration>>
+		ALL
+		DERIVED
+	}
+	class ActorKind {
+		<<enumeration>>
+		HUMAN
+		SYSTEM
+	}
+	class DialogSize {
+		<<enumeration>>
+		UNDEFINED
+		XS
+		SM
+		MD
+		LG
+		XL
+	}
+	class MemberType {
+		<<enumeration>>
+		STORED
+		DERIVED
+		MAPPED
+		TRANSIENT
+	}
+	class MenuOrientation {
+		<<enumeration>>
+		VERTICAL
+		HORIZONTAL
+	}
+	class OperationType {
+		<<enumeration>>
+		INSTANCE
+		ABSTRACT
+		MAPPED
+		STATIC
+		INITIALIZER
+	}
+	class RangeType {
+		<<enumeration>>
+		ANY
+		DERIVED
+	}
+	class RelationKind {
+		<<enumeration>>
+		ASSOCIATION
+		COMPOSITION
+		AGGREGATION
+	}
+	class TitleFrom {
+		<<enumeration>>
+		LABEL
+		ATTRIBUTE
+	}
+	class Access {
+		+ReferenceExpression getterExpression
+		+AccessType accessType
+		+getLineDisplayLabel() EString
+		+getSeparator() EString
+	}
+	class ActorType {
+		+EString realm
+		+EBoolean anonymous
+		+ActorKind kind
+		+EBoolean managed
+		+LogicalExpression isActiveExpression
+		+EString defaultLanguage
+		+EString applicationLogo
+		+EString textPrimaryColor
+		+EString textSecondaryColor
+		+EString primaryColor
+		+EString subtitleColor
+		+EString secondaryColor
+		+EString backgroundColor
+		+EString paperBackgroundColor
+		+EString applicationBackgroundImage
+		+EString applicationIcon
+		+EString applicationTitle
+		+EBoolean supportGuestAccess
+		+MenuOrientation menuOrientation
+		+getIdentifierClaim() Claim
+		+isEffectiveAnonymous() EBoolean
+		+isEffectiveManaged() EBoolean
+	}
+	class Cardinality {
+		<<abstract>>
+		+EInt lower
+		+EInt upper
+		+getCardinalityLabel() EString
+		+getUpperLabel() EString
+		+getLowerLabel() EString
+	}
+	class Class {
+		<<abstract>>
+		+EBoolean createable
+		+EBoolean updateable
+		+EBoolean deleteable
+		+isMapped() EBoolean
+		+isAbstract() EBoolean
+		+getAllAttributes() DataFeature[]
+		+getInheritedAttributes() DataFeature[]
+		+getSuperClasses() Class[]
+		+getAllAttributeReferences() DataFeatureReference[]
+		+getAllInheritedAttributeReferences() DataFeatureReference[]
+		+getAllRelations() RelationFeature[]
+		+getInheritedRelations() RelationFeature[]
+		+getAllRelationReferences() RelationFeatureReference[]
+		+getAllInheritedRelationReferences() RelationFeatureReference[]
+		+getAllSuperClasses() Class[]
+		+getSelfAndAllSuperClasses() Class[]
+		+getSubClasses() Class[]
+		+getAllSubClasses() Class[]
+		+getSelfAndAllSubClasses() Class[]
+		+addGeneralization(Class superClass) Generalization
+		+getAllFeatures() NamedElement[]
+		+getDescription() EString
+	}
+	class ClassReference {
+		<<abstract>>
+	}
+	class DataFeature {
+		<<abstract>>
+		+DataExpression defaultExpression
+		+getSeparator() EString
+		+isReadOnly() EBoolean
+		+moveDown() DataFeature
+		+moveUp() DataFeature
+		+isIdentifier() EBoolean
+		+getDataTypeName() EString
+	}
+	class DataFeatureReference {
+		<<abstract>>
+		+getMember() DataMember
+		+isEnabled() EBoolean
+	}
+	class DataMember {
+		+DataExpression getterExpression
+		+EBoolean identifier
+		+MemberType memberType
+		+getDisplayLabel() EString
+		+isReadOnly() EBoolean
+		+getMember() DataMember
+		+isValidMapping() EBoolean
+		+getDescription() EString
+	}
+	class Element {
+		<<abstract>>
+		+isIdentical(Element other) EBoolean
+		+getDescription() EString
+	}
+	class EntitySequence {
+	}
+	class EntityType {
+		+EBoolean abstract
+	}
+	class Generalization {
+	}
+	class InheritedDataFeatureReference {
+		+isEnabled() EBoolean
+		+getMember() DataMember
+	}
+	class InheritedRelationFeatureReference {
+		+getMember() RelationFeature
+		+isEnabled() EBoolean
+	}
+	class InvariantConstraint {
+		+LogicalExpression expression
+	}
+	class MappedEntityInterface {
+		<<abstract>>
+	}
+	class Mapping {
+		+LogicalExpression filter
+	}
+	class NamedElement {
+		<<abstract>>
+		+EString name
+		+EString documentation
+		+getDisplayLabel() EString
+		+getFQName() EString
+		+getSeparator() EString
+		+getElementByName(EString name) NamedElement
+		+getUniqueName(EString namePrefix) EString
+		+getAnnotationList() EString
+		+getDescription() EString
+	}
+	class NamespaceElement {
+		<<abstract>>
+	}
+	class NamespaceSequence {
+	}
+	class OneWayRelationMember {
+		+ReferenceExpression getterExpression
+		+isValidMapping() EBoolean
+		+isDerived() EBoolean
+		+isCreateAllowed() EBoolean
+		+isComposition() EBoolean
+	}
+	class Operation {
+		+EBoolean customImplementation
+		+Script body
+		+EBoolean stateful
+		+OperationType operationType
+		+EString binding
+		+EBoolean initializer
+		+getDisplayLabel() EString
+		+getParametersDisplayLabel() EString
+		+getSeparator() EString
+		+getLineDisplayLabel() EString
+		+getInputDisplayLabel() EString
+		+moveDown() Operation
+		+moveUp() Operation
+		+getMember() Operation
+		+isValidMapping() EBoolean
+		+areParametersIdentical(Operation operation) EBoolean
+		+isOperationCompatible(Operation operation) EBoolean
+		+isOperationIdentical(Operation operation) EBoolean
+		+getInputType() TransferObjectType
+		+setInputType(TransferObjectType newInputType) void
+		+getOutputType() TransferObjectType
+		+setOutputType(TransferObjectType newOutputType) void
+		+getDescription() EString
+	}
+	class Primitive {
+		<<abstract>>
+	}
+	class PrimitiveTypedElement {
+		<<abstract>>
+		+EBoolean required
+		+EString dataTypeName
+		+getDisplayLabel() EString
+		+getQueryDisplayLabel() EString
+	}
+	class QueryFeature {
+		<<abstract>>
+		+EBoolean isQuery
+		+getQueryDisplayLabel() EString
+	}
+	class ReferenceTypedElement {
+		<<abstract>>
+		+EBoolean createable
+		+EBoolean updateable
+		+EBoolean deleteable
+		+EBoolean exportable
+		+getCRUDLabel() EString
+		+isCreateAllowed() EBoolean
+		+isUpdateAllowed() EBoolean
+		+isDeleteAllowed() EBoolean
+		+getQueryDisplayLabel() EString
+		+isExportAllowed() EBoolean
+	}
+	class RelationFeature {
+		<<abstract>>
+		+EBoolean reverseCascadeDelete
+		+ReferenceExpression defaultExpression
+		+ReferenceExpression rangeExpression
+		+RelationKind relationKind
+		+MemberType memberType
+		+RangeType rangeType
+		+getBinding() RelationFeature
+		+containerIsEntity() EBoolean
+		+getDisplayLabel() EString
+		+getLineDisplayLabel() EString
+		+getSeparator() EString
+		+isReadOnly() EBoolean
+		+moveDown() RelationFeature
+		+moveUp() RelationFeature
+		+getSimpleDisplayLabel() EString
+		+isVisible() EBoolean
+		+getMember() RelationFeature
+		+isComposition() EBoolean
+		+isAggregation() EBoolean
+		+isAssociation() EBoolean
+		+isValidMapping() EBoolean
+		+getDescription() EString
+	}
+	class RelationFeatureReference {
+		<<abstract>>
+		+getMember() RelationFeature
+		+isEnabled() EBoolean
+	}
+	class Sequence {
+		<<abstract>>
+		+EInt initialValue
+		+EInt increment
+		+EInt maximumValue
+		+EBoolean cyclic
+	}
+	class StaticData {
+		+DataExpression getterExpression
+	}
+	class StaticNavigation {
+		+ReferenceExpression getterExpression
+		+getDisplayLabel() EString
+	}
+	class TransferObjectForm {
+		+DialogSize dialogSize
+		+EBoolean autoOpenAfterCreate
+		+EBoolean generateVisualPropertiesHook
+		+EBoolean generateActionsHook
+		+getRoot() VisualElement
+		+getEffectiveLayout() Layout
+		+getDisplayLabel() EString
+	}
+	class TransferObjectTable {
+		+EBoolean masterDetail
+		+EIntegerObject rowsPerPage
+		+EIntegerObject crudOperationsDisplayed
+		+EIntegerObject transferOperationsDisplayed
+		+EIntegerObject selectorRowsPerPage
+		+DialogSize selectorDialogSize
+		+EString representationComponent
+		+EBoolean generateVisualPropertiesHook
+		+EBoolean generateActionsHook
+		+EIntegerObject actionColumnWidth
+		+getDisplayLabel() EString
+		+getColumnsOwner() TransferObjectType
+		+getRoot() VisualElement
+		+includesFeature(Element element) EBoolean
+		+isTable() EBoolean
+		+isTag() EBoolean
+		+isCard() EBoolean
+		+getFiltersOwner() TransferObjectType
+	}
+	class TransferObjectType {
+		+isMapped() EBoolean
+		+getOperationReferenceByName(EString name) OperationReference
+		+isAccesspoint() EBoolean
+		+isAbstract() EBoolean
+		+setMappedEntity(EntityType newMappedEntity) void
+		+getMappedEntity() EntityType
+		+getInheritedOperations() Operation[]
+		+getVisibleInheritedOperations() Operation[]
+		+getAllOperations() Operation[]
+		+getAllFeatures() NamedElement[]
+		+getVisibleInheritedOperationReferences() OperationReference[]
+		+getMappableAttributes() DataFeature[]
+		+getMappableRelations() RelationFeature[]
+		+getMappableOperations() Operation[]
+	}
+	class TransferObjectView {
+		+TitleFrom titleFrom
+		+EBoolean openInDialog
+		+DialogSize dialogSize
+		+EBoolean autoCloseOnSave
+		+EBoolean generateActionsHook
+		+EBoolean generateVisualPropertiesHook
+		+getRoot() VisualElement
+		+getEffectiveLayout() Layout
+		+getDisplayLabel() EString
+	}
+	class TwoWayRelationMember {
+		+EBoolean primary
+		+getBinding() RelationFeature
+		+getMemberType() MemberType
+		+isVisible() EBoolean
+	}
+	class Type {
+		<<abstract>>
+	}
+	TransferObjectType <|-- EntityType
+	EntityType *-- InvariantConstraint : constraints
+	EntityType *-- EntitySequence : sequences
+	RelationFeature <|-- TwoWayRelationMember
+	TwoWayRelationMember --> TwoWayRelationMember : partner
+	QueryFeature <|-- PrimitiveTypedElement
+	PrimitiveTypedElement --> Primitive : dataType
+	Cardinality <|-- ReferenceTypedElement
+	ClassReference <|-- ReferenceTypedElement
+	QueryFeature <|-- ReferenceTypedElement
+	ReferenceTypedElement --> Access : staticCreateAccess
+	NamespaceElement <|-- StaticNavigation
+	ReferenceTypedElement <|-- StaticNavigation
+	StaticNavigation --> TransferObjectType : getterParameterType
+	NamespaceElement <|-- StaticData
+	PrimitiveTypedElement <|-- StaticData
+	StaticData --> TransferObjectType : getterParameterType
+	Type <|-- Class
+	Class *-- RelationFeature : relations
+	Class *-- DataFeature : attributes
+	Class *-- Generalization : generalizations
+	Class --> QueryFeature : queries
+	ReferenceTypedElement <|-- RelationFeature
+	RelationFeatureReference <|-- RelationFeature
+	RelationFeature *-- InheritedRelationFeatureReference : inherited
+	PrimitiveTypedElement <|-- DataFeature
+	DataFeatureReference <|-- DataFeature
+	DataFeature *-- InheritedDataFeatureReference : inherited
+	DataFeature <|-- DataMember
+	DataMember --> DataFeature : binding
+	RelationFeature <|-- OneWayRelationMember
+	OneWayRelationMember --> RelationFeature : binding
+	ClassReference <|-- Generalization
+	Element <|-- ClassReference
+	ClassReference --> Class : target
+	ClassReference <|-- Mapping
+	Class <|-- TransferObjectType
+	MappedEntityInterface <|-- TransferObjectType
+	TransferObjectType *-- Mapping : mapping
+	TransferObjectType *-- Operation : operations
+	TransferObjectType *-- TransferObjectForm : form
+	TransferObjectType *-- TransferObjectTable : table
+	TransferObjectType *-- TransferObjectView : view
+	TransferObjectType --> ActorType : actorType
+	NamedElement <|-- InvariantConstraint
+	NamedElement <|-- Sequence
+	Sequence <|-- EntitySequence
+	Sequence <|-- NamespaceSequence
+	NamespaceElement <|-- NamespaceSequence
+	DataFeatureReference <|-- InheritedDataFeatureReference
+	RelationFeatureReference <|-- InheritedRelationFeatureReference
+	MappedEntityInterface --> EntityType : mappedEntity
+	NamedElement <|-- QueryFeature
+	QueryFeature --> TransferObjectType : input
