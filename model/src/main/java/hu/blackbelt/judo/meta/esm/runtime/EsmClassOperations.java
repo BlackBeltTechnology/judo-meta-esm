@@ -6,6 +6,7 @@ import hu.blackbelt.judo.meta.esm.structure.DataFeatureReference;
 import hu.blackbelt.judo.meta.esm.structure.Generalization;
 import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
 import hu.blackbelt.judo.meta.esm.structure.RelationFeatureReference;
+import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
@@ -45,11 +46,13 @@ public class EsmClassOperations {
     }
 
     private EList cachedValue(String key, Function<Class, EList> callBack) {
-        EList cachedValues = cache.getClassCache(key).get(clazz);
+        // one map for read and store: a clear in between drops the value instead of keeping a stale one (JNG-6464)
+        Map<Class, EList> classCache = cache.getClassCache(key);
+        EList cachedValues = classCache.get(clazz);
         if (cachedValues == null) {
             UniqueEList<DataFeature> result = new UniqueEList<>();
             result.addAll(callBack.apply(clazz));
-            cache.getClassCache(key).put(clazz, result);
+            classCache.put(clazz, result);
             return result;
         }
         return cachedValues;
