@@ -175,43 +175,47 @@ public class EsmModelCache {
         return getCache(eObject.eResource().getResourceSet());
     }
 
+    /**
+     * The cached values between two model changes. {@link #clear()} replaces the whole object, so a reader that is still
+     * computing a value from the old model stores it into the old, unreachable generation (JNG-6464).
+     */
+    private static final class Generation {
+
+        final Map<String, Map<Class, EList>> classCaches =
+            new ConcurrentHashMap<>();
+        final Map<String, EList> contentCaches = new ConcurrentHashMap<>();
+
+        // Reverse index: TransferObjectType -> Set of ActorTypes that expose it
+        volatile Map<
+            TransferObjectType,
+            Set<ActorType>
+        > transferObjectToActorsIndex;
+
+        // Per-element caches for expensive computations
+        final Map<
+            ActorType,
+            Set<TransferObjectType>
+        > actorToExposedTypesCache = new ConcurrentHashMap<>();
+        final Map<
+            TransferObjectType,
+            Set<TransferObjectType>
+        > accessPointToExposedTypesCache = new ConcurrentHashMap<>();
+        final Map<
+            TransferObjectType,
+            Set<TransferObjectType>
+        > transferObjectToExposedTypesCache = new ConcurrentHashMap<>();
+        final Map<
+            TransferObjectType,
+            Set<RelationFeature>
+        > accessPointToExposedRelationsCache = new ConcurrentHashMap<>();
+        final Map<
+            TransferObjectType,
+            Set<Operation>
+        > accessPointToExposedOperationsCache = new ConcurrentHashMap<>();
+    }
+
     private final ResourceSet resourceSet;
-    private Map<String, Map<Class, EList>> classCaches = new ConcurrentHashMap<
-        String,
-        Map<Class, EList>
-    >();
-    private Map<String, EList> contentCaches = new ConcurrentHashMap<
-        String,
-        EList
-    >();
-
-    // Reverse index: TransferObjectType -> Set of ActorTypes that expose it
-    private volatile Map<
-        TransferObjectType,
-        Set<ActorType>
-    > transferObjectToActorsIndex;
-
-    // Per-element caches for expensive computations
-    private final Map<
-        ActorType,
-        Set<TransferObjectType>
-    > actorToExposedTypesCache = new ConcurrentHashMap<>();
-    private final Map<
-        TransferObjectType,
-        Set<TransferObjectType>
-    > accessPointToExposedTypesCache = new ConcurrentHashMap<>();
-    private final Map<
-        TransferObjectType,
-        Set<TransferObjectType>
-    > transferObjectToExposedTypesCache = new ConcurrentHashMap<>();
-    private final Map<
-        TransferObjectType,
-        Set<RelationFeature>
-    > accessPointToExposedRelationsCache = new ConcurrentHashMap<>();
-    private final Map<
-        TransferObjectType,
-        Set<Operation>
-    > accessPointToExposedOperationsCache = new ConcurrentHashMap<>();
+    private volatile Generation generation = new Generation();
 
     public EsmModelCache() {
         this.resourceSet = null;
@@ -222,22 +226,17 @@ public class EsmModelCache {
     }
 
     public void clear() {
-        classCaches.values().forEach(v -> v.clear());
-        contentCaches.clear();
-        transferObjectToActorsIndex = null;
-        actorToExposedTypesCache.clear();
-        accessPointToExposedTypesCache.clear();
-        transferObjectToExposedTypesCache.clear();
-        accessPointToExposedRelationsCache.clear();
-        accessPointToExposedOperationsCache.clear();
+        generation = new Generation();
     }
 
+    /**
+     * The map belongs to the current state of the model: get it once per computation and store the computed value into
+     * the same instance, a value stored after a {@link #clear()} is then dropped.
+     */
     public Map<Class, EList> getClassCache(String key) {
-        if (!classCaches.containsKey(key)) {
-            Map<Class, EList> elem = new ConcurrentHashMap<>();
-            classCaches.put(key, elem);
-        }
-        return classCaches.get(key);
+        return generation.classCaches.computeIfAbsent(key, k ->
+            new ConcurrentHashMap<>()
+        );
     }
 
     /**
@@ -253,7 +252,10 @@ public class EsmModelCache {
             return new UniqueEList<>();
         }
         String key = "AllContentsForType-" + clazz.getName();
-        if (!contentCaches.containsKey(key)) {
+        Map<String, EList> contentCaches = generation.contentCaches;
+        EList<T> cached = contentCaches.get(key);
+        if (cached == null) {
+            // Not computeIfAbsent: the walk can notify adapters (proxy resolution), and these may read this cache again.
             final Iterable<Notifier> esmContents = resourceSet::getAllContents;
             EList<T> value = new BasicEList<>(
                 new UniqueEList<T>(
@@ -263,9 +265,12 @@ public class EsmModelCache {
                         .collect(Collectors.toList())
                 )
             );
-            contentCaches.put(key, value);
+            cached = contentCaches.putIfAbsent(key, value);
+            if (cached == null) {
+                cached = value;
+            }
         }
-        return contentCaches.get(key);
+        return cached;
     }
 
     /**
@@ -336,14 +341,15 @@ public class EsmModelCache {
         TransferObjectType,
         Set<ActorType>
     > getTransferObjectToActorsIndex() {
+        Generation current = generation;
         Map<TransferObjectType, Set<ActorType>> index =
-            transferObjectToActorsIndex;
+            current.transferObjectToActorsIndex;
         if (index == null) {
-            synchronized (this) {
-                index = transferObjectToActorsIndex;
+            synchronized (current) {
+                index = current.transferObjectToActorsIndex;
                 if (index == null) {
                     index = buildTransferObjectToActorsIndex();
-                    transferObjectToActorsIndex = index;
+                    current.transferObjectToActorsIndex = index;
                 }
             }
         }
@@ -487,7 +493,7 @@ public class EsmModelCache {
     public Set<TransferObjectType> getExposedTypesForActor(
         ActorType actorType
     ) {
-        return actorToExposedTypesCache.computeIfAbsent(
+        return generation.actorToExposedTypesCache.computeIfAbsent(
             actorType,
             this::computeExposedTypesForActor
         );
@@ -509,7 +515,7 @@ public class EsmModelCache {
         if (!accessPoint.isAccesspoint()) {
             return Collections.emptySet();
         }
-        return accessPointToExposedTypesCache.computeIfAbsent(
+        return generation.accessPointToExposedTypesCache.computeIfAbsent(
             accessPoint,
             this::computeExposedTypesFromAccessPoint
         );
@@ -556,7 +562,7 @@ public class EsmModelCache {
     public Set<TransferObjectType> getExposedTypesForTransferObject(
         TransferObjectType transferObjectType
     ) {
-        return transferObjectToExposedTypesCache.computeIfAbsent(
+        return generation.transferObjectToExposedTypesCache.computeIfAbsent(
             transferObjectType,
             this::computeExposedTypesForTransferObject
         );
@@ -586,7 +592,7 @@ public class EsmModelCache {
     public Set<RelationFeature> getExposedRelationsFromAccessPoint(
         TransferObjectType accessPoint
     ) {
-        return accessPointToExposedRelationsCache.computeIfAbsent(
+        return generation.accessPointToExposedRelationsCache.computeIfAbsent(
             accessPoint,
             this::computeExposedRelationsFromAccessPoint
         );
@@ -617,7 +623,7 @@ public class EsmModelCache {
     public Set<Operation> getExposedOperationsFromAccessPoint(
         TransferObjectType accessPoint
     ) {
-        return accessPointToExposedOperationsCache.computeIfAbsent(
+        return generation.accessPointToExposedOperationsCache.computeIfAbsent(
             accessPoint,
             this::computeExposedOperationsFromAccessPoint
         );
